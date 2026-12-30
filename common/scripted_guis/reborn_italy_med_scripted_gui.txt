@@ -1,0 +1,555 @@
+# Iron Dawn: Italian Mediterranean influence
+scripted_gui = {
+
+	reborn_im_launcher = {
+		context_type = player_context
+		window_name = "reborn_im_launcher_window"
+		ai_enabled = { always = no }
+		visible = { original_tag = ITA }
+		effects = {
+			reborn_im_open_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_im_open }
+					clr_country_flag = reborn_im_open
+				}
+				else = {
+					set_country_flag = reborn_im_open
+				}
+			}
+		}
+	}
+
+	reborn_im_screen = {
+		context_type = player_context
+		window_name = "reborn_im_window"
+		ai_enabled = { always = no }
+		dirty = reborn_im_dirty
+		visible = {
+			original_tag = ITA
+			has_country_flag = reborn_im_open
+		}
+		properties = {
+			reborn_im_bar_inv_ALB = { frame = reborn_im_f_inv_ALB }
+			reborn_im_bar_crt_ALB = { frame = reborn_im_f_crt_ALB }
+			reborn_im_bar_com_ALB = { frame = reborn_im_f_com_ALB }
+			reborn_im_bar_inv_GRE = { frame = reborn_im_f_inv_GRE }
+			reborn_im_bar_crt_GRE = { frame = reborn_im_f_crt_GRE }
+			reborn_im_bar_com_GRE = { frame = reborn_im_f_com_GRE }
+			reborn_im_bar_inv_YUG = { frame = reborn_im_f_inv_YUG }
+			reborn_im_bar_crt_YUG = { frame = reborn_im_f_crt_YUG }
+			reborn_im_bar_com_YUG = { frame = reborn_im_f_com_YUG }
+			reborn_im_bar_inv_BUL = { frame = reborn_im_f_inv_BUL }
+			reborn_im_bar_crt_BUL = { frame = reborn_im_f_crt_BUL }
+			reborn_im_bar_com_BUL = { frame = reborn_im_f_com_BUL }
+		}
+		effects = {
+			reborn_im_close_button_click = { clr_country_flag = reborn_im_open }
+			reborn_im_comply_ALB_click = {
+				add_political_power = -15
+				set_variable = { reborn_im_d_com_ALB = 14 }
+				add_to_variable = { reborn_im_comp_ALB = 5 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_comp_ALB = 2.5 } }
+				clamp_variable = { var = reborn_im_comp_ALB min = 0 max = 100 }
+				set_global_flag = reborn_im_bonus_ALB
+				# states Italy once held must take the new value when they are annexed
+				ALB = { every_owned_state = { limit = { has_state_flag = reborn_im_comply_done } clr_state_flag = reborn_im_comply_done } }
+				reborn_im_bars = yes
+			}
+			reborn_im_invest_ALB_click = {
+				add_political_power = -35
+				set_country_flag = { flag = reborn_im_cd_inv_ALB days = 30 value = 1 }
+				set_variable = { reborn_im_d_inv_ALB = 30 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_ALB = 10 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_ALB = 5 } }
+				clamp_variable = { var = reborn_im_inf_ALB min = 0 max = 100 }
+				ALB = {
+					add_stability = 0.01
+					add_opinion_modifier = { target = ROOT modifier = reborn_im_investment }
+				}
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_court_ALB_click = {
+				add_political_power = -75
+				set_country_flag = { flag = reborn_im_cd_crt_ALB days = 45 value = 1 }
+				set_variable = { reborn_im_d_crt_ALB = 45 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_ALB = 15 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_ALB = 7.5 } }
+				clamp_variable = { var = reborn_im_inf_ALB min = 0 max = 100 }
+				ALB = { add_popularity = { ideology = fascism popularity = 0.03 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_subject_ALB_click = {
+				add_political_power = -100
+				set_country_flag = { flag = reborn_im_pending_ALB days = 30 value = 1 }
+				ALB = { country_event = { id = reborn_italy.1 hours = 2 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_comply_GRE_click = {
+				add_political_power = -15
+				set_variable = { reborn_im_d_com_GRE = 14 }
+				add_to_variable = { reborn_im_comp_GRE = 5 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_comp_GRE = 2.5 } }
+				clamp_variable = { var = reborn_im_comp_GRE min = 0 max = 100 }
+				set_global_flag = reborn_im_bonus_GRE
+				# states Italy once held must take the new value when they are annexed
+				GRE = { every_owned_state = { limit = { has_state_flag = reborn_im_comply_done } clr_state_flag = reborn_im_comply_done } }
+				reborn_im_bars = yes
+			}
+			reborn_im_invest_GRE_click = {
+				add_political_power = -35
+				set_country_flag = { flag = reborn_im_cd_inv_GRE days = 30 value = 1 }
+				set_variable = { reborn_im_d_inv_GRE = 30 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_GRE = 10 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_GRE = 5 } }
+				clamp_variable = { var = reborn_im_inf_GRE min = 0 max = 100 }
+				GRE = {
+					add_stability = 0.01
+					add_opinion_modifier = { target = ROOT modifier = reborn_im_investment }
+				}
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_court_GRE_click = {
+				add_political_power = -75
+				set_country_flag = { flag = reborn_im_cd_crt_GRE days = 45 value = 1 }
+				set_variable = { reborn_im_d_crt_GRE = 45 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_GRE = 15 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_GRE = 7.5 } }
+				clamp_variable = { var = reborn_im_inf_GRE min = 0 max = 100 }
+				GRE = { add_popularity = { ideology = fascism popularity = 0.03 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_subject_GRE_click = {
+				add_political_power = -100
+				set_country_flag = { flag = reborn_im_pending_GRE days = 30 value = 1 }
+				GRE = { country_event = { id = reborn_italy.1 hours = 2 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_comply_YUG_click = {
+				add_political_power = -15
+				set_variable = { reborn_im_d_com_YUG = 14 }
+				add_to_variable = { reborn_im_comp_YUG = 5 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_comp_YUG = 2.5 } }
+				clamp_variable = { var = reborn_im_comp_YUG min = 0 max = 100 }
+				set_global_flag = reborn_im_bonus_YUG
+				# states Italy once held must take the new value when they are annexed
+				YUG = { every_owned_state = { limit = { has_state_flag = reborn_im_comply_done } clr_state_flag = reborn_im_comply_done } }
+				reborn_im_bars = yes
+			}
+			reborn_im_invest_YUG_click = {
+				add_political_power = -35
+				set_country_flag = { flag = reborn_im_cd_inv_YUG days = 30 value = 1 }
+				set_variable = { reborn_im_d_inv_YUG = 30 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_YUG = 10 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_YUG = 5 } }
+				clamp_variable = { var = reborn_im_inf_YUG min = 0 max = 100 }
+				YUG = {
+					add_stability = 0.01
+					add_opinion_modifier = { target = ROOT modifier = reborn_im_investment }
+				}
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_court_YUG_click = {
+				add_political_power = -75
+				set_country_flag = { flag = reborn_im_cd_crt_YUG days = 45 value = 1 }
+				set_variable = { reborn_im_d_crt_YUG = 45 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_YUG = 15 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_YUG = 7.5 } }
+				clamp_variable = { var = reborn_im_inf_YUG min = 0 max = 100 }
+				YUG = { add_popularity = { ideology = fascism popularity = 0.03 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_subject_YUG_click = {
+				add_political_power = -100
+				set_country_flag = { flag = reborn_im_pending_YUG days = 30 value = 1 }
+				YUG = { country_event = { id = reborn_italy.1 hours = 2 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_comply_BUL_click = {
+				add_political_power = -15
+				set_variable = { reborn_im_d_com_BUL = 14 }
+				add_to_variable = { reborn_im_comp_BUL = 5 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_comp_BUL = 2.5 } }
+				clamp_variable = { var = reborn_im_comp_BUL min = 0 max = 100 }
+				set_global_flag = reborn_im_bonus_BUL
+				# states Italy once held must take the new value when they are annexed
+				BUL = { every_owned_state = { limit = { has_state_flag = reborn_im_comply_done } clr_state_flag = reborn_im_comply_done } }
+				reborn_im_bars = yes
+			}
+			reborn_im_invest_BUL_click = {
+				add_political_power = -35
+				set_country_flag = { flag = reborn_im_cd_inv_BUL days = 30 value = 1 }
+				set_variable = { reborn_im_d_inv_BUL = 30 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_BUL = 10 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_BUL = 5 } }
+				clamp_variable = { var = reborn_im_inf_BUL min = 0 max = 100 }
+				BUL = {
+					add_stability = 0.01
+					add_opinion_modifier = { target = ROOT modifier = reborn_im_investment }
+				}
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_court_BUL_click = {
+				add_political_power = -75
+				set_country_flag = { flag = reborn_im_cd_crt_BUL days = 45 value = 1 }
+				set_variable = { reborn_im_d_crt_BUL = 45 }
+				reborn_im_bars = yes
+				add_to_variable = { reborn_im_inf_BUL = 15 }
+				if = { limit = { has_completed_focus = ITA_balkan_ambition } add_to_variable = { reborn_im_inf_BUL = 7.5 } }
+				clamp_variable = { var = reborn_im_inf_BUL min = 0 max = 100 }
+				BUL = { add_popularity = { ideology = fascism popularity = 0.03 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+			reborn_im_subject_BUL_click = {
+				add_political_power = -100
+				set_country_flag = { flag = reborn_im_pending_BUL days = 30 value = 1 }
+				BUL = { country_event = { id = reborn_italy.1 hours = 2 } }
+				add_to_variable = { reborn_im_dirty = 1 }
+			}
+		}
+		triggers = {
+			reborn_im_invest_ALB_click_enabled = {
+				has_political_power > 34
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_inv_ALB }
+				}
+				ALB = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_court_ALB_click_enabled = {
+				has_political_power > 74
+				check_variable = { reborn_im_inf_ALB > 29 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_crt_ALB }
+				}
+				ALB = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_subject_ALB_click_enabled = {
+				has_political_power > 99
+				check_variable = { reborn_im_inf_ALB > 99 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_PENDING_TT
+					NOT = { has_country_flag = reborn_im_pending_ALB }
+				}
+				ALB = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_comply_ALB_click_enabled = {
+				has_political_power > 14
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					check_variable = { reborn_im_d_com_ALB < 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COMPLY_FULL_TT
+					check_variable = { reborn_im_comp_ALB < 100 }
+				}
+				ALB = { is_subject_of = ROOT }
+			}
+			reborn_im_comply_ALB_visible = { ALB = { is_subject_of = ROOT } }
+			reborn_im_compt_ALB_visible = { ALB = { is_subject_of = ROOT } }
+			reborn_im_subject_ALB_visible = { NOT = { ALB = { is_subject_of = ROOT } } }
+			reborn_im_prog_ALB_visible = { NOT = { ALB = { is_subject_of = ROOT } } }
+			reborn_im_bar_com_ALB_visible = { ALB = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_ALB > 0 } }
+			reborn_im_days_com_ALB_visible = { ALB = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_ALB > 0 } }
+			reborn_im_row_ALB_visible = {
+				ALB = { exists = yes }
+			}
+			reborn_im_bar_inv_ALB_visible = { check_variable = { reborn_im_d_inv_ALB > 0 } }
+			reborn_im_days_inv_ALB_visible = { check_variable = { reborn_im_d_inv_ALB > 0 } }
+			reborn_im_bar_crt_ALB_visible = { check_variable = { reborn_im_d_crt_ALB > 0 } }
+			reborn_im_days_crt_ALB_visible = { check_variable = { reborn_im_d_crt_ALB > 0 } }
+			reborn_im_invest_GRE_click_enabled = {
+				has_political_power > 34
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_inv_GRE }
+				}
+				GRE = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_court_GRE_click_enabled = {
+				has_political_power > 74
+				check_variable = { reborn_im_inf_GRE > 29 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_crt_GRE }
+				}
+				GRE = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_subject_GRE_click_enabled = {
+				has_political_power > 99
+				check_variable = { reborn_im_inf_GRE > 99 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_PENDING_TT
+					NOT = { has_country_flag = reborn_im_pending_GRE }
+				}
+				GRE = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_comply_GRE_click_enabled = {
+				has_political_power > 14
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					check_variable = { reborn_im_d_com_GRE < 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COMPLY_FULL_TT
+					check_variable = { reborn_im_comp_GRE < 100 }
+				}
+				GRE = { is_subject_of = ROOT }
+			}
+			reborn_im_comply_GRE_visible = { GRE = { is_subject_of = ROOT } }
+			reborn_im_compt_GRE_visible = { GRE = { is_subject_of = ROOT } }
+			reborn_im_subject_GRE_visible = { NOT = { GRE = { is_subject_of = ROOT } } }
+			reborn_im_prog_GRE_visible = { NOT = { GRE = { is_subject_of = ROOT } } }
+			reborn_im_bar_com_GRE_visible = { GRE = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_GRE > 0 } }
+			reborn_im_days_com_GRE_visible = { GRE = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_GRE > 0 } }
+			reborn_im_row_GRE_visible = {
+				GRE = { exists = yes }
+			}
+			reborn_im_bar_inv_GRE_visible = { check_variable = { reborn_im_d_inv_GRE > 0 } }
+			reborn_im_days_inv_GRE_visible = { check_variable = { reborn_im_d_inv_GRE > 0 } }
+			reborn_im_bar_crt_GRE_visible = { check_variable = { reborn_im_d_crt_GRE > 0 } }
+			reborn_im_days_crt_GRE_visible = { check_variable = { reborn_im_d_crt_GRE > 0 } }
+			reborn_im_invest_YUG_click_enabled = {
+				has_political_power > 34
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_inv_YUG }
+				}
+				YUG = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_court_YUG_click_enabled = {
+				has_political_power > 74
+				check_variable = { reborn_im_inf_YUG > 29 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_crt_YUG }
+				}
+				YUG = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_subject_YUG_click_enabled = {
+				has_political_power > 99
+				check_variable = { reborn_im_inf_YUG > 99 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_PENDING_TT
+					NOT = { has_country_flag = reborn_im_pending_YUG }
+				}
+				YUG = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_comply_YUG_click_enabled = {
+				has_political_power > 14
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					check_variable = { reborn_im_d_com_YUG < 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COMPLY_FULL_TT
+					check_variable = { reborn_im_comp_YUG < 100 }
+				}
+				YUG = { is_subject_of = ROOT }
+			}
+			reborn_im_comply_YUG_visible = { YUG = { is_subject_of = ROOT } }
+			reborn_im_compt_YUG_visible = { YUG = { is_subject_of = ROOT } }
+			reborn_im_subject_YUG_visible = { NOT = { YUG = { is_subject_of = ROOT } } }
+			reborn_im_prog_YUG_visible = { NOT = { YUG = { is_subject_of = ROOT } } }
+			reborn_im_bar_com_YUG_visible = { YUG = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_YUG > 0 } }
+			reborn_im_days_com_YUG_visible = { YUG = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_YUG > 0 } }
+			reborn_im_row_YUG_visible = {
+				YUG = { exists = yes }
+			}
+			reborn_im_bar_inv_YUG_visible = { check_variable = { reborn_im_d_inv_YUG > 0 } }
+			reborn_im_days_inv_YUG_visible = { check_variable = { reborn_im_d_inv_YUG > 0 } }
+			reborn_im_bar_crt_YUG_visible = { check_variable = { reborn_im_d_crt_YUG > 0 } }
+			reborn_im_days_crt_YUG_visible = { check_variable = { reborn_im_d_crt_YUG > 0 } }
+			reborn_im_invest_BUL_click_enabled = {
+				has_political_power > 34
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_inv_BUL }
+				}
+				BUL = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_court_BUL_click_enabled = {
+				has_political_power > 74
+				check_variable = { reborn_im_inf_BUL > 29 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					NOT = { has_country_flag = reborn_im_cd_crt_BUL }
+				}
+				BUL = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_subject_BUL_click_enabled = {
+				has_political_power > 99
+				check_variable = { reborn_im_inf_BUL > 99 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_PENDING_TT
+					NOT = { has_country_flag = reborn_im_pending_BUL }
+				}
+				BUL = {
+					exists = yes
+					is_subject = no
+					NOT = { has_war_with = ROOT }
+					custom_trigger_tooltip = {
+						tooltip = REBORN_IM_OTHER_BLOC_TT
+						OR = {
+							is_in_faction = no
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			}
+			reborn_im_comply_BUL_click_enabled = {
+				has_political_power > 14
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COOLDOWN_TT
+					check_variable = { reborn_im_d_com_BUL < 1 }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_IM_COMPLY_FULL_TT
+					check_variable = { reborn_im_comp_BUL < 100 }
+				}
+				BUL = { is_subject_of = ROOT }
+			}
+			reborn_im_comply_BUL_visible = { BUL = { is_subject_of = ROOT } }
+			reborn_im_compt_BUL_visible = { BUL = { is_subject_of = ROOT } }
+			reborn_im_subject_BUL_visible = { NOT = { BUL = { is_subject_of = ROOT } } }
+			reborn_im_prog_BUL_visible = { NOT = { BUL = { is_subject_of = ROOT } } }
+			reborn_im_bar_com_BUL_visible = { BUL = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_BUL > 0 } }
+			reborn_im_days_com_BUL_visible = { BUL = { is_subject_of = ROOT } check_variable = { reborn_im_d_com_BUL > 0 } }
+			reborn_im_row_BUL_visible = {
+				BUL = { exists = yes }
+			}
+			reborn_im_bar_inv_BUL_visible = { check_variable = { reborn_im_d_inv_BUL > 0 } }
+			reborn_im_days_inv_BUL_visible = { check_variable = { reborn_im_d_inv_BUL > 0 } }
+			reborn_im_bar_crt_BUL_visible = { check_variable = { reborn_im_d_crt_BUL > 0 } }
+			reborn_im_days_crt_BUL_visible = { check_variable = { reborn_im_d_crt_BUL > 0 } }
+		}
+	}
+}

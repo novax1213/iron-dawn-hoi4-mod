@@ -1,0 +1,25 @@
+add_namespace = iron_dawn_tib
+
+country_event = {
+	id = iron_dawn_tib.1
+	title = iron_dawn_tib.1.t
+	desc = iron_dawn_tib.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_tib.1.b
+		trigger = { country_exists = TIB NOT = { has_war_with = TIB } }
+		ai_chance = { base = 100 }
+		add_timed_idea = { idea = iron_dawn_tibet_union_debuff days = 365 }
+		annex_country = { target = TIB transfer_troops = yes }
+		remove_ideas = IRON_DAWN_CHI_tibet_campaign_idea
+	}
+
+	option = {
+		name = iron_dawn_tib.1.a
+		trigger = { is_ai = no }
+		ai_chance = { base = 0 }
+		create_wargoal = { type = puppet_wargoal_focus target = TIB expire = 0 }
+	}
+}

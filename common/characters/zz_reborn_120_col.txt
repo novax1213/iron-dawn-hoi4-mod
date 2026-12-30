@@ -1,0 +1,83 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/col.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	COL_eduardo_santos={
+		name="Eduardo Santo"
+		portraits={
+			civilian={
+				large=GFX_reborn_photo_COL_eduardo_santos
+			}
+		}
+		country_leader={
+			ideology=liberalism
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	COL_isidoro_sotomayor={
+		name="Isidoro Sotomayor"
+		portraits={
+			civilian={
+				large=GFX_portrait_Isidoro_Sotomayor
+			}
+		}
+		country_leader={
+			ideology=falangism
+			traits={ tenacious_negotiator }
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
+	COL_eduardo_poirier_escobar={
+		advisor={
+			
+			
+			slot = army_chief
+			idea_token = COL_eduardo_poirier_escobar
+			allowed = {
+					original_tag = COL
+				}
+				traits = {
+					army_chief_defensive_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Eduardo Poirier Escobar"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_south_america_1"
+			}
+		}
+	}
+	COL_enrico_diaz_carias={
+		advisor={
+			
+			
+			slot = high_command
+			idea_token = COL_enrico_diaz_carias
+			ledger = air
+				allowed = {
+					original_tag = COL
+				}
+				traits = {
+					navy_carrier_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Enrico Díaz Carias"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_south_america_2"
+			}
+		}
+	}
+}

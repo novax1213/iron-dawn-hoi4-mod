@@ -1,0 +1,132 @@
+#####-----> HON: Alternate AI Behavior <><> <><> <><> <><> <><>
+
+HON_communist = {
+	name = "Communist Honduras"
+	desc = "Communist Honduras"
+	allowed = {
+		original_tag = HON
+	}
+	enable = {
+		OR = {
+			has_country_flag = HON_AI_COMMUNIST_PATH
+			has_game_rule = {
+				rule = HON_ai_behavior 
+				option = HON_COMMUNISM
+			}
+		}
+	}
+	
+	focus_factors = {
+		HON_the_mandate_of_tiburicio = 0
+		HON_no_compromise_on_our_freedom = 0
+		HON_royal_exiles = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+HON_fascism = {
+	name = "Fascist Honduras"
+	desc = "Fascist Honduras"
+	allowed = {
+		original_tag = HON
+	}
+	enable = {
+		OR = {
+			has_country_flag = HON_AI_FASCISM
+			has_game_rule = {
+				rule = HON_ai_behavior 
+				option = HON_FASCISM
+			}
+		}
+	}
+	
+	focus_factors = {
+		HON_no_more_re_elections = 0
+		HON_el_cariato = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+
+HON_monarchist = {
+	name = "Monarchist Honduras"
+	desc = "Monarchist Honduras"
+	allowed = {
+		original_tag = HON
+	}
+	enable = {
+		OR = {
+			has_country_flag = HON_AI_MONARCHISM
+			has_game_rule = {
+				rule = HON_ai_behavior 
+				option = HON_MONARCHISM
+			}
+		}
+	}
+	
+	focus_factors = {
+		HON_the_mandate_of_tiburicio = 0
+		HON_gain_control_of_the_armed_forces = 0
+		HON_libre_soberana_e_independiente = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+HON_democratic = {
+	name = "Democratic Honduras"
+	desc = "Democratic Honduras"
+	allowed = {
+		original_tag = HON
+	}
+	enable = {
+		OR = {
+			has_country_flag = HON_AI_DEMOCRATIC
+			has_game_rule = {
+				rule = HON_ai_behavior 
+				option = HON_DEMOCRATIC
+			}
+		}
+	}
+	
+	focus_factors = {
+		HON_the_mandate_of_tiburicio = 0
+		HON_royal_exiles = 0
+		HON_the_future_belongs_to_the_working_class = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+
+#####-----> End of File <><> <><> <><> <><> <><>

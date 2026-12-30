@@ -1,0 +1,102 @@
+# Iron Dawn: the Red Shadow (Lenin's return).
+# Player: 2.5% every day of January 1936 while neither main political focus was taken (5% after searching the crates).
+# AI: one roll of 5% per game.
+on_actions = {
+	on_startup = {
+		effect = {
+			SOV = {
+				if = {
+					limit = { date < 1936.2.1 }
+					set_variable = { sov_ks_die = 0 }
+					randomize_variable = { var = sov_ks_die distribution = uniform min = 0 max = 100 }
+					country_event = { id = iron_dawn_ks.100 days = 32 }
+				}
+			}
+		}
+	}
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					date < 1936.2.1
+					is_ai = no
+					has_government = communism
+					NOT = { has_global_flag = his_only }
+					NOT = { has_country_flag = sov_ks_active }
+					NOT = { has_country_flag = sov_ks_over }
+					NOT = { has_completed_focus = SOV_the_path_of_marxism_leninism }
+					NOT = { has_completed_focus = SOV_beaten_but_not_defeated }
+					NOT = { focus_progress = { focus = SOV_the_path_of_marxism_leninism progress > 0 } }
+					NOT = { focus_progress = { focus = SOV_beaten_but_not_defeated progress > 0 } }
+				}
+				# fixed at 2.5% a day, nothing raises it
+				random_list = {
+					25 = { iron_dawn_ks_open_letter = yes }
+					975 = { }
+				}
+			}
+		}
+	}
+	on_weekly_SOV = {
+		effect = {
+			if = {
+				limit = { has_country_flag = sov_ks_hunt }
+				iron_dawn_ks_weekly = yes
+			}
+			# also reaches saves that were started before the flag existed
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = sov_ks_lenin_leads
+					NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+					NOT = { has_cosmetic_tag = SOV_ks_lenin }
+				}
+				set_cosmetic_tag = SOV_ks_lenin
+			}
+			# saves in which this weekly check had put the old flag back over a newly formed Greater Russia
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = sov_ks_lenin_leads
+					has_country_flag = IRON_DAWN_formed_a_nation
+					NOT = { has_country_flag = iron_dawn_bloc_formed }
+					OR = { has_cosmetic_tag = SOV_ks_lenin has_cosmetic_tag = FORM_RUE }
+				}
+				set_country_flag = sov_ks_formed_greater_russia
+				set_cosmetic_tag = SOV_ks_greater_russia
+			}
+			if = {
+				limit = { tag = SOV has_country_flag = sov_ks_lenin_leads }
+				iron_dawn_ks_prime_minister = yes
+				# saves from the version without his two own traits
+				if = {
+					limit = {
+						has_country_leader = { character = SOV_ks_vladimir_lenin ruling_only = yes }
+						NOT = { has_country_leader_with_trait = iron_dawn_architect_of_october }
+					}
+					add_country_leader_trait = iron_dawn_architect_of_october
+					add_country_leader_trait = iron_dawn_voice_of_the_revolution
+				}
+				# saves from the version in which Krupskaya led the country
+				if = {
+					limit = { has_country_leader = { character = SOV_ks_nadezhda_krupskaya ruling_only = yes } }
+					recruit_character = SOV_ks_vladimir_lenin
+					promote_character = { character = SOV_ks_vladimir_lenin ideology = leninism }
+				}
+			}
+		}
+	}
+	# ROOT won, FROM is annexed
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					tag = SOV
+					has_country_flag = sov_ks_lenin_leads
+					NOT = { has_country_flag = sov_ks_victory }
+				}
+				country_event = { id = iron_dawn_ks.11 days = 2 }
+			}
+		}
+	}
+}

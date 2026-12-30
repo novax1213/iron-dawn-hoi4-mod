@@ -1,0 +1,113 @@
+on_actions = {
+	on_daily_ITA = {
+		effect = {
+			if = {
+				limit = {
+					tag = ITA
+					has_completed_focus = ITA_solid_progress
+					NOT = { has_country_flag = IRON_DAWN_ITA_solid_progress_reward_applied_flag }
+					OR = {
+						ETH = { exists = no }
+						ETH = { is_subject_of = ITA }
+					}
+				}
+				set_country_flag = IRON_DAWN_ITA_solid_progress_reward_applied_flag
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.05
+				}
+				add_war_support = 0.03
+				add_stability = 0.03
+				add_political_power = 25
+			}
+
+			if = {
+				limit = {
+					tag = ITA
+					has_completed_focus = ITA_servizio_informazione_militare
+					NOT = { has_country_flag = IRON_DAWN_ITA_sim_reward_applied_flag }
+					OR = {
+						ETH = { exists = no }
+						ETH = { is_subject_of = ITA }
+					}
+				}
+				set_country_flag = IRON_DAWN_ITA_sim_reward_applied_flag
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					if = {
+						limit = {
+							has_intelligence_agency = no
+						}
+						create_intelligence_agency = yes
+					}
+					add_ideas = ITA_servizio_informazione_militare_ns
+
+					ITA_create_rosa_dainelli_operative = yes
+				}
+				else = {
+					add_ideas = ITA_servizio_informazione_militare_ns_vanilla
+				}
+			}
+
+			if = {
+				limit = {
+					tag = ITA
+					has_completed_focus = ITA_triumph_in_africa_bba
+					NOT = { has_country_flag = IRON_DAWN_ITA_triumph_in_africa_reward_applied_flag }
+					OR = {
+						ETH = { exists = no }
+						ETH = { is_subject_of = ITA }
+					}
+				}
+				set_country_flag = IRON_DAWN_ITA_triumph_in_africa_reward_applied_flag
+				add_war_support = 0.05
+				add_stability = 0.05
+				add_political_power = 50
+
+				unlock_decision_category_tooltip = ETH_italian_occupation_category
+
+				hidden_effect = {
+					every_controlled_state = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							is_core_of = ETH
+						}
+						set_state_flag = ITA_can_electrify_state_flag
+					}
+				}
+
+				if = {
+					limit = {
+						has_any_power_balance = no
+					}
+					if = {
+						limit = {
+							NOT = { has_completed_focus = ITA_defy_the_duce }
+						}
+						ITA_initiate_balance_of_power_effect = yes
+					}
+				}
+				else = {
+					effect_tooltip = {
+						set_power_balance = {
+							id = ITA_power_balance
+							left_side = ITA_grand_council_side
+							right_side = ITA_mussolini_side
+							set_default = yes
+						}
+					}
+				}
+
+				if = {
+					limit = {
+						has_completed_focus = ITA_solid_progress
+					}
+					unlock_decision_tooltip = ITA_bop_slander_the_duce
+					unlock_decision_tooltip = ITA_bop_criticize_the_war
+				}
+			}
+		}
+	}
+}

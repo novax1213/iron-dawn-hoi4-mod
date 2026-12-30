@@ -1,0 +1,496 @@
+#############################################################################
+# HOI4TR odak kuyrugu - motor (v9, 12.12.2026)
+#
+# Kuyruk odaklari GERCEKTEN baslatir (yontem FFU2, Workshop 3106240385):
+#   load_oob = "hoi4tr_oq/<i>"  ->  history/units/hoi4tr_oq/<i>.txt: focus = { current = ODAK progress = 0 }
+# Oyun odagi kendi slotunda yurutur: sure, gunluk siyasi guc, odak bonuslari ve indirimleri vanilla ile
+# birebir. progress = 0 zorunludur: load_oob StartFocus cagirmadigi icin biriken/iptal edilen ilerlemeyi
+# PP dusmeden devralip iptal->yeniden baslat dongusuyle PP cogaltma (dupe) acigini kapatir. Kuyruk yalniz SIRAYI tutar.
+#
+# Odak slotu bos mu: gain_focus static modifier'ina eklenen hoi4tr_oq_active = 1 (modifier@).
+#
+# Gunluk (insan ulke, kural acik, desteklenen agac):
+#   1) gecersizleri dusur (tamamlanmis, karsiti tamamlanmis, dali gizli, agac degismis)
+#   2) slot bossa ve duraklatilmadiysa: listede su an alinabilen ilk odak (onkosul + available + atlanmayacak +
+#      dun baslatilamamis degil) load_oob ile baslar; digerleri sirasini bekler
+#   3) dun baslatilan odak bugun slotta degilse "baslatilamadi" isaretlenir (haftalik yeniden denenir)
+#   4) durumlar, dugme kareleri, sira numaralari; dugme konumlari (haftalik + odak bitince + agac degisince)
+#
+# MP: butun durum ulke degisken/dizilerinde. Degistirenler: scripted GUI dugmeleri (senkron komut), on_daily,
+# on_weekly. Rastgelelik yok.
+#
+# Ulke dizileri : hoi4tr_oq_queue (odak indeksleri), hoi4tr_oq_st (durum), hoi4tr_oq_no (sira no 1..n), hoi4tr_oq_fail
+# Ulke degisken : hoi4tr_oq_o<i> (sira no), hoi4tr_oq_f<i> (dugme karesi), hoi4tr_oq_x/y/ty<i> (konum),
+#                 hoi4tr_oq_last (dun load_oob verilen indeks), hoi4tr_oq_cur (slotta onaylanan kuyruk odagi),
+#                 hoi4tr_oq_laytree, hoi4tr_oq_dirty
+# Bayraklar     : hoi4tr_oq_open (panel), hoi4tr_oq_paused, hoi4tr_oq_cancel_paused (iptal sonrasi durduruldu),
+#                 hoi4tr_oq_hide (+ gizli), hoi4tr_oq_lay (7 gun), hoi4tr_oq_busy (dun odak yurutuluyordu)
+# Durum kodlari : 1 slotta (yurutuluyor) 2 sirasini bekliyor 3 siradaki (slot bosalinca baslar) 4 onkosul bekliyor
+#                 5 sartlar tutmuyor 6 atlanacak (oyun atlar) 8 baslatilamadi
+# Dugme kareleri: 1 + (kuyrukta degil) 2 sari (bekliyor) 3 yesil (siradaki) 4 kirmizi (engelli)
+#############################################################################
+
+# temp hoi4tr_oq_t -> sira/kare degiskenlerini sil
+hoi4tr_oq_clear_vars = {
+	meta_effect = {
+		text = {
+			clear_variable = hoi4tr_oq_o[ID]
+			clear_variable = hoi4tr_oq_f[ID]
+		}
+		ID = "[?hoi4tr_oq_t|0]"
+	}
+}
+
+# Dugme/panel sonrasi ortak guncelleme
+hoi4tr_oq_after_change = {
+	hoi4tr_oq_refresh = yes
+	if = {
+		limit = { has_focus_tree = turkish_focus has_country_flag = iron_dawn_oq_browser_open has_country_flag = hoi4tr_oq_open }
+		iron_dawn_oq_build_browser = yes
+	}
+	add_to_variable = { hoi4tr_oq_dirty = 1 }
+}
+
+# + dugmesi: temp hoi4tr_oq_t kuyruktaysa cikar, degilse (gecerliyse ve yer varsa) sona ekle
+hoi4tr_oq_toggle = {
+	if = {
+		limit = { is_in_array = { hoi4tr_oq_queue = hoi4tr_oq_t } }
+		remove_from_array = { array = hoi4tr_oq_queue value = hoi4tr_oq_t }
+		hoi4tr_oq_clear_vars = yes
+		log = "IRON_DAWN_FOCUS_QUEUE cikarildi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+	}
+	else = {
+		iron_dawn_oq_refresh_reachable = yes
+		if = {
+			limit = {
+				check_variable = { hoi4tr_oq_queue^num < 100 }
+				meta_trigger = { text = { iron_dawn_oq_show_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" }
+			}
+			add_to_array = { hoi4tr_oq_queue = hoi4tr_oq_t }
+			if = {
+				limit = { is_in_array = { hoi4tr_oq_fail = hoi4tr_oq_t } }
+				remove_from_array = { array = hoi4tr_oq_fail value = hoi4tr_oq_t }
+			}
+			log = "IRON_DAWN_FOCUS_QUEUE eklendi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+		}
+	}
+	hoi4tr_oq_relayout = yes
+	hoi4tr_oq_after_change = yes
+}
+
+# Resolve the clicked focus by ID, even if the row moved since the last refresh.
+# 1 remove, 2 first, 3 up, 4 down. Only the queue changes, never the active focus.
+iron_dawn_oq_edit_row = {
+	set_temp_variable = { id_oq_from = -1 }
+	for_each_loop = {
+		array = hoi4tr_oq_queue
+		value = id_oq_item
+		index = id_oq_pos
+		if = {
+			limit = { check_variable = { id_oq_item = id_oq_selected } }
+			set_temp_variable = { id_oq_from = id_oq_pos }
+		}
+	}
+	if = {
+		limit = { check_variable = { id_oq_from > -1 } }
+		set_temp_variable = { id_oq_to = id_oq_from }
+		if = {
+			limit = { check_variable = { id_oq_action = 2 } }
+			set_temp_variable = { id_oq_to = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { id_oq_action = 3 } }
+			subtract_from_temp_variable = { id_oq_to = 1 }
+		}
+		else_if = {
+			limit = { check_variable = { id_oq_action = 4 } }
+			add_to_temp_variable = { id_oq_to = 1 }
+		}
+		if = {
+			limit = { check_variable = { id_oq_action = 1 } }
+			remove_from_array = { array = hoi4tr_oq_queue value = id_oq_selected }
+			set_temp_variable = { hoi4tr_oq_t = id_oq_selected }
+			hoi4tr_oq_clear_vars = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { id_oq_to > -1 }
+				check_variable = { id_oq_to < hoi4tr_oq_queue^num }
+				NOT = { check_variable = { id_oq_to = id_oq_from } }
+			}
+			remove_from_array = { array = hoi4tr_oq_queue value = id_oq_selected }
+			if = {
+				limit = { check_variable = { id_oq_to = hoi4tr_oq_queue^num } }
+				add_to_array = { hoi4tr_oq_queue = id_oq_selected }
+			}
+			else = {
+				add_to_array = { array = hoi4tr_oq_queue value = id_oq_selected index = id_oq_to }
+			}
+		}
+		if = {
+            limit = { check_variable = { id_oq_action = 1 } }
+            hoi4tr_oq_after_change = yes
+        }
+        else = { iron_dawn_oq_sort_prerequisites = yes }
+	}
+}
+
+hoi4tr_oq_clear = {
+	for_each_loop = {
+		array = hoi4tr_oq_queue
+		value = hoi4tr_oq_cv
+		set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_cv }
+		hoi4tr_oq_clear_vars = yes
+	}
+	clear_array = hoi4tr_oq_queue
+	clear_array = hoi4tr_oq_st
+	clear_array = hoi4tr_oq_no
+	log = "IRON_DAWN_FOCUS_QUEUE temizlendi ulke=[ROOT.GetTag] tarih=[GetDateText]"
+	hoi4tr_oq_after_change = yes
+}
+
+# Gecersizleri (kalici) sondan basa dusurur
+hoi4tr_oq_clean = {
+	set_temp_variable = { hoi4tr_oq_k = hoi4tr_oq_queue^num }
+	subtract_from_temp_variable = { hoi4tr_oq_k = 1 }
+	while_loop_effect = {
+		limit = { check_variable = { hoi4tr_oq_k > -1 } }
+		set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_queue^hoi4tr_oq_k }
+		if = {
+			limit = {
+				NOT = {
+					meta_trigger = {
+						text = { hoi4tr_oq_s_[ID] = yes }
+						ID = "[?hoi4tr_oq_t|0]"
+					}
+				}
+			}
+			remove_from_array = { array = hoi4tr_oq_queue index = hoi4tr_oq_k }
+			hoi4tr_oq_clear_vars = yes
+			log = "IRON_DAWN_FOCUS_QUEUE dustu ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+		}
+		subtract_from_temp_variable = { hoi4tr_oq_k = 1 }
+	}
+}
+
+# temp hoi4tr_oq_t icin durum -> temp hoi4tr_oq_ts (kodlar yukarida; 3'u refresh verir)
+hoi4tr_oq_status_of = {
+	set_temp_variable = { hoi4tr_oq_ts = 2 }
+	if = {
+		limit = { meta_trigger = { text = { hoi4tr_oq_on_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+		set_temp_variable = { hoi4tr_oq_ts = 1 }
+	}
+	else_if = {
+		limit = { is_in_array = { hoi4tr_oq_fail = hoi4tr_oq_t } }
+		set_temp_variable = { hoi4tr_oq_ts = 8 }
+	}
+	else_if = {
+		limit = { meta_trigger = { text = { hoi4tr_oq_b_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+		set_temp_variable = { hoi4tr_oq_ts = 6 }
+	}
+	else_if = {
+		limit = { NOT = { meta_trigger = { text = { hoi4tr_oq_p_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } } }
+		set_temp_variable = { hoi4tr_oq_ts = 4 }
+	}
+	else_if = {
+		limit = { NOT = { meta_trigger = { text = { iron_dawn_oq_start_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } } }
+		set_temp_variable = { hoi4tr_oq_ts = 5 }
+	}
+}
+
+# Durumlar (hoi4tr_oq_st), dugme kareleri (hoi4tr_oq_f<i>), sira numaralari (hoi4tr_oq_o<i>)
+# Only the consecutive playable portion of the queue can unlock more focuses.
+iron_dawn_oq_refresh_reachable = {
+    clear_array = id_oq_reachable
+    set_temp_variable = { id_oq_sequence_blocked = 0 }
+    for_each_loop = {
+        array = hoi4tr_oq_queue
+        value = id_oq_candidate
+        if = {
+            limit = {
+                check_variable = { id_oq_sequence_blocked = 0 }
+                OR = {
+                    meta_trigger = { text = { hoi4tr_oq_on_[ID] = yes } ID = "[?id_oq_candidate|0]" }
+                    meta_trigger = { text = { iron_dawn_oq_add_[ID] = yes } ID = "[?id_oq_candidate|0]" }
+                }
+            }
+            add_to_array = { id_oq_reachable = id_oq_candidate }
+        }
+        else = { set_temp_variable = { id_oq_sequence_blocked = 1 } }
+    }
+}
+
+hoi4tr_oq_refresh = {
+	iron_dawn_oq_refresh_reachable = yes
+	clear_array = hoi4tr_oq_st
+	clear_array = hoi4tr_oq_no
+	set_temp_variable = { hoi4tr_oq_next_found = 0 }
+	for_each_loop = {
+		array = hoi4tr_oq_queue
+		value = hoi4tr_oq_rv
+		index = hoi4tr_oq_ri
+		set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_rv }
+		hoi4tr_oq_status_of = yes
+		if = {
+			limit = { check_variable = { hoi4tr_oq_ts = 1 } }
+			set_variable = { hoi4tr_oq_cur = hoi4tr_oq_t }
+		}
+		if = {
+			limit = {
+				check_variable = { hoi4tr_oq_ts = 2 }
+				check_variable = { hoi4tr_oq_next_found = 0 }
+			}
+			set_temp_variable = { hoi4tr_oq_ts = 3 }
+			set_temp_variable = { hoi4tr_oq_next_found = 1 }
+		}
+		add_to_array = { hoi4tr_oq_st = hoi4tr_oq_ts }
+		set_temp_variable = { hoi4tr_oq_tf = 4 }
+		if = {
+			limit = { check_variable = { hoi4tr_oq_ts < 4 } }
+			set_temp_variable = { hoi4tr_oq_tf = 2 }
+		}
+		if = {
+			limit = { check_variable = { hoi4tr_oq_ts = 3 } }
+			set_temp_variable = { hoi4tr_oq_tf = 3 }
+		}
+		set_temp_variable = { hoi4tr_oq_to = hoi4tr_oq_ri }
+		add_to_temp_variable = { hoi4tr_oq_to = 1 }
+		add_to_array = { hoi4tr_oq_no = hoi4tr_oq_to }
+		meta_effect = {
+			text = {
+				set_variable = { hoi4tr_oq_o[ID] = hoi4tr_oq_to }
+				set_variable = { hoi4tr_oq_f[ID] = hoi4tr_oq_tf }
+			}
+			ID = "[?hoi4tr_oq_t|0]"
+		}
+	}
+	set_variable = { hoi4tr_oq_qlast = hoi4tr_oq_queue^num }
+	subtract_from_variable = { hoi4tr_oq_qlast = 1 }
+}
+
+# Dugme konumlari (kosullu offset'ler + X/Y kayma); her gun, acilista ve tiklamada yenilenir
+hoi4tr_oq_relayout = {
+	hoi4tr_oq_tree_index = yes
+	if = {
+		limit = { check_variable = { hoi4tr_oq_ti > 0 } }
+		hoi4tr_oq_layout = yes
+	}
+	set_variable = { hoi4tr_oq_laytree = hoi4tr_oq_ti }
+	set_variable = { hoi4tr_oq_kver = 2 }	# 18.12 v10 surumu: eski kayitlar ilk gun yeniden hesaplar
+	add_to_variable = { hoi4tr_oq_dirty = 1 }
+}
+
+# Gunluk (on_actions: insan ulke, kural acik)
+hoi4tr_oq_daily = {
+	if = {
+		limit = { NOT = { check_variable = { hoi4tr_oq_dirty > 0 } } }
+		set_variable = { hoi4tr_oq_dirty = 1 }
+	}
+	hoi4tr_oq_tree_index = yes
+	# 18.12: dugme konumlarini her gun yenile (focus bitisi/event/decision sonrasi 7 gun kayik kalmasin)
+	if = {
+		limit = { check_variable = { hoi4tr_oq_ti > 0 } }
+		hoi4tr_oq_relayout = yes
+	}
+	# slot durumu degisimi
+	if = {
+		limit = { hoi4tr_oq_idle = yes }
+		if = {
+			limit = { has_country_flag = hoi4tr_oq_busy }
+			clr_country_flag = hoi4tr_oq_busy
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_country_flag = hoi4tr_oq_busy } }
+		set_country_flag = hoi4tr_oq_busy
+		add_to_variable = { hoi4tr_oq_dirty = 1 }
+	}
+	# yurutulen kuyruk odagi tamamlanmadan slottan dustuyse (oyuncu iptal etti / cancel_if_invalid):
+	# kuyruktan cikar ve kuyrugu durdur (oyuncu ayri devam dugmesiyle tekrar baslatana kadar bekle)
+	if = {
+		limit = { check_variable = { hoi4tr_oq_cur > 0 } }
+		set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_cur }
+		if = {
+			limit = { NOT = { meta_trigger = { text = { hoi4tr_oq_on_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } } }
+			if = {
+				limit = { meta_trigger = { text = { hoi4tr_oq_s_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+				if = {
+					limit = { is_in_array = { hoi4tr_oq_queue = hoi4tr_oq_t } }
+					remove_from_array = { array = hoi4tr_oq_queue value = hoi4tr_oq_t }
+					hoi4tr_oq_clear_vars = yes
+				}
+				# pause only when the player cancelled it; if its conditions broke, go on with the next one
+				if = {
+					limit = { meta_trigger = { text = { iron_dawn_oq_start_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+					set_country_flag = hoi4tr_oq_paused
+					set_country_flag = hoi4tr_oq_cancel_paused
+				}
+				add_to_variable = { hoi4tr_oq_dirty = 1 }
+				log = "IRON_DAWN_FOCUS_QUEUE iptal_edildi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+			}
+			set_variable = { hoi4tr_oq_cur = 0 }
+		}
+	}
+	# dun load_oob verilen odak: bugun slottaysa cur olarak kaydet; slotta degilse ve gecerliyse iptal / baslatilamadi
+	if = {
+		limit = { check_variable = { hoi4tr_oq_last > 0 } }
+		set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_last }
+		if = {
+			limit = { meta_trigger = { text = { hoi4tr_oq_on_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+			set_variable = { hoi4tr_oq_cur = hoi4tr_oq_t }
+			# 18.12: select_effect'li odak kuyruktan basladiysa tek seferlik calistir
+			hoi4tr_oq_run_select_effect = yes
+		}
+		else_if = {
+			limit = { meta_trigger = { text = { hoi4tr_oq_s_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" } }
+			if = {
+				limit = { hoi4tr_oq_idle = yes }
+				if = {
+					limit = { NOT = { is_in_array = { hoi4tr_oq_fail = hoi4tr_oq_t } } }
+					add_to_array = { hoi4tr_oq_fail = hoi4tr_oq_t }
+					log = "IRON_DAWN_FOCUS_QUEUE baslatilamadi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+				}
+			}
+			else = {
+				if = {
+					limit = { is_in_array = { hoi4tr_oq_queue = hoi4tr_oq_t } }
+					remove_from_array = { array = hoi4tr_oq_queue value = hoi4tr_oq_t }
+					hoi4tr_oq_clear_vars = yes
+				}
+				set_country_flag = hoi4tr_oq_paused
+				set_country_flag = hoi4tr_oq_cancel_paused
+				add_to_variable = { hoi4tr_oq_dirty = 1 }
+				log = "IRON_DAWN_FOCUS_QUEUE iptal_edildi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+			}
+		}
+		set_variable = { hoi4tr_oq_last = 0 }
+	}
+	if = {
+		limit = { check_variable = { hoi4tr_oq_queue^num > 0 } }
+		hoi4tr_oq_clean = yes
+	}
+	if = {
+		limit = {
+			check_variable = { hoi4tr_oq_queue^num > 0 }
+			hoi4tr_oq_idle = yes
+			NOT = { has_country_flag = hoi4tr_oq_paused }
+		}
+		# Start the first focus in the queue that can be taken now; blocked ones keep their place and wait.
+		for_each_loop = {
+			array = hoi4tr_oq_queue
+			value = hoi4tr_oq_hv
+			set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_hv }
+			if = {
+				limit = {
+					check_variable = { hoi4tr_oq_last = 0 }
+					NOT = { is_in_array = { hoi4tr_oq_fail = hoi4tr_oq_t } }
+					meta_trigger = { text = { iron_dawn_oq_start_[ID] = yes } ID = "[?hoi4tr_oq_t|0]" }
+				}
+				meta_effect = {
+					text = { load_oob = hoi4tr_oq/[ID] }
+					ID = "[?hoi4tr_oq_t|0]"
+				}
+				set_variable = { hoi4tr_oq_last = hoi4tr_oq_t }
+				set_country_flag = hoi4tr_oq_busy
+				log = "IRON_DAWN_FOCUS_QUEUE baslatildi ulke=[ROOT.GetTag] indeks=[?hoi4tr_oq_t|0] tarih=[GetDateText]"
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				check_variable = { hoi4tr_oq_queue^num > 0 }
+				check_variable = { hoi4tr_oq_st^num > 0 }
+			}
+		}
+		hoi4tr_oq_refresh = yes
+		add_to_variable = { hoi4tr_oq_dirty = 1 }
+	}
+	if = {
+		limit = { has_focus_tree = turkish_focus has_country_flag = hoi4tr_oq_open has_country_flag = iron_dawn_oq_browser_open }
+		iron_dawn_oq_build_browser = yes
+		add_to_variable = { hoi4tr_oq_dirty = 1 }
+	}
+}
+
+# Haftalik: baslatilamayanlari yeniden dene
+hoi4tr_oq_weekly = {
+	if = {
+		limit = { check_variable = { hoi4tr_oq_fail^num > 0 } }
+		clear_array = hoi4tr_oq_fail
+		hoi4tr_oq_refresh = yes
+		add_to_variable = { hoi4tr_oq_dirty = 1 }
+	}
+}
+
+# Panel ac/kapa
+hoi4tr_oq_open_toggle = {
+	set_country_flag = iron_dawn_oq_panel_initialized
+	if = {
+		limit = { has_country_flag = hoi4tr_oq_open }
+		clr_country_flag = hoi4tr_oq_open
+	}
+	else = {
+		set_country_flag = hoi4tr_oq_open
+		clr_country_flag = iron_dawn_oq_browser_open
+		clear_array = iron_dawn_oq_browser
+		hoi4tr_oq_relayout = yes
+		hoi4tr_oq_refresh = yes
+	}
+	add_to_variable = { hoi4tr_oq_dirty = 1 }
+}
+
+# Keep playable focuses in dependency order; retain blocked entries at the end.
+iron_dawn_oq_sort_prerequisites = {
+	clear_array = id_oq_reachable
+	if = {
+		limit = {
+			check_variable = { hoi4tr_oq_cur > 0 }
+			is_in_array = { hoi4tr_oq_queue = hoi4tr_oq_cur }
+            meta_trigger = {
+                text = { hoi4tr_oq_on_[ID] = yes }
+                ID = "[?hoi4tr_oq_cur|0]"
+            }
+		}
+		add_to_array = { id_oq_reachable = hoi4tr_oq_cur }
+	}
+	set_temp_variable = { hoi4tr_oq_sort_continue = 1 }
+	while_loop_effect = {
+		limit = {
+			check_variable = { hoi4tr_oq_sort_continue = 1 }
+			check_variable = { id_oq_reachable^num < hoi4tr_oq_queue^num }
+		}
+		set_temp_variable = { hoi4tr_oq_sort_continue = 0 }
+		for_each_loop = {
+			array = hoi4tr_oq_queue
+			value = hoi4tr_oq_sort_entry
+			break = hoi4tr_oq_sort_continue
+			if = {
+				limit = {
+					NOT = { is_in_array = { id_oq_reachable = hoi4tr_oq_sort_entry } }
+					meta_trigger = {
+						text = { iron_dawn_oq_add_[ID] = yes }
+						ID = "[?hoi4tr_oq_sort_entry|0]"
+					}
+				}
+				add_to_array = { id_oq_reachable = hoi4tr_oq_sort_entry }
+				set_temp_variable = { hoi4tr_oq_sort_continue = 1 }
+			}
+		}
+	}
+	for_each_loop = {
+		array = hoi4tr_oq_queue
+		value = hoi4tr_oq_sort_entry
+		if = {
+			limit = { NOT = { is_in_array = { id_oq_reachable = hoi4tr_oq_sort_entry } } }
+			add_to_array = { id_oq_reachable = hoi4tr_oq_sort_entry }
+		}
+	}
+	clear_array = hoi4tr_oq_queue
+	for_each_loop = {
+		array = id_oq_reachable
+		value = hoi4tr_oq_sort_entry
+		add_to_array = { hoi4tr_oq_queue = hoi4tr_oq_sort_entry }
+	}
+	hoi4tr_oq_after_change = yes
+}

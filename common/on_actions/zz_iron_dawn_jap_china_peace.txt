@@ -1,0 +1,69 @@
+# Iron Dawn: when AI Japan beats China, its new China (RNG) gets all Chinese land it has a core on.
+# Without this the AI asks for nothing in a conference with players and China stays as it was.
+# ROOT is the winner, FROM is the loser (runs once for every loser)
+on_actions = {
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					ROOT = {
+						original_tag = JAP
+						is_ai = yes
+						has_subject = RNG
+					}
+					FROM = {
+						OR = {
+							original_tag = CHI
+							original_tag = PRC
+							original_tag = GXC
+							original_tag = YUN
+							original_tag = SHX
+							original_tag = XSM
+							original_tag = SIK
+							original_tag = GDC
+							original_tag = SND
+							original_tag = SIC
+							original_tag = NXM
+							original_tag = GSM
+							original_tag = XIC
+							original_tag = KHM
+							original_tag = KUM
+							original_tag = HBC
+						}
+					}
+				}
+				# the weekly core script may not have run yet
+				iron_dawn_rng_all_china_cores = yes
+				# all of China: Japan's own share and its puppets Manchukuo and Mengjiang, unless a player runs them
+				if = {
+					limit = {
+						OR = {
+							FROM = { original_tag = CHI }
+							NOT = { country_exists = CHI }
+						}
+					}
+					ROOT = {
+						every_owned_state = {
+							limit = { is_core_of = RNG }
+							transfer_state_to = RNG
+						}
+					}
+					if = {
+						limit = { MAN = { exists = yes is_ai = yes is_subject_of = JAP } }
+						RNG = { annex_country = { target = MAN transfer_troops = yes } }
+					}
+					if = {
+						limit = { MEN = { exists = yes is_ai = yes OR = { is_subject_of = JAP is_subject_of = MAN is_subject_of = RNG } } }
+						RNG = { annex_country = { target = MEN transfer_troops = yes } }
+					}
+				}
+				FROM = {
+					every_owned_state = {
+						limit = { is_core_of = RNG }
+						transfer_state_to = RNG
+					}
+				}
+			}
+		}
+	}
+}

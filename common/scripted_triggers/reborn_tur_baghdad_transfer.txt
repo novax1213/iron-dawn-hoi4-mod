@@ -1,0 +1,39 @@
+TUR_baghdad_kurdish_state = {
+	OR = { state = 676 state = 1103 }
+}
+
+TUR_baghdad_has_transferable_states = {
+	IRQ = {
+		any_owned_state = {
+			TUR_baghdad_kurdish_state = yes
+			is_controlled_by = IRQ
+		}
+	}
+}
+
+TUR_baghdad_partner = {
+    country_exists = KUR
+    KUR = {
+        custom_trigger_tooltip = {
+            tooltip = id_baghdad_partner_tt
+            OR = { has_country_flag = TUR_cw3_kur is_subject_of = TUR }
+        }
+        NOT = { has_war_with = TUR }
+    }
+}
+
+TUR_can_negotiate_with_baghdad = {
+    custom_trigger_tooltip = {
+        tooltip = id_baghdad_started_tt
+        OR = {
+            has_country_flag = TUR_cw3_won
+            AND = { tag = TUR has_country_flag = TUR_cw3_player }
+        }
+    }
+    TUR_baghdad_partner = yes
+    TUR_baghdad_has_transferable_states = yes
+    IRQ = {
+        NOT = { has_war_with = TUR }
+        NOT = { has_war_with = KUR }
+    }
+}

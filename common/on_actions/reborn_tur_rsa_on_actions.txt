@@ -1,0 +1,15 @@
+on_actions = {
+	on_daily_TUR = {
+		effect = {
+			if = {
+				limit = { has_country_flag = TUR_rsa_spread_on }
+				TUR_rsa_daily = yes
+			}
+		}
+	}
+	on_civil_war_end = {
+		effect = {
+			TUR_rsa_civil_war_end = yes
+		}
+	}
+}

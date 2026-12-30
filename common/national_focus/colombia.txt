@@ -1,0 +1,1931 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = colombia_focus
+	continuous_focus_position = { x = 50 y = 1250 }
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		focus = COL_la_revolucion_en_marcha
+	}
+	shortcut = {
+		name = COL_la_revolucion_industrial_shortcut
+		target = COL_la_revolucion_en_marcha
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = COL_constitutional_reform_shortcut
+		target = COL_la_reforma_constitucional
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = COL_fire_the_politicians_shortcut
+		target = COL_expulsar_a_los_politicos
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = COL_an_authoritarian_change_shortcut
+		target = COL_derrocar_a_los_liberales
+		scroll_wheel_factor = 1.1
+	}
+	focus = {
+		id = COL_la_revolucion_en_marcha
+		icon = GFX_col_focus_revolucion_en_marcha
+		x = 10
+		y = 0
+		cost = 5
+		ai_will_do = {
+			base = 9
+		}
+		available = {
+			OR = {
+				has_full_control_of_state = 493 
+				has_full_control_of_state = 486 
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_la_revolucion_en_marcha|"
+			if = {
+				limit = {
+					has_country_leader = { name = "Alfonso López Pumarejo" }
+				}
+				add_country_leader_trait = economic_reformer
+			}
+			if = {
+				limit = { has_full_control_of_state = 486 }
+				486 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					IRON_DAWN_focus_infra_room_1 = yes
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			add_timed_idea = { idea = COL_revolucion_en_marcha  days = 600 }
+			hidden_effect = {
+				add_ai_strategy = {
+					type = pp_spend_priority
+					id = general
+					value = -75
+				}
+				add_ai_strategy = {
+					type = pp_spend_priority
+					id = decision
+					value = 75
+				}
+				add_ai_strategy = {
+					type = pp_spend_priority
+					id = idea
+					value = -25
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_integrar_la_inversion_militar
+		icon = GFX_focus_generic_combined_arms
+		x = 5
+		y = 1
+		cost = 7.2
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		prerequisite = { focus = COL_la_revolucion_en_marcha  }
+		ai_will_do = {
+			base = 9
+		}
+		available = {
+			OR = {
+				has_full_control_of_state = 493 
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_integrar_la_inversion_militar|"
+			add_timed_idea = { idea = COL_inversion  days = 365 }
+			493 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = COL_pedro_estrada_gonzalez
+		}
+	}
+	focus = {
+		id = COL_ley_de_movilizacion_militar
+		icon = GFX_focus_generic_manpower
+		x = 8
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_MANPOWER FOCUS_FILTER_HISTORICAL
+		}
+		prerequisite = { focus = COL_la_revolucion_en_marcha  }
+		ai_will_do = {
+			base = 9
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_ley_de_movilizacion_militar|"
+			if = {
+				limit = {
+					has_idea = COL_heridas
+				}
+				swap_ideas = {
+					remove_idea = COL_heridas
+					add_idea = COL_heridas_2
+				}
+			}
+			if = {
+				limit = {
+					has_idea = volunteer_only
+				}
+				add_ideas = limited_conscription
+			}
+			else_if = {
+				limit = {
+					has_idea = limited_conscription
+				}
+				add_ideas = extensive_conscription
+			}
+			unlock_decision_category_tooltip = south_american_armament
+		}
+	}
+	focus = {
+		id = COL_continuar_la_reforma_agraria
+		icon = GFX_goal_generic_forceful_treaty
+		x = 14
+		y = 1
+		cost = 8
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_ECONOMIC_GROWTH
+			FOCUS_FILTER_HISTORICAL
+		}
+		prerequisite = { focus = COL_la_revolucion_en_marcha  }
+		mutually_exclusive = { focus = COL_mantener_los_privilegios_patronales  }
+		ai_will_do = {
+			base = 9
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_continuar_la_reforma_agraria|"
+			add_stability = 0.05
+			add_political_power = 200
+			COL_economia_level_up = yes
+			custom_effect_tooltip = reforma_tt
+			add_timed_idea = {
+				idea = ARG_rebelling_oligarchs
+				days = 225
+			}
+		}
+	}
+	focus = {
+		id = COL_mantener_los_privilegios_patronales
+		icon = GFX_focus_generic_military_academy
+		x = 16
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_ECONOMIC_GROWTH
+		}
+		ai_will_do = {
+			base = 9
+		}
+		available = {
+			NOT = {
+				has_completed_focus = COL_arremeter_contra_la_oligarquia
+			}
+		}
+		prerequisite = { focus = COL_la_revolucion_en_marcha  }
+		mutually_exclusive = { focus = COL_continuar_la_reforma_agraria  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_mantener_los_privilegios_patronales|"
+			add_ideas = COL_privilegios
+			COL_economia_level_up = yes
+			custom_effect_tooltip = privilegios_tt
+			random_list = {
+				50 = {
+					add_stability = -0.03
+				}
+				35 = {
+					add_stability = -0.05
+				}
+				15 = {
+					add_stability = -0.07
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_la_mision_de_rojas_pinilla
+		icon = GFX_focus_generic_military_mission
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_ejercito_nacional
+		icon = GFX_col_focus_ejercito
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_produccion_aeronautica
+		icon = GFX_goal_generic_air_production
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_indumil
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_fabricas_nacionales
+		icon = GFX_focus_generic_industry_2
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_topografia_militar
+		icon = GFX_col_focus_escuela
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_propiedad_social
+		icon = GFX_col_focus_propiedad_social
+		x = 14
+		y = 2
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL
+		}
+		prerequisite = { focus = COL_continuar_la_reforma_agraria  }
+		ai_will_do = {
+			base = 9
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_propiedad_social|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_cooperar_con_los_terratenientes
+		icon = GFX_goal_tripartite_pact
+		x = 16
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = { focus = COL_mantener_los_privilegios_patronales  }
+		ai_will_do = {
+			base = 9
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_cooperar_con_los_terratenientes|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+	focus = {
+		id = COL_emplear_el_petroleo
+		icon = GFX_goal_generic_oil_refinery
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_aprovechar_la_geografia
+		icon = GFX_goal_generic_territory_or_war
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_escuela_superior_de_guerra
+		icon = GFX_col_focus_escuela_superior
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_la_reforma_constitucional
+		icon = GFX_focus_generic_treaty
+		x = 30
+		y = 0
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_RELIGIOUS_INTERFERENCE
+			FOCUS_FILTER_HISTORICAL
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = COL_expulsar_a_los_politicos
+						has_completed_focus = COL_oponerse_al_cambio
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					has_completed_focus = COL_la_revolucion_en_marcha
+				}
+			}
+		}
+		mutually_exclusive = { focus = COL_oponerse_al_cambio }
+		mutually_exclusive = { focus = COL_expulsar_a_los_politicos }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_la_reforma_constitucional|"
+			custom_effect_tooltip = COL_la_reforma_constitucional_tt
+			add_political_power = 100
+			custom_effect_tooltip = col_cat_set_imparcial_tt
+			custom_effect_tooltip = col_athe_set_influyente_tt
+			hidden_effect = {
+				set_variable = { COL_cat_status = 0 }
+				set_variable = { COL_athe_status = 1 }
+				COL_oposicion_speed_update = yes
+				COL_injerencia_ideas_update = yes
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = COL_oponerse_al_cambio
+		icon = GFX_focus_renounce_the_treaty_of_trianon
+		x = 70
+		y = 0
+		cost = 4
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		available = {
+			NOT = {
+				has_country_flag = azul_civil_war
+			}
+		}
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = COL_la_reforma_constitucional
+						has_completed_focus = COL_expulsar_a_los_politicos
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					has_completed_focus = COL_la_revolucion_en_marcha
+				}
+			}
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		mutually_exclusive = { focus = COL_la_reforma_constitucional }
+		mutually_exclusive = { focus = COL_expulsar_a_los_politicos }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_oponerse_al_cambio|"
+			custom_effect_tooltip = COL_oponerse_al_cambio_tt
+			custom_effect_tooltip = COL_oponerse_al_cambio_2_tt
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			COL_influencia_conservadora_low_increase_effect = yes
+			set_country_flag = COL_opuso_el_cambio
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = COL_expulsar_a_los_politicos
+		icon = GFX_col_focus_expulsar
+		x = 50
+		y = 0
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		available = {
+			NOT = {
+				has_country_flag = mil_civil_war
+			}
+		}
+		offset = {
+			x = -22
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_country_flag = COL_expulso_politicos
+			}
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = COL_la_reforma_constitucional
+						has_completed_focus = COL_oponerse_al_cambio
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				NOT = {
+					has_completed_focus = COL_la_revolucion_en_marcha
+				}
+			}
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		mutually_exclusive = { focus = COL_la_reforma_constitucional }
+		mutually_exclusive = { focus = COL_oponerse_al_cambio }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_expulsar_a_los_politicos|"
+			custom_effect_tooltip = COL_expulsar_a_los_politicos_tt
+			custom_effect_tooltip = expulsar_tt
+			set_country_flag = COL_expulso_politicos
+			set_party_name = {
+				ideology = neutrality
+				name = "AMR"
+				long_name = "Alianza Ministerial Republicana"
+			}
+			custom_effect_tooltip = COL_expulsar_a_los_politicos_2_tt
+			create_country_leader = {
+				name = "Alfredo Vásquez Cobo"
+				desc = "POLITICS_ALFREDO_COBO_DESC"
+				picture = "Portrait_Alfredo_Cobo.dds"
+				expire = "1965.1.1"
+				ideology=military_junta
+				traits = {
+					COL_heroe_colombo_peruano
+				}
+			}
+			hidden_effect = {
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				set_party_name = {
+					ideology = fascism
+					long_name = COL_neutrality_party
+					name = COL_neutrality_party_long
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.15
+				}
+				create_country_leader = {
+					name = "Laureano Gómez"
+					desc = "POLITICS_LAUREANO_GOMEZ_DESC"
+					picture = "gfx/leaders/COL/Portrait_Laureano_Gomez.dds"
+					expire = "1965.1.1"
+					ideology = fascism_ideology
+					traits = {
+					}
+				}
+				clr_country_flag = rojo_a_cargo
+				set_country_flag = mil_a_cargo
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = COL_bienestar_general
+		icon = GFX_goal_generic_national_unity
+		x = 30
+		y = 1
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_HISTORICAL
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_la_reforma_constitucional  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_bienestar_general|"
+			add_stability = 0.05
+			unlock_decision_category_tooltip = gestionar_bipartidismo_col
+			custom_effect_tooltip = COL_bienestar_general_tt
+		}
+	}
+	focus = {
+		id = COL_la_republica_liberal
+		icon = GFX_col_focus_nueva_col
+		x = 23
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_HISTORICAL
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 100
+				any_country = {
+					has_government = democratic
+					is_faction_leader = yes
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+		prerequisite = { focus = COL_bienestar_general  }
+		mutually_exclusive = { focus = COL_apoyar_la_unir }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_la_republica_liberal|"
+			add_stability = 0.05
+			if = {
+				limit = {
+					amount_taken_ideas = {
+						amount < 3
+						slots = {
+							political_advisor
+						}
+					}
+				}
+				add_ideas = COL_luis_cano_villegas
+			}
+			else = {
+				custom_effect_tooltip = available_political_advisor
+				show_ideas_tooltip = COL_luis_cano_villegas
+			}
+		}
+	}
+	focus = {
+		id = COL_subsumir_la_disidencia
+		icon = GFX_PRU_bring_the_commies
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_apoyar_la_unir
+		icon = GFX_col_focus_apoyar_la_unir
+		x = 37
+		y = 2
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		prerequisite = { focus = COL_bienestar_general  }
+		mutually_exclusive = { focus = COL_la_republica_liberal }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_apoyar_la_unir|"
+			add_popularity = {
+				ideology = communism
+				popularity = 0.1
+			}
+			country_event = { id = colombia.39 hours = 6 }
+		}
+	}
+	focus = {
+		id = COL_mantener_el_proteccionismo
+		icon = GFX_focus_generic_self_management
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_nacionalizacion_del_credito
+		icon = GFX_goal_generic_consumer_goods
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_unificar_la_poblacion
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 35
+		y = 3
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				add = 40
+				has_country_flag = oposicion_politica_activa_flag
+			}
+		}
+		bypass = {
+			has_country_flag = azul_civil_war
+		}
+		prerequisite = { focus = COL_apoyar_la_unir  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_unificar_la_poblacion|"
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				unlock_decision_tooltip = { decision = col_reducir_conservador show_effect_tooltip = yes }
+			}
+		}
+	}
+	focus = {
+		id = COL_el_legado_de_santander
+		icon = GFX_col_focus_santander
+		x = 39
+		y = 3
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				add = 40
+				has_country_flag = oposicion_politica_activa_flag
+			}
+		}
+		prerequisite = { focus = COL_apoyar_la_unir  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_el_legado_de_santander|"
+			add_manpower = 22500
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				unlock_decision_tooltip = { decision = col_reducir_militar show_effect_tooltip = yes }
+			}
+		}
+	}
+	focus = {
+		id = COL_la_voluntad_del_pueblo
+		icon = GFX_PRU_left_and_right_united
+		x = 35
+		y = 5
+		cost = 3
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		bypass = {
+			has_country_flag = azul_civil_war
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				add = 40
+				communism > 0.15
+				has_country_flag = oposicion_politica_activa_flag
+			}
+		}
+		available = {
+			communism > 0.15
+		}
+		prerequisite = { focus = COL_unificar_la_poblacion  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_la_voluntad_del_pueblo|"
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				unlock_decision_tooltip = { decision = col_alinear_azul }
+			}
+		}
+	}
+	focus = {
+		id = COL_el_ejercito_popular
+		icon = GFX_focus_YUG_pan_slavic_congress
+		x = 39
+		y = 5
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_MANPOWER
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				add = 40
+				communism > 0.20
+				has_country_flag = oposicion_politica_activa_flag
+			}
+		}
+		available = {
+			communism > 0.20
+		}
+		prerequisite = { focus = COL_el_legado_de_santander  }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_el_ejercito_popular|"
+			add_ideas = COL_ejercito_popular
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				unlock_decision_tooltip = { decision = col_alinear_mil }
+			}
+			if = {
+				limit = {
+					has_idea = COL_politicised_army
+				}
+				remove_ideas = COL_politicised_army
+			}
+		}
+	}
+	focus = {
+		id = COL_tribuno_del_pueblo
+		icon = GFX_col_focus_tribuno_del_pueblo
+		x = 37
+		y = 6
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+		}
+		available = {
+			communism > 0.30
+		}
+		ai_will_do = {
+			base = 60
+			modifier = {
+				add = 40
+				communism > 0.30
+			}
+		}
+		prerequisite = { focus = COL_la_voluntad_del_pueblo }
+		prerequisite = { focus = COL_el_ejercito_popular }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_tribuno_del_pueblo|"
+			add_popularity = {
+				ideology = communism
+				popularity = 0.25
+			}
+			country_event = { id = colombia.42 hours = 6 }
+		}
+	}
+	focus = {
+		id = COL_iniciar_las_reformas
+		icon = GFX_focus_generic_soviet_politics
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_arremeter_contra_la_oligarquia
+		icon = GFX_col_focus_oligarquia
+		x = 37
+		y = 7
+		cost = 6
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_STABILITY
+		}
+		available = {
+		}
+		prerequisite = { focus = COL_tribuno_del_pueblo }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_arremeter_contra_la_oligarquia|"
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_ideas = COL_guerra_a_la_oligarquia
+		}
+	}
+	focus = {
+		id = COL_pueblo_a_la_carga
+		icon = GFX_col_focus_a_la_carga
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_impuesto_al_patrimonio_eclesiastico
+		icon = GFX_focus_mex_triumph_over_the_cristeros
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_las_ligas_campesinas
+		icon = GFX_focus_prc_agrarian_socialism
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_tierra_de_colon
+		icon = GFX_col_focus_tierra
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_reestructurar_la_cupula_militar
+		icon = GFX_focus_generic_military_mission
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_ley_de_nacionalizacion_aerea
+		icon = GFX_goal_generic_air_fighter
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_estado_social_de_derecho
+		icon = GFX_goal_support_democracy
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_el_buen_vecino
+		icon = GFX_focus_generic_befriend_usa
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_concesiones_de_petroleo
+		icon = GFX_focus_nationalize_oil
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_priorizar_europa
+		icon = GFX_focus_usa_focus_on_europe
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_democracia_triunfante
+		icon = GFX_focus_freedom
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_asegurar_la_poblacion
+		icon = GFX_BOL_side_with_the_people
+		x = 69
+		y = 1
+		cost = 5
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = { focus = COL_oponerse_al_cambio }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_asegurar_la_poblacion|"
+			COL_influencia_conservadora_low_increase_effect = yes
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.10
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.10
+			}
+		}
+	}
+	focus = {
+		id = COL_respaldo_clerigal
+		icon = GFX_focus_por_concordat
+		x = 71
+		y = 1
+		cost = 5
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		prerequisite = { focus = COL_oponerse_al_cambio }
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_RELIGIOUS_INTERFERENCE
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_respaldo_clerigal|"
+			add_stability = 0.05
+			COL_influencia_conservadora_low_increase_effect = yes
+			add_ideas = COL_cooperacion_eclesiastica
+			custom_effect_tooltip = col_cat_set_dominante_tt
+			custom_effect_tooltip = col_athe_set_imparcial_tt
+			hidden_effect = {
+				set_variable = { COL_cat_status = 2 }
+				set_variable = { COL_athe_status = 0 }
+				COL_oposicion_speed_update = yes
+				COL_injerencia_ideas_update = yes
+			}
+		}
+	}
+	focus = {
+		id = COL_derrocar_a_los_liberales
+		icon = GFX_col_focus_derrocar
+		x = 70
+		y = 2
+		cost = 7.2
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 4
+				check_variable = { COL_influencia_conservadora > 60 }
+			}
+			modifier = {
+				add = 4
+				check_variable = { COL_influencia_conservadora > 80 }
+			}
+			modifier = {
+				add = 4
+				check_variable = { COL_influencia_conservadora > 90 }
+			}
+		}
+		prerequisite = { focus = COL_asegurar_la_poblacion }
+		prerequisite = { focus = COL_respaldo_clerigal }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_derrocar_a_los_liberales|"
+			custom_effect_tooltip = COL_derrocar_a_los_liberales_tt
+			hidden_effect = {
+				random_list = {
+					50 = {
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 30 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 40 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 50 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 60 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 70 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 80 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 90 }
+						}
+						modifier = {
+							add = 5
+							check_variable = { COL_influencia_conservadora > 95 }
+						}
+						country_event = { id = colombia.41 }
+					}
+					50 = {
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 30 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 40 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 50 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 60 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 70 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 80 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 90 }
+						}
+						modifier = {
+							add = -5
+							check_variable = { COL_influencia_conservadora > 95 }
+						}
+						country_event = { id = colombia.43 }
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_alzatismo
+		icon = GFX_col_focus_alzatismo
+		x = 64
+		y = 3
+		cost = 5
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		mutually_exclusive = { focus = COL_laureanismo }
+		prerequisite = { focus = COL_derrocar_a_los_liberales }
+		available = {
+			has_country_flag = azul_coup
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_alzatismo|"
+			add_political_power = 35
+			add_ideas = COL_derecha_dividida_3
+			custom_effect_tooltip = COL_alzatismo_focus_tt
+			hidden_effect = {
+				set_country_flag = derecha_dividida_flag
+				306 = {
+					set_state_flag = laureanist_state_flag
+					add_dynamic_modifier = { modifier = COL_laureanist_agitation }
+				}
+				486 = {
+					set_state_flag = laureanist_state_flag
+					add_dynamic_modifier = { modifier = COL_laureanist_agitation }
+				}
+				493 = {
+					set_state_flag = laureanist_state_flag
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_nacionalcatolicismo
+		icon = GFX_focus_spa_no_compromise_on_carlist_ideals
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_la_republica_apostolica
+		icon = GFX_focus_spa_no_compromise_on_carlist_ideals
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_laureanismo
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 76
+		y = 3
+		cost = 3
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		mutually_exclusive = { focus = COL_alzatismo }
+		prerequisite = { focus = COL_derrocar_a_los_liberales }
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		available = {
+			has_country_flag = azul_coup
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_laureanismo|"
+			add_political_power = 50
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+		}
+	}
+	focus = {
+		id = COL_una_nueva_colombia
+		icon = GFX_col_focus_nueva_col
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_alinear_a_los_leopardos
+		icon = GFX_goal_support_fascism
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_autodefensas_privadas
+		icon = GFX_focus_generic_manpower
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_el_enemigo_de_la_civilizacion
+		icon = GFX_focus_ger_great_red_menace
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_apaciguar_a_los_laureanistas
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_revolucion_del_orden
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		x = 76
+		y = 4
+		cost = 10
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		prerequisite = { focus = COL_laureanismo }
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_revolucion_del_orden|"
+			add_political_power = 50
+			add_stability = -0.05
+			add_timed_idea = { idea = COL_revolucion_del_orden  days = 365 }
+			if = {
+				limit = {
+					has_idea = COL_revolucion_en_marcha
+				}
+				effect_tooltip = {
+					remove_ideas = COL_revolucion_en_marcha
+				}
+			}
+			COL_political_violence_level_down = yes
+		}
+	}
+	focus = {
+		id = COL_defender_a_los_oligarcas
+		icon = GFX_col_focus_richs
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_aumentar_el_gasto_militar
+		icon = GFX_ARG_subsidize_industry
+		x = 76
+		y = 5
+		cost = 7
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_ECONOMIC_GROWTH
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_revolucion_del_orden }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_aumentar_el_gasto_militar|"
+			COL_economia_level_up = yes
+		}
+	}
+	focus = {
+		id = COL_aprovechar_la_influencia
+		icon = GFX_BOL_mil_puppet
+		x = 77
+		y = 6
+		cost = 8
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+			FOCUS_FILTER_POLITICAL
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_aumentar_el_gasto_militar }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_aprovechar_la_influencia|"
+			add_political_power = 50
+			if = {
+				limit = {
+					has_idea = COL_politicised_army
+				}
+				swap_ideas = {
+					remove_idea = COL_politicised_army
+					add_idea = COL_ejercito_conservador1
+				}
+			}
+		}
+	}
+	focus = {
+		id = COL_hombre_tempestad
+		icon = GFX_goal_generic_improve_relations
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_corporativismo
+		icon = GFX_col_focus_corpo
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_lealtad_absoluta
+		icon = GFX_focus_CZE_german_puppet
+		x = 77
+		y = 8
+		cost = 10
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_aprovechar_la_influencia }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_lealtad_absoluta|"
+			add_war_support = 0.1
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				custom_effect_tooltip = col_alinear_militar_2_tt
+				set_country_flag = mil_purgado
+			}
+		}
+	}
+	focus = {
+		id = COL_poder_para_el_ejercito
+		icon = GFX_goal_generic_military_deal
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_cuestionar_a_gomez
+		icon = GFX_goal_generic_attack_allies
+		x = 77
+		y = 10
+		cost = 10
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		available = {
+			has_country_flag = gomez_cuestionado
+		}
+		prerequisite = { focus = COL_lealtad_absoluta }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_cuestionar_a_gomez|"
+			effect_tooltip = {
+				activate_mission = col_rebelion_rojas_pinilla
+			}
+		}
+	}
+	focus = {
+		id = COL_fortalecer_a_los_opositores
+		icon = GFX_ARG_gain_back_trust
+		x = 76
+		y = 11
+		cost = 6
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		prerequisite = { focus = COL_cuestionar_a_gomez }
+		available = {
+			has_active_mission = col_rebelion_rojas_pinilla
+		}
+		ai_will_do = { 
+			base = 11
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_fortalecer_a_los_opositores|"
+			add_days_mission_timeout = {
+				mission = col_rebelion_rojas_pinilla
+				days = 25
+			}
+		}
+	}
+	focus = {
+		id = COL_buscar_apoyo_en_el_ejercito
+		icon = GFX_focus_generic_military_mission
+		x = 78
+		y = 11
+		cost = 6
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		available = {
+			has_active_mission = col_rebelion_rojas_pinilla
+		}
+		prerequisite = { focus = COL_cuestionar_a_gomez }
+		ai_will_do = { 
+			base = 11
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_buscar_apoyo_en_el_ejercito|"
+			add_days_mission_timeout = {
+				mission = col_rebelion_rojas_pinilla
+				days = 25
+			}
+		}
+	}
+	focus = {
+		id = COL_el_golpe_de_opinion
+		icon = GFX_focus_r56_goal_generic_uprising
+		x = 77
+		y = 12
+		cost = 8
+		offset = {
+			x = -40
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = COL_oponerse_al_cambio
+			}
+		}
+		available = {
+			has_active_mission = col_rebelion_rojas_pinilla
+		}
+		prerequisite = { focus = COL_fortalecer_a_los_opositores }
+		prerequisite = { focus = COL_buscar_apoyo_en_el_ejercito }
+		ai_will_do = { 
+			base = 11
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_el_golpe_de_opinion|"
+			country_event = { id = colombia.76 hours = 12 }
+		}
+	}
+	focus = {
+		id = COL_mandato_de_unificacion
+		icon = GFX_col_focus_gran_colombia
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_nuestro_por_derecho
+		icon = GFX_col_focus_canal
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_revivir_la_confederacion
+		icon = GFX_BRA_unite_hispanoamerica
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_derogar_la_constitucion
+		icon = GFX_goal_generic_forceful_treaty
+		x = 50
+		y = 1
+		cost = 6
+		offset = {
+			x = -22
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_country_flag = COL_expulso_politicos
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_expulsar_a_los_politicos }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_derogar_la_constitucion|"
+			add_political_power = 75
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				COL_influencia_conservadora_high_decrease_effect = yes
+				COL_influencia_liberal_high_decrease_effect = yes
+				unlock_decision_tooltip = { decision = col_reducir_conservador }
+				unlock_decision_tooltip = { decision = col_alinear_azul }
+			}
+		}
+	}
+	focus = {
+		id = COL_estatismo
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_arrestar_a_gaitan
+		icon = GFX_col_focus_arrestar_gaitan
+		x = 54
+		y = 2
+		cost = 8
+		offset = {
+			x = -22
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_country_flag = COL_expulso_politicos
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		bypass = {
+			has_country_flag = rojo_civil_war
+		}
+		mutually_exclusive = { focus = COL_alianza_con_el_movimiento_obrero }
+		prerequisite = { focus = COL_derogar_la_constitucion }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_arrestar_a_gaitan|"
+			hidden_effect = {
+				set_temp_variable = {
+					var = arrestar_a_gaitan_pp_var
+					value = COL_influencia_liberal
+				}
+				multiply_temp_variable = {
+					var = arrestar_a_gaitan_pp_var
+					value = 3
+				}
+			}
+			custom_effect_tooltip = COL_arrestar_a_gaitan_pp_tt
+			add_political_power = arrestar_a_gaitan_pp_var
+			hidden_effect = {
+				set_temp_variable = {
+					var = arrestar_a_gaitan_stability_var
+					value = COL_influencia_liberal
+				}
+				multiply_temp_variable = {
+					var = arrestar_a_gaitan_stability_var
+					value = -0.005
+				}
+			}
+			custom_effect_tooltip = COL_arrestar_a_gaitan_stability_tt
+			add_stability = arrestar_a_gaitan_stability_var
+			if = {
+				limit = {
+					has_country_flag = oposicion_politica_activa_flag
+				}
+				custom_effect_tooltip = col_alinear_liberal_2_tt
+				set_country_flag = rojo_purgado
+			}
+			if = {
+				limit = {
+					has_idea = COL_oposicion
+				}
+				remove_ideas = COL_oposicion
+			}
+			remove_ideas = COL_gaitan
+		}
+	}
+	focus = {
+		id = COL_alianza_con_el_movimiento_obrero
+		icon = GFX_goal_generic_dangerous_deal
+		x = 46
+		y = 2
+		cost = 5
+		offset = {
+			x = -22
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_country_flag = COL_expulso_politicos
+			}
+		}
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		available = {
+			NOT = {
+				has_country_flag = rojo_civil_war
+			}
+		}
+		mutually_exclusive = { focus = COL_arrestar_a_gaitan }
+		prerequisite = { focus = COL_derogar_la_constitucion }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_alianza_con_el_movimiento_obrero|"
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			unlock_decision_tooltip = col_reducir_liberal
+			unlock_decision_tooltip = col_alinear_rojo
+			custom_effect_tooltip = COL_alianza_con_el_movimiento_obrero_tt
+			hidden_effect = {
+				swap_ideas = {
+					remove_idea = COL_gaitan
+					add_idea = COL_compromiso_obrero
+				}
+				subtract_from_variable = { COL_influencia_liberal_days = COL_35_percent }
+				clamp_variable = {
+					var = COL_influencia_liberal_days
+					min = 0
+					max = 100
+				}
+				COL_oposicion_speed_update = yes
+			}
+		}
+	}
+	focus = {
+		id = COL_la_patria_por_encima_de_los_partidos
+		icon = GFX_col_focus_patria
+		x = 50
+		y = 3
+		cost = 6
+		offset = {
+			x = -22
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_country_flag = COL_expulso_politicos
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_BIPARTISANSHIP
+		}
+		ai_will_do = {
+			base = 10
+		}
+		prerequisite = { focus = COL_alianza_con_el_movimiento_obrero focus = COL_arrestar_a_gaitan }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|COL_la_patria_por_encima_de_los_partidos|"
+			add_stability = 0.05
+			add_political_power = 75
+			unlock_decision_category_tooltip = gestionar_bipartidismo_col
+			custom_effect_tooltip = COL_bienestar_general_tt
+		}
+	}
+	focus = {
+		id = COL_el_gabinete_militar
+		icon = GFX_BOL_side_with_the_military
+		x = 18
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_obtener_financiacion_de_la_iglesia
+		icon = GFX_focus_por_concordat
+		x = 20
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_fundar_la_guardia_civil
+		icon = GFX_focus_secret_rearmament
+		x = 22
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_estado_mayor_conjunto
+		icon = GFX_col_focus_junta
+		x = 24
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_reestablecer_el_orden_en_peru
+		icon = GFX_PRU_ejercito_de_peru
+		x = 26
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_sociedad_marcial
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 28
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_ocupar_el_itsmo
+		icon = GFX_col_focus_ocupar_pan
+		x = 30
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_cumplir_el_sueno
+		icon = GFX_col_focus_canal
+		x = 32
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_redimir_la_union
+		icon = GFX_col_focus_union
+		x = 34
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_el_incidente_de_japura
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = 36
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = COL_continuar_el_avance
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 38
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

@@ -1,0 +1,78 @@
+scripted_gui = {
+	iron_dawn_sov_map_gui = {
+		context_type = player_context
+		window_name = "iron_dawn_sov_map_window"
+		ai_enabled = { always = no }
+		dirty = iron_dawn_sov_map_dirty
+		visible = {
+			original_tag = SOV
+			has_country_flag = iron_dawn_sov_map_open
+		}
+		triggers = {
+			iron_dawn_sov_hl_TMS_visible = { check_variable = { iron_dawn_sov_sel = 1 } }
+			iron_dawn_sov_hl_UZB_visible = { check_variable = { iron_dawn_sov_sel = 2 } }
+			iron_dawn_sov_hl_TAJ_visible = { check_variable = { iron_dawn_sov_sel = 3 } }
+			iron_dawn_sov_hl_KYR_visible = { check_variable = { iron_dawn_sov_sel = 4 } }
+			iron_dawn_sov_hl_KAZ_visible = { check_variable = { iron_dawn_sov_sel = 5 } }
+			iron_dawn_sov_hl_YAK_visible = { check_variable = { iron_dawn_sov_sel = 6 } }
+			iron_dawn_sov_hl_EVE_visible = { check_variable = { iron_dawn_sov_sel = 7 } }
+			iron_dawn_sov_hl_FER_visible = { check_variable = { iron_dawn_sov_sel = 8 } }
+			iron_dawn_sov_hl_ALT_visible = { check_variable = { iron_dawn_sov_sel = 9 } }
+			iron_dawn_sov_hl_BYA_visible = { check_variable = { iron_dawn_sov_sel = 10 } }
+			iron_dawn_sov_hl_KHA_visible = { check_variable = { iron_dawn_sov_sel = 11 } }
+			iron_dawn_sov_hl_TAY_visible = { check_variable = { iron_dawn_sov_sel = 12 } }
+			iron_dawn_sov_hl_YAM_visible = { check_variable = { iron_dawn_sov_sel = 13 } }
+			iron_dawn_sov_hl_OVO_visible = { check_variable = { iron_dawn_sov_sel = 14 } }
+			iron_dawn_sov_hold_click_enabled = {
+				has_political_power > 149
+				check_variable = { iron_dawn_sov_hold_ok = 1 }
+				NOT = { has_country_flag = iron_dawn_sov_hold_cd }
+			}
+		}
+		effects = {
+			iron_dawn_sov_hold_click = {
+				# the same conditions as the button; a queued or repeated click finds them false and does nothing
+				if = {
+					limit = {
+						has_political_power > 149
+						check_variable = { iron_dawn_sov_hold_ok = 1 }
+						NOT = { has_country_flag = iron_dawn_sov_hold_cd }
+					}
+					add_political_power = -150
+					set_country_flag = { flag = iron_dawn_sov_hold_cd days = 45 }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 1 } } set_country_flag = { flag = iron_dawn_hold_TMS days = 60 } add_to_variable = { iron_dawn_unrest_TMS = -35 } clamp_variable = { var = iron_dawn_unrest_TMS min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 2 } } set_country_flag = { flag = iron_dawn_hold_UZB days = 60 } add_to_variable = { iron_dawn_unrest_UZB = -35 } clamp_variable = { var = iron_dawn_unrest_UZB min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 3 } } set_country_flag = { flag = iron_dawn_hold_TAJ days = 60 } add_to_variable = { iron_dawn_unrest_TAJ = -35 } clamp_variable = { var = iron_dawn_unrest_TAJ min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 4 } } set_country_flag = { flag = iron_dawn_hold_KYR days = 60 } add_to_variable = { iron_dawn_unrest_KYR = -35 } clamp_variable = { var = iron_dawn_unrest_KYR min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 5 } } set_country_flag = { flag = iron_dawn_hold_KAZ days = 60 } add_to_variable = { iron_dawn_unrest_KAZ = -35 } clamp_variable = { var = iron_dawn_unrest_KAZ min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 6 } } set_country_flag = { flag = iron_dawn_hold_YAK days = 60 } add_to_variable = { iron_dawn_unrest_YAK = -35 } clamp_variable = { var = iron_dawn_unrest_YAK min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 7 } } set_country_flag = { flag = iron_dawn_hold_EVE days = 60 } add_to_variable = { iron_dawn_unrest_EVE = -35 } clamp_variable = { var = iron_dawn_unrest_EVE min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 8 } } set_country_flag = { flag = iron_dawn_hold_FER days = 60 } add_to_variable = { iron_dawn_unrest_FER = -35 } clamp_variable = { var = iron_dawn_unrest_FER min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 9 } } set_country_flag = { flag = iron_dawn_hold_ALT days = 60 } add_to_variable = { iron_dawn_unrest_ALT = -35 } clamp_variable = { var = iron_dawn_unrest_ALT min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 10 } } set_country_flag = { flag = iron_dawn_hold_BYA days = 60 } add_to_variable = { iron_dawn_unrest_BYA = -35 } clamp_variable = { var = iron_dawn_unrest_BYA min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 11 } } set_country_flag = { flag = iron_dawn_hold_KHA days = 60 } add_to_variable = { iron_dawn_unrest_KHA = -35 } clamp_variable = { var = iron_dawn_unrest_KHA min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 12 } } set_country_flag = { flag = iron_dawn_hold_TAY days = 60 } add_to_variable = { iron_dawn_unrest_TAY = -35 } clamp_variable = { var = iron_dawn_unrest_TAY min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 13 } } set_country_flag = { flag = iron_dawn_hold_YAM days = 60 } add_to_variable = { iron_dawn_unrest_YAM = -35 } clamp_variable = { var = iron_dawn_unrest_YAM min = 0 max = 100 } }
+					if = { limit = { check_variable = { iron_dawn_sov_sel = 14 } } set_country_flag = { flag = iron_dawn_hold_OVO days = 60 } add_to_variable = { iron_dawn_unrest_OVO = -35 } clamp_variable = { var = iron_dawn_unrest_OVO min = 0 max = 100 } }
+					set_variable = { iron_dawn_sov_hold_ok = 0 }
+					iron_dawn_sov_pct_refresh = yes
+				}
+			}
+			iron_dawn_sov_close_click = { clr_country_flag = iron_dawn_sov_map_open }
+			iron_dawn_sov_mk_TMS_click = { set_variable = { iron_dawn_sov_sel = 1 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_UZB_click = { set_variable = { iron_dawn_sov_sel = 2 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_TAJ_click = { set_variable = { iron_dawn_sov_sel = 3 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_KYR_click = { set_variable = { iron_dawn_sov_sel = 4 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_KAZ_click = { set_variable = { iron_dawn_sov_sel = 5 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_YAK_click = { set_variable = { iron_dawn_sov_sel = 6 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_EVE_click = { set_variable = { iron_dawn_sov_sel = 7 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_FER_click = { set_variable = { iron_dawn_sov_sel = 8 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_ALT_click = { set_variable = { iron_dawn_sov_sel = 9 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_BYA_click = { set_variable = { iron_dawn_sov_sel = 10 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_KHA_click = { set_variable = { iron_dawn_sov_sel = 11 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_TAY_click = { set_variable = { iron_dawn_sov_sel = 12 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_YAM_click = { set_variable = { iron_dawn_sov_sel = 13 } iron_dawn_sov_pct_refresh = yes }
+			iron_dawn_sov_mk_OVO_click = { set_variable = { iron_dawn_sov_sel = 14 } iron_dawn_sov_pct_refresh = yes }
+		}
+	}
+}

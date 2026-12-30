@@ -1,0 +1,108 @@
+TUR_greek_union_category = {
+
+	TUR_purchase_dodecanese = {
+
+		icon = generic_form_nation
+
+		state_target = yes
+		targets = { 164 }
+		target_trigger = {
+			FROM = { is_owned_by = ITA }
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		cost = 75
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			ITA = { exists = yes }
+			164 = { is_owned_by = ITA }
+			49 = {
+				non_damaged_building_level = {
+					building = industrial_complex
+					level > 0
+				}
+			}
+		}
+
+		visible = {
+			original_tag = TUR
+			has_country_flag = reborn_removed_focus
+			ITA = { exists = yes }
+			164 = { is_owned_by = ITA }
+			NOT = { has_country_flag = TUR_dodecanese_purchase_sent }
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_purchase_dodecanese|[From.GetName]"
+			ITA = {
+				country_event = { id = TUR_purchase.2 days = 1 }
+			}
+			hidden_effect = {
+				set_country_flag = TUR_dodecanese_purchase_sent
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	TUR_purchase_cyprus = {
+
+		icon = generic_form_nation
+
+		state_target = yes
+		targets = { 183 }
+		target_trigger = {
+			FROM = { is_owned_by = ENG }
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		cost = 100
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			ENG = { exists = yes }
+			183 = { is_owned_by = ENG }
+			1142 = { is_owned_by = ENG }
+			49 = {
+				non_damaged_building_level = {
+					building = industrial_complex
+					level > 2
+				}
+			}
+		}
+
+		visible = {
+			original_tag = TUR
+			has_country_flag = reborn_removed_focus
+			ENG = { exists = yes }
+			183 = { is_owned_by = ENG }
+			1142 = { is_owned_by = ENG }
+			NOT = { has_country_flag = TUR_cyprus_purchase_sent }
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_purchase_cyprus|[From.GetName]"
+			ENG = {
+				country_event = { id = TUR_purchase.1 days = 1 }
+			}
+			hidden_effect = {
+				set_country_flag = TUR_cyprus_purchase_sent
+			}
+		}
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}

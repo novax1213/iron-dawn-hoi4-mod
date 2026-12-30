@@ -1,0 +1,93 @@
+# Diplomatic eligibility follows the country's permanent heritage.
+iron_dawn_culture_diplomacy_related = {
+	has_country_flag = iron_dawn_culture_heritage_fixed
+	ROOT = { has_country_flag = iron_dawn_culture_heritage_fixed }
+	OR = {
+		check_variable = { iron_dawn_culture_origin = ROOT.iron_dawn_culture_origin }
+		AND = {
+			check_variable = { iron_dawn_culture_family > 0 }
+			check_variable = { iron_dawn_culture_family = ROOT.iron_dawn_culture_family }
+			OR = {
+				check_variable = { iron_dawn_culture_origin = ROOT.iron_dawn_culture_origin }
+				NOR = {
+					check_variable = { iron_dawn_culture_origin = 437 }
+					check_variable = { iron_dawn_culture_origin = 15 }
+					check_variable = { iron_dawn_culture_origin = 29 }
+					check_variable = { iron_dawn_culture_origin = 7 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 437 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 15 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 29 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 7 }
+				}
+			}
+		}
+	}
+}
+
+# Current country is the beneficiary; ROOT is the country taking the decision.
+iron_dawn_culture_diplomacy_can_help = {
+	exists = yes
+	has_capitulated = no
+	has_war = yes
+	NOR = {
+		tag = ROOT
+		has_war_with = ROOT
+	}
+	ROOT = { has_capitulated = no }
+	iron_dawn_culture_diplomacy_related = yes
+}
+
+# Current country is an enemy of the beneficiary (FROM).
+iron_dawn_culture_diplomacy_intervention_enemy = {
+	FROM = { has_defensive_war_with = PREV }
+	NOR = {
+		tag = ROOT
+		has_war_with = ROOT
+		is_ally_with = ROOT
+		has_non_aggression_pact_with = ROOT
+	}
+}
+
+iron_dawn_culture_diplomacy_can_invite = {
+	exists = yes
+	is_in_faction = no
+	is_subject = no
+	has_capitulated = no
+	NOR = {
+		tag = ROOT
+		has_war_with = ROOT
+	}
+	iron_dawn_culture_diplomacy_related = yes
+	ROOT = {
+		is_faction_leader = yes
+		is_subject = no
+		has_capitulated = no
+		NOT = {
+			any_allied_country = {
+				is_in_faction_with = ROOT
+				has_war_with = FROM
+			}
+		}
+	}
+}
+
+# At the response event ROOT is the invitee and FROM is the faction leader.
+iron_dawn_culture_diplomacy_can_accept = {
+	is_in_faction = no
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_war_with = FROM }
+	FROM = {
+		exists = yes
+		is_faction_leader = yes
+		is_subject = no
+		has_capitulated = no
+		iron_dawn_culture_diplomacy_related = yes
+		NOT = {
+			any_allied_country = {
+				is_in_faction_with = FROM
+				has_war_with = ROOT
+			}
+		}
+	}
+}

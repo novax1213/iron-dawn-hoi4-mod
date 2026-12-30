@@ -1,0 +1,19 @@
+add_namespace = reborn_warnews
+
+# Iron Dawn: tells every human player that a country declared war (attacker/target saved in global variables)
+country_event = {
+	id = reborn_warnews.1
+	title = reborn_warnews.1.t
+	desc = reborn_warnews.1.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+	immediate = {
+		hidden_effect = {
+			set_variable = { reborn_dwn_att = global.reborn_dw_att }
+			set_variable = { reborn_dwn_def = global.reborn_dw_def }
+		}
+	}
+	option = {
+		name = reborn_warnews.1.a
+	}
+}

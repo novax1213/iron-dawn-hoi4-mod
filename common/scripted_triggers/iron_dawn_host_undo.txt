@@ -1,0 +1,22 @@
+# THIS = state: it was taken by a host annexation that can still be undone
+id_undo_possible = {
+	has_variable = id_undo_home
+	has_variable = id_undo_v
+	var:id_undo_home = { check_variable = { id_undo_k_v = PREV.id_undo_v } }
+}
+id_undo_marked = {
+	id_ht_has_marks = yes
+	var:ROOT.host_marked_states^0 = { id_undo_possible = yes }
+}
+# THIS = country that annexed someone with the host tool
+id_undo_owner = {
+	has_variable = id_undo_last
+	var:id_undo_last = { id_undo_possible = yes }
+}
+id_undo_any = {
+	OR = {
+		id_undo_possible = yes
+		id_undo_marked = yes
+		owner = { id_undo_owner = yes }
+	}
+}

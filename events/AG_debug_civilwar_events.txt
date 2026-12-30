@@ -1,0 +1,33 @@
+add_namespace = IRON_DAWN_debug_civilwar
+
+country_event = {
+	id = IRON_DAWN_debug_civilwar.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		start_civil_war = {
+			ideology = communism
+			size = 0.5
+			save_global_event_target_as = IRON_DAWN_debug_civilwar_rebel
+		}
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_debug_civilwar.2
+	hidden = yes
+	is_triggered_only = yes
+
+	trigger = {
+		has_event_target = IRON_DAWN_debug_civilwar_rebel
+	}
+
+	immediate = {
+		annex_country = {
+			target = event_target:IRON_DAWN_debug_civilwar_rebel
+			transfer_troops = yes
+		}
+		clear_global_event_target = IRON_DAWN_debug_civilwar_rebel
+	}
+}

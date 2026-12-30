@@ -1,0 +1,13 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = POR }
+				POR = {
+					add_ideas = POR_BP_ghosts_of_the_first_republic
+					country_event = { id = better_portugal.1 days = 1 }
+				}
+			}
+		}
+	}
+}

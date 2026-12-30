@@ -1,0 +1,90 @@
+characters = {
+	IBD_oswald_mosley={
+		name=ENG_oswald_mosley
+		portraits={
+			civilian={
+				large=GFX_reborn_photo_IBD_oswald_mosley
+			}
+			army={
+				small="GFX_idea_ENG_oswald_mosley"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = ENG_oswald_mosley
+			available  = {
+				OR  = {
+					has_government  = neutrality
+					has_government  = fascism
+	    		} 
+			}
+			allowed  = {
+			}
+			traits  = {
+				economic_organizer 
+			}
+			ai_will_do  = {
+				base = 1
+			}
+		}
+		
+		country_leader={
+			ideology=fascism_ideology
+			traits={ economic_reformer yidali_governor_general_trait}
+			expire="1945.1.1.1"
+			id=-1
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				archduke_of_austria_este
+				yidali_governor_general_trait
+			}
+			expire = "1945.1.1.1"
+			id = -1
+		}
+	}
+
+	IBD_giacomo_acerbo = {
+		name = ITA_giacomo_acerbo
+		portraits = {
+			civilian={
+				large=GFX_portrait_ITA_jiakemo_aqieerbo
+			}
+			army = {
+				small = GFX_portrait_ITA_giacomo_acerbo_small
+			}
+		}
+
+		country_leader={
+			ideology=fascism_ideology
+			traits={  yidali_governor_general_trait}
+			expire="1965.1.1.1"
+			id=-1
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				yidali_governor_general_trait
+			}
+			expire = "1965.1.1.1"
+			id = -1
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = ITA_giacomo_acerbo
+			allowed = {
+			}
+			available = {
+			}
+			traits = {
+				war_industrialist 
+			}
+			ai_will_do = {
+				base = 3.000
+			}
+		}
+	}
+
+}

@@ -1,0 +1,15 @@
+# Iron Dawn: keep the Intermarium name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_POL = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_intermarium_formed
+					NOT = { has_cosmetic_tag = POL_INTERMARIUM }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = POL_INTERMARIUM
+			}
+		}
+	}
+}

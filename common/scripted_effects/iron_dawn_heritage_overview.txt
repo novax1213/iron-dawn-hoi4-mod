@@ -1,0 +1,118 @@
+# State scope. Read the target in points once per daily tick.
+# Convert to modifier units and undo the previous signed contribution
+# before calculating the next one. Never compound the reduction.
+id_heritage_recalculate_target = {
+    set_temp_variable = { id_heritage_next = resistance_target }
+    divide_temp_variable = { id_heritage_next = 100 }
+    if = {
+        limit = {
+            has_variable = id_heritage_target_delta
+            check_variable = { id_heritage_next > 0 }
+        }
+        subtract_from_temp_variable = { id_heritage_next = id_heritage_target_delta }
+    }
+    multiply_temp_variable = { id_heritage_next = -0.5 }
+    set_variable = { id_heritage_target_delta = id_heritage_next }
+}
+
+iron_dawn_heritage_sync_occupation = {
+    if = {
+        limit = { iron_dawn_heritage_occupation_eligible = yes }
+        if = {
+            limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_heritage_occupation } } }
+            clear_variable = id_heritage_target_delta
+            id_heritage_recalculate_target = yes
+            add_dynamic_modifier = { modifier = iron_dawn_heritage_occupation }
+        }
+        else = {
+            id_heritage_recalculate_target = yes
+        }
+        force_update_dynamic_modifier = yes
+    }
+    else_if = {
+        limit = { has_dynamic_modifier = { modifier = iron_dawn_heritage_occupation } }
+        remove_dynamic_modifier = { modifier = iron_dawn_heritage_occupation }
+        clear_variable = id_heritage_target_delta
+    }
+}
+
+# Country scope. Share the same occupation checks at startup and on daily ticks.
+id_hd_sync_controlled_states = {
+    every_controlled_state = {
+        limit = {
+            OR = {
+                NOT = { is_core_of = CONTROLLER }
+                has_dynamic_modifier = { modifier = iron_dawn_heritage_occupation }
+            }
+        }
+        iron_dawn_heritage_sync_occupation = yes
+    }
+}
+
+# External states in the upper list, eligible occupations in the lower list.
+iron_dawn_heritage_refresh_overview = {
+    clear_array = iron_dawn_heritage_country_rows
+    clear_array = id_heritage_external_states
+    clear_array = iron_dawn_heritage_state_rows
+    id_hd_prepare_country = yes
+    if = {
+        limit = { check_variable = { id_hd_country > 0 } }
+        # One representative state supplies the owner and flag for each foreign country.
+        every_country = {
+            set_temp_variable = { id_hd_listed_owner = 0 }
+            every_owned_state = {
+                limit = {
+                    NOT = { is_controlled_by = ROOT }
+                    NOT = { is_core_of = ROOT }
+                    id_heritage_local_match = yes
+                }
+                if = {
+                    limit = { check_variable = { id_hd_listed_owner = 0 } }
+                    ROOT = { add_to_array = { id_heritage_external_states = PREV } }
+                    set_temp_variable = { id_hd_listed_owner = 1 }
+                }
+            }
+        }
+    }
+    # Group matched occupied states by legal owner. Each representative state
+    # is controlled by this viewer, so other players cannot overwrite its totals.
+    if = {
+        limit = { check_variable = { id_hd_country > 0 } }
+        every_country = {
+            limit = {
+                any_owned_state = {
+                    is_controlled_by = ROOT
+                    iron_dawn_heritage_occupation_eligible = yes
+                }
+            }
+            set_temp_variable = { id_hd_occ_count = 0 }
+            set_temp_variable = { id_hd_occ_sum_resistance = 0 }
+            set_temp_variable = { id_hd_occ_sum_target = 0 }
+            set_temp_variable = { id_hd_occ_sum_compliance = 0 }
+            every_owned_state = {
+                limit = {
+                    is_controlled_by = ROOT
+                    iron_dawn_heritage_occupation_eligible = yes
+                }
+                if = {
+                    limit = { check_variable = { id_hd_occ_count = 0 } }
+                    set_temp_variable = { id_hd_occ_anchor = THIS }
+                    ROOT = { add_to_array = { iron_dawn_heritage_state_rows = PREV } }
+                }
+                add_to_temp_variable = { id_hd_occ_count = 1 }
+                add_to_temp_variable = { id_hd_occ_sum_resistance = resistance }
+                add_to_temp_variable = { id_hd_occ_sum_target = resistance_target }
+                add_to_temp_variable = { id_hd_occ_sum_compliance = compliance }
+            }
+            divide_temp_variable = { id_hd_occ_sum_resistance = id_hd_occ_count }
+            divide_temp_variable = { id_hd_occ_sum_target = id_hd_occ_count }
+            divide_temp_variable = { id_hd_occ_sum_compliance = id_hd_occ_count }
+            var:id_hd_occ_anchor = {
+                set_variable = { id_hd_avg_resistance = id_hd_occ_sum_resistance }
+                set_variable = { id_hd_avg_target = id_hd_occ_sum_target }
+                set_variable = { id_hd_avg_compliance = id_hd_occ_sum_compliance }
+            }
+        }
+    }
+    add_to_variable = { iron_dawn_heritage_overview_dirty = 1 }
+}

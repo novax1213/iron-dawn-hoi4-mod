@@ -1,0 +1,78 @@
+ideas = {
+	country = {
+
+		idea_SIA_wing_promotion_disruption = {
+			picture = generic_disjointed_gov
+			allowed_civil_war = {
+				always = yes
+			}
+
+			allowed = {
+				original_tag = SIA
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+				production_speed_arms_factory_factor = -0.15
+				production_speed_industrial_complex_factor = -0.15
+				production_factory_efficiency_gain_factor = -2
+			}
+		}
+
+		idea_SIA_military_wing_unrest = {
+			picture = SIA_military_rebellious
+			allowed_civil_war = {
+				always = yes
+			}
+
+			allowed = {
+				original_tag = SIA
+			}
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.2
+				army_defence_factor = -0.2
+				army_org_factor = -0.15
+				conscription_factor = -0.1
+				production_speed_arms_factory_factor = -0.2
+				war_support_factor = -0.1
+			}
+		}
+
+		idea_SIA_civilian_wing_unrest = {
+			picture = SIA_civillian_rebellious
+			allowed_civil_war = {
+				always = yes
+			}
+
+			allowed = {
+				original_tag = SIA
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.2
+				war_support_factor = -0.1
+				production_speed_industrial_complex_factor = -0.2
+				industrial_capacity_factory = -0.15
+				consumer_goods_factor = 0.1
+			}
+		}
+
+		idea_SIA_seized_japanese_funds = {
+			picture = generic_production_bonus
+			allowed_civil_war = {
+				always = yes
+			}
+
+			allowed = {
+				original_tag = SIA
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.10
+			}
+		}
+	}
+}

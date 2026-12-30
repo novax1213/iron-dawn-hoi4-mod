@@ -1,0 +1,15 @@
+version="1.1.0"
+tags={
+	"Iron Dawn"
+	"RP"
+	"Roleplay"
+	"Multiplayer"
+	"Alternative History"
+	"National Focuses"
+	"Gameplay"
+}
+name="Iron Dawn"
+picture="thumbnail.png"
+replace_path="gfx/loadingscreens"
+supported_version="1.20.*"
+remote_file_id="3786008065"

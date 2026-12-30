@@ -1,0 +1,84 @@
+#eo
+optimization_player_to_ai_to_player = {
+	optimization_ai_to_player = {
+
+		icon = GFX_decision_eng_trade_unions_demand
+
+		available = {
+			is_ai = no
+			has_idea = optimization_game_speed_balance
+
+		}
+
+		visible = {
+			
+			is_ai = no
+			has_idea = optimization_game_speed_balance
+		}
+
+		#fire_only_once = no
+
+		modifier = {
+		
+		}
+
+		cost = 0
+		days_remove = 0
+		days_re_enable = 0
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|optimization_ai_to_player|"
+			remove_ideas = optimization_game_speed_balance
+			set_rule = { #DLC
+					can_not_declare_war = no
+				}
+			
+			country_lock_all_division_template = no	
+		}
+
+	}
+	
+	optimization_player_to_ai = {
+
+		icon = GFX_decision_generic_civil_support
+
+		available = {
+			is_ai = no
+		NOT = {
+			has_idea = optimization_game_speed_balance
+			}
+		}
+
+		visible = {
+			
+			is_ai = no
+		NOT = {
+			has_idea = optimization_game_speed_balance
+			}
+		}
+
+		#fire_only_once = no
+
+		modifier = {
+	
+			
+		}
+
+		cost = 0
+		days_remove = 0
+		days_re_enable = 0
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|optimization_player_to_ai|"
+			add_ideas = optimization_game_speed_balance
+			
+			set_rule = { #DLC
+				can_not_declare_war = yes
+			}
+			country_lock_all_division_template = yes				
+			
+		}
+
+	}
+
+
+}
+#eo

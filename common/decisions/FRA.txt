@@ -1,0 +1,6034 @@
+FRA_civil_unrest_category = {
+
+	FRA_communist_civil_war_decision = {
+
+		icon = generic_civil_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			has_capitulated = yes
+		}
+
+		activation = {
+			always = no
+		}
+
+		days_mission_timeout = 180
+
+		priority = 10
+
+		fixed_random_seed = no
+
+		fire_only_once = no
+
+		is_good = no
+		
+		timeout_effect = {
+			set_global_flag = flag_french_communist_civil_war
+			country_event = { id = lar_low_stability_civil_war.1 }
+		}
+	}
+	
+	FRA_fascist_civil_war_decision = {
+
+		icon = generic_civil_support
+
+		allowed = {
+			original_tag = FRA
+		}
+ 
+		available = {
+			has_capitulated = yes
+			OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+		}
+
+		activation = {
+			always = no
+		}
+
+		days_mission_timeout = 180
+
+		priority = 10
+
+		fixed_random_seed = no
+
+		fire_only_once = no
+
+		is_good = no
+		
+		timeout_effect = {
+			set_global_flag = flag_french_fascist_civil_war
+			country_event = { id = lar_low_stability_civil_war.2 }
+		}
+	}
+
+	FRA_stabilize_the_state = {
+
+		icon = GFX_decision_generic_arrest
+
+		available = {
+			if = {
+				limit = {
+					OR = {
+						OR = { has_completed_focus = FRA_ban_the_leagues has_completed_focus = UFRA_ban_the_leagues }
+						OR = { has_completed_focus = FRA_ban_communism has_completed_focus = UFRA_ban_communism }
+					}
+				}
+				has_stability > 0.24
+			}
+			else = {
+				has_stability > 0.34
+			}
+		}
+
+		visible = {
+			OR = {
+				has_active_mission = FRA_communist_civil_war_decision
+				has_active_mission = FRA_fascist_civil_war_decision
+			}
+		}
+
+		cost = 80
+
+		priority = 5
+
+		ai_will_do = {
+			base = 99999
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_stabilize_the_state|"
+			IF = {
+				limit = {
+					has_completed_focus = FRA_form_the_popular_front
+				}
+				remove_mission = FRA_fascist_civil_war_decision
+			}
+			IF = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				remove_mission = FRA_communist_civil_war_decision
+			}
+			clr_country_flag = civil_war_impending
+		}
+
+	}
+
+	FRA_political_concessions = {
+
+		icon = GFX_decision_hol_exchange_intelligence_data
+
+		visible = {
+			OR = {
+				has_active_mission = FRA_communist_civil_war_decision
+				has_active_mission = FRA_fascist_civil_war_decision
+			}
+		}
+
+		cost = FRA_delay_civil_war_cost
+
+		days_remove = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_political_concessions|"
+			IF = {
+				limit = {
+					has_completed_focus = FRA_form_the_popular_front
+				}
+				add_days_mission_timeout = {
+					mission = FRA_fascist_civil_war_decision
+					days = 30
+				}
+			}
+			IF = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				add_days_mission_timeout = {
+					mission = FRA_communist_civil_war_decision
+					days = 30
+				}
+			}
+			add_to_variable = { FRA_delay_civil_war_cost = 20	 }
+		}
+
+	}
+	
+}
+ 
+FRA_vichy_france = {
+
+	FRA_scuttle_the_fleet = {
+
+		icon = generic_ignite_civil_war
+
+		available = {
+			has_government = neutrality
+			NOT = {
+				GER = { divisions_in_state = { state = 851 size > 0 } } #BBA: Replaced state 21 (Provence - Bouches-du-Rhone) by stat 851 (Provence - Var), where Toulon is
+			}
+			has_country_flag = {
+				flag = case_anton
+				days > 2
+			}
+		}
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		visible = {
+			has_government = neutrality
+			has_country_flag = case_anton
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_scuttle_the_fleet|"
+			set_country_flag = scuttled_fleet
+			destroy_ships = {
+				type = ship_hull_light
+				count = all
+			}
+			destroy_ships = {
+				type = ship_hull_cruiser
+				count = all
+			}
+			destroy_ships = {
+				type = ship_hull_heavy
+				count = all
+			}
+			destroy_ships = {
+				type = ship_hull_carrier 
+				count = all
+			}
+			destroy_ships = {
+				type = ship_hull_submarine
+				count = all
+			}
+		}
+	}
+
+	FRA_case_anton_mission = {
+
+		icon = generic_tank
+
+		available = {
+			is_subject = no
+			has_war_with = GER
+		}
+
+		days_mission_timeout = 7
+		fire_only_once = yes
+
+		activation = {
+			original_tag = FRA
+			has_government = neutrality
+			OR = {
+				is_subject_of = GER
+				has_focus_tree = vichy_french_focus
+			}
+			has_country_flag = case_anton
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_case_anton_mission|"
+			custom_effect_tooltip = FRA_case_anton_mission_tt
+		}
+
+		is_good = no
+
+		timeout_effect = {
+			# Remove states that should not go to Germany - then Germany annexes Vichy France
+			hidden_effect = {
+				random_country = {
+					limit = {
+						original_tag = FRA 
+						NOT = { tag = ROOT }
+						has_war_with = GER 
+					}
+					set_variable = { GER.transfer_target = THIS }
+					# transfer states to Free France if controlled by Free france
+					ROOT  = {
+						every_owned_state = {
+							limit = { is_controlled_by = PREV.PREV }
+							transfer_state_to = GER.transfer_target
+						}
+					}
+					# transfer non-core states to Free France if Germany does not have troops in them 
+					ROOT  = {
+						every_owned_state = {
+							limit = { 
+								NOT = { is_core_of = FRA }
+								is_controlled_by_ROOT_or_ally = yes 
+							}
+							set_variable = { GER.state_to_target = THIS}
+							IF = {
+								limit = {
+									GER = {
+										divisions_in_state = {
+											state = GER.state_to_target
+											size < 1
+										}
+										NOT = {
+											any_allied_country = {
+												NOT = { tag = ROOT }
+												divisions_in_state = {
+													state = GER.state_to_target
+													size > 0
+												}
+											}
+										}
+									}
+								}
+								transfer_state_to = GER.transfer_target
+							}
+						}
+					}
+				}
+				GER = { annex_country = { target = ROOT } }
+			}
+
+			transfer_navy = { target = GER }
+			effect_tooltip = {
+				GER = { annex_country = { target = ROOT } }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = scuttled_fleet }
+				}
+				GER = { news_event = { id = wtt_news.23 hours = 6 } }
+			}
+			if = {
+				limit = {
+					has_country_flag = scuttled_fleet
+				}
+				GER = { news_event = { id = wtt_news.24 hours = 6 } }
+			}
+			custom_effect_tooltip = GAME_OVER_TT
+		}
+	}
+	FRA_demand_unification_with_vichy = {
+		available = {
+			country_exists = VIC
+			VIC = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			controls_state = 16 #Paris
+		}
+
+		visible = {
+			NOT = {
+				tag = VIC
+			}
+			country_exists = VIC
+		}
+		ai_will_do = {
+			factor = 100
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_demand_unification_with_vichy|"
+			random_other_country = {
+				limit = {
+					tag = VIC
+				}
+				country_event = lar_france_vichy_reunification.1
+			}
+		}
+	}
+	FRA_failsafe_join_axis = {
+		available = {
+			tag = VIC
+			NOT = {
+				has_war_with = GER
+				is_in_faction_with = GER
+			}
+			date > 1942.6.1
+			FRA = {
+				any_controlled_state = {
+					NOT = { #algeria
+						state = 459
+						state = 460
+						state = 513
+					}
+					is_core_of = FRA
+				}
+			}
+		}
+		visible = {
+			is_ai = yes #if you are not a member of the dev team - avert thy eyes, traveller, for thou hath gazed upon my shame
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		cost = 0
+		fire_only_once = yes
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_failsafe_join_axis|"
+			set_rule = { can_join_factions = yes }
+			GER = { add_to_faction = ROOT }
+		}
+	}
+}
+category_test_decisions = {
+	test_free_france = {
+		allowed = { original_tag = FRA }
+		cost = 0
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|test_free_france|"
+			load_focus_tree = free_french_focus
+		}
+	}
+	test_vichy_france = {
+		allowed = { original_tag = FRA }
+		cost = 0
+		ai_will_do = {
+			factor = 0
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|test_vichy_france|"
+			create_dynamic_country = {
+				original_tag = FRA
+				save_event_target_as = france_vichy
+				every_state = {
+					limit = {
+						is_controlled_by = ROOT
+						OR = {
+							is_on_continent = africa
+							is_core_of = VIN
+							is_core_of = CAM
+							is_core_of = LAO
+							is_core_of = LEB
+							is_core_of = SYR
+						}
+					}
+					event_target:france_vichy = { transfer_state = PREV }
+				}
+				every_state = {
+					limit = {
+						is_controlled_by = ROOT
+						OR = {
+							state = 735
+							state = 21
+							state = 851
+							state = 32
+							state = 20
+							state = 26
+							state = 22
+							state = 31
+							state = 25
+							state = 33
+						}
+					}
+					add_core_of = PREV
+					event_target:france_vichy = { transfer_state = PREV }
+				}
+				every_state = {
+					limit = {
+						is_controlled_by = ROOT
+						is_core_of = ROOT
+						NOT = {
+							is_controlled_by = event_target:france_vichy
+						}
+					}
+					add_core_of = PREV
+				}
+				set_capital = { state = 26 }
+				set_politics = {
+					ruling_party = fascism
+					elections_allowed = no
+				}
+				set_popularities = {
+					democratic = 0
+					neutrality = 20
+					fascism = 80
+					communism = 0
+				}
+				FRA = {
+					FRA_philippe_petain= {
+						set_nationality = event_target:france_vichy	
+					}
+				}
+				FRA_philippe_petain= {
+					add_country_leader_role = {
+						country_leader = {
+							expire = "1965.1.1"
+							ideology = fascism_ideology
+							traits = {
+								FPM_the_lion_of_verdun_1
+							}
+						}
+						promote_leader = yes
+					}
+				}
+				set_cosmetic_tag = FRA_VICHY
+				add_ideas = FRA_occupation_costs_4
+				load_focus_tree = vichy_french_focus
+				FRA = {
+					transfer_units_fraction = {
+						target = event_target:france_vichy
+						size = 0.9
+						stockpile_ratio = 0.7
+						army_ratio = 0.5
+						navy_ratio = 0.85
+						air_ratio = 1.0
+					}
+				}
+				event_target:france_vichy = { set_country_flag = vichy_france id_settle_tunisia = yes }
+				
+				change_tag_from = FRA
+			}
+		}
+	}
+}
+
+FRA_weapons_purchases_category = {
+	FRA_order_weapons_in_USA = {
+		icon = generic_prepare_civil_war
+		available = {
+			
+		}
+		visible = {
+			FPM_USA_can_sell_weapons_trigger = yes
+		}
+		days_remove = 60
+		cost = 50
+		ai_will_do = {
+			factor = 10
+			modifier = {
+				has_equipment = {
+					infantry_equipment < 1
+				}
+				factor = 50
+			}
+			modifier = {
+				has_manpower < 10000 
+				factor = 0 #need to up conscription laws
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_order_weapons_in_USA|"
+			USA = {
+				add_offsite_building = { type = industrial_complex level = 2 }
+			}
+		}
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2500
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_equipment_subsidy = {
+					cic = 500
+					equipment_type = infantry_equipment
+					seller_tags = { USA } 
+				}
+			}
+
+			USA = {
+				add_offsite_building = { type = industrial_complex level = -2 }
+			}
+		}
+	}
+	FRA_order_artillery_in_USA = {
+		icon = ger_military_buildup
+		available = {
+			
+		}
+		visible = {
+			FPM_USA_can_sell_weapons_trigger = yes
+		}
+		days_remove = 60
+		cost = 75
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				has_equipment = {
+					artillery_equipment < 1
+				}
+				factor = 50
+			}
+			modifier = {
+				has_manpower < 10000 
+				factor = 0 #need to up conscription laws
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_order_artillery_in_USA|"
+			USA = {
+				add_offsite_building = { type = industrial_complex level = 3 }
+			}
+		}
+		remove_effect = {
+			add_equipment_to_stockpile = {
+				type = artillery_equipment
+				amount = 75
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_equipment_subsidy = {
+					cic = 250
+					equipment_type = artillery_equipment
+					seller_tags = { USA } 
+				}
+			}
+			USA = {
+				add_offsite_building = { type = industrial_complex level = -3 }
+			}
+		}
+	}
+	FRA_order_tanks_in_USA = {
+		icon = GFX_decision_generic_tank
+		available = {
+			
+		}
+		visible = {
+			OR = {
+				original_tag = FRA
+				has_completed_focus = PHI_aircraft_requisition
+			}
+			FPM_USA_can_sell_weapons_trigger = yes
+		}
+		days_remove = 60
+		cost = 100
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_equipment = {
+					light_tank_chassis < 50
+				}
+				factor = 5
+			}
+			modifier = {
+				has_manpower < 10000 
+				factor = 0 #need to up conscription laws
+			}
+		}
+		modifier = {
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_order_tanks_in_USA|"
+			USA = {
+				add_offsite_building = { type = industrial_complex level = 5 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					USA = { 
+						OR = {
+							has_tech = basic_light_tank 
+							has_tech = basic_light_tank_chassis
+						}
+						NOT = { 
+							OR = {
+								has_tech = basic_medium_tank 
+								has_tech = improved_medium_tank #needed because basic can be bypassed
+								has_tech = basic_medium_tank_chassis
+								has_tech = improved_medium_tank_chassis
+							}
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = light_tank_chassis
+					amount = 50
+				}
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					add_equipment_subsidy = {
+						cic = 500
+						equipment_type = light_tank_chassis
+						seller_tags = { USA } 
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					USA = {
+						OR = {
+							has_tech = basic_medium_tank 
+							has_tech = improved_medium_tank #needed because basic can be bypassed
+							has_tech = basic_medium_tank_chassis
+							has_tech = improved_medium_tank_chassis
+						}
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = medium_tank_chassis
+					amount = 50
+				}
+				if = {
+					limit = {
+						has_dlc = "Arms Against Tyranny"
+					}
+					add_equipment_subsidy = {
+						cic = 500
+						equipment_type = medium_tank_chassis
+						seller_tags = { USA } 
+					}
+				}
+			}
+			USA = {
+				add_offsite_building = { type = industrial_complex level = -5 }
+			}
+		}
+	}
+	FRA_order_fighters_in_USA = {
+		icon = generic_air
+		available = {
+			
+		}
+		visible = {
+			FPM_USA_can_sell_weapons_trigger = yes
+		}
+		days_remove = 60
+		cost = 100
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_equipment = {
+					small_plane_airframe < 1
+				}
+				factor = 5
+			}
+			modifier = {
+				has_manpower < 10000 
+				factor = 0 #need to up conscription laws
+			}
+		}
+		modifier = {
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_order_fighters_in_USA|"
+			USA = {
+				add_offsite_building = { type = industrial_complex level = 5 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					NOT = { has_dlc = "By Blood Alone" }
+				}
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_1
+					amount = 50
+					producer = USA
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_1
+					amount = 50
+					producer = USA
+					variant_name = "P-36A"
+				}	
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_equipment_subsidy = {
+					cic = 500
+					equipment_type = small_plane_airframe
+					seller_tags = { USA } 
+				}
+			}
+			USA = {
+				add_offsite_building = { type = industrial_complex level = -5 }
+			}
+		}
+	}
+	FRA_order_bombers_in_USA = {
+		icon = generic_air
+		available = {
+			
+		}
+		visible = {
+			OR = {
+				original_tag = FRA
+				has_completed_focus = PHI_aircraft_requisition
+			}
+			FPM_USA_can_sell_weapons_trigger = yes
+		}
+		days_remove = 60
+		cost = 100
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_equipment = {
+					medium_plane_airframe < 1
+				}
+				factor = 5
+			}
+			modifier = {
+				has_manpower < 10000 
+				factor = 0 #need to up conscription laws
+			}
+		}
+		modifier = {
+			
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_order_bombers_in_USA|"
+			USA = {
+				add_offsite_building = { type = industrial_complex level = 5 }
+			}
+		}
+		remove_effect = {
+			if = {
+				limit = {
+					NOT = { has_dlc = "By Blood Alone" }
+				}
+				add_equipment_to_stockpile = {
+					type = tac_bomber_equipment_1
+					amount = 25
+					producer = USA
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = medium_plane_airframe_1
+					amount = 25
+					producer = USA
+					variant_name = "B-18"
+				}
+			}
+			if = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				add_equipment_subsidy = {
+					cic = 500
+					equipment_type = medium_plane_airframe
+					seller_tags = { USA } 
+				}
+			}
+			USA = {
+				add_offsite_building = { type = industrial_complex level = -5 }
+			}
+		}
+	}
+}
+
+FRA_spanish_nonintervention_category = {
+	FRA_invite_FROM_to_non_intervention = {
+		available = {
+			has_completed_focus = FRA_non_intervention_committee
+		}
+
+		target_trigger = {
+			OR = {
+				FROM = {
+				exists = yes
+				NOT = { 
+					has_country_flag = FRA_non_intervention_agreed 
+					has_country_flag = FRA_non_intervention_refused
+				}
+				capital_scope = {
+					is_on_continent = europe
+				}
+				is_major = yes
+				}
+				SPR = {
+					has_volunteers_amount_from = {
+						tag = FROM
+						count > 0
+					}
+				}
+				SPA = {
+					has_volunteers_amount_from = {
+						tag = FROM
+						count > 0
+					}
+				}
+				SPB = {
+					has_volunteers_amount_from = {
+						tag = FROM
+						count > 0
+					}
+				}
+				SPC = {
+					has_volunteers_amount_from = {
+						tag = FROM
+						count > 0
+					}
+				}
+				SPD = {
+					has_volunteers_amount_from = {
+						tag = FROM
+						count > 0
+					}
+				}
+			}
+		}
+		visible = {
+			SPR_scw_in_progress = yes
+		}
+
+		cost = 15
+		fire_only_once = yes
+		ai_will_do = {
+			base = 5000
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invite_FROM_to_non_intervention|[From.GetName]"
+			FROM = {
+				country_event = lar_non_intervention.1
+			}
+			set_country_flag = FRA_non_intervention
+		}
+	}
+}
+
+FRA_spanish_intervention_category = {
+
+	FRA_allow_non_military_aid = {
+		available = {  
+			NOT = { has_country_flag = FRA_recently_intervened }
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		cancel_trigger = {
+			has_global_flag = scw_over
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_allow_non_military_aid|" 
+			set_country_flag = FRA_non_military_aid_allowed
+			set_country_flag = {
+				flag = FRA_recently_intervened
+				days = 30
+				value = 1
+			} 
+			custom_effect_tooltip = FRA_non_military_aid_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_war_support = 0.03
+			add_stability = -0.03
+		}
+
+		cost = 25
+		ai_will_do = {
+			base = 100
+			modifier = {
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				factor = 100
+			}
+		}
+		days_remove = -1
+	}
+
+	# FRA_ban_non_military_aid = {
+	# 	available = {  
+	# 		OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+	# 	}
+	# 	visible = { has_country_flag = FRA_non_military_aid_allowed }
+
+	# 	complete_effect = { 
+	# 		clr_country_flag = FRA_non_military_aid_allowed 
+	# 		set_country_flag = FRA_non_intervention
+	# 	}
+
+	# 	cost = 0
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 		modifier = {
+	# 			has_stability < 0.3
+	# 			add = 5
+	# 		}
+	# 	}
+	# }
+
+	FRA_send_non_military_aid_to_FROM = {
+		available = { 
+			has_equipment = {
+				support_equipment > 99
+			}
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		visible = { 
+			has_country_flag = FRA_non_military_aid_allowed
+			SPR_scw_in_progress = yes 
+		}
+		target_root_trigger = { has_country_flag = FRA_non_military_aid_allowed }
+
+		targets = { SPA SPR SPB SPC SPD }
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				has_war = yes
+				NOT = { has_war_with = ROOT }
+				NOT = {
+					has_completed_focus = SPA_a_great_spain
+				}
+			}
+		}
+		days_re_enable = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_send_non_military_aid_to_FROM|[From.GetName]" 
+			send_equipment = {
+				type = support_equipment
+				amount = 100
+				target = FROM
+			}
+		}
+		ai_will_do = {
+			base = 500
+			modifier = {
+				FROM = { has_government = ROOT }
+				factor = 5
+			}
+		}
+		cost = 0
+	}
+
+	FRA_allow_arms_purchases = {
+		available = {  
+			NOT = { has_country_flag = FRA_recently_intervened }
+			has_country_flag = FRA_non_military_aid_allowed
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		cancel_trigger = {
+			has_global_flag = scw_over
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_allow_arms_purchases|" 
+			set_country_flag = FRA_arms_purchases_allowed 
+			custom_effect_tooltip = FRA_allow_arms_purchases_tt
+			set_country_flag = {
+				flag = FRA_recently_intervened
+				days = 30
+				value = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_war_support = 0.03
+			add_stability = -0.03 
+		}
+
+		cost = 25
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+			modifier = {
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				factor = 100
+			}
+		}
+		days_remove = -1
+
+	}
+
+	# FRA_ban_arms_purchases = {
+	# 	available = {  
+	# 		OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+	# 	}
+
+	# 	visible = { has_country_flag = FRA_arms_purchases_allowed }
+
+	# 	complete_effect = { 
+	# 		clr_country_flag = FRA_arms_purchases_allowed 
+	# 		set_country_flag = FRA_non_intervention
+	# 	}
+
+	# 	cost = 0
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 		modifier = {
+	# 			has_stability < 0.4
+	# 			add = 5
+	# 		}
+	# 	}
+	# }
+
+	FRA_allow_sending_weapons = {
+		available = {  
+			NOT = { has_country_flag = FRA_recently_intervened }
+			has_country_flag = FRA_arms_purchases_allowed
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		cancel_trigger = {
+			has_global_flag = scw_over
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_allow_sending_weapons|" 
+			set_country_flag = FRA_sending_weapons_allowed 
+			set_country_flag = {
+				flag = FRA_recently_intervened
+				days = 30
+				value = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_war_support = 0.03
+			add_stability = -0.03
+		}
+
+		cost = 25
+		days_remove = -1
+		modifier = {
+			lend_lease_tension = -1
+			request_lease_tension = -1
+		}
+		ai_will_do = {
+			base = 100
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+			modifier = {
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				factor = 100
+			}
+		}
+	}
+
+	# FRA_ban_sending_weapons = {
+	# 	available = {  
+	# 		OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+	# 	}
+
+	# 	visible = { has_country_flag = FRA_sending_weapons_allowed }
+
+	# 	complete_effect = { 
+	# 		clr_country_flag = FRA_sending_weapons_allowed 
+	# 	}
+
+	# 	cost = 0
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 		modifier = {
+	# 			has_stability < 0.45
+	# 			add = 5
+	# 		}
+	# 	}
+	# }
+
+	FRA_allow_volunteer_work = {
+		available = {  
+			NOT = { has_country_flag = FRA_recently_intervened }
+			has_country_flag = FRA_sending_weapons_allowed
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		cancel_trigger = {
+			has_global_flag = scw_over
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_allow_volunteer_work|" 
+			set_country_flag = FRA_volunteer_work_allowed 
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = SPA
+						tag = SPD
+						tag = SPB
+						tag = SPC
+					}
+					exists = yes
+					NOT = { has_country_flag = FRA_has_received_volunteers }
+				}
+				country_event = lar_france_volunteers.1
+			}
+			custom_effect_tooltip = FRA_allow_volunteer_work_tt
+			set_country_flag = {
+				flag = FRA_recently_intervened
+				days = 30
+				value = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_war_support = 0.03
+			add_stability = -0.03
+		}
+
+		cost = 25
+		ai_will_do = {
+			base = 100
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+			modifier = {
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				factor = 100
+			}
+		}
+		days_remove = -1
+	}
+
+	# FRA_ban_volunteer_work = {
+	# 	available = {  
+	# 		OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+	# 	}
+
+	# 	visible = { has_country_flag = FRA_volunteer_work_allowed }
+
+	# 	complete_effect = { 
+	# 		clr_country_flag = FRA_volunteer_work_allowed 
+	# 	}
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 		modifier = {
+	# 			has_stability < 0.5
+	# 			add = 5
+	# 		}
+	# 	}
+	# 	cost = 0
+	# }
+
+	FRA_allow_covert_intervention = {
+		available = {  
+			NOT = { has_country_flag = FRA_recently_intervened }
+			has_country_flag = FRA_volunteer_work_allowed
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+		}
+
+		cancel_trigger = {
+			has_global_flag = scw_over
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_allow_covert_intervention|" 
+			set_country_flag = FRA_covert_intervention_allowed 
+			set_rule = { can_send_volunteers = yes }
+			set_country_flag = {
+				flag = FRA_recently_intervened
+				days = 30
+				value = 1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_war_support = 0.03
+			add_stability = -0.03
+		}
+
+		cost = 25
+		ai_will_do = {
+			base = 100
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+			modifier = {
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				factor = 100
+			}
+		}
+		days_remove = -1
+		modifier = {
+			send_volunteers_tension = -0.9
+		}
+	}
+
+	# FRA_ban_covert_intervention = {
+	# 	available = { 
+	# 		NOT = {
+	# 			any_other_country = {
+	# 				has_volunteers_amount_from = {
+	# 					tag = ROOT
+	# 					count > 0
+	# 				}
+	# 			}
+	# 		}
+	# 		OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+	# 	}
+
+	# 	visible = { has_country_flag = FRA_covert_intervention_allowed }
+
+	# 	complete_effect = { 
+	# 		clr_country_flag = FRA_covert_intervention_allowed 
+	# 		#recall_volunteers_from = SPR
+	# 	}
+
+	# 	cost = 0
+	# 	ai_will_do = {
+	# 		factor = 0
+	# 		modifier = {
+	# 			has_stability < 0.55
+	# 			add = 5
+	# 		}
+	# 	}
+	# }
+
+	FRA_intervene_on_side_of_FROM = {
+		available = { 
+			has_war_support > 0.35
+			NOT = { has_country_flag = FRA_recently_intervened }
+			has_country_flag = FRA_covert_intervention_allowed
+		}
+
+		visible = {
+			SPR_scw_in_progress = yes
+			OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+			has_war = no
+		}
+
+		targets = { SPD SPA SPB SPR }
+
+		target_trigger = { 
+			FROM = {
+				original_tag = SPR
+				if = {
+					limit = {
+						ROOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+						OR = {
+							has_government = democratic
+							has_government = communism
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						ROOT = {
+							OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+						}
+						OR = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+				}
+				else = {
+					has_government = ROOT
+				}
+				NOT = {
+					has_completed_focus = SPR_regional_defense_council_of_aragon
+				}
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_intervene_on_side_of_FROM|[From.GetName]"
+			#This is not optimal, but it generates a beautiful tooltip
+			if = {
+				limit = { FROM = { tag = SPD } }
+				set_country_flag = supports_SPD_flag
+				if = {
+					limit = { country_exists = SPA }
+					add_to_war = { targeted_alliance = SPD enemy = SPA hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPC }
+					add_to_war = { targeted_alliance = SPD enemy = SPC hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPB }
+					add_to_war = { targeted_alliance = SPD enemy = SPB hostility_reason = asked_to_join }
+				}
+			}
+			else_if = {
+				limit = { FROM = { tag = SPA } }
+				set_country_flag = supports_SPA_flag
+				if = {
+					limit = { country_exists = SPD }
+					add_to_war = { targeted_alliance = SPA enemy = SPD hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPC }
+					add_to_war = { targeted_alliance = SPA enemy = SPC hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPB }
+					add_to_war = { targeted_alliance = SPA enemy = SPB hostility_reason = asked_to_join }
+				}
+			}
+			else_if = {
+				limit = { FROM = { tag = SPB } }
+				set_country_flag = supports_SPB_flag
+				if = {
+					limit = { country_exists = SPD }
+					add_to_war = { targeted_alliance = SPB enemy = SPD hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPC }
+					add_to_war = { targeted_alliance = SPB enemy = SPC hostility_reason = asked_to_join }
+				}
+				if = {
+					limit = { country_exists = SPA }
+					add_to_war = { targeted_alliance = SPB enemy = SPA hostility_reason = asked_to_join }
+				}
+			}
+
+			effect_tooltip = {
+				give_military_access = FROM
+				FROM = { give_military_access = ROOT }
+			}
+			hidden_effect = {
+				diplomatic_relation = {
+					country = FROM
+					relation = military_access
+					active = yes
+				}
+				FROM = {
+					diplomatic_relation = {
+						country = ROOT
+						relation = military_access
+						active = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				add_to_faction = FROM
+			}
+			clr_country_flag = FRA_non_intervention
+			if = {
+				limit = {
+					has_country_flag = FRA_covert_intervention_allowed
+				}
+				clr_country_flag = FRA_covert_intervention_allowed 
+			}
+			if = {
+				limit = {
+					has_country_flag = FRA_volunteer_work_allowed
+				}
+				clr_country_flag = FRA_volunteer_work_allowed 
+			}
+			if = {
+				limit = {
+					has_country_flag = FRA_sending_weapons_allowed
+				}
+				clr_country_flag = FRA_sending_weapons_allowed 
+			}
+			if = { 
+				limit = { has_country_flag = FRA_non_military_aid_allowed }
+				clr_country_flag = FRA_non_military_aid_allowed
+			}
+			if = { 
+				limit = { has_country_flag = FRA_arms_purchases_allowed }
+				clr_country_flag = FRA_arms_purchases_allowed
+			}
+			
+		}
+
+		cost = 25
+		ai_will_do = {
+			base = 100
+			modifier = {
+				has_war = yes
+				factor = 0
+			}
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				factor = 0
+			}
+			modifier = {
+				has_government = communism
+				factor = 100
+			}
+		}
+		
+	}
+}
+
+economy_decisions = {
+
+	FRA_first_five_year_plan = {
+		allowed = { original_tag = FRA } 
+		icon = GFX_decision_generic_construction
+		days_mission_timeout = 1825
+		priority = 100
+		available = {
+			num_of_military_factories > 80
+			num_of_civilian_factories > 60
+			num_of_available_naval_factories > 20
+			all_core_state = {
+				infrastructure > 3
+			}
+		}
+		visible = {
+			original_tag = FRA
+		}
+		
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_first_five_year_plan|"
+			swap_ideas = {
+				remove_idea = FRA_first_five_year_plan
+				add_idea = FRA_second_five_year_plan
+			}
+		}
+		timeout_effect = {
+			remove_ideas = FRA_first_five_year_plan
+		}
+
+	}
+
+	FRA_revoke_the_matignon_agreements = {
+
+		icon = generic_break_treaty
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = popular_front_victory
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+		}
+
+		cost = FPM_eco_decision_high
+		fire_only_once = yes
+		priority = 10
+
+		ai_will_do = {
+			base = 10000
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_revoke_the_matignon_agreements|"
+			country_event = {
+				id = france.21
+			}
+			
+		}
+	}
+
+	FRA_reorganize_aviation_industry_north = {
+		available = {  }
+
+		visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 29 
+						state = 785 
+						state = 15 
+						state = 16
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCAN_merger
+				hidden_effect = {
+					country_event = fpmsnca.1
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SNCAN
+				set_country_flag = FRA_SNCAN_formed
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+		
+	}
+
+	FRA_reorganize_aviation_industry_west = {
+		available = {  }
+
+		visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 30
+						state = 14
+						state = 23
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCAO_merger
+				hidden_effect = {
+					country_event = fpmsnca.2
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SNCAO
+				set_country_flag = FRA_SNCAO_formed
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+	}
+
+	FRA_reorganize_aviation_industry_center = {
+		available = {  }
+
+		visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 24
+						state = 33
+						state = 27
+						state = 26
+						state = 25
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCAC_merger
+				hidden_effect = {
+					country_event = fpmsnca.3
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SNCAC
+				set_country_flag = FRA_SNCAC_formed
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+	}
+
+	FRA_reorganize_aviation_industry_south_east = {	
+		available = {  }
+
+		visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 735
+						state = 32
+						state = 20
+						state = 21
+						state = 851
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCASE_merger
+				hidden_effect = {
+					country_event = fpmsnca.4
+				}
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SNCASE
+				set_country_flag = FRA_SNCASE_formed
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+	}
+
+	FRA_reorganize_aviation_industry_south_west = {
+		available = {  }
+
+		visible = { has_completed_focus = FRA_reorganize_the_aviation_industry }
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 22
+						state = 19
+						state = 25
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCASO_merger
+				hidden_effect = {
+					country_event = fpmsnca.5
+				}
+
+			}
+			else = {
+				custom_effect_tooltip = available_designer
+				show_ideas_tooltip = SNCASO
+				set_country_flag = FRA_SNCASO_formed
+
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+	}
+	
+	FRA_reorganize_aviation_industry_south = {
+		available = {  }
+
+		visible = { 
+			has_completed_focus = FRA_reorganize_the_aviation_industry
+			has_dlc = "Arms Against Tyranny" 
+		}
+
+		remove_effect = { 
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 31
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = SNCAM_merger
+				hidden_effect = {
+					country_event = fpmsnca.6
+				}
+			}
+		}
+		days_remove = 30
+		cost = 10
+		fire_only_once = yes
+		ai_will_do = {
+			base = 2000
+		}
+	}
+
+	FRA_nationalize_renault = {
+		available = {  }
+
+		visible = { OR = { has_completed_focus = FRA_nationalize_key_industry has_completed_focus = UFRA_nationalize_key_industry } }
+
+		remove_effect = { 
+			set_country_flag = FRA_renault_nationalized
+			random_owned_state = {
+				limit = { 
+					OR = {
+						state = 16
+					}
+					is_fully_controlled_by = ROOT 
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				mio:FRA_renault_organization = {
+					set_mio_name_key = AMX
+					add_mio_funds_gain_factor = 0.05
+					unlock_mio_trait_tooltip  = {
+						trait = FRA_mio_trait_production_division
+					}
+				}
+			}
+		}
+		days_remove = 30
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = {
+			base = 3000
+		}
+	}
+
+	FRA_invest_in_spain = {
+		
+		allowed = {
+			original_tag = FRA
+		}
+		
+		available = {
+			any_state = {
+				OR = {
+					is_core_of = SPR
+				}
+				is_owned_or_subject_trigger = yes
+			}
+		}
+
+		visible = { OR = { OR = { has_completed_focus = FRA_unite_the_crowns has_completed_focus = UFRA_unite_the_crowns } OR = { has_completed_focus = FRA_two_countries_two_crowns has_completed_focus = UFRA_two_countries_two_crowns } } }
+
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = SPR
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_core_of = SPR
+				}
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+			} 
+		}
+		cost = 50
+		fire_only_once = yes
+		ai_will_do = {
+			base = 3000
+		}
+	}
+}
+
+FRA_three_billion_plan = {
+	FRA_expand_power_grid = {
+		icon = GFX_decision_generic_construction
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = FRA_expanding_power_grid
+			}
+			custom_trigger_tooltip = {
+				tooltip = FRA_power_grid_tt
+				NOT = { #Redundancy?
+					FROM = {
+						OR = {
+							industrial_infrastructure > 0
+							energy_infrastructure > 0
+						}
+					}
+				}
+				FROM = {
+					can_construct_building = energy_infrastructure
+				}	
+			}
+		}
+
+		visible = {
+			OR = { has_completed_focus = FRA_hydroelectricity has_completed_focus = UFRA_hydroelectricity }
+		}
+
+		state_target = yes
+		target_array = FRA.core_states
+		target_trigger = {
+			FROM = {
+				any_neighbor_state = {
+					OR = {
+						industrial_infrastructure > 0
+						energy_infrastructure > 0
+						has_state_flag = FRA_expanded_grid
+					}
+				}
+				is_core_of = FRA
+				NOT = {
+					OR = {
+						has_state_flag = FRA_expanded_grid
+						industrial_infrastructure > 0
+						energy_infrastructure > 0
+					}
+				}
+				is_controlled_by = FRA
+			}
+		}
+		on_map_mode = map_only
+		cost = 25
+		days_remove = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_expand_power_grid|[From.GetName]"
+			hidden_effect = {
+				set_country_flag = FRA_expanding_power_grid
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				set_state_flag = FRA_expanded_grid
+				add_building_construction = {
+					type = energy_infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				clr_country_flag = FRA_expanding_power_grid
+			}
+		}
+
+		modifier = {
+			civilian_factory_use = 3
+		}
+	}
+	# FRA_strengthen_power_grid = {
+	# 	icon = GFX_decision_generic_construction
+
+	# 	allowed = {
+	# 		original_tag = FRA
+	# 	}
+
+	# 	available = {
+	# 		NOT = {
+	# 			has_country_flag = FRA_expanding_power_grid
+	# 		}
+	# 		custom_trigger_tooltip = {
+	# 			tooltip = FRA_power_grid_tt
+	# 			NOT = { #Redundancy?
+	# 				FROM = {
+	# 					OR = {
+	# 						industrial_infrastructure > 0
+	# 						energy_infrastructure > 0
+	# 					}
+	# 				}
+	# 			}
+	# 			FROM = {
+	# 				can_construct_building = energy_infrastructure
+	# 			}	
+	# 		}
+	# 	}
+
+	# 	visible = {
+	# 		OR = { has_completed_focus = FRA_hydroelectricity has_completed_focus = UFRA_hydroelectricity }
+	# 	}
+
+	# 	state_target = yes
+	# 	target_array = FRA.core_states
+	# 	target_trigger = {
+	# 		FROM = {
+	# 			any_neighbor_state = {
+	# 				OR = {
+	# 					industrial_infrastructure > 0
+	# 					energy_infrastructure > 0
+	# 					has_state_flag = FRA_expanded_grid
+	# 				}
+	# 			}
+	# 			is_core_of = FRA
+	# 			NOT = {
+	# 				OR = {
+	# 					has_state_flag = FRA_expanded_grid
+	# 					industrial_infrastructure > 0
+	# 					energy_infrastructure > 0
+	# 				}
+	# 			}
+	# 			is_controlled_by = FRA
+	# 		}
+	# 	}
+	# 	on_map_mode = map_only
+	# 	cost = 25
+	# 	days_remove = 60
+
+	# 	complete_effect = {
+	# 		hidden_effect = {
+	# 			set_country_flag = FRA_expanding_power_grid
+	# 		}
+	# 	}
+
+	# 	remove_effect = {
+	# 		FROM = {
+	# 			set_state_flag = FRA_expanded_grid
+	# 			add_building_construction = {
+	# 				type = energy_infrastructure
+	# 				level = 1
+	# 				instant_build = yes
+	# 			}
+	# 		}
+	# 		hidden_effect = {
+	# 			clr_country_flag = FRA_expanding_power_grid
+	# 		}
+	# 	}
+
+	# 	modifier = {
+	# 		civilian_factory_use = 3
+	# 	}
+	# }
+}
+
+FRA_utilize_the_leagues = {
+	FRA_rally_the_leagues = {
+		icon = GFX_decision_generic_civil_support
+		available = {
+			NOT = {
+				has_country_flag = FPM_leagues_in_action				
+			}
+		}
+
+		visible = { 
+			has_completed_focus = FRA_utilize_the_leagues 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+
+		state_target = yes
+		targets = { 29 785 18 28 17 15 16 24 30 14 27 20 26 33 23 25 19 806 31 22 32 21 851 735 }
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+		on_map_mode = map_only
+
+		cost = 10
+		days_remove = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_rally_the_leagues|[From.GetName]"
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.025
+			}
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.025
+			}
+			add_stability = -0.05
+			hidden_effect = {
+				set_country_flag = FPM_leagues_in_action
+			}
+		}
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+			hidden_effect = {
+				clr_country_flag = FPM_leagues_in_action
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+		}
+	}
+
+	FRA_unleash_la_cagoule = {
+		icon = GFX_decision_generic_assassination
+		available = { }
+
+		visible = { 
+			has_completed_focus = FRA_utilize_the_leagues 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+		days_remove = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_unleash_la_cagoule|"
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.05
+			}
+			add_stability = -0.05
+		}
+		cost = 20
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+		}
+	}
+
+	FRA_support_camelots_du_roi = {
+		icon = GFX_decision_eng_blackshirt_march
+		available = { }
+
+		visible = { 
+			has_completed_focus = FRA_utilize_the_leagues 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+		days_remove = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_camelots_du_roi|"
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			add_stability = -0.05
+		}
+		cost = 20
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+		}
+	}
+
+	FRA_concessions_to_the_conservatives = {
+		icon = GFX_decision_generic_political_discourse
+		available = { }
+
+		visible = {
+			has_completed_focus = FRA_utilize_the_leagues 
+			has_government = democratic
+		}
+		fire_only_once = no
+
+		days_remove = 90
+		days_re_enable = 90
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_concessions_to_the_conservatives|"
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.1
+			}
+			add_stability = 0.1
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				has_stability < 0.3
+				factor = 20
+			}
+		}
+	}
+
+	FRA_protect_private_interests = {
+		icon = GFX_decision_gre_investment_decisions
+		available = { }
+
+		visible = {
+			has_completed_focus = FRA_utilize_the_leagues 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_protect_private_interests|"
+			add_timed_idea = {
+				idea = FRA_protect_private_interests
+				days = 365
+			}
+			add_stability = 0.05
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				has_stability < 0.3
+				factor = 20
+			}
+		}
+	}
+
+	FRA_gain_military_backing = {
+		icon = GFX_decision_generic_prepare_civil_war
+		available = { }
+
+		visible = {
+			has_completed_focus = FRA_utilize_the_leagues 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_local_strikes
+				}
+			}
+		}
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_gain_military_backing|"
+			add_timed_idea = {
+				idea = FRA_gain_military_backing
+				days = 365
+			}
+			add_stability = 0.05
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				has_stability < 0.3
+				factor = 20
+			}
+		}
+	}
+}
+
+FPM_the_council_of_rambouillet = {
+	FRA_support_orleanists = {
+		available = { 
+			NOT = {
+				has_country_flag = FPM_currently_supporting_claimant
+			}
+			has_completed_focus = FRA_revise_the_constitution	
+		}
+		icon = GFX_decision_generic_monarchy
+
+		visible = {
+			has_completed_focus = FRA_the_council_of_rambouillet
+			has_government = democratic
+		}
+
+		days_remove = 60
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_orleanists|"
+			add_to_variable = {
+				var = ORLE_strength
+				value = 5
+				tooltip = ORLE_strength_add_5
+			}
+			hidden_effect = {
+				set_country_flag = {
+					flag = FPM_currently_supporting_claimant
+					days = 60
+					value = 1
+				}
+			}
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	FRA_support_legitimists = {
+		available = { 
+			NOT = {
+				has_country_flag = FPM_currently_supporting_claimant
+			}
+			has_completed_focus = FRA_revise_the_constitution	
+		}
+		icon = GFX_decision_generic_monarchy
+
+		visible = {
+			has_completed_focus = FRA_the_council_of_rambouillet
+			has_government = democratic
+		}
+		
+		days_remove = 60
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_legitimists|"
+			add_to_variable = {
+				var = LEGI_strength
+				value = 5
+				tooltip = LEGI_strength_add_5
+			}
+			hidden_effect = {
+				set_country_flag = {
+					flag = FPM_currently_supporting_claimant
+					days = 60
+					value = 1
+				}
+			}
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	FRA_support_bonapartists = {
+		available = { 
+			NOT = {
+				has_country_flag = FPM_currently_supporting_claimant
+			}
+			has_completed_focus = FRA_revise_the_constitution	
+		}
+		icon = GFX_decision_generic_monarchy
+
+		visible = {
+			has_completed_focus = FRA_the_council_of_rambouillet
+			has_government = democratic
+		}
+
+		days_remove = 60
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_bonapartists|"
+			add_to_variable = {
+				var = BONA_strength
+				value = 5
+				tooltip = BONA_strength_add_5
+			}
+			hidden_effect = {
+				set_country_flag = {
+					flag = FPM_currently_supporting_claimant
+					days = 60
+					value = 1
+				}
+			}
+		}
+		
+		cost = 30
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
+
+FRA_imperial_plebiscite = {
+
+	FRA_economic_intervention = {
+		allowed = { original_tag = FRA }
+
+		icon = generic_fundraising
+
+		visible = {
+			original_tag = FRA
+			has_completed_focus = FRA_imperial_plebiscite
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+			if = {
+				limit  ={
+					has_government = fascism
+				}
+				fascism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = democratic
+				}
+				democratic > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = communism
+				}
+				communism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = neutrality
+				}
+				neutrality > 0.5
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+		}
+
+		cost = 50
+		days_remove = 180
+
+		modifier = {
+			consumer_goods_factor = -0.1
+			industrial_capacity_factory = 0.05
+			industrial_capacity_dockyard = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_economic_intervention|"
+			if = {
+				limit = {
+					has_government = fascism
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = democratic
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = -0.1
+				}
+			}
+			set_country_flag = FRA_ongoing_plebiscite 
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_ongoing_plebiscite
+		}
+	}
+
+	FRA_imperial_research = {
+		allowed = { original_tag = FRA }
+
+		icon = generic_research
+
+		visible = {
+			original_tag = FRA
+			has_completed_focus = FRA_imperial_plebiscite
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+			if = {
+				limit  ={
+					has_government = fascism
+				}
+				fascism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = democratic
+				}
+				democratic > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = communism
+				}
+				communism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = neutrality
+				}
+				neutrality > 0.5
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+		}
+
+		cost = 50
+		days_remove = 180
+
+		modifier = {
+			research_speed_factor = 0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_imperial_research|"
+			if = {
+				limit = {
+					has_government = fascism
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = democratic
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = -0.1
+				}
+			}
+			set_country_flag = FRA_ongoing_plebiscite 
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_ongoing_plebiscite
+		}
+	}
+
+	FRA_levee_en_masse = {
+		allowed = { original_tag = FRA }
+
+		icon = GFX_decision_SWE_set_army_budget
+
+		visible = {
+			original_tag = FRA
+			has_completed_focus = FRA_imperial_plebiscite
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+			if = {
+				limit  ={
+					has_government = fascism
+				}
+				fascism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = democratic
+				}
+				democratic > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = communism
+				}
+				communism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = neutrality
+				}
+				neutrality > 0.5
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+		}
+
+		cost = 50
+		days_remove = 180
+
+		modifier = {
+			weekly_manpower = 1000
+			training_time_factor = -0.1
+			minimum_training_level = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_levee_en_masse|"
+			if = {
+				limit = {
+					has_government = fascism
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = democratic
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = -0.1
+				}
+			}
+			set_country_flag = FRA_ongoing_plebiscite 
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_ongoing_plebiscite
+		}
+	}
+
+	FRA_strengthen_imperial_authority = {
+		allowed = { original_tag = FRA }
+
+		icon = GFX_decision_generic_arrest
+
+		visible = {
+			original_tag = FRA
+			has_completed_focus = FRA_imperial_plebiscite
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+			if = {
+				limit  ={
+					has_government = fascism
+				}
+				fascism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = democratic
+				}
+				democratic > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = communism
+				}
+				communism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = neutrality
+				}
+				neutrality > 0.5
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+		}
+
+		cost = 50
+		days_remove = 180
+
+		modifier = {
+			stability_weekly = 0.005
+			political_power_factor = 0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_strengthen_imperial_authority|"
+			if = {
+				limit = {
+					has_government = fascism
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = democratic
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = -0.1
+				}
+			}
+			set_country_flag = FRA_ongoing_plebiscite 
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_ongoing_plebiscite
+		}
+	}
+
+	FRA_legitimize_war = {
+		allowed = { original_tag = FRA }
+
+		icon = GFX_decision_generic_prepare_civil_war
+
+		visible = {
+			original_tag = FRA
+			has_completed_focus = FRA_imperial_plebiscite
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+
+		available = {
+			if = {
+				limit  ={
+					has_government = fascism
+				}
+				fascism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = democratic
+				}
+				democratic > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = communism
+				}
+				communism > 0.5
+			}
+			if = {
+				limit  ={
+					has_government = neutrality
+				}
+				neutrality > 0.5
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+			has_war = yes
+		}
+
+		cost = 50
+		days_remove = 180
+
+		modifier = {
+			war_support_weekly = 0.005
+			command_power_gain_mult = 0.15
+			experience_gain_army_factor = 0.2
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_legitimize_war|"
+			if = {
+				limit = {
+					has_government = fascism
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = democratic
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = communism
+				}
+				add_popularity = {
+					ideology = communism
+					popularity = -0.1
+				}
+			}
+			if = {
+				limit = {
+					has_government = neutrality
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = -0.1
+				}
+			}
+			set_country_flag = FRA_ongoing_plebiscite 
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_ongoing_plebiscite
+		}
+	}
+
+	FRA_communism_plebiscite = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_le_prince_rouge
+		}
+
+		ai_will_do = {
+			factor = 250
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_le_prince_rouge_decision_tt
+				set_temp_variable = { FRA_communism_pleb_support = party_popularity@neutrality }
+				add_to_temp_variable = { FRA_communism_pleb_support = party_popularity@communism }
+				check_variable = { FRA_communism_pleb_support > 0.5 }	
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+			has_completed_focus = FRA_le_prince_rouge
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_communism_plebiscite|"
+			set_politics = {
+				ruling_party = communism
+				elections_allowed = yes
+			}
+			hidden_effect = {
+				remove_country_leader_role = {
+					character = FRA_maurice_thorez
+					ideology = stalinism
+				}
+			}
+			add_country_leader_role = {
+				character = FRA_napoleon_vi
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = anti_revisionism
+					traits = {
+						FPM_heir_to_the_empire
+					}
+				}
+				promote_leader = yes
+			}
+			set_party_name = {
+				ideology = communism
+				long_name = FRA_bonepartist_party_long
+				name = FRA_bonepartist_party
+			}
+			set_cosmetic_tag = FRA_THIRD_EMPIRE_communism
+			set_temp_variable = { FRA_neutrality = party_popularity@neutrality }
+			multiply_temp_variable = { FRA_neutrality = 0.75 }
+			add_popularity = { ideology = communism popularity = FRA_neutrality }
+			multiply_temp_variable = { FRA_neutrality = -1 }
+			add_popularity = { ideology = neutrality popularity = FRA_neutrality }
+		}
+	}
+
+	FRA_democratic_plebiscite = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_the_liberal_empire
+		}
+
+		ai_will_do = {
+			factor = 250
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_the_liberal_empire_decision_tt
+				set_temp_variable = { FRA_democratic_pleb_support = party_popularity@neutrality }
+				add_to_temp_variable = { FRA_democratic_pleb_support = party_popularity@democratic }
+				check_variable = { FRA_democratic_pleb_support > 0.5 }	
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+			has_completed_focus = FRA_the_liberal_empire
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_democratic_plebiscite|"
+			add_political_power = 150
+			add_stability = 0.05
+			remove_country_leader_trait = FPM_president_of_the_republic
+			add_country_leader_trait = FPM_heir_to_the_empire
+			# set_cosmetic_tag = FRA_THIRD_EMPIRE_democratic
+			set_temp_variable = { FRA_neutrality = party_popularity@neutrality }
+			multiply_temp_variable = { FRA_neutrality = 0.75 }
+			add_popularity = { ideology = democratic popularity = FRA_neutrality }
+			multiply_temp_variable = { FRA_neutrality = -1 }
+			add_popularity = { ideology = neutrality popularity = FRA_neutrality }
+		}
+	}
+
+	FRA_fascism_plebiscite = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_jeunesses_patriotes
+		}
+
+		ai_will_do = {
+			factor = 250
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_national_regeneration_trigger_tt
+				set_temp_variable = { FRA_rw_support = party_popularity@neutrality }
+				add_to_temp_variable = { FRA_rw_support = party_popularity@fascism }
+				check_variable = { FRA_rw_support > 0.5 }	
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+			has_completed_focus = FRA_jeunesses_patriotes
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_fascism_plebiscite|"
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = yes
+			}
+			hidden_effect = {
+				remove_country_leader_role = {
+					character = FRA_francois_de_la_rocque
+					ideology = rexism
+				}
+			}
+			add_country_leader_role = {
+				character = FRA_napoleon_vi
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = falangism
+					traits = {
+						FPM_heir_to_the_empire
+					}
+				}
+				promote_leader = yes
+			}
+			set_party_name = {
+				ideology = fascism
+				long_name = FRA_bonapartist_party_fascist_long
+				name = FRA_bonapartist_party_fascist
+			}
+			set_cosmetic_tag = FRA_THIRD_EMPIRE_fascism
+			set_temp_variable = { FRA_neutrality = party_popularity@neutrality }
+			multiply_temp_variable = { FRA_neutrality = 0.75 }
+			add_popularity = { ideology = fascism popularity = FRA_neutrality }
+			multiply_temp_variable = { FRA_neutrality = -1 }
+			add_popularity = { ideology = neutrality popularity = FRA_neutrality }
+		}
+	}
+
+	FRA_monarchist_plebiscite = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_classical_bonapartism
+		}
+
+		ai_will_do = {
+			factor = 250
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FRA_national_regeneration_trigger_tt
+				set_temp_variable = { FRA_rw_support = party_popularity@neutrality }
+				add_to_temp_variable = { FRA_rw_support = party_popularity@fascism }
+				check_variable = { FRA_rw_support > 0.5 }	
+			}
+			NOT = {
+				has_country_flag = FRA_ongoing_plebiscite
+			}
+			has_completed_focus = FRA_classical_bonapartism
+		}
+
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_monarchist_plebiscite|"
+			add_stability = 0.05
+			add_political_power = 100
+			set_politics = {
+				ruling_party = neutrality
+				elections_allowed = yes
+			}
+			hidden_effect = {
+				remove_country_leader_role = {
+					character = FRA_charles_maurras
+					ideology = despotism
+				}
+			}
+			add_country_leader_role = {
+				character = FRA_napoleon_vi
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = despotism
+					traits = {
+						FPM_heir_to_the_empire
+					}
+				}
+				promote_leader = yes
+			}
+			set_cosmetic_tag = FRA_THIRD_EMPIRE
+			set_temp_variable = { FRA_fascism = party_popularity@fascism }
+			multiply_temp_variable = { FRA_fascism = 0.75 }
+			add_popularity = { ideology = neutrality popularity = FRA_fascism }
+			multiply_temp_variable = { FRA_fascism = -1 }
+			add_popularity = { ideology = fascism popularity = FRA_fascism }
+		}
+	}
+
+	FRA_illyrian_provinces = {
+		available = { 
+			controls_state = 736
+			controls_state = 852
+			controls_state = 853
+			controls_state = 103
+			controls_state = 163
+		}
+
+		icon = GFX_decision_generic_monarchy
+
+		visible = {
+			has_completed_focus = FRA_empire
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_illyrian_provinces|"
+			736 = {
+				add_claim_by = FRA
+				add_compliance = 10
+			}
+			852 = {
+				add_claim_by = FRA
+				add_compliance = 10
+			}
+			853 = {
+				add_claim_by = FRA
+				add_compliance = 10
+			}
+			103 = {
+				add_claim_by = FRA
+				add_compliance = 10
+			}
+			163 = {
+				add_claim_by = FRA
+				add_compliance = 10
+			}
+			add_relation_modifier = {
+				target = YUG
+				modifier = FRA_reorganized_departments
+			}
+		}
+		
+		cost = 50
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
+
+VIC_concessions_to_the_germans = {
+	VIC_basing_rights = {
+		available = {
+
+		}
+		visible = {
+			has_any_occupation_cost_trigger = yes
+		}
+
+		cost = 25
+
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_idea = FRA_occupation_costs_4
+				factor = 5
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_3
+				factor = 2
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_2
+				factor = 1.5
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|VIC_basing_rights|"
+			give_military_access = GER
+			reduce_occupation_cost_effect = yes
+		}
+	}
+
+	VIC_produce_aircraft_parts = {
+		available = {}
+
+		visible = {
+			has_any_occupation_cost_trigger = yes
+		}
+
+		cost = 25
+
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_idea = FRA_occupation_costs_4
+				factor = 5
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_3
+				factor = 2
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_2
+				factor = 1.5
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|VIC_produce_aircraft_parts|"
+			add_ideas = VIC_produce_aircraft_parts
+			GER = { add_ideas = VIC_aircraft_parts }
+			reduce_occupation_cost_effect = yes
+		}
+	}
+
+	VIC_send_guest_workers = {
+		available = {
+			
+		}
+		visible = { has_any_occupation_cost_trigger = yes }
+		cancel_trigger = {
+			not = { has_country_flag = VIC_send_guest_workers }
+		}
+		cost = 25
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				has_idea = FRA_occupation_costs_4
+				factor = 5
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_3
+				factor = 2
+			}
+			modifier = {
+				has_idea = FRA_occupation_costs_2
+				factor = 1.5
+			}
+		}
+		fire_only_once = yes
+		days_remove = -1
+		modifier = {
+			conscription_factor = -0.25
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|VIC_send_guest_workers|"
+			GER = { add_ideas = VIC_guest_workers }
+			reduce_occupation_cost_effect = yes
+			set_country_flag = VIC_send_guest_workers
+		}
+	}
+
+	VIC_recall_guest_workers = {
+		available = {
+			has_country_flag = VIC_send_guest_workers
+		}
+		visible = { 
+		 	has_country_flag = VIC_send_guest_workers
+		}
+		cost = 0
+		ai_will_do = {
+			factor = 0
+			modifier = {
+				controls_state = 16
+				add = 10
+			}
+		}
+		fire_only_once = yes
+		complete_effect = { log = "IDW|D|[Root.GetTag]|VIC_recall_guest_workers|"
+			GER = { remove_ideas = VIC_guest_workers }
+			if = {
+				limit = {
+					NOT = {
+						controls_state = 16
+					}
+				}
+				increase_occupation_cost_effect = yes
+			}
+			if = {
+				limit = {
+					controls_state = 16
+					has_idea = FRA_mandatory_work_service
+				}
+				remove_ideas = FRA_mandatory_work_service
+			}
+			clr_country_flag = VIC_send_guest_workers
+		}
+	}	
+}
+
+FRA_intervention_in_overseas_territories = {
+	FRA_promise_independence_to_north_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_north_africa = yes
+			}
+		} 
+
+		visible = { always = no }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_north_africa|" 
+			set_country_flag = FRA_north_africa_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				20 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.5 }
+					FRA_transfer_north_africa_effect = yes
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							OR = {
+								state = 461
+								state = 462
+								state = 459
+								state = 513
+								state = 460
+								state = 458
+								state = 665
+							}
+						}
+						add_compliance = 5
+					}
+				}
+				80 = {
+
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	FRA_prepare_coup_in_north_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_north_africa = yes
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = {
+			always = no
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_north_africa|" 
+			set_country_flag = FRA_coup_in_north_africa_flag
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			
+			
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0 #at least until we know the AI can handle it
+		}
+	}
+	FRA_promise_independence_to_syria = {
+		available = { 
+			NOT = {
+				FRA_controls_syria = yes
+			} 
+		} 
+
+		visible = {
+			has_completed_focus = FRA_intervention_in_syria 
+			NOT = {
+				FRA_controls_syria = yes
+			}
+		}
+
+		
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_syria|" 
+			set_country_flag = FRA_syria_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				30 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.1 }
+					FRA_transfer_syria_effect = yes
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							OR = {
+								state = 677
+								state = 680
+								state = 554
+								state = 553
+							}
+						}
+						add_compliance = 5
+					}
+				}
+				70 = {}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+		
+	}
+	FRA_prepare_coup_in_syria = {
+		available = { 
+			NOT = {
+				FRA_controls_syria = yes
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = { 
+			has_completed_focus = FRA_intervention_in_syria 
+			NOT = {
+				FRA_controls_syria = yes
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_syria|" 
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			set_country_flag = FRA_coup_in_syria_flag
+		}
+		
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_invasion_in_syria = {
+		available = { 
+			NOT = {
+				FRA_controls_syria = yes
+			}
+			any_state = {
+				OR = {
+					state = 680
+					state = 677
+					state = 554
+					state = 553
+				}
+				CONTROLLER = {
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				any_neighbor_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			} 
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_syria }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invasion_in_syria|" 
+			random_state = { #find a neighbouring state of Syria that is controlled by an ally or ourselves
+				limit = {
+					OR = {
+						state = 680
+						state = 677
+						state = 554
+						state = 553
+					}
+					not = { is_controlled_by = ROOT }
+					CONTROLLER = {
+						NOT = { has_war_with = ROOT }
+					}
+					any_neighbor_state = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				save_event_target_as = FRA_defender_state
+				random_neighbor_state = {
+					limit = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					save_event_target_as = FRA_attacker_state
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					division_template = {
+						name = "Syria Intervention Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_attacker_state = { #set up attacker unit(s)
+						create_unit = {
+							division = "name = \"Gentforce 1\" division_template = \"Syria Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Gentforce 2\" division_template = \"Syria Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Gentforce 3\" division_template = \"Syria Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_defender_state = { #set up defender unit(s)
+				CONTROLLER = {
+					division_template = {
+						name = "Syria Defense Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_defender_state = { #set up defenders
+						create_unit = {
+							division = "name = \"Syria Defense Force 1\" division_template = \"Syria Defense Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					start_border_war = {
+						change_state_after_war = no
+						attacker = {
+							state = event_target:FRA_attacker_state
+							num_provinces = 4
+							on_win = FRA_syria_intervention.1
+							on_lose = FRA_syria_intervention.2
+							on_cancel = FRA_syria_intervention.3
+						}
+						defender = {
+							state = event_target:FRA_defender_state
+							num_provinces = 4
+							on_win = FRA_syria_intervention.2
+							on_lose = FRA_syria_intervention.1
+							on_cancel = FRA_syria_intervention.3
+						}
+					}
+				}
+			}
+
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 900
+		}
+		
+	}
+	FRA_promise_independence_to_indochina = {
+		available = {  
+			NOT = {
+				FRA_controls_indochina = yes
+			}
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_indochina }
+
+		
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_indochina|" 
+			set_country_flag = FRA_indochina_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				20 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.2 }
+					FRA_transfer_indochina_effect = yes
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							OR = {
+								state = 671
+								state = 670
+								state = 286
+								state = 741
+								state = 1017
+							}
+						}
+						add_compliance = 5
+					}
+				}
+				80 = {}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	FRA_prepare_coup_in_indochina = {
+		available = { 
+			NOT = {
+				FRA_controls_indochina = yes
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = { 
+			has_completed_focus = FRA_intervention_in_indochina 
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_indochina|" 
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			set_country_flag = FRA_coup_in_indochina_flag
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_invasion_in_indochina = {
+		available = { 
+			NOT = {
+				FRA_controls_indochina = yes
+			}
+			any_state = {
+				OR = {
+					state = 671
+					state = 670
+					state = 286
+					state = 741
+					state = 1017
+				}
+				CONTROLLER = {
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				any_neighbor_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			} 
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_indochina }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invasion_in_indochina|" 
+			random_state = { #find a neighbouring state of Syria that is controlled by an ally or ourselves
+				limit = {
+					OR = {
+						state = 671
+						state = 670
+						state = 286
+						state = 741
+						state = 1017
+					}
+					not = { is_controlled_by = ROOT }
+					CONTROLLER = {
+						NOT = { has_war_with = ROOT }
+					}
+					any_neighbor_state = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				save_event_target_as = FRA_defender_state
+				random_neighbor_state = {
+					limit = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					save_event_target_as = FRA_attacker_state
+				}
+				event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					division_template = {
+						name = "Indochina Intervention Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_attacker_state = { #set up attacker unit(s)
+						create_unit = {
+							division = "name = \"Indochina Force 1\" division_template = \"Indochina Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Indochina Force 2\" division_template = \"Indochina Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Indochina Force 3\" division_template = \"Indochina Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_defender_state = { #set up defender unit(s)
+				CONTROLLER = {
+					division_template = {
+						name = "Indochina Defense Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_defender_state = { #set up defenders
+						create_unit = {
+							division = "name = \"Indochina Defense Force 1\" division_template = \"Indochina Defense Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					start_border_war = {
+						change_state_after_war = no
+						attacker = {
+							state = event_target:FRA_attacker_state
+							num_provinces = 4
+							on_win = FRA_indochina_intervention.1
+							on_lose = FRA_indochina_intervention.2
+							on_cancel = FRA_indochina_intervention.3
+						}
+						defender = {
+							state = event_target:FRA_defender_state
+							num_provinces = 4
+							on_win = FRA_indochina_intervention.2
+							on_lose = FRA_indochina_intervention.1
+							on_cancel = FRA_indochina_intervention.3
+						}
+					}
+				}
+			}
+
+		}
+		fire_only_once = yes
+		ai_will_do = {
+			factor = 0
+		}
+		cost = 25
+	}
+	FRA_promise_independence_to_central_africa = {
+		available = {  
+			NOT = {
+				FRA_controls_central_africa = yes
+			}
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_central_africa }
+
+		
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_central_africa|" 
+			set_country_flag = FRA_central_africa_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				25 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.3 }
+					FRA_transfer_central_africa_effect = yes
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							OR = {
+								state = 772
+								state = 539
+								state = 773
+								state = 660
+								state = 774
+							}
+						}
+						add_compliance = 5
+					}
+				}
+				75 = {}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+		
+	}
+	FRA_prepare_coup_in_central_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_central_africa = yes
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = { 
+			has_completed_focus = FRA_intervention_in_central_africa 
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_central_africa|"
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			set_country_flag = FRA_coup_in_central_africa_flag
+		}
+
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_invasion_in_central_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_central_africa = yes
+			}
+			any_state = {
+				OR = {
+					state = 772
+					state = 539
+					state = 773
+					state = 660
+					state = 774
+				}
+				CONTROLLER = {
+					NOT = { has_war_with = ROOT }
+				}
+				any_neighbor_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			} 
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_central_africa }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invasion_in_central_africa|" 
+			random_state = { #find a neighbouring state of Syria that is controlled by an ally or ourselves
+				limit = {
+					OR = {
+						state = 772
+						state = 539
+						state = 773
+						state = 660
+						state = 774
+					}
+					not = { is_controlled_by = ROOT }
+					CONTROLLER = {
+						NOT = { has_war_with = ROOT }
+					}
+					any_neighbor_state = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				save_event_target_as = FRA_defender_state
+				random_neighbor_state = {
+					limit = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					save_event_target_as = FRA_attacker_state
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					division_template = {
+						name = "Central Africa Intervention Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							recon = { x = 0 y = 2 }
+						}
+					}
+					event_target:FRA_attacker_state = { #set up attacker unit(s)
+						create_unit = {
+							division = "name = \"Central Africa Force 1\" division_template = \"Central Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Central Africa Force 2\" division_template = \"Central Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Central Africa Force 3\" division_template = \"Central Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Central Africa Force 4\" division_template = \"Central Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"Central Africa Force 5\" division_template = \"Central Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_defender_state = { #set up defender unit(s)
+				CONTROLLER = {
+					division_template = {
+						name = "Central Africa Defense Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_defender_state = { #set up defenders
+						create_unit = {
+							division = "name = \"Central Africa Defense Force 1\" division_template = \"Central Africa Defense Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					start_border_war = {
+						change_state_after_war = no
+						attacker = {
+							state = event_target:FRA_attacker_state
+							num_provinces = 4
+							on_win = FRA_central_africa_intervention.1
+							on_lose = FRA_central_africa_intervention.2
+							on_cancel = FRA_central_africa_intervention.3
+						}
+						defender = {
+							state = event_target:FRA_defender_state
+							num_provinces = 4
+							on_win = FRA_central_africa_intervention.2
+							on_lose = FRA_central_africa_intervention.1
+							on_cancel = FRA_central_africa_intervention.3
+						}
+					}
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_promise_independence_to_west_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_west_africa = yes
+			}
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_west_africa }
+
+		
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_west_africa|" 
+			set_country_flag = FRA_west_africa_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				25 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.4 }
+					FRA_transfer_western_africa_effect = yes
+					every_owned_state = {
+						limit = {
+							is_controlled_by = ROOT
+							OR = {
+								state = 557
+								state = 272
+								state = 556
+								state = 780
+								state = 779
+								state = 778
+								state = 781
+								state = 776
+							}
+						}
+						add_compliance = 5
+					}
+				}
+				75 = {}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	FRA_prepare_coup_in_west_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_west_africa = yes
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = { 
+			has_completed_focus = FRA_intervention_in_west_africa 
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_west_africa|" 
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			set_country_flag = FRA_coup_in_west_africa_flag
+						
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_invasion_in_west_africa = {
+		available = { 
+			NOT = {
+				FRA_controls_west_africa = yes
+			}
+			any_state = {
+				OR = {
+						state = 557
+						state = 272
+						state = 556
+						state = 780
+						state = 779
+						state = 778
+						state = 781
+						state = 776
+				}
+				CONTROLLER = {
+					NOT = { has_war_with = ROOT }
+				}
+				any_neighbor_state = {
+					CONTROLLER = {
+						OR = {
+							tag = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+				}
+			} 
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_west_africa }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invasion_in_west_africa|" 
+			random_state = { #find a neighbouring state of Syria that is controlled by an ally or ourselves
+				limit = {
+					OR = {
+						state = 557
+						state = 272
+						state = 556
+						state = 780
+						state = 779
+						state = 778
+						state = 781
+						state = 776
+					}
+					not = { is_controlled_by = ROOT }
+					CONTROLLER = {
+						NOT = { has_war_with = ROOT }
+					}
+					any_neighbor_state = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+				}
+				save_event_target_as = FRA_defender_state
+				random_neighbor_state = {
+					limit = {
+						CONTROLLER = {
+							OR = {
+								tag = ROOT
+								is_in_faction_with = ROOT
+							}
+						}
+					}
+					save_event_target_as = FRA_attacker_state
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					division_template = {
+						name = "West Africa Intervention Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_attacker_state = { #set up attacker unit(s)
+						create_unit = {
+							division = "name = \"West Africa Force 1\" division_template = \"West Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"West Africa Force 2\" division_template = \"West Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"West Africa Force 3\" division_template = \"West Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"West Africa Force 4\" division_template = \"West Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+						create_unit = {
+							division = "name = \"West Africa Force 5\" division_template = \"West Africa Intervention Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_defender_state = { #set up defender unit(s)
+				CONTROLLER = {
+					division_template = {
+						name = "West Africa Defense Force" 	
+						division_names_group = FRA_INF_01
+						is_locked = yes
+						regiments = {
+							infantry = { x = 0 y = 0 }		
+							infantry = { x = 0 y = 1 }		
+							infantry = { x = 0 y = 2 }
+
+							infantry = { x = 1 y = 0 }		
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }		
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = {x = 0 y = 1 }
+						}
+					}
+					event_target:FRA_defender_state = { #set up defenders
+						create_unit = {
+							division = "name = \"West Africa Defense Force 1\" division_template = \"West Africa Defense Force\" start_experience_factor = 0.5"  
+							owner = PREV
+						}
+					}
+				}
+			}
+			event_target:FRA_attacker_state = {
+				CONTROLLER = {
+					start_border_war = {
+						change_state_after_war = no
+						attacker = {
+							state = event_target:FRA_attacker_state
+							num_provinces = 4
+							on_win = FRA_west_africa_intervention.1
+							on_lose = FRA_west_africa_intervention.2
+							on_cancel = FRA_west_africa_intervention.3
+						}
+						defender = {
+							state = event_target:FRA_defender_state
+							num_provinces = 4
+							on_win = FRA_west_africa_intervention.2
+							on_lose = FRA_west_africa_intervention.1
+							on_cancel = FRA_west_africa_intervention.3
+						}
+					}
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+	FRA_promise_independence_to_madagascar = {
+		available = {  
+			NOT = {
+				543 = {
+					OR = {
+						is_controlled_by = ROOT
+						CONTROLLER = {
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+		} 
+
+		visible = { has_completed_focus = FRA_intervention_in_madagascar }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promise_independence_to_madagascar|" 
+			set_country_flag = FRA_madagascar_promised_independence
+			custom_effect_tooltip = FRA_promise_independence_tt
+			random_list = {
+				30 = {
+					VIC = { country_event = LaR_france_vichy_notification_events.6 }
+					transfer_state = 543
+					543 = {
+						add_compliance = 5
+					}
+				}
+				70 = {}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 3
+		}
+	}
+	FRA_prepare_coup_in_madagascar = {
+		available = { 
+			NOT = {
+				543 = {
+					OR = {
+						is_controlled_by = ROOT
+						CONTROLLER = {
+							is_subject_of = ROOT
+						}
+					}
+				}
+			}
+			has_intelligence_agency = yes
+		} 
+
+		visible = { 
+			has_completed_focus = FRA_intervention_in_madagascar
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_prepare_coup_in_madagascar|" 
+			custom_effect_tooltip = FRA_prepare_coup_tt
+			set_country_flag = FRA_coup_in_madagascar_flag
+			
+		}
+		fire_only_once = yes
+		cost = 25
+		ai_will_do = {
+			factor = 0
+		}
+	}
+}
+
+FRA_decolonization = {
+	FRA_independence_for_syria_mission = {
+		available = {
+			country_exists = LEB
+			country_exists = SYR
+		}
+
+		activation = {
+			has_country_flag = FRA_syria_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = SYR
+				country_exists = LEB
+			}
+			680 = { is_controlled_by = ROOT }
+			677 = { is_controlled_by = ROOT }
+			554 = { is_controlled_by = ROOT }
+			553 = { is_controlled_by = ROOT }
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = LEB
+						is_core_of = SYR
+					}
+				}
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+	FRA_independence_for_indochina_mission = {
+		available = {
+			country_exists = LAO
+			country_exists = CAM
+			country_exists = VIN
+		}
+
+		activation = {
+			has_country_flag = FRA_indochina_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = CAM
+				country_exists = LAO
+				country_exists = VIN
+			}
+			671 = { is_controlled_by = ROOT }
+			670 = { is_controlled_by = ROOT }
+			286 = { is_controlled_by = ROOT }
+			741 = { is_controlled_by = ROOT }	
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = LAO
+						is_core_of = CAM
+						is_core_of = VIN
+					}
+				}
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+	FRA_independence_for_madagascar_mission = {
+		available = {
+			country_exists = MAD
+		}
+
+		activation = {
+			has_country_flag = FRA_madagascar_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = MAD
+			}
+			543 = { is_controlled_by = ROOT }
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			543 = {
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+	FRA_independence_for_north_africa_mission = {
+		available = {
+			country_exists = ALG
+			country_exists = MOR
+			country_exists = TUN
+		}
+
+		activation = {
+			has_country_flag = FRA_north_africa_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = MOR
+				country_exists = ALG
+				country_exists = TUN
+			}
+			461 = { is_controlled_by = ROOT }
+			462 = { is_controlled_by = ROOT }
+			459 = { is_controlled_by = ROOT }
+			513 = { is_controlled_by = ROOT }
+			460 = { is_controlled_by = ROOT }
+			458 = { is_controlled_by = ROOT }
+			665 = { is_controlled_by = ROOT }	
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = ALG
+						is_core_of = MOR
+						is_core_of = TUN
+					}
+				}
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+	FRA_independence_for_west_africa_mission = {
+		available = {
+			country_exists = NGR
+			country_exists = DAH
+			country_exists = TOG
+			country_exists = VOL
+			country_exists = IVO
+			country_exists = MLI
+			country_exists = GNA
+			country_exists = SEN
+			country_exists = MRT
+			
+		}
+
+		activation = {
+			has_country_flag = FRA_west_africa_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = NGR
+				country_exists = DAH
+				country_exists = TOG
+				country_exists = VOL
+				country_exists = IVO
+				country_exists = MLI
+				country_exists = GNA
+				country_exists = SEN
+				country_exists = MRT
+			}
+			FRA_controls_west_africa = yes
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = NGR
+						is_core_of = DAH
+						is_core_of = TOG
+						is_core_of = VOL
+						is_core_of = IVO
+						is_core_of = MLI
+						is_core_of = GNA
+						is_core_of = SEN
+						is_core_of = MRT
+					}
+				}
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+	FRA_independence_for_central_africa_mission = {
+		available = {
+			country_exists = RCG
+			country_exists = GAB
+			country_exists = CAR
+			country_exists = CMR
+			country_exists = CHA
+			
+		}
+
+		activation = {
+			has_country_flag = FRA_central_africa_promised_independence
+			has_war = no
+			NOT = {
+				country_exists = RCG
+				country_exists = GAB
+				country_exists = CAR
+				country_exists = CMR
+				country_exists = CHA
+			}
+			FRA_controls_central_africa = yes
+		}
+
+		days_mission_timeout = 180
+
+		timeout_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = RCG
+						is_core_of = GAB
+						is_core_of = CAR
+						is_core_of = CMR
+						is_core_of = CHA
+					}
+				}
+				add_resistance_target = {
+					amount = 10
+					tooltip = FRA_promised_independence_tt
+				}
+			}
+		}
+	}
+}
+
+operations = {
+
+		
+	saar_offensive = { 
+		priority = 50
+
+		icon = GFX_decision_infiltrate_state
+
+		available = {
+		}
+
+		visible = {
+			has_war_with = GER
+			NOT = {
+				controls_state = 42
+			}
+			is_ally_with = ENG
+			POL = { is_ally_with = ENG }
+			POL = { has_capitulated = no }	
+			original_tag = FRA
+			BEL = { NOT = { has_war_with = GER } }
+			HOL = { NOT = { has_war_with = GER } }
+			surrender_progress < 0.01
+			NOT = { has_global_flag = fall_of_france }
+		}
+
+		allowed = {
+			tag = FRA
+		}
+
+		fire_only_once = yes
+
+		days_remove = 40
+		
+		remove_trigger = {
+			has_war = no
+       		}
+		
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|saar_offensive|"
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+
+		targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.05
+				breakthrough_factor = 0.10
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+		FRA_move_capital_back_in_paris = {
+			icon = GFX_decision_eng_trade_unions_support
+			priority = 100
+			allowed = {
+				original_tag = FRA
+			}
+			cost = 75
+			available = {
+				surrender_progress < 0.05
+				any_enemy_country = {
+					is_major = yes
+				}
+				16 = {
+					is_owned_and_controlled_by = ROOT
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+			ai_will_do = {
+				base = 500
+				modifier = {
+					surrender_progress > 0.10
+					factor = 0
+				}
+			}
+			highlight_states = {
+				highlight_provinces = {
+					11506
+				}
+			}
+			visible = {
+				tag = FRA
+				any_enemy_country = {
+					is_major = yes
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_move_capital_back_in_paris|"
+				set_capital = { state = 16 }
+				add_war_support = 0.20
+				add_stability = 0.20
+			}
+		}
+
+		FRA_exile_guns = {
+			icon = GFX_decision_generic_industry
+			priority = 150
+			allowed = {
+				original_tag = FRA
+			}
+			cost = 100
+			available = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+				has_legitimacy > 85
+				}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_legitimacy > 95
+					factor = 500
+				}
+			}
+			visible = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_exile_guns|"
+				add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = ENG
+				}
+				add_legitimacy = -15
+			}
+		}
+
+		FRA_exile_suport = {
+			icon = GFX_decision_generic_wreckers
+			priority = 149
+			allowed = {
+				original_tag = FRA
+			}
+			cost = 100
+			available = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+				has_legitimacy > 90
+				}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_legitimacy > 95
+					factor = 500
+				}
+			}
+			visible = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_exile_suport|"
+				add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = 2000
+				producer = ENG
+				}
+				add_legitimacy = -20
+			}
+		}
+
+		FRA_exile_arillery = {
+			icon = GFX_decision_ger_military_buildup
+			priority = 148
+			allowed = {
+				original_tag = FRA
+			}
+			cost = 100
+			available = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+				has_legitimacy > 95
+				}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_legitimacy > 95
+					factor = 500
+				}
+			}
+			visible = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_exile_arillery|"
+				add_equipment_to_stockpile = {
+				type = artillery_equipment_1
+				amount = 1500
+				producer = ENG
+				}
+				add_legitimacy = -25
+			}
+		}
+	
+		FRA_exile_motorized = {
+			icon = GFX_decision_generic_trucks
+			priority = 148
+			allowed = {
+				original_tag = FRA
+			}
+			cost = 100
+			available = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+				has_legitimacy > 95
+				}
+			ai_will_do = {
+				base = 0
+				modifier = {
+					has_legitimacy > 95
+					factor = 500
+				}
+			}
+			visible = {
+				FRA = { is_ally_with = ENG }
+				FRA = { has_capitulated = yes }	
+				has_focus_tree = free_french_focus
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_exile_motorized|"
+				add_equipment_to_stockpile = {
+				type = motorized_equipment_1
+				amount = 500
+				producer = ENG
+				}
+				add_legitimacy = -25
+			}
+		}
+
+		FRA_move_capital_back_in_algiers = {
+		allowed = { original_tag = FRA }
+			icon = GFX_decision_eng_trade_unions_support
+			priority = 100
+			visible = {
+				original_tag = FRA
+				has_capitulated = yes
+			}
+			cost = 15
+			fire_only_once = yes
+			available = {
+				any_enemy_country = {
+					is_major = yes
+				}
+				NOT = {
+					capital_scope = {
+						state = 459
+					}
+				}
+				459 = {
+					is_controlled_by = FRA
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+			ai_will_do = {
+				base = 500
+			}
+			highlight_states = {
+				highlight_provinces = {
+					1145
+				}
+			}
+			visible = {
+				tag = FRA
+				FRA = { has_capitulated = yes }	
+				any_enemy_country = {
+					is_major = yes
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_move_capital_back_in_algiers|"
+				set_capital = { state = 459 }
+				add_state_core = 459
+				add_war_support = 0.08
+				add_stability = 0.05
+			}
+		}
+
+	FRA_move_capital_at_brazaville = {
+		allowed = { original_tag = FRA }
+			icon = GFX_decision_eng_trade_unions_support
+			priority = 90
+			visible = {
+				original_tag = FRA
+				has_capitulated = yes
+			}
+			cost = 10
+			fire_only_once = yes
+			available = {
+				any_enemy_country = {
+					is_major = yes
+				}
+				NOT = {
+					capital_scope = {
+						state = 772
+					}
+				}
+				772 = {
+					is_controlled_by = FRA
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+			ai_will_do = {
+				base = 500
+			}
+			highlight_states = {
+				highlight_provinces = {
+					8193
+				}
+			}
+			visible = {
+				tag = FRA
+				FRA = { has_capitulated = yes }	
+				any_enemy_country = {
+					is_major = yes
+				}
+				NOT = {
+					capital_scope = {
+						state = 16
+					}
+				}
+			}
+
+			complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_move_capital_at_brazaville|"
+				set_capital = { state = 772 }
+				add_state_core = 772
+				add_war_support = 0.05
+				add_stability = 0.03
+			}
+		}
+}
+
+FRA_closer_european_union_cat =  {
+	FRA_invite_to_the_european_union_decision = {
+		priority = 75
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		ai_will_do = {
+			base = 50
+		}
+
+		targets = { GER ITA AUS GRE DEN IRE POR SPR SWE FIN CZE POL HUN ROM EST LAT LIT BUL SLV CRO FRA ENG LUX HOL } #Avoid states that are not in the eu to this day such as SWI, NOR and YUG (Serbia),but include the UK for shits and giggles :D
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_government_in_exile = no
+				
+				NOT = {
+					has_war_with = ROOT
+				}
+				NOT = { has_country_flag = sent_eu_invitation_flag }
+			}
+		}
+
+		cost = 50
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		allowed = {
+			OR = {
+				original_tag = FRA
+			}
+		}
+
+		visible = {
+			FROM = {
+				is_in_faction = no
+				is_subject = no #It has to be here or the decision is cancelled by the taret trigger rather than the cancel trigger if it happens. Cancellation via target trigger doesn't run cancel_effect meaning following decisions get perma-locked by a flag that can't be removed
+				OR = { #needs to be here to cancel correctly if there is a ideology flip
+					has_government = neutrality
+					has_government = democratic
+				}
+			}
+			OR = {
+				has_completed_focus = FRA_the_european_union_base
+				has_completed_focus = FRA_the_european_union
+			}
+		}
+
+		available = {
+			NOT = {	has_country_flag = BEL_currently_taking_eu_decision_flag }	
+
+		}
+
+		cancel_trigger = {
+			FROM = {
+				OR = {
+					is_subject = yes
+					exists = no
+					is_in_faction = yes
+					NOT = {
+						has_government = neutrality
+						has_government = democratic
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_invite_to_the_european_union_decision|[From.GetName]"
+			set_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		remove_effect = {
+			FROM = {
+			}
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+	}
+
+	FRA_establish_research_sharing_group_decision = {
+		priority = 80
+	
+		icon = GFX_decision_hol_exchange_intelligence_data
+	
+		ai_will_do = {
+			base = 10
+		}
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		allowed = {
+			OR = { 
+				original_tag = FRA
+			}
+		}
+
+		visible = {
+			OR = {
+				has_completed_focus = FRA_the_european_union_base
+				has_completed_focus = FRA_the_european_union
+			}
+		}
+
+		available = {
+			NOT = {	has_country_flag = BEL_currently_taking_eu_decision_flag }
+			any_country = { is_in_faction_with = ROOT }
+		}
+
+		cancel_trigger = {
+			NOT = {
+				any_country = { is_in_faction_with = ROOT }
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_establish_research_sharing_group_decision|"
+			set_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+
+			add_to_tech_sharing_group = EU_tech_sharing_group
+
+			every_other_country = {
+				limit = {
+					is_in_faction_with = ROOT
+				}
+			}
+		}
+	}
+
+	FRA_propose_limited_federalization_descision = {
+		priority = 80
+	
+		icon = GFX_decision_hol_exchange_intelligence_data
+	
+		ai_will_do = {
+			base = 10
+		}
+
+		target_array = ROOT.faction_members
+
+		target_trigger = {
+			FROM = {
+				exists = yes
+				capital_scope = {
+					is_on_continent = europe
+				}
+			}
+		}
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		allowed = {
+			OR = { 
+				original_tag = FRA
+			}
+		}
+
+		visible = {
+			FROM = { is_government_in_exile = no } 
+			is_subject = no #has to be here or the target trigger will kill the decision rather than the cancel leading to cancel effects not being run
+			OR = {
+				has_completed_focus = FRA_the_european_union_base
+				has_completed_focus = FRA_the_european_union
+			}
+		}
+
+		available = {
+			NOT = {	has_country_flag = BEL_currently_taking_eu_decision_flag }
+			FROM = {
+				is_in_faction_with = ROOT
+			}
+		}
+
+		cancel_trigger = {
+			FROM = {
+				OR = {
+					is_subject = yes
+					is_government_in_exile = yes
+					exists = no
+					NOT = {
+						is_in_faction_with = ROOT
+					}
+				}
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_propose_limited_federalization_descision|[From.GetName]"
+			set_country_flag = BEL_currently_taking_eu_decision_flag
+
+		}
+
+		remove_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+			FROM = {
+			}
+
+			custom_effect_tooltip = if_they_accept_tt
+			effect_tooltip = {
+				ROOT = {
+					set_autonomy = {
+						target = FROM
+						autonomy_state = autonomy_eu_member
+						freedom_level = 0.5
+					}
+				}
+			}
+
+			custom_effect_tooltip = generic_more_likely_to_accept_tt
+			custom_effect_tooltip = more_likely_to_accept_federalization_tt
+			
+		}
+	}
+
+	FRA_centralize_the_european_union = {
+		priority = 100
+	
+		icon = GFX_decision_generic_form_nation
+	
+		ai_will_do = {
+			base = 10
+		}
+
+		cost = 100
+
+		days_remove = 30
+
+		fire_only_once = yes
+
+		allowed = {
+			OR = { 
+				original_tag = FRA
+			}
+		}
+
+		visible = {
+
+		}
+
+		available = {
+			NOT = {	has_country_flag = BEL_currently_taking_eu_decision_flag }
+			any_country = { has_autonomy_state = autonomy_eu_member }
+		}
+
+		cancel_trigger = {
+			NOT = {
+				any_country = { has_autonomy_state = autonomy_eu_member }
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_centralize_the_european_union|"
+			set_country_flag = BEL_currently_taking_eu_decision_flag
+		}
+
+		remove_effect = {
+
+			set_cosmetic_tag = european_union_leader
+			every_other_country = {
+				limit = {
+					has_autonomy_state = autonomy_eu_member
+				}
+				add_autonomy_ratio = { 
+					value = -0.25
+					localization = FRA_centralize_the_european_union
+				}
+			}
+		}
+	}
+
+}
+
+FRA_frankish_empire_category = {
+
+	FRA_restore_the_frankish_empire = {
+		priority = 30
+		icon = generic_form_nation
+		cost = 0
+		ai_will_do = { base = 100 }
+		allowed = { original_tag = FRA }
+		visible = { OR = { has_country_flag = iron_dawn_fra_king has_completed_focus = UFRA_orleanist_restoration has_completed_focus = UFRA_the_legitimate_heir has_completed_focus = FRA_restore_the_frankish_empire } }
+		fire_only_once = yes
+		highlight_states = {
+			highlight_state_targets = { state = 16 state = 15 state = 30 state = 23 state = 24 state = 33 state = 25 state = 19 state = 806 state = 31 state = 22 state = 26 state = 27 state = 20 state = 32 state = 735 state = 21 state = 851 state = 17 state = 18 state = 1140 state = 785 state = 29 state = 28 state = 980 state = 34 state = 6 state = 977 state = 8 state = 35 state = 7 state = 36 state = 978 state = 42 state = 51 state = 57 state = 56 state = 55 state = 50 state = 52 state = 53 state = 54 state = 59 state = 58 state = 845 state = 3 state = 847 state = 151 state = 846 state = 848 state = 153 state = 152 state = 976 state = 4 state = 975 state = 158 state = 159 state = 850 state = 39 state = 162 state = 160 state = 736 state = 852 state = 161 state = 157 state = 2 state = 1 state = 60 state = 1111 state = 853 state = 102 state = 172 state = 1143 state = 165 }
+		}
+		# the engine draws one hover color only: the claim lands are on the tooltip map instead
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_frankish_states_tt
+				16 = { is_owned_and_controlled_by = FRA }
+				15 = { is_owned_and_controlled_by = FRA }
+				30 = { is_owned_and_controlled_by = FRA }
+				23 = { is_owned_and_controlled_by = FRA }
+				24 = { is_owned_and_controlled_by = FRA }
+				33 = { is_owned_and_controlled_by = FRA }
+				25 = { is_owned_and_controlled_by = FRA }
+				19 = { is_owned_and_controlled_by = FRA }
+				806 = { is_owned_and_controlled_by = FRA }
+				31 = { is_owned_and_controlled_by = FRA }
+				22 = { is_owned_and_controlled_by = FRA }
+				26 = { is_owned_and_controlled_by = FRA }
+				27 = { is_owned_and_controlled_by = FRA }
+				20 = { is_owned_and_controlled_by = FRA }
+				32 = { is_owned_and_controlled_by = FRA }
+				735 = { is_owned_and_controlled_by = FRA }
+				21 = { is_owned_and_controlled_by = FRA }
+				851 = { is_owned_and_controlled_by = FRA }
+				17 = { is_owned_and_controlled_by = FRA }
+				18 = { is_owned_and_controlled_by = FRA }
+				1140 = { is_owned_and_controlled_by = FRA }
+				785 = { is_owned_and_controlled_by = FRA }
+				29 = { is_owned_and_controlled_by = FRA }
+				28 = { is_owned_and_controlled_by = FRA }
+				980 = { is_owned_and_controlled_by = FRA }
+				34 = { is_owned_and_controlled_by = FRA }
+				6 = { is_owned_and_controlled_by = FRA }
+				977 = { is_owned_and_controlled_by = FRA }
+				8 = { is_owned_and_controlled_by = FRA }
+				35 = { is_owned_and_controlled_by = FRA }
+				7 = { is_owned_and_controlled_by = FRA }
+				36 = { is_owned_and_controlled_by = FRA }
+				978 = { is_owned_and_controlled_by = FRA }
+				42 = { is_owned_and_controlled_by = FRA }
+				51 = { is_owned_and_controlled_by = FRA }
+				57 = { is_owned_and_controlled_by = FRA }
+				56 = { is_owned_and_controlled_by = FRA }
+				55 = { is_owned_and_controlled_by = FRA }
+				50 = { is_owned_and_controlled_by = FRA }
+				52 = { is_owned_and_controlled_by = FRA }
+				53 = { is_owned_and_controlled_by = FRA }
+				54 = { is_owned_and_controlled_by = FRA }
+				59 = { is_owned_and_controlled_by = FRA }
+				58 = { is_owned_and_controlled_by = FRA }
+				845 = { is_owned_and_controlled_by = FRA }
+				3 = { is_owned_and_controlled_by = FRA }
+				847 = { is_owned_and_controlled_by = FRA }
+				151 = { is_owned_and_controlled_by = FRA }
+				846 = { is_owned_and_controlled_by = FRA }
+				848 = { is_owned_and_controlled_by = FRA }
+				153 = { is_owned_and_controlled_by = FRA }
+				152 = { is_owned_and_controlled_by = FRA }
+				976 = { is_owned_and_controlled_by = FRA }
+				4 = { is_owned_and_controlled_by = FRA }
+				975 = { is_owned_and_controlled_by = FRA }
+				158 = { is_owned_and_controlled_by = FRA }
+				159 = { is_owned_and_controlled_by = FRA }
+				850 = { is_owned_and_controlled_by = FRA }
+				39 = { is_owned_and_controlled_by = FRA }
+				162 = { is_owned_and_controlled_by = FRA }
+				160 = { is_owned_and_controlled_by = FRA }
+				736 = { is_owned_and_controlled_by = FRA }
+				852 = { is_owned_and_controlled_by = FRA }
+				161 = { is_owned_and_controlled_by = FRA }
+				157 = { is_owned_and_controlled_by = FRA }
+				2 = { is_owned_and_controlled_by = FRA }
+				1 = { is_owned_and_controlled_by = FRA }
+				60 = { is_owned_and_controlled_by = FRA }
+				1111 = { is_owned_and_controlled_by = FRA }
+				853 = { is_owned_and_controlled_by = FRA }
+				102 = { is_owned_and_controlled_by = FRA }
+				172 = { is_owned_and_controlled_by = FRA }
+				1143 = { is_owned_and_controlled_by = FRA }
+				165 = { is_owned_and_controlled_by = FRA }
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_restore_the_frankish_empire|"
+			set_cosmetic_tag = FRA_frankish_empire
+			custom_effect_tooltip = iron_dawn_frankish_cores_tt
+			set_country_flag = FRA_frankish_empire_formed
+			hidden_effect = {
+				16 = { add_core_of = FRA }
+				15 = { add_core_of = FRA }
+				30 = { add_core_of = FRA }
+				23 = { add_core_of = FRA }
+				24 = { add_core_of = FRA }
+				33 = { add_core_of = FRA }
+				25 = { add_core_of = FRA }
+				19 = { add_core_of = FRA }
+				806 = { add_core_of = FRA }
+				31 = { add_core_of = FRA }
+				22 = { add_core_of = FRA }
+				26 = { add_core_of = FRA }
+				27 = { add_core_of = FRA }
+				20 = { add_core_of = FRA }
+				32 = { add_core_of = FRA }
+				735 = { add_core_of = FRA }
+				21 = { add_core_of = FRA }
+				851 = { add_core_of = FRA }
+				17 = { add_core_of = FRA }
+				18 = { add_core_of = FRA }
+				1140 = { add_core_of = FRA }
+				785 = { add_core_of = FRA }
+				29 = { add_core_of = FRA }
+				28 = { add_core_of = FRA }
+				980 = { add_core_of = FRA }
+				34 = { add_core_of = FRA }
+				6 = { add_core_of = FRA }
+				977 = { add_core_of = FRA }
+				8 = { add_core_of = FRA }
+				35 = { add_core_of = FRA }
+				7 = { add_core_of = FRA }
+				36 = { add_core_of = FRA }
+				978 = { add_core_of = FRA }
+				42 = { add_core_of = FRA }
+				51 = { add_core_of = FRA }
+				57 = { add_core_of = FRA }
+				56 = { add_core_of = FRA }
+				55 = { add_core_of = FRA }
+				50 = { add_core_of = FRA }
+				52 = { add_core_of = FRA }
+				53 = { add_core_of = FRA }
+				54 = { add_core_of = FRA }
+				59 = { add_core_of = FRA }
+				58 = { add_core_of = FRA }
+				845 = { add_core_of = FRA }
+				3 = { add_core_of = FRA }
+				847 = { add_core_of = FRA }
+				151 = { add_core_of = FRA }
+				846 = { add_core_of = FRA }
+				848 = { add_core_of = FRA }
+				153 = { add_core_of = FRA }
+				152 = { add_core_of = FRA }
+				976 = { add_core_of = FRA }
+				4 = { add_core_of = FRA }
+				975 = { add_core_of = FRA }
+				158 = { add_core_of = FRA }
+				159 = { add_core_of = FRA }
+				850 = { add_core_of = FRA }
+				39 = { add_core_of = FRA }
+				162 = { add_core_of = FRA }
+				160 = { add_core_of = FRA }
+				736 = { add_core_of = FRA }
+				852 = { add_core_of = FRA }
+				161 = { add_core_of = FRA }
+				157 = { add_core_of = FRA }
+				2 = { add_core_of = FRA }
+				1 = { add_core_of = FRA }
+				60 = { add_core_of = FRA }
+				1111 = { add_core_of = FRA }
+				853 = { add_core_of = FRA }
+				102 = { add_core_of = FRA }
+				172 = { add_core_of = FRA }
+				1143 = { add_core_of = FRA }
+				165 = { add_core_of = FRA }
+				14 = { add_claim_by = FRA }
+				61 = { add_claim_by = FRA }
+				62 = { add_claim_by = FRA }
+				64 = { add_claim_by = FRA }
+				65 = { add_claim_by = FRA }
+				9 = { add_claim_by = FRA }
+				69 = { add_claim_by = FRA }
+				972 = { add_claim_by = FRA }
+				75 = { add_claim_by = FRA }
+				74 = { add_claim_by = FRA }
+				70 = { add_claim_by = FRA }
+				155 = { add_claim_by = FRA }
+				974 = { add_claim_by = FRA }
+				109 = { add_claim_by = FRA }
+				103 = { add_claim_by = FRA }
+				1092 = { add_claim_by = FRA }
+				163 = { add_claim_by = FRA }
+				1141 = { add_claim_by = FRA }
+			}
+		}
+	}
+
+	FRA_move_capital_to_aachen = {
+	
+		priority = 30
+	
+		icon = GFX_decision_eng_trade_unions_support
+	
+		ai_will_do = {
+			base = 100
+		}
+	
+		allowed = {  
+			original_tag = FRA
+		}
+	
+		visible = { 
+			original_tag = FRA
+			OR = { has_country_flag = iron_dawn_fra_king has_completed_focus = UFRA_orleanist_restoration has_completed_focus = UFRA_the_legitimate_heir has_completed_focus = FRA_restore_the_frankish_empire }
+		} 
+
+		fire_only_once = yes
+	
+		available = {
+			is_subject = no
+			has_government = neutrality
+			51 = { is_owned_and_controlled_by = FRA }
+			has_country_flag = FRA_frankish_empire_formed
+		}
+	
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_move_capital_to_aachen|"
+			51 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_victory_points = {
+					province = 9522
+					value = 30
+				}
+			}
+			effect_tooltip = {
+				set_capital = {
+					state = 51
+				}
+			}
+			country_event = fpmleagues.16	
+		}
+	
+	}
+
+	FRA_crown_leader_emperor = {
+	
+		priority = 30
+	
+		icon = GFX_decision_eng_abdication_crisis
+	
+		ai_will_do = {
+			base = 100
+		}
+	
+		allowed = {  
+			original_tag = FRA
+		}
+	
+		visible = { 
+			original_tag = FRA
+			OR = { has_country_flag = iron_dawn_fra_king has_completed_focus = UFRA_orleanist_restoration has_completed_focus = UFRA_the_legitimate_heir has_completed_focus = FRA_restore_the_frankish_empire }
+		} 
+
+		fire_only_once = yes
+	
+		available = {
+			is_subject = no
+			has_government = neutrality
+			2 = { is_owned_and_controlled_by = FRA }
+			has_country_flag = FRA_frankish_empire_formed
+		}
+	
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_crown_leader_emperor|"
+			add_political_power = 100
+			add_country_leader_trait = FPM_emperor_of_the_romans
+		}
+	
+	}
+
+	FRA_form_hre = {
+
+		icon = generic_form_nation
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+
+			is_subject = no
+
+			# Germany
+			custom_trigger_tooltip = {
+				tooltip = form_hre_germany_required_states_tt
+				controls_state = 51
+				controls_state = 42
+				controls_state = 56
+				controls_state = 57
+				controls_state = 55
+				controls_state = 50
+				controls_state = 978 #BADEN
+				controls_state = 59
+				controls_state = 58
+				controls_state = 909 #New state of SCHLESWIG
+				controls_state = 60
+				controls_state = 54
+				controls_state = 52
+				controls_state = 53
+				controls_state = 61
+				controls_state = 64
+				controls_state = 65
+				controls_state = 62
+				controls_state = 68
+				controls_state = 66
+				controls_state = 67
+				controls_state = 63
+			}
+
+			controls_state = 8
+			controls_state = 28
+			controls_state = 735
+			controls_state = 69
+			controls_state = 972
+			controls_state = 9
+			controls_state = 75
+			controls_state = 74
+			controls_state = 158
+			controls_state = 159
+			controls_state = 39
+			controls_state = 850
+			controls_state = 160
+			controls_state = 161
+			controls_state = 162
+			controls_state = 736
+			controls_state = 852
+			controls_state = 102
+			controls_state = 853
+
+			# Switzerland
+			custom_trigger_tooltip = {
+				tooltip = form_country_switzerland_required_states_tt
+				controls_state = 3 #Swiss Plateau
+				controls_state = 151 #Eastern Swiss Alps
+				controls_state = 845 #Jura Mountains
+				controls_state = 847 #Western Swiss Alps
+				controls_state = 846 #Ticino
+			}
+
+			# Austria
+			custom_trigger_tooltip = {
+				tooltip = form_country_austria_required_states_tt
+				controls_state = 848
+				controls_state = 153
+				controls_state = 152
+				controls_state = 4
+				controls_state = 975
+				controls_state = 976
+				controls_state = 848 #Vorarlberg
+			}
+
+			# Netherlands
+			custom_trigger_tooltip = {
+				tooltip = form_eu_netherlands_required_states_tt
+				controls_state = 7
+				controls_state = 35
+				controls_state = 36
+			}
+
+			# Belgium
+			custom_trigger_tooltip = {
+				tooltip = form_eu_belgium_required_states_tt
+				controls_state = 6
+				controls_state = 34
+				controls_state = 977
+				controls_state = 980
+			}
+			
+		}
+
+		visible = {
+			has_country_flag = FRA_frankish_empire_formed
+			NOT = { has_global_flag = form_hre_flag }
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_form_hre|"
+
+			set_cosmetic_tag = HRE_UNIFIED
+
+			8 = { add_core_of = ROOT } #Luxembourg
+			28 = { add_core_of = ROOT } #Alsace
+			735 = { add_core_of = ROOT } #Savoy
+			158 = { add_core_of = ROOT } #Piedmont
+			159 = { add_core_of = ROOT } #Lombardy
+			39 = { add_core_of = ROOT } #South Tyrol
+			160 = { add_core_of = ROOT } #Veneto
+			161 = { add_core_of = ROOT } #Emilia Romagna
+			162 = { add_core_of = ROOT } #Tuscany
+			736 = { add_core_of = ROOT } #Litorale
+			850 = { add_core_of = ROOT } #Trentino
+			852 = { add_core_of = ROOT } #Istria
+			102 = { add_core_of = ROOT } #North Slovenia
+			853 = { add_core_of = ROOT } #Ljubljana
+
+			#Czechoslovakia, not all
+			69 = { add_core_of = ROOT } #Sudetenland
+			972 = { add_core_of = ROOT } #South Sudetenland
+			9 = { add_core_of = ROOT } #Bohemia
+			75 = { add_core_of = ROOT } #Moravia
+			74 = { add_core_of = ROOT } #East Sudetenland
+
+			#Germany
+			custom_effect_tooltip = form_hre_germany_coring_states_tt
+			hidden_effect = {
+				51 = { add_core_of = ROOT } # Rhineland
+				42 = { add_core_of = ROOT } # Moselland
+				56 = { add_core_of = ROOT } # Weser-ems
+				57 = { add_core_of = ROOT } # Westfalen
+				55 = { add_core_of = ROOT } # Hessen
+				50 = { add_core_of = ROOT } # Wurttemberg
+				978 = { add_core_of = ROOT } # Baden
+				59 = { add_core_of = ROOT } # Hannover
+				58 = { add_core_of = ROOT } # Holstein
+				909 = { add_core_of = ROOT } # Schleswig
+				60 = { add_core_of = ROOT } # Thuringia
+				54 = { add_core_of = ROOT } # Franken
+				52 = { add_core_of = ROOT } # Oberbayern
+				53 = { add_core_of = ROOT } # Niederbayern
+				61 = { add_core_of = ROOT } # Mecklenburg
+				64 = { add_core_of = ROOT } # Brandenberg
+				65 = { add_core_of = ROOT } # Sachsen
+				62 = { add_core_of = ROOT } # Vorpommern
+				68 = { add_core_of = ROOT } # Ostmark
+				66 = { add_core_of = ROOT } # Niederschlesien
+				67 = { add_core_of = ROOT } # Oberschlesien
+				63 = { add_core_of = ROOT } # Hinterpommern
+			}
+
+			# Switzerland
+			custom_effect_tooltip = form_country_switzerland_coring_states_tt
+			hidden_effect = {
+				3 = { add_core_of = ROOT }
+				151 = { add_core_of = ROOT }
+				845 = { add_core_of = ROOT }
+				847 = { add_core_of = ROOT }
+				846 = { add_core_of = ROOT }
+			}
+
+			# Austria
+			custom_effect_tooltip = form_country_austria_coring_states_tt
+			hidden_effect = {
+				848 = { add_core_of = ROOT }
+				153 = { add_core_of = ROOT }
+				152 = { add_core_of = ROOT }
+				4 = { add_core_of = ROOT }
+				975 = { add_core_of = ROOT }
+				976 = { add_core_of = ROOT }
+			}
+
+			# Netherlands
+			custom_effect_tooltip = form_eu_netherlands_coring_states_tt
+			hidden_effect = {
+				7 = { add_core_of = ROOT }
+				35 = { add_core_of = ROOT }
+				36 = { add_core_of = ROOT }
+			}
+
+			# Belgium
+			custom_effect_tooltip = form_eu_belgium_coring_states_tt
+			hidden_effect = {
+				6 = { add_core_of = ROOT }
+				34 = { add_core_of = ROOT }
+				977 = { add_core_of = ROOT }
+				980 = { add_core_of = ROOT }
+			}
+
+			hidden_effect = {
+				news_event = { id = wtt_news.70 hours = 6 }
+				set_global_flag = form_hre_flag
+			}
+
+		}
+
+		ai_will_do = {
+			factor = 200
+		}
+	}
+
+# ==========================================================
+
+}
+
+FRA_spanish_intervention_category = {
+	FRA_ban_non_military_aid = {
+		available = {  }
+
+		visible = { has_country_flag = FRA_non_military_aid_allowed }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_ban_non_military_aid|"
+			clr_country_flag = FRA_non_military_aid_allowed
+			set_country_flag = FRA_non_intervention
+		}
+
+		cost = 0
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_stability < 0.3
+				add = 5
+			}
+		}
+	}
+
+	FRA_ban_arms_purchases = {
+		available = {  }
+
+		visible = { has_country_flag = FRA_arms_purchases_allowed }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_ban_arms_purchases|"
+			clr_country_flag = FRA_arms_purchases_allowed
+			set_country_flag = FRA_non_intervention
+		}
+
+		cost = 0
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_stability < 0.4
+				add = 5
+			}
+		}
+	}
+
+	FRA_ban_sending_weapons = {
+		available = {  }
+
+		visible = { has_country_flag = FRA_sending_weapons_allowed }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_ban_sending_weapons|"
+			clr_country_flag = FRA_sending_weapons_allowed
+		}
+
+		cost = 0
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_stability < 0.45
+				add = 5
+			}
+		}
+	}
+
+	FRA_ban_volunteer_work = {
+		available = {  }
+
+		visible = { has_country_flag = FRA_volunteer_work_allowed }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_ban_volunteer_work|"
+			clr_country_flag = FRA_volunteer_work_allowed
+		}
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_stability < 0.5
+				add = 5
+			}
+		}
+		cost = 0
+	}
+
+	FRA_ban_covert_intervention = {
+		available = {
+			NOT = {
+				any_other_country = {
+					has_volunteers_amount_from = {
+						tag = ROOT
+						count > 0
+					}
+				}
+			}
+		}
+
+		visible = { has_country_flag = FRA_covert_intervention_allowed }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_ban_covert_intervention|"
+			clr_country_flag = FRA_covert_intervention_allowed
+			#recall_volunteers_from = SPR
+		}
+
+		cost = 0
+		ai_will_do = {
+			base = 0
+			modifier = {
+				has_stability < 0.55
+				add = 5
+			}
+		}
+	}
+
+}
+
+political_actions = {
+	UFRA_new_kingdom = {
+		allowed = {
+			original_tag = FRA
+		}
+		available = { }
+
+		visible = {
+			has_completed_focus = UFRA_the_af_wins
+			NOT = {
+				has_completed_focus = UFRA_the_council_of_rambouillet
+				has_country_flag = FRA_queen_kingdom
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|UFRA_new_kingdom|"
+			hidden_effect = { set_country_flag = FRA_queen_kingdom }
+		}
+	}
+
+	FRA_strong_democracy = {
+		allowed = {
+			original_tag = FRA
+		}
+		available = {
+			hidden_trigger = {
+				NOT = { has_country_flag = FRA_colonial_aid_available_flag }
+			}
+		}
+
+		visible = {
+			has_government = democratic
+			hidden_trigger = {
+				NOT = { has_country_flag = FRA_colonial_aid_available_flag }
+			}
+		}
+
+		days_re_enable = 30
+		cost = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_strong_democracy|"
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = { has_country_flag = FRA_colonial_aid_available_flag }
+						NOT = {	has_country_flag = FRA_colonial_democracy_flag }
+					}
+					set_country_flag = FRA_colonial_democracy_flag
+				}
+				else_if = {
+					limit = {
+						has_country_flag = FRA_colonial_democracy_flag
+					}
+					clr_country_flag = FRA_colonial_democracy_flag
+					set_country_flag = FRA_colonial_aid_available_flag
+				}
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.10
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = -0.05
+			}
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+		}
+	}
+
+	UFRA_degaule_presidency = {
+		allowed = {
+			original_tag = FRA
+		}
+		available = { }
+
+		visible = {
+			has_completed_focus = UFRA_defensive_strategems
+			NOT = { has_government = fascism }
+			NOT = { has_completed_focus = UFRA_degaule_presidency }
+			NOT = {
+				OR = {
+					has_global_flag = his_only
+				}
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|UFRA_degaule_presidency|"
+			complete_national_focus = UFRA_degaule_presidency
+		}
+		ai_will_do = {
+			base = 5
+			modifier = {
+				has_stability < 0.3
+				factor = 0
+			}
+		}
+	}
+}

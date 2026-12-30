@@ -1,0 +1,408 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/bra.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	BRA_arlindo_veiga_dos_santos={
+		name=BRA_arlindo_veiga_dos_santos
+		portraits={
+			civilian={
+				large=GFX_portrait_BRA_arlindo_veiga_dos_santos #Can become country leader later (via Portugal FT)
+			}
+		}
+		country_leader = {
+			expire = "1954.8.24"
+			ideology = despotism
+			id=-1
+			traits = {
+				staunch_monarchist
+			}
+		}
+	}
+	BRA_pedro_gastao = {
+		name = BRA_pedro_gastao
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_BRA_pedro_gastao
+				small = GFX_reborn_idea_BRA_pedro_gastao 
+			}
+		}
+		#country_leader = {
+		#	ideology = moderatism
+		#	expire = "1965.1.1"
+		#	id=-1
+		#	traits = {
+		#	}
+		#}
+	}
+	BRA_eurico_gaspar_dutra = {
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			name=BRA_eurico_gaspar_dutra
+			portraits={
+				army={
+					large=GFX_reborn_photo_BRA_eurico_gaspar_dutra
+					small=GFX_reborn_idea_BRA_eurico_gaspar_dutra
+				}
+				civilian={
+					large=GFX_reborn_photo_BRA_eurico_gaspar_dutra
+					small=GFX_reborn_idea_BRA_eurico_gaspar_dutra
+				}
+			}
+			advisor={
+				cost = 150
+				slot = political_advisor 
+				idea_token = BRA_eurico_gaspar_dutra
+				allowed = {
+					OR = {
+						original_tag = BRA
+						original_tag = POR
+					}
+					has_dlc = "Trial of Allegiance"
+				}
+				available = {
+					IF = {
+						limit = {
+							original_tag = BRA
+						}
+						OR = { 
+							always = no # Iron Dawn: odak yok (BRA_posts_for_generals) 
+							always = no # Iron Dawn: odak yok (BRA_issue_lordships)
+						}
+					}
+					is_country_leader = no
+				}
+				traits = {
+					BRA_minister_of_defense
+				}
+			}	
+			corps_commander={
+				traits={ ranger }
+				skill=3
+				attack_skill=2
+				defense_skill=3
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Trial of Allegiance"}
+			}
+			name=BRA_eurico_gaspar_dutra
+			portraits={
+				army={
+					large=GFX_reborn_photo_BRA_eurico_gaspar_dutra
+					small=GFX_reborn_idea_BRA_eurico_gaspar_dutra
+				}
+			}
+			corps_commander={
+				traits={ ranger }
+				skill=3
+				attack_skill=2
+				defense_skill=3
+				planning_skill=2
+				logistics_skill=3
+				legacy_id=-1
+			}
+		}
+	}
+	BRA_augusto_rademaker={
+		name=BRA_augusto_rademaker
+		portraits={
+			army={
+				large=GFX_reborn_photo_BRA_augusto_rademaker
+				small=GFX_portrait_BRA_augusto_rademaker_small
+			}
+		}
+		navy_leader={
+			traits = {navy_career_officer}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			maneuvering_skill=1
+			coordination_skill=2
+			legacy_id=-1
+		}
+	}
+	BRA_eduardo_gomes={
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			name=BRA_eduardo_gomes
+			portraits={
+				army={
+					small=GFX_reborn_idea_BRA_eduardo_gomes
+					large=GFX_reborn_photo_BRA_eduardo_gomes
+				}
+			}
+			advisor={
+				cost = 100
+				slot = theorist
+				idea_token = BRA_eduardo_gomes
+				ledger = air
+				allowed = {
+					OR = {
+						original_tag = BRA
+						original_tag = POR
+					}
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+			}	
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			name=BRA_eduardo_gomes
+			portraits={
+				army={
+					small=GFX_reborn_idea_BRA_eduardo_gomes
+					large=GFX_reborn_photo_BRA_eduardo_gomes
+				}
+			}
+			advisor={
+				cost = 100
+				slot = theorist
+				idea_token = BRA_eduardo_gomes
+				ledger = air
+				allowed = {
+					original_tag = BRA
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+			}	
+		}
+	}
+	BRA_nero_fiuza_de_castro={
+		name=BRA_nero_fiuza_de_castro
+		portraits={
+			army={
+				small=GFX_reborn_idea_BRA_nero_fiuza_de_castro
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = BRA_nero_fiuza_de_castro
+			allowed = {
+				original_tag = BRA
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+	BRA_ismael_motta_paes={
+		name=BRA_ismael_motta_paes
+		portraits={
+			army={
+				small=GFX_reborn_idea_BRA_ismael_motta_paes
+			}
+		}
+		advisor={	
+			slot = air_chief
+			idea_token = BRA_ismael_motta_paes
+			allowed = {
+				original_tag = BRA
+			}
+			traits = {
+				air_chief_night_operations_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+	BRA_epaminondas_dos_santos={
+		name=BRA_epaminondas_dos_santos
+		portraits={
+			army={
+				small=GFX_reborn_idea_BRA_epaminondas_dos_santos
+			}
+		}
+		advisor={	
+			slot = high_command
+			idea_token = BRA_epaminondas_dos_santos
+			ledger = air
+			allowed = {
+				original_tag = BRA
+			}
+			traits = {
+				air_air_combat_training_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+	BRA_agliberto_vieira={
+		name=BRA_agliberto_vieira
+		portraits={
+			army={
+				small=GFX_reborn_idea_BRA_agliberto_vieira
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = BRA_agliberto_vieira
+			ledger = navy
+			allowed = {
+				original_tag = BRA
+			}
+			traits = {
+				navy_naval_air_defense_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+	BRA_artur_da_costa_e_silva={
+		name=BRA_artur_da_costa_e_silva
+		portraits={
+			army={
+				small=GFX_reborn_idea_BRA_artur_da_costa_e_silva
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = BRA_artur_da_costa_e_silva
+			ledger = army
+			allowed = {
+				original_tag = BRA
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}		
+	}
+	BRA_osvaldo_aranha={
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			portraits={
+				army={
+					small=GFX_reborn_idea_BRA_osvaldo_aranha
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = BRA_osvaldo_aranha
+				allowed  = {
+					original_tag  = BRA
+				}
+				traits  = {
+					compassionate_gentleman 
+				}
+			}
+			name=BRA_osvaldo_aranha	
+		}	
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			portraits={
+				civilian={
+					small=GFX_reborn_idea_BRA_osvaldo_aranha
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = BRA_osvaldo_aranha
+				allowed  = {
+					original_tag  = BRA
+				}
+				available = {
+					#NOT = {
+					#	has_government = fascism
+					#	has_government = communism
+					#}
+				}
+				traits  = {
+					BRA_renowned_ambassador
+				}
+			}	
+			name=BRA_osvaldo_aranha
+		}
+	}
+	BRA_afranio_de_mello_franco={
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			portraits={
+				army={
+					small=GFX_reborn_idea_BRA_afranio_de_mello_franco
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = BRA_afranio_de_mello_franco
+				allowed  = {
+					original_tag  = BRA
+				}
+				traits  = {
+					popular_figurehead 
+				}
+			}
+			name=BRA_afranio_de_mello_franco	
+		}	
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			portraits={
+				army={
+					small=GFX_reborn_idea_BRA_afranio_de_mello_franco
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = BRA_afranio_de_mello_franco
+				allowed  = {
+					original_tag  = BRA
+				}
+				available = {
+					NOT = {
+						has_government = fascism
+						has_government = communism
+					}
+				}
+				traits  = {
+					BRA_nobel_peace_prize_nominee
+				}
+
+				on_add = {
+					BRA = { set_rule = { can_send_volunteers = yes } }
+				}
+			}	
+			name=BRA_afranio_de_mello_franco
+		}
+	}
+}

@@ -1,0 +1,185 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/bel.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	BEL_paul_henri_spaak = {
+		instance = {
+			allowed = {
+				has_dlc = "Gotterdammerung"
+			}
+			name = BEL_paul_henri_spaak
+			portraits={
+				civilian={
+					large = GFX_reborn_photo_BEL_paul_henri_spaak 
+					small = GFX_reborn_idea_BEL_paul_henri_spaak 
+				}
+			}
+#			country_leader = {
+#				ideology = socialism
+#				expire = 1965.1.1.1
+#				id = -1
+#				traits={ BEL_diplomatic_titan }
+#			}
+			advisor={
+				slot = political_advisor
+				idea_token = BEL_paul_henri_spaak
+				allowed  = {
+					original_tag  = BEL
+				}
+				available = {
+					NOT = {
+						has_country_leader = {
+							ruling_only = yes
+							character = BEL_paul_henri_spaak
+						}
+					}
+				}
+				traits  = {
+					BEL_canny_diplomat 
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Gotterdammerung"
+				}
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = BEL_paul_henri_spaak
+				allowed  = {
+					original_tag  = BEL
+				}
+				traits  = {
+					captain_of_industry 
+				}
+			}
+			name=BEL_paul_henri_spaak
+			portraits={
+				army={
+					small=GFX_reborn_idea_BEL_paul_henri_spaak
+				}
+			}
+		}
+	}
+	BEL_raoul_van_overstraeten = {
+		instance = { 
+			allowed = {
+				has_dlc = "Gotterdammerung"
+			}
+
+			name = BEL_raoul_van_overstraeten
+
+			portraits = {
+				army = {
+					large = GFX_portrait_BEL_raoul_van_overstraeten
+					small = GFX_portrait_BEL_raoul_van_overstraeten_small
+				}
+			}
+
+			field_marshal = {
+				traits = { brilliant_strategist }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 3
+				visible = {
+					OR = {
+						always = no # Iron Dawn: odak yok (BEL_van_overstraeten_on_the_home_front)
+						always = no # Iron Dawn: odak yok (CONGO_appoint_van_overstraeten)
+					}
+				}
+			}
+
+			advisor = {
+				slot = army_chief
+				idea_token = BEL_raoul_van_overstraeten_army_chief
+				allowed = {
+					OR = { 
+						original_tag = BEL
+						original_tag = COG
+					}
+				}
+				available = {
+					OR = {
+						always = no # Iron Dawn: odak yok (BEL_van_overstraeten_on_the_home_front)
+						always = no # Iron Dawn: odak yok (CONGO_appoint_van_overstraeten)
+					}
+				}
+				
+				traits = {
+					army_chief_offensive_3
+				}
+				
+				cost = 200
+
+				ai_will_do = {
+					base = 1.000
+				}
+			}
+
+			advisor = {
+				slot = theorist
+				idea_token = BEL_raoul_van_overstraeten_theorist
+				allowed = {
+					OR = { 
+						original_tag = BEL
+						original_tag = COG
+					}
+				}
+				available = {
+					OR = {
+						always = no # Iron Dawn: odak yok (CONGO_appoint_van_overstraeten)
+						always = no # Iron Dawn: odak yok (BEL_van_overstraeten_on_the_home_front)
+					}
+				}
+				
+				traits = {
+					superior_firepower_expert
+				}
+				
+				cost = 200
+
+				ai_will_do = {
+					base = 1.000
+				}
+			}
+		}
+		instance = { 
+			allowed = {
+				NOT = { 
+					has_dlc = "Gotterdammerung"
+				}
+			}
+			name = BEL_raoul_van_overstraeten
+			portraits = {
+				army = {
+					small = GFX_idea_generic_air_europe_3
+				}
+			}
+			advisor = {
+				slot = army_chief
+				idea_token = BEL_raoul_van_overstraeten
+				allowed = {
+					OR = { 
+						original_tag = BEL
+						original_tag = COG
+					}
+				}
+				available = {
+				}
+				
+				traits = {
+					army_chief_offensive_3
+				}
+				
+				cost = 200
+				ai_will_do = {
+					base = 1.000
+				}
+			}
+		}
+	}
+}

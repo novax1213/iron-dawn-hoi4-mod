@@ -1,0 +1,60 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = TUR TUR = { NOT = { has_power_balance = { id = TUR_kemalism_islamism_bop } } } }
+				TUR = {
+					set_power_balance = {
+						id = TUR_kemalism_islamism_bop
+						left_side = TUR_bop_kemalism
+						right_side = TUR_bop_islamism
+						set_value = -0.4
+					}
+				}
+			}
+		}
+	}
+	# The balance ends on the Ottoman path and on Ataturk's own path (incl. after he recovers); it stays under Inonu or Cakmak
+	on_weekly_TUR = {
+		effect = {
+			# Restore the historical leader in saves from before the Caliph's role was gated.
+			if = {
+				limit = {
+					original_tag = TUR
+					has_government = neutrality
+					has_country_leader = { character = TUR_cal_omer_faruk ruling_only = yes }
+					NOT = {
+						has_country_flag = TUR_cal_caliphate
+						has_completed_focus = TUR_cal_crown_the_caliph
+					}
+					has_character = TUR_mustafa_kemal_ataturk
+					TUR_mustafa_kemal_ataturk = { has_ideology = kemalism }
+					TUR_cal_omer_faruk = { has_ideology = monarchism }
+				}
+				promote_character = { character = TUR_mustafa_kemal_ataturk ideology = kemalism }
+				TUR_cal_omer_faruk = {
+					remove_country_leader_role = { ideology = monarchism }
+				}
+			}
+			if = {
+				limit = {
+					has_power_balance = { id = TUR_kemalism_islamism_bop }
+					OR = {
+						has_completed_focus = TUR_pivot_to_the_past
+						has_country_flag = ataturk_enabled
+						AND = {
+							has_country_leader = { character = TUR_mustafa_kemal_ataturk ruling_only = yes }
+							OR = {
+								has_completed_focus = TUR_reconfigure_our_foreign_policy
+								has_completed_focus = TUR_establish_the_oguz_empire
+								has_completed_focus = TUR_continue_to_prioritise_balkan_integrity
+							}
+						}
+					}
+				}
+				remove_power_balance = { id = TUR_kemalism_islamism_bop }
+				country_event = { id = reborn_tur_bop.1 }
+			}
+		}
+	}
+}

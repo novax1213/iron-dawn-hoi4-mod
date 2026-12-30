@@ -1,0 +1,67 @@
+
+add_namespace = iron_dawn_bel_king
+
+country_event = {
+	id = iron_dawn_bel_king.1
+	title = iron_dawn_bel_king.1.t
+	desc = iron_dawn_bel_king.1.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = BEL
+	}
+
+	option = {
+		name = iron_dawn_bel_king.1.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 3
+				has_government = neutrality
+			}
+		}
+		add_ideas = IRON_DAWN_BEL_the_crown_restored
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.10
+		}
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+
+	option = {
+		name = iron_dawn_bel_king.1.b
+		ai_chance = {
+			base = 40
+			modifier = {
+				factor = 3
+				has_government = democratic
+			}
+		}
+		add_ideas = IRON_DAWN_BEL_the_constitutional_crown
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.05
+		}
+		add_political_power = 100
+		add_stability = 0.05
+	}
+
+	option = {
+		name = iron_dawn_bel_king.1.c
+		ai_chance = {
+			base = 30
+			modifier = {
+				factor = 3
+				has_war = yes
+			}
+		}
+		add_ideas = IRON_DAWN_BEL_the_soldier_king
+		army_experience = 50
+		add_war_support = 0.10
+		add_manpower = 15000
+	}
+}

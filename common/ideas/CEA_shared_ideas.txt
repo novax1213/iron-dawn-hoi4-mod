@@ -1,0 +1,1505 @@
+ideas = {
+
+	hidden_ideas = {
+		CEA_the_central_american_defense_pact_idea = {
+			allowed = {
+				always = no 
+			}
+			
+			available = {
+				CEA_basic_available_trigger = yes
+			}
+			
+			cancel = {
+				is_in_faction = no
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				ai_call_ally_desire_factor = 2
+				ai_get_ally_desire_factor = 2
+				ai_join_ally_desire_factor = 2
+			}
+		}
+	}
+
+	economy = {
+		law = yes
+		use_list_view = yes
+
+		HON_american_owned_industry_1 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_expected_value = 0.4
+				production_speed_industrial_complex_factor = -0.5
+				production_speed_arms_factory_factor = -0.3
+				production_speed_dockyard_factor = -0.3
+				industrial_capacity_factory = -0.25
+				guarantee_tension = 0.75
+				max_fuel_factor = -0.45
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+				custom_modifier_tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+			}
+
+			allowed_to_remove = {
+				custom_trigger_tooltip = {
+					tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+					ROOT = {
+						check_variable = {
+							HON_anti_american_focuses_taken > 2
+						}
+					}
+				}
+				hidden_trigger = {
+					always = no
+				}
+			}
+
+			cancel_if_invalid = no
+		}
+
+		### These next set of variuations are for going AGAINST the United States
+		## These will increase the expected consumer goods until the player can remove it
+
+		HON_american_owned_industry_5 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.45
+				production_speed_industrial_complex_factor = -0.5
+				production_speed_arms_factory_factor = -0.35
+				production_speed_dockyard_factor = -0.35
+				industrial_capacity_factory = -0.25
+				guarantee_tension = 0.75
+				max_fuel_factor = -0.45
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+				custom_modifier_tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+			}
+			
+			allowed_to_remove = {
+				custom_trigger_tooltip = {
+					tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+					ROOT = {
+						check_variable = {
+							HON_anti_american_focuses_taken > 2
+						}
+					}
+				}
+			}
+			
+			cancel_if_invalid = no
+		}
+
+		HON_american_owned_industry_6 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.5
+				production_speed_industrial_complex_factor = -0.6
+				production_speed_arms_factory_factor = -0.3
+				production_speed_dockyard_factor = -0.3
+				industrial_capacity_factory = -0.25
+				guarantee_tension = 0.75
+				max_fuel_factor = -0.45
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+				custom_modifier_tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+			}
+			
+			allowed_to_remove = {
+				custom_trigger_tooltip = {
+					tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+					ROOT = {
+						check_variable = {
+							HON_anti_american_focuses_taken > 2
+						}
+					}
+				}
+			}
+			
+			cancel_if_invalid = no
+		}
+
+		HON_american_owned_industry_7 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.55
+				production_speed_industrial_complex_factor = -0.65
+				production_speed_arms_factory_factor = -0.35
+				production_speed_dockyard_factor = -0.35
+				industrial_capacity_factory = -0.35
+				guarantee_tension = 0.75
+				max_fuel_factor = -0.45
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+				custom_modifier_tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+			}
+			
+			allowed_to_remove = {
+				custom_trigger_tooltip = {
+					tooltip = HON_taking_three_anti_american_focuses_removes_it_tt
+					ROOT = {
+						check_variable = {
+							HON_anti_american_focuses_taken > 2
+						}
+					}
+				}
+			}
+			
+			cancel_if_invalid = no
+		}
+
+		### The set going WITH the US will improve expected consuemr goods, roughly war economy level at best
+		## BUT with slight debuffs to production speed and industrial capacity, as well as fuel gain and max fuel
+		HON_american_owned_industry_2 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.3
+				production_speed_industrial_complex_factor = -0.45
+				production_speed_arms_factory_factor = -0.25
+				production_speed_dockyard_factor = -0.25
+				industrial_capacity_factory = -0.25
+				guarantee_tension = 0.7
+				max_fuel_factor = -0.4
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+			}
+			
+			allowed_to_remove = {
+				always = no
+			}
+			
+			cancel_if_invalid = no
+		}
+
+		HON_american_owned_industry_3 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.2
+				production_speed_industrial_complex_factor = -0.4
+				production_speed_arms_factory_factor = -0.2
+				production_speed_dockyard_factor = -0.2
+				industrial_capacity_factory = -0.2
+				guarantee_tension = 0.7
+				max_fuel_factor = -0.4
+				fuel_gain_factor = -0.6
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+			}
+			
+			allowed_to_remove = {
+				always = no
+			}
+			
+			cancel_if_invalid = no
+		}
+
+		HON_american_owned_industry_4 = {
+			picture = HON_american_owned_industry_icon
+			name = HON_american_owned_industry
+
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+		
+			modifier = {
+				consumer_goods_expected_value = 0.15
+				production_speed_industrial_complex_factor = -0.3
+				production_speed_arms_factory_factor = -0.15
+				production_speed_dockyard_factor = -0.15
+				industrial_capacity_factory = -0.2
+				guarantee_tension = 0.5
+				max_fuel_factor = -0.3
+				fuel_gain_factor = -0.4
+				agency_upgrade_time = 1.0
+
+				custom_modifier_tooltip = HON_american_financing_decisions_cheaper_and_stronger_tt
+			}
+			
+			allowed_to_remove = {
+				always = no
+			}
+			
+			cancel_if_invalid = no
+		}
+	}
+
+	country = {
+		CEA_revitalize_the_ROOT_industry = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		CEA_post_civil_war_hardships = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = generic_production_bonus
+			
+			modifier = {
+				stability_factor = -0.1 
+				political_power_gain = -0.1
+				consumer_goods_factor = 0.2
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+			}
+		}
+
+		CEA_the_banana_republic = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+			}
+
+			on_add = {
+				every_other_country = {
+					limit = { NOT = { original_tag = USA } }
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CEA_banana_republic_other_country
+					}
+				}
+
+				USA = {
+					add_opinion_modifier = {
+						target = ROOT
+						modifier = CEA_banana_republic_modifier
+					}
+				}
+
+				add_opinion_modifier = {
+					target = USA
+					modifier = CEA_banana_republic_modifier
+				}
+			}
+
+			on_remove = {
+				hidden_effect = {
+					every_other_country = {
+						remove_opinion_modifier = {
+							target = ROOT
+							modifier = CEA_banana_republic_other_country
+						}
+					}
+					USA = {
+						remove_opinion_modifier = {
+							target = ROOT
+							modifier = CEA_banana_republic_modifier
+						}
+					}
+					remove_opinion_modifier = {
+						target = USA 
+						modifier = CEA_banana_republic_modifier
+					}
+				}
+			}
+
+			removal_cost = -1
+
+			picture = CEA_banana_republic_icon
+
+			modifier = {
+				stability_factor = -0.05
+				political_power_gain = -0.1
+				industrial_capacity_factory = -0.1
+				custom_modifier_tooltip = CEA_countries_other_than_us_less_likely_to_trade_tt
+				custom_modifier_tooltip = CEA_able_to_ask_for_american_funding_tt
+				custom_modifier_tooltip = CEA_stability_drops_before_50_strike_tt
+			}
+		}
+
+		CEA_coffee_production_1 = {
+			name = CEA_coffee_production
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+			}
+
+			removal_cost = -1
+
+			picture = ETH_coffee_exports
+
+			modifier = {
+				consumer_goods_factor = -0.1
+				production_speed_buildings_factor = -0.05
+				research_speed_factor = -0.05
+			}
+		}
+
+		CEA_coffee_production_2 = {
+			name = CEA_coffee_production
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+			}
+
+			removal_cost = -1
+
+			picture = ETH_coffee_exports
+
+			modifier = {
+				consumer_goods_factor = -0.1
+			}
+		}
+
+		CEA_coffee_production_3 = { ##Nationalized Coffee Industry
+			name = CEA_coffee_production
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+			}
+
+			removal_cost = -1
+
+			picture = ETH_coffee_exports
+
+			modifier = {
+				political_power_factor = 0.1
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		CEA_coffee_production_4 = { ##Coffee Exports
+			name = CEA_coffee_production
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+			}
+
+			removal_cost = -1
+
+			picture = ETH_coffee_exports
+
+			modifier = {
+				political_power_factor = -0.05
+				consumer_goods_factor = -0.2
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		CEA_agriculture_above_all_idea = {
+			name = CEA_agriculture_above_all
+			picture = LIT_invested_in_farms
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = -0.05
+				stability_factor = 0.05
+				political_power_gain = 0.1
+				global_building_slots_factor = 0.1
+				consumer_goods_factor = -0.1
+			}
+		}
+
+		CEA_agriculture_above_all_idea_2 = {
+			name = CEA_agriculture_above_all
+			picture = LIT_invested_in_farms
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.1
+				global_building_slots_factor = 0.1
+				consumer_goods_factor = -0.15
+				production_speed_buildings_factor = 0.1
+			}
+		}
+
+		CEA_an_export_oriented_industry_idea = {
+			name = CEA_an_export_oriented_industry
+
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1
+				trade_opinion_factor = 0.2
+				global_building_slots_factor = 0.2
+			}
+		}
+
+		CEA_enhanced_manufacturing_plants_idea = {
+			name = CEA_enhanced_manufacturing_plants
+
+			picture = generic_local_self_management
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		CEA_repaying_the_american_debt = { ##If the player refuses to continue being a banana republic
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				USA = { exists = yes }
+				NOT = {
+					has_war_with = USA
+				}
+				check_variable = {
+					CEA_debt_payed_off < 100
+				}
+			}
+
+			removal_cost = -1
+
+			picture = CEA_repay_american_debt_icon
+
+			modifier = {
+				stability_factor = -0.1
+				consumer_goods_factor = 0.5
+				custom_modifier_tooltip = CEA_debt_must_be_payed_off_to_remove_tt
+			}
+		}
+
+		CEA_railway_expansion_idea = {
+			name = CEA_railway_expansion
+			picture = ARG_invest_in_railways
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_rail_way_factor = 0.1
+				production_speed_supply_node_factor = 0.05
+			}
+		}
+
+		CEA_profit_cuts = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.1
+				production_speed_buildings_factor = -0.1
+			}
+		}
+
+		CEA_railway_expansion_idea_2 = { ##Transportation of Goods
+			name = CEA_railway_expansion
+			picture = ARG_invest_in_railways
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_rail_way_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+				consumer_goods_factor = -0.1
+				line_change_production_efficiency_factor = 0.1
+			}
+		}
+
+		CEA_railway_expansion_idea_3 = { #Improved Arms Transport
+			name = CEA_railway_expansion
+			picture = ARG_invest_in_railways
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.1
+				production_speed_rail_way_factor = 0.1
+				production_speed_supply_node_factor = 0.05
+			}
+		}
+
+		CEA_railway_expansion_idea_4 = { #Both
+			name = CEA_railway_expansion
+			picture = ARG_invest_in_railways
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_industrial_complex_factor = 0.15
+				production_speed_rail_way_factor = 0.1
+				production_speed_supply_node_factor = 0.1
+				consumer_goods_factor = -0.1
+				line_change_production_efficiency_factor = 0.1
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		CEA_rosario_mining_company_2 = {
+			name = CEA_rosario_mining_company
+			picture = ARG_resource_extration_focus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				local_resources_factor = 0.15
+			}
+		}
+
+		### GUATEMALA - Uneven Economic Development
+		GUA_uneven_economic_development_1 = {
+			name = GUA_uneven_economic_development
+			picture = GUA_uneven_development_icon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = -0.15
+				consumer_goods_factor = 0.3
+				industrial_capacity_factory = -0.15
+			}
+		}
+
+		GUA_uneven_economic_development_2 = {
+			name = GUA_uneven_economic_development
+			picture = GUA_uneven_development_icon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = -0.1
+				consumer_goods_factor = 0.2
+				industrial_capacity_factory = -0.1
+			}
+		}
+
+		GUA_uneven_economic_development_3 = {
+			name = GUA_uneven_economic_development
+			picture = GUA_uneven_development_icon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = -0.05
+				consumer_goods_factor = 0.1
+				industrial_capacity_factory = -0.05
+			}
+		}
+
+		CEA_mal_de_panama = {
+			picture = CEA_mal_de_panama_icon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = -0.05
+				consumer_goods_factor = 0.1
+				local_resources_factor = -0.05
+			}
+		}
+
+		CEA_protection_over_our_crops = {
+			picture = LIT_invested_in_farms
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		CEA_trade_initiative_originator = {
+			name = CEA_trade_initiative
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				trade_opinion_factor = 0.3
+			}
+		}
+
+		CEA_trade_initiative_member = {
+			name = CEA_trade_initiative
+			picture = can_wartime_prices_and_trade_board
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				trade_opinion_factor = 0.1
+			}
+		}
+
+		CEA_manufacturing_initiative_originator = {
+			name = CEA_manufacturing_initiative
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		CEA_manufacturing_initiative_member = {
+			name = CEA_manufacturing_initiative
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		CEA_enforced_mandatory_training_idea_1 = {
+			name = CEA_enforce_mandatory_trainings
+			picture = chi_army_corruption3
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			on_remove = {
+				add_ideas = CEA_enforced_mandatory_training_idea_2
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				war_support_factor = -0.05
+				stability_factor = -0.05
+				army_attack_factor = 0.025
+				army_defence_factor = 0.025
+			}
+		}
+
+		CEA_enforced_mandatory_training_idea_2 = {
+			name = CEA_enforce_mandatory_trainings
+			picture = chi_army_corruption3
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		CEA_enforced_mandatory_training_idea_3 = {
+			name = CEA_enforce_mandatory_trainings
+			picture = chi_army_corruption3
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				conscription = 0.015
+				conscription_factor = 0.05
+			}
+		}
+
+		CEA_jungle_regiments_idea = {
+			name = CEA_jungle_regiments
+			picture = CEA_jungle_regiment_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_org_regain = 0.05
+				custom_modifier_tooltip = CEA_jungle_regiment_tt
+			}
+		}
+
+		CEA_ground_support_idea = {
+			name = CEA_ground_support
+			picture = generic_air_fighter
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				air_cas_present_factor = 0.1
+			}
+		}
+
+		CEA_naval_production_idea = {
+			name = CEA_naval_production
+			picture = AUS_naval_efficiency_idea
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		CEA_produce_naval_bombers_idea = {
+			name = CEA_produce_naval_bombers
+			picture = SWE_marauder_bombers
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			equipment_bonus = {
+				cv_small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.1 instant = yes
+				}
+				small_plane_naval_bomber_airframe = {
+					build_cost_ic = -0.15 instant = yes
+				}
+			}
+		}
+
+		CEA_open_foreing_relations = {
+			picture = generic_intel_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				improve_relations_maintain_cost_factor = -0.2
+				drift_defence_factor = 0.1
+			}
+		}
+
+		CEA_revolution_in_the_tropics_idea = {
+			picture = CEA_revolution_in_tropics_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			available = {
+				has_government = communism
+			}
+
+			modifier = {
+				offensive_war_stability_factor = 0.25
+				justify_war_goal_time = -0.15
+			}
+		}
+
+		CEA_revolution_in_the_tropics_idea_2 = {
+			name = CEA_revolution_in_the_tropics_idea
+			picture = CEA_revolution_in_tropics_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			available = {
+				has_government = communism
+			}
+
+			modifier = {
+				offensive_war_stability_factor = 0.25
+				justify_war_goal_time = -0.15
+				army_attack_factor = 0.03
+				army_defence_factor = 0.05
+			}
+		}
+
+		CEA_league_of_central_american_dictators = {
+			picture = CEA_league_of_dictators_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				is_in_faction = no
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				drift_defence_factor = 0.1
+				political_power_gain = 0.05
+				custom_modifier_tooltip = CEA_central_american_dictators_guarantee_each_other_tt
+			}
+		}
+
+		CEA_joint_economic_cooperation = {
+			picture = ARG_economic_reactivation
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				is_in_faction = no
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				consumer_goods_factor = -0.1
+				production_speed_buildings_factor = 0.05
+				industry_free_repair_factor = 0.3
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		CEA_free_trade_agreement = {
+			picture = ARG_economic_reactivation
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				NOT = {
+					has_war_with = HON
+				}
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.03
+			}
+		}
+
+		CEA_improved_mining_industry = {
+			picture = autarkic_economy
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				local_resources_factor = 0.1
+			}
+		}
+
+		CEA_allied_naval_training = {
+			picture = generic_navy_cruiser_warfare
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				naval_accidents_chance = -0.1
+				critical_receive_chance = -0.1
+				naval_damage_factor = 0.05
+				naval_defense_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+				naval_invasion_capacity = 2
+			}
+		}
+
+		CEA_bastion_of_central_america_1 = {
+			name = CEA_bastion_of_central_america
+			picture = CEA_bastion_of_central_america_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				offensive_war_stability_factor = 0.2
+				defensive_war_stability_factor = 0.3
+				trade_opinion_factor = 0.1
+				justify_war_goal_time = -0.1
+				army_attack_factor = 0.03
+				army_defence_factor = 0.05
+			}
+		}
+
+		CEA_bastion_of_central_america_2 = {
+			name = CEA_bastion_of_central_america
+			picture = CEA_bastion_of_central_america_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				offensive_war_stability_factor = 0.2
+				defensive_war_stability_factor = 0.3
+				trade_opinion_factor = 0.1
+				justify_war_goal_time = -0.1
+				army_attack_factor = 0.05
+				army_defence_factor = 0.1
+				research_speed_factor = 0.05
+				compliance_gain = 0.05
+				resistance_growth = -0.1
+			}
+		}
+	}
+
+	industrial_concern = {
+
+		CEA_rosario_mining_company_1 = {
+			name = CEA_rosario_mining_company
+
+			picture = generic_industrial_concern_1
+
+			cost = 75
+
+			allowed = {
+				OR = {
+					original_tag = HON
+					original_tag = NIC
+				}
+			}
+
+			visible = {
+				has_completed_focus = CEA_force_out_the_banana_companies
+			}
+
+			research_bonus = {
+				industry = 0.05
+				synth_resources = 0.1
+			}
+
+			modifier = {
+				local_resources_factor = 0.1
+			}
+
+			traits = { refinery_concern }
+
+			ai_will_do = {
+				factor = 1
+			}
+		}
+
+		CEA_united_fruit_company = {
+			name = "United Fruit Company"
+			picture = ECU_fruit_company_icon
+
+			allowed = {
+				always = no
+			}
+
+			cost = 100
+
+			allowed_to_remove = {
+				always = no
+			}
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			research_bonus = {
+				industry = 0.02
+			}
+
+			traits = { industrial_concern }
+
+			modifier = {
+				political_power_factor = -0.1
+				local_building_slots_factor = 0.05
+				consumer_goods_factor = 0.05
+				custom_modifier_tooltip = CEA_removed_if_theres_no_plantations_tt
+			}
+		}
+
+		CEA_united_fruit_company_2 = {
+			name = "United Fruit Company"
+			picture = ECU_fruit_company_icon
+
+			allowed = {
+				always = no
+			}
+
+			cost = 100
+
+			allowed_to_remove = {
+				always = no
+			}
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			research_bonus = {
+				industry = 0.04
+			}
+			
+			traits = { industrial_concern }
+
+			modifier = {
+				political_power_factor = -0.05
+				local_building_slots_factor = 0.075
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	}
+
+	aircraft_manufacturer = {
+		lockheed_CEA = {
+			name = lockheed
+			picture = lockheed
+
+			allowed = {
+				original_tag = HON
+			}
+
+			visible = {
+				has_completed_focus = CEA_import_american_companies
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+
+			traits = { medium_aircraft_manufacturer }
+
+			modifier = {
+			}
+		}
+	}
+
+	materiel_manufacturer = {
+		ford_motor_company_CEA = {
+			name = ford_motor_company
+			picture = ford_motor_company
+
+			allowed = {
+				original_tag = HON
+			}
+
+			visible = {
+				has_completed_focus = CEA_import_american_companies
+			}
+
+			research_bonus = {
+				motorized_equipment = 0.15
+			}
+
+			traits = { motorized_equipment_manufacturer }
+
+			modifier = {
+			}
+		}
+	}
+
+	tank_manufacturer = {
+		chrysler_CEA = {
+			name = chrysler
+			picture = chrysler
+
+			allowed = {
+				original_tag = HON
+			}
+
+			visible = {
+				has_completed_focus = CEA_import_american_companies
+			}
+
+			research_bonus = {
+				armor = 0.15
+			}
+
+			traits = { medium_tank_manufacturer }
+
+			modifier = {
+			}
+		}
+	}
+}

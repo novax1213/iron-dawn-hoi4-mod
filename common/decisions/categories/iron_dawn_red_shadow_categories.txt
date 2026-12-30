@@ -1,0 +1,25 @@
+iron_dawn_ks_category = {
+	icon = generic_political_actions
+	priority = 120
+	allowed = { original_tag = SOV }
+	visible = {
+		has_country_flag = sov_ks_active
+		NOT = { has_country_flag = sov_ks_lenin_leads }
+	}
+	visible_when_empty = yes
+}
+iron_dawn_ks_mexico_category = {
+	icon = generic_political_actions
+	priority = 110
+	allowed = { original_tag = SOV }
+	visible = {
+		has_country_flag = sov_ks_victory
+		NOT = { has_country_flag = sov_ks_lenin_in_chair }
+	}
+}
+iron_dawn_ks_world_category = {
+	icon = generic_political_actions
+	priority = 90
+	allowed = { original_tag = SOV }
+	visible = { has_country_flag = sov_ks_world_revolution_decisions }
+}

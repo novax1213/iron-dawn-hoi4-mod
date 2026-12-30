@@ -1,0 +1,345 @@
+# Iron Dawn: the Red Shadow, act three (Greater Russia, the German front, the epilogue)
+add_namespace = iron_dawn_ks
+add_namespace = iron_dawn_ks_news
+
+country_event = {
+	id = iron_dawn_ks.18
+	title = iron_dawn_ks.18.t
+	desc = iron_dawn_ks.18.d
+	picture = GFX_iron_dawn_ks_letter
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.18.a
+		ai_chance = { base = 85 }
+		set_politics = { ruling_party = communism elections_allowed = no }
+		set_popularities = { democratic = 15 fascism = 0 neutrality = 15 communism = 70 }
+		FROM = { puppet = ROOT }
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.20 hours = 6 } } }
+	}
+	option = {
+		name = iron_dawn_ks.18.b
+		ai_chance = { base = 0 }
+		FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.19
+	title = iron_dawn_ks.19.t
+	desc = iron_dawn_ks.19.d
+	picture = GFX_iron_dawn_ks_finland
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.19.a
+		ai_chance = { base = 65 }
+		set_politics = { ruling_party = communism elections_allowed = no }
+		set_popularities = { democratic = 30 fascism = 0 neutrality = 15 communism = 55 }
+		FROM = { puppet = ROOT }
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.20 hours = 6 } } }
+	}
+	option = {
+		name = iron_dawn_ks.19.b
+		ai_chance = { base = 0 }
+		FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.22
+	title = iron_dawn_ks.22.t
+	desc = iron_dawn_ks.22.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.22.a
+		ai_chance = { base = 75 }
+		if = { limit = { ROOT = { owns_state = 78 } } FROM = { transfer_state = 78 } }
+		if = { limit = { ROOT = { owns_state = 766 } } FROM = { transfer_state = 766 } }
+		if = { limit = { ROOT = { owns_state = 80 } } FROM = { transfer_state = 80 } }
+		add_political_power = 150
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.20 hours = 6 } } }
+	}
+	option = {
+		name = iron_dawn_ks.22.b
+		ai_chance = { base = 0 }
+		FROM = { create_wargoal = { type = take_state_focus target = ROOT generator = { 78 766 80 } } }
+		hidden_effect = { FROM = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.20
+	title = iron_dawn_ks.20.t
+	desc = iron_dawn_ks.20.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.20.a
+		ai_chance = { base = 1 }
+		add_political_power = 25
+		add_war_support = 0.02
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.21
+	title = iron_dawn_ks.21.t
+	desc = iron_dawn_ks.21.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.21.a
+		ai_chance = { base = 1 }
+		army_experience = 10
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.23
+	title = iron_dawn_ks.23.t
+	desc = iron_dawn_ks.23.d
+	picture = GFX_iron_dawn_ks_letter
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.23.a
+		ai_chance = { base = 60 }
+		add_stability = 0.05
+		add_political_power = 100
+		hidden_effect = { country_event = { id = iron_dawn_ks.24 days = 60 } }
+	}
+	option = {
+		name = iron_dawn_ks.23.b
+		ai_chance = { base = 40 }
+		add_war_support = 0.05
+		add_political_power = 100
+		hidden_effect = { country_event = { id = iron_dawn_ks.24 days = 60 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.24
+	title = iron_dawn_ks.24.t
+	desc = iron_dawn_ks.24.d
+	picture = GFX_iron_dawn_ks_car
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.24.a
+		ai_chance = { base = 1 }
+		add_tech_bonus = { name = SOV_ks_sorokina bonus = 1 uses = 2 category = armor }
+		army_experience = 25
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.25
+	title = iron_dawn_ks.25.t
+	desc = iron_dawn_ks.25.d
+	picture = GFX_report_event_SOV_purge_third_moscow_trial
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.25.a
+		ai_chance = { base = 50 }
+		add_political_power = 50
+		custom_effect_tooltip = sov_ks_gardener_tt
+		hidden_effect = { GER = { add_timed_idea = { idea = sov_ks_false_reports days = 240 } } }
+	}
+	option = {
+		name = iron_dawn_ks.25.b
+		ai_chance = { base = 50 }
+		add_war_support = 0.1
+		add_stability = 0.03
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.26
+	title = iron_dawn_ks.26.t
+	desc = iron_dawn_ks.26.d
+	picture = GFX_iron_dawn_ks_return
+	is_triggered_only = yes
+	trigger = {
+		country_exists = GER
+		has_country_leader = { character = SOV_ks_vladimir_lenin ruling_only = yes }
+		GER = { has_government = fascism }
+	}
+	option = {
+		name = iron_dawn_ks.26.a
+		ai_chance = { base = 1 }
+		add_war_support = 0.05
+		add_political_power = 50
+		GER = { add_popularity = { ideology = communism popularity = 0.04 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.27
+	title = iron_dawn_ks.27.t
+	desc = iron_dawn_ks.27.d
+	picture = GFX_iron_dawn_ks_sanatorium
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.27.a
+		ai_chance = { base = 70 }
+		add_political_power = 300
+		add_stability = 0.1
+		add_ideas = sov_ks_epilogue
+	}
+	option = {
+		name = iron_dawn_ks.27.b
+		ai_chance = { base = 30 }
+		add_stability = 0.15
+		add_war_support = 0.1
+		add_ideas = sov_ks_epilogue
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.28
+	title = iron_dawn_ks.28.t
+	desc = iron_dawn_ks.28.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.28.a
+		ai_chance = { base = 60 }
+		army_experience = 15
+		add_command_power = 20
+		add_war_support = 0.03
+	}
+	option = {
+		name = iron_dawn_ks.28.b
+		ai_chance = { base = 40 }
+		add_stability = 0.03
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.29
+	title = iron_dawn_ks.29.t
+	desc = iron_dawn_ks.29.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.29.a
+		ai_chance = { base = 1 }
+		if = { limit = { ROOT = { owns_state = 10 } } SOV = { transfer_state = 10 } }
+		if = { limit = { ROOT = { owns_state = 87 } } SOV = { transfer_state = 87 } }
+		if = { limit = { ROOT = { owns_state = 90 } } SOV = { transfer_state = 90 } }
+		if = { limit = { ROOT = { owns_state = 98 } } SOV = { transfer_state = 98 } }
+		if = { limit = { ROOT = { owns_state = 1099 } } SOV = { transfer_state = 1099 } }
+		if = { limit = { ROOT = { owns_state = 92 } } SOV = { transfer_state = 92 } }
+		if = { limit = { ROOT = { owns_state = 91 } } SOV = { transfer_state = 91 } }
+		if = { limit = { ROOT = { owns_state = 93 } } SOV = { transfer_state = 93 } }
+		if = { limit = { ROOT = { owns_state = 94 } } SOV = { transfer_state = 94 } }
+		if = { limit = { ROOT = { owns_state = 95 } } SOV = { transfer_state = 95 } }
+		if = { limit = { ROOT = { owns_state = 96 } } SOV = { transfer_state = 96 } }
+		if = { limit = { ROOT = { owns_state = 97 } } SOV = { transfer_state = 97 } }
+		if = { limit = { ROOT = { owns_state = 784 } } SOV = { transfer_state = 784 } }
+		hidden_effect = { SOV = { country_event = { id = iron_dawn_ks.20 hours = 6 } } }
+	}
+	option = {
+		name = iron_dawn_ks.29.b
+		ai_chance = { base = 0 }
+		SOV = { create_wargoal = { type = take_state_focus target = ROOT generator = { 10 87 90 98 1099 92 91 93 94 95 96 97 784 } } }
+		hidden_effect = { SOV = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.30
+	title = iron_dawn_ks.30.t
+	desc = iron_dawn_ks.30.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.30.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = sov_ks_1772_ger_tt
+		hidden_effect = { POL = { country_event = { id = iron_dawn_ks.31 hours = 6 } } }
+	}
+	option = {
+		name = iron_dawn_ks.30.b
+		ai_chance = { base = 0 }
+		hidden_effect = { SOV = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+		# Germany says no: Poland still gets the smaller demand
+		if = { limit = { country_exists = POL } hidden_effect = { POL = { country_event = { id = iron_dawn_ks.29 hours = 12 } } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.31
+	title = iron_dawn_ks.31.t
+	desc = iron_dawn_ks.31.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.31.a
+		ai_chance = { base = 1 }
+		if = { limit = { ROOT = { owns_state = 10 } } SOV = { transfer_state = 10 } }
+		if = { limit = { ROOT = { owns_state = 87 } } SOV = { transfer_state = 87 } }
+		if = { limit = { ROOT = { owns_state = 90 } } SOV = { transfer_state = 90 } }
+		if = { limit = { ROOT = { owns_state = 98 } } SOV = { transfer_state = 98 } }
+		if = { limit = { ROOT = { owns_state = 1099 } } SOV = { transfer_state = 1099 } }
+		if = { limit = { ROOT = { owns_state = 92 } } SOV = { transfer_state = 92 } }
+		if = { limit = { ROOT = { owns_state = 91 } } SOV = { transfer_state = 91 } }
+		if = { limit = { ROOT = { owns_state = 93 } } SOV = { transfer_state = 93 } }
+		if = { limit = { ROOT = { owns_state = 94 } } SOV = { transfer_state = 94 } }
+		if = { limit = { ROOT = { owns_state = 95 } } SOV = { transfer_state = 95 } }
+		if = { limit = { ROOT = { owns_state = 96 } } SOV = { transfer_state = 96 } }
+		if = { limit = { ROOT = { owns_state = 97 } } SOV = { transfer_state = 97 } }
+		if = { limit = { ROOT = { owns_state = 784 } } SOV = { transfer_state = 784 } }
+		FROM = { annex_country = { target = ROOT transfer_troops = no } }
+		hidden_effect = { news_event = { id = iron_dawn_ks_news.4 hours = 8 } }
+	}
+	option = {
+		name = iron_dawn_ks.31.b
+		ai_chance = { base = 0 }
+		SOV = { create_wargoal = { type = take_state_focus target = ROOT generator = { 10 87 90 98 1099 92 91 93 94 95 96 97 784 } } }
+		FROM = { create_wargoal = { type = annex_everything target = ROOT } }
+		hidden_effect = { SOV = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.32
+	title = iron_dawn_ks.32.t
+	desc = iron_dawn_ks.32.d
+	picture = GFX_report_event_generic_usa_treaty
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.32.a
+		ai_chance = { base = 1 }
+		custom_effect_tooltip = sov_ks_alaska_usa_tt
+		hidden_effect = {
+		SOV = { transfer_state = 463 }
+		if = { limit = { owns_state = 650 } SOV = { transfer_state = 650 } }
+		SOV = {
+		random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } }
+		random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } }
+		random_owned_controlled_state = { limit = { industrial_complex > 0 } remove_building = { type = industrial_complex level = 1 } }
+		}
+		add_offsite_building = { type = industrial_complex level = 3 }
+		}
+	}
+	option = {
+		name = iron_dawn_ks.32.b
+		ai_chance = { base = 0 }
+		hidden_effect = { SOV = { country_event = { id = iron_dawn_ks.21 hours = 6 } } }
+	}
+}
+
+news_event = {
+	id = iron_dawn_ks_news.4
+	title = iron_dawn_ks_news.4.t
+	desc = iron_dawn_ks_news.4.d
+	picture = GFX_iron_dawn_ks_news_victory
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = iron_dawn_ks_news.4.a
+		ai_chance = { base = 1 }
+	}
+}

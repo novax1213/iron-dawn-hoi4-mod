@@ -1,0 +1,55 @@
+division_template = {
+	name = "Royal Force"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+##### OOB #####
+units = {
+	##### Royal Army #####
+	division= {	
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 10929 # Salisbury
+		division_template = "Royal Force"
+		start_experience_factor = 0.8
+		start_equipment_factor = 1
+
+	}
+	division= {	
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 4851 # Gwelo
+		division_template = "Royal Force"
+		start_experience_factor = 0.2
+		start_equipment_factor = 1
+
+	}
+
+	##### No Naval OOB #####
+}
+
+
+##### Starting Production #####
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "ZIM"
+		}
+		requested_factories = 1
+		progress = 0.20
+		efficiency = 100
+	}
+}

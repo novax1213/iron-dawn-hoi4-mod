@@ -1,0 +1,31 @@
+iron_dawn_tur_sync_radical_laws_state = {
+    if = {
+        limit = {
+            is_controlled_by = TUR
+            NOT = { is_core_of = TUR }
+            NOT = { has_dynamic_modifier = { modifier = iron_dawn_tur_radical_laws_state } }
+        }
+        add_dynamic_modifier = { modifier = iron_dawn_tur_radical_laws_state }
+    }
+}
+
+iron_dawn_tur_sync_radical_laws = {
+    350 = { iron_dawn_tur_sync_radical_laws_state = yes }
+    352 = { iron_dawn_tur_sync_radical_laws_state = yes }
+    353 = { iron_dawn_tur_sync_radical_laws_state = yes }
+    800 = { iron_dawn_tur_sync_radical_laws_state = yes }
+    if = {
+        limit = {
+            NOT = { iron_dawn_tur_kurdish_states_are_cored = yes }
+            NOT = { has_idea = iron_dawn_tur_radical_laws }
+        }
+        add_ideas = iron_dawn_tur_radical_laws
+    }
+    else_if = {
+        limit = {
+            iron_dawn_tur_kurdish_states_are_cored = yes
+            has_idea = iron_dawn_tur_radical_laws
+        }
+        remove_ideas = iron_dawn_tur_radical_laws
+    }
+}

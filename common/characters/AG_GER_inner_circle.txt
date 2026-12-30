@@ -1,0 +1,57 @@
+
+characters = {
+
+	GER_wilhelm_frick = {
+		name = "Wilhelm Frick"
+		portraits = {
+			army = { small = "gfx/interface/ideas/idea_wilhelm_frick.png" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = wilhelm_frick
+			allowed = { original_tag = GER }
+			available = {
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			traits = { shrewd_lawmaker }
+		}
+	}
+
+	GER_robert_ley = {
+		name = "Robert Ley"
+		portraits = {
+			army = { small = "gfx/interface/ideas/idea_robert_ley.png" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = robert_ley
+			allowed = { original_tag = GER }
+			available = {
+				OR = {
+					has_government = fascism
+					has_country_flag = GER_reinstated_nazi_leadership
+				}
+			}
+			traits = { erratic_union_boss }
+		}
+	}
+
+	IRON_DAWN_GER_alfred_rosenberg_advisor = {
+		name = "Alfred Rosenberg"
+		portraits = {
+			army = { small = "gfx/interface/ideas/idea_alfred_rosenberg.png" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRON_DAWN_alfred_rosenberg
+			allowed = { original_tag = GER }
+			available = {
+				has_government = fascism
+			}
+			traits = { racial_theorist }
+		}
+	}
+}

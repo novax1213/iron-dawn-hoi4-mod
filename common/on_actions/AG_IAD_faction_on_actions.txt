@@ -1,0 +1,33 @@
+on_actions = {
+	on_daily_IAD = {
+		effect = {
+			if = {
+				limit = {
+					is_subject = yes
+					overlord = { is_in_faction = yes }
+				}
+				overlord = { save_event_target_as = iron_dawn_iad_overlord }
+				if = {
+					limit = {
+						is_in_faction = no
+					}
+					event_target:iron_dawn_iad_overlord = {
+						if = {
+							limit = { is_faction_leader = yes }
+							add_to_faction = ROOT # Efendi faction lideriyse kendisi ekler (ROOT = Indo-Arabian Dominion)
+						}
+						else = {
+							every_country = {
+								limit = {
+									is_faction_leader = yes
+									is_in_faction_with = event_target:iron_dawn_iad_overlord
+								}
+								add_to_faction = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

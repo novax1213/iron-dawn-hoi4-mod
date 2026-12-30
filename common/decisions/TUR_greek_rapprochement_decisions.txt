@@ -1,0 +1,483 @@
+
+TUR_greek_rapprochement_category = {
+
+	TUR_view_rapprochement_status = {
+		icon = generic_political_discourse
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			check_variable = {
+				var = turkish_greek_rapprochement
+				value = 200
+				compare = greater_than_or_equals
+				tooltip = TUR_rapprochement_status_tt
+			}
+			check_variable = {
+				var = greek_unification_support
+				value = 200
+				compare = greater_than_or_equals
+				tooltip = TUR_unification_support_status_tt
+			}
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 0
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_view_rapprochement_status|"
+			custom_effect_tooltip = TUR_rapprochement_status_maxed_tt
+		}
+	}
+
+	TUR_send_diplomatic_delegation = {
+		icon = generic_political_rally
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 50
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_send_diplomatic_delegation|"
+			add_timed_idea = {
+				idea = TUR_diplomatic_channel_open_idea
+				days = 28
+			}
+			hidden_effect = {
+				country_event = { id = TUR_yakinlasma.1 days = 30 }
+			}
+		}
+	}
+
+	TUR_sign_trade_agreement_decision = {
+		icon = generic_industry
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			TUR_rapprochement_at_least_15 = yes
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 75
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sign_trade_agreement_decision|"
+			add_timed_idea = {
+				idea = TUR_trade_agreement_signed_idea
+				days = 28
+			}
+			hidden_effect = {
+				country_event = { id = TUR_yakinlasma.2 days = 60 }
+			}
+		}
+	}
+
+	TUR_cultural_exchange_program = {
+		icon = generic_political_discourse
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 50
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 4
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_cultural_exchange_program|"
+			add_timed_idea = {
+				idea = TUR_cultural_ties_idea
+				days = 28
+			}
+			hidden_effect = {
+				country_event = { id = TUR_yakinlasma.3 days = 45 }
+			}
+		}
+	}
+
+	TUR_joint_military_exercise = {
+		icon = generic_army_support
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			has_stability > 0.50
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 100
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_joint_military_exercise|"
+			add_timed_idea = {
+				idea = TUR_joint_exercises_idea
+				days = 28
+			}
+			hidden_effect = {
+				country_event = { id = TUR_yakinlasma.4 days = 60 }
+			}
+		}
+	}
+
+	TUR_economic_aid_package = {
+		icon = generic_construction
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			TUR_rapprochement_at_least_30 = yes
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 150
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 4
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_economic_aid_package|"
+			TUR_gain_rapprochement_25 = yes
+			add_timed_idea = {
+				idea = TUR_economic_aid_given_idea
+				days = 28
+			}
+			custom_effect_tooltip = TUR_economic_aid_package_tt
+		}
+	}
+
+	TUR_joint_defense_pact_decision = {
+		icon = generic_military
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 120
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_joint_defense_pact_decision|"
+			TUR_gain_rapprochement_30 = yes
+			TUR_gain_unification_support_10 = yes
+			add_timed_idea = {
+				idea = TUR_defense_pact_signed_idea
+				days = 28
+			}
+		}
+	}
+
+	TUR_confederation_talks_decision = {
+		icon = generic_form_nation
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = TUR_confederation_idea_flag
+		}
+
+		visible = {
+			has_country_flag = TUR_confederation_idea_flag
+		}
+
+		cost = 100
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_confederation_talks_decision|"
+			TUR_gain_rapprochement_20 = yes
+			add_timed_idea = {
+				idea = TUR_confederation_momentum_idea
+				days = 28
+			}
+		}
+	}
+
+	TUR_establish_joint_parliament = {
+		icon = generic_construction
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			TUR_rapprochement_at_least_60 = yes
+			NOT = { has_country_flag = TUR_joint_parliament_flag }
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		ai_will_do = {
+			base = 6
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_establish_joint_parliament|"
+			add_stability = 0.03
+			TUR_gain_rapprochement_10 = yes
+			add_ideas = TUR_joint_parliament_established_idea
+			hidden_effect = {
+				set_country_flag = TUR_joint_parliament_flag
+			}
+		}
+	}
+
+	TUR_establish_joint_general_staff = {
+		icon = GFX_decision_generic_army_support
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			TUR_rapprochement_at_least_60 = yes
+			NOT = { has_country_flag = TUR_joint_general_staff_flag }
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		ai_will_do = {
+			base = 6
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_establish_joint_general_staff|"
+			add_war_support = 0.03
+			TUR_gain_rapprochement_10 = yes
+			add_ideas = TUR_joint_general_staff_established_idea
+			hidden_effect = {
+				set_country_flag = TUR_joint_general_staff_flag
+			}
+		}
+	}
+
+	TUR_establish_joint_economy = {
+		icon = generic_industry
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+			TUR_rapprochement_at_least_60 = yes
+			NOT = { has_country_flag = TUR_joint_economy_flag }
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		fire_only_once = yes
+
+		cost = 150
+
+		ai_will_do = {
+			base = 6
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_establish_joint_economy|"
+			TUR_gain_rapprochement_10 = yes
+			add_ideas = TUR_joint_economy_established_idea
+			custom_effect_tooltip = TUR_joint_economy_established_tt
+			hidden_effect = {
+				set_country_flag = TUR_joint_economy_flag
+			}
+		}
+	}
+
+	TUR_public_diplomacy_campaign = {
+		icon = generic_political_rally
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 80
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_public_diplomacy_campaign|"
+			TUR_gain_unification_support_15 = yes
+			add_timed_idea = {
+				idea = TUR_public_campaign_idea
+				days = 28
+			}
+		}
+	}
+
+	TUR_reassure_greek_sovereignty = {
+		icon = generic_military
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = TUR_sovereignty_guarantee_given_flag
+		}
+
+		visible = {
+			has_country_flag = TUR_sovereignty_guarantee_given_flag
+		}
+
+		cost = 90
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 5
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_reassure_greek_sovereignty|"
+			TUR_gain_unification_support_12 = yes
+			TUR_gain_rapprochement_3 = yes
+			add_timed_idea = {
+				idea = TUR_sovereignty_reassurance_idea
+				days = 28
+			}
+		}
+	}
+
+	TUR_suppress_unionist_opposition = {
+		icon = generic_break_treaty
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		visible = {
+			has_country_flag = reborn_removed_focus
+		}
+
+		cost = 60
+		days_re_enable = 30
+
+		ai_will_do = {
+			base = 3
+			modifier = {
+				factor = 2
+				has_country_flag = TUR_greek_opposition_dominant_flag
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_suppress_unionist_opposition|"
+			TUR_gain_unification_support_15 = yes
+			TUR_lose_rapprochement_5 = yes
+			add_stability = -0.03
+			add_timed_idea = {
+				idea = TUR_opposition_suppressed_idea
+				days = 28
+			}
+		}
+	}
+
+	TUR_restart_negotiations = {
+		icon = generic_political_discourse
+
+		allowed = { original_tag = TUR }
+
+		available = {
+			has_country_flag = TUR_referendum_failed_flag
+			NOT = { has_country_flag = TUR_referendum_passed_flag }
+		}
+
+		visible = {
+			has_country_flag = TUR_referendum_failed_flag
+			NOT = { has_country_flag = TUR_referendum_passed_flag }
+		}
+
+		cost = 150
+		days_re_enable = 180
+
+		ai_will_do = {
+			base = 8
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_restart_negotiations|"
+			TUR_gain_rapprochement_10 = yes
+			TUR_gain_unification_support_10 = yes
+			add_timed_idea = {
+				idea = TUR_renewed_negotiations_idea
+				days = 170
+			}
+			hidden_effect = {
+				clr_country_flag = TUR_referendum_failed_flag
+				country_event = { id = TUR_yakinlasma.5 days = 14 }
+			}
+		}
+	}
+}

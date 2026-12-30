@@ -1,0 +1,403 @@
+add_namespace = iron_dawn_den_news
+
+news_event = {
+	id = iron_dawn_den_news.1
+	title = iron_dawn_den_news.1.t
+	desc = iron_dawn_den_news.1.d
+	picture = GFX_news_event_generic_read_write
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.1.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.2
+	title = iron_dawn_den_news.2.t
+	desc = iron_dawn_den_news.2.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.2.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.3
+	title = iron_dawn_den_news.3.t
+	desc = iron_dawn_den_news.3.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.3.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.4
+	title = iron_dawn_den_news.4.t
+	desc = iron_dawn_den_news.4.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.4.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.5
+	title = iron_dawn_den_news.5.t
+	desc = iron_dawn_den_news.5.d
+	picture = GFX_news_event_german_speech
+	
+	fire_for_sender = no
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.5.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.6
+	title = iron_dawn_den_news.6.t
+	desc = iron_dawn_den_news.6.d
+	picture = GFX_news_event_german_speech
+	
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.6.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.7
+	title = iron_dawn_den_news.7.t
+	desc = iron_dawn_den_news.7.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.7.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.8
+	title = iron_dawn_den_news.8.t
+	desc = iron_dawn_den_news.8.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.8.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.9
+	title = iron_dawn_den_news.9.t
+	desc = iron_dawn_den_news.9.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.9.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.10
+	title = iron_dawn_den_news.10.t
+	desc = iron_dawn_den_news.10.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.10.a
+	}
+
+}
+
+news_event = {
+	id = iron_dawn_den_news.11
+	title = iron_dawn_den_news.11.t
+	desc = iron_dawn_den_news.11.d
+	picture = GFX_news_event_german_speech
+	
+	major = yes
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = iron_dawn_den_news.11.a
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.12
+	title = iron_dawn_den_news.12.t
+	desc = iron_dawn_den_news.12.d
+	picture = GFX_news_event_generic_ruins
+	
+	major = yes
+	
+	trigger = {
+		219 = { is_controlled_by = DEN }
+		219 = { is_owned_by = SOV }
+		SOV = { has_war_with = DEN }
+		NOT = { has_global_flag = fall_of_moscow }
+	}
+	
+	immediate = {
+		set_global_flag = fall_of_moscow
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = iron_dawn_den_news.12.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+				TAG = SOV
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.12.b
+		trigger = { TAG = DEN }
+	}
+	option = {
+		name = iron_dawn_den_news.12.c
+		trigger = { TAG = SOV }
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.13
+	title = iron_dawn_den_news.13.t
+	desc = iron_dawn_den_news.13.d
+	picture = GFX_news_event_generic_rally2
+	
+	major = yes
+	
+	trigger = {
+		141 = { is_controlled_by = DEN }
+		141 = { is_owned_by = SWE }
+		SWE = { has_war_with = DEN }
+		NOT = { has_global_flag = fall_of_stockholm }
+	}
+	
+	immediate = {
+		set_global_flag = fall_of_stockholm
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = iron_dawn_den_news.13.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+				TAG = SWE
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.13.b
+		trigger = { TAG = DEN }
+	}
+	option = {
+		name = iron_dawn_den_news.13.c
+		trigger = { TAG = SWE }
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.14
+	title = iron_dawn_den_news.14.t
+	desc = iron_dawn_den_news.14.d
+	picture = GFX_news_event_generic_army
+	
+	major = yes
+	
+	trigger = {
+		110 = { is_controlled_by = DEN }
+		110 = { is_owned_by = NOR }
+		NOR = { has_war_with = DEN }
+		NOT = { has_global_flag = fall_of_oslo }
+	}
+	
+	immediate = {
+		set_global_flag = fall_of_oslo
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = iron_dawn_den_news.14.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+				TAG = NOR
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.14.b
+		trigger = { TAG = DEN }
+	}
+	option = {
+		name = iron_dawn_den_news.14.c
+		trigger = { TAG = NOR }
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.15
+	title = iron_dawn_den_news.15.t
+	desc = iron_dawn_den_news.15.d
+	picture = GFX_news_event_040
+	
+	major = yes
+	
+	trigger = {
+		64 = { is_controlled_by = DEN }
+		64 = { is_owned_by = GER }
+		GER = { has_war_with = DEN }
+		NOT = { has_global_flag = fall_of_berlin_den }
+	}
+	
+	immediate = {
+		set_global_flag = fall_of_berlin_den
+	}
+	
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = iron_dawn_den_news.15.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+				TAG = GER
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.15.b
+		trigger = { TAG = DEN }
+	}
+	option = {
+		name = iron_dawn_den_news.15.c
+		trigger = { TAG = GER }
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.16
+	title = iron_dawn_den_news.16.t
+	desc = iron_dawn_den_news.16.d
+	picture = GFX_news_event_040
+	fire_only_once = yes
+	major = yes
+	
+	trigger = {
+		date > 1940.4.16
+		NOT = {
+			has_global_flag = kill_royal
+		}
+	}
+	
+	
+	option = {
+		name = iron_dawn_den_news.16.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.16.b
+		trigger = { TAG = DEN }
+	}
+}
+
+news_event = {
+	id = iron_dawn_den_news.17
+	title = iron_dawn_den_news.17.t
+	desc = iron_dawn_den_news.17.d
+	picture = GFX_news_event_generic_read_write
+	fire_only_once = yes
+	major = yes
+	
+	trigger = {
+	}
+	
+	
+	option = {
+		name = iron_dawn_den_news.17.a
+		trigger = {
+			NOT = {
+				TAG = DEN
+			}
+		}
+	}
+	option = {
+		name = iron_dawn_den_news.17.b
+		trigger = { TAG = DEN }
+	}
+}

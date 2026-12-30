@@ -1,0 +1,56 @@
+on_actions = {
+ on_annex = {
+  effect = { FROM = { if = { limit = { has_country_flag = idc_active } idc_end_all = yes } } }
+ }
+ on_daily = {
+  effect = {
+   if = {
+    limit = { has_dynamic_modifier = { modifier = idc_import } }
+    idc_migrate = yes
+   }
+   if = {
+    limit = { has_country_flag = idc_open has_variable = idc_target }
+    idc_find = yes
+    idc_read_exporter = yes
+   }
+   if = {
+    limit = { has_country_flag = idc_incoming has_country_flag = idc_pending }
+    idc_read_domestic = yes
+    subtract_from_variable = { idc_reply = 1 }
+    if = {
+     limit = { OR = { check_variable = { idc_reply < 1 } has_war_with = var:idc_partner } }
+     idc_decline = yes
+    }
+   }
+   if = {
+    limit = { has_country_flag = idc_active }
+    set_temp_variable = { idc_dead = -1 }
+    for_each_loop = {
+     array = idc_c_to
+     value = idc_v
+     index = idc_n
+     subtract_from_variable = { idc_c_days^idc_n = 1 }
+     if = {
+      limit = {
+       OR = {
+        check_variable = { idc_c_days^idc_n < 1 }
+        has_war_with = var:idc_v
+        NOT = { var:idc_v = { exists = yes } }
+       }
+      }
+      set_temp_variable = { idc_dead = idc_n }
+     }
+    }
+    if = {
+     limit = { check_variable = { idc_dead > -1 } }
+     set_temp_variable = { idc_i = idc_dead }
+     idc_remove_contract = yes
+    }
+   }
+   if = {
+    limit = { has_country_flag = idc_pending NOT = { var:idc_partner = { exists = yes has_country_flag = idc_pending } } }
+    clr_country_flag = idc_pending clr_country_flag = idc_incoming clear_variable = idc_reply
+   }
+  }
+ }
+}

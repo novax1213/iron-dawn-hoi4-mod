@@ -1,0 +1,163 @@
+scripted_gui = {
+	# Iron Dawn: Odak Sirasi - odak ekraninin ustundeki ac/kapa butonu
+	reborn_fq_toggle = {
+		context_type = player_context
+		parent_window_token = national_focus
+		window_name = "reborn_fq_toggle_window"
+		ai_enabled = { always = no }
+
+		visible = { iron_dawn_show_legacy_focus_queue = yes always = yes }
+
+		effects = {
+			reborn_fq_toggle_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_fq_ui_open }
+					clr_country_flag = reborn_fq_ui_open
+					add_to_variable = { reborn_fq_dirty = 1 }
+				}
+				else = {
+					set_country_flag = reborn_fq_ui_open
+					reborn_fq_refresh = yes
+				}
+			}
+		}
+	}
+
+	# Sira penceresi
+	reborn_fq_panel = {
+		context_type = player_context
+		parent_window_token = national_focus
+		window_name = "reborn_fq_window"
+		ai_enabled = { always = no }
+		dirty = reborn_fq_dirty
+
+		visible = { iron_dawn_show_legacy_focus_queue = yes
+			has_country_flag = reborn_fq_ui_open
+		}
+
+		properties = {
+			reborn_fq_avail_entry_icon = { image = "[GetRebornFQIcon]" }
+			reborn_fq_queue_entry_icon = { image = "[GetRebornFQIcon]" }
+		}
+
+		dynamic_lists = {
+			reborn_fq_avail_grid = {
+				array = reborn_fq_avail
+				entry_container = reborn_fq_avail_entry
+			}
+			reborn_fq_queue_grid = {
+				array = reborn_fq_queue
+				entry_container = reborn_fq_queue_entry
+			}
+		}
+
+		effects = {
+			reborn_fq_avail_entry_button_click = {
+				if = {
+					limit = { check_variable = { reborn_fq_queue^num < 60 } }
+					add_to_array = { reborn_fq_queue = v }
+					set_country_flag = reborn_fq_active
+					reborn_fq_refresh = yes
+					if = {	# Iron Dawn: start at once when nothing is running
+						limit = { check_variable = { reborn_fq_cur = 0 } }
+						reborn_fq_start_next = yes
+					}
+				}
+			}
+			reborn_fq_queue_entry_button_click = {
+				remove_from_array = { reborn_fq_queue = v }
+				reborn_fq_refresh = yes
+			}
+			reborn_fq_clear_button_click = {
+				reborn_fq_clear = yes
+			}
+			reborn_fq_close_x_click = {
+				clr_country_flag = reborn_fq_ui_open
+				add_to_variable = { reborn_fq_dirty = 1 }
+			}
+			reborn_fq_close_button_click = {
+				clr_country_flag = reborn_fq_ui_open
+				add_to_variable = { reborn_fq_dirty = 1 }
+			}
+		}
+	}
+
+	# Ctrl+G her yerde (harita dahil): gorunmez kisayol. Odak ekranindaki "Focus Queue" dugmesi de ayni isi yapar.
+	reborn_fq_hotkey = {
+		context_type = player_context
+		window_name = "reborn_fq_hotkey_window"
+		ai_enabled = { always = no }
+		visible = { iron_dawn_show_legacy_focus_queue = yes always = yes }
+		effects = {
+			reborn_fq_hotkey_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_fq_ui_open }
+					clr_country_flag = reborn_fq_ui_open
+					add_to_variable = { reborn_fq_dirty = 1 }
+				}
+				else = {
+					set_country_flag = reborn_fq_ui_open
+					reborn_fq_refresh = yes
+				}
+			}
+		}
+	}
+
+	# Sira penceresinin harita kopyasi (odak ekrani kapaliyken gorunur; odak ekraninda ikisi ayni yerde ust uste durur)
+	reborn_fq_panel_map = {
+		context_type = player_context
+		window_name = "reborn_fq_window_map"
+		ai_enabled = { always = no }
+		dirty = reborn_fq_dirty
+
+		visible = { iron_dawn_show_legacy_focus_queue = yes
+			has_country_flag = reborn_fq_ui_open
+		}
+
+		properties = {
+			reborn_fq_avail_entry_icon = { image = "[GetRebornFQIcon]" }
+			reborn_fq_queue_entry_icon = { image = "[GetRebornFQIcon]" }
+		}
+
+		dynamic_lists = {
+			reborn_fq_avail_grid = {
+				array = reborn_fq_avail
+				entry_container = reborn_fq_avail_entry
+			}
+			reborn_fq_queue_grid = {
+				array = reborn_fq_queue
+				entry_container = reborn_fq_queue_entry
+			}
+		}
+
+		effects = {
+			reborn_fq_avail_entry_button_click = {
+				if = {
+					limit = { check_variable = { reborn_fq_queue^num < 60 } }
+					add_to_array = { reborn_fq_queue = v }
+					set_country_flag = reborn_fq_active
+					reborn_fq_refresh = yes
+					if = {	# Iron Dawn: start at once when nothing is running
+						limit = { check_variable = { reborn_fq_cur = 0 } }
+						reborn_fq_start_next = yes
+					}
+				}
+			}
+			reborn_fq_queue_entry_button_click = {
+				remove_from_array = { reborn_fq_queue = v }
+				reborn_fq_refresh = yes
+			}
+			reborn_fq_clear_button_click = {
+				reborn_fq_clear = yes
+			}
+			reborn_fq_close_x_click = {
+				clr_country_flag = reborn_fq_ui_open
+				add_to_variable = { reborn_fq_dirty = 1 }
+			}
+			reborn_fq_close_button_click = {
+				clr_country_flag = reborn_fq_ui_open
+				add_to_variable = { reborn_fq_dirty = 1 }
+			}
+		}
+	}
+}

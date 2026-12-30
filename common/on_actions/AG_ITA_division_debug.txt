@@ -1,0 +1,18 @@
+on_actions = {
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { dbg_guns = num_equipment@infantry_equipment }
+				set_temp_variable = { dbg_mp = manpower_k }
+				if = {
+					limit = { has_reached_maximum_divisions = yes }
+					log = "IRON_DAWN_DBG ITA [GetDateText] LIMIT=YES div=[?num_divisions] actual=[?num_actual_divisions] max=[?max_divisions] guns=[?dbg_guns] mpk=[?dbg_mp]"
+				}
+				else = {
+					log = "IRON_DAWN_DBG ITA [GetDateText] LIMIT=NO div=[?num_divisions] actual=[?num_actual_divisions] max=[?max_divisions] guns=[?dbg_guns] mpk=[?dbg_mp]"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,57 @@
+technologies = {
+	JAP_arasaka_elite_infantry = {
+
+		allow = { ### Unique tech from the Japanese focus tree.
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		enable_subunits = {
+			arasaka_elite_infantry
+		}
+	}
+
+	JAP_upgrade_elite_infantry = {
+
+		allow = { ### Unique tech from the Japanese focus tree.
+			always = no
+		}
+
+		research_cost = 1
+
+		arasaka_elite_infantry = {
+			defense = 0.1
+			breakthrough = 0.1
+		}
+	}
+
+	eif_garrison_infantry_tech = {
+
+		allow = {
+			always = no
+		}
+
+		enable_subunits = {
+			garrison_infantry
+		}
+	}
+
+	eif_rural_field_medicine = {
+
+		allow = {
+			always = no #UPDATE eif_rural_field_medicine_tt if changing
+		}
+
+		category_all_infantry = {
+			casualty_trickleback = 0.02
+		}
+
+		research_cost = 0
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

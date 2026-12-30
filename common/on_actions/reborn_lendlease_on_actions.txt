@@ -1,0 +1,28 @@
+on_actions = {
+	on_monthly_USA = {
+		effect = {
+			set_variable = { reborn_ll_month = 0 }
+			set_variable = { reborn_ll_m_rifles = 0 }
+			set_variable = { reborn_ll_m_support = 0 }
+			set_variable = { reborn_ll_m_artillery = 0 }
+			set_variable = { reborn_ll_m_trucks = 0 }
+			set_variable = { reborn_ll_m_antitank = 0 }
+			set_variable = { reborn_ll_m_antiair = 0 }
+			set_variable = { reborn_ll_m_trains = 0 }
+			set_variable = { reborn_ll_m_convoys = 0 }
+			if = {
+				limit = { has_war = yes }
+				subtract_from_variable = { reborn_ll_anger = 20 }
+			}
+			else = {
+				subtract_from_variable = { reborn_ll_anger = 10 }
+			}
+			clamp_variable = { var = reborn_ll_anger min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { reborn_ll_anger < 60 } }
+				clr_country_flag = reborn_ll_warned
+			}
+			reborn_ll_members = yes
+		}
+	}
+}

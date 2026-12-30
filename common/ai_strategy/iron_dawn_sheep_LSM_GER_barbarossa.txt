@@ -1,0 +1,38 @@
+LSM_GER_barbarossa_aggression = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_ai = yes
+		has_war_with = SOV
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.7
+		priority = 300
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 300
+	}
+
+	ai_strategy = {
+		type = conquer
+		id = "SOV"
+		value = 200
+	}
+
+	ai_strategy = {
+		type = invade
+		id = "SOV"
+		value = 200
+	}
+}

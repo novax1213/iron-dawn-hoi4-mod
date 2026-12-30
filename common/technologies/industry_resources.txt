@@ -1,0 +1,1203 @@
+technologies = {
+
+	synth_resources_mixed = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		on_research_complete = {
+
+		}
+
+		enable_building = {
+			building = steel_mill
+			level = 5
+		}
+
+		enable_building = {
+			building = aluminum_mill
+			level = 5
+		}
+
+		enable_building = {
+			building = tungsten_factory
+			level = 5
+		}
+
+		enable_building = {
+			building = chromium_factory
+			level = 5
+		}
+
+		path = {	# Iron Dawn: synthetic oil, rubber and refining now live in this tab
+			leads_to_tech = fuel_silos
+			research_cost_coeff = 1
+		}
+		path = {
+			leads_to_tech = synth_resources_mixed_2
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = synth_resources_tc_1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = synth_resources_sa_1
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1937
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 0 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_2 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_mixed_3
+			research_cost_coeff = 1
+		}
+
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 2 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_3 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_mixed_4
+			research_cost_coeff = 1
+		}
+
+		local_resources_factor = 0.10
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1939
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 4 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_4 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_mixed_5
+			research_cost_coeff = 1
+		}
+
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1940
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 6 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_5 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_mixed_6
+			research_cost_coeff = 1
+		}
+
+		local_resources_factor = 0.10
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1941
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 8 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_6 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_mixed_7
+			research_cost_coeff = 1
+		}
+
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1942
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 10 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_mixed_7 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			research_cost_coeff = 1
+		}
+
+		local_resources_factor = 0.10
+		# Iron Dawn: the +5% resource building construction speed is no longer a tech effect; non-major countries get it from the dynamic modifier iron_dawn_minor_resbld
+
+		research_cost = 1.5
+		start_year = 1943
+		folder = {
+			name = industry_resources_folder
+			position = { x = 3 y = 12 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_1 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_sa_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 2 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_2 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_sa_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1939
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 4 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_3 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_sa_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 6 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_4 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_sa_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 8 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_5 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_sa_6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 10 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_sa_6 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		research_cost = 2
+		start_year = 1943
+		folder = {
+			name = industry_resources_folder
+			position = { x = 0 y = 12 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = steel_mill
+				resource = steel
+				amount = 2
+			}
+			modify_building_resources = {
+				building = aluminum_mill
+				resource = aluminium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				steel < 8
+			}
+			modifier = {
+				factor = 0.5
+				aluminium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_1 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_tc_2
+			research_cost_coeff = 1
+		}
+
+		research_cost = 1.5
+		start_year = 1938
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 2 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_2 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_tc_3
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1939
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 4 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_3 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_tc_4
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1940
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 6 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_4 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_tc_5
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1941
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 8 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_5 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		path = {
+			leads_to_tech = synth_resources_tc_6
+			research_cost_coeff = 1
+		}
+
+		research_cost = 2
+		start_year = 1942
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 10 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+	synth_resources_tc_6 = {
+		allow = { always = no }	# Iron Dawn: researched only from the Resource Research tab
+
+		research_cost = 2
+		start_year = 1943
+		folder = {
+			name = industry_resources_folder
+			position = { x = 6 y = 12 }
+		}
+
+		categories = {
+			industry
+			synth_resources
+			cat_synth_resources
+		}
+
+		on_research_complete = {
+			modify_building_resources = {
+				building = tungsten_factory
+				resource = tungsten
+				amount = 2
+			}
+			modify_building_resources = {
+				building = chromium_factory
+				resource = chromium
+				amount = 2
+			}
+			add_to_variable = {
+				var = resources_value
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 5
+			modifier = {
+				OR = {
+					tag = GER
+					tag = ITA
+					tag = JAP
+				}
+				has_war = yes
+				factor = 5
+			}
+			modifier = {
+				factor = 0.5
+				tungsten < 8
+			}
+			modifier = {
+				factor = 0.5
+				chromium < 8
+			}
+		}
+
+		ai_research_weights = {
+			oil = -2.0
+		}
+
+		show_effect_as_desc = yes
+	}
+
+}

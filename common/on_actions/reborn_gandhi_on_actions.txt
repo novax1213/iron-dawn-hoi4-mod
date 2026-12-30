@@ -1,0 +1,15 @@
+# Iron Dawn: keep the Sarvodaya Federation name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_RAJ = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_gandhi_formed
+					NOT = { has_cosmetic_tag = RAJ_SARVODAYA }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = RAJ_SARVODAYA
+			}
+		}
+	}
+}

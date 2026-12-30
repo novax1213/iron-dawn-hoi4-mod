@@ -1,0 +1,43 @@
+on_actions = {
+	on_puppet = {
+		effect = {
+			if = {
+				limit = {
+					TAG = MOR
+					is_subject_of = ENG
+				}
+				set_country_flag = cosmetic_tagged_flag # Iron Dawn cosmetic tag isareti
+				set_cosmetic_tag = MOR_ENG # Fas'a Ingiliz Fas bayragi
+			}
+			if = {
+				limit = {
+					TAG = TUN
+					is_subject_of = ENG
+				}
+				set_country_flag = cosmetic_tagged_flag # Iron Dawn cosmetic tag isareti
+				set_cosmetic_tag = TUN_ENG # Tunus'a Ingiliz Tunus bayragi
+			}
+		}
+	}
+
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = {
+					TAG = MOR
+					is_subject_of = ENG
+				}
+				set_country_flag = cosmetic_tagged_flag # Iron Dawn cosmetic tag isareti
+				set_cosmetic_tag = MOR_ENG # Fas'a Ingiliz Fas bayragi
+			}
+			if = {
+				limit = {
+					TAG = TUN
+					is_subject_of = ENG
+				}
+				set_country_flag = cosmetic_tagged_flag # Iron Dawn cosmetic tag isareti
+				set_cosmetic_tag = TUN_ENG # Tunus'a Ingiliz Tunus bayragi
+			}
+		}
+	}
+}

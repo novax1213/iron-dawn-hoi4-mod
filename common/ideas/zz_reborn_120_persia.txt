@@ -1,0 +1,129 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/ideas/persia.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+ideas = {
+country = {
+		PER_anglo_iranian_oil_ns = {
+			allowed = {
+				original_tag = PER
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = PER_anglo_iranian_oil_ns
+			
+			removal_cost = -1
+			
+			modifier = {
+				local_resources_factor = -0.15
+				industrial_capacity_factory = -0.1
+				min_export = 0.2			
+			}
+		}
+		PER_adult_literacy_idea = {
+			allowed = {
+				original_tag = PER
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = PER_adult_literacy_idea
+			
+			removal_cost = -1
+			
+			modifier = {
+				research_speed_factor = 0.05
+				party_popularity_stability_factor = 0.2		
+			}
+		}
+		PER_metropolitan_iran_idea = {
+			allowed = {
+				original_tag = PER
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = PLACEHOLDER_idea_icon
+			
+			removal_cost = -1
+			
+			modifier = {
+				stability_factor = 0.1
+				weekly_manpower = 1000
+				research_speed_factor = 0.05
+			}
+		}
+		PER_fund_state_intelligence_idea = {
+			allowed = {
+				original_tag = PER
+			}
+	
+			allowed_civil_war = {
+				always = yes
+			}
+	
+			picture = PLACEHOLDER_idea_icon
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+			
+			}
+
+			modifier = {
+				civilian_intel_to_others = -25
+				decryption = 1
+			}
+		}
+		PER_islamic_traditions_ns = {
+			allowed = {
+				original_tag = PER
+			}
+	
+			allowed_civil_war = {
+				always = yes
+			}
+	
+			picture = PLACEHOLDER_idea_icon
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+			
+			}
+
+			modifier = {
+				stability_factor = 0.1
+				research_speed_factor = -0.1
+				political_advisor_cost_factor = 0.25
+			}
+		}
+		PER_unification_initiative_idea = {
+			allowed = {
+				original_tag = PER
+			}
+
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+
+			picture = PLACEHOLDER_idea_icon
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+			
+			}
+			modifier = {
+				stability_factor = -0.05
+				political_power_factor = 0.02
+			}
+		}
+}
+}

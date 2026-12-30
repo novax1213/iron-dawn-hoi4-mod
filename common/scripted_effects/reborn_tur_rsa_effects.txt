@@ -1,0 +1,682 @@
+# Iron Dawn: Red Saadabad (Turkish communist path). Scope: TUR unless stated.
+
+TUR_rsa_send_invites = {
+	if = {
+		limit = {
+			country_exists = PER
+			PER = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		PER = { country_event = { id = reborn_tur_rsa.11 days = 1 } }
+	}
+	if = {
+		limit = {
+			country_exists = IRQ
+			IRQ = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		IRQ = { country_event = { id = reborn_tur_rsa.12 days = 1 } }
+	}
+	if = {
+		limit = {
+			country_exists = AFG
+			AFG = {
+				is_in_faction = no
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+		AFG = { country_event = { id = reborn_tur_rsa.13 days = 1 } }
+	}
+}
+
+TUR_rsa_daily = {
+	if = {
+		limit = { has_government = communism }
+		if = {
+			limit = {
+				country_exists = PER
+				PER = {
+					NOT = { has_government = communism }
+					has_civil_war = no
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = TUR_rsa_aid_moscow
+					country_exists = SOV
+					SOV = { has_government = communism }
+					NOT = { has_war_with = SOV }
+				}
+				PER = { add_popularity = { ideology = communism popularity = 0.003 } }
+			}
+			else = {
+				PER = { add_popularity = { ideology = communism popularity = 0.0015 } }
+			}
+			if = {
+				limit = { has_country_flag = TUR_rd_cell_PER }
+				PER = { add_popularity = { ideology = communism popularity = 0.0005 } }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = TUR_rsa_ready_PER }
+					PER = { communism > 0.3 }
+				}
+				set_country_flag = TUR_rsa_ready_PER
+				country_event = { id = reborn_tur_rsa.21 days = 1 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = IRQ
+				IRQ = {
+					NOT = { has_government = communism }
+					has_civil_war = no
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = TUR_rsa_aid_moscow
+					country_exists = SOV
+					SOV = { has_government = communism }
+					NOT = { has_war_with = SOV }
+				}
+				IRQ = { add_popularity = { ideology = communism popularity = 0.003 } }
+			}
+			else = {
+				IRQ = { add_popularity = { ideology = communism popularity = 0.0015 } }
+			}
+			if = {
+				limit = { has_country_flag = TUR_rd_cell_IRQ }
+				IRQ = { add_popularity = { ideology = communism popularity = 0.0005 } }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = TUR_rsa_ready_IRQ }
+					IRQ = { communism > 0.3 }
+				}
+				set_country_flag = TUR_rsa_ready_IRQ
+				country_event = { id = reborn_tur_rsa.22 days = 1 }
+			}
+		}
+		if = {
+			limit = {
+				country_exists = AFG
+				AFG = {
+					NOT = { has_government = communism }
+					has_civil_war = no
+				}
+			}
+			if = {
+				limit = {
+					has_country_flag = TUR_rsa_aid_moscow
+					country_exists = SOV
+					SOV = { has_government = communism }
+					NOT = { has_war_with = SOV }
+				}
+				AFG = { add_popularity = { ideology = communism popularity = 0.003 } }
+			}
+			else = {
+				AFG = { add_popularity = { ideology = communism popularity = 0.0015 } }
+			}
+			if = {
+				limit = { has_country_flag = TUR_rd_cell_AFG }
+				AFG = { add_popularity = { ideology = communism popularity = 0.0005 } }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = TUR_rsa_ready_AFG }
+					AFG = { communism > 0.3 }
+				}
+				set_country_flag = TUR_rsa_ready_AFG
+				country_event = { id = reborn_tur_rsa.23 days = 1 }
+			}
+		}
+	}
+}
+
+# ROOT = winner of a civil war, FROM = loser. Only reacts to the revolts that Turkey armed.
+TUR_rsa_civil_war_end = {
+	if = {
+		limit = { has_country_flag = TUR_rsa_rebel_PER }
+		clr_country_flag = TUR_rsa_rebel_PER
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = TUR_rsa_red_PER
+				country_event = { id = reborn_tur_rsa.51 days = 1 }
+				TUR_rsa_wave_schedule = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { FROM = { has_country_flag = TUR_rsa_rebel_PER } }
+		add_popularity = { ideology = communism popularity = -0.25 }
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = { flag = TUR_rsa_cool_PER days = 180 }
+				clr_country_flag = TUR_rsa_ready_PER
+				country_event = { id = reborn_tur_rsa.61 days = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = TUR_rsa_rebel_IRQ }
+		clr_country_flag = TUR_rsa_rebel_IRQ
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = TUR_rsa_red_IRQ
+				country_event = { id = reborn_tur_rsa.52 days = 1 }
+				TUR_rsa_wave_schedule = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { FROM = { has_country_flag = TUR_rsa_rebel_IRQ } }
+		add_popularity = { ideology = communism popularity = -0.25 }
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = { flag = TUR_rsa_cool_IRQ days = 180 }
+				clr_country_flag = TUR_rsa_ready_IRQ
+				country_event = { id = reborn_tur_rsa.62 days = 1 }
+			}
+		}
+	}
+	if = {
+		limit = { has_country_flag = TUR_rsa_rebel_AFG }
+		clr_country_flag = TUR_rsa_rebel_AFG
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = TUR_rsa_red_AFG
+				country_event = { id = reborn_tur_rsa.53 days = 1 }
+				TUR_rsa_wave_schedule = yes
+			}
+		}
+	}
+	else_if = {
+		limit = { FROM = { has_country_flag = TUR_rsa_rebel_AFG } }
+		add_popularity = { ideology = communism popularity = -0.25 }
+		if = {
+			limit = { country_exists = TUR }
+			TUR = {
+				set_country_flag = { flag = TUR_rsa_cool_AFG days = 180 }
+				clr_country_flag = TUR_rsa_ready_AFG
+				country_event = { id = reborn_tur_rsa.63 days = 1 }
+			}
+		}
+	}
+}
+
+TUR_rsa_revolt_PER = {
+	if = {
+		limit = { has_government = neutrality }
+		start_civil_war = {
+			ruling_party = neutrality
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1000 419 420 421 1004 416 417 1001 418 1003 }
+			capital = 1000
+			set_country_flag = TUR_rsa_rebel_PER
+			save_global_event_target_as = TUR_rsa_rebels_PER
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		start_civil_war = {
+			ruling_party = democratic
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1000 419 420 421 1004 416 417 1001 418 1003 }
+			capital = 1000
+			set_country_flag = TUR_rsa_rebel_PER
+			save_global_event_target_as = TUR_rsa_rebels_PER
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		start_civil_war = {
+			ruling_party = fascism
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1000 419 420 421 1004 416 417 1001 418 1003 }
+			capital = 1000
+			set_country_flag = TUR_rsa_rebel_PER
+			save_global_event_target_as = TUR_rsa_rebels_PER
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else = {
+		start_civil_war = {
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1000 419 420 421 1004 416 417 1001 418 1003 }
+			capital = 1000
+			set_country_flag = TUR_rsa_rebel_PER
+			save_global_event_target_as = TUR_rsa_rebels_PER
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	if = {
+		limit = { has_civil_war = yes }
+		TUR_rsa_loyalist_forces = yes
+	}
+}
+
+TUR_rsa_revolt_IRQ = {
+	if = {
+		limit = { has_government = neutrality }
+		start_civil_war = {
+			ruling_party = neutrality
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1011 1103 676 675 }
+			capital = 1011
+			set_country_flag = TUR_rsa_rebel_IRQ
+			save_global_event_target_as = TUR_rsa_rebels_IRQ
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		start_civil_war = {
+			ruling_party = democratic
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1011 1103 676 675 }
+			capital = 1011
+			set_country_flag = TUR_rsa_rebel_IRQ
+			save_global_event_target_as = TUR_rsa_rebels_IRQ
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		start_civil_war = {
+			ruling_party = fascism
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1011 1103 676 675 }
+			capital = 1011
+			set_country_flag = TUR_rsa_rebel_IRQ
+			save_global_event_target_as = TUR_rsa_rebels_IRQ
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else = {
+		start_civil_war = {
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1011 1103 676 675 }
+			capital = 1011
+			set_country_flag = TUR_rsa_rebel_IRQ
+			save_global_event_target_as = TUR_rsa_rebels_IRQ
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	if = {
+		limit = { has_civil_war = yes }
+		TUR_rsa_loyalist_forces = yes
+	}
+}
+
+TUR_rsa_revolt_AFG = {
+	if = {
+		limit = { has_government = neutrality }
+		start_civil_war = {
+			ruling_party = neutrality
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1005 1007 415 1009 1008 }
+			capital = 1005
+			set_country_flag = TUR_rsa_rebel_AFG
+			save_global_event_target_as = TUR_rsa_rebels_AFG
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		start_civil_war = {
+			ruling_party = democratic
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1005 1007 415 1009 1008 }
+			capital = 1005
+			set_country_flag = TUR_rsa_rebel_AFG
+			save_global_event_target_as = TUR_rsa_rebels_AFG
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		start_civil_war = {
+			ruling_party = fascism
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1005 1007 415 1009 1008 }
+			capital = 1005
+			set_country_flag = TUR_rsa_rebel_AFG
+			save_global_event_target_as = TUR_rsa_rebels_AFG
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	else = {
+		start_civil_war = {
+			ideology = communism
+			size = party_popularity@communism
+			states = { 1005 1007 415 1009 1008 }
+			capital = 1005
+			set_country_flag = TUR_rsa_rebel_AFG
+			save_global_event_target_as = TUR_rsa_rebels_AFG
+			add_political_power = 100
+			add_war_support = 0.15
+			TUR_rsa_rebel_forces = yes
+		}
+	}
+	if = {
+		limit = { has_civil_war = yes }
+		TUR_rsa_loyalist_forces = yes
+	}
+}
+
+TUR_rsa_absorb = {
+	# Scope: the protectorate that is integrated. ROOT = TUR.
+	every_unit_leader = {
+		include_invisible = yes
+		limit = { is_country_leader = no }
+		set_nationality = ROOT
+	}
+	every_owned_state = { add_core_of = ROOT }
+	transfer_units_fraction = {
+		target = ROOT
+		size = 1
+		stockpile_ratio = 1
+		army_ratio = 1
+		navy_ratio = 1
+		air_ratio = 1
+	}
+	ROOT = {
+		annex_country = {
+			target = PREV
+			transfer_troops = yes
+		}
+	}
+}
+
+# Scope: the rebel country, called inside start_civil_war. Extra divisions and weapons for the revolution.
+TUR_rsa_rebel_forces = {
+	if = {
+		limit = { NOT = { has_template = "Red Guard Division" } }
+		division_template = {
+			name = "Red Guard Division"
+			is_locked = yes
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = { }
+		}
+	}
+	every_owned_state = {
+		create_unit = {
+			division = "name = \"Red Guard\" division_template = \"Red Guard Division\" start_experience_factor = 0.25 start_equipment_factor = 0.8"
+			owner = PREV
+			count = 1
+		}
+	}
+	random_owned_state = {
+		limit = { is_capital = yes }
+		create_unit = {
+			division = "name = \"Red Guard Reserve\" division_template = \"Red Guard Division\" start_experience_factor = 0.3 start_equipment_factor = 0.8"
+			owner = PREV
+			count = 2
+		}
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 150 }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 150 }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 }
+	add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 300 }
+	if = {
+		limit = { TUR = { has_country_flag = TUR_rsa_aid_moscow } }
+		random_owned_state = {
+			limit = { is_capital = yes }
+			create_unit = {
+				division = "name = \"Soviet-Trained Guard\" division_template = \"Red Guard Division\" start_experience_factor = 0.4 start_equipment_factor = 1"
+				owner = PREV
+				count = 3
+			}
+		}
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 600 }
+		add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 150 }
+		add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 150 }
+	}
+}
+
+# Scope: the government that is left after the revolt began. It gets reinforcements too.
+TUR_rsa_loyalist_forces = {
+	if = {
+		limit = { NOT = { has_template = "Loyalist Guard Division" } }
+		division_template = {
+			name = "Loyalist Guard Division"
+			is_locked = yes
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = { }
+		}
+	}
+	every_owned_state = {
+		create_unit = {
+			division = "name = \"Loyalist Guard\" division_template = \"Loyalist Guard Division\" start_experience_factor = 0.25 start_equipment_factor = 0.8"
+			owner = PREV
+			count = 1
+		}
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 3000 }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 }
+	add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 100 }
+	add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 100 }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 200 }
+}
+
+# Scope: the rebel country. Five divisions of Turkish volunteers.
+TUR_rsa_volunteers = {
+	if = {
+		limit = { NOT = { has_template = "Turkish Volunteer Division" } }
+		division_template = {
+			name = "Turkish Volunteer Division"
+			is_locked = yes
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = { }
+		}
+	}
+	random_owned_state = {
+		limit = { is_capital = yes }
+		create_unit = {
+			division = "name = \"Turkish Volunteers\" division_template = \"Turkish Volunteer Division\" start_experience_factor = 0.5 start_equipment_factor = 1"
+			owner = PREV
+			count = 5
+		}
+	}
+}
+
+# Scope: TUR. Starts the revolution in PER at once: leaves the faction, civil war, notices.
+TUR_rsa_start_PER = {
+	if = {
+		limit = {
+			country_exists = PER
+			PER = {
+				has_civil_war = no
+				NOT = { has_government = communism }
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = PER }
+			PER = { leave_faction = yes }
+		}
+		PER = {
+			TUR_rsa_revolt_PER = yes
+		}
+		if = {
+			limit = { PER = { has_civil_war = yes } }
+			PER = { country_event = { id = reborn_tur_rsa.31 days = 1 } }
+			country_event = { id = reborn_tur_rsa.41 days = 1 }
+			country_event = { id = reborn_tur_rsa.44 days = 2 }
+		}
+		else = {
+			add_political_power = 100
+			log = "IRON_DAWN_RSA iç savaş başlamadı hedef=PER"
+		}
+	}
+}
+
+# Scope: TUR. Starts the revolution in IRQ at once: leaves the faction, civil war, notices.
+TUR_rsa_start_IRQ = {
+	if = {
+		limit = {
+			country_exists = IRQ
+			IRQ = {
+				has_civil_war = no
+				NOT = { has_government = communism }
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = IRQ }
+			IRQ = { leave_faction = yes }
+		}
+		IRQ = {
+			TUR_rsa_revolt_IRQ = yes
+		}
+		if = {
+			limit = { IRQ = { has_civil_war = yes } }
+			IRQ = { country_event = { id = reborn_tur_rsa.32 days = 1 } }
+			country_event = { id = reborn_tur_rsa.42 days = 1 }
+			country_event = { id = reborn_tur_rsa.45 days = 2 }
+		}
+		else = {
+			add_political_power = 100
+			log = "IRON_DAWN_RSA iç savaş başlamadı hedef=IRQ"
+		}
+	}
+}
+
+# Scope: TUR. Starts the revolution in AFG at once: leaves the faction, civil war, notices.
+TUR_rsa_start_AFG = {
+	if = {
+		limit = {
+			country_exists = AFG
+			AFG = {
+				has_civil_war = no
+				NOT = { has_government = communism }
+			}
+		}
+		if = {
+			limit = { is_in_faction_with = AFG }
+			AFG = { leave_faction = yes }
+		}
+		AFG = {
+			TUR_rsa_revolt_AFG = yes
+		}
+		if = {
+			limit = { AFG = { has_civil_war = yes } }
+			AFG = { country_event = { id = reborn_tur_rsa.33 days = 1 } }
+			country_event = { id = reborn_tur_rsa.43 days = 1 }
+			country_event = { id = reborn_tur_rsa.46 days = 2 }
+		}
+		else = {
+			add_political_power = 100
+			log = "IRON_DAWN_RSA iç savaş başlamadı hedef=AFG"
+		}
+	}
+}
+
+# Scope: TUR. A revolution has won: the other Saadabad states rise a few days later.
+TUR_rsa_wave_schedule = {
+	if = {
+		limit = {
+			has_government = communism
+			OR = {
+				AND = {
+					country_exists = PER
+					PER = {
+						has_civil_war = no
+						NOT = { has_government = communism }
+					}
+				}
+				AND = {
+					country_exists = IRQ
+					IRQ = {
+						has_civil_war = no
+						NOT = { has_government = communism }
+					}
+				}
+				AND = {
+					country_exists = AFG
+					AFG = {
+						has_civil_war = no
+						NOT = { has_government = communism }
+					}
+				}
+			}
+		}
+		country_event = { id = reborn_tur_rsa.90 days = 5 }
+	}
+}

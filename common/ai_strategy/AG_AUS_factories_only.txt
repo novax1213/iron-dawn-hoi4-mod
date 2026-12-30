@@ -1,0 +1,39 @@
+IRON_DAWN_AUS_factories_only = {
+	allowed = { original_tag = AUS }
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -1000
+	}
+	ai_strategy = {
+		type = force_build_armies
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 80
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 60
+	}
+	ai_strategy = {
+		type = building_target
+		id = fuel_silo
+		value = -150
+	}
+	ai_strategy = {
+		type = building_target
+		id = rail_way
+		value = -150
+	}
+}

@@ -1,0 +1,102 @@
+# Iron Dawn: writes what every PLAYER does into game.log for the host program (Iron Dawn Gozcu).
+# Every line starts with IDW|. Nothing here changes the game.
+idw_stock = {
+	set_temp_variable = { idw_inf = num_equipment@infantry_equipment }
+	set_temp_variable = { idw_art = num_equipment@artillery_equipment }
+	set_temp_variable = { idw_sup = num_equipment@support_equipment }
+	set_temp_variable = { idw_at = num_equipment@anti_tank_equipment }
+	set_temp_variable = { idw_aa = num_equipment@anti_air_equipment }
+	set_temp_variable = { idw_mot = num_equipment@motorized_equipment }
+	set_temp_variable = { idw_mec = num_equipment@mechanized_equipment }
+	set_temp_variable = { idw_lt = num_equipment@light_tank_chassis }
+	set_temp_variable = { idw_mt = num_equipment@medium_tank_chassis }
+	set_temp_variable = { idw_ht = num_equipment@heavy_tank_chassis }
+	set_temp_variable = { idw_fig = num_equipment@small_plane_airframe }
+	set_temp_variable = { idw_cas = num_equipment@small_plane_cas_airframe }
+	set_temp_variable = { idw_nav = num_equipment@small_plane_naval_bomber_airframe }
+	set_temp_variable = { idw_med = num_equipment@medium_plane_airframe }
+	set_temp_variable = { idw_lrg = num_equipment@large_plane_airframe }
+	set_temp_variable = { idw_con = num_equipment@convoy }
+	set_temp_variable = { idw_trn = num_equipment@train_equipment }
+	log = "IDW|E|[This.GetTag]|inf=[?idw_inf]|art=[?idw_art]|sup=[?idw_sup]|at=[?idw_at]|aa=[?idw_aa]|mot=[?idw_mot]|mec=[?idw_mec]|lt=[?idw_lt]|mt=[?idw_mt]|ht=[?idw_ht]|fig=[?idw_fig]|cas=[?idw_cas]|nav=[?idw_nav]|med=[?idw_med]|lrg=[?idw_lrg]|con=[?idw_con]|trn=[?idw_trn]"
+}
+idw_week = {
+	log = "IDW|N|[This.GetTag]|[This.GetName]|[This.GetRulingIdeology]|[This.GetFactionName]"
+	set_temp_variable = { idw_div = num_divisions }
+	set_temp_variable = { idw_bat = num_battalions }
+	set_temp_variable = { idw_dep = deployed_army_manpower_k }
+	set_temp_variable = { idw_man = manpower_k }
+	set_temp_variable = { idw_pp = political_power }
+	set_temp_variable = { idw_sta = stability }
+	set_temp_variable = { idw_ws = has_war_support }
+	set_temp_variable = { idw_civ = num_of_civilian_factories }
+	set_temp_variable = { idw_mil = num_of_military_factories }
+	set_temp_variable = { idw_dok = num_of_naval_factories }
+	set_temp_variable = { idw_fuel = fuel_k }
+	set_temp_variable = { idw_pl = num_deployed_planes }
+	set_temp_variable = { idw_sh = num_ships }
+	set_temp_variable = { idw_cas = casualties_k }
+	set_temp_variable = { idw_axp = army_experience }
+	set_temp_variable = { idw_nxp = navy_experience }
+	set_temp_variable = { idw_rxp = air_experience }
+	set_temp_variable = { idw_sub = num_subjects }
+	set_temp_variable = { idw_sur = surrender_progress }
+	set_temp_variable = { idw_tec = num_researched_technologies }
+	set_temp_variable = { idw_slot = amount_research_slots }
+	set_temp_variable = { idw_nuk = num_of_nukes }
+	log = "IDW|W|[This.GetTag]|div=[?idw_div]|bat=[?idw_bat]|dep=[?idw_dep]|man=[?idw_man]|pp=[?idw_pp]|sta=[?idw_sta]|ws=[?idw_ws]|civ=[?idw_civ]|mil=[?idw_mil]|dok=[?idw_dok]|fuel=[?idw_fuel]|pl=[?idw_pl]|sh=[?idw_sh]|cas=[?idw_cas]|axp=[?idw_axp]|nxp=[?idw_nxp]|rxp=[?idw_rxp]|sub=[?idw_sub]|sur=[?idw_sur]|tec=[?idw_tec]|slot=[?idw_slot]|nuk=[?idw_nuk]"
+	idw_stock = yes
+	set_temp_variable = { idw_inf = num_battalions_with_type@infantry }
+	set_temp_variable = { idw_cav = num_battalions_with_type@cavalry }
+	set_temp_variable = { idw_mot = num_battalions_with_type@motorized }
+	set_temp_variable = { idw_mec = num_battalions_with_type@mechanized }
+	set_temp_variable = { idw_mar = num_battalions_with_type@marine }
+	set_temp_variable = { idw_par = num_battalions_with_type@paratrooper }
+	set_temp_variable = { idw_mnt = num_battalions_with_type@mountaineers }
+	set_temp_variable = { idw_art = num_battalions_with_type@artillery_brigade }
+	set_temp_variable = { idw_lt = num_battalions_with_type@light_armor }
+	set_temp_variable = { idw_mt = num_battalions_with_type@medium_armor }
+	set_temp_variable = { idw_ht = num_battalions_with_type@heavy_armor }
+	set_temp_variable = { idw_mod = num_battalions_with_type@modern_armor }
+	log = "IDW|B|[This.GetTag]|inf=[?idw_inf]|cav=[?idw_cav]|mot=[?idw_mot]|mec=[?idw_mec]|mar=[?idw_mar]|par=[?idw_par]|mnt=[?idw_mnt]|art=[?idw_art]|lt=[?idw_lt]|mt=[?idw_mt]|ht=[?idw_ht]|mod=[?idw_mod]"
+	if = {
+		limit = { is_subject = yes }
+		overlord = { log = "IDW|O|[PREV.GetTag]|[This.GetTag]" }
+	}
+	# lend-lease: who sends to whom, with the stock of the one who gets it
+	every_other_country = {
+		limit = { PREV = { is_lend_leasing = PREV } }
+		log = "IDW|L|[PREV.GetTag]|[This.GetTag]|[This.GetName]"
+		if = {
+			limit = { is_ai = yes }
+			idw_stock = yes
+		}
+	}
+	log = "IDW|Z|[This.GetTag]"
+}
+idw_day = {
+	log = "IDW|H|[This.GetTag]|[This.GetName]|[This.GetRulingIdeology]|[This.GetFactionName]"
+	set_temp_variable = { idw_div = num_divisions }
+	set_temp_variable = { idw_bat = num_battalions }
+	set_temp_variable = { idw_dep = deployed_army_manpower_k }
+	set_temp_variable = { idw_man = manpower_k }
+	set_temp_variable = { idw_pp = political_power }
+	set_temp_variable = { idw_sta = stability }
+	set_temp_variable = { idw_ws = has_war_support }
+	set_temp_variable = { idw_civ = num_of_civilian_factories }
+	set_temp_variable = { idw_mil = num_of_military_factories }
+	set_temp_variable = { idw_dok = num_of_naval_factories }
+	set_temp_variable = { idw_fuel = fuel_k }
+	set_temp_variable = { idw_pl = num_deployed_planes }
+	set_temp_variable = { idw_sh = num_ships }
+	set_temp_variable = { idw_cas = casualties_k }
+	set_temp_variable = { idw_axp = army_experience }
+	set_temp_variable = { idw_nxp = navy_experience }
+	set_temp_variable = { idw_rxp = air_experience }
+	set_temp_variable = { idw_sub = num_subjects }
+	set_temp_variable = { idw_sur = surrender_progress }
+	set_temp_variable = { idw_tec = num_researched_technologies }
+	set_temp_variable = { idw_slot = amount_research_slots }
+	set_temp_variable = { idw_nuk = num_of_nukes }
+	log = "IDW|G|[This.GetTag]|div=[?idw_div]|bat=[?idw_bat]|dep=[?idw_dep]|man=[?idw_man]|pp=[?idw_pp]|sta=[?idw_sta]|ws=[?idw_ws]|civ=[?idw_civ]|mil=[?idw_mil]|dok=[?idw_dok]|fuel=[?idw_fuel]|pl=[?idw_pl]|sh=[?idw_sh]|cas=[?idw_cas]|axp=[?idw_axp]|nxp=[?idw_nxp]|rxp=[?idw_rxp]|sub=[?idw_sub]|sur=[?idw_sur]|tec=[?idw_tec]|slot=[?idw_slot]|nuk=[?idw_nuk]"
+}

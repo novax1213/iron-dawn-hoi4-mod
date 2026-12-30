@@ -1,0 +1,140 @@
+# Iron Dawn: China unification screen (replaces the warlord puppet/annex decisions)
+scripted_gui = {
+
+	reborn_cu_launcher = {
+		context_type = player_context
+		window_name = "reborn_cu_launcher_window"
+		ai_enabled = { always = no }
+		visible = {
+			original_tag = CHI
+			has_completed_focus = CHI_one_nation_undivided
+		}
+		effects = {
+			reborn_cu_open_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_cu_open }
+					clr_country_flag = reborn_cu_open
+				}
+				else = {
+					reborn_cu_layout = yes
+					set_country_flag = reborn_cu_open
+				}
+			}
+		}
+	}
+
+	reborn_cu_screen = {
+		context_type = player_context
+		window_name = "reborn_cu_window"
+		ai_enabled = { always = no }
+		dirty = reborn_cu_dirty
+		visible = {
+			original_tag = CHI
+			has_completed_focus = CHI_one_nation_undivided
+			has_country_flag = reborn_cu_open
+		}
+		dynamic_lists = {
+			reborn_cu_list_grid = {
+				array = reborn_cu_rows
+				change_scope = yes
+				entry_container = "reborn_cu_entry"
+			}
+		}
+		# in a row the scope is the warlord and ROOT is China
+		effects = {
+			reborn_cu_close_button_click = { clr_country_flag = reborn_cu_open }
+			reborn_cu_press_button_click = {
+				set_temp_variable = { reborn_cu_pay = reborn_cu_cost_press }
+				multiply_temp_variable = { reborn_cu_pay = -1 }
+				ROOT = { add_political_power = reborn_cu_pay }
+				set_country_flag = { flag = reborn_cu_cd_press days = 10 value = 1 }
+				add_to_variable = { reborn_cu_press = 20 }
+				if = {
+					limit = { ROOT = { has_country_flag = iron_dawn_chi_double_press } }
+					add_to_variable = { reborn_cu_press = 20 }
+				}
+				add_opinion_modifier = { target = ROOT modifier = CHI_denounced_feudalism }
+				if = {
+					limit = { check_variable = { reborn_cu_press > 99 } }
+					set_variable = { reborn_cu_press = 0 }
+					country_event = { id = SEA_china_warlords.1 hours = 2 }
+				}
+				ROOT = { reborn_cu_layout = yes }
+			}
+			reborn_cu_integ_button_click = {
+				set_temp_variable = { reborn_cu_pay = reborn_cu_cost_integ }
+				multiply_temp_variable = { reborn_cu_pay = -1 }
+				ROOT = { add_political_power = reborn_cu_pay }
+				ROOT = { add_command_power = -25 }
+				set_country_flag = reborn_cu_integrating
+				ROOT = { reborn_cu_layout = yes }
+			}
+			reborn_cu_ideo_button_click = {
+				ROOT = { add_political_power = -50 }
+				set_country_flag = { flag = reborn_cu_cd_ideo days = 10 value = 1 }
+				add_to_variable = { reborn_cu_ideo = 20 }
+				reborn_cu_add_root_popularity = yes
+				if = {
+					limit = { check_variable = { reborn_cu_ideo > 99 } }
+					set_variable = { reborn_cu_ideo = 0 }
+					reborn_cu_convert_to_root = yes
+				}
+				ROOT = { reborn_cu_layout = yes }
+			}
+		}
+		triggers = {
+			reborn_cu_press_button_visible = { NOT = { is_subject_of = ROOT } }
+			reborn_cu_press_button_click_enabled = {
+				ROOT = { is_faction_leader = yes }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_PP_TT
+					NOT = { check_variable = { ROOT.political_power < reborn_cu_cost_press } }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_COOLDOWN_PRESS_TT
+					NOT = { has_country_flag = reborn_cu_cd_press }
+				}
+				is_subject = no
+				is_in_faction_with = ROOT
+				NOT = { has_war_with = ROOT }
+				reborn_cu_ideology_ok = yes
+			}
+			reborn_cu_integ_button_visible = { is_subject_of = ROOT }
+			reborn_cu_integ_button_click_enabled = {
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_INTEG_ON_TT
+					NOT = { has_country_flag = reborn_cu_integrating }
+				}
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_PP_TT
+					NOT = { check_variable = { ROOT.political_power < reborn_cu_cost_integ } }
+				}
+				ROOT = { command_power > 24 }
+				is_subject_of = ROOT
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_HUMAN_TT
+					is_ai = yes
+				}
+			}
+			reborn_cu_ideo_button_visible = {
+				is_subject = no
+				reborn_cu_needs_ideology = yes
+			}
+			reborn_cu_ideo_button_click_enabled = {
+				ROOT = { has_political_power > 49 }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_COOLDOWN_IDEO_TT
+					NOT = { has_country_flag = reborn_cu_cd_ideo }
+				}
+				is_subject = no
+				is_in_faction_with = ROOT
+				NOT = { has_war_with = ROOT }
+				custom_trigger_tooltip = {
+					tooltip = REBORN_CU_HUMAN_TT
+					is_ai = yes
+				}
+			}
+			reborn_cu_empty_visible = { check_variable = { reborn_cu_rows^num < 1 } }
+		}
+	}
+}

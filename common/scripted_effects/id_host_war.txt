@@ -1,0 +1,188 @@
+# Initialize once per World tab entry. Map clicks alone never change a locked pair.
+id_ht_init_pair = {
+    set_variable = { global.id_ht_actor = ROOT }
+    set_variable = { global.id_ht_target = OWNER }
+    if = {
+        limit = { id_ht_distinct_pair = yes }
+        set_variable = { global.id_ht_actor = OWNER }
+        var:ROOT.host_marked_states^0 = { set_variable = { global.id_ht_target = OWNER } }
+    }
+}
+
+id_ht_declare_war = {
+    if = {
+        limit = { id_ht_can_declare_war = yes }
+        id_ht_execute_war_declaration = yes
+    }
+}
+
+id_ht_execute_war_declaration = {
+    var:global.id_ht_actor = {
+    declare_war_on = {
+    target = global.id_ht_target
+    type = annex_everything
+    }
+    }
+    if = {
+        limit = { var:global.id_ht_actor = { has_war_with = global.id_ht_target } }
+        set_variable = { global.iron_dawn_ht_diplo = 9 }
+        id_ht_finish_war_action = yes
+    }
+}
+
+id_ht_give_war_goal = {
+    var:global.id_ht_actor = {
+        create_wargoal = { type = annex_everything target = global.id_ht_target }
+    }
+    if = {
+        limit = { var:global.id_ht_actor = { has_wargoal_against = global.id_ht_target } }
+        set_variable = { global.iron_dawn_ht_diplo = 11 }
+        id_ht_notify_world_action = yes
+    }
+}
+
+id_ht_white_peace = {
+    var:global.id_ht_actor = {
+        white_peace = { tag = global.id_ht_target }
+    }
+    if = {
+        limit = { var:global.id_ht_actor = { NOT = { has_war_with = global.id_ht_target } } }
+        set_variable = { global.iron_dawn_ht_diplo = 10 }
+        id_ht_finish_war_action = yes
+    }
+}
+
+id_ht_give_control = {
+    set_temp_variable = { id_ht_changed_control = 0 }
+    ROOT = {
+        for_each_scope_loop = {
+            array = host_marked_states
+            if = {
+                limit = { NOT = { is_controlled_by = event_target:id_ht_control_recipient } }
+                id_rt_begin = yes
+                set_state_controller_to = event_target:id_ht_control_recipient
+                id_rt_finish = yes
+                if = {
+                    limit = { is_controlled_by = event_target:id_ht_control_recipient }
+                    set_temp_variable = { id_ht_changed_control = 1 }
+                }
+            }
+        }
+    }
+    if = {
+        limit = { check_variable = { id_ht_changed_control = 1 } }
+        set_variable = { global.iron_dawn_ht_diplo = 12 }
+        set_variable = { global.iron_dawn_ht_host = ROOT }
+        event_target:id_ht_control_recipient = { set_variable = { global.iron_dawn_ht_target = THIS } }
+        var:ROOT.host_marked_states^0 = { set_variable = { global.iron_dawn_ht_victim = OWNER } }
+        every_country = { limit = { is_ai = no } country_event = { id = hosttool.14 } }
+        id_ht_clear_world_marks = yes
+    }
+}
+
+id_ht_notify_world_action = {
+    set_variable = { global.iron_dawn_ht_host = ROOT }
+    set_variable = { global.iron_dawn_ht_target = global.id_ht_actor }
+    set_variable = { global.iron_dawn_ht_victim = global.id_ht_target }
+    every_country = { limit = { is_ai = no } country_event = { id = hosttool.14 } }
+}
+
+id_ht_finish_war_action = {
+    id_ht_notify_world_action = yes
+}
+
+id_ht_clear_world_marks = {
+    ROOT = {
+        for_each_scope_loop = { array = host_marked_states clear_variable = host_mark_status }
+        clear_array = host_marked_states
+        clear_variable = first_marked_state
+    }
+}
+
+# The effects run in selected-state context. Resolve the state before entering ROOT.
+id_ht_toggle_current_mark = {
+    if = {
+        limit = { is_in_array = { array = ROOT.host_marked_states value = THIS } }
+        clear_variable = host_mark_status
+        remove_from_array = { array = ROOT.host_marked_states value = THIS }
+    }
+    else = {
+        set_variable = { host_mark_status = 2 }
+        add_to_array = { array = ROOT.host_marked_states value = THIS }
+    }
+    ROOT = {
+        if = {
+            limit = { check_variable = { host_marked_states^num > 0 } }
+            set_variable = { first_marked_state = host_marked_states^0 }
+        }
+        else = { clear_variable = first_marked_state }
+    }
+}
+
+id_ht_world_faction = {
+    var:global.id_ht_target = {
+        if = { limit = { has_war_with = var:global.id_ht_actor } white_peace = var:global.id_ht_actor }
+        if = {
+            limit = { is_in_faction = yes NOT = { is_in_faction_with = var:global.id_ht_actor } }
+            if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+            else = { leave_faction = yes }
+        }
+        if = {
+            limit = { NOT = { is_in_faction_with = var:global.id_ht_actor } }
+            var:global.id_ht_actor = {
+                if = { limit = { is_in_faction = no } create_faction = "Host Faction" }
+            }
+            every_country = {
+                limit = {
+                    is_faction_leader = yes
+                    OR = { tag = var:global.id_ht_actor is_in_faction_with = var:global.id_ht_actor }
+                }
+                add_to_faction = PREV
+            }
+        }
+    }
+    set_variable = { global.iron_dawn_ht_diplo = 1 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_nap = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = non_aggression_pact active = yes } } }
+    set_variable = { global.iron_dawn_ht_diplo = 2 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_nap_end = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = non_aggression_pact active = no } } }
+    set_variable = { global.iron_dawn_ht_diplo = 3 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_guarantee = {
+    var:global.id_ht_actor = { give_guarantee = global.id_ht_target }
+    set_variable = { global.iron_dawn_ht_diplo = 4 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_access = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = military_access active = yes } } }
+    set_variable = { global.iron_dawn_ht_diplo = 5 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_access_end = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = military_access active = no } } }
+    set_variable = { global.iron_dawn_ht_diplo = 6 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_dock = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = docking_rights active = yes } } }
+    set_variable = { global.iron_dawn_ht_diplo = 7 }
+    id_ht_notify_world_action = yes
+}
+
+id_ht_world_guarantee_end = {
+    var:global.id_ht_target = { var:global.id_ht_actor = { diplomatic_relation = { country = PREV relation = guarantee active = no } } }
+    set_variable = { global.iron_dawn_ht_diplo = 8 }
+    id_ht_notify_world_action = yes
+}

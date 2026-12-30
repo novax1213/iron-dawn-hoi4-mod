@@ -1,0 +1,55 @@
+# State scope. Tool operations must never count as wartime diplomacy.
+id_rt_begin = {
+    set_state_flag = id_rt_tool_active
+    id_rt_reset = yes
+}
+id_rt_finish = {
+    clr_state_flag = id_rt_tool_active
+}
+id_rt_reset = {
+    clear_variable = id_rt_giver
+    clear_variable = id_rt_recipient
+    clear_variable = id_rt_occupied_owner
+}
+
+# Only from on_state_control_changed: ROOT takes control from FROM.
+# The legal owner is a third country and remains the same across both transfers.
+id_rt_wartime_control = {
+    if = {
+        limit = {
+            NOT = { has_state_flag = id_rt_tool_active }
+            NOT = { is_owned_by = ROOT }
+            NOT = { is_owned_by = FROM }
+            FROM = { exists = yes }
+            ROOT = {
+                NOT = { tag = FROM }
+                NOT = { has_war_with = FROM }
+                has_war_together_with = FROM
+            }
+        }
+        owner = { set_temp_variable = { id_rt_current_owner = THIS } }
+        set_temp_variable = { id_rt_source = FROM }
+        set_temp_variable = { id_rt_dest = ROOT }
+        if = {
+            limit = {
+                has_variable = id_rt_occupied_owner
+                has_variable = id_rt_giver
+                has_variable = id_rt_recipient
+                check_variable = { id_rt_occupied_owner = id_rt_current_owner }
+                check_variable = { id_rt_giver = id_rt_dest }
+                check_variable = { id_rt_recipient = id_rt_source }
+                NOT = { is_core_of = ROOT }
+                resistance < 60
+            }
+            if = {
+                limit = { has_resistance = no }
+                start_resistance = yes
+            }
+            set_resistance = 60
+        }
+        set_variable = { id_rt_occupied_owner = id_rt_current_owner }
+        set_variable = { id_rt_giver = id_rt_source }
+        set_variable = { id_rt_recipient = id_rt_dest }
+    }
+    else = { id_rt_reset = yes }
+}

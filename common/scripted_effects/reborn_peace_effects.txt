@@ -1,0 +1,174 @@
+# Iron Dawn: Barış görüşmesi
+# Pencerede "Send" (kapsam: oyuncu ülkesi). Seçimi dondurur ve karşı tarafa reborn_peace.1 olayını yollar.
+reborn_peace_send = {
+	clr_country_flag = reborn_peace_s_conquer
+	clr_country_flag = reborn_peace_s_subjugate
+	clr_country_flag = reborn_peace_s_resources
+	clr_country_flag = reborn_peace_s_reparations
+	if = {
+		limit = { check_variable = { reborn_peace_tab = 0 } }
+		set_variable = { reborn_peace_s_type = 0 }
+		set_variable = { reborn_peace_s_choice = reborn_peace_choice }
+	}
+	else = {
+		set_variable = { reborn_peace_s_type = 1 }
+		set_variable = { reborn_peace_s_choice = 0 }
+		if = { limit = { has_country_flag = reborn_peace_d_conquer } set_country_flag = reborn_peace_s_conquer }
+		if = { limit = { has_country_flag = reborn_peace_d_subjugate } set_country_flag = reborn_peace_s_subjugate }
+		if = { limit = { has_country_flag = reborn_peace_d_resources } set_country_flag = reborn_peace_s_resources }
+		if = { limit = { has_country_flag = reborn_peace_d_reparations } set_country_flag = reborn_peace_s_reparations }
+	}
+	set_variable = { reborn_peace_s_target = reborn_peace_target }
+	set_country_flag = { flag = reborn_peace_pending days = 30 value = 1 }
+	var:reborn_peace_target = {
+        if = {
+            limit = { is_ai = no PREV = { check_variable = { reborn_peace_s_type = 0 } } }
+            set_variable = { idpt_offer_from = PREV }
+        }
+        else = { country_event = { id = reborn_peace.1 } }
+    }
+	clr_country_flag = reborn_peace_open
+}
+
+# Aşağıdakiler teklif kabul edilince uygulanır.
+# Kapsam: ROOT = teklifi alan ülke, FROM = teklifi gönderen ülke (reborn_peace.1 olayı).
+
+# Gönderenin işgal altındaki (alanın kontrol ettiği) toprakları alana geçer
+reborn_peace_cede_sender_occupied = {
+	every_state = {
+		limit = {
+			is_owned_by = event_target:idpt_sender
+			is_controlled_by = ROOT
+			NOT = {
+				AND = {
+					ROOT = { original_tag = ITA }
+					iron_dawn_italy_protected_african_state = yes
+				}
+			}
+		}
+		transfer_state_to = ROOT
+	}
+}
+
+# Alanın işgal altındaki (gönderenin kontrol ettiği) toprakları gönderene geçer
+reborn_peace_cede_receiver_occupied = {
+	every_state = {
+		limit = {
+			is_owned_by = ROOT
+			is_controlled_by = event_target:idpt_sender
+			NOT = {
+				AND = {
+					event_target:idpt_sender = { original_tag = ITA }
+					iron_dawn_italy_protected_african_state = yes
+				}
+			}
+		}
+		transfer_state_to = event_target:idpt_sender
+	}
+}
+
+reborn_peace_apply = {
+	if = {
+		limit = { has_war_with = event_target:idpt_sender }
+
+		# ---------------- Barış teklifleri (gönderen kendi şartlarını öneriyor)
+		if = {
+			limit = { event_target:idpt_sender = { check_variable = { reborn_peace_s_type = 0 } } }
+
+			# 1) Beyaz barış: herkes kendi topraklarına döner
+			if = {
+				limit = { event_target:idpt_sender = { check_variable = { reborn_peace_s_choice = 1 } } }
+				white_peace = { tag = event_target:idpt_sender }
+			}
+			# 2) Ateşkes: herkes o an kontrol ettiğini alır
+			else_if = {
+				limit = { event_target:idpt_sender = { check_variable = { reborn_peace_s_choice = 2 } } }
+				reborn_peace_cede_receiver_occupied = yes
+				reborn_peace_cede_sender_occupied = yes
+				white_peace = { tag = event_target:idpt_sender }
+			}
+			# 3) Şartlı teslim: gönderen işgal edilen topraklarını bırakır, bağımsız kalır
+			else_if = {
+				limit = { event_target:idpt_sender = { check_variable = { reborn_peace_s_choice = 3 } } }
+				reborn_peace_cede_sender_occupied = yes
+				white_peace = { tag = event_target:idpt_sender }
+			}
+			# 4) Tam teslim: gönderen işgal edilen topraklarını bırakır ve alanın kuklası olur
+			else_if = {
+				limit = { event_target:idpt_sender = { check_variable = { reborn_peace_s_choice = 4 } } }
+				reborn_peace_cede_sender_occupied = yes
+				if = {
+					limit = { event_target:idpt_sender = { exists = yes } }
+					white_peace = { tag = event_target:idpt_sender }
+					set_autonomy = { target = event_target:idpt_sender autonomy_state = autonomy_puppet }
+				}
+			}
+		}
+
+		# ---------------- Talepler (gönderen alandan bir şeyler istiyor)
+		else = {
+			if = {
+				limit = { event_target:idpt_sender = { has_country_flag = reborn_peace_s_conquer } }
+				reborn_peace_cede_receiver_occupied = yes
+			}
+			if = {
+				limit = { event_target:idpt_sender = { has_country_flag = reborn_peace_s_resources } }
+				every_state = {
+					limit = { is_owned_by = ROOT is_controlled_by = event_target:idpt_sender }
+					ROOT = { give_resource_rights = { receiver = event_target:idpt_sender state = PREV } }
+				}
+			}
+			# Savaş tazminatı: alandan 3 sivil fabrika gider, gönderen o kadar yatırım puanı kazanır
+			if = {
+				limit = { event_target:idpt_sender = { has_country_flag = reborn_peace_s_reparations } }
+				for_loop_effect = {
+					start = 0
+					end = 3
+					if = {
+						limit = { any_owned_state = { is_controlled_by = ROOT industrial_complex > 0 } }
+						random_owned_controlled_state = {
+							limit = { industrial_complex > 0 }
+							remove_building = { type = industrial_complex level = 1 }
+						}
+						event_target:idpt_sender = { add_to_variable = { var = invesment_points value = 1 } }
+					}
+				}
+			}
+			if = {
+				limit = {
+					event_target:idpt_sender = { has_country_flag = reborn_peace_s_subjugate }
+					exists = yes
+				}
+				event_target:idpt_sender = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+			}
+			else_if = {
+				limit = { exists = yes has_war_with = event_target:idpt_sender }
+				event_target:idpt_sender = { white_peace = { tag = ROOT } }
+			}
+		}
+	}
+}
+
+# The inbox is evaluated in the recipient country.
+idpt_reply_accept = {
+    if = {
+        limit = { idpt_offer_valid = yes }
+        var:idpt_offer_from = { save_event_target_as = idpt_sender }
+        reborn_peace_apply = yes
+        event_target:idpt_sender = {
+            clr_country_flag = reborn_peace_pending
+            country_event = { id = reborn_peace.2 }
+        }
+        clear_variable = idpt_offer_from
+    }
+}
+idpt_reply_decline = {
+    if = {
+        limit = { idpt_offer_valid = yes }
+        var:idpt_offer_from = {
+            clr_country_flag = reborn_peace_pending
+            country_event = { id = reborn_peace.3 }
+        }
+        clear_variable = idpt_offer_from
+    }
+}

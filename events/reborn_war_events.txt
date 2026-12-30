@@ -1,0 +1,91 @@
+add_namespace = reborn_war
+
+# Iron Dawn: Ultimatom olayları (mantık: common/scripted_effects/reborn_ult_effects.txt)
+
+# Gönderene: ultimatom kabul edildi (FROM = alan ülke)
+country_event = {
+	id = reborn_war.2
+	title = reborn_war.2.t
+	desc = reborn_war.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = { name = reborn_war.2.a }
+}
+
+# Gönderene: ultimatom reddedildi, savaş hazırlığı başladı (FROM = alan ülke)
+country_event = {
+	id = reborn_war.3
+	title = reborn_war.3.t
+	desc = reborn_war.3.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	option = { name = reborn_war.3.a }
+}
+
+# Yapay zeka ultimatom aldı (ROOT = alan, FROM = gönderen). İnsan oyuncular bunun yerine pencereyi görür.
+country_event = {
+	id = reborn_war.4
+	title = reborn_war.4.t
+	desc = reborn_war.4.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	hidden = yes
+
+	option = { # Kabul
+		name = reborn_war.4.a
+		ai_chance = {
+			base = 5
+			modifier = {
+				add = 40
+				FROM = { strength_ratio = { tag = ROOT ratio > 1.5 } }
+			}
+			modifier = {
+				add = 50
+				FROM = { strength_ratio = { tag = ROOT ratio > 3 } }
+			}
+			modifier = {
+				factor = 0.2
+				has_country_flag = reborn_in_annex
+			}
+			modifier = {
+				factor = 0.5
+				is_in_faction = yes
+			}
+		}
+		reborn_ult_accept = yes
+	}
+
+	option = { # Red
+		name = reborn_war.4.b
+		ai_chance = { base = 50 }
+		reborn_ult_reject = yes
+	}
+}
+
+# Gönderene: savaş hazırlığı bitti, savaş hedefleri verildi (FROM = hedef). Savaşı oyuncu Declare war ile açar.
+country_event = {
+	id = reborn_war.5
+	title = reborn_war.5.t
+	desc = reborn_war.5.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	option = { name = reborn_war.5.a }
+}
+
+# Iron Dawn: daily deadline tick for a player who received an ultimatum (ROOT = receiver)
+country_event = {
+	id = reborn_war.9
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_country_flag = reborn_ult_inbox }
+			subtract_from_variable = { reborn_inbox_left = 1 }
+			if = {
+				limit = { check_variable = { reborn_inbox_left < 1 } }
+				reborn_ult_reject = yes
+			}
+			else = { country_event = { id = reborn_war.9 days = 1 } }
+		}
+	}
+}

@@ -1,0 +1,144 @@
+on_actions = {
+    on_daily_ROM = {
+        effect = {
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    NOT = { has_country_flag = ROM_the_kings_gambit_active }
+                }
+                # A new round must require intervention without adding 35 every time.
+                if = {
+                    limit = { has_completed_focus = ROM_a_kings_gambit }
+                    add_to_variable = { var = ROM_carol_influence_mechanic_percent value = 10 }
+                }
+                else = {
+                    add_to_variable = { var = ROM_carol_influence_mechanic_percent value = 15 }
+                }
+                if = {
+                    limit = { check_variable = { var = ROM_carol_influence_mechanic_percent value = 35 compare = less_than } }
+                    set_variable = { var = ROM_carol_influence_mechanic_percent value = 35 }
+                }
+                ROM_carol_influence_mechanic = yes
+                set_country_flag = ROM_the_kings_gambit_active
+                activate_mission = ROM_intervention_into_the_problem
+            }
+        }
+    }
+    on_monthly_ROM = {
+        effect = {
+            if = {
+                limit = { ROM_court_pressure_active = yes }
+                # War slows domestic patronage growth while the player manages the front.
+                if = {
+                    limit = { has_completed_focus = ROM_revive_the_camarilla }
+                    if = {
+                        limit = { has_war = yes }
+                        add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = 1 }
+                    }
+                    else = { add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = 2 } }
+                    ROM_camarilla_influence_mechanic = yes
+                }
+                if = {
+                    limit = { has_completed_focus = ROM_the_return_of_elena_lupescu }
+                    if = {
+                        limit = { has_war = yes }
+                        add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = 1 }
+                    }
+                    else = { add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = 2 } }
+                    ROM_lupescu_influence_mechanic = yes
+                }
+            }
+        }
+    }
+    on_weekly_ROM = {
+        effect = {
+            if = {
+                limit = { NOT = { has_global_flag = fall_of_budapest_rom } has_war_with = HUN controls_province = 9660 }
+                news_event = LOR.67
+            }
+            if = {
+                limit = { original_tag = ROM has_completed_focus = ROM_the_cult_of_carol }
+                ROM_update_carol_cult = yes
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 90 compare = greater_than_or_equals }
+                    NOT = { has_country_flag = ROM_court_event_cooldown }
+                    NOT = { has_country_flag = ROM_camarilla_pressure_cooldown }
+                }
+                set_country_flag = { flag = ROM_court_event_cooldown days = 45 value = 1 }
+                set_country_flag = { flag = ROM_camarilla_pressure_cooldown days = 120 value = 1 }
+                country_event = { id = LOR_court.5 days = 1 }
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 90 compare = greater_than_or_equals }
+                    NOT = { has_country_flag = ROM_court_event_cooldown }
+                    NOT = { has_country_flag = ROM_lupescu_pressure_cooldown }
+                }
+                set_country_flag = { flag = ROM_court_event_cooldown days = 45 value = 1 }
+                set_country_flag = { flag = ROM_lupescu_pressure_cooldown days = 120 value = 1 }
+                country_event = { id = LOR_court.6 days = 1 }
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+                    NOT = { has_country_flag = ROM_court_event_cooldown }
+                    NOT = { has_country_flag = ROM_camarilla_pressure_cooldown }
+                }
+                set_country_flag = { flag = ROM_court_event_cooldown days = 45 value = 1 }
+                set_country_flag = { flag = ROM_camarilla_pressure_cooldown days = 120 value = 1 }
+                country_event = { id = LOR_court.2 days = 1 }
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+                    NOT = { has_country_flag = ROM_court_event_cooldown }
+                    NOT = { has_country_flag = ROM_lupescu_pressure_cooldown }
+                }
+                set_country_flag = { flag = ROM_court_event_cooldown days = 45 value = 1 }
+                set_country_flag = { flag = ROM_lupescu_pressure_cooldown days = 120 value = 1 }
+                country_event = { id = LOR_court.3 days = 1 }
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_carol_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+                    NOT = { has_country_flag = ROM_court_event_cooldown }
+                    NOT = { has_country_flag = ROM_carol_pressure_cooldown }
+                }
+                set_country_flag = { flag = ROM_court_event_cooldown days = 45 value = 1 }
+                set_country_flag = { flag = ROM_carol_pressure_cooldown days = 120 value = 1 }
+                country_event = { id = LOR_court.4 days = 1 }
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 30 compare = greater_than_or_equals }
+                    check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 70 compare = less_than }
+                }
+                if = { limit = { NOT = { has_idea = ROM_lupescu_network } } add_ideas = ROM_lupescu_network }
+            }
+            else_if = {
+                limit = { original_tag = ROM has_idea = ROM_lupescu_network }
+                remove_ideas = ROM_lupescu_network
+            }
+            if = {
+                limit = {
+                    ROM_court_pressure_active = yes
+                    check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 30 compare = greater_than_or_equals }
+                    check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 70 compare = less_than }
+                }
+                if = { limit = { NOT = { has_idea = ROM_camarilla_contract_network } } add_ideas = ROM_camarilla_contract_network }
+            }
+            else_if = {
+                limit = { original_tag = ROM has_idea = ROM_camarilla_contract_network }
+                remove_ideas = ROM_camarilla_contract_network
+            }
+        }
+    }
+}

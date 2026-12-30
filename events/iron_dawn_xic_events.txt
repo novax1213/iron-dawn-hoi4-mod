@@ -1,0 +1,35 @@
+add_namespace = iron_dawn_xic
+
+# scope: HBC, FROM: XIC
+country_event = {
+	id = iron_dawn_xic.1
+	title = iron_dawn_xic.1.t
+	desc = iron_dawn_xic.1.d
+	picture = GFX_report_event_chinese_soldiers_mountain
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_xic.1.a
+		ai_chance = { base = 100 }
+		every_core_state = { add_core_of = FROM }
+		FROM = {
+			annex_country = { target = ROOT transfer_troops = yes }
+			set_cosmetic_tag = XIC_new_fengtian_clique
+			if = {
+				limit = { owns_state = 608 }
+				set_capital = { state = 608 remember_old_capital = no }
+			}
+			CHI = {
+				if = {
+					limit = { is_faction_leader = yes NOT = { is_in_faction_with = PREV } }
+					add_to_faction = PREV
+				}
+			}
+		}
+	}
+
+	option = {
+		name = iron_dawn_xic.1.b
+		ai_chance = { base = 0 }
+	}
+}

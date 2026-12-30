@@ -1,0 +1,2836 @@
+iron_dawn_culture_diplomacy_initialize = {
+	set_country_flag = iron_dawn_culture_heritage_initialized
+	clear_variable = iron_dawn_culture_profile
+	iron_dawn_culture_index_existing_idea = yes
+	iron_dawn_culture_initialize_heritage = yes
+	if = {
+		limit = { has_country_flag = iron_dawn_culture_heritage_fixed }
+		iron_dawn_culture_show_heritage = yes
+	}
+	clr_country_flag = iron_dawn_culture_locked
+	clr_country_flag = iron_dawn_culture_diplomacy_indexed
+	clear_variable = iron_dawn_culture_slavic
+}
+
+# Restore the active bonus for campaigns saved before fixed heritage was added.
+iron_dawn_culture_index_existing_idea = {
+	if = { limit = { has_idea = iron_dawn_culture_abkhaz } set_variable = { iron_dawn_culture_profile = 1 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_acadian } set_variable = { iron_dawn_culture_profile = 2 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_acehnese } set_variable = { iron_dawn_culture_profile = 3 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_acholi } set_variable = { iron_dawn_culture_profile = 4 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_afar } set_variable = { iron_dawn_culture_profile = 5 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_african_american } set_variable = { iron_dawn_culture_profile = 6 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_afrikaner } set_variable = { iron_dawn_culture_profile = 7 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ainu } set_variable = { iron_dawn_culture_profile = 8 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_akan } set_variable = { iron_dawn_culture_profile = 9 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_albanian } set_variable = { iron_dawn_culture_profile = 10 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_algerian_arab } set_variable = { iron_dawn_culture_profile = 11 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_alsatian } set_variable = { iron_dawn_culture_profile = 12 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_amhara } set_variable = { iron_dawn_culture_profile = 13 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_andean_mestizo } set_variable = { iron_dawn_culture_profile = 14 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_anglo_canadian } set_variable = { iron_dawn_culture_profile = 15 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_antandroy } set_variable = { iron_dawn_culture_profile = 16 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_antillean_creole } set_variable = { iron_dawn_culture_profile = 17 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_aragonese } set_variable = { iron_dawn_culture_profile = 18 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_argentine } set_variable = { iron_dawn_culture_profile = 19 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_armenian } set_variable = { iron_dawn_culture_profile = 20 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_aromanian } set_variable = { iron_dawn_culture_profile = 21 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_arrernte } set_variable = { iron_dawn_culture_profile = 22 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_asante } set_variable = { iron_dawn_culture_profile = 23 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ashaninka } set_variable = { iron_dawn_culture_profile = 24 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ashkenazi } set_variable = { iron_dawn_culture_profile = 25 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_assamese } set_variable = { iron_dawn_culture_profile = 26 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_assyrian } set_variable = { iron_dawn_culture_profile = 27 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_asturian } set_variable = { iron_dawn_culture_profile = 28 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_australian } set_variable = { iron_dawn_culture_profile = 29 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_austrian } set_variable = { iron_dawn_culture_profile = 30 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_avar } set_variable = { iron_dawn_culture_profile = 31 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_awadhi } set_variable = { iron_dawn_culture_profile = 32 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_aymara } set_variable = { iron_dawn_culture_profile = 33 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_azande } set_variable = { iron_dawn_culture_profile = 34 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_azerbaijani } set_variable = { iron_dawn_culture_profile = 35 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_baganda } set_variable = { iron_dawn_culture_profile = 36 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bahamian } set_variable = { iron_dawn_culture_profile = 37 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bai } set_variable = { iron_dawn_culture_profile = 38 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bakhtiari } set_variable = { iron_dawn_culture_profile = 39 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_balinese } set_variable = { iron_dawn_culture_profile = 40 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_baloch } set_variable = { iron_dawn_culture_profile = 41 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_baltistani } set_variable = { iron_dawn_culture_profile = 42 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bamar } set_variable = { iron_dawn_culture_profile = 43 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bambara } set_variable = { iron_dawn_culture_profile = 44 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bamileke } set_variable = { iron_dawn_culture_profile = 45 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_barbadian } set_variable = { iron_dawn_culture_profile = 46 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bashkir } set_variable = { iron_dawn_culture_profile = 47 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_basque } set_variable = { iron_dawn_culture_profile = 48 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_batak } set_variable = { iron_dawn_culture_profile = 49 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bedouin_arab } set_variable = { iron_dawn_culture_profile = 50 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_beja } set_variable = { iron_dawn_culture_profile = 51 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_belarusian } set_variable = { iron_dawn_culture_profile = 52 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bemba } set_variable = { iron_dawn_culture_profile = 53 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bengali } set_variable = { iron_dawn_culture_profile = 54 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bermudian } set_variable = { iron_dawn_culture_profile = 55 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_beti } set_variable = { iron_dawn_culture_profile = 56 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_betsileo } set_variable = { iron_dawn_culture_profile = 57 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_betsimisaraka } set_variable = { iron_dawn_culture_profile = 58 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bhili } set_variable = { iron_dawn_culture_profile = 59 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bhojpuri } set_variable = { iron_dawn_culture_profile = 60 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bhutanese_ngalop } set_variable = { iron_dawn_culture_profile = 61 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_blackfoot } set_variable = { iron_dawn_culture_profile = 62 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bodo } set_variable = { iron_dawn_culture_profile = 63 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bosniak } set_variable = { iron_dawn_culture_profile = 64 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bougainvillean } set_variable = { iron_dawn_culture_profile = 65 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_brazilian } set_variable = { iron_dawn_culture_profile = 66 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_breton } set_variable = { iron_dawn_culture_profile = 67 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bugis } set_variable = { iron_dawn_culture_profile = 68 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bulgarian } set_variable = { iron_dawn_culture_profile = 69 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_bunjevci } set_variable = { iron_dawn_culture_profile = 70 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_burundian } set_variable = { iron_dawn_culture_profile = 71 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_buryat } set_variable = { iron_dawn_culture_profile = 72 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cantonese } set_variable = { iron_dawn_culture_profile = 73 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cape_verdean } set_variable = { iron_dawn_culture_profile = 74 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_castilian } set_variable = { iron_dawn_culture_profile = 75 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_catalan } set_variable = { iron_dawn_culture_profile = 76 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cebuano } set_variable = { iron_dawn_culture_profile = 77 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_central_american_mestizo } set_variable = { iron_dawn_culture_profile = 78 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chaga } set_variable = { iron_dawn_culture_profile = 79 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chakma } set_variable = { iron_dawn_culture_profile = 80 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cham } set_variable = { iron_dawn_culture_profile = 81 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chamorro } set_variable = { iron_dawn_culture_profile = 82 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chaoui } set_variable = { iron_dawn_culture_profile = 83 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chechen } set_variable = { iron_dawn_culture_profile = 84 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cherokee } set_variable = { iron_dawn_culture_profile = 85 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chewa } set_variable = { iron_dawn_culture_profile = 86 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chilean } set_variable = { iron_dawn_culture_profile = 87 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chin } set_variable = { iron_dawn_culture_profile = 88 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_choctaw } set_variable = { iron_dawn_culture_profile = 89 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chokwe } set_variable = { iron_dawn_culture_profile = 90 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chuukese } set_variable = { iron_dawn_culture_profile = 91 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_chuvash } set_variable = { iron_dawn_culture_profile = 92 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_circassian } set_variable = { iron_dawn_culture_profile = 93 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_colombian } set_variable = { iron_dawn_culture_profile = 94 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_comorian } set_variable = { iron_dawn_culture_profile = 95 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cook_islands_maori } set_variable = { iron_dawn_culture_profile = 96 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_coptic } set_variable = { iron_dawn_culture_profile = 97 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cornish } set_variable = { iron_dawn_culture_profile = 98 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_corsican } set_variable = { iron_dawn_culture_profile = 99 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cree } set_variable = { iron_dawn_culture_profile = 100 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_crimean_tatar } set_variable = { iron_dawn_culture_profile = 101 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_croat } set_variable = { iron_dawn_culture_profile = 102 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cuban } set_variable = { iron_dawn_culture_profile = 103 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cypriot_greek } set_variable = { iron_dawn_culture_profile = 104 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_cypriot_turkish } set_variable = { iron_dawn_culture_profile = 105 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_czech } set_variable = { iron_dawn_culture_profile = 106 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dai } set_variable = { iron_dawn_culture_profile = 107 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_danish } set_variable = { iron_dawn_culture_profile = 108 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dargin } set_variable = { iron_dawn_culture_profile = 109 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dayak } set_variable = { iron_dawn_culture_profile = 110 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dene } set_variable = { iron_dawn_culture_profile = 111 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dine } set_variable = { iron_dawn_culture_profile = 112 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dinka } set_variable = { iron_dawn_culture_profile = 113 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dominican } set_variable = { iron_dawn_culture_profile = 114 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dong } set_variable = { iron_dawn_culture_profile = 115 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_druze } set_variable = { iron_dawn_culture_profile = 116 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_dutch } set_variable = { iron_dawn_culture_profile = 117 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_edo } set_variable = { iron_dawn_culture_profile = 118 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_egyptian } set_variable = { iron_dawn_culture_profile = 119 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_english } set_variable = { iron_dawn_culture_profile = 120 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_estonian } set_variable = { iron_dawn_culture_profile = 121 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ewe } set_variable = { iron_dawn_culture_profile = 122 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_fang } set_variable = { iron_dawn_culture_profile = 123 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_faroese } set_variable = { iron_dawn_culture_profile = 124 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_fijian } set_variable = { iron_dawn_culture_profile = 125 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_finnish } set_variable = { iron_dawn_culture_profile = 126 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_flemish } set_variable = { iron_dawn_culture_profile = 127 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_fon } set_variable = { iron_dawn_culture_profile = 128 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_french } set_variable = { iron_dawn_culture_profile = 129 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_frisian } set_variable = { iron_dawn_culture_profile = 130 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_fulani } set_variable = { iron_dawn_culture_profile = 131 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gagauz } set_variable = { iron_dawn_culture_profile = 132 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_galician } set_variable = { iron_dawn_culture_profile = 133 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_garifuna } set_variable = { iron_dawn_culture_profile = 134 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gbaya } set_variable = { iron_dawn_culture_profile = 135 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_georgian } set_variable = { iron_dawn_culture_profile = 136 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_german } set_variable = { iron_dawn_culture_profile = 137 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gilak } set_variable = { iron_dawn_culture_profile = 138 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gond } set_variable = { iron_dawn_culture_profile = 139 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_greek } set_variable = { iron_dawn_culture_profile = 140 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_greenlandic_inuit } set_variable = { iron_dawn_culture_profile = 141 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_guarani } set_variable = { iron_dawn_culture_profile = 142 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gujarati } set_variable = { iron_dawn_culture_profile = 143 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gulf_arab } set_variable = { iron_dawn_culture_profile = 144 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gurage } set_variable = { iron_dawn_culture_profile = 145 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_gurung } set_variable = { iron_dawn_culture_profile = 146 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_guyanese } set_variable = { iron_dawn_culture_profile = 147 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hadhrami } set_variable = { iron_dawn_culture_profile = 148 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_haida } set_variable = { iron_dawn_culture_profile = 149 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_haitian } set_variable = { iron_dawn_culture_profile = 150 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hakka } set_variable = { iron_dawn_culture_profile = 151 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_han_mandarin } set_variable = { iron_dawn_culture_profile = 152 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_harari } set_variable = { iron_dawn_culture_profile = 153 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hassaniya } set_variable = { iron_dawn_culture_profile = 154 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_haudenosaunee } set_variable = { iron_dawn_culture_profile = 155 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hausa } set_variable = { iron_dawn_culture_profile = 156 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hawaiian } set_variable = { iron_dawn_culture_profile = 157 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hazara } set_variable = { iron_dawn_culture_profile = 158 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hejazi } set_variable = { iron_dawn_culture_profile = 159 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hemshin } set_variable = { iron_dawn_culture_profile = 160 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_herero } set_variable = { iron_dawn_culture_profile = 161 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hmong } set_variable = { iron_dawn_culture_profile = 162 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hokkien } set_variable = { iron_dawn_culture_profile = 163 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hopi } set_variable = { iron_dawn_culture_profile = 164 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hui } set_variable = { iron_dawn_culture_profile = 165 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_huli } set_variable = { iron_dawn_culture_profile = 166 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_hungarian } set_variable = { iron_dawn_culture_profile = 167 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_i_kiribati } set_variable = { iron_dawn_culture_profile = 168 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_iban } set_variable = { iron_dawn_culture_profile = 169 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_icelandic } set_variable = { iron_dawn_culture_profile = 170 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_igbo } set_variable = { iron_dawn_culture_profile = 171 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ilocano } set_variable = { iron_dawn_culture_profile = 172 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_indo_caribbean } set_variable = { iron_dawn_culture_profile = 173 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ingush } set_variable = { iron_dawn_culture_profile = 174 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_inuit } set_variable = { iron_dawn_culture_profile = 175 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_iraqi_arab } set_variable = { iron_dawn_culture_profile = 176 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_irish } set_variable = { iron_dawn_culture_profile = 177 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_isan } set_variable = { iron_dawn_culture_profile = 178 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_italian } set_variable = { iron_dawn_culture_profile = 179 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_jamaican } set_variable = { iron_dawn_culture_profile = 180 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_japanese } set_variable = { iron_dawn_culture_profile = 181 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_javanese } set_variable = { iron_dawn_culture_profile = 182 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_k_iche } set_variable = { iron_dawn_culture_profile = 183 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kabyle } set_variable = { iron_dawn_culture_profile = 184 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kachin } set_variable = { iron_dawn_culture_profile = 185 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kadazan_dusun } set_variable = { iron_dawn_culture_profile = 186 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kalenjin } set_variable = { iron_dawn_culture_profile = 187 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kalina } set_variable = { iron_dawn_culture_profile = 188 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kalmyk } set_variable = { iron_dawn_culture_profile = 189 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kamba } set_variable = { iron_dawn_culture_profile = 190 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kanak } set_variable = { iron_dawn_culture_profile = 191 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kannada } set_variable = { iron_dawn_culture_profile = 192 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kanuri } set_variable = { iron_dawn_culture_profile = 193 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kapampangan } set_variable = { iron_dawn_culture_profile = 194 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kaqchikel } set_variable = { iron_dawn_culture_profile = 195 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_karakalpak } set_variable = { iron_dawn_culture_profile = 196 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_karelian } set_variable = { iron_dawn_culture_profile = 197 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_karen } set_variable = { iron_dawn_culture_profile = 198 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kashmiri } set_variable = { iron_dawn_culture_profile = 199 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kashubian } set_variable = { iron_dawn_culture_profile = 200 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kazakh } set_variable = { iron_dawn_culture_profile = 201 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_khasi } set_variable = { iron_dawn_culture_profile = 202 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_khmer } set_variable = { iron_dawn_culture_profile = 203 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_khmu } set_variable = { iron_dawn_culture_profile = 204 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_khoekhoe } set_variable = { iron_dawn_culture_profile = 205 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kichwa } set_variable = { iron_dawn_culture_profile = 206 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kikuyu } set_variable = { iron_dawn_culture_profile = 207 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_komi } set_variable = { iron_dawn_culture_profile = 208 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kongo } set_variable = { iron_dawn_culture_profile = 209 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_konkani } set_variable = { iron_dawn_culture_profile = 210 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_koori } set_variable = { iron_dawn_culture_profile = 211 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_korean } set_variable = { iron_dawn_culture_profile = 212 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kosraean } set_variable = { iron_dawn_culture_profile = 213 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kru } set_variable = { iron_dawn_culture_profile = 214 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kumyk } set_variable = { iron_dawn_culture_profile = 215 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kurdish } set_variable = { iron_dawn_culture_profile = 216 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kven } set_variable = { iron_dawn_culture_profile = 217 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_kyrgyz } set_variable = { iron_dawn_culture_profile = 218 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ladakhi } set_variable = { iron_dawn_culture_profile = 219 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ladin } set_variable = { iron_dawn_culture_profile = 220 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lak } set_variable = { iron_dawn_culture_profile = 221 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lakota } set_variable = { iron_dawn_culture_profile = 222 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lao } set_variable = { iron_dawn_culture_profile = 223 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_latgalian } set_variable = { iron_dawn_culture_profile = 224 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_latvian } set_variable = { iron_dawn_culture_profile = 225 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_laz } set_variable = { iron_dawn_culture_profile = 226 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lebanese } set_variable = { iron_dawn_culture_profile = 227 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lepcha } set_variable = { iron_dawn_culture_profile = 228 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lezgin } set_variable = { iron_dawn_culture_profile = 229 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_libyan_arab } set_variable = { iron_dawn_culture_profile = 230 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_limbu } set_variable = { iron_dawn_culture_profile = 231 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lithuanian } set_variable = { iron_dawn_culture_profile = 232 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_livonian } set_variable = { iron_dawn_culture_profile = 233 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lombard } set_variable = { iron_dawn_culture_profile = 234 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lozi } set_variable = { iron_dawn_culture_profile = 235 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_luba } set_variable = { iron_dawn_culture_profile = 236 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_luo } set_variable = { iron_dawn_culture_profile = 237 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_lur } set_variable = { iron_dawn_culture_profile = 238 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_luxembourgish } set_variable = { iron_dawn_culture_profile = 239 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maasai } set_variable = { iron_dawn_culture_profile = 240 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_macedonian } set_variable = { iron_dawn_culture_profile = 241 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_madurese } set_variable = { iron_dawn_culture_profile = 242 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mahri } set_variable = { iron_dawn_culture_profile = 243 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maithil } set_variable = { iron_dawn_culture_profile = 244 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_makonde } set_variable = { iron_dawn_culture_profile = 245 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_makua } set_variable = { iron_dawn_culture_profile = 246 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_malay } set_variable = { iron_dawn_culture_profile = 247 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_malayali } set_variable = { iron_dawn_culture_profile = 248 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maldivian } set_variable = { iron_dawn_culture_profile = 249 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maltese } set_variable = { iron_dawn_culture_profile = 250 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_manchu } set_variable = { iron_dawn_culture_profile = 251 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mandaean } set_variable = { iron_dawn_culture_profile = 252 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mandinka } set_variable = { iron_dawn_culture_profile = 253 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_manx } set_variable = { iron_dawn_culture_profile = 254 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maori } set_variable = { iron_dawn_culture_profile = 255 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mapuche } set_variable = { iron_dawn_culture_profile = 256 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_maranao } set_variable = { iron_dawn_culture_profile = 257 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_marathi } set_variable = { iron_dawn_culture_profile = 258 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mari } set_variable = { iron_dawn_culture_profile = 259 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_marshallese } set_variable = { iron_dawn_culture_profile = 260 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mauritian_creole } set_variable = { iron_dawn_culture_profile = 261 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mazandarani } set_variable = { iron_dawn_culture_profile = 262 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mbundu } set_variable = { iron_dawn_culture_profile = 263 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_meitei } set_variable = { iron_dawn_culture_profile = 264 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mende } set_variable = { iron_dawn_culture_profile = 265 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_merina } set_variable = { iron_dawn_culture_profile = 266 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_metis } set_variable = { iron_dawn_culture_profile = 267 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mexican_american } set_variable = { iron_dawn_culture_profile = 268 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mexican_mestizo } set_variable = { iron_dawn_culture_profile = 269 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mi_kmaq } set_variable = { iron_dawn_culture_profile = 270 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_miao } set_variable = { iron_dawn_culture_profile = 271 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_minangkabau } set_variable = { iron_dawn_culture_profile = 272 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mixe } set_variable = { iron_dawn_culture_profile = 273 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mixtec } set_variable = { iron_dawn_culture_profile = 274 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mizo } set_variable = { iron_dawn_culture_profile = 275 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mizrahi_jewish } set_variable = { iron_dawn_culture_profile = 276 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_moldovan } set_variable = { iron_dawn_culture_profile = 277 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mon } set_variable = { iron_dawn_culture_profile = 278 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mongo } set_variable = { iron_dawn_culture_profile = 279 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mongol } set_variable = { iron_dawn_culture_profile = 280 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_montenegrin } set_variable = { iron_dawn_culture_profile = 281 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_mordvin } set_variable = { iron_dawn_culture_profile = 282 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_moroccan_arab } set_variable = { iron_dawn_culture_profile = 283 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_muisca } set_variable = { iron_dawn_culture_profile = 284 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_muscogee } set_variable = { iron_dawn_culture_profile = 285 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_naga } set_variable = { iron_dawn_culture_profile = 286 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nahua } set_variable = { iron_dawn_culture_profile = 287 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_najdi } set_variable = { iron_dawn_culture_profile = 288 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nauruan } set_variable = { iron_dawn_culture_profile = 289 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_naxi } set_variable = { iron_dawn_culture_profile = 290 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ndebele } set_variable = { iron_dawn_culture_profile = 291 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_neapolitan } set_variable = { iron_dawn_culture_profile = 292 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nepali_khas } set_variable = { iron_dawn_culture_profile = 293 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_new_zealand_european } set_variable = { iron_dawn_culture_profile = 294 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_newar } set_variable = { iron_dawn_culture_profile = 295 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ni_vanuatu } set_variable = { iron_dawn_culture_profile = 296 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_niuean } set_variable = { iron_dawn_culture_profile = 297 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nogai } set_variable = { iron_dawn_culture_profile = 298 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_noongar } set_variable = { iron_dawn_culture_profile = 299 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_norwegian } set_variable = { iron_dawn_culture_profile = 300 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nubian } set_variable = { iron_dawn_culture_profile = 301 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nuer } set_variable = { iron_dawn_culture_profile = 302 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_nuristani } set_variable = { iron_dawn_culture_profile = 303 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_occitan } set_variable = { iron_dawn_culture_profile = 304 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_odisha_odia } set_variable = { iron_dawn_culture_profile = 305 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ojibwe } set_variable = { iron_dawn_culture_profile = 306 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_omani } set_variable = { iron_dawn_culture_profile = 307 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_oromo } set_variable = { iron_dawn_culture_profile = 308 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ossetian } set_variable = { iron_dawn_culture_profile = 309 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_otomi } set_variable = { iron_dawn_culture_profile = 310 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ovambo } set_variable = { iron_dawn_culture_profile = 311 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ovimbundu } set_variable = { iron_dawn_culture_profile = 312 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_palauan } set_variable = { iron_dawn_culture_profile = 313 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_palestinian } set_variable = { iron_dawn_culture_profile = 314 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pamir } set_variable = { iron_dawn_culture_profile = 315 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_papuan_asmat } set_variable = { iron_dawn_culture_profile = 316 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_papuan_motu } set_variable = { iron_dawn_culture_profile = 317 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_paraguayan } set_variable = { iron_dawn_culture_profile = 318 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pashtun } set_variable = { iron_dawn_culture_profile = 319 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_persian } set_variable = { iron_dawn_culture_profile = 320 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pitjantjatjara } set_variable = { iron_dawn_culture_profile = 321 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_polish } set_variable = { iron_dawn_culture_profile = 322 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pomak } set_variable = { iron_dawn_culture_profile = 323 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pontic_greek } set_variable = { iron_dawn_culture_profile = 324 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_portuguese } set_variable = { iron_dawn_culture_profile = 325 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_pueblo } set_variable = { iron_dawn_culture_profile = 326 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_puerto_rican } set_variable = { iron_dawn_culture_profile = 327 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_punjabi } set_variable = { iron_dawn_culture_profile = 328 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_purepecha } set_variable = { iron_dawn_culture_profile = 329 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_q_eqchi } set_variable = { iron_dawn_culture_profile = 330 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_quebecois } set_variable = { iron_dawn_culture_profile = 331 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_quechua } set_variable = { iron_dawn_culture_profile = 332 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rajasthani } set_variable = { iron_dawn_culture_profile = 333 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rakhine } set_variable = { iron_dawn_culture_profile = 334 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rapa_nui } set_variable = { iron_dawn_culture_profile = 335 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_raramuri } set_variable = { iron_dawn_culture_profile = 336 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_reunion_creole } set_variable = { iron_dawn_culture_profile = 337 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_riffian } set_variable = { iron_dawn_culture_profile = 338 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_romand } set_variable = { iron_dawn_culture_profile = 339 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_romani } set_variable = { iron_dawn_culture_profile = 340 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_romanian } set_variable = { iron_dawn_culture_profile = 341 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_romansh } set_variable = { iron_dawn_culture_profile = 342 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rotuman } set_variable = { iron_dawn_culture_profile = 343 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_russian } set_variable = { iron_dawn_culture_profile = 344 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rusyn } set_variable = { iron_dawn_culture_profile = 345 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_rwandan } set_variable = { iron_dawn_culture_profile = 346 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ryukyuan } set_variable = { iron_dawn_culture_profile = 347 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sakalava } set_variable = { iron_dawn_culture_profile = 348 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sakha } set_variable = { iron_dawn_culture_profile = 349 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_samaritan } set_variable = { iron_dawn_culture_profile = 350 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sami } set_variable = { iron_dawn_culture_profile = 351 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_samoan } set_variable = { iron_dawn_culture_profile = 352 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_samogitian } set_variable = { iron_dawn_culture_profile = 353 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_san } set_variable = { iron_dawn_culture_profile = 354 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sanmarinese } set_variable = { iron_dawn_culture_profile = 355 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_santal } set_variable = { iron_dawn_culture_profile = 356 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sara } set_variable = { iron_dawn_culture_profile = 357 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sardinian } set_variable = { iron_dawn_culture_profile = 358 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_scots } set_variable = { iron_dawn_culture_profile = 359 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_scottish_gaelic } set_variable = { iron_dawn_culture_profile = 360 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sephardi } set_variable = { iron_dawn_culture_profile = 361 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_serb } set_variable = { iron_dawn_culture_profile = 362 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_serer } set_variable = { iron_dawn_culture_profile = 363 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_seychellois_creole } set_variable = { iron_dawn_culture_profile = 364 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_shan } set_variable = { iron_dawn_culture_profile = 365 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sherpa } set_variable = { iron_dawn_culture_profile = 366 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_shilha } set_variable = { iron_dawn_culture_profile = 367 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_shona } set_variable = { iron_dawn_culture_profile = 368 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_shuar } set_variable = { iron_dawn_culture_profile = 369 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sicilian } set_variable = { iron_dawn_culture_profile = 370 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sidama } set_variable = { iron_dawn_culture_profile = 371 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sindhi } set_variable = { iron_dawn_culture_profile = 372 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sinhala } set_variable = { iron_dawn_culture_profile = 373 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_slovak } set_variable = { iron_dawn_culture_profile = 374 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_slovene } set_variable = { iron_dawn_culture_profile = 375 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_socotri } set_variable = { iron_dawn_culture_profile = 376 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_solomon_islander } set_variable = { iron_dawn_culture_profile = 377 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_somali } set_variable = { iron_dawn_culture_profile = 378 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_songhai } set_variable = { iron_dawn_culture_profile = 379 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sorbian } set_variable = { iron_dawn_culture_profile = 380 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sotho } set_variable = { iron_dawn_culture_profile = 381 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sudanese_arab } set_variable = { iron_dawn_culture_profile = 382 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sukuma } set_variable = { iron_dawn_culture_profile = 383 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_sundanese } set_variable = { iron_dawn_culture_profile = 384 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_surinamese } set_variable = { iron_dawn_culture_profile = 385 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_susu } set_variable = { iron_dawn_culture_profile = 386 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_swahili } set_variable = { iron_dawn_culture_profile = 387 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_swedish } set_variable = { iron_dawn_culture_profile = 388 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_swiss_german } set_variable = { iron_dawn_culture_profile = 389 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_swiss_italian } set_variable = { iron_dawn_culture_profile = 390 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_syrian_arab } set_variable = { iron_dawn_culture_profile = 391 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_szekely } set_variable = { iron_dawn_culture_profile = 392 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tagalog } set_variable = { iron_dawn_culture_profile = 393 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tahitian } set_variable = { iron_dawn_culture_profile = 394 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_taino } set_variable = { iron_dawn_culture_profile = 395 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tajik } set_variable = { iron_dawn_culture_profile = 396 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_talysh } set_variable = { iron_dawn_culture_profile = 397 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tamang } set_variable = { iron_dawn_culture_profile = 398 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tamil } set_variable = { iron_dawn_culture_profile = 399 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tatar } set_variable = { iron_dawn_culture_profile = 400 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tausug } set_variable = { iron_dawn_culture_profile = 401 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_telugu } set_variable = { iron_dawn_culture_profile = 402 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_temne } set_variable = { iron_dawn_culture_profile = 403 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_teochew } set_variable = { iron_dawn_culture_profile = 404 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tetum } set_variable = { iron_dawn_culture_profile = 405 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_thai } set_variable = { iron_dawn_culture_profile = 406 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tibetan } set_variable = { iron_dawn_culture_profile = 407 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tigrayan } set_variable = { iron_dawn_culture_profile = 408 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tigre } set_variable = { iron_dawn_culture_profile = 409 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tikuna } set_variable = { iron_dawn_culture_profile = 410 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tlingit } set_variable = { iron_dawn_culture_profile = 411 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tobagonian } set_variable = { iron_dawn_culture_profile = 412 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tokelauan } set_variable = { iron_dawn_culture_profile = 413 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tolai } set_variable = { iron_dawn_culture_profile = 414 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tongan } set_variable = { iron_dawn_culture_profile = 415 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_torres_strait_islander } set_variable = { iron_dawn_culture_profile = 416 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_totonac } set_variable = { iron_dawn_culture_profile = 417 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_toubou } set_variable = { iron_dawn_culture_profile = 418 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_trinidadian } set_variable = { iron_dawn_culture_profile = 419 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tripuri } set_variable = { iron_dawn_culture_profile = 420 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tsonga } set_variable = { iron_dawn_culture_profile = 421 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tswana } set_variable = { iron_dawn_culture_profile = 422 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tuareg } set_variable = { iron_dawn_culture_profile = 423 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tujia } set_variable = { iron_dawn_culture_profile = 424 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tulu } set_variable = { iron_dawn_culture_profile = 425 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tunisian_arab } set_variable = { iron_dawn_culture_profile = 426 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_turkish } set_variable = { iron_dawn_culture_profile = 427 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_turkmen } set_variable = { iron_dawn_culture_profile = 428 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tuvaluan } set_variable = { iron_dawn_culture_profile = 429 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_tuvan } set_variable = { iron_dawn_culture_profile = 430 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_udi } set_variable = { iron_dawn_culture_profile = 431 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_udmurt } set_variable = { iron_dawn_culture_profile = 432 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_ukrainian } set_variable = { iron_dawn_culture_profile = 433 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_unangax } set_variable = { iron_dawn_culture_profile = 434 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_uru } set_variable = { iron_dawn_culture_profile = 435 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_uruguayan } set_variable = { iron_dawn_culture_profile = 436 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_us_american } set_variable = { iron_dawn_culture_profile = 437 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_uyghur } set_variable = { iron_dawn_culture_profile = 438 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_uzbek } set_variable = { iron_dawn_culture_profile = 439 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_valencian } set_variable = { iron_dawn_culture_profile = 440 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_venda } set_variable = { iron_dawn_culture_profile = 441 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_venetian } set_variable = { iron_dawn_culture_profile = 442 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_venezuelan } set_variable = { iron_dawn_culture_profile = 443 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_vietnamese_kinh } set_variable = { iron_dawn_culture_profile = 444 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_walloon } set_variable = { iron_dawn_culture_profile = 445 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_warlpiri } set_variable = { iron_dawn_culture_profile = 446 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_wayuu } set_variable = { iron_dawn_culture_profile = 447 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_welsh } set_variable = { iron_dawn_culture_profile = 448 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_wolof } set_variable = { iron_dawn_culture_profile = 449 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_wu_chinese } set_variable = { iron_dawn_culture_profile = 450 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_xhosa } set_variable = { iron_dawn_culture_profile = 451 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yanomami } set_variable = { iron_dawn_culture_profile = 452 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yao } set_variable = { iron_dawn_culture_profile = 453 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yapese } set_variable = { iron_dawn_culture_profile = 454 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yazidi } set_variable = { iron_dawn_culture_profile = 455 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yemeni } set_variable = { iron_dawn_culture_profile = 456 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yi } set_variable = { iron_dawn_culture_profile = 457 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yolngu } set_variable = { iron_dawn_culture_profile = 458 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yoruba } set_variable = { iron_dawn_culture_profile = 459 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yoruk } set_variable = { iron_dawn_culture_profile = 460 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yucatec_maya } set_variable = { iron_dawn_culture_profile = 461 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_yupik } set_variable = { iron_dawn_culture_profile = 462 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_zapotec } set_variable = { iron_dawn_culture_profile = 463 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_zaza } set_variable = { iron_dawn_culture_profile = 464 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_zhuang } set_variable = { iron_dawn_culture_profile = 465 } }
+	else_if = { limit = { has_idea = iron_dawn_culture_zulu } set_variable = { iron_dawn_culture_profile = 466 } }
+}
+
+iron_dawn_culture_initialize_heritage = {
+	if = {
+		limit = { original_tag = ABK }
+		set_variable = { iron_dawn_culture_origin = 1 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_abkhaz
+			set_variable = { iron_dawn_culture_profile = 1 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = AFA }
+		set_variable = { iron_dawn_culture_origin = 5 }
+		set_variable = { iron_dawn_culture_family = 16 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_afar
+			set_variable = { iron_dawn_culture_profile = 5 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = AFG }
+		set_variable = { iron_dawn_culture_origin = 319 }
+		set_variable = { iron_dawn_culture_family = 9 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_pashtun
+			set_variable = { iron_dawn_culture_profile = 319 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ALB }
+		set_variable = { iron_dawn_culture_origin = 10 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_albanian
+			set_variable = { iron_dawn_culture_profile = 10 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ALG }
+		set_variable = { iron_dawn_culture_origin = 11 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_algerian_arab
+			set_variable = { iron_dawn_culture_profile = 11 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ANG }
+		set_variable = { iron_dawn_culture_origin = 312 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_ovimbundu
+			set_variable = { iron_dawn_culture_profile = 312 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ARG }
+		set_variable = { iron_dawn_culture_origin = 19 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_argentine
+			set_variable = { iron_dawn_culture_profile = 19 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ARM }
+		set_variable = { iron_dawn_culture_origin = 20 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_armenian
+			set_variable = { iron_dawn_culture_profile = 20 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = AST }
+		set_variable = { iron_dawn_culture_origin = 29 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_australian
+			set_variable = { iron_dawn_culture_profile = 29 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = AUS }
+		set_variable = { iron_dawn_culture_origin = 30 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_austrian
+			set_variable = { iron_dawn_culture_profile = 30 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = AZR }
+		set_variable = { iron_dawn_culture_origin = 35 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_azerbaijani
+			set_variable = { iron_dawn_culture_profile = 35 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BAH }
+		set_variable = { iron_dawn_culture_origin = 37 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bahamian
+			set_variable = { iron_dawn_culture_profile = 37 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BAN }
+		set_variable = { iron_dawn_culture_origin = 54 }
+		set_variable = { iron_dawn_culture_family = 11 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bengali
+			set_variable = { iron_dawn_culture_profile = 54 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BAY }
+		set_variable = { iron_dawn_culture_origin = 137 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_german
+			set_variable = { iron_dawn_culture_profile = 137 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BEL }
+		set_variable = { iron_dawn_culture_origin = 127 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_flemish
+			set_variable = { iron_dawn_culture_profile = 127 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BHU }
+		set_variable = { iron_dawn_culture_origin = 61 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bhutanese_ngalop
+			set_variable = { iron_dawn_culture_profile = 61 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BLR }
+		set_variable = { iron_dawn_culture_origin = 52 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_belarusian
+			set_variable = { iron_dawn_culture_profile = 52 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BOL }
+		set_variable = { iron_dawn_culture_origin = 33 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_aymara
+			set_variable = { iron_dawn_culture_profile = 33 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BOS }
+		set_variable = { iron_dawn_culture_origin = 64 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bosniak
+			set_variable = { iron_dawn_culture_profile = 64 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BOT }
+		set_variable = { iron_dawn_culture_origin = 422 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tswana
+			set_variable = { iron_dawn_culture_profile = 422 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BRA }
+		set_variable = { iron_dawn_culture_origin = 66 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_brazilian
+			set_variable = { iron_dawn_culture_profile = 66 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BRD }
+		set_variable = { iron_dawn_culture_origin = 71 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_burundian
+			set_variable = { iron_dawn_culture_profile = 71 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BRI }
+		set_variable = { iron_dawn_culture_origin = 67 }
+		set_variable = { iron_dawn_culture_family = 5 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_breton
+			set_variable = { iron_dawn_culture_profile = 67 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BRM }
+		set_variable = { iron_dawn_culture_origin = 43 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bamar
+			set_variable = { iron_dawn_culture_profile = 43 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BSK }
+		set_variable = { iron_dawn_culture_origin = 47 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bashkir
+			set_variable = { iron_dawn_culture_profile = 47 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BUL }
+		set_variable = { iron_dawn_culture_origin = 69 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bulgarian
+			set_variable = { iron_dawn_culture_profile = 69 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = BYA }
+		set_variable = { iron_dawn_culture_origin = 72 }
+		set_variable = { iron_dawn_culture_family = 14 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_buryat
+			set_variable = { iron_dawn_culture_profile = 72 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CAM }
+		set_variable = { iron_dawn_culture_origin = 203 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_khmer
+			set_variable = { iron_dawn_culture_profile = 203 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CAN }
+		set_variable = { iron_dawn_culture_origin = 15 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_anglo_canadian
+			set_variable = { iron_dawn_culture_profile = 15 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CAT }
+		set_variable = { iron_dawn_culture_origin = 76 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_catalan
+			set_variable = { iron_dawn_culture_profile = 76 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CHA }
+		set_variable = { iron_dawn_culture_origin = 357 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_sara
+			set_variable = { iron_dawn_culture_profile = 357 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CHI }
+		set_variable = { iron_dawn_culture_origin = 152 }
+		set_variable = { iron_dawn_culture_family = 13 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_han_mandarin
+			set_variable = { iron_dawn_culture_profile = 152 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CHL }
+		set_variable = { iron_dawn_culture_origin = 87 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_chilean
+			set_variable = { iron_dawn_culture_profile = 87 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CMR }
+		set_variable = { iron_dawn_culture_origin = 56 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_beti
+			set_variable = { iron_dawn_culture_profile = 56 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = COG }
+		set_variable = { iron_dawn_culture_origin = 209 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kongo
+			set_variable = { iron_dawn_culture_profile = 209 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = COL }
+		set_variable = { iron_dawn_culture_origin = 94 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_colombian
+			set_variable = { iron_dawn_culture_profile = 94 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = COR }
+		set_variable = { iron_dawn_culture_origin = 99 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_corsican
+			set_variable = { iron_dawn_culture_profile = 99 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = COS }
+		set_variable = { iron_dawn_culture_origin = 78 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_central_american_mestizo
+			set_variable = { iron_dawn_culture_profile = 78 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CRI }
+		set_variable = { iron_dawn_culture_origin = 101 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_crimean_tatar
+			set_variable = { iron_dawn_culture_profile = 101 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CRO }
+		set_variable = { iron_dawn_culture_origin = 102 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_croat
+			set_variable = { iron_dawn_culture_profile = 102 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CUB }
+		set_variable = { iron_dawn_culture_origin = 103 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_cuban
+			set_variable = { iron_dawn_culture_profile = 103 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CYP }
+		set_variable = { iron_dawn_culture_origin = 104 }
+		set_variable = { iron_dawn_culture_family = 8 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_cypriot_greek
+			set_variable = { iron_dawn_culture_profile = 104 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = CZE }
+		set_variable = { iron_dawn_culture_origin = 106 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_czech
+			set_variable = { iron_dawn_culture_profile = 106 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = DDR }
+		set_variable = { iron_dawn_culture_origin = 137 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_german
+			set_variable = { iron_dawn_culture_profile = 137 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = DEN }
+		set_variable = { iron_dawn_culture_origin = 108 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_danish
+			set_variable = { iron_dawn_culture_profile = 108 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = DOM }
+		set_variable = { iron_dawn_culture_origin = 114 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_dominican
+			set_variable = { iron_dawn_culture_profile = 114 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ECU }
+		set_variable = { iron_dawn_culture_origin = 206 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kichwa
+			set_variable = { iron_dawn_culture_profile = 206 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = EGY }
+		set_variable = { iron_dawn_culture_origin = 119 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_egyptian
+			set_variable = { iron_dawn_culture_profile = 119 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ELS }
+		set_variable = { iron_dawn_culture_origin = 78 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_central_american_mestizo
+			set_variable = { iron_dawn_culture_profile = 78 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ENG }
+		set_variable = { iron_dawn_culture_origin = 120 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_english
+			set_variable = { iron_dawn_culture_profile = 120 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ERI }
+		set_variable = { iron_dawn_culture_origin = 408 }
+		set_variable = { iron_dawn_culture_family = 17 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tigrayan
+			set_variable = { iron_dawn_culture_profile = 408 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = EST }
+		set_variable = { iron_dawn_culture_origin = 121 }
+		set_variable = { iron_dawn_culture_family = 7 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_estonian
+			set_variable = { iron_dawn_culture_profile = 121 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ETH }
+		set_variable = { iron_dawn_culture_origin = 13 }
+		set_variable = { iron_dawn_culture_family = 17 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_amhara
+			set_variable = { iron_dawn_culture_profile = 13 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = FIJ }
+		set_variable = { iron_dawn_culture_origin = 125 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_fijian
+			set_variable = { iron_dawn_culture_profile = 125 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = FIN }
+		set_variable = { iron_dawn_culture_origin = 126 }
+		set_variable = { iron_dawn_culture_family = 7 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_finnish
+			set_variable = { iron_dawn_culture_profile = 126 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = FRA }
+		set_variable = { iron_dawn_culture_origin = 129 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_french
+			set_variable = { iron_dawn_culture_profile = 129 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GAM }
+		set_variable = { iron_dawn_culture_origin = 253 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_mandinka
+			set_variable = { iron_dawn_culture_profile = 253 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GEO }
+		set_variable = { iron_dawn_culture_origin = 136 }
+		set_variable = { iron_dawn_culture_family = 15 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_georgian
+			set_variable = { iron_dawn_culture_profile = 136 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GER }
+		set_variable = { iron_dawn_culture_origin = 137 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_german
+			set_variable = { iron_dawn_culture_profile = 137 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GHA }
+		set_variable = { iron_dawn_culture_origin = 9 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_akan
+			set_variable = { iron_dawn_culture_profile = 9 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GLC }
+		set_variable = { iron_dawn_culture_origin = 133 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_galician
+			set_variable = { iron_dawn_culture_profile = 133 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GRE }
+		set_variable = { iron_dawn_culture_origin = 140 }
+		set_variable = { iron_dawn_culture_family = 8 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_greek
+			set_variable = { iron_dawn_culture_profile = 140 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GUA }
+		set_variable = { iron_dawn_culture_origin = 183 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_k_iche
+			set_variable = { iron_dawn_culture_profile = 183 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GXC }
+		set_variable = { iron_dawn_culture_origin = 465 }
+		set_variable = { iron_dawn_culture_family = 19 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_zhuang
+			set_variable = { iron_dawn_culture_profile = 465 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = GYA }
+		set_variable = { iron_dawn_culture_origin = 147 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_guyanese
+			set_variable = { iron_dawn_culture_profile = 147 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = HAI }
+		set_variable = { iron_dawn_culture_origin = 150 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_haitian
+			set_variable = { iron_dawn_culture_profile = 150 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = HAW }
+		set_variable = { iron_dawn_culture_origin = 157 }
+		set_variable = { iron_dawn_culture_family = 20 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_hawaiian
+			set_variable = { iron_dawn_culture_profile = 157 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = HOL }
+		set_variable = { iron_dawn_culture_origin = 117 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_dutch
+			set_variable = { iron_dawn_culture_profile = 117 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = HON }
+		set_variable = { iron_dawn_culture_origin = 78 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_central_american_mestizo
+			set_variable = { iron_dawn_culture_profile = 78 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = HUN }
+		set_variable = { iron_dawn_culture_origin = 167 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_hungarian
+			set_variable = { iron_dawn_culture_profile = 167 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ICE }
+		set_variable = { iron_dawn_culture_origin = 170 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_icelandic
+			set_variable = { iron_dawn_culture_profile = 170 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = IIY }
+		set_variable = { iron_dawn_culture_origin = 179 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_italian
+			set_variable = { iron_dawn_culture_profile = 179 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = INS }
+		set_variable = { iron_dawn_culture_origin = 182 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_javanese
+			set_variable = { iron_dawn_culture_profile = 182 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = IRE }
+		set_variable = { iron_dawn_culture_origin = 177 }
+		set_variable = { iron_dawn_culture_family = 5 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_irish
+			set_variable = { iron_dawn_culture_profile = 177 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = IRQ }
+		set_variable = { iron_dawn_culture_origin = 176 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_iraqi_arab
+			set_variable = { iron_dawn_culture_profile = 176 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ISR }
+		set_variable = { iron_dawn_culture_origin = 276 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_mizrahi_jewish
+			set_variable = { iron_dawn_culture_profile = 276 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ITA }
+		set_variable = { iron_dawn_culture_origin = 179 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_italian
+			set_variable = { iron_dawn_culture_profile = 179 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = JAM }
+		set_variable = { iron_dawn_culture_origin = 180 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_jamaican
+			set_variable = { iron_dawn_culture_profile = 180 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = JAP }
+		set_variable = { iron_dawn_culture_origin = 181 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_japanese
+			set_variable = { iron_dawn_culture_profile = 181 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = JOR }
+		set_variable = { iron_dawn_culture_origin = 50 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bedouin_arab
+			set_variable = { iron_dawn_culture_profile = 50 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KAZ }
+		set_variable = { iron_dawn_culture_origin = 201 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kazakh
+			set_variable = { iron_dawn_culture_profile = 201 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KEN }
+		set_variable = { iron_dawn_culture_origin = 207 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kikuyu
+			set_variable = { iron_dawn_culture_profile = 207 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KKP }
+		set_variable = { iron_dawn_culture_origin = 196 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_karakalpak
+			set_variable = { iron_dawn_culture_profile = 196 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KOR }
+		set_variable = { iron_dawn_culture_origin = 212 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_korean
+			set_variable = { iron_dawn_culture_profile = 212 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KUR }
+		set_variable = { iron_dawn_culture_origin = 216 }
+		set_variable = { iron_dawn_culture_family = 9 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kurdish
+			set_variable = { iron_dawn_culture_profile = 216 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KUW }
+		set_variable = { iron_dawn_culture_origin = 144 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_gulf_arab
+			set_variable = { iron_dawn_culture_profile = 144 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = KYR }
+		set_variable = { iron_dawn_culture_origin = 218 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kyrgyz
+			set_variable = { iron_dawn_culture_profile = 218 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LAO }
+		set_variable = { iron_dawn_culture_origin = 223 }
+		set_variable = { iron_dawn_culture_family = 19 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_lao
+			set_variable = { iron_dawn_culture_profile = 223 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LAT }
+		set_variable = { iron_dawn_culture_origin = 225 }
+		set_variable = { iron_dawn_culture_family = 6 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_latvian
+			set_variable = { iron_dawn_culture_profile = 225 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LBA }
+		set_variable = { iron_dawn_culture_origin = 230 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_libyan_arab
+			set_variable = { iron_dawn_culture_profile = 230 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LEB }
+		set_variable = { iron_dawn_culture_origin = 227 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_lebanese
+			set_variable = { iron_dawn_culture_profile = 227 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LIB }
+		set_variable = { iron_dawn_culture_origin = 214 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kru
+			set_variable = { iron_dawn_culture_profile = 214 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LIT }
+		set_variable = { iron_dawn_culture_origin = 232 }
+		set_variable = { iron_dawn_culture_family = 6 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_lithuanian
+			set_variable = { iron_dawn_culture_profile = 232 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = LUX }
+		set_variable = { iron_dawn_culture_origin = 239 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_luxembourgish
+			set_variable = { iron_dawn_culture_profile = 239 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MAC }
+		set_variable = { iron_dawn_culture_origin = 241 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_macedonian
+			set_variable = { iron_dawn_culture_profile = 241 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MAD }
+		set_variable = { iron_dawn_culture_origin = 266 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_merina
+			set_variable = { iron_dawn_culture_profile = 266 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MAL }
+		set_variable = { iron_dawn_culture_origin = 247 }
+		set_variable = { iron_dawn_culture_family = 18 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_malay
+			set_variable = { iron_dawn_culture_profile = 247 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MAN }
+		set_variable = { iron_dawn_culture_origin = 251 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_manchu
+			set_variable = { iron_dawn_culture_profile = 251 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MEN }
+		set_variable = { iron_dawn_culture_origin = 280 }
+		set_variable = { iron_dawn_culture_family = 14 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_mongol
+			set_variable = { iron_dawn_culture_profile = 280 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MEX }
+		set_variable = { iron_dawn_culture_origin = 269 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_mexican_mestizo
+			set_variable = { iron_dawn_culture_profile = 269 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MLI }
+		set_variable = { iron_dawn_culture_origin = 44 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bambara
+			set_variable = { iron_dawn_culture_profile = 44 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MLT }
+		set_variable = { iron_dawn_culture_origin = 250 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_maltese
+			set_variable = { iron_dawn_culture_profile = 250 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MNT }
+		set_variable = { iron_dawn_culture_origin = 281 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_montenegrin
+			set_variable = { iron_dawn_culture_profile = 281 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MOL }
+		set_variable = { iron_dawn_culture_origin = 277 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_moldovan
+			set_variable = { iron_dawn_culture_profile = 277 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MON }
+		set_variable = { iron_dawn_culture_origin = 280 }
+		set_variable = { iron_dawn_culture_family = 14 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_mongol
+			set_variable = { iron_dawn_culture_profile = 280 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MOR }
+		set_variable = { iron_dawn_culture_origin = 283 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_moroccan_arab
+			set_variable = { iron_dawn_culture_profile = 283 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MRT }
+		set_variable = { iron_dawn_culture_origin = 154 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_hassaniya
+			set_variable = { iron_dawn_culture_profile = 154 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = MZB }
+		set_variable = { iron_dawn_culture_origin = 246 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_makua
+			set_variable = { iron_dawn_culture_profile = 246 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NAV }
+		set_variable = { iron_dawn_culture_origin = 48 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_basque
+			set_variable = { iron_dawn_culture_profile = 48 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NEP }
+		set_variable = { iron_dawn_culture_origin = 293 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_nepali_khas
+			set_variable = { iron_dawn_culture_profile = 293 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NGA }
+		set_variable = { iron_dawn_culture_origin = 459 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_yoruba
+			set_variable = { iron_dawn_culture_profile = 459 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NGR }
+		set_variable = { iron_dawn_culture_origin = 156 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_hausa
+			set_variable = { iron_dawn_culture_profile = 156 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NIC }
+		set_variable = { iron_dawn_culture_origin = 78 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_central_american_mestizo
+			set_variable = { iron_dawn_culture_profile = 78 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NIR }
+		set_variable = { iron_dawn_culture_origin = 177 }
+		set_variable = { iron_dawn_culture_family = 5 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_irish
+			set_variable = { iron_dawn_culture_profile = 177 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NMB }
+		set_variable = { iron_dawn_culture_origin = 311 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_ovambo
+			set_variable = { iron_dawn_culture_profile = 311 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NOR }
+		set_variable = { iron_dawn_culture_origin = 300 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_norwegian
+			set_variable = { iron_dawn_culture_profile = 300 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = NZL }
+		set_variable = { iron_dawn_culture_origin = 294 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_new_zealand_european
+			set_variable = { iron_dawn_culture_profile = 294 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = OCC }
+		set_variable = { iron_dawn_culture_origin = 304 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_occitan
+			set_variable = { iron_dawn_culture_profile = 304 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = OMA }
+		set_variable = { iron_dawn_culture_origin = 307 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_omani
+			set_variable = { iron_dawn_culture_profile = 307 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PAK }
+		set_variable = { iron_dawn_culture_origin = 328 }
+		set_variable = { iron_dawn_culture_family = 11 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_punjabi
+			set_variable = { iron_dawn_culture_profile = 328 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PAL }
+		set_variable = { iron_dawn_culture_origin = 314 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_palestinian
+			set_variable = { iron_dawn_culture_profile = 314 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PAN }
+		set_variable = { iron_dawn_culture_origin = 78 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_central_american_mestizo
+			set_variable = { iron_dawn_culture_profile = 78 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PAR }
+		set_variable = { iron_dawn_culture_origin = 318 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_paraguayan
+			set_variable = { iron_dawn_culture_profile = 318 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PER }
+		set_variable = { iron_dawn_culture_origin = 320 }
+		set_variable = { iron_dawn_culture_family = 9 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_persian
+			set_variable = { iron_dawn_culture_profile = 320 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PHI }
+		set_variable = { iron_dawn_culture_origin = 393 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tagalog
+			set_variable = { iron_dawn_culture_profile = 393 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = POL }
+		set_variable = { iron_dawn_culture_origin = 322 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_polish
+			set_variable = { iron_dawn_culture_profile = 322 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = POR }
+		set_variable = { iron_dawn_culture_origin = 325 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_portuguese
+			set_variable = { iron_dawn_culture_profile = 325 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PRC }
+		set_variable = { iron_dawn_culture_origin = 152 }
+		set_variable = { iron_dawn_culture_family = 13 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_han_mandarin
+			set_variable = { iron_dawn_culture_profile = 152 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PRU }
+		set_variable = { iron_dawn_culture_origin = 332 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_quechua
+			set_variable = { iron_dawn_culture_profile = 332 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = PUE }
+		set_variable = { iron_dawn_culture_origin = 327 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_puerto_rican
+			set_variable = { iron_dawn_culture_profile = 327 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = QAT }
+		set_variable = { iron_dawn_culture_origin = 144 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_gulf_arab
+			set_variable = { iron_dawn_culture_profile = 144 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = QUE }
+		set_variable = { iron_dawn_culture_origin = 331 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_quebecois
+			set_variable = { iron_dawn_culture_profile = 331 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = RAJ }
+		set_variable = { iron_dawn_culture_origin = 328 }
+		set_variable = { iron_dawn_culture_family = 11 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_punjabi
+			set_variable = { iron_dawn_culture_profile = 328 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = RCG }
+		set_variable = { iron_dawn_culture_origin = 209 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_kongo
+			set_variable = { iron_dawn_culture_profile = 209 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ROM }
+		set_variable = { iron_dawn_culture_origin = 341 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_romanian
+			set_variable = { iron_dawn_culture_profile = 341 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = RUS }
+		set_variable = { iron_dawn_culture_origin = 344 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_russian
+			set_variable = { iron_dawn_culture_profile = 344 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = RWA }
+		set_variable = { iron_dawn_culture_origin = 346 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_rwandan
+			set_variable = { iron_dawn_culture_profile = 346 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SAF }
+		set_variable = { iron_dawn_culture_origin = 7 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_afrikaner
+			set_variable = { iron_dawn_culture_profile = 7 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SAM }
+		set_variable = { iron_dawn_culture_origin = 352 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_samoan
+			set_variable = { iron_dawn_culture_profile = 352 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SAU }
+		set_variable = { iron_dawn_culture_origin = 288 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_najdi
+			set_variable = { iron_dawn_culture_profile = 288 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SCO }
+		set_variable = { iron_dawn_culture_origin = 359 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_scots
+			set_variable = { iron_dawn_culture_profile = 359 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SEN }
+		set_variable = { iron_dawn_culture_origin = 449 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_wolof
+			set_variable = { iron_dawn_culture_profile = 449 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SER }
+		set_variable = { iron_dawn_culture_origin = 362 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_serb
+			set_variable = { iron_dawn_culture_profile = 362 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SHX }
+		set_variable = { iron_dawn_culture_origin = 152 }
+		set_variable = { iron_dawn_culture_family = 13 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_han_mandarin
+			set_variable = { iron_dawn_culture_profile = 152 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIA }
+		set_variable = { iron_dawn_culture_origin = 406 }
+		set_variable = { iron_dawn_culture_family = 19 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_thai
+			set_variable = { iron_dawn_culture_profile = 406 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIC }
+		set_variable = { iron_dawn_culture_origin = 370 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_sicilian
+			set_variable = { iron_dawn_culture_profile = 370 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIE }
+		set_variable = { iron_dawn_culture_origin = 403 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_temne
+			set_variable = { iron_dawn_culture_profile = 403 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SIK }
+		set_variable = { iron_dawn_culture_origin = 438 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_uyghur
+			set_variable = { iron_dawn_culture_profile = 438 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SLO }
+		set_variable = { iron_dawn_culture_origin = 374 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_slovak
+			set_variable = { iron_dawn_culture_profile = 374 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SLV }
+		set_variable = { iron_dawn_culture_origin = 375 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_slovene
+			set_variable = { iron_dawn_culture_profile = 375 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SOM }
+		set_variable = { iron_dawn_culture_origin = 378 }
+		set_variable = { iron_dawn_culture_family = 16 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_somali
+			set_variable = { iron_dawn_culture_profile = 378 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SOV }
+		set_variable = { iron_dawn_culture_origin = 344 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_russian
+			set_variable = { iron_dawn_culture_profile = 344 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SPM }
+		set_variable = { iron_dawn_culture_origin = 179 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_italian
+			set_variable = { iron_dawn_culture_profile = 179 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SPR }
+		set_variable = { iron_dawn_culture_origin = 75 }
+		set_variable = { iron_dawn_culture_family = 4 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_castilian
+			set_variable = { iron_dawn_culture_profile = 75 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SUD }
+		set_variable = { iron_dawn_culture_origin = 382 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_sudanese_arab
+			set_variable = { iron_dawn_culture_profile = 382 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SUR }
+		set_variable = { iron_dawn_culture_origin = 385 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_surinamese
+			set_variable = { iron_dawn_culture_profile = 385 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SWE }
+		set_variable = { iron_dawn_culture_origin = 388 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_swedish
+			set_variable = { iron_dawn_culture_profile = 388 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SWI }
+		set_variable = { iron_dawn_culture_origin = 389 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_swiss_german
+			set_variable = { iron_dawn_culture_profile = 389 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = SYR }
+		set_variable = { iron_dawn_culture_origin = 391 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_syrian_arab
+			set_variable = { iron_dawn_culture_profile = 391 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TAJ }
+		set_variable = { iron_dawn_culture_origin = 396 }
+		set_variable = { iron_dawn_culture_family = 9 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tajik
+			set_variable = { iron_dawn_culture_profile = 396 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TAN }
+		set_variable = { iron_dawn_culture_origin = 430 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tuvan
+			set_variable = { iron_dawn_culture_profile = 430 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TAT }
+		set_variable = { iron_dawn_culture_origin = 400 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tatar
+			set_variable = { iron_dawn_culture_profile = 400 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TIB }
+		set_variable = { iron_dawn_culture_origin = 407 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tibetan
+			set_variable = { iron_dawn_culture_profile = 407 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TMS }
+		set_variable = { iron_dawn_culture_origin = 428 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_turkmen
+			set_variable = { iron_dawn_culture_profile = 428 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TRI }
+		set_variable = { iron_dawn_culture_origin = 419 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_trinidadian
+			set_variable = { iron_dawn_culture_profile = 419 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TUN }
+		set_variable = { iron_dawn_culture_origin = 426 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_tunisian_arab
+			set_variable = { iron_dawn_culture_profile = 426 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TUR }
+		set_variable = { iron_dawn_culture_origin = 427 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_turkish
+			set_variable = { iron_dawn_culture_profile = 427 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = TZN }
+		set_variable = { iron_dawn_culture_origin = 387 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_swahili
+			set_variable = { iron_dawn_culture_profile = 387 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = UAE }
+		set_variable = { iron_dawn_culture_origin = 144 }
+		set_variable = { iron_dawn_culture_family = 10 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_gulf_arab
+			set_variable = { iron_dawn_culture_profile = 144 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = UGA }
+		set_variable = { iron_dawn_culture_origin = 36 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_baganda
+			set_variable = { iron_dawn_culture_profile = 36 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = UKR }
+		set_variable = { iron_dawn_culture_origin = 433 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_ukrainian
+			set_variable = { iron_dawn_culture_profile = 433 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = URG }
+		set_variable = { iron_dawn_culture_origin = 436 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_uruguayan
+			set_variable = { iron_dawn_culture_profile = 436 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = USA }
+		set_variable = { iron_dawn_culture_origin = 437 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_us_american
+			set_variable = { iron_dawn_culture_profile = 437 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = UZB }
+		set_variable = { iron_dawn_culture_origin = 439 }
+		set_variable = { iron_dawn_culture_family = 1 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_uzbek
+			set_variable = { iron_dawn_culture_profile = 439 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = VEN }
+		set_variable = { iron_dawn_culture_origin = 443 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_venezuelan
+			set_variable = { iron_dawn_culture_profile = 443 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = VIN }
+		set_variable = { iron_dawn_culture_origin = 444 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_vietnamese_kinh
+			set_variable = { iron_dawn_culture_profile = 444 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = WGR }
+		set_variable = { iron_dawn_culture_origin = 137 }
+		set_variable = { iron_dawn_culture_family = 3 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_german
+			set_variable = { iron_dawn_culture_profile = 137 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = WLS }
+		set_variable = { iron_dawn_culture_origin = 448 }
+		set_variable = { iron_dawn_culture_family = 5 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_welsh
+			set_variable = { iron_dawn_culture_profile = 448 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = XSM }
+		set_variable = { iron_dawn_culture_origin = 165 }
+		set_variable = { iron_dawn_culture_family = 13 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_hui
+			set_variable = { iron_dawn_culture_profile = 165 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = YEM }
+		set_variable = { iron_dawn_culture_origin = 456 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_yemeni
+			set_variable = { iron_dawn_culture_profile = 456 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = YUG }
+		set_variable = { iron_dawn_culture_origin = 362 }
+		set_variable = { iron_dawn_culture_family = 2 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_serb
+			set_variable = { iron_dawn_culture_profile = 362 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ZAM }
+		set_variable = { iron_dawn_culture_origin = 53 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_bemba
+			set_variable = { iron_dawn_culture_profile = 53 }
+		}
+	}
+	else_if = {
+		limit = { original_tag = ZIM }
+		set_variable = { iron_dawn_culture_origin = 368 }
+		set_variable = { iron_dawn_culture_family = 0 }
+		set_country_flag = iron_dawn_culture_heritage_fixed
+		if = {
+			limit = { NOT = { check_variable = { iron_dawn_culture_profile > 0 } } }
+			add_ideas = iron_dawn_culture_shona
+			set_variable = { iron_dawn_culture_profile = 368 }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { iron_dawn_culture_profile > 0 } }
+		iron_dawn_culture_restore_unmapped_heritage = yes
+	}
+}
+
+# Tags without a declared default retain any culture already present in a legacy save.
+iron_dawn_culture_restore_unmapped_heritage = {
+	set_variable = { iron_dawn_culture_origin = iron_dawn_culture_profile }
+	set_country_flag = iron_dawn_culture_heritage_fixed
+	if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 35 }
+				check_variable = { iron_dawn_culture_profile = 47 }
+				check_variable = { iron_dawn_culture_profile = 92 }
+				check_variable = { iron_dawn_culture_profile = 101 }
+				check_variable = { iron_dawn_culture_profile = 105 }
+				check_variable = { iron_dawn_culture_profile = 132 }
+				check_variable = { iron_dawn_culture_profile = 196 }
+				check_variable = { iron_dawn_culture_profile = 201 }
+				check_variable = { iron_dawn_culture_profile = 215 }
+				check_variable = { iron_dawn_culture_profile = 218 }
+				check_variable = { iron_dawn_culture_profile = 298 }
+				check_variable = { iron_dawn_culture_profile = 400 }
+				check_variable = { iron_dawn_culture_profile = 427 }
+				check_variable = { iron_dawn_culture_profile = 428 }
+				check_variable = { iron_dawn_culture_profile = 430 }
+				check_variable = { iron_dawn_culture_profile = 438 }
+				check_variable = { iron_dawn_culture_profile = 439 }
+				check_variable = { iron_dawn_culture_profile = 460 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 1 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 52 }
+				check_variable = { iron_dawn_culture_profile = 64 }
+				check_variable = { iron_dawn_culture_profile = 69 }
+				check_variable = { iron_dawn_culture_profile = 102 }
+				check_variable = { iron_dawn_culture_profile = 106 }
+				check_variable = { iron_dawn_culture_profile = 200 }
+				check_variable = { iron_dawn_culture_profile = 241 }
+				check_variable = { iron_dawn_culture_profile = 281 }
+				check_variable = { iron_dawn_culture_profile = 322 }
+				check_variable = { iron_dawn_culture_profile = 323 }
+				check_variable = { iron_dawn_culture_profile = 344 }
+				check_variable = { iron_dawn_culture_profile = 345 }
+				check_variable = { iron_dawn_culture_profile = 362 }
+				check_variable = { iron_dawn_culture_profile = 374 }
+				check_variable = { iron_dawn_culture_profile = 375 }
+				check_variable = { iron_dawn_culture_profile = 433 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 2 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 7 }
+				check_variable = { iron_dawn_culture_profile = 12 }
+				check_variable = { iron_dawn_culture_profile = 15 }
+				check_variable = { iron_dawn_culture_profile = 29 }
+				check_variable = { iron_dawn_culture_profile = 30 }
+				check_variable = { iron_dawn_culture_profile = 108 }
+				check_variable = { iron_dawn_culture_profile = 117 }
+				check_variable = { iron_dawn_culture_profile = 120 }
+				check_variable = { iron_dawn_culture_profile = 124 }
+				check_variable = { iron_dawn_culture_profile = 127 }
+				check_variable = { iron_dawn_culture_profile = 130 }
+				check_variable = { iron_dawn_culture_profile = 137 }
+				check_variable = { iron_dawn_culture_profile = 170 }
+				check_variable = { iron_dawn_culture_profile = 239 }
+				check_variable = { iron_dawn_culture_profile = 300 }
+				check_variable = { iron_dawn_culture_profile = 359 }
+				check_variable = { iron_dawn_culture_profile = 388 }
+				check_variable = { iron_dawn_culture_profile = 389 }
+				check_variable = { iron_dawn_culture_profile = 437 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 3 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 2 }
+				check_variable = { iron_dawn_culture_profile = 18 }
+				check_variable = { iron_dawn_culture_profile = 21 }
+				check_variable = { iron_dawn_culture_profile = 28 }
+				check_variable = { iron_dawn_culture_profile = 66 }
+				check_variable = { iron_dawn_culture_profile = 75 }
+				check_variable = { iron_dawn_culture_profile = 76 }
+				check_variable = { iron_dawn_culture_profile = 99 }
+				check_variable = { iron_dawn_culture_profile = 129 }
+				check_variable = { iron_dawn_culture_profile = 133 }
+				check_variable = { iron_dawn_culture_profile = 179 }
+				check_variable = { iron_dawn_culture_profile = 220 }
+				check_variable = { iron_dawn_culture_profile = 277 }
+				check_variable = { iron_dawn_culture_profile = 304 }
+				check_variable = { iron_dawn_culture_profile = 325 }
+				check_variable = { iron_dawn_culture_profile = 331 }
+				check_variable = { iron_dawn_culture_profile = 341 }
+				check_variable = { iron_dawn_culture_profile = 358 }
+				check_variable = { iron_dawn_culture_profile = 370 }
+				check_variable = { iron_dawn_culture_profile = 390 }
+				check_variable = { iron_dawn_culture_profile = 445 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 4 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 67 }
+				check_variable = { iron_dawn_culture_profile = 98 }
+				check_variable = { iron_dawn_culture_profile = 177 }
+				check_variable = { iron_dawn_culture_profile = 254 }
+				check_variable = { iron_dawn_culture_profile = 360 }
+				check_variable = { iron_dawn_culture_profile = 448 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 5 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 224 }
+				check_variable = { iron_dawn_culture_profile = 225 }
+				check_variable = { iron_dawn_culture_profile = 232 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 6 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 121 }
+				check_variable = { iron_dawn_culture_profile = 126 }
+				check_variable = { iron_dawn_culture_profile = 197 }
+				check_variable = { iron_dawn_culture_profile = 233 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 7 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 104 }
+				check_variable = { iron_dawn_culture_profile = 140 }
+				check_variable = { iron_dawn_culture_profile = 324 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 8 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 41 }
+				check_variable = { iron_dawn_culture_profile = 158 }
+				check_variable = { iron_dawn_culture_profile = 216 }
+				check_variable = { iron_dawn_culture_profile = 238 }
+				check_variable = { iron_dawn_culture_profile = 262 }
+				check_variable = { iron_dawn_culture_profile = 309 }
+				check_variable = { iron_dawn_culture_profile = 319 }
+				check_variable = { iron_dawn_culture_profile = 320 }
+				check_variable = { iron_dawn_culture_profile = 396 }
+				check_variable = { iron_dawn_culture_profile = 464 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 9 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 11 }
+				check_variable = { iron_dawn_culture_profile = 50 }
+				check_variable = { iron_dawn_culture_profile = 119 }
+				check_variable = { iron_dawn_culture_profile = 144 }
+				check_variable = { iron_dawn_culture_profile = 154 }
+				check_variable = { iron_dawn_culture_profile = 159 }
+				check_variable = { iron_dawn_culture_profile = 176 }
+				check_variable = { iron_dawn_culture_profile = 230 }
+				check_variable = { iron_dawn_culture_profile = 283 }
+				check_variable = { iron_dawn_culture_profile = 288 }
+				check_variable = { iron_dawn_culture_profile = 307 }
+				check_variable = { iron_dawn_culture_profile = 382 }
+				check_variable = { iron_dawn_culture_profile = 391 }
+				check_variable = { iron_dawn_culture_profile = 426 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 10 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 26 }
+				check_variable = { iron_dawn_culture_profile = 32 }
+				check_variable = { iron_dawn_culture_profile = 54 }
+				check_variable = { iron_dawn_culture_profile = 60 }
+				check_variable = { iron_dawn_culture_profile = 143 }
+				check_variable = { iron_dawn_culture_profile = 199 }
+				check_variable = { iron_dawn_culture_profile = 258 }
+				check_variable = { iron_dawn_culture_profile = 328 }
+				check_variable = { iron_dawn_culture_profile = 333 }
+				check_variable = { iron_dawn_culture_profile = 372 }
+				check_variable = { iron_dawn_culture_profile = 373 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 11 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 192 }
+				check_variable = { iron_dawn_culture_profile = 248 }
+				check_variable = { iron_dawn_culture_profile = 399 }
+				check_variable = { iron_dawn_culture_profile = 402 }
+				check_variable = { iron_dawn_culture_profile = 425 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 12 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 73 }
+				check_variable = { iron_dawn_culture_profile = 151 }
+				check_variable = { iron_dawn_culture_profile = 152 }
+				check_variable = { iron_dawn_culture_profile = 163 }
+				check_variable = { iron_dawn_culture_profile = 165 }
+				check_variable = { iron_dawn_culture_profile = 450 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 13 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 72 }
+				check_variable = { iron_dawn_culture_profile = 189 }
+				check_variable = { iron_dawn_culture_profile = 280 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 14 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 136 }
+				check_variable = { iron_dawn_culture_profile = 226 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 15 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 5 }
+				check_variable = { iron_dawn_culture_profile = 308 }
+				check_variable = { iron_dawn_culture_profile = 371 }
+				check_variable = { iron_dawn_culture_profile = 378 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 16 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 13 }
+				check_variable = { iron_dawn_culture_profile = 145 }
+				check_variable = { iron_dawn_culture_profile = 153 }
+				check_variable = { iron_dawn_culture_profile = 408 }
+				check_variable = { iron_dawn_culture_profile = 409 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 17 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 3 }
+				check_variable = { iron_dawn_culture_profile = 247 }
+				check_variable = { iron_dawn_culture_profile = 272 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 18 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 223 }
+				check_variable = { iron_dawn_culture_profile = 365 }
+				check_variable = { iron_dawn_culture_profile = 406 }
+				check_variable = { iron_dawn_culture_profile = 465 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 19 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				check_variable = { iron_dawn_culture_profile = 157 }
+				check_variable = { iron_dawn_culture_profile = 255 }
+				check_variable = { iron_dawn_culture_profile = 335 }
+				check_variable = { iron_dawn_culture_profile = 394 }
+			}
+		}
+		set_variable = { iron_dawn_culture_family = 20 }
+	}
+}
+
+# The seventh National Character slot displays heritage without allowing reassignment.
+iron_dawn_culture_show_heritage = {
+	set_country_flag = iron_dawn_culture_heritage_displayed
+	if = { limit = { check_variable = { iron_dawn_culture_family = 1 } } add_ideas = iron_dawn_heritage_turkic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 2 } } add_ideas = iron_dawn_heritage_slavic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 3 } } add_ideas = iron_dawn_heritage_germanic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 4 } } add_ideas = iron_dawn_heritage_romance }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 5 } } add_ideas = iron_dawn_heritage_celtic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 6 } } add_ideas = iron_dawn_heritage_baltic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 7 } } add_ideas = iron_dawn_heritage_finnic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 8 } } add_ideas = iron_dawn_heritage_hellenic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 9 } } add_ideas = iron_dawn_heritage_iranian }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 10 } } add_ideas = iron_dawn_heritage_arab }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 11 } } add_ideas = iron_dawn_heritage_indo_aryan }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 12 } } add_ideas = iron_dawn_heritage_dravidian }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 13 } } add_ideas = iron_dawn_heritage_sinitic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 14 } } add_ideas = iron_dawn_heritage_mongolic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 15 } } add_ideas = iron_dawn_heritage_kartvelian }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 16 } } add_ideas = iron_dawn_heritage_east_cushitic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 17 } } add_ideas = iron_dawn_heritage_ethiopian_semitic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 18 } } add_ideas = iron_dawn_heritage_malayic }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 19 } } add_ideas = iron_dawn_heritage_tai }
+	else_if = { limit = { check_variable = { iron_dawn_culture_family = 20 } } add_ideas = iron_dawn_heritage_east_polynesian }
+	else = { add_ideas = iron_dawn_heritage_distinct }
+}

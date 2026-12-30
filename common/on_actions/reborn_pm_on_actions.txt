@@ -1,0 +1,11 @@
+on_actions = {
+	# Iron Dawn: başbakan bonusu (gen_pm.py)
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { OR = { original_tag = GER original_tag = SOV original_tag = ENG original_tag = ITA original_tag = JAP original_tag = USA original_tag = TUR } }
+				reborn_pm_update = yes
+			}
+		}
+	}
+}

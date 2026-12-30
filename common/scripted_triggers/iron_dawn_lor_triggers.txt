@@ -1,0 +1,17 @@
+ROM_camarilla_blocks_advisors = {
+    ROM_court_pressure_active = yes
+    check_variable = {
+        var = ROM_camarilla_influence_mechanic_percent
+        value = 70
+        compare = greater_than_or_equals
+    }
+}
+
+# Court pressure ends at the imperial coronation; the popularity system remains.
+ROM_court_pressure_active = {
+    original_tag = ROM
+    has_government = neutrality
+    has_completed_focus = ROM_the_crown_and_the_scepter
+    NOT = { has_country_flag = ROM_carol_succession_chosen }
+    NOT = { has_completed_focus = ROM_a_greater_romania }
+}

@@ -1,0 +1,608 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			WZL = {
+				add_state_core = 649
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = european_countries
+						option = yes
+					}
+				}
+				DEN = {
+					annex_country = {
+						target = ICE
+						transfer_troops = no
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = eth_war
+						option = yes
+					}
+				}
+				ETH = {
+				annex_country = {
+				target = AFA
+				transfer_troops = yes
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = eth_war
+						option = no
+					}
+				}
+				ITA = {
+				annex_country = {
+				target = ETH
+				transfer_troops = yes
+				}
+				annex_country = {
+				target = AFA
+				transfer_troops = yes
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = wasteland
+						option = yes
+					}
+				}
+				SOV = {
+				annex_country = { target = TAN transfer_troops = yes }
+				}
+				FRA = {
+				annex_country = { target = LEB transfer_troops = yes }
+				annex_country = { target = SYR transfer_troops = yes }
+				}
+				ENG = {
+				annex_country = { target = LIB transfer_troops = yes }
+				annex_country = { target = KUW transfer_troops = yes }
+				annex_country = { target = PAL transfer_troops = yes }
+				annex_country = { target = JOR transfer_troops = yes }
+				}
+				BEL = {
+				annex_country = { target = COG transfer_troops = yes }
+				}
+				RAJ = {
+				BRM = {
+				every_core_state = {
+				add_core_of = RAJ
+				}
+				}
+				NEP = {
+				every_core_state = {
+				add_core_of = RAJ
+				}
+				}
+				BHU = {
+				every_core_state = {
+				add_core_of = RAJ
+				}
+				}
+				annex_country = { target = BRM transfer_troops = yes }
+				annex_country = { target = BHU transfer_troops = yes }
+				annex_country = { target = NEP transfer_troops = yes }
+				}
+
+				BRA = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				COL = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				COS = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				NIC = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				DOM = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				GUA = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ECU = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				PRU = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				BOL = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				CHL = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				PAR = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ARG = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				URG = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ELS = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				HAI = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				CUB = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				HON = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				VEN = {
+				every_core_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+
+				PAN = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = asian_countries
+						option = yes
+					}
+				}
+				every_country = {
+					limit = {
+						OR = { tag = JAP tag = USA tag = CHI tag = PRC tag = MAN tag = MEN tag = GXC tag = YUN tag = SHX tag = SIK tag = XSM tag = KHM tag = GSM tag = NXM tag = XIC tag = SIC tag = HBC tag = SND tag = GDC tag = TIB }
+					}
+					every_controlled_state = {
+						transfer_state_to = WZL
+						add_core_of = WZL
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = america_japan_war_2
+						option = yes
+					}
+				}
+				if = {
+					limit = { JAP = { exists = yes } }
+					every_country = {
+						limit = {
+							OR = { tag = CHI tag = PRC tag = MAN tag = MEN tag = GXC tag = YUN tag = SHX tag = SIK tag = XSM tag = KHM tag = GSM tag = NXM tag = XIC tag = SIC tag = HBC tag = SND tag = GDC tag = TIB }
+						}
+						JAP = { annex_country = { target = PREV transfer_troops = yes } }
+					}
+				}
+				if = {
+					limit = { USA = { exists = yes } }
+					every_country = {
+						limit = {
+							NOT = { tag = USA }
+							OR = {
+								capital_scope = { is_on_continent = north_america }
+								tag = GUA tag = HON tag = ELS tag = COS tag = NIC tag = PAN
+							}
+						}
+						USA = { annex_country = { target = PREV transfer_troops = yes } }
+					}
+					every_state = {
+						limit = {
+							NOT = { is_owned_by = USA }
+							OR = {
+								is_on_continent = north_america
+								state = 311 state = 313 state = 312 state = 1087 state = 1088 state = 314 state = 316 state = 317 state = 685 state = 304
+							}
+							NOT = { OR = { state = 696 state = 101 state = 739 state = 730 } }
+						}
+						USA = { transfer_state = PREV }
+					}
+					USA = {
+						transfer_state = 690
+						transfer_state = 693
+					}
+					USA = {
+						set_cosmetic_tag = FORM_NOA_USA
+						add_stability = 0.2
+						set_capital = { state = 358 } # New York
+						set_country_flag = unform_available
+						every_state = {
+							limit = {
+								OR = {
+									is_on_continent = north_america
+									state = 690 state = 693 state = 689 state = 315 state = 318 state = 319 state = 692 state = 694 state = 308 state = 686 state = 311 state = 313 state = 312 state = 1087 state = 1088 state = 314 state = 316 state = 317 state = 685 state = 304 state = 1113
+								}
+								NOT = { is_core_of = USA }
+							}
+							add_core_of = USA
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = european_countries
+						option = yes
+					}
+				}
+				978 = { set_demilitarized_zone = no }
+				42 = { set_demilitarized_zone = no }
+				51 = { set_demilitarized_zone = no }
+				145 = { set_demilitarized_zone = no }
+				341 = { set_demilitarized_zone = no }
+				797 = { set_demilitarized_zone = no }
+				340 = { set_demilitarized_zone = no }
+				1146 = { set_demilitarized_zone = no }
+
+				GER = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				TUR = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				FRA = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				LUX = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				BEL = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				HOL = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ENG = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SPR = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				POR = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SWI = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SWE = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				AUS = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ITA = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				HUN = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SAF = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ETH = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				CZE = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				POL = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				DEN = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				NOR = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				IRE = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				LIT = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				LAT = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				EST = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SOV = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ROM = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				YUG = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				FIN = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				BUL = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+
+				GRE = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				ALB = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = meast
+						option = yes
+					}
+				}
+				AFG = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				YEM = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				OMA = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				SAU = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				IRQ = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				PER = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = north_america
+						option = yes
+					}
+				}
+				USA = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				CAN = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+				MEX = {
+				every_controlled_state = {
+				transfer_state_to = WZL
+				add_core_of = WZL
+				}
+				}
+			}
+
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = unify_china
+						option = yes
+					}
+				}
+				TIB = {
+				every_controlled_state = {
+				add_core_of = CHI
+				}
+				}
+				CHI = {
+				annex_country = { target = GXC transfer_troops = yes }
+				annex_country = { target = GDC transfer_troops = yes }
+				annex_country = { target = SIC transfer_troops = yes }
+				annex_country = { target = XIC transfer_troops = yes }
+				annex_country = { target = GXC transfer_troops = yes }
+				annex_country = { target = SND transfer_troops = yes }
+				annex_country = { target = HBC transfer_troops = yes }
+				annex_country = { target = NXM transfer_troops = yes }
+				annex_country = { target = GSM transfer_troops = yes }
+				annex_country = { target = KHM transfer_troops = yes }
+				annex_country = { target = YUN transfer_troops = yes }
+				annex_country = { target = XSM transfer_troops = yes }
+				annex_country = { target = PRC transfer_troops = yes }
+				annex_country = { target = SHX transfer_troops = yes }
+				annex_country = { target = SIK transfer_troops = yes }
+				annex_country = { target = TIB transfer_troops = yes }
+				}
+			}
+		}
+	}
+}

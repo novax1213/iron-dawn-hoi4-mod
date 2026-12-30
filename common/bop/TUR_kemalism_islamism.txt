@@ -1,0 +1,98 @@
+# Iron Dawn: Turkey - Kemalism (left) vs Islamism (right). Far right opens the Ottoman path, the Kemalist side the other paths.
+TUR_kemalism_islamism_bop = {
+	initial_value = -0.4
+	left_side = TUR_bop_kemalism
+	right_side = TUR_bop_islamism
+	decision_category = TUR_kemalism_islamism_decisions
+
+	range = {
+		id = TUR_bop_balanced
+		min = -0.1
+		max = 0.1
+		modifier = {
+			stability_factor = 0.02
+		}
+	}
+
+	side = {
+		id = TUR_bop_kemalism
+		icon = GFX_bop_TUR_kemalism
+		range = {
+			id = TUR_bop_kemalism_full
+			min = -1
+			max = -0.75
+			modifier = {
+				political_power_factor = 0.15
+				stability_factor = 0.10
+				research_speed_factor = 0.08
+				production_speed_buildings_factor = 0.15
+				industrial_capacity_factory = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+		range = {
+			id = TUR_bop_kemalism_strong
+			min = -0.75
+			max = -0.4
+			modifier = {
+				political_power_factor = 0.10
+				stability_factor = 0.05
+				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+		range = {
+			id = TUR_bop_kemalism_lean
+			min = -0.4
+			max = -0.1
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.03
+				research_speed_factor = 0.03
+				production_speed_buildings_factor = 0.05
+			}
+		}
+	}
+
+	side = {
+		id = TUR_bop_islamism
+		icon = GFX_bop_TUR_islamism
+		range = {
+			id = TUR_bop_islamism_lean
+			min = 0.1
+			max = 0.4
+			modifier = {
+				war_support_factor = 0.05
+				conscription_factor = 0.05
+				stability_factor = 0.03
+				research_speed_factor = -0.02
+			}
+		}
+		range = {
+			id = TUR_bop_islamism_strong
+			min = 0.4
+			max = 0.75
+			modifier = {
+				war_support_factor = 0.10
+				conscription_factor = 0.10
+				army_morale_factor = 0.05
+				stability_factor = 0.05
+				research_speed_factor = -0.04
+			}
+		}
+		range = {
+			id = TUR_bop_islamism_full
+			min = 0.75
+			max = 1
+			modifier = {
+				war_support_factor = 0.15
+				conscription_factor = 0.15
+				army_morale_factor = 0.10
+				army_org_factor = 0.05
+				stability_factor = 0.08
+				research_speed_factor = -0.06
+			}
+		}
+	}
+}

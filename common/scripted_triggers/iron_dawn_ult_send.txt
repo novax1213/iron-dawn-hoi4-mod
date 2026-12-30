@@ -1,0 +1,27 @@
+id_ult_can_send = {
+				NOT = { has_country_flag = reborn_ult_pending }
+				NOT = { reborn_just_full = yes }
+				var:reborn_ult_target = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { has_country_flag = reborn_ult_inbox }
+					NOT = { reborn_just_against = yes }
+					NOT = { tag = ROOT }
+				}
+				OR = {
+					has_country_flag = reborn_ult_d_annex
+					has_country_flag = reborn_ult_d_puppet
+					AND = {
+						has_country_flag = reborn_ult_d_claims
+						var:reborn_ult_target = { any_owned_state = { is_claimed_by = ROOT } }
+					}
+					AND = {
+						has_country_flag = reborn_ult_d_cores
+						var:reborn_ult_target = { any_owned_state = { is_core_of = ROOT } }
+					}
+					AND = {
+						has_country_flag = reborn_ult_d_states
+						var:reborn_ult_target = { any_owned_state = { is_in_array = { ROOT.id_ult_chosen = THIS } } }
+					}
+				}
+			}

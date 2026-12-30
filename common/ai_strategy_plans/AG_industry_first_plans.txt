@@ -1,0 +1,96 @@
+IRON_DAWN_AZR_industry_first_plan = {
+	name = "Azerbaijan - Industry First"
+	desc = ""
+	allowed = {
+		original_tag = AZR
+	}
+	enable = {
+		original_tag = AZR
+	}
+	abort = {
+		always = no
+	}
+	ai_national_focuses = {
+		AZR_industrial
+		AZR_talent_development
+		AZR_economic_commissions
+		AZR_local_production
+		AZR_autarky
+		AZR_baku_industrial
+		AZR_second_industrial
+		AZR_resource_project
+		AZR_shell_company
+		AZR_steel_mines
+		AZR_investments
+		AZR_tech_institute
+		AZR_development_program
+		AZR_transportation
+		AZR_coal_mining
+		AZR_barnobel_operations
+		AZR_railway_project
+		AZR_expand_oil_production
+		AZR_baku_refinery
+		AZR_kura_dam
+		AZR_industry_karabakh
+		AZR_cotton_industry
+	}
+	focus_factors = {
+	}
+	research = {
+	}
+	ideas = {
+	}
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+IRON_DAWN_GENERIC_industry_first_plan = {
+	name = "Generic Tree - Industry First"
+	desc = ""
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_focus_tree = generic_focus
+	}
+	abort = {
+		NOT = { has_focus_tree = generic_focus }
+	}
+	ai_national_focuses = {
+		GEN_begin_industrialization
+		GEN_invest_in_the_construction_industry
+		GEN_industrial_investment_ventures
+		GEN_development_of_textile_industry
+		GEN_improve_urban_infrastructure
+		GEN_industrial_infrastructure
+		GEN_prioritize_heavy_industry
+		GEN_ammunition_factory_capital
+		GEN_invesment_changable
+		GEN_invesment_USA
+		GEN_further_increase_the_invesments_changable
+		GEN_further_increase_the_invesments_usa
+		GEN_resource_consolidation
+		GEN_steel_mill_effort
+		GEN_aluminum_mill_effort
+		GEN_establish_new_industrial_zones_in_capital
+		GEN_concentrated_armament_program
+		GEN_expand_the_railways
+		GEN_synthetic_rubber
+	}
+	focus_factors = {
+	}
+	research = {
+	}
+	ideas = {
+	}
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

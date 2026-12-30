@@ -1,0 +1,561 @@
+form_qajar_union_cat = {
+	turkic_union = {
+
+		icon = generic_form_nation
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+			
+			original_tag = AZR
+			NOT = { has_country_flag = AZR_safavid_formed_flag }
+			has_country_flag = safavid_in_power_flag
+		}
+
+		available = {
+			custom_trigger_tooltip = { tooltip = IRON_DAWN_already_formed_a_nation_tt NOT = { has_country_flag = IRON_DAWN_formed_a_nation } }
+			controls_state = 229
+			controls_state = 1119
+			controls_state = 1120
+			controls_state = 419
+			controls_state = 420
+			controls_state = 1000
+			controls_state = 1001
+			controls_state = 421
+			controls_state = 417
+			controls_state = 266
+			controls_state = 1004
+			controls_state = 416
+			controls_state = 1003
+			controls_state = 410
+			controls_state = 412
+			controls_state = 414
+			controls_state = 418
+			controls_state = 411
+			controls_state = 1002
+			controls_state = 413
+			controls_state = 230
+			controls_state = 1100
+			controls_state = 1121
+			controls_state = 1122
+			controls_state = 1109
+			controls_state = 1084
+			controls_state = 1110
+			controls_state = 800
+			controls_state = 354
+			controls_state = 1149
+		}
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = {
+			state = 229
+			state = 1119
+			state = 1120
+			state = 419
+			state = 420
+			state = 1000
+			state = 1001
+			state = 421
+			state = 417
+			state = 266
+			state = 1004
+			state = 416
+			state = 1003
+			state = 410
+			state = 412
+			state = 414
+			state = 418
+			state = 411
+			state = 1002
+			state = 413
+			state = 230
+			state = 1100
+			state = 1121
+			state = 1122
+			state = 1109
+			state = 1084
+			state = 1110
+			state = 800
+			state = 354
+			state = 1149
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|turkic_union|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+					division_template = {
+				name = "Royal Guards"
+				priority = 2
+				division_names_group = AZR_CAV_01
+				regiments = {
+					camelry = { x = 0 y = 0 }
+					camelry = { x = 0 y = 1 }
+					camelry = { x = 0 y = 2 }
+					camelry = { x = 1 y = 0 }
+					camelry = { x = 1 y = 1 }
+					camelry = { x = 1 y = 2 }
+					camelry = { x = 2 y = 0 }
+					artillery_brigade = { x = 2 y = 1 }
+					artillery_brigade = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 266 }
+				create_unit = {
+					division = "name = \"Royal Guards\" division_template = \"Royal Guards\" start_experience_factor = 1.0"
+					owner = AZR
+				}
+			}
+
+			set_cosmetic_tag = TURK_UN
+
+			420 = { add_core_of = ROOT }
+			1001 = { add_core_of = ROOT }
+			421 = { add_core_of = ROOT }
+			417 = { add_core_of = ROOT }
+			266 = { add_core_of = ROOT }
+			1004 = { add_core_of = ROOT }
+			416 = { add_core_of = ROOT }
+			1003 = { add_core_of = ROOT }
+			410 = { add_core_of = ROOT }
+			412 = { add_core_of = ROOT }
+			414 = { add_core_of = ROOT }
+			418 = { add_core_of = ROOT }
+			411 = { add_core_of = ROOT }
+			1002 = { add_core_of = ROOT }
+			413 = { add_core_of = ROOT }
+			230 = { add_core_of = ROOT }
+			1110 = { add_core_of = ROOT }
+			800 = { add_core_of = ROOT }
+			354 = { add_core_of = ROOT }
+			1149 = { add_core_of = ROOT }
+
+			hidden_effect = {
+			news_event = { id = btwe_news.5 hours = 6 }
+				set_country_flag = AZR_safavid_formed_flag
+				country_event = { id = azerbaijan.36 days = 1 }
+
+				set_technology = {
+					camelry = 1
+				}
+			}
+
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	form_qajar_empire = {
+
+		icon = generic_form_nation
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+			
+			original_tag = AZR
+			NOT = { has_country_flag = AZR_qajar_formed_flag }
+			has_country_flag = qajar_in_power_flag
+		}
+
+		available = {
+			custom_trigger_tooltip = { tooltip = IRON_DAWN_already_formed_a_nation_tt NOT = { has_country_flag = IRON_DAWN_formed_a_nation } }
+			controls_state = 229
+			controls_state = 1119
+			controls_state = 1120
+			controls_state = 419
+			controls_state = 420
+			controls_state = 1000
+			controls_state = 1001
+			controls_state = 421
+			controls_state = 417
+			controls_state = 266
+			controls_state = 1004
+			controls_state = 416
+			controls_state = 1003
+			controls_state = 410
+			controls_state = 412
+			controls_state = 414
+			controls_state = 418
+			controls_state = 411
+			controls_state = 1002
+			controls_state = 413
+			controls_state = 230
+			controls_state = 1100
+			controls_state = 1121
+			controls_state = 1122
+			controls_state = 1109
+			controls_state = 1084
+			controls_state = 1110
+			controls_state = 231
+			controls_state = 826
+			controls_state = 1085
+			controls_state = 1101
+			controls_state = 1132
+			controls_state = 1102
+		}
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = {
+			state = 229
+			state = 1119
+			state = 1120
+			state = 419
+			state = 420
+			state = 1000
+			state = 1001
+			state = 421
+			state = 417
+			state = 266
+			state = 1004
+			state = 416
+			state = 1003
+			state = 410
+			state = 412
+			state = 414
+			state = 418
+			state = 411
+			state = 1002
+			state = 413
+			state = 230
+			state = 1100
+			state = 1121
+			state = 1122
+			state = 1109
+			state = 1084
+			state = 1110
+			state = 231
+			state = 826
+			state = 1085
+			state = 1101
+			state = 1132
+			state = 1102
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|form_qajar_empire|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+					division_template = {
+				name = "Royal Guards"
+				priority = 2
+				division_names_group = AZR_CAV_01
+				regiments = {
+					camelry = { x = 0 y = 0 }
+					camelry = { x = 0 y = 1 }
+					camelry = { x = 0 y = 2 }
+					camelry = { x = 1 y = 0 }
+					camelry = { x = 1 y = 1 }
+					camelry = { x = 1 y = 2 }
+					camelry = { x = 2 y = 0 }
+					artillery_brigade = { x = 2 y = 1 }
+					artillery_brigade = { x = 2 y = 2 }
+				}
+				support = {
+					engineer = { x = 0 y = 0 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { ROOT = { has_full_control_of_state = PREV } }
+				prioritize = { 266 }
+				create_unit = {
+					division = "name = \"Royal Guards\" division_template = \"Royal Guards\" start_experience_factor = 1.0"
+					owner = AZR
+				}
+			}
+
+			set_cosmetic_tag = AZR_QAJ
+
+			420 = { add_core_of = ROOT }
+			1001 = { add_core_of = ROOT }
+			421 = { add_core_of = ROOT }
+			417 = { add_core_of = ROOT }
+			266 = { add_core_of = ROOT }
+			1004 = { add_core_of = ROOT }
+			416 = { add_core_of = ROOT }
+			1003 = { add_core_of = ROOT }
+			410 = { add_core_of = ROOT }
+			412 = { add_core_of = ROOT }
+			414 = { add_core_of = ROOT }
+			418 = { add_core_of = ROOT }
+			411 = { add_core_of = ROOT }
+			1002 = { add_core_of = ROOT }
+			413 = { add_core_of = ROOT }
+			230 = { add_core_of = ROOT }
+			1110 = { add_core_of = ROOT }
+			231 = { add_core_of = ROOT }
+			826 = { add_core_of = ROOT }
+			1085 = { add_core_of = ROOT }
+			1101 = { add_core_of = ROOT }
+			1102 = { add_core_of = ROOT }
+
+			hidden_effect = {
+			news_event = { id = btwe_news.5 hours = 6 }
+				set_country_flag = AZR_qajar_formed_flag
+				country_event = { id = azerbaijan.76 days = 1 }
+				set_technology = {
+					camelry = 1
+				}
+			}
+
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+}
+
+azr_form_tcu_category = {
+
+		azr_armenia_tcu = {
+
+		icon = eng_trade_unions_demand
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			original_tag = AZR
+			has_country_flag = azr_transcaucasia_flag
+		}
+
+		available = {
+			is_in_faction_with = ARM
+		}
+
+		days_remove = 30
+
+		cost = 50
+
+		remove_effect = {
+			ARM = {
+				country_event = { id = azerbaijan.20 days = 2 }
+			}
+		}
+	}
+
+	azr_georgia_tcu = {
+
+		icon = eng_trade_unions_demand
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		fire_only_once = yes
+
+		visible = {
+			original_tag = AZR
+			has_country_flag = azr_transcaucasia_flag
+		}
+
+		available = {
+			is_in_faction_with = GEO
+		}
+
+		days_remove = 30
+
+		cost = 50
+
+		remove_effect = {
+			GEO = {
+				country_event = { id = azerbaijan.23 days = 2 }
+			}
+		}
+	}
+
+	azr_form_tcu = {
+		icon = generic_form_nation
+
+		allowed = {
+		OR = {
+				original_tag = AZR
+				original_tag = ABK
+				original_tag = GEO
+				original_tag = ARM
+				original_tag = DAG
+		}
+		}
+
+		visible = {
+			has_country_flag = azr_transcaucasia_flag
+			NOT = { has_country_flag = azr_transcaucasia_formed_flag }
+		}
+
+		available = {
+			controls_state = 826
+			controls_state = 231
+			controls_state = 1101
+			controls_state = 1132
+			controls_state = 230
+			controls_state = 229
+			controls_state = 1119
+			controls_state = 1120
+			controls_state = 800
+			controls_state = 354
+			controls_state = 1149
+			controls_state = 1084
+			controls_state = 1110
+			controls_state = 1109
+			controls_state = 1085
+			controls_state = 1102
+			controls_state = 1100
+			controls_state = 1121
+			controls_state = 1122
+
+		}
+
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = {
+			state = 826
+			state = 231
+			state = 1101
+			state = 1132
+			state = 230
+			state = 229
+			state = 1119
+			state = 1120
+			state = 800
+			state = 354
+			state = 1149
+			state = 1084
+			state = 1110
+			state = 1109
+			state = 1085
+			state = 1102
+			state = 1100
+			state = 1121
+			state = 1122
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|azr_form_tcu|"
+			set_cosmetic_tag = TCU_UNIFIED
+
+			826 = { add_core_of = ROOT }
+			231 = { add_core_of = ROOT }
+			1101 = { add_core_of = ROOT }
+			230 = { add_core_of = ROOT }
+			229 = { add_core_of = ROOT }
+			1119 = { add_core_of = ROOT }
+			1120 = { add_core_of = ROOT }
+			800 = { add_core_of = ROOT }
+			354 = { add_core_of = ROOT }
+			1149 = { add_core_of = ROOT }
+			1084 = { add_core_of = ROOT }
+			1110 = { add_core_of = ROOT }
+			1109 = { add_core_of = ROOT }
+			1085 = { add_core_of = ROOT }
+			1102 = { add_core_of = ROOT }
+			1100 = { add_core_of = ROOT }
+			1121 = { add_core_of = ROOT }
+			1122 = { add_core_of = ROOT }
+
+			hidden_effect = {
+				news_event = { id = btwe_news.3 hours = 6 }
+				country_event = { id = armenia.2 hours = 12 }
+				set_country_flag = azr_transcaucasia_formed_flag
+			}
+
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	azr_core_northern_caucasus = {
+
+		icon = generic_form_nation
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		visible = {
+			has_country_flag = azr_transcaucasia_flag
+			NOT = { has_country_flag = northern_caucasus_claimed_flag }
+		}
+
+		available = {
+			controls_state = 232
+			controls_state = 821
+			controls_state = 828
+			controls_state = 827
+			controls_state = 233
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|azr_core_northern_caucasus|"
+
+			827 = { add_core_of = ROOT }
+
+			828 = { add_core_of = ROOT }
+
+			821 = { add_core_of = ROOT }
+
+			232 = { add_core_of = ROOT }
+
+			233 = { add_core_of = ROOT }
+
+			hidden_effect = {
+				set_country_flag = northern_caucasus_claimed_flag
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+}
+
+azr_middle_east_cat = {
+	azr_form_middle_east = {
+		icon = generic_form_nation
+
+		allowed = {
+				original_tag = AZR
+		}
+
+		visible = {
+			has_country_flag = azr_middle_eastern_flag
+			NOT = { has_country_flag = azr_middle_east_formed }
+		}
+
+		available = {
+			controls_state = 231
+			controls_state = 230
+			controls_state = 266
+
+		}
+
+		on_map_mode = decision_view_only
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|azr_form_middle_east|"
+			set_cosmetic_tag = AZR_CME
+			hidden_effect = {
+				set_country_flag = azr_middle_east_formed
+				news_event = { id = btwe_news.12 hours = 6 }
+			}
+		}
+	}
+}

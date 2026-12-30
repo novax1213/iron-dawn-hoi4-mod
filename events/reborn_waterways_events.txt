@@ -1,0 +1,131 @@
+add_namespace = reborn_waterways
+
+# news: the holder of The Turkish Straits has closed it to a country (event_target:reborn_ww_closed)
+news_event = {
+	id = reborn_waterways.1
+	title = reborn_waterways.1.t
+	desc = reborn_waterways.1.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_waterways.1.a
+		trigger = {
+			NOT = { has_country_flag = reborn_st_holder }
+			NOT = { event_target:reborn_ww_closed = { tag = ROOT } }
+		}
+	}
+	option = {
+		name = reborn_waterways.1.b
+		trigger = { event_target:reborn_ww_closed = { tag = ROOT } }
+	}
+	option = {
+		name = reborn_waterways.1.c
+		trigger = { has_country_flag = reborn_st_holder }
+	}
+}
+
+# news: the holder of The Suez Canal has closed it to a country (event_target:reborn_ww_closed)
+news_event = {
+	id = reborn_waterways.2
+	title = reborn_waterways.2.t
+	desc = reborn_waterways.2.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_waterways.2.a
+		trigger = {
+			NOT = { has_country_flag = reborn_cn_suez_holder }
+			NOT = { event_target:reborn_ww_closed = { tag = ROOT } }
+		}
+	}
+	option = {
+		name = reborn_waterways.2.b
+		trigger = { event_target:reborn_ww_closed = { tag = ROOT } }
+	}
+	option = {
+		name = reborn_waterways.2.c
+		trigger = { has_country_flag = reborn_cn_suez_holder }
+	}
+}
+
+# news: the holder of The Panama Canal has closed it to a country (event_target:reborn_ww_closed)
+news_event = {
+	id = reborn_waterways.3
+	title = reborn_waterways.3.t
+	desc = reborn_waterways.3.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_waterways.3.a
+		trigger = {
+			NOT = { has_country_flag = reborn_cn_panama_holder }
+			NOT = { event_target:reborn_ww_closed = { tag = ROOT } }
+		}
+	}
+	option = {
+		name = reborn_waterways.3.b
+		trigger = { event_target:reborn_ww_closed = { tag = ROOT } }
+	}
+	option = {
+		name = reborn_waterways.3.c
+		trigger = { has_country_flag = reborn_cn_panama_holder }
+	}
+}
+
+# news: the holder of The Kiel Canal has closed it to a country (event_target:reborn_ww_closed)
+news_event = {
+	id = reborn_waterways.4
+	title = reborn_waterways.4.t
+	desc = reborn_waterways.4.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_waterways.4.a
+		trigger = {
+			NOT = { has_country_flag = reborn_cn_kiel_holder }
+			NOT = { event_target:reborn_ww_closed = { tag = ROOT } }
+		}
+	}
+	option = {
+		name = reborn_waterways.4.b
+		trigger = { event_target:reborn_ww_closed = { tag = ROOT } }
+	}
+	option = {
+		name = reborn_waterways.4.c
+		trigger = { has_country_flag = reborn_cn_kiel_holder }
+	}
+}
+
+# news: the holder of The Strait of Hormuz has closed it to a country (event_target:reborn_ww_closed)
+news_event = {
+	id = reborn_waterways.5
+	title = reborn_waterways.5.t
+	desc = reborn_waterways.5.d
+	picture = GFX_news_event_ast_navy
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_waterways.5.a
+		trigger = {
+			NOT = { has_country_flag = reborn_cn_hormuz_holder }
+			NOT = { event_target:reborn_ww_closed = { tag = ROOT } }
+		}
+	}
+	option = {
+		name = reborn_waterways.5.b
+		trigger = { event_target:reborn_ww_closed = { tag = ROOT } }
+	}
+	option = {
+		name = reborn_waterways.5.c
+		trigger = { has_country_flag = reborn_cn_hormuz_holder }
+	}
+}

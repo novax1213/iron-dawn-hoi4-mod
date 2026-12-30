@@ -1,0 +1,35 @@
+on_actions = {
+	on_weekly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					country_exists = YUG
+					YUG = { is_subject_of = ROOT }
+				}
+				log = "IRON_DAWN_DBG ITA [GetDateText] YUG ilhak ediliyor"
+				annex_country = {
+					target = YUG
+					transfer_troops = yes
+				}
+			}
+		}
+	}
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = YUG
+					YUG = { is_subject_of = ROOT }
+				}
+				if = {
+					limit = { is_ai = yes }
+					log = "IRON_DAWN_DBG ITA [GetDateText] YUG kukla, ITA AI"
+				}
+				else = {
+					log = "IRON_DAWN_DBG ITA [GetDateText] YUG kukla ama ITA oyuncu kontrolunde (is_ai = no), ilhak yapilmadi"
+				}
+			}
+		}
+	}
+}

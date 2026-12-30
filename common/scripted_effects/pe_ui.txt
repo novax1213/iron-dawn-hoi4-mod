@@ -1,0 +1,995 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+pe_ui_toggle = {
+	if = {
+		limit = { check_variable = { pe_ui_open = 1 } }
+		set_variable = { pe_ui_open = 0 }
+	}
+	else = {
+		pe_load_config = yes
+		set_variable = { pe_ui_open = 1 }
+		if = {
+			limit = { check_variable = { pe_ui_sort < 1 } }
+			set_variable = { pe_ui_sort = 1 }
+			set_variable = { pe_ui_metric = 0 }
+			set_variable = { pe_ui_year = 0 }
+			set_variable = { pe_ui_sel = THIS }
+		}
+		pe_ui_sort_list = yes
+		if = {
+			limit = { check_variable = { pe_ui_page = 1 } }
+			set_variable = { pe_ui_ask = 0 }
+			
+		}
+		else = {
+			pe_ui_chart = yes
+		}
+	}
+	pe_ui_touch = yes
+}
+pe_ui_touch = {
+	pe_ui_layout = yes
+	add_to_variable = { pe_ui_dirty = 1 }
+	if = {
+		limit = { check_variable = { pe_ui_dirty > 1000000 } }
+		set_variable = { pe_ui_dirty = 1 }
+	}
+}
+pe_ui_layout = {
+	set_variable = { pe_v_chart = 1 }
+	set_variable = { pe_v_line = 1 }
+	set_variable = { pe_v_year = 0 }
+	set_variable = { pe_v_det = 0 }
+	if = {
+		limit = {
+			check_variable = { pe_ui_page = 1 }
+			OR = {
+				check_variable = { pe_ui_ask > 0 }
+				check_variable = { pe_ui_wview < 1 }
+			}
+		}
+		set_variable = { pe_v_chart = 0 }
+		set_variable = { pe_v_line = 0 }
+		if = {
+			limit = { check_variable = { pe_ui_ask < 1 } }
+			set_variable = { pe_v_det = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			check_variable = { pe_ui_page < 1 }
+			check_variable = { pe_ui_year = 1 }
+		}
+		set_variable = { pe_v_line = 0 }
+		set_variable = { pe_v_year = 1 }
+	}
+}
+pe_ui_set_range = {
+	set_variable = { pe_ui_range = pe_t_new }
+	set_variable = { pe_ui_pan = 0 }
+	pe_ui_chart = yes
+	pe_ui_touch = yes
+}
+pe_ui_move = {
+	add_to_variable = { pe_ui_pan = pe_t_new }
+	if = {
+		limit = { check_variable = { pe_ui_pan < 0 } }
+		set_variable = { pe_ui_pan = 0 }
+	}
+	pe_ui_chart = yes
+	pe_ui_touch = yes
+}
+pe_ui_world = {
+	set_temp_variable = { pe_t_top = 1 }
+	every_country = {
+		if = {
+			limit = { check_variable = { pe_gdp > pe_t_top } }
+			set_temp_variable = { pe_t_top = pe_gdp }
+		}
+	}
+	every_country = {
+		limit = { check_variable = { pe_gdp > 0 } }
+		set_temp_variable = { pe_t_x = pe_gdp }
+		divide_temp_variable = { pe_t_x = pe_t_top }
+		multiply_temp_variable = { pe_t_x = global.pe_c_bar_w }
+		round_temp_variable = pe_t_x
+		clamp_temp_variable = { var = pe_t_x min = 1 max = global.pe_c_bar_w }
+		set_variable = { pe_bar = pe_t_x }
+		set_variable = { pe_gdp_yi = pe_gdp }
+		divide_variable = { pe_gdp_yi = 100 }
+		set_variable = { pe_gdp_bn = pe_gdp }
+		divide_variable = { pe_gdp_bn = 1000 }
+	}
+}
+pe_ui_sort_list = {
+	clear_array = pe_ui_list
+	clear_temp_array = pe_t_ids
+	clear_temp_array = pe_t_keys
+	clear_temp_array = pe_t_gdps
+	set_temp_variable = { pe_t_sort = pe_ui_sort }
+	set_temp_variable = { pe_t_mine = pe_gdp }
+	set_temp_variable = { pe_t_rank = 1 }
+	set_temp_variable = { pe_t_count = 0 }
+	every_country = {
+		limit = { check_variable = { pe_gdp > 0 } }
+		set_temp_variable = { pe_t_x = pe_gdp }
+		if = {
+			limit = { check_variable = { pe_t_sort = 2 } }
+			set_temp_variable = { pe_t_x = pe_gdp_pc }
+		}
+		if = {
+			limit = { check_variable = { pe_t_sort = 3 } }
+			set_temp_variable = { pe_t_x = pe_growth }
+			if = {
+				limit = { check_variable = { pe_growth_ok = 0 } }
+				set_temp_variable = { pe_t_x = -1000 }
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { check_variable = { pe_gdp < global.pe_c_min_gdp } }
+					tag = PREV
+				}
+			}
+			add_to_temp_array = { pe_t_ids = THIS }
+			add_to_temp_array = { pe_t_keys = pe_t_x }
+			add_to_temp_array = { pe_t_gdps = pe_gdp }
+		}
+		add_to_temp_variable = { pe_t_count = 1 }
+		if = {
+			limit = { check_variable = { pe_gdp > pe_t_mine } }
+			add_to_temp_variable = { pe_t_rank = 1 }
+		}
+	}
+	set_variable = { pe_ui_rank = pe_t_rank }
+	set_variable = { pe_ui_count = pe_t_count }
+	set_temp_variable = { pe_t_over = pe_t_ids^num }
+	subtract_from_temp_variable = { pe_t_over = global.pe_c_max_rows }
+	if = {
+		limit = {
+			check_variable = { global.pe_c_max_rows > 0 }
+			check_variable = { pe_t_over > 0 }
+		}
+		for_loop_effect = {
+			end = pe_t_over
+			value = pe_t_n
+			find_lowest_in_array = {
+				array = pe_t_gdps
+				value = pe_t_best
+				index = pe_t_idx
+			}
+			set_temp_variable = { pe_t_gdps^pe_t_idx = 1000000000 }
+			if = {
+				limit = { NOT = { check_variable = { pe_t_ids^pe_t_idx = THIS } } }
+				set_temp_variable = { pe_t_keys^pe_t_idx = -2000 }
+			}
+		}
+	}
+	for_loop_effect = {
+		end = pe_t_ids^num
+		value = pe_t_n
+		find_highest_in_array = {
+			array = pe_t_keys
+			value = pe_t_best
+			index = pe_t_idx
+		}
+		if = {
+			limit = { check_variable = { pe_t_best > -1999 } }
+			add_to_array = { pe_ui_list = pe_t_ids^pe_t_idx }
+			set_temp_variable = { pe_t_keys^pe_t_idx = -2000 }
+		}
+	}
+}
+pe_ui_chart = {
+	if = {
+		limit = { check_variable = { global.pe_c_segs < 1 } }
+		pe_load_config = yes
+	}
+	if = {
+		limit = { check_variable = { pe_ui_range < 1 } }
+		set_variable = { pe_ui_range = 12 }
+		set_variable = { pe_ui_pan = 0 }
+	}
+	if = {
+		limit = { check_variable = { pe_ui_page = 1 } }
+		if = {
+			limit = { check_variable = { pe_ui_wview = 1 } }
+			set_variable = { pe_ch_who = pe_ui_wsel }
+			set_variable = { pe_ch_kind = pe_ui_wmetric }
+			add_to_variable = { pe_ch_kind = 2 }
+			pe_ui_chart_line = yes
+		}
+	}
+	else = {
+		pe_ui_chart_gdp = yes
+	}
+}
+pe_ui_chart_gdp = {
+	if = {
+		limit = {
+			var:pe_ui_sel = {
+				OR = {
+					check_variable = { pe_last_rec < global.pe_last_ym }
+					AND = {
+						check_variable = { pe_rec_day > 0 }
+						check_variable = { pe_rec_day < global.pe_last_day }
+					}
+				}
+			}
+		}
+		set_variable = { pe_ui_sel = THIS }
+	}
+	set_variable = { pe_ch_who = pe_ui_sel }
+	set_variable = { pe_ch_kind = pe_ui_metric }
+	if = {
+		limit = {
+			check_variable = { pe_ui_year = 1 }
+			var:pe_ui_sel = { check_variable = { pe_mg^num > 0 } }
+		}
+		pe_ui_chart_year = yes
+	}
+	else = {
+		clear_array = pe_k_o
+		pe_ui_chart_line = yes
+	}
+}
+pe_ui_unit = {
+	set_temp_variable = { pe_t_uz = 1 }
+	set_temp_variable = { pe_t_ue = 1 }
+	set_variable = { pe_ch_big = 0 }
+	if = {
+		limit = { check_variable = { pe_ch_kind = 0 } }
+		set_temp_variable = { pe_t_uz = 100 }
+		set_temp_variable = { pe_t_ue = 1000 }
+	}
+	if = {
+		limit = {
+			check_variable = { pe_ch_kind > 1 }
+			NOT = { check_variable = { pe_t_hi < 10000 } }
+		}
+		set_temp_variable = { pe_t_uz = 10000 }
+		set_temp_variable = { pe_t_ue = 1000 }
+		set_variable = { pe_ch_big = 1 }
+	}
+}
+pe_ui_axis = {
+	pe_ui_unit = yes
+	set_temp_variable = { pe_t_s = pe_t_hi }
+	multiply_temp_variable = { pe_t_s = global.pe_c_min_span }
+	subtract_from_temp_variable = { pe_t_s = pe_t_hi }
+	add_to_temp_variable = { pe_t_s = pe_t_lo }
+	if = {
+		limit = { check_variable = { pe_t_s > 0 } }
+		divide_temp_variable = { pe_t_s = 2 }
+		add_to_temp_variable = { pe_t_hi = pe_t_s }
+		subtract_from_temp_variable = { pe_t_lo = pe_t_s }
+	}
+	set_temp_variable = { pe_t_x = pe_t_hi }
+	subtract_from_temp_variable = { pe_t_x = pe_t_lo }
+	divide_temp_variable = { pe_t_x = 5 }
+	set_temp_variable = { pe_t_step = 0 }
+	for_each_loop = {
+		array = global.pe_c_steps
+		value = pe_t_s
+		index = pe_t_si
+		if = {
+			limit = {
+				check_variable = { pe_t_step = 0 }
+				NOT = { check_variable = { pe_t_s < pe_t_x } }
+			}
+			set_temp_variable = { pe_t_step = pe_t_s }
+		}
+	}
+	if = {
+		limit = { check_variable = { pe_t_step = 0 } }
+		set_temp_variable = { pe_t_step = pe_t_x }
+	}
+	set_temp_variable = { pe_t_x = pe_t_lo }
+	modulo_temp_variable = { var = pe_t_x value = pe_t_step }
+	subtract_from_temp_variable = { pe_t_lo = pe_t_x }
+	divide_temp_variable = { pe_t_lo = pe_t_step }
+	round_temp_variable = pe_t_lo
+	multiply_temp_variable = { pe_t_lo = pe_t_step }
+	set_temp_variable = { pe_t_x = pe_t_hi }
+	subtract_from_temp_variable = { pe_t_x = pe_t_lo }
+	divide_temp_variable = { pe_t_x = pe_t_step }
+	add_to_temp_variable = { pe_t_x = 0.499 }
+	round_temp_variable = pe_t_x
+	clamp_temp_variable = { var = pe_t_x min = 1 max = 7 }
+	set_variable = { pe_ax_n = pe_t_x }
+	set_temp_variable = { pe_t_px = pe_t_step }
+	multiply_temp_variable = { pe_t_px = pe_t_x }
+	divide_temp_variable = { pe_t_px = global.pe_c_h }
+	clear_array = pe_ax_y
+	clear_array = pe_ax_v
+	clear_array = pe_ax_z
+	clear_array = pe_ax_e
+	clear_array = pe_ax_on
+	for_loop_effect = {
+		end = 8
+		value = pe_t_i
+		set_temp_variable = { pe_t_v = pe_t_step }
+		multiply_temp_variable = { pe_t_v = pe_t_i }
+		add_to_temp_variable = { pe_t_v = pe_t_lo }
+		add_to_array = { pe_ax_v = pe_t_v }
+		add_to_array = { pe_ax_on = 1 }
+		pe_ui_pixel = yes
+		add_to_array = { pe_ax_y = pe_t_y }
+		set_temp_variable = { pe_t_x = pe_t_v }
+		divide_temp_variable = { pe_t_x = pe_t_uz }
+		add_to_array = { pe_ax_z = pe_t_x }
+		divide_temp_variable = { pe_t_v = pe_t_ue }
+		add_to_array = { pe_ax_e = pe_t_v }
+	}
+	set_temp_variable = { pe_t_x = pe_t_step }
+	divide_temp_variable = { pe_t_x = pe_t_uz }
+	pe_ui_digits_step = yes
+	set_variable = { pe_ax_dz = pe_t_dec }
+	set_temp_variable = { pe_t_x = pe_t_step }
+	divide_temp_variable = { pe_t_x = pe_t_ue }
+	pe_ui_digits_step = yes
+	set_variable = { pe_ax_de = pe_t_dec }
+}
+pe_ui_digits_step = {
+	set_temp_variable = { pe_t_dec = 2 }
+	if = {
+		limit = { check_variable = { pe_t_x > 0.099 } }
+		set_temp_variable = { pe_t_dec = 1 }
+	}
+	if = {
+		limit = { check_variable = { pe_t_x > 0.999 } }
+		set_temp_variable = { pe_t_dec = 0 }
+	}
+}
+pe_ui_digits = {
+	set_temp_variable = { pe_t_dec = 2 }
+	if = {
+		limit = { check_variable = { pe_t_x > 99.99 } }
+		set_temp_variable = { pe_t_dec = 1 }
+	}
+	if = {
+		limit = {
+			check_variable = { pe_ch_big = 1 }
+			check_variable = { pe_t_x > 9.99 }
+		}
+		set_temp_variable = { pe_t_dec = 1 }
+	}
+	if = {
+		limit = { check_variable = { pe_t_x > 9999.9 } }
+		set_temp_variable = { pe_t_dec = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { pe_ch_big = 1 }
+			check_variable = { pe_t_x > 999.9 }
+		}
+		set_temp_variable = { pe_t_dec = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { pe_ch_kind > 0 }
+			check_variable = { pe_ch_big = 0 }
+		}
+		set_temp_variable = { pe_t_dec = 0 }
+	}
+}
+pe_ui_pixel = {
+	set_temp_variable = { pe_t_y = pe_t_lo }
+	subtract_from_temp_variable = { pe_t_y = pe_t_v }
+	divide_temp_variable = { pe_t_y = pe_t_px }
+	add_to_temp_variable = { pe_t_y = global.pe_c_h }
+	round_temp_variable = pe_t_y
+}
+pe_ui_slot_date = {
+	set_temp_variable = { pe_t_part = pe_t_q }
+	modulo_temp_variable = { var = pe_t_part value = global.pe_c_parts }
+	set_temp_variable = { pe_t_ym = pe_t_q }
+	subtract_from_temp_variable = { pe_t_ym = pe_t_part }
+	divide_temp_variable = { pe_t_ym = global.pe_c_parts }
+	round_temp_variable = pe_t_ym
+	set_temp_variable = { pe_t_mon = pe_t_ym }
+	modulo_temp_variable = { var = pe_t_mon value = 12 }
+	set_temp_variable = { pe_t_yr = pe_t_ym }
+	subtract_from_temp_variable = { pe_t_yr = pe_t_mon }
+	divide_temp_variable = { pe_t_yr = 12 }
+	round_temp_variable = pe_t_yr
+}
+pe_ui_chart_line = {
+	clear_array = pe_ln_y
+	clear_array = pe_ln_f
+	clear_array = pe_ln_v
+	clear_array = pe_ln_d
+	clear_array = pe_ln_z
+	clear_array = pe_ln_e
+	clear_array = pe_ln_dz
+	clear_array = pe_ln_de
+	clear_array = pe_ln_first
+	clear_array = pe_ln_year
+	clear_array = pe_ln_mon
+	clear_array = pe_ln_dom
+	clear_array = pe_xl_x
+	clear_array = pe_xl_lx
+	clear_array = pe_xl_k
+	clear_array = pe_xl_year
+	clear_array = pe_xl_mon
+	clear_array = pe_xl_dom
+	pe_ui_window = yes
+	set_variable = { pe_ch_n = pe_t_n }
+	if = {
+		limit = { check_variable = { pe_t_n < 0 } }
+		set_variable = { pe_ax_n = -1 }
+		set_variable = { pe_ch_left = 0 }
+		set_variable = { pe_ch_right = 0 }
+	}
+	else = {
+		pe_ui_points = yes
+		pe_ui_summary = yes
+		if = {
+			limit = { check_variable = { pe_t_n > 0 } }
+			pe_ui_segments = yes
+		}
+	}
+}
+pe_ui_window = {
+	set_temp_variable = { pe_t_kind = pe_ch_kind }
+	var:pe_ch_who = {
+		if = {
+			limit = { check_variable = { pe_t_kind < 2 } }
+			set_temp_variable = { pe_t_h5 = pe_dg^num }
+			set_temp_variable = { pe_t_hm = pe_mg^num }
+		}
+		else = {
+			set_temp_variable = { pe_t_h5 = pe_dc^num }
+			set_temp_variable = { pe_t_hm = pe_mc^num }
+		}
+	}
+	subtract_from_temp_variable = { pe_t_h5 = 1 }
+	subtract_from_temp_variable = { pe_t_hm = 1 }
+	set_temp_variable = { pe_t_len = pe_ui_range }
+	multiply_temp_variable = { pe_t_len = global.pe_c_parts }
+	set_temp_variable = { pe_t_off = pe_ui_pan }
+	multiply_temp_variable = { pe_t_off = pe_t_len }
+	divide_temp_variable = { pe_t_off = 2 }
+	round_temp_variable = pe_t_off
+	set_temp_variable = { pe_t_five = 0 }
+	if = {
+		limit = { check_variable = { pe_t_h5 > -1 } }
+		set_temp_variable = { pe_t_x = pe_t_off }
+		add_to_temp_variable = { pe_t_x = pe_t_len }
+		if = {
+			limit = { NOT = { check_variable = { pe_t_h5 < pe_t_x } } }
+			set_temp_variable = { pe_t_five = 1 }
+		}
+		set_temp_variable = { pe_t_x = pe_t_hm }
+		multiply_temp_variable = { pe_t_x = global.pe_c_parts }
+		subtract_from_temp_variable = { pe_t_x = 5 }
+		if = {
+			limit = { NOT = { check_variable = { pe_t_h5 < pe_t_x } } }
+			set_temp_variable = { pe_t_five = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { pe_t_five = 1 } }
+		set_temp_variable = { pe_t_n = pe_t_len }
+		set_temp_variable = { pe_t_have = pe_t_h5 }
+		set_temp_variable = { pe_t_st = 1 }
+		set_temp_variable = { pe_t_end = global.pe_slot }
+	}
+	else = {
+		set_temp_variable = { pe_t_n = pe_ui_range }
+		set_temp_variable = { pe_t_have = pe_t_hm }
+		set_temp_variable = { pe_t_st = global.pe_c_parts }
+		set_temp_variable = { pe_t_end = global.pe_last_ym }
+		multiply_temp_variable = { pe_t_end = global.pe_c_parts }
+		divide_temp_variable = { pe_t_off = global.pe_c_parts }
+		round_temp_variable = pe_t_off
+	}
+	if = {
+		limit = { check_variable = { pe_t_n > pe_t_have } }
+		set_temp_variable = { pe_t_n = pe_t_have }
+	}
+	set_temp_variable = { pe_t_first = pe_t_have }
+	subtract_from_temp_variable = { pe_t_first = pe_t_n }
+	if = {
+		limit = { check_variable = { pe_t_off > pe_t_first } }
+		set_temp_variable = { pe_t_off = pe_t_first }
+	}
+	subtract_from_temp_variable = { pe_t_first = pe_t_off }
+	set_temp_variable = { pe_t_x = pe_t_off }
+	multiply_temp_variable = { pe_t_x = pe_t_st }
+	subtract_from_temp_variable = { pe_t_end = pe_t_x }
+}
+pe_ui_points = {
+	clear_temp_array = pe_t_src
+	set_temp_variable = { pe_t_stop = pe_t_n }
+	add_to_temp_variable = { pe_t_stop = 1 }
+	set_temp_variable = { pe_t_i = pe_t_first }
+	subtract_from_temp_variable = { pe_t_i = 1 }
+	var:pe_ch_who = {
+		for_loop_effect = {
+			end = pe_t_stop
+			value = pe_t_j
+			add_to_temp_variable = { pe_t_i = 1 }
+			if = {
+				limit = { check_variable = { pe_t_five = 1 } }
+				if = {
+					limit = { check_variable = { pe_t_kind = 0 } }
+					add_to_temp_array = { pe_t_src = pe_dg^pe_t_i }
+				}
+				else_if = {
+					limit = { check_variable = { pe_t_kind = 1 } }
+					add_to_temp_array = { pe_t_src = pe_dp^pe_t_i }
+				}
+				else_if = {
+					limit = { check_variable = { pe_t_kind = 2 } }
+					add_to_temp_array = { pe_t_src = pe_dc^pe_t_i }
+				}
+				else = {
+					add_to_temp_array = { pe_t_src = pe_dm^pe_t_i }
+				}
+			}
+			else = {
+				if = {
+					limit = { check_variable = { pe_t_kind = 0 } }
+					add_to_temp_array = { pe_t_src = pe_mg^pe_t_i }
+				}
+				else_if = {
+					limit = { check_variable = { pe_t_kind = 1 } }
+					add_to_temp_array = { pe_t_src = pe_mp^pe_t_i }
+				}
+				else_if = {
+					limit = { check_variable = { pe_t_kind = 2 } }
+					add_to_temp_array = { pe_t_src = pe_mc^pe_t_i }
+				}
+				else = {
+					add_to_temp_array = { pe_t_src = pe_mm^pe_t_i }
+				}
+			}
+		}
+		set_temp_variable = { pe_t_v = pe_gdp }
+		if = {
+			limit = { check_variable = { pe_t_kind = 1 } }
+			set_temp_variable = { pe_t_v = pe_gdp_pc }
+		}
+		if = {
+			limit = { check_variable = { pe_t_kind = 2 } }
+			set_temp_variable = { pe_t_v = pe_dead_civ }
+		}
+		if = {
+			limit = { check_variable = { pe_t_kind = 3 } }
+			set_temp_variable = { pe_t_v = pe_dead_mil }
+		}
+	}
+	if = {
+		limit = {
+			check_variable = { pe_t_off = 0 }
+			OR = {
+				check_variable = { pe_t_v > 0 }
+				check_variable = { pe_t_kind > 1 }
+			}
+		}
+		set_temp_variable = { pe_t_src^pe_t_n = pe_t_v }
+	}
+	find_highest_in_array = {
+		array = pe_t_src
+		value = pe_t_hi
+		index = pe_t_i
+	}
+	find_lowest_in_array = {
+		array = pe_t_src
+		value = pe_t_lo
+		index = pe_t_i
+	}
+	set_temp_variable = { pe_t_top = pe_t_hi }
+	set_temp_variable = { pe_t_bot = pe_t_lo }
+	pe_ui_axis = yes
+	set_temp_variable = { pe_t_span = pe_t_n }
+	multiply_temp_variable = { pe_t_span = pe_t_st }
+	set_temp_variable = { pe_t_day = 0 }
+	set_temp_variable = { pe_t_every = 1 }
+	if = {
+		limit = { check_variable = { pe_t_span < 13 } }
+		set_temp_variable = { pe_t_day = 1 }
+		if = {
+			limit = { check_variable = { pe_t_span > 6 } }
+			set_temp_variable = { pe_t_every = 2 }
+		}
+	}
+	else = {
+		divide_temp_variable = { pe_t_span = global.pe_c_parts }
+		if = {
+			limit = { check_variable = { pe_t_span > 7 } }
+			set_temp_variable = { pe_t_every = 2 }
+		}
+		if = {
+			limit = { check_variable = { pe_t_span > 14 } }
+			set_temp_variable = { pe_t_every = 3 }
+		}
+		if = {
+			limit = { check_variable = { pe_t_span > 21 } }
+			set_temp_variable = { pe_t_every = 6 }
+		}
+		if = {
+			limit = { check_variable = { pe_t_span > 42 } }
+			set_temp_variable = { pe_t_every = 12 }
+		}
+		if = {
+			limit = { check_variable = { pe_t_span > 84 } }
+			set_temp_variable = { pe_t_every = 24 }
+		}
+	}
+	clear_temp_array = pe_t_py
+	clear_temp_array = pe_t_pb
+	clear_temp_array = pe_t_pyr
+	clear_temp_array = pe_t_pmon
+	clear_temp_array = pe_t_pdom
+	for_each_loop = {
+		array = pe_t_src
+		value = pe_t_v
+		index = pe_t_i
+		pe_ui_pixel = yes
+		clamp_temp_variable = { var = pe_t_y min = 0 max = global.pe_c_h }
+		add_to_temp_array = { pe_t_py = pe_t_y }
+		set_temp_variable = { pe_t_x = 0 }
+		if = {
+			limit = { check_variable = { pe_t_n > 0 } }
+			set_temp_variable = { pe_t_x = pe_t_i }
+			multiply_temp_variable = { pe_t_x = global.pe_c_segs }
+			divide_temp_variable = { pe_t_x = pe_t_n }
+			round_temp_variable = pe_t_x
+		}
+		add_to_temp_array = { pe_t_pb = pe_t_x }
+		set_temp_variable = { pe_t_q = pe_t_i }
+		subtract_from_temp_variable = { pe_t_q = pe_t_n }
+		multiply_temp_variable = { pe_t_q = pe_t_st }
+		add_to_temp_variable = { pe_t_q = pe_t_end }
+		pe_ui_slot_date = yes
+		set_temp_variable = { pe_t_dom = pe_t_part }
+		multiply_temp_variable = { pe_t_dom = 5 }
+		add_to_temp_variable = { pe_t_dom = 1 }
+		set_temp_variable = { pe_t_tick = -1 }
+		if = {
+			limit = { check_variable = { pe_t_day = 1 } }
+			set_temp_variable = { pe_t_s = pe_t_part }
+			modulo_temp_variable = { var = pe_t_s value = pe_t_every }
+			if = {
+				limit = { check_variable = { pe_t_s < 1 } }
+				set_temp_variable = { pe_t_tick = 2 }
+			}
+		}
+		else_if = {
+			limit = { check_variable = { pe_t_part < 1 } }
+			set_temp_variable = { pe_t_s = pe_t_ym }
+			modulo_temp_variable = { var = pe_t_s value = pe_t_every }
+			if = {
+				limit = { check_variable = { pe_t_s < 1 } }
+				set_temp_variable = { pe_t_tick = 1 }
+				if = {
+					limit = { check_variable = { pe_t_mon < 1 } }
+					set_temp_variable = { pe_t_tick = 0 }
+				}
+			}
+		}
+		add_to_temp_variable = { pe_t_mon = 1 }
+		if = {
+			limit = {
+				check_variable = { pe_t_tick > -1 }
+				check_variable = { pe_t_n > 0 }
+			}
+			multiply_temp_variable = { pe_t_x = global.pe_c_seg_w }
+			add_to_array = { pe_xl_x = pe_t_x }
+			if = {
+				limit = { check_variable = { pe_t_x < 24 } }
+				set_temp_variable = { pe_t_x = 24 }
+			}
+			add_to_array = { pe_xl_lx = pe_t_x }
+			add_to_array = { pe_xl_k = pe_t_tick }
+			add_to_array = { pe_xl_year = pe_t_yr }
+			add_to_array = { pe_xl_mon = pe_t_mon }
+			add_to_array = { pe_xl_dom = pe_t_dom }
+		}
+		if = {
+			limit = {
+				check_variable = { pe_t_i = pe_t_n }
+				check_variable = { pe_t_off = 0 }
+				check_variable = { global.pe_last_dom > 0 }
+			}
+			set_temp_variable = { pe_t_dom = global.pe_last_dom }
+		}
+		add_to_temp_array = { pe_t_pyr = pe_t_yr }
+		add_to_temp_array = { pe_t_pmon = pe_t_mon }
+		add_to_temp_array = { pe_t_pdom = pe_t_dom }
+	}
+}
+pe_ui_summary = {
+	set_temp_variable = { pe_t_v = pe_t_src^pe_t_n }
+	set_temp_variable = { pe_t_d = pe_t_v }
+	subtract_from_temp_variable = { pe_t_d = pe_t_src^0 }
+	set_variable = { pe_ch_d = pe_t_d }
+	set_variable = { pe_ch_p = 0 }
+	if = {
+		limit = { check_variable = { pe_t_src^0 > 0 } }
+		set_variable = { pe_ch_p = pe_t_d }
+		divide_variable = { pe_ch_p = pe_t_src^0 }
+	}
+	set_variable = { pe_ch_vz = pe_t_v }
+	divide_variable = { pe_ch_vz = pe_t_uz }
+	set_variable = { pe_ch_ve = pe_t_v }
+	divide_variable = { pe_ch_ve = pe_t_ue }
+	set_variable = { pe_ch_dz = pe_t_d }
+	divide_variable = { pe_ch_dz = pe_t_uz }
+	set_variable = { pe_ch_de = pe_t_d }
+	divide_variable = { pe_ch_de = pe_t_ue }
+	set_variable = { pe_ch_hz = pe_t_top }
+	divide_variable = { pe_ch_hz = pe_t_uz }
+	set_variable = { pe_ch_he = pe_t_top }
+	divide_variable = { pe_ch_he = pe_t_ue }
+	set_variable = { pe_ch_lz = pe_t_bot }
+	divide_variable = { pe_ch_lz = pe_t_uz }
+	set_variable = { pe_ch_le = pe_t_bot }
+	divide_variable = { pe_ch_le = pe_t_ue }
+	set_temp_variable = { pe_t_x = pe_ch_hz }
+	pe_ui_digits = yes
+	set_variable = { pe_ch_nz = pe_t_dec }
+	set_temp_variable = { pe_t_x = pe_ch_he }
+	pe_ui_digits = yes
+	set_variable = { pe_ch_ne = pe_t_dec }
+	set_variable = { pe_ch_y0 = pe_t_pyr^0 }
+	set_variable = { pe_ch_m0 = pe_t_pmon^0 }
+	set_variable = { pe_ch_d0 = pe_t_pdom^0 }
+	set_variable = { pe_ch_y1 = pe_t_pyr^pe_t_n }
+	set_variable = { pe_ch_m1 = pe_t_pmon^pe_t_n }
+	set_variable = { pe_ch_d1 = pe_t_pdom^pe_t_n }
+	set_variable = { pe_ch_ly = pe_t_py^pe_t_n }
+	set_variable = { pe_ch_dy = pe_ch_ly }
+	add_to_variable = { pe_ch_dy = 4 }
+	set_variable = { pe_ch_doty = pe_ch_ly }
+	subtract_from_variable = { pe_ch_doty = 1 }
+	if = {
+		limit = { check_variable = { pe_t_n > 0 } }
+		for_each_loop = {
+			array = pe_ax_y
+			value = pe_t_y
+			index = pe_t_i
+			set_temp_variable = { pe_t_x = pe_t_y }
+			subtract_from_temp_variable = { pe_t_x = pe_ch_ly }
+			if = {
+				limit = {
+					check_variable = { pe_t_x > -17 }
+					check_variable = { pe_t_x < 17 }
+				}
+				set_variable = { pe_ax_on^pe_t_i = 0 }
+			}
+		}
+	}
+	set_variable = { pe_ch_left = 0 }
+	set_temp_variable = { pe_t_x = pe_t_hm }
+	multiply_temp_variable = { pe_t_x = global.pe_c_parts }
+	subtract_from_temp_variable = { pe_t_x = 5 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { pe_t_first > 0 }
+				AND = {
+					check_variable = { pe_t_five = 1 }
+					check_variable = { pe_t_h5 < pe_t_x }
+				}
+			}
+		}
+		set_variable = { pe_ch_left = 1 }
+	}
+	set_variable = { pe_ch_right = 0 }
+	if = {
+		limit = { check_variable = { pe_ui_pan > 0 } }
+		set_variable = { pe_ch_right = 1 }
+	}
+	set_variable = { pe_ch_st = pe_t_st }
+}
+pe_ui_segments = {
+	set_temp_variable = { pe_t_i = 0 }
+	set_temp_variable = { pe_t_k = 1 }
+	set_temp_variable = { pe_t_old = pe_t_py^0 }
+	for_loop_effect = {
+		end = global.pe_c_segs
+		value = pe_t_j
+		if = {
+			limit = { NOT = { check_variable = { pe_t_j < pe_t_pb^pe_t_k } } }
+			add_to_temp_variable = { pe_t_i = 1 }
+			add_to_temp_variable = { pe_t_k = 1 }
+		}
+		set_temp_variable = { pe_t_w = pe_t_pb^pe_t_k }
+		subtract_from_temp_variable = { pe_t_w = pe_t_pb^pe_t_i }
+		set_temp_variable = { pe_t_s = pe_t_j }
+		subtract_from_temp_variable = { pe_t_s = pe_t_pb^pe_t_i }
+		add_to_temp_variable = { pe_t_s = 1 }
+		set_temp_variable = { pe_t_y = pe_t_py^pe_t_k }
+		subtract_from_temp_variable = { pe_t_y = pe_t_py^pe_t_i }
+		multiply_temp_variable = { pe_t_y = pe_t_s }
+		divide_temp_variable = { pe_t_y = pe_t_w }
+		add_to_temp_variable = { pe_t_y = pe_t_py^pe_t_i }
+		round_temp_variable = pe_t_y
+		set_temp_variable = { pe_t_x = pe_t_old }
+		subtract_from_temp_variable = { pe_t_x = pe_t_y }
+		set_temp_variable = { pe_t_q = pe_t_y }
+		if = {
+			limit = { check_variable = { pe_t_x < 0 } }
+			set_temp_variable = { pe_t_q = pe_t_old }
+		}
+		add_to_temp_variable = { pe_t_x = global.pe_c_h }
+		add_to_temp_variable = { pe_t_x = 1 }
+		add_to_array = { pe_ln_y = pe_t_q }
+		add_to_array = { pe_ln_f = pe_t_x }
+		set_temp_variable = { pe_t_old = pe_t_y }
+		set_temp_variable = { pe_t_near = pe_t_i }
+		multiply_temp_variable = { pe_t_s = 2 }
+		subtract_from_temp_variable = { pe_t_s = 1 }
+		if = {
+			limit = { check_variable = { pe_t_s > pe_t_w } }
+			set_temp_variable = { pe_t_near = pe_t_k }
+		}
+		set_temp_variable = { pe_t_v = pe_t_src^pe_t_near }
+		set_temp_variable = { pe_t_d = 0 }
+		if = {
+			limit = { check_variable = { pe_t_near > 0 } }
+			set_temp_variable = { pe_t_d = pe_t_v }
+			set_temp_variable = { pe_t_x = pe_t_near }
+			subtract_from_temp_variable = { pe_t_x = 1 }
+			subtract_from_temp_variable = { pe_t_d = pe_t_src^pe_t_x }
+			add_to_array = { pe_ln_first = 0 }
+		}
+		else = {
+			add_to_array = { pe_ln_first = 1 }
+		}
+		add_to_array = { pe_ln_v = pe_t_v }
+		add_to_array = { pe_ln_d = pe_t_d }
+		set_temp_variable = { pe_t_x = pe_t_v }
+		divide_temp_variable = { pe_t_x = pe_t_uz }
+		add_to_array = { pe_ln_z = pe_t_x }
+		divide_temp_variable = { pe_t_v = pe_t_ue }
+		add_to_array = { pe_ln_e = pe_t_v }
+		set_temp_variable = { pe_t_x = pe_t_d }
+		divide_temp_variable = { pe_t_x = pe_t_uz }
+		add_to_array = { pe_ln_dz = pe_t_x }
+		divide_temp_variable = { pe_t_d = pe_t_ue }
+		add_to_array = { pe_ln_de = pe_t_d }
+		add_to_array = { pe_ln_year = pe_t_pyr^pe_t_near }
+		add_to_array = { pe_ln_mon = pe_t_pmon^pe_t_near }
+		add_to_array = { pe_ln_dom = pe_t_pdom^pe_t_near }
+	}
+}
+pe_ui_chart_year = {
+	set_temp_variable = { pe_t_metric = pe_ui_metric }
+	clear_temp_array = pe_t_o
+	clear_temp_array = pe_t_h
+	clear_temp_array = pe_t_l
+	clear_temp_array = pe_t_c
+	clear_temp_array = pe_t_years
+	var:pe_ui_sel = {
+		set_temp_variable = { pe_t_first = pe_yy^num }
+		subtract_from_temp_variable = { pe_t_first = global.pe_c_candles }
+		for_each_loop = {
+			array = pe_yy
+			value = pe_t_v
+			index = pe_t_i
+			if = {
+				limit = {
+					NOT = { check_variable = { pe_t_i < pe_t_first } }
+					check_variable = { pe_t_metric = 1 }
+				}
+				add_to_temp_array = { pe_t_o = pe_ypo^pe_t_i }
+				add_to_temp_array = { pe_t_h = pe_yph^pe_t_i }
+				add_to_temp_array = { pe_t_l = pe_ypl^pe_t_i }
+				add_to_temp_array = { pe_t_c = pe_ypc^pe_t_i }
+			}
+			if = {
+				limit = {
+					NOT = { check_variable = { pe_t_i < pe_t_first } }
+					check_variable = { pe_t_metric = 0 }
+				}
+				add_to_temp_array = { pe_t_o = pe_ygo^pe_t_i }
+				add_to_temp_array = { pe_t_h = pe_ygh^pe_t_i }
+				add_to_temp_array = { pe_t_l = pe_ygl^pe_t_i }
+				add_to_temp_array = { pe_t_c = pe_ygc^pe_t_i }
+			}
+			if = {
+				limit = { NOT = { check_variable = { pe_t_i < pe_t_first } } }
+				add_to_temp_array = { pe_t_years = pe_t_v }
+			}
+		}
+	}
+	find_highest_in_array = {
+		array = pe_t_h
+		value = pe_t_hi
+		index = pe_t_i
+	}
+	find_lowest_in_array = {
+		array = pe_t_l
+		value = pe_t_lo
+		index = pe_t_i
+	}
+	pe_ui_axis = yes
+	clear_array = pe_k_year
+	clear_array = pe_k_o
+	clear_array = pe_k_oyi
+	clear_array = pe_k_obn
+	clear_array = pe_k_h
+	clear_array = pe_k_hyi
+	clear_array = pe_k_hbn
+	clear_array = pe_k_l
+	clear_array = pe_k_lyi
+	clear_array = pe_k_lbn
+	clear_array = pe_k_c
+	clear_array = pe_k_cyi
+	clear_array = pe_k_cbn
+	clear_array = pe_k_wy
+	clear_array = pe_k_wf
+	clear_array = pe_k_by
+	clear_array = pe_k_bf
+	clear_array = pe_k_up
+	clear_array = pe_k_chg
+	for_each_loop = {
+		array = pe_t_o
+		value = pe_t_vo
+		index = pe_t_i
+		add_to_array = { pe_k_year = pe_t_years^pe_t_i }
+		add_to_array = { pe_k_o = pe_t_vo }
+		set_temp_variable = { pe_t_x = pe_t_vo }
+		divide_temp_variable = { pe_t_x = 100 }
+		add_to_array = { pe_k_oyi = pe_t_x }
+		divide_temp_variable = { pe_t_x = 10 }
+		add_to_array = { pe_k_obn = pe_t_x }
+		add_to_array = { pe_k_h = pe_t_h^pe_t_i }
+		set_temp_variable = { pe_t_x = pe_t_h^pe_t_i }
+		divide_temp_variable = { pe_t_x = 100 }
+		add_to_array = { pe_k_hyi = pe_t_x }
+		divide_temp_variable = { pe_t_x = 10 }
+		add_to_array = { pe_k_hbn = pe_t_x }
+		add_to_array = { pe_k_l = pe_t_l^pe_t_i }
+		set_temp_variable = { pe_t_x = pe_t_l^pe_t_i }
+		divide_temp_variable = { pe_t_x = 100 }
+		add_to_array = { pe_k_lyi = pe_t_x }
+		divide_temp_variable = { pe_t_x = 10 }
+		add_to_array = { pe_k_lbn = pe_t_x }
+		add_to_array = { pe_k_c = pe_t_c^pe_t_i }
+		set_temp_variable = { pe_t_x = pe_t_c^pe_t_i }
+		divide_temp_variable = { pe_t_x = 100 }
+		add_to_array = { pe_k_cyi = pe_t_x }
+		divide_temp_variable = { pe_t_x = 10 }
+		add_to_array = { pe_k_cbn = pe_t_x }
+		set_temp_variable = { pe_t_v = pe_t_h^pe_t_i }
+		pe_ui_pixel = yes
+		add_to_array = { pe_k_wy = pe_t_y }
+		set_temp_variable = { pe_t_x = pe_t_y }
+		set_temp_variable = { pe_t_v = pe_t_l^pe_t_i }
+		pe_ui_pixel = yes
+		subtract_from_temp_variable = { pe_t_y = pe_t_x }
+		clamp_temp_variable = { var = pe_t_y min = 1 max = global.pe_c_h }
+		add_to_array = { pe_k_wf = pe_t_y }
+		set_temp_variable = { pe_t_v = pe_t_vo }
+		pe_ui_pixel = yes
+		set_temp_variable = { pe_t_x = pe_t_y }
+		set_temp_variable = { pe_t_v = pe_t_c^pe_t_i }
+		pe_ui_pixel = yes
+		set_temp_variable = { pe_t_up = 1 }
+		if = {
+			limit = { check_variable = { pe_t_v < pe_t_vo } }
+			set_temp_variable = { pe_t_up = 0 }
+			set_temp_variable = { pe_t_s = pe_t_y }
+			set_temp_variable = { pe_t_y = pe_t_x }
+			set_temp_variable = { pe_t_x = pe_t_s }
+		}
+		add_to_array = { pe_k_up = pe_t_up }
+		add_to_array = { pe_k_by = pe_t_y }
+		subtract_from_temp_variable = { pe_t_x = pe_t_y }
+		clamp_temp_variable = { var = pe_t_x min = 1 max = global.pe_c_h }
+		add_to_array = { pe_k_bf = pe_t_x }
+		set_temp_variable = { pe_t_x = 0 }
+		if = {
+			limit = { check_variable = { pe_t_vo > 0 } }
+			set_temp_variable = { pe_t_x = pe_t_v }
+			divide_temp_variable = { pe_t_x = pe_t_vo }
+			subtract_from_temp_variable = { pe_t_x = 1 }
+		}
+		add_to_array = { pe_k_chg = pe_t_x }
+	}
+}

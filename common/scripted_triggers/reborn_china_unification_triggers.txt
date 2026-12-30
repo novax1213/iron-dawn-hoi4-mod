@@ -1,0 +1,12 @@
+# Iron Dawn: China Unification (scope: warlord, ROOT: China)
+# a communist warlord must first be brought to our ideology (unless we are communist ourselves)
+reborn_cu_needs_ideology = {
+	has_government = communism
+	ROOT = { NOT = { has_government = communism } }
+}
+reborn_cu_ideology_ok = {
+	custom_trigger_tooltip = {
+		tooltip = REBORN_CU_IDEO_REQ_TT
+		NOT = { reborn_cu_needs_ideology = yes }
+	}
+}

@@ -1,0 +1,64 @@
+# Iron Dawn: AI Republic of China goes straight for Dang Guo, One Nation, the MTAC and the New Woman.
+reborn_china_beeline_plan = {
+	name = "China beeline"
+	desc = "AI China rushes the unification and MTAC focuses"
+
+	allowed = {
+		original_tag = CHI
+		has_dlc = "No Compromise, No Surrender"
+	}
+	enable = {
+		date < 1943.1.1
+		NOT = {
+			AND = {
+				has_completed_focus = CHI_the_sky_cannot_have_two_suns
+			}
+		}
+	}
+	abort = {
+		OR = {
+			date > 1942.12.31
+			AND = {
+				has_completed_focus = CHI_the_sky_cannot_have_two_suns
+			}
+		}
+	}
+
+	ai_national_focuses = {
+		CHI_dang_guo
+		CHI_denounce_feudalism
+		CHI_decree_the_end_to_corruption
+		CHI_arrest_the_seven_gentlemen
+		CHI_draw_support_from_the_big_families
+		CHI_dg_infiltrate_the_examination_yuan
+		CHI_dg_extend_jurisdiction_to_the_provinces
+		CHI_one_nation_undivided
+		CHI_introduce_the_baojia_system
+		CHI_inspect_the_troops
+		CHI_id_demand_tibet
+		CHI_women_in_the_war_effort
+		CHI_from_many_to_one
+		CHI_towards_a_professional_army
+		CHI_the_sky_cannot_have_two_suns
+	}
+
+	focus_factors = {
+		CHI_end_military_primacy = 0
+		CHI_strengthening_our_resolve = 0
+		CHI_prepare_for_a_change_in_leadership = 0
+		CHI_expand_the_tongzi_jun = 0
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	traits = {
+	}
+
+	weight = {
+		factor = 100.0
+	}
+}

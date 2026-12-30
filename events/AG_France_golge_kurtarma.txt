@@ -1,0 +1,1135 @@
+﻿### ==========================================================
+
+add_namespace = qof
+add_namespace = french_border_conflict
+
+country_event = {
+	id = qof.1
+	title = qof.1.t
+	desc = qof.1.d
+	picture = GFX_mort
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # Henri VI is the new king
+		name = FRA_qof.1.1.a
+		kill_country_leader = yes
+		add_stability = -0.30
+		hidden_effect = { country_event = {id = qof.2 days = 2 } }
+
+	}
+}
+
+country_event = {
+	id = qof.2
+	title = qof.2.t
+	desc = qof.2.d
+	picture = GFX_garde_ligne
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # Henri VI is the new king
+		name = FRA_qof.2.1.a
+
+		create_country_leader = {
+			name = "Henri VI"
+			desc = "POLITICS_ÉDOUARD_DALADIER_DESC"
+			picture = GFX_portrait_fra_henry_count_of_paris
+			expire = "1965.1.1"
+			ideology = moderatism
+			traits = {
+				count_of_paris
+			}
+		}
+	}
+}
+
+country_event = {
+	id = qof.3
+	title = qof.3.t
+	desc = qof.3.d
+	picture = GFX_train
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.3.1.a
+		kill_country_leader = yes
+		create_country_leader = {
+			name = "Fallen gouvernement"
+			desc = "POLITICS_FALLEN_GOVERNMENT_DESC"
+			picture = "GFX_portrait_france_fallen.dds"
+			expire = "1965.1.1"
+			ideology = moderatism
+
+		}
+		add_ideas = FRA_fallen_france
+
+		remove_ideas = FRA_kings_tour_de_France
+	}
+}
+
+country_event = {
+	id = qof.4
+	title = qof.4.t
+	desc = qof.4.d
+	picture = GFX_crise
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.4.1.a
+		swap_ideas = {
+			remove_idea = FRA_fallen_france
+			add_idea = FRA_low_support
+		}
+
+	}
+	option = { # accident
+		name = FRA_qof.4.1.b
+		remove_ideas = FRA_fallen_france
+		set_politics = {
+			ruling_party = democratic
+			elections_allowed = yes
+			last_election = "1935.12.17"
+			election_frequency = 48
+		}
+		hidden_effect = {load_focus_tree = french_democratic_focus}
+		complete_national_focus = UFRA_popular_front_victory
+	}
+	option = { # accident
+		name = FRA_qof.4.1.c
+		remove_ideas = FRA_fallen_france
+		hidden_effect = {load_focus_tree = french_royalist_focus}
+		complete_national_focus = UFRA_the_legitimate_heir
+	}
+	option = { # accident
+		name = FRA_qof.4.1.d
+		remove_ideas = FRA_fallen_france
+		hidden_effect = {load_focus_tree = french_bonapartist_focus}
+		complete_national_focus = UFRA_failed_af_coup
+	}
+}
+
+country_event = {
+	id = qof.5
+	title = qof.5.t
+	desc = qof.5.d
+	picture = GFX_upper
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.5.1.a
+		add_stability = -0.10
+		add_popularity = {
+			ideology = fascism
+			popularity = 0.120
+		}
+		custom_effect_tooltip = 1_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.6
+	title = qof.6.t
+	desc = qof.6.d
+	picture = GFX_report_event_hitler_croatia_handshake
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.6.1.a
+		GER = {
+			#add_timed_idea = { idea = FRA_treaty_strasbourg days = 1100 }
+			diplomatic_relation = {
+				country = ROOT
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+		add_stability = -0.15
+		GER = { set_state_controller = 28 }
+		GER = { set_state_owner = 28 }
+		custom_effect_tooltip = 1_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.7
+	title = qof.7.t
+	desc = qof.7.d
+	picture = GFX_report_event_mussolini_hotel
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.7.1.a
+		ITA = {
+			#add_timed_idea = { idea = FRA_treaty_turin days = 1100 }
+			diplomatic_relation = {
+				country = ROOT
+				relation = non_aggression_pact
+				active = yes
+			}
+		}
+		ITA = { set_state_controller = 458 }
+		ITA = { set_state_controller = 665 }
+		ITA = { set_state_owner = 458 }
+		ITA = { set_state_owner = 665 }
+		add_stability = -0.05
+		custom_effect_tooltip = 1_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.8
+	title = qof.8.t
+	desc = qof.8.d
+	picture = GFX_report_event_ast_parliament_house
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.8.1.a
+		add_stability = -0.10
+		add_popularity = {
+			ideology = fascism
+			popularity = 0.10
+		}
+		add_popularity = {
+			ideology = communism
+			popularity = 0.10
+		}
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.10
+		}
+		custom_effect_tooltip = 1_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.9
+	title = qof.9.t
+	desc = qof.9.d
+	picture = GFX_foule
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.9.1.a
+		add_stability = 0.04
+		add_popularity = {
+			ideology = neutrality
+			popularity = 0.10
+		}
+		add_war_support = 0.05
+		custom_effect_tooltip = 2_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.10
+	title = qof.10.t
+	desc = qof.10.d
+	picture = GFX_report_event_saf_civil_war
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.10.1.a
+		division_template = {
+			name = "Garde nationale"
+			is_locked = yes
+			division_names_group = FRA_INF_01
+			priority = 1
+			template_counter = 0
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+			}
+		}
+		if = {
+			limit = {
+				has_war = no
+			}
+			start_civil_war = {
+				ruling_party = neutrality
+				ideology = democratic
+				size = 0.4
+				states = {
+					14 24 19 26 15 30 23 33
+				}
+				keep_political_leader = yes
+			}
+		}
+
+		16 = {
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = FRA
+			}
+
+		}
+		14 = {
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+			create_unit = {
+				division = "name = \"Garde nationale\" division_template = \"Garde nationale\" start_experience_factor = 0.5 start_equipment_factor = 1" owner = D04
+			}
+		}
+	}
+}
+
+country_event = {
+	id = qof.11
+	title = qof.11.t
+	desc = qof.11.d
+	picture = GFX_report_event_spr_civil_war_faction_defeated
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.11.1.a
+		delete_unit_template_and_units = {
+			division_template = "Garde nationale"
+			disband = yes #will refund equipment and manpower
+		}
+		add_timed_idea = { idea = FRA_recovery_civil_war days = 200 }
+	}
+}
+
+country_event = {
+	id = qof.12
+	title = qof.12.t
+	desc = qof.12.d
+	picture = GFX_report_event_generic_conference
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.12.1.a
+		diplomatic_relation = { country = BRA relation = guarantee active = no }
+		ENG = { add_opinion_modifier = { target = FRA modifier = medium_increase } }
+		GER = { add_opinion_modifier = { target = FRA modifier = medium_increase } }
+		ITA = { add_opinion_modifier = { target = FRA modifier = medium_increase } }
+		USA = { add_opinion_modifier = { target = FRA modifier = medium_increase } }
+	}
+}
+
+country_event = {
+	id = qof.13
+	title = qof.13.t
+	desc = qof.13.d
+	picture = GFX_report_event_gre_allied_diplomacy
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.13.1.a
+		random_country = {
+			limit = {
+				original_tag = BRA
+				has_government = neutrality
+			}
+			FRA = {
+				add_to_war = { targeted_alliance = PREV enemy = BRA hostility_reason = asked_to_join }
+				hidden_effect = {
+					diplomatic_relation = {
+						country = PREV
+						relation = military_access
+						active = yes
+					}
+				}
+			}
+		}
+		add_threat = 2
+	}
+	option = { # accident
+		name = FRA_qof.13.1.b
+		random_country = {
+			limit = {
+				original_tag = BRA
+				has_government = neutrality
+			}
+			FRA = {
+				add_to_war = { targeted_alliance = BRA enemy = PREV hostility_reason = asked_to_join }
+				hidden_effect = {
+					diplomatic_relation = {
+						country = BRA
+						relation = military_access
+						active = yes
+					}
+				}
+			}
+		}
+		add_threat = 15
+		activate_mission = FRA_escalation_of_tensions_between_France_and_LoN
+		custom_effect_tooltip = 3_FRA_tt
+	}
+}
+
+country_event = {
+	id = qof.14
+	title = qof.14.t
+	desc = qof.14.d
+	picture = GFX_arc_triomphe
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.14.1.a
+		add_stability = 0.10
+	}
+	option = { # accident
+		name = FRA_qof.14.1.b
+		set_cosmetic_tag = FRA_FBK
+		add_stability = -0.10
+	}
+}
+
+country_event = {
+	id = qof.15
+	title = qof.15.t
+	desc = qof.15.d
+	picture = GFX_report_event_german_parade_paris
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.15.1.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 50
+				has_war = yes
+			}
+		}
+		FRA = {
+			country_event = qof.151
+		}
+	}
+	option = { # accident
+		name = FRA_qof.15.1.b
+		ai_chance = { base = 25 }
+		FRA = {
+			country_event = qof.152
+		}
+	}
+}
+
+country_event = {
+	id = qof.151
+	title = qof.151.t
+	desc = qof.151.d
+	picture = GFX_report_event_generic_military_parade
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.151.1.a
+		add_war_support = 0.15
+		add_stability = 0.05
+		transfer_state = 28
+	}
+}
+
+country_event = {
+	id = qof.152
+	title = qof.152.t
+	desc = qof.152.d
+	picture = GFX_report_event_french_tanks
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.152.1.a
+		create_wargoal = { type = annex_everything target = GER }
+	}
+	option = { # accident
+		name = FRA_qof.152.1.b
+		add_stability = -0.10
+	}
+}
+
+country_event = {
+	id = qof.16
+	title = qof.16.t
+	desc = qof.16.d
+	picture = GFX_report_event_german_parade_paris
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.16.1.a
+		ai_chance = {
+			base = 80
+			modifier = {
+				factor = 85
+				has_war = yes
+			}
+		}
+		FRA = {
+			country_event = qof.161
+		}
+	}
+	option = { # accident
+		name = FRA_qof.16.1.b
+		ai_chance = { base = 20 }
+		FRA = { country_event = qof.162
+		}
+	}
+}
+
+country_event = {
+	id = qof.161
+	title = qof.161.t
+	desc = qof.161.d
+	picture = GFX_report_event_generic_military_parade
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.161.1.a
+		FRA = {
+			set_autonomy = {
+				target = BEL
+				autonomy_state = autonomy_collaboration_government
+			}
+		}
+		add_war_support = 0.05
+		add_stability = 0.05
+		annex_country = {
+			target = LUX
+			transfer_troops = yes
+		}
+		transfer_state = 34
+		#transfer_state = 808
+		6 = {
+			set_state_name = "Flandres Françaises"
+		}
+
+	}
+}
+
+country_event = {
+	id = qof.162
+	title = qof.162.t
+	desc = qof.162.d
+	picture = GFX_guerre
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.162.1.a
+		create_wargoal = { type = annex_everything target = BEL }
+		create_wargoal = { type = annex_everything target = LUX }
+		#808 = {
+			#    set_state_name = "Flandres Françaises"
+			#}
+	}
+	option = { # accident
+		name = FRA_qof.162.1.b
+		add_stability = -0.10
+	}
+}
+
+country_event = {
+	id = qof.17
+	title = qof.17.t
+	desc = qof.17.d
+	picture = GFX_report_event_german_parade_paris
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.17.1.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 75
+				has_war = yes
+			}
+		}
+		FRA = {
+			country_event = qof.171
+		}
+	}
+	option = { # accident
+		name = FRA_qof.17.1.b
+		ai_chance = { base = 25 }
+		FRA = { country_event = qof.172
+		}
+	}
+}
+
+country_event = {
+	id = qof.172
+	title = qof.172.t
+	desc = qof.172.d
+	picture = GFX_guerre
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.172.1.a
+		create_wargoal = { type = annex_everything target = ITA }
+	}
+	option = { # accident
+		name = FRA_qof.172.1.b
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = qof.171
+	title = qof.171.t
+	desc = qof.171.d
+	picture = GFX_report_event_mussolini_hotel
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.171.1.a
+		add_war_support = 0.05
+		add_stability = 0.05
+		transfer_state = 458
+		transfer_state = 665
+	}
+}
+
+country_event = {
+	id = qof.18
+	title = qof.18.t
+	desc = qof.18.d
+	picture = GFX_report_event_german_parade_paris
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.18.1.a
+		ai_chance = {
+			base = 25
+			modifier = {
+				factor = 50
+				has_war = yes
+			}
+		}
+		FRA = {
+			country_event = qof.181
+		}
+	}
+	option = { # accident
+		name = FRA_qof.18.1.b
+		ai_chance = { base = 50 }
+		FRA = { country_event = qof.182
+		}
+	}
+}
+
+country_event = {
+	id = qof.181
+	title = qof.181.t
+	desc = qof.181.d
+	picture = GFX_report_event_generic_peaceful_annexation
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.181.1.a
+		add_war_support = 0.05
+		add_stability = 0.05
+		transfer_state = 371
+		add_state_core = 371
+		add_timed_idea = { idea = FRA_payment_for_Louisiana days = 200 }
+		USA = {
+			add_timed_idea = { idea = FRA_french_payment_Louisiana days = 200 }
+		}
+	}
+}
+
+country_event = {
+	id = qof.182
+	title = qof.182.t
+	desc = qof.182.d
+	picture = GFX_report_event_hungary_refused
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.182.1.a
+		create_wargoal = { type = annex_everything target = USA }
+	}
+	option = { # accident
+		name = FRA_qof.182.1.b
+	}
+}
+
+country_event = {
+	id = qof.19
+	title = qof.19.t
+	desc = qof.19.d
+	picture = GFX_report_event_german_parade_paris
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.19.1.a
+		ai_chance = {
+			base = 50
+		}
+		add_ideas = FRA_support_french_position
+		FRA = {
+			country_event = qof.191
+		}
+	}
+	option = { # accident
+		name = FRA_qof.19.1.b
+		ai_chance = { base = 50 }
+		FRA = { country_event = qof.192
+		}
+	}
+}
+
+country_event = {
+	id = qof.191
+	title = qof.191.t
+	desc = qof.191.d
+	picture = GFX_report_event_gre_allied_diplomacy
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.191.1.a
+		add_war_support = 0.05
+	}
+}
+
+country_event = {
+	id = qof.192
+	title = qof.192.t
+	desc = qof.192.d
+	picture = GFX_crise
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.192.1.a
+		add_war_support = -0.05
+	}
+}
+
+country_event = {
+	id = qof.20
+	title = qof.20.t
+	desc = qof.20.d
+	picture = GFX_report_event_generic_sign_treaty2
+	trigger = {
+		original_tag = FRA
+		has_war_with = JAP
+		GER = {
+			has_capitulated = yes
+		}
+	}
+	mean_time_to_happen = { days = 7 }
+
+	immediate = {
+		set_global_flag = achievement_france_surrender
+	}
+
+	option = { # accident
+		name = FRA_qof.20.1.a
+		add_war_support = 0.05
+	}
+	option = { # accident
+		name = FRA_qof.20.1.b
+		JAP = {
+			white_peace = FRA
+		}
+	}
+}
+
+news_event = {
+	id = qof.21
+	title = qof.21.t
+	desc = qof.21.d
+	picture = GFX_news_event_016
+	fire_only_once = yes
+	trigger = {
+		original_tag = FRA
+		has_war_with = SOV
+		has_completed_focus = FRA_revenge_louis
+	}
+	mean_time_to_happen = { days = 3 }
+
+	option = { # accident
+		name = FRA_qof.21.1.a
+	}
+}
+
+country_event = {
+	id = french_border_conflict.2
+	title = french_border_conflict.2.t
+	desc = french_border_conflict.2.desc
+	picture = GFX_report_event_japanese_transport_soldiers
+
+	is_triggered_only = yes
+
+	option = {
+		name = french_border_conflict.2.a
+		trigger = {
+			original_tag = FRA
+		}
+		add_tech_bonus = {
+			name = sov_jap_border_conflict_won
+			category = land_doctrine
+			bonus = 1.0
+		}
+		add_tech_bonus = {
+			name = sov_jap_border_conflict_won
+			category = armor
+			bonus = 1.0
+		}
+		add_state_core = 172
+	}
+	option = {
+		name = french_border_conflict.2.b
+		trigger = {
+			original_tag = SPR
+		}
+		army_experience = 20
+	}
+}
+
+country_event = {
+	id = french_border_conflict.3
+	title = french_border_conflict.3.t
+	desc = french_border_conflict.3.desc
+	picture = GFX_report_event_japanese_soldiers_03
+
+	is_triggered_only = yes
+
+	option = {
+		name = french_border_conflict.3.a
+		trigger = {
+			original_tag = FRA
+		}
+		army_experience = 25
+	}
+	option = {
+		name = french_border_conflict.3.b
+		trigger = {
+			original_tag = SPR
+		}
+		add_tech_bonus = {
+			name = sov_jap_border_conflict_won
+			category = land_doctrine
+			bonus = 1.0
+		}
+	}
+}
+
+country_event = {
+	id = french_border_conflict.4
+	title = french_border_conflict.4.t
+	desc = french_border_conflict.4.desc
+	picture = GFX_report_event_japanese_army_parade
+
+	is_triggered_only = yes
+
+	option = {
+		name = french_border_conflict.4.a
+		trigger = {
+			original_tag = FRA
+		}
+		army_experience = 50
+	}
+	option = {
+		name = french_border_conflict.3.b
+		trigger = {
+			original_tag = SPR
+		}
+		army_experience = 50
+	}
+}

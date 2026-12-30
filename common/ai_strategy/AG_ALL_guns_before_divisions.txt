@@ -1,0 +1,174 @@
+IRON_DAWN_ALL_no_guns_small = {
+	allowed = { NOT = { OR = { original_tag = ITA original_tag = AOI } } }
+	enable = {
+		num_divisions < 51
+		has_equipment = { infantry_equipment < 300 }
+	}
+	abort = {
+		OR = {
+			num_divisions > 50
+			has_equipment = { infantry_equipment > 800 }
+		}
+	}
+	ai_strategy = { type = force_build_armies value = -1000 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = -1000 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = 50 }
+}
+
+IRON_DAWN_ALL_no_guns_large = {
+	allowed = { NOT = { OR = { original_tag = ITA original_tag = AOI } } }
+	enable = {
+		num_divisions > 50
+		has_equipment = { infantry_equipment < 800 }
+	}
+	abort = {
+		OR = {
+			num_divisions < 51
+			has_equipment = { infantry_equipment > 2000 }
+		}
+	}
+	ai_strategy = { type = force_build_armies value = -1000 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = -1000 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = 50 }
+}
+
+IRON_DAWN_ALL_guns_ready = {
+	allowed = { always = yes }
+	enable = {
+		OR = {
+			AND = {
+				num_divisions < 51
+				has_equipment = { infantry_equipment > 1500 }
+			}
+			has_equipment = { infantry_equipment > 5000 }
+		}
+	}
+	abort = {
+		has_equipment = { infantry_equipment < 500 }
+	}
+	ai_strategy = { type = force_build_armies value = 150 }
+}
+
+IRON_DAWN_ITA_build_infantry_with_guns = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_equipment = { infantry_equipment > 800 }
+	}
+	abort = {
+		has_equipment = { infantry_equipment < 300 }
+	}
+	ai_strategy = { type = force_build_armies value = 400 }
+	ai_strategy = { type = ai_wanted_divisions_factor value = 100 }
+}
+
+IRON_DAWN_ITA_bigger_army = {
+	allowed = { original_tag = ITA }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = ai_wanted_divisions_factor value = 60 }
+	ai_strategy = { type = force_build_armies value = 300 }
+}
+
+IRON_DAWN_ITA_cancel_dont_train = {
+	allowed = { original_tag = ITA }
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = build_army id = infantry value = 500 }
+}
+
+IRON_DAWN_ALL_lines_small = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 10
+		num_divisions < 41
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_min_factories id = infantry value = 3 }
+	ai_strategy = { type = equipment_production_min_factories id = support value = 1 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 1 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 1 }
+	ai_strategy = { type = equipment_production_min_factories id = artillery value = 1 }
+}
+
+IRON_DAWN_ALL_lines_medium = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 40
+		num_divisions < 101
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_min_factories id = infantry value = 6 }
+	ai_strategy = { type = equipment_production_min_factories id = support value = 2 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 1 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 1 }
+	ai_strategy = { type = equipment_production_min_factories id = artillery value = 1 }
+}
+
+IRON_DAWN_ALL_lines_large = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 100
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = equipment_production_min_factories id = infantry value = 10 }
+	ai_strategy = { type = equipment_production_min_factories id = support value = 3 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 2 }
+	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 2 }
+	ai_strategy = { type = equipment_production_min_factories id = artillery value = 2 }
+}
+
+IRON_DAWN_ALL_deficit_support = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 10
+		has_equipment = { support_equipment < 100 }
+	}
+	abort = {
+		has_equipment = { support_equipment > 400 }
+	}
+	ai_strategy = { type = equipment_production_min_factories id = support value = 2 }
+	ai_strategy = { type = equipment_production_factor id = support value = 100 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = -10 }
+}
+
+IRON_DAWN_ALL_deficit_anti_tank = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 10
+		has_equipment = { anti_tank_equipment < 100 }
+	}
+	abort = {
+		has_equipment = { anti_tank_equipment > 400 }
+	}
+	ai_strategy = { type = equipment_production_min_factories id = anti_tank value = 2 }
+	ai_strategy = { type = equipment_production_factor id = anti_tank value = 100 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = -10 }
+}
+
+IRON_DAWN_ALL_deficit_anti_air = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 10
+		has_equipment = { anti_air_equipment < 100 }
+	}
+	abort = {
+		has_equipment = { anti_air_equipment > 400 }
+	}
+	ai_strategy = { type = equipment_production_min_factories id = anti_air value = 2 }
+	ai_strategy = { type = equipment_production_factor id = anti_air value = 100 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = -10 }
+}
+
+IRON_DAWN_ALL_deficit_artillery = {
+	allowed = { NOT = { original_tag = AOI } }
+	enable = {
+		num_divisions > 10
+		has_equipment = { artillery_equipment < 100 }
+	}
+	abort = {
+		has_equipment = { artillery_equipment > 400 }
+	}
+	ai_strategy = { type = equipment_production_min_factories id = artillery value = 2 }
+	ai_strategy = { type = equipment_production_factor id = artillery value = 100 }
+	ai_strategy = { type = equipment_production_factor id = infantry value = -10 }
+}

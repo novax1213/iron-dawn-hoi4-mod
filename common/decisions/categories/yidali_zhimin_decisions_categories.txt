@@ -1,0 +1,43 @@
+yidali_zhimin_xiaqu = {
+	icon = GFX_decision_category_ger_reichskommissariats
+	allowed = {
+		original_tag = ITA
+	}
+	priority = 999
+	visible = {
+		OR = {
+			has_government = fascism
+			has_government = neutrality
+		}
+	}
+	scripted_gui = yidali_zhimindi_rk_ui
+}
+
+kuilei_international_loan_decisions = {
+	icon = GFX_decision_category_ITA_colonial_management
+	priority = 35
+	picture = GFX_decision_cat_picture_ITA_colonial_management
+	allowed = { original_tag = AOI }
+	visible = {
+		tag = AOI
+		has_completed_focus = kuilei_ministry_of_italian_africa
+	}
+}
+
+lujun_improving_our_army_category = {
+	icon = GFX_decision_category_ger_military_buildup
+	picture = GFX_decision_cat_picture_ITA_reggianes_exports
+	allowed = {
+	}
+}
+
+kuilei_yishulibiya_decisions = {
+	icon = GFX_decision_category_ITA_colonial_management
+	priority = 35
+	picture = GFX_decision_cat_picture_ITA_colonial_management
+	allowed = { original_tag = IIY }
+	visible = {
+		tag = IIY
+		has_completed_focus = kuilei_ministry_of_italian_africa
+	}
+}

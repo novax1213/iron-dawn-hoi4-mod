@@ -1,0 +1,1070 @@
+# Iron Dawn: Soviet fracture. When Germany takes very special Soviet cities (Kiev 202, Leningrad 195, Stalingrad 217, Moscow 219), free nations break away one by one (min 14 days apart) in regions Germany has NOT entered, and declare war on the USSR.
+iron_dawn_frac_spawn_GEO = {
+	if = {
+		limit = { NOT = { country_exists = GEO } }
+		GEO = {
+			if = { limit = { 231 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 231 }
+			if = { limit = { 1101 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 1101 }
+			if = { limit = { 1132 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 1132 }
+			if = {
+				limit = { country_exists = GEO }
+				if = { limit = { owns_state = 231 } set_capital = { state = 231 } }
+				else_if = { limit = { owns_state = 1101 } set_capital = { state = 1101 } }
+				else_if = { limit = { owns_state = 1132 } set_capital = { state = 1132 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = GEO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = GEO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = GEO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = GEO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = GEO }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_ARM = {
+	if = {
+		limit = { NOT = { country_exists = ARM } }
+		ARM = {
+			if = { limit = { 230 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 230 }
+			if = {
+				limit = { country_exists = ARM }
+				if = { limit = { owns_state = 230 } set_capital = { state = 230 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ARM }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ARM }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ARM }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_AZR = {
+	if = {
+		limit = { NOT = { country_exists = AZR } }
+		AZR = {
+			if = { limit = { 229 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 229 }
+			if = { limit = { 1110 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 1110 }
+			if = {
+				limit = { country_exists = AZR }
+				if = { limit = { owns_state = 229 } set_capital = { state = 229 } }
+				else_if = { limit = { owns_state = 1110 } set_capital = { state = 1110 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = AZR }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = AZR }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = AZR }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = AZR }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_DAG = {
+	if = {
+		limit = { NOT = { country_exists = DAG } }
+		DAG = {
+			if = { limit = { 232 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 232 }
+			if = {
+				limit = { country_exists = DAG }
+				if = { limit = { owns_state = 232 } set_capital = { state = 232 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = DAG }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = DAG }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = DAG }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_CKK = {
+	if = {
+		limit = { NOT = { country_exists = CKK } }
+		CKK = {
+			if = { limit = { 821 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 821 }
+			if = { limit = { 822 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 822 }
+			if = { limit = { 875 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 875 }
+			if = {
+				limit = { country_exists = CKK }
+				if = { limit = { owns_state = 822 } set_capital = { state = 822 } }
+				else_if = { limit = { owns_state = 821 } set_capital = { state = 821 } }
+				else_if = { limit = { owns_state = 875 } set_capital = { state = 875 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = CKK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = CKK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = CKK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = CKK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = CKK }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_KBK = {
+	if = {
+		limit = { NOT = { country_exists = KBK } }
+		KBK = {
+			if = { limit = { 233 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 233 }
+			if = { limit = { 827 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 827 }
+			if = {
+				limit = { country_exists = KBK }
+				if = { limit = { owns_state = 233 } set_capital = { state = 233 } }
+				else_if = { limit = { owns_state = 827 } set_capital = { state = 827 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KBK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KBK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KBK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KBK }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_NOA = {
+	if = {
+		limit = { NOT = { country_exists = NOA } }
+		NOA = {
+			if = { limit = { 828 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 828 }
+			if = { limit = { 1102 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 1102 }
+			if = {
+				limit = { country_exists = NOA }
+				if = { limit = { owns_state = 828 } set_capital = { state = 828 } }
+				else_if = { limit = { owns_state = 1102 } set_capital = { state = 1102 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = NOA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = NOA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = NOA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = NOA }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_ABK = {
+	if = {
+		limit = { NOT = { country_exists = ABK } }
+		ABK = {
+			if = { limit = { 826 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 826 }
+			if = {
+				limit = { country_exists = ABK }
+				if = { limit = { owns_state = 826 } set_capital = { state = 826 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ABK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ABK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ABK }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_TMS = {
+	if = {
+		limit = { NOT = { country_exists = TMS } }
+		TMS = {
+			if = { limit = { 584 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 584 }
+			if = { limit = { 832 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 832 }
+			if = {
+				limit = { country_exists = TMS }
+				if = { limit = { owns_state = 584 } set_capital = { state = 584 } }
+				else_if = { limit = { owns_state = 832 } set_capital = { state = 832 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TMS }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TMS }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TMS }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TMS }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_UZB = {
+	if = {
+		limit = { NOT = { country_exists = UZB } }
+		UZB = {
+			if = { limit = { 405 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 405 }
+			if = { limit = { 585 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 585 }
+			if = { limit = { 823 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 823 }
+			if = { limit = { 830 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 830 }
+			if = { limit = { 831 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 831 }
+			if = {
+				limit = { country_exists = UZB }
+				if = { limit = { owns_state = 405 } set_capital = { state = 405 } }
+				else_if = { limit = { owns_state = 585 } set_capital = { state = 585 } }
+				else_if = { limit = { owns_state = 823 } set_capital = { state = 823 } }
+				else_if = { limit = { owns_state = 830 } set_capital = { state = 830 } }
+				else_if = { limit = { owns_state = 831 } set_capital = { state = 831 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = UZB }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_TAJ = {
+	if = {
+		limit = { NOT = { country_exists = TAJ } }
+		TAJ = {
+			if = { limit = { 742 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 742 }
+			if = {
+				limit = { country_exists = TAJ }
+				if = { limit = { owns_state = 742 } set_capital = { state = 742 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAJ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAJ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAJ }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_KYR = {
+	if = {
+		limit = { NOT = { country_exists = KYR } }
+		KYR = {
+			if = { limit = { 732 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 732 }
+			if = {
+				limit = { country_exists = KYR }
+				if = { limit = { owns_state = 732 } set_capital = { state = 732 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KYR }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KYR }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KYR }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_KAZ = {
+	if = {
+		limit = { NOT = { country_exists = KAZ } }
+		KAZ = {
+			if = { limit = { 402 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 402 }
+			if = { limit = { 404 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 404 }
+			if = { limit = { 406 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 406 }
+			if = { limit = { 407 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 407 }
+			if = { limit = { 583 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 583 }
+			if = { limit = { 586 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 586 }
+			if = { limit = { 587 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 587 }
+			if = { limit = { 588 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 588 }
+			if = { limit = { 589 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 589 }
+			if = { limit = { 590 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 590 }
+			if = { limit = { 881 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 881 }
+			if = { limit = { 882 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 882 }
+			if = {
+				limit = { country_exists = KAZ }
+				if = { limit = { owns_state = 402 } set_capital = { state = 402 } }
+				else_if = { limit = { owns_state = 404 } set_capital = { state = 404 } }
+				else_if = { limit = { owns_state = 406 } set_capital = { state = 406 } }
+				else_if = { limit = { owns_state = 407 } set_capital = { state = 407 } }
+				else_if = { limit = { owns_state = 583 } set_capital = { state = 583 } }
+				else_if = { limit = { owns_state = 586 } set_capital = { state = 586 } }
+				else_if = { limit = { owns_state = 587 } set_capital = { state = 587 } }
+				else_if = { limit = { owns_state = 588 } set_capital = { state = 588 } }
+				else_if = { limit = { owns_state = 589 } set_capital = { state = 589 } }
+				else_if = { limit = { owns_state = 590 } set_capital = { state = 590 } }
+				else_if = { limit = { owns_state = 881 } set_capital = { state = 881 } }
+				else_if = { limit = { owns_state = 882 } set_capital = { state = 882 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KAZ }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_YAK = {
+	if = {
+		limit = { NOT = { country_exists = YAK } }
+		YAK = {
+			if = { limit = { 574 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 574 }
+			if = { limit = { 644 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 644 }
+			if = { limit = { 876 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 876 }
+			if = { limit = { 877 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 877 }
+			if = {
+				limit = { country_exists = YAK }
+				if = { limit = { owns_state = 574 } set_capital = { state = 574 } }
+				else_if = { limit = { owns_state = 644 } set_capital = { state = 644 } }
+				else_if = { limit = { owns_state = 876 } set_capital = { state = 876 } }
+				else_if = { limit = { owns_state = 877 } set_capital = { state = 877 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAK }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_EVE = {
+	if = {
+		limit = { NOT = { country_exists = EVE } }
+		EVE = {
+			if = { limit = { 565 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 565 }
+			if = { limit = { 567 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 567 }
+			if = { limit = { 568 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 568 }
+			if = { limit = { 575 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 575 }
+			if = { limit = { 576 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 576 }
+			if = {
+				limit = { country_exists = EVE }
+				if = { limit = { owns_state = 567 } set_capital = { state = 567 } }
+				else_if = { limit = { owns_state = 565 } set_capital = { state = 565 } }
+				else_if = { limit = { owns_state = 568 } set_capital = { state = 568 } }
+				else_if = { limit = { owns_state = 575 } set_capital = { state = 575 } }
+				else_if = { limit = { owns_state = 576 } set_capital = { state = 576 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = EVE }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_FER = {
+	if = {
+		limit = { NOT = { country_exists = FER } }
+		FER = {
+			if = { limit = { 408 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 408 }
+			if = { limit = { 409 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 409 }
+			if = { limit = { 560 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 560 }
+			if = { limit = { 561 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 561 }
+			if = { limit = { 562 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 562 }
+			if = { limit = { 563 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 563 }
+			if = { limit = { 564 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 564 }
+			if = { limit = { 637 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 637 }
+			if = { limit = { 655 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 655 }
+			if = { limit = { 657 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 657 }
+			if = { limit = { 874 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 874 }
+			if = { limit = { 822 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 822 }
+			if = {
+				limit = { country_exists = FER }
+				if = { limit = { owns_state = 408 } set_capital = { state = 408 } }
+				else_if = { limit = { owns_state = 409 } set_capital = { state = 409 } }
+				else_if = { limit = { owns_state = 560 } set_capital = { state = 560 } }
+				else_if = { limit = { owns_state = 561 } set_capital = { state = 561 } }
+				else_if = { limit = { owns_state = 562 } set_capital = { state = 562 } }
+				else_if = { limit = { owns_state = 563 } set_capital = { state = 563 } }
+				else_if = { limit = { owns_state = 564 } set_capital = { state = 564 } }
+				else_if = { limit = { owns_state = 637 } set_capital = { state = 637 } }
+				else_if = { limit = { owns_state = 655 } set_capital = { state = 655 } }
+				else_if = { limit = { owns_state = 657 } set_capital = { state = 657 } }
+				else_if = { limit = { owns_state = 874 } set_capital = { state = 874 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = FER }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+iron_dawn_frac_spawn_ALT = {
+	if = {
+		limit = { NOT = { country_exists = ALT } }
+		ALT = {
+			if = { limit = { 40 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 40 }
+			if = { limit = { 654 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 654 }
+			if = { limit = { 570 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 570 }
+			if = {
+				limit = { country_exists = ALT }
+				if = { limit = { owns_state = 40 } set_capital = { state = 40 } }
+				else_if = { limit = { owns_state = 654 } set_capital = { state = 654 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ALT }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ALT }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ALT }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = ALT }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_BYA = {
+	if = {
+		limit = { NOT = { country_exists = BYA } }
+		BYA = {
+			if = { limit = { 566 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 566 }
+			if = {
+				limit = { country_exists = BYA }
+				if = { limit = { owns_state = 566 } set_capital = { state = 566 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = BYA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = BYA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = BYA }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_KHA = {
+	if = {
+		limit = { NOT = { country_exists = KHA } }
+		KHA = {
+			if = { limit = { 569 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 569 }
+			if = {
+				limit = { country_exists = KHA }
+				if = { limit = { owns_state = 569 } set_capital = { state = 569 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KHA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KHA }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = KHA }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_TAY = {
+	if = {
+		limit = { NOT = { country_exists = TAY } }
+		TAY = {
+			if = { limit = { 516 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 516 }
+			if = { limit = { 878 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 878 }
+			if = {
+				limit = { country_exists = TAY }
+				if = { limit = { owns_state = 516 } set_capital = { state = 516 } }
+				else_if = { limit = { owns_state = 878 } set_capital = { state = 878 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAY }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAY }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAY }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = TAY }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_YAM = {
+	if = {
+		limit = { NOT = { country_exists = YAM } }
+		YAM = {
+			if = { limit = { 579 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 579 }
+			if = { limit = { 824 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 824 }
+			if = {
+				limit = { country_exists = YAM }
+				if = { limit = { owns_state = 579 } set_capital = { state = 579 } }
+				else_if = { limit = { owns_state = 824 } set_capital = { state = 824 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAM }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAM }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAM }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = YAM }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+iron_dawn_frac_spawn_OVO = {
+	if = {
+		limit = { NOT = { country_exists = OVO } }
+		OVO = {
+			if = { limit = { 577 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 577 }
+			if = { limit = { 580 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 580 }
+			if = { limit = { 571 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 571 }
+			if = { limit = { 578 = { is_owned_by = SOV NOT = { iron_dawn_sov_axis_state = yes } } } transfer_state = 578 }
+			if = {
+				limit = { country_exists = OVO }
+				if = { limit = { owns_state = 577 } set_capital = { state = 577 } }
+				else_if = { limit = { owns_state = 580 } set_capital = { state = 580 } }
+				division_template = {
+					name = "Militia Division"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 2 y = 1 }
+					}
+					support = { engineer = { x = 0 y = 0 } }
+				}
+				add_equipment_to_stockpile = { type = infantry_equipment amount = 1200 producer = SOV }
+				add_political_power = 100
+				capital_scope = {
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = OVO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = OVO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = OVO }
+					create_unit = { division = "division_template = \"Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 0.6" owner = OVO }
+				}
+				declare_war_on = { target = SOV type = annex_everything }
+			}
+		}
+	}
+}
+
+# scope = SOV, run weekly
+iron_dawn_sov_frac_check = {
+	if = {
+		limit = { has_war_with = GER NOT = { has_country_flag = iron_dawn_frac_cd } }
+		if = {
+			limit = {
+				217 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_TMS }
+				NOT = { has_country_flag = iron_dawn_hold_TMS }
+				check_variable = { iron_dawn_unrest_TMS > 99 }
+			}
+			set_country_flag = iron_dawn_frac_TMS
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_TMS = yes
+			if = {
+				limit = { country_exists = TMS }
+				iron_dawn_sov_domino_ca = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.9 } }
+			}
+		}
+		else_if = {
+			limit = {
+				217 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_UZB }
+				NOT = { has_country_flag = iron_dawn_hold_UZB }
+				check_variable = { iron_dawn_unrest_UZB > 99 }
+			}
+			set_country_flag = iron_dawn_frac_UZB
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_UZB = yes
+			if = {
+				limit = { country_exists = UZB }
+				iron_dawn_sov_domino_ca = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.10 } }
+			}
+		}
+		else_if = {
+			limit = {
+				217 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_TAJ }
+				NOT = { has_country_flag = iron_dawn_hold_TAJ }
+				check_variable = { iron_dawn_unrest_TAJ > 99 }
+			}
+			set_country_flag = iron_dawn_frac_TAJ
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_TAJ = yes
+			if = {
+				limit = { country_exists = TAJ }
+				iron_dawn_sov_domino_ca = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.11 } }
+			}
+		}
+		else_if = {
+			limit = {
+				217 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_KYR }
+				NOT = { has_country_flag = iron_dawn_hold_KYR }
+				check_variable = { iron_dawn_unrest_KYR > 99 }
+			}
+			set_country_flag = iron_dawn_frac_KYR
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_KYR = yes
+			if = {
+				limit = { country_exists = KYR }
+				iron_dawn_sov_domino_ca = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.12 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_KAZ }
+				NOT = { has_country_flag = iron_dawn_hold_KAZ }
+				check_variable = { iron_dawn_unrest_KAZ > 99 }
+			}
+			set_country_flag = iron_dawn_frac_KAZ
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_KAZ = yes
+			if = {
+				limit = { country_exists = KAZ }
+				iron_dawn_sov_domino_ca = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.13 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_YAK }
+				NOT = { has_country_flag = iron_dawn_hold_YAK }
+				check_variable = { iron_dawn_unrest_YAK > 99 }
+			}
+			set_country_flag = iron_dawn_frac_YAK
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_YAK = yes
+			if = {
+				limit = { country_exists = YAK }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.14 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_EVE }
+				NOT = { has_country_flag = iron_dawn_hold_EVE }
+				check_variable = { iron_dawn_unrest_EVE > 99 }
+			}
+			set_country_flag = iron_dawn_frac_EVE
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_EVE = yes
+			if = {
+				limit = { country_exists = EVE }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.15 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_FER }
+				NOT = { has_country_flag = iron_dawn_hold_FER }
+				check_variable = { iron_dawn_unrest_FER > 99 }
+			}
+			set_country_flag = iron_dawn_frac_FER
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_FER = yes
+			if = {
+				limit = { country_exists = FER }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.16 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_ALT }
+				NOT = { has_country_flag = iron_dawn_hold_ALT }
+				check_variable = { iron_dawn_unrest_ALT > 99 }
+			}
+			set_country_flag = iron_dawn_frac_ALT
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_ALT = yes
+			if = {
+				limit = { country_exists = ALT }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.17 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_BYA }
+				NOT = { has_country_flag = iron_dawn_hold_BYA }
+				check_variable = { iron_dawn_unrest_BYA > 99 }
+			}
+			set_country_flag = iron_dawn_frac_BYA
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_BYA = yes
+			if = {
+				limit = { country_exists = BYA }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.18 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_KHA }
+				NOT = { has_country_flag = iron_dawn_hold_KHA }
+				check_variable = { iron_dawn_unrest_KHA > 99 }
+			}
+			set_country_flag = iron_dawn_frac_KHA
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_KHA = yes
+			if = {
+				limit = { country_exists = KHA }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.19 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_TAY }
+				NOT = { has_country_flag = iron_dawn_hold_TAY }
+				check_variable = { iron_dawn_unrest_TAY > 99 }
+			}
+			set_country_flag = iron_dawn_frac_TAY
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_TAY = yes
+			if = {
+				limit = { country_exists = TAY }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.20 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_YAM }
+				NOT = { has_country_flag = iron_dawn_hold_YAM }
+				check_variable = { iron_dawn_unrest_YAM > 99 }
+			}
+			set_country_flag = iron_dawn_frac_YAM
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_YAM = yes
+			if = {
+				limit = { country_exists = YAM }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.21 } }
+			}
+		}
+		else_if = {
+			limit = {
+				219 = { iron_dawn_sov_axis_state = yes }
+				NOT = { has_country_flag = iron_dawn_frac_OVO }
+				NOT = { has_country_flag = iron_dawn_hold_OVO }
+				check_variable = { iron_dawn_unrest_OVO > 99 }
+			}
+			set_country_flag = iron_dawn_frac_OVO
+			set_country_flag = { flag = iron_dawn_frac_cd days = 2 }
+			set_country_flag = { flag = iron_dawn_frac_cascade days = 30 }
+			iron_dawn_frac_spawn_OVO = yes
+			if = {
+				limit = { country_exists = OVO }
+				iron_dawn_sov_domino_sib = yes
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.22 } }
+			}
+		}
+	}
+}

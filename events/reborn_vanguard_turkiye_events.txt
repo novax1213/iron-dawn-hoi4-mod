@@ -1,0 +1,19 @@
+add_namespace = reborn_vanguard
+
+# Iron Dawn: news event when Turkey proclaims Vanguard Turkiye
+news_event = {
+	id = reborn_vanguard.1
+	title = reborn_vanguard.1.t
+	desc = reborn_vanguard.1.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = reborn_vanguard.1.a
+		trigger = { original_tag = TUR }
+	}
+	option = {
+		name = reborn_vanguard.1.b
+		trigger = { NOT = { original_tag = TUR } }
+	}
+}

@@ -1,0 +1,142 @@
+danish_projects = {
+     fastbuild = {
+	 icon = GFX_decision_generic_construction
+	 days_remove = 90
+	 days_re_enable = 60
+	 cost = 100
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|fastbuild|"
+			add_stability = -0.15
+		}
+        modifier = {
+			consumer_goods_factor = -0.05
+			industrial_capacity_factory = 0.1
+			production_speed_buildings_factor = 0.10
+        }
+		remove_effect = {
+			add_stability = 0.15
+		}
+	fire_only_once = no
+      }
+indbuildden = {
+	icon = GFX_decision_generic_industry
+	days_remove = 60
+	days_re_enable = 90
+	cost = 100
+    modifier = {
+		stability_weekly = -0.015
+		war_support_weekly = 0.01
+		production_speed_arms_factory_factor = 0.15
+    }
+	fire_only_once = no
+}
+petition_industry = {
+	icon = GFX_decision_generic_political_rally
+	visible = {
+		has_completed_focus = DEN_petition_for_larger_industry
+	}
+	days_remove = 60
+	cost = 75
+	complete_effect = { log = "IDW|D|[Root.GetTag]|petition_industry|"
+		add_stability = -0.15
+		hidden_effect = {
+			set_country_flag = petitionedden
+		}
+	}
+    modifier = {
+		consumer_goods_factor = 0.05
+		political_power_cost = 0.25
+    }
+	fire_only_once = yes
+}
+develop_greenland = {
+	 days_remove = 90
+	 days_re_enable = 60
+	 cost = 75
+	 visible = {
+			   has_completed_focus = build_green
+          }
+	 available = {
+               owns_state = 101
+          }
+          complete_effect = { log = "IDW|D|[Root.GetTag]|develop_greenland|"
+               911 = {
+				remove_building = {
+				type = industrial_complex
+				level = 1
+}
+				}
+          }
+		  remove_effect = {
+		  911 = {
+		  add_building_construction = {
+    type = industrial_complex
+    level = 1
+    instant_build = yes
+}}
+               101 = {
+				add_manpower = 3000
+				}
+          }
+      }
+develop_ice = {
+	  days_remove = 90
+	  days_re_enable = 60
+	 cost = 75
+	 visible = {
+			   has_completed_focus = build_ice
+          }
+	 available = {
+               owns_state = 100
+          }
+          complete_effect = { log = "IDW|D|[Root.GetTag]|develop_ice|"
+               37 = {
+				remove_building = {
+				type = industrial_complex
+				level = 1
+}
+				}
+          }
+		  remove_effect = {
+		  37 = {
+		  add_building_construction = {
+    type = industrial_complex
+    level = 1
+    instant_build = yes
+}}
+               100 = {
+				add_manpower = 5000
+				}
+          }
+      }
+	  develop_faroe = {
+	  days_remove = 90
+	  days_re_enable = 60
+	 cost = 75
+	 visible = {
+			   has_completed_focus = build_faro
+          }
+	 available = {
+               owns_state = 337
+          }
+          complete_effect = { log = "IDW|D|[Root.GetTag]|develop_faroe|"
+               912 = {
+				remove_building = {
+				type = industrial_complex
+				level = 1
+}
+				}
+          }
+		  remove_effect = {
+		  912 = {
+		  add_building_construction = {
+    type = industrial_complex
+    level = 1
+    instant_build = yes
+}}
+               337 = {
+				add_manpower = 2500
+				}
+          }
+      }
+}

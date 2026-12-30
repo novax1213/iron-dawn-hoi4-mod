@@ -1,0 +1,81 @@
+add_namespace = azerbaijan
+
+country_event = {
+	id = azerbaijan.77
+	title = azerbaijan.77.t
+	desc = azerbaijan.77.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.77.a
+		ai_chance = {
+			base = 90
+		}
+		effect_tooltip = {
+			add_ideas = AZR_oil_profits_from
+			FROM = {
+				add_ideas = AZR_oil_profits
+			}
+		}
+		FROM = { 
+			country_event = { 
+				id = azerbaijan.78
+				days = 3
+				random = 48
+			} 
+		}
+	}
+	option = {
+		name = azerbaijan.77.b
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 4
+				has_political_power < 0
+			}
+		}
+		add_political_power = 50
+		FROM = { 
+			country_event = { 
+				id = azerbaijan.79
+				days = 3
+				random = 48
+			} 
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.78
+	title = azerbaijan.78.t
+	desc = azerbaijan.78.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.78.a
+		add_ideas = AZR_oil_profits
+		HOL = { add_ideas = AZR_oil_profits_from }
+	}
+}
+
+country_event = {
+	id = azerbaijan.79
+	title = azerbaijan.79.t
+	desc = azerbaijan.79.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.79.a
+		add_resource = {
+			type = oil
+			amount = 10
+			state = 229
+		}
+	}
+}

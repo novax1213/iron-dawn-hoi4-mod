@@ -1,0 +1,52 @@
+add_namespace = iron_dawn_prc_border
+
+country_event = {
+	id = iron_dawn_prc_border.1
+	title = iron_dawn_prc_border.1.t
+	desc = iron_dawn_prc_border.1.d
+	picture = GFX_report_event_chinese_soldiers_01
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_prc_border.1.a
+		if = {
+			limit = { check_variable = { FROM.FROM.num_owned_states > 1 } }
+			transfer_state = FROM.FROM.FROM
+		}
+		else = { FROM.FROM = { ROOT = { annex_country = { target = PREV transfer_troops = no } } } }
+		if = {
+			limit = { FROM.FROM = { original_tag = PRC } country_exists = PRC NOT = { is_in_faction_with = PRC } NOT = { has_war_with = PRC } }
+			create_wargoal = { type = annex_everything target = PRC expire = 0 }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_prc_border.2
+	title = iron_dawn_prc_border.2.t
+	desc = iron_dawn_prc_border.2.d
+	picture = GFX_report_event_generic_destroyed_vehicles
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_prc_border.2.a
+		add_timed_idea = { idea = iron_dawn_prc_border_lost days = 365 }
+		if = {
+			limit = { FROM.FROM = { original_tag = PRC } country_exists = PRC NOT = { is_in_faction_with = PRC } NOT = { has_war_with = PRC } }
+			create_wargoal = { type = annex_everything target = PRC expire = 0 }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_prc_border.3
+	title = iron_dawn_prc_border.3.t
+	desc = iron_dawn_prc_border.3.d
+	picture = GFX_report_event_chinese_soldiers_01
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_prc_border.3.a
+		if = {
+			limit = { FROM.FROM = { original_tag = PRC } country_exists = PRC NOT = { is_in_faction_with = PRC } NOT = { has_war_with = PRC } }
+			create_wargoal = { type = annex_everything target = PRC expire = 0 }
+		}
+	}
+}

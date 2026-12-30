@@ -1,0 +1,26 @@
+# Iron Dawn: the two sides of each canal (country scope)
+reborn_cn_suez_side_a = {
+	capital_scope = { OR = { is_on_continent = asia is_on_continent = australia } }
+}
+reborn_cn_suez_side_b = {
+	capital_scope = { OR = { is_on_continent = europe is_on_continent = north_america is_on_continent = south_america } }
+}
+reborn_cn_panama_side_a = {
+	capital_scope = { OR = { is_on_continent = asia is_on_continent = australia } }
+}
+reborn_cn_panama_side_b = {
+	capital_scope = { OR = { is_on_continent = europe is_on_continent = africa is_on_continent = middle_east } }
+}
+reborn_cn_kiel_side_a = {
+	OR = { original_tag = FIN original_tag = EST original_tag = LAT original_tag = LIT original_tag = POL original_tag = SWE }
+}
+reborn_cn_kiel_side_b = {
+	NOT = { OR = { original_tag = FIN original_tag = EST original_tag = LAT original_tag = LIT original_tag = POL original_tag = SWE } original_tag = DEN }
+}
+# Hormuz: inside the Persian Gulf / outside it (the holder side, Persia, is neither)
+reborn_cn_hormuz_side_a = {
+	OR = { original_tag = IRQ original_tag = KUW original_tag = BAH original_tag = QAT }
+}
+reborn_cn_hormuz_side_b = {
+	NOT = { OR = { original_tag = IRQ original_tag = KUW original_tag = BAH original_tag = QAT original_tag = PER } }
+}

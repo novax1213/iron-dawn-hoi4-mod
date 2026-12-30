@@ -1,0 +1,251 @@
+TUN_growth_and_development_category = {
+    TUN_invest_in_commercial_industry_decision = {
+        icon = generic_factory
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            production_speed_industrial_complex_factor = 0.10 
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_commercial_industry_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_military_industry_decision = {
+        icon = generic_merge_plant_tank
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            production_speed_arms_factory_factor = 0.10 
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_military_industry_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_naval_industry_decision = {
+        icon = generic_merge_plant_ship
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            production_speed_dockyard_factor = 0.10 
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_naval_industry_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_infrastructure_decision = {
+        icon = generic_operation
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            production_speed_infrastructure_factor = 0.10 
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_infrastructure_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_railways_decision = {
+        icon = generic_construction
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            production_speed_rail_way_factor = 0.10 
+            production_speed_supply_node_factor = 0.10 
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_railways_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_our_cities_decision = {
+        icon = eng_install_government
+
+        visible = {
+            has_completed_focus = TUN_integrate_our_economies
+        }
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+            any_owned_state = {
+                is_fully_controlled_by = TUN
+                is_core_of = TUN
+                free_building_slots = {
+                    building = industrial_complex
+                    size > 1
+                    include_locked = yes
+                }
+            }
+        }
+
+		cost = 75
+
+        days_remove = 30
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_our_cities_decision|"
+            set_country_flag = TUN_growth_and_development_active
+            random_owned_controlled_state = {
+                limit = {
+                    is_fully_controlled_by = TUN
+                    is_core_of = TUN
+                    free_building_slots = {
+                        building = industrial_complex
+                        size > 1
+                        include_locked = yes
+                    }
+                }
+                add_extra_state_shared_building_slots = 1
+            }
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_subsidized_consumer_goods_decision = {
+        icon = hol_attract_foreign_investors
+
+        visible = {
+            has_completed_focus = TUN_integrate_our_economies
+        }
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            consumer_goods_factor = -0.075
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_subsidized_consumer_goods_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_public_healthcare_decision = {
+        icon = SOV_academy_of_sciences
+
+        visible = {
+            has_completed_focus = TUN_economic_modernization
+        }
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            monthly_population = 1.00
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_public_healthcare_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+
+    TUN_invest_in_technology_decision = {
+        icon = generic_research
+
+        visible = {
+            has_completed_focus = TUN_economic_modernization
+        }
+
+		available = {
+            NOT = { has_country_flag = TUN_growth_and_development_active }
+        }
+
+		cost = 75
+
+        days_remove = 90
+
+        modifier = {
+            research_speed_factor = 0.05
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|TUN_invest_in_technology_decision|"
+            set_country_flag = TUN_growth_and_development_active
+        }
+
+		remove_effect = {
+			clr_country_flag = TUN_growth_and_development_active
+		}
+    }
+}

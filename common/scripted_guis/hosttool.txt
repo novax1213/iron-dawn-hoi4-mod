@@ -1,0 +1,771 @@
+scripted_gui = {
+
+	pause_is_blocked = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "pause_block_window"
+		visible = {
+			AND = {
+				NOT = { has_country_flag = host }
+				has_country_flag = pause_blocked
+			}
+		}
+	}
+
+	host_country_powers = {
+
+		ai_enabled = { always = no }
+		context_type = selected_state_context
+
+		window_name = "hosttool_container"
+
+		visible = {
+			ROOT = {
+				has_country_flag = host
+				has_country_flag = hosttool_enabled
+			}
+		}
+
+		dynamic_lists = {
+			reborn_ht_sp_grid = {
+				array = global.reborn_ht_spirits
+				value = reborn_ht_sp_v
+				index = reborn_ht_sp_i
+				change_scope = no
+				entry_container = "reborn_ht_sp_entry"
+			}
+		}
+
+		effects = {
+			id_ht_swap_click = {
+                set_temp_variable = { id_ht_swap = global.id_ht_actor }
+                set_variable = { global.id_ht_actor = global.id_ht_target }
+                set_variable = { global.id_ht_target = id_ht_swap }
+            }
+            id_ht_pick_actor_click = { set_variable = { global.id_ht_actor = OWNER } }
+            id_ht_pick_target_click = { set_variable = { global.id_ht_target = OWNER } }
+            reborn_ht_tab1_click={ROOT={clr_country_flag=cheating set_variable={reborn_ht_tab=1}} clear_array=global.reborn_ht_spirits set_variable={global.reborn_ht_sp_count=0}}
+			reborn_ht_tab2_click={ROOT={clr_country_flag=cheating set_variable={reborn_ht_tab=2}} id_ht_init_pair = yes clear_array=global.reborn_ht_spirits set_variable={global.reborn_ht_sp_count=0}}
+			# Iron Dawn: typed compliance and party popularity
+			id_ht_open_comp_click={ROOT={set_variable={reborn_ht_tab=4} set_variable={id_ht_num=0}}}
+			id_ht_open_pop_click={ROOT={clr_country_flag=cheating set_variable={reborn_ht_tab=5} set_variable={id_ht_num=0} set_variable={id_ht_party=0}}}
+			id_ht_pad_0_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=0} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_1_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=1} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_2_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=2} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_3_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=3} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_4_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=4} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_5_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=5} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_6_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=6} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_7_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=7} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_8_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=8} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_9_click={ROOT={if={limit={check_variable={id_ht_num>99}} set_variable={id_ht_num=0}} multiply_variable={id_ht_num=10} add_to_variable={id_ht_num=9} clamp_variable={var=id_ht_num min=0 max=100}}}
+			id_ht_pad_clr_click={ROOT={set_variable={id_ht_num=0}}}
+			id_ht_pad_100_click={ROOT={set_variable={id_ht_num=100}}}
+			id_ht_set_comp_click={set_variable={global.id_ht_pn=ROOT.id_ht_num} if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states id_ht_apply_compliance=yes}}} else={id_ht_apply_compliance=yes} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=22} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			id_ht_party_democratic_click={ROOT={set_variable={id_ht_party=1}}}
+			id_ht_party_communism_click={ROOT={set_variable={id_ht_party=2}}}
+			id_ht_party_fascism_click={ROOT={set_variable={id_ht_party=3}}}
+			id_ht_party_neutrality_click={ROOT={set_variable={id_ht_party=4}}}
+			id_ht_party_nationalist_click={ROOT={set_variable={id_ht_party=5}}}
+			id_ht_party_islamic_click={ROOT={set_variable={id_ht_party=6}}}
+			id_ht_party_hindutva_click={ROOT={set_variable={id_ht_party=7}}}
+			id_ht_party_paganism_click={ROOT={set_variable={id_ht_party=8}}}
+			id_ht_set_pop_click={set_variable={global.id_ht_pn=ROOT.id_ht_num} owner={id_ht_apply_popularity=yes set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=ROOT.id_ht_party} add_to_variable={global.iron_dawn_ht_support=30} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			id_ht_pad_back2_click={ROOT={set_variable={reborn_ht_tab=2}}}
+			id_ht_pad_back1_click={ROOT={set_variable={reborn_ht_tab=1}}}
+			reborn_ht_tab3_click={ROOT={clr_country_flag=cheating set_variable={reborn_ht_tab=3}}}
+            reborn_ht_ptr_click = {
+                if = {
+                    limit = { id_ht_distinct_pair = yes owner = { is_ai = yes } }
+                    owner = { save_event_target_as = id_ht_new_player_country }
+                    var:ROOT.host_marked_states^0 = {
+                        owner = { save_event_target_as = id_ht_old_player_country }
+                    }
+                    if = {
+                        limit = { event_target:id_ht_old_player_country = { is_ai = no } }
+                        event_target:id_ht_old_player_country = {
+                            if = {
+                                limit = { has_country_flag = host }
+                                event_target:id_ht_new_player_country = { set_country_flag = host }
+                                clr_country_flag = host
+                            }
+                            if = {
+                                limit = { has_country_flag = hosttool_enabled }
+                                event_target:id_ht_new_player_country = { set_country_flag = hosttool_enabled }
+                                clr_country_flag = hosttool_enabled
+                            }
+                        }
+                        ROOT = {
+                            clr_country_flag = cheating
+                            for_each_scope_loop = { array = host_marked_states clear_variable = host_mark_status }
+                            clear_array = host_marked_states
+                            clear_variable = first_marked_state
+                        }
+                        event_target:id_ht_new_player_country = {
+                            change_tag_from = event_target:id_ht_old_player_country
+                        }
+                    }
+                }
+            }
+			reborn_ht_sp_show_click={owner={reborn_ht_sp_populate=yes}}
+			reborn_ht_sp_remove_click={set_variable={global.reborn_ht_sp_pick=reborn_ht_sp_v} owner={reborn_ht_sp_remove=yes reborn_ht_sp_populate=yes set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=30} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+
+			observer_click = {
+				owner = {
+					if = {
+						limit = {
+							is_ai = no
+							ROOT = {
+								has_country_flag = host
+								has_country_flag = hosttool_enabled
+							}
+						}
+						country_event = { id = hosttool.5 }
+					}
+				}
+			}
+
+			free_country_click = {
+                owner = {
+                    if = {
+                        limit = { is_subject = yes }
+                        save_event_target_as = id_ht_release
+                        overlord = { set_autonomy = { target = event_target:id_ht_release autonomy_state = autonomy_free } }
+                        if = {
+                            limit = { is_subject = yes }
+                            overlord = { end_puppet = event_target:id_ht_release }
+                        }
+                        if = {
+                            limit = { is_subject = no }
+                            set_variable = { global.iron_dawn_ht_host = ROOT }
+                            set_variable = { global.iron_dawn_ht_target = THIS }
+                            set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+                            every_country = { limit = { is_ai = no } country_event = { id = hosttool.7 } }
+                        }
+                    }
+                }
+            }
+
+			whitepeace_click = {
+				owner = { every_enemy_country = { white_peace = PREV } }
+			}
+
+			clear_all_markings_click = {
+				ROOT = {
+					for_each_scope_loop={
+						array=host_marked_states
+						clear_variable=host_mark_status
+					}
+					clear_array=host_marked_states
+					clear_variable=first_marked_state
+				}
+
+			}
+
+			award_states_click = {
+				owner={
+					save_event_target_as = id_host_recipient
+					set_temp_variable = { iron_dawn_host_states_transferred = 0 }
+					for_each_loop = {
+						array = ROOT.host_marked_states
+						value = state
+						if = {
+							limit = {
+								NOT = {
+									AND = {
+										original_tag = ITA
+										var:state = { iron_dawn_italy_protected_african_state = yes }
+									}
+								}
+							}
+							var:state = { id_rt_begin = yes }
+							transfer_state = state
+							var:state = { id_rt_finish = yes }
+							add_to_temp_variable = { iron_dawn_host_states_transferred = 1 }
+						}
+					}
+					if = {
+						limit = { check_variable = { iron_dawn_host_states_transferred > 0 } }
+						set_variable = { global.iron_dawn_ht_host = ROOT }
+						set_variable = { global.iron_dawn_ht_target = THIS }
+						set_variable = { global.iron_dawn_ht_count = iron_dawn_host_states_transferred }
+						every_country = { limit = { is_ai = no } country_event = { id = hosttool.2 } }
+					}
+					ROOT = {
+						for_each_scope_loop={
+							array=host_marked_states
+							clear_variable=host_mark_status
+						}
+						clear_array=host_marked_states
+					clear_variable=first_marked_state
+					}
+				}
+			}
+			add_cheat_click = {
+
+				owner={set_variable={Root.target_country = this}
+						if={limit={check_variable={Root.selected_cheat=1}} generic_bonus_1 = yes }
+						if={limit={check_variable={Root.selected_cheat=2}} generic_bonus_3 = yes }
+						if={limit={check_variable={Root.selected_cheat=3}} generic_bonus_2y = yes }
+						if={limit={check_variable={Root.selected_cheat=4}} generic_bonus_999 = yes }
+						if={limit={check_variable={Root.selected_cheat=5}} add_political_power = 50 }
+						if={limit={check_variable={Root.selected_cheat=6}} add_offsite_building = { type = arms_factory level = 1 }}
+						if={limit={check_variable={Root.selected_cheat=7}} add_offsite_building = { type = arms_factory level = -1 }}
+						if={limit={check_variable={Root.selected_cheat=8}} add_offsite_building = { type = industrial_complex level = 1 }}
+						if={limit={check_variable={Root.selected_cheat=9}} add_offsite_building = { type = industrial_complex level = -1 }}
+						if={limit={check_variable={Root.selected_cheat=10}} army_experience = 100 }
+						if={limit={check_variable={Root.selected_cheat=11}} air_experience = 100 }
+						if={limit={check_variable={Root.selected_cheat=12}} navy_experience = 100 }
+						if={limit={check_variable={Root.selected_cheat=13}} add_stability = 0.1 }
+						if={limit={check_variable={Root.selected_cheat=14}} add_war_support = 0.1 }
+						if={limit={check_variable={Root.selected_cheat=15}} capital_scope = { add_resource = { type = aluminium amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=16}} capital_scope = { add_resource = { type = rubber amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=17}} capital_scope = { add_resource = { type = tungsten amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=18}} capital_scope = { add_resource = { type = steel amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=19}} capital_scope = { add_resource = { type = chromium amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=20}} capital_scope = { add_resource = { type = oil amount = 5}} }
+						if={limit={check_variable={Root.selected_cheat=21}} add_timed_idea = { idea = hosttool_efficency days = 15 } }
+						}
+				set_variable = { global.iron_dawn_ht_host = ROOT }
+				set_variable = { global.iron_dawn_ht_target = ROOT.target_country }
+				set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+				set_variable = { global.iron_dawn_ht_cheat = ROOT.selected_cheat }
+				every_country = { limit = { is_ai = no } country_event = { id = hosttool.1 } }
+				ROOT = { clear_variable = target_country }
+
+							ROOT = {
+					for_each_scope_loop = { array = host_marked_states clear_variable = host_mark_status }
+					clear_array = host_marked_states
+					clear_variable = first_marked_state
+				}
+			}
+			add_cores_click = {
+				owner={
+					save_event_target_as = id_host_core_country
+					for_each_loop={
+						array=ROOT.host_marked_states
+						value=state
+						var:state={add_core_of=event_target:id_host_core_country}
+					}
+					set_variable = { global.iron_dawn_ht_host = ROOT }
+					set_variable = { global.iron_dawn_ht_target = THIS }
+					set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+					every_country = { limit = { is_ai = no } country_event = { id = hosttool.4 } }
+					ROOT = {
+						for_each_scope_loop={
+							array=host_marked_states
+							clear_variable=host_mark_status
+						}
+						clear_array=host_marked_states
+					clear_variable=first_marked_state
+					}
+				}
+			}
+			remove_cores_click = {
+				owner={
+					save_event_target_as = id_host_core_country
+					for_each_loop={
+						array=ROOT.host_marked_states
+						value=state
+						var:state={remove_core_of=event_target:id_host_core_country}
+					}
+					set_variable = { global.iron_dawn_ht_host = ROOT }
+					set_variable = { global.iron_dawn_ht_target = THIS }
+					set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+					every_country = { limit = { is_ai = no } country_event = { id = hosttool.8 } }
+					ROOT = {
+						for_each_scope_loop={
+							array=host_marked_states
+							clear_variable=host_mark_status
+						}
+						clear_array=host_marked_states
+					clear_variable=first_marked_state
+					}
+				}
+			}
+
+			id_ht_undo_click = { if = { limit = { id_undo_any = yes } id_undo_click = yes } }
+			transfer_hostool_click = {
+				every_country = {
+					clr_country_flag = pause_blocked
+				}
+				owner = {
+					set_variable = { global.iron_dawn_ht_host = ROOT }
+					set_variable = { global.iron_dawn_ht_target = THIS }
+					set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+					every_country = { limit = { is_ai = no } country_event = { id = hosttool.9 } }
+				}
+				ROOT = {
+					clr_country_flag = host
+					clr_country_flag = hosttool_enabled
+					clr_country_flag = cheating
+				}
+				owner = {
+					set_country_flag = host
+				}
+			}
+
+			annex_country_click = {
+
+				owner={
+					set_variable = { ROOT.taker = this}}
+				var:ROOT.host_marked_states^0={owner={set_variable={ROOT.target=this}}}
+				if = {
+					limit = {
+						NOT = { check_variable = { ROOT.target = ROOT.taker } }
+						NOT = {
+							AND = {
+								var:ROOT.taker = { original_tag = ITA }
+								var:ROOT.target = {
+									any_owned_state = { iron_dawn_italy_protected_african_state = yes }
+								}
+							}
+						}
+					}
+					var:ROOT.target={
+						var:ROOT.taker={
+							set_variable = { global.iron_dawn_ht_host = ROOT }
+							set_variable = { global.iron_dawn_ht_target = THIS }
+							set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+							set_variable = { global.iron_dawn_ht_victim = ROOT.target }
+							every_country = { limit = { is_ai = no } country_event = { id = hosttool.3 } }
+							save_event_target_as = id_undo_ta
+							var:ROOT.target = { id_undo_save = yes }
+							PREV = { transfer_units_fraction = { target = PREV size = 1 } }	# army, navy, planes and stored weapons go along
+							annex_country = { target = PREV transfer_troops = no }}}}	
+
+				ROOT = {
+					for_each_scope_loop={
+						array=host_marked_states
+						clear_variable=host_mark_status
+					}
+					clear_array=host_marked_states
+					clear_variable=first_marked_state
+					clear_variable=target
+					clear_variable=taker
+					clear_variable=first_marked_state
+				}
+			}
+
+
+
+			puppet_country_click = {
+                if = {
+                    limit = { id_ht_distinct_pair = yes }
+                    set_variable = { ROOT.id_ht_master = OWNER }
+                    var:ROOT.host_marked_states^0 = { set_variable = { ROOT.id_ht_subject = OWNER } }
+                    var:ROOT.id_ht_subject = {
+                        var:ROOT.id_ht_master = {
+                            if = {
+                                limit = {
+                                    NOT = { is_subject_of = PREV }
+                                    NOT = { has_war_with = PREV }
+                                    PREV = { NOT = { is_subject_of = PREV } }
+                                }
+                                set_autonomy = {
+                                    target = PREV
+                                    autonomy_state = autonomy_puppet
+                                    end_wars = no
+                                    end_civil_wars = no
+                                }
+                                if = {
+                                    limit = { PREV = { NOT = { is_subject_of = PREV } } }
+                                    puppet = PREV
+                                }
+                            }
+                        }
+                    }
+                    if = {
+                        limit = { var:ROOT.id_ht_subject = { is_subject_of = var:ROOT.id_ht_master } }
+                        var:ROOT.id_ht_subject = { iron_dawn_sub_refresh = yes }
+                        set_variable = { global.iron_dawn_ht_host = ROOT }
+                        var:ROOT.id_ht_master = { set_variable = { global.iron_dawn_ht_target = THIS } }
+                        var:ROOT.id_ht_subject = { set_variable = { global.iron_dawn_ht_victim = THIS } }
+                        set_variable = { global.iron_dawn_ht_count = ROOT.host_marked_states^num }
+                        every_country = { limit = { is_ai = no } country_event = { id = hosttool.6 } }
+                        ROOT = {
+                            for_each_scope_loop = { array = host_marked_states clear_variable = host_mark_status }
+                            clear_array = host_marked_states
+                            clear_variable = first_marked_state
+                        }
+                    }
+                }
+            }
+
+
+            toogle_mark_click = { id_ht_toggle_current_mark = yes }
+            id_ht_mark_text_click = { id_ht_toggle_current_mark = yes }
+
+			pause_blocker_block_all_click={every_country={set_country_flag=pause_blocked}}
+			pause_blocker_unblock_all_click={every_country={clr_country_flag=pause_blocked}}
+			pause_blocker_unblock_country_click = {
+				owner = { clr_country_flag = pause_blocked }
+			}
+			pause_blocker_block_country_click = {
+				owner = { set_country_flag = pause_blocked }
+			}
+
+
+
+			cheat1_click={if={limit={Root={has_country_flag=cheating}} ROOT={clr_country_flag=cheating}} else={ROOT={set_country_flag=cheating}}}	# Iron Dawn: the dropdown only opens / closes the list
+			reborn_ht_cheat1_row_click={set_variable={Root.selected_cheat=1} ROOT={clr_country_flag=cheating}}
+			reborn_ht_mark_all_click={owner={every_owned_state={if={limit={NOT={is_in_array={array = ROOT.host_marked_states value = THIS}}} set_variable={host_mark_status=2} add_to_array={array = ROOT.host_marked_states value = THIS}}}} ROOT={set_variable={first_marked_state=host_marked_states^0}}}	# Iron Dawn: mark every state of the selected state's owner
+			reborn_ht_close_click={ROOT={clr_country_flag=hosttool_enabled clr_country_flag=cheating}}
+			# Iron Dawn: state tools (THIS = selected state); every player gets hosttool.10
+			# Iron Dawn: quick support for the owner of the selected state; every player gets hosttool.11
+			# Iron Dawn: ruling ideology of the owner of the selected state; every player gets hosttool.12
+			reborn_ht_ideo_democratic_click={owner={set_politics={ruling_party=democratic elections_allowed=yes} add_popularity={ideology=democratic popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_communism_click={owner={set_politics={ruling_party=communism elections_allowed=no} add_popularity={ideology=communism popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_fascism_click={owner={set_politics={ruling_party=fascism elections_allowed=no} add_popularity={ideology=fascism popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_neutrality_click={owner={set_politics={ruling_party=neutrality elections_allowed=no} add_popularity={ideology=neutrality popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_nationalist_click={owner={set_politics={ruling_party=nationalist elections_allowed=no} add_popularity={ideology=nationalist popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_islamic_click={owner={set_politics={ruling_party=islamic elections_allowed=no} add_popularity={ideology=islamic popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_hindutva_click={owner={set_politics={ruling_party=hindutva elections_allowed=no} add_popularity={ideology=hindutva popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			reborn_ht_ideo_paganism_click={owner={set_politics={ruling_party=paganism elections_allowed=no} add_popularity={ideology=paganism popularity=0.5} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.12}}}
+			# Iron Dawn v3: buildings / occupation for the selected state (hosttool.10), country help (hosttool.11), every player (hosttool.13)
+			reborn_ht_resist_clear_click={if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states set_resistance=0}}} else={set_resistance=0} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=16} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			reborn_ht_demil_click={if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states set_demilitarized_zone=yes}}} else={set_demilitarized_zone=yes} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=18} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			reborn_ht_remil_click={if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states set_demilitarized_zone=no}}} else={set_demilitarized_zone=no} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=19} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			reborn_ht_core_here_click={if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states owner={PREV={add_core_of=PREV}}}}} else={owner={PREV={add_core_of=PREV}}} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=20} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			reborn_ht_compliance_70_click={if={limit={ROOT={check_variable={host_marked_states^num>0}}} ROOT={for_each_scope_loop={array=host_marked_states set_compliance=70}}} else={set_compliance=70} set_variable={global.iron_dawn_ht_state=THIS} owner={set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_tool=21} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.10}}}
+			reborn_ht_pp_add_click={owner={add_political_power=100 set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=5} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			reborn_ht_pp_remove_click={owner={add_political_power=-100 set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=6} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			reborn_ht_stab_remove_click={owner={add_stability=-0.1 set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=7} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			reborn_ht_ws_remove_click={owner={add_war_support=-0.1 set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=8} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			reborn_ht_faction_leave_click={owner={if={limit={is_faction_leader=yes} dismantle_faction=yes} else={leave_faction=yes} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=11} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			reborn_ht_war_return_all_click={owner={every_owned_state={id_rt_begin = yes set_state_controller_to=PREV id_rt_finish = yes} set_variable={global.iron_dawn_ht_target=THIS}} set_variable={global.iron_dawn_ht_support=24} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.11}}}
+			# World diplomacy uses the two country locks.
+			reborn_ht_dip_faction_click = { if = { limit = { id_ht_can_invite_faction = yes } id_ht_world_faction = yes } }
+			reborn_ht_dip_nap_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_nap = yes } }
+			reborn_ht_dip_nap_end_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_nap_end = yes } }
+			reborn_ht_dip_guarantee_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_guarantee = yes } }
+			reborn_ht_dip_access_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_access = yes } }
+			reborn_ht_dip_access_end_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_access_end = yes } }
+			reborn_ht_dip_dock_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_dock = yes } }
+			reborn_ht_dip_guarantee_end_click = { if = { limit = { id_ht_world_pair = yes } id_ht_world_guarantee_end = yes } }
+			reborn_ht_war_declare_click = { if = { limit = { id_ht_can_declare_war = yes } id_ht_declare_war = yes } }
+			reborn_ht_war_peace_click = { if = { limit = { id_ht_can_end_war = yes } id_ht_white_peace = yes } }
+			reborn_ht_war_goal_click = { if = { limit = { id_ht_can_start_war = yes } id_ht_give_war_goal = yes } }
+			reborn_ht_war_control_click = { if = { limit = { id_ht_has_marks = yes } owner = { save_event_target_as = id_ht_control_recipient } id_ht_give_control = yes } }
+			reborn_ht_war_peace_all_click={every_country={limit={is_ai=no} every_enemy_country={white_peace=PREV}} set_variable={global.iron_dawn_ht_all=1} set_variable={global.iron_dawn_ht_host=ROOT} every_country={limit={is_ai=no} country_event={id=hosttool.13}}}
+			cheat2_click={set_variable={Root.selected_cheat=2} ROOT={clr_country_flag=cheating}}
+			cheat3_click={set_variable={Root.selected_cheat=3} ROOT={clr_country_flag=cheating}}
+			cheat4_click={set_variable={Root.selected_cheat=4} ROOT={clr_country_flag=cheating}}
+			cheat5_click={set_variable={Root.selected_cheat=5} ROOT={clr_country_flag=cheating}}
+			cheat6_click={set_variable={Root.selected_cheat=6} ROOT={clr_country_flag=cheating}}
+			cheat7_click={set_variable={Root.selected_cheat=7} ROOT={clr_country_flag=cheating}}
+			cheat8_click={set_variable={Root.selected_cheat=8} ROOT={clr_country_flag=cheating}}
+			cheat9_click={set_variable={Root.selected_cheat=9} ROOT={clr_country_flag=cheating}}
+			cheat10_click={set_variable={Root.selected_cheat=10} ROOT={clr_country_flag=cheating}}
+			cheat11_click={set_variable={Root.selected_cheat=11} ROOT={clr_country_flag=cheating}}
+			cheat12_click={set_variable={Root.selected_cheat=12} ROOT={clr_country_flag=cheating}}
+			cheat13_click={set_variable={Root.selected_cheat=13} ROOT={clr_country_flag=cheating}}
+			cheat14_click={set_variable={Root.selected_cheat=14} ROOT={clr_country_flag=cheating}}
+			cheat15_click={set_variable={Root.selected_cheat=15} ROOT={clr_country_flag=cheating}}
+			cheat16_click={set_variable={Root.selected_cheat=16} ROOT={clr_country_flag=cheating}}
+			cheat17_click={set_variable={Root.selected_cheat=17} ROOT={clr_country_flag=cheating}}
+			cheat18_click={set_variable={Root.selected_cheat=18} ROOT={clr_country_flag=cheating}}
+			cheat19_click={set_variable={Root.selected_cheat=19} ROOT={clr_country_flag=cheating}}
+			cheat20_click={set_variable={Root.selected_cheat=20} ROOT={clr_country_flag=cheating}}
+			cheat21_click={set_variable={Root.selected_cheat=21} ROOT={clr_country_flag=cheating}}
+		}
+		properties = {
+
+			toogle_mark={
+				frame = host_mark_status
+			}
+		}
+        triggers = {
+			id_ht_open_comp_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			id_ht_open_pop_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_card_pad_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_card_pad_title_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_num_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_0_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_1_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_2_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_3_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_4_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_5_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_6_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_7_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_8_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_9_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_clr_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_pad_100_visible={ROOT={OR={check_variable={reborn_ht_tab=4} check_variable={reborn_ht_tab=5}}}}
+			id_ht_set_comp_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_card_now_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_card_now_title_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_now1_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_now2_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_now3_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_now4_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_card_party_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_card_party_title_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_democratic_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_democratic_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_communism_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_communism_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_fascism_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_fascism_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_neutrality_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_neutrality_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_nationalist_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_nationalist_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_islamic_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_islamic_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_hindutva_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_hindutva_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_paganism_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_paganism_now_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_set_pop_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_pad_back2_visible={ROOT={check_variable={reborn_ht_tab=4}}}
+			id_ht_pad_back1_visible={ROOT={check_variable={reborn_ht_tab=5}}}
+			id_ht_party_democratic_click_enabled={ROOT={NOT={check_variable={id_ht_party=1}}}}
+			id_ht_party_communism_click_enabled={ROOT={NOT={check_variable={id_ht_party=2}}}}
+			id_ht_party_fascism_click_enabled={ROOT={NOT={check_variable={id_ht_party=3}}}}
+			id_ht_party_neutrality_click_enabled={ROOT={NOT={check_variable={id_ht_party=4}}}}
+			id_ht_party_nationalist_click_enabled={ROOT={NOT={check_variable={id_ht_party=5}}}}
+			id_ht_party_islamic_click_enabled={ROOT={NOT={check_variable={id_ht_party=6}}}}
+			id_ht_party_hindutva_click_enabled={ROOT={NOT={check_variable={id_ht_party=7}}}}
+			id_ht_party_paganism_click_enabled={ROOT={NOT={check_variable={id_ht_party=8}}}}
+			id_ht_set_pop_click_enabled={ROOT={check_variable={id_ht_party>0}}}
+			reborn_ht_sp_entry_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_name_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_remove_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_card_state_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_state_title_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_cheats_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_cheats_title_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_actions_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_actions_title_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_ideology_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_ideology_title_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_pause_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_pause_title_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_mark_text_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			toogle_mark_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_divider_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			clear_all_markings_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_mark_all_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			add_cheat_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			award_states_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_award_states_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_award_states_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			add_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_add_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_add_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			remove_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_remove_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_remove_cores_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			annex_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_annex_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_annex_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			puppet_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_puppet_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_puppet_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			free_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_free_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_free_country_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			whitepeace_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_whitepeace_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_whitepeace_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			observer_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_icon_observer_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_lbl_observer_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_democratic_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_communism_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_fascism_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_neutrality_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_nationalist_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_islamic_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_hindutva_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_ideo_paganism_visible={ROOT={NOT={has_country_flag=cheating} OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			pause_blocker_block_all_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			pause_blocker_unblock_all_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_pause_pill_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			pause_blocker_country_block_tt_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			pause_blocker_block_country_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}} owner = { NOT = { has_country_flag = pause_blocked } } }
+			pause_blocker_unblock_country_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}} owner = { has_country_flag = pause_blocked } }
+			transfer_hostool_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			id_ht_undo_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_card_diplomacy_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_diplomacy_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_war_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_war_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_occupation_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_occupation_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_politics_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_politics_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_research_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_research_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_resist_clear_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_demil_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_remil_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_pp_add_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_pp_remove_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_stab_remove_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_ws_remove_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_faction_leave_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_core_here_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_faction_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_nap_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_nap_end_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_guarantee_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_access_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_access_end_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_dock_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_dip_guarantee_end_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_declare_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_peace_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_goal_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_control_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_return_all_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_war_peace_all_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_compliance_70_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_player_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_player_title_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_ptr_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_ptr_hint_visible={ROOT={check_variable={reborn_ht_tab=2}}}
+			reborn_ht_card_spirits_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_card_spirits_title_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_show_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_count_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_hint_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_grid_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			reborn_ht_sp_box_visible={ROOT={check_variable={reborn_ht_tab=3}}}
+			id_ht_swap_visible = { ROOT = { check_variable = { reborn_ht_tab = 2 } } }
+            id_ht_swap_click_enabled = { id_ht_world_pair = yes }
+            id_ht_pick_actor_visible = { ROOT = { check_variable = { reborn_ht_tab = 2 } } }
+            id_ht_pick_target_visible = { ROOT = { check_variable = { reborn_ht_tab = 2 } } }
+            reborn_ht_tab1_click_enabled={ROOT={NOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}}
+			reborn_ht_tab2_click_enabled={ROOT={NOT={check_variable={reborn_ht_tab=2}}}}
+			reborn_ht_tab3_click_enabled={ROOT={NOT={check_variable={reborn_ht_tab=3}}}}
+            reborn_ht_ptr_click_enabled = {
+                id_ht_distinct_pair = yes
+                owner = { is_ai = yes }
+                var:ROOT.host_marked_states^0 = { owner = { is_ai = no } }
+            }
+
+			whitepeace_click_enabled = { owner = { has_war = yes } }
+            observer_click_enabled = {
+				owner = {
+					is_ai = no
+				}
+			}
+			free_country_click_enabled = {
+				owner = {
+					is_subject = yes
+				}
+			}
+			id_ht_undo_click_enabled = { id_undo_any = yes }
+			transfer_hostool_click_enabled = {
+				owner = {
+					NOT = { has_country_flag = host }
+					is_ai = no
+				}
+			}
+
+
+			add_cheat_click_enabled = {check_variable={Root.selected_cheat>0}}
+			reborn_ht_cheatlist_bg_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_cheat1_row_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_cheat1_row_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			reborn_ht_demil_click_enabled={OR={ROOT={check_variable={host_marked_states^num>0}} NOT={is_demilitarized_zone=yes}}}
+			reborn_ht_remil_click_enabled={OR={ROOT={check_variable={host_marked_states^num>0}} is_demilitarized_zone=yes}}
+			reborn_ht_core_here_click_enabled={OR={ROOT={check_variable={host_marked_states^num>0}} owner={PREV={NOT={is_core_of=PREV}}}}}
+			reborn_ht_faction_leave_click_enabled={owner={is_in_faction=yes}}
+			reborn_ht_dip_nap_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_nap_end_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_guarantee_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_access_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_access_end_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_dock_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_dip_guarantee_end_click_enabled = { id_ht_world_pair = yes }
+			reborn_ht_war_declare_click_enabled = { id_ht_can_declare_war = yes }
+			reborn_ht_war_peace_click_enabled = { id_ht_can_end_war = yes }
+			reborn_ht_war_goal_click_enabled = { id_ht_can_start_war = yes }
+			reborn_ht_war_control_click_enabled = { id_ht_has_marks = yes }
+			reborn_ht_dip_faction_click_enabled = { id_ht_can_invite_faction = yes }
+			reborn_ht_war_peace_all_click_enabled={ any_country = { is_ai = no has_war = yes } }
+			reborn_ht_ideo_democratic_click_enabled={owner={NOT={has_government=democratic}}}
+			reborn_ht_ideo_communism_click_enabled={owner={NOT={has_government=communism}}}
+			reborn_ht_ideo_fascism_click_enabled={owner={NOT={has_government=fascism}}}
+			reborn_ht_ideo_neutrality_click_enabled={owner={NOT={has_government=neutrality}}}
+			reborn_ht_ideo_nationalist_click_enabled={owner={NOT={has_government=nationalist}}}
+			reborn_ht_ideo_islamic_click_enabled={owner={NOT={has_government=islamic}}}
+			reborn_ht_ideo_hindutva_click_enabled={owner={NOT={has_government=hindutva}}}
+			reborn_ht_ideo_paganism_click_enabled={owner={NOT={has_government=paganism}}}
+			cheat1_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			cheat1_text_visible={ROOT={OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+			cheat2_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat3_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat4_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat2_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat3_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat4_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat5_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat5_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat6_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat7_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat6_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat7_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat8_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat9_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat8_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat9_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat10_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat11_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat12_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat13_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat14_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat15_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat16_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat17_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat18_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat19_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat20_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat21_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat10_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat11_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat12_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat13_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat14_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat15_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat16_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat17_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat18_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat19_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat20_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				cheat21_text_visible={ROOT={has_country_flag=cheating OR={NOT={check_variable={reborn_ht_tab>0}} check_variable={reborn_ht_tab=1}}}}
+				
+				
+
+
+			clear_all_markings_click_enabled = {
+				ROOT = { check_variable = { host_marked_states^num > 0 } }
+			}
+			award_states_click_enabled = {
+				ROOT = { check_variable = { host_marked_states^num > 0 } }
+			}
+			annex_country_click_enabled = { id_ht_distinct_pair = yes }
+			puppet_country_click_enabled = { id_ht_distinct_pair = yes owner = {
+                    var:ROOT.host_marked_states^0 = {
+                        owner = {
+                            NOT = { is_subject_of = PREV.PREV }
+                            NOT = { has_war_with = PREV.PREV }
+                            PREV.PREV = { NOT = { is_subject_of = PREV } }
+                        }
+                    }
+                } }
+			add_cores_click_enabled = {
+				ROOT = { check_variable = { host_marked_states^num > 0 } }
+			}
+			remove_cores_click_enabled = {
+				ROOT = { check_variable = { host_marked_states^num > 0 } }
+			}
+		}
+
+	}
+}
+

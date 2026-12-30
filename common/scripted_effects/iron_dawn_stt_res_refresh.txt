@@ -1,0 +1,20 @@
+# Iron Dawn: scope = a state whose resources were already transferred. Re-applies the per-state resource exclusions instantly.
+stt_res_refresh = {
+	if = {
+		limit = { has_state_flag = EF_res_transfered has_variable = stt_taker }
+		var:stt_taker = { save_event_target_as = stt_rcv }
+		if = {
+			limit = { NOT = { is_owned_by = event_target:stt_rcv } }
+			every_country = { remove_resource_rights = PREV }
+			owner = {
+				if = { limit = { PREV = { oil > 0 NOT = { has_state_flag = stt_ex_oil } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { oil } } }
+				if = { limit = { PREV = { aluminium > 0 NOT = { has_state_flag = stt_ex_aluminium } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { aluminium } } }
+				if = { limit = { PREV = { rubber > 0 NOT = { has_state_flag = stt_ex_rubber } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { rubber } } }
+				if = { limit = { PREV = { tungsten > 0 NOT = { has_state_flag = stt_ex_tungsten } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { tungsten } } }
+				if = { limit = { PREV = { steel > 0 NOT = { has_state_flag = stt_ex_steel } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { steel } } }
+				if = { limit = { PREV = { chromium > 0 NOT = { has_state_flag = stt_ex_chromium } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { chromium } } }
+				if = { limit = { PREV = { coal > 0 NOT = { has_state_flag = stt_ex_coal } } } give_resource_rights = { receiver = event_target:stt_rcv state = PREV resources = { coal } } }
+			}
+		}
+	}
+}

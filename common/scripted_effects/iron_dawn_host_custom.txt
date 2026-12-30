@@ -1,0 +1,102 @@
+# Iron Dawn host tool. State scope, ROOT = host: compliance becomes exactly the typed number.
+id_ht_apply_compliance = {
+	if = {	# impassable deserts have no resistance
+		limit = { NOT = { impassable = yes } }
+		set_compliance = 0
+		set_temp_variable = { id_ht_b = ROOT.id_ht_num }
+		if = {
+			limit = { check_variable = { id_ht_b > 63.5 } }
+			add_compliance = 64
+			subtract_from_temp_variable = { id_ht_b = 64 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 31.5 } }
+			add_compliance = 32
+			subtract_from_temp_variable = { id_ht_b = 32 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 15.5 } }
+			add_compliance = 16
+			subtract_from_temp_variable = { id_ht_b = 16 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 7.5 } }
+			add_compliance = 8
+			subtract_from_temp_variable = { id_ht_b = 8 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 3.5 } }
+			add_compliance = 4
+			subtract_from_temp_variable = { id_ht_b = 4 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 1.5 } }
+			add_compliance = 2
+			subtract_from_temp_variable = { id_ht_b = 2 }
+		}
+		if = {
+			limit = { check_variable = { id_ht_b > 0.5 } }
+			add_compliance = 1
+			subtract_from_temp_variable = { id_ht_b = 1 }
+		}
+	}
+}
+# Country scope, ROOT = host: the chosen party gets exactly the typed popularity.
+id_ht_apply_popularity = {
+	if = {
+		limit = { check_variable = { ROOT.id_ht_party = 1 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@democratic }
+		add_popularity = { ideology = democratic popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 2 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@communism }
+		add_popularity = { ideology = communism popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 3 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@fascism }
+		add_popularity = { ideology = fascism popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 4 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@neutrality }
+		add_popularity = { ideology = neutrality popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 5 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@nationalist }
+		add_popularity = { ideology = nationalist popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 6 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@islamic }
+		add_popularity = { ideology = islamic popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 7 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@hindutva }
+		add_popularity = { ideology = hindutva popularity = id_ht_d }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.id_ht_party = 8 } }
+		set_temp_variable = { id_ht_d = ROOT.id_ht_num }
+		divide_temp_variable = { id_ht_d = 100 }
+		subtract_from_temp_variable = { id_ht_d = party_popularity@paganism }
+		add_popularity = { ideology = paganism popularity = id_ht_d }
+	}
+}

@@ -1,0 +1,52 @@
+# Iron Dawn rule group 1
+
+optimization_rule = {
+	name = "SPOT_RULE_optimization"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_production_licenses"
+	default = {
+		name = optimization_NORMAL
+		text = "SPOT_RULE_optimization_NORMAL"
+		desc = "SPOT_RULE_optimization_NORMAL_DESC"
+	}
+	option = {
+		name = optimization_HARD
+		text = "SPOT_RULE_optimization_HARD"
+		desc = "SPOT_RULE_optimization_HARD_DESC"
+		allow_achievements = yes
+	}
+}
+
+spot_shackles = {
+	name = "SPOT_RULE_shackles"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_decision_generic_arrest"
+	default = {
+		name = no
+		text = "SPOT_RULE_OFF"
+		desc = "SPOT_RULE_shackles_OFF_DESC"
+	}
+	option = {
+		name = yes
+		text = "SPOT_RULE_ON"
+		desc = "SPOT_RULE_shackles_ON_DESC"
+		allow_achievements = yes
+	}
+}
+
+international_markett = {
+	name = "SPOT_RULE_market"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_release_nations"
+	default = {
+		name = yes
+		text = "SPOT_RULE_ON"
+		desc = "SPOT_RULE_market_ON_DESC"
+	}
+	option = {
+		name = no
+		text = "SPOT_RULE_OFF"
+		desc = "SPOT_RULE_market_OFF_DESC"
+		allow_achievements = yes
+	}
+}

@@ -1,0 +1,178 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "reborn_fra_ww_launcher_window"
+		position = { x = 1048 y = 0 }
+		size = { width = 34 height = 36 }
+		orientation = upper_left
+
+		buttonType = {
+			name = "reborn_fra_ww_open_button"
+			position = { x = 0 y = 3 }
+			spriteType = "GFX_iron_dawn_btn_fra_ww"
+			pdx_tooltip = "REBORN_FRA_WW_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_fra_ww_window"
+		position = { x = -320 y = -284 }
+		size = { width = 640 height = 568 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_2b_border"
+		}
+
+		iconType = {
+			name = "reborn_fra_ww_front_art"
+			spriteType = "GFX_iron_dawn_fra_ww_front"
+			position = { x = 12 y = 12 }
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_fra_ww_rally_card"
+			position = { x = 12 y = 366 }
+			size = { width = 616 height = 88 }
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiled_window_thin_border2"
+			}
+		}
+		iconType = {
+			name = "reborn_fra_ww_rally_art"
+			spriteType = "GFX_iron_dawn_fra_ww_rally"
+			position = { x = 20 y = 374 }
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_fra_ww_home_card"
+			position = { x = 12 y = 464 }
+			size = { width = 616 height = 88 }
+			background = {
+				name = "background"
+				quadTextureSprite = "GFX_tiled_window_thin_border2"
+			}
+		}
+		iconType = {
+			name = "reborn_fra_ww_home_art"
+			spriteType = "GFX_iron_dawn_fra_ww_home"
+			position = { x = 20 y = 472 }
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reborn_fra_ww_close_button"
+			position = { x = -44 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_fra_ww_title"
+			position = { x = 34 y = 42 }
+			font = "hoi_36header"
+			text = "REBORN_FRA_WW_TITLE"
+			maxWidth = 300
+			maxHeight = 33
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_state"
+			position = { x = 35 y = 86 }
+			font = "hoi_16mbs"
+			text = "REBORN_FRA_WW_STATE"
+			maxWidth = 315
+			maxHeight = 30
+			format = left
+		}
+		iconType = {
+			name = "reborn_fra_ww_bar"
+			spriteType = "GFX_reborn_cooldown_bar"
+			position = { x = 135 y = 204 }
+			scale = 3
+			alwaystransparent = yes
+			pdx_tooltip = "REBORN_FRA_WW_BAR_TT"
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_counter"
+			position = { x = 135 y = 248 }
+			font = "hoi_20b"
+			text = "REBORN_FRA_WW_COUNTER"
+			maxWidth = 369
+			maxHeight = 28
+			format = centre
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_weeks_text"
+			position = { x = 35 y = 125 }
+			font = "hoi_16mbs"
+			text = "REBORN_FRA_WW_WEEKS"
+			maxWidth = 315
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_penalty"
+			position = { x = 35 y = 283 }
+			font = "hoi_16mbs"
+			text = "REBORN_FRA_WW_PENALTY_TEXT"
+			maxWidth = 569
+			maxHeight = 50
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_measures"
+			position = { x = 30 y = 338 }
+			font = "hoi_20b"
+			text = "REBORN_FRA_WW_MEASURES"
+			maxWidth = 582
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_rally_text"
+			position = { x = 114 y = 387 }
+			font = "hoi_16mbs"
+			text = "REBORN_FRA_WW_RALLY_ROW"
+			maxWidth = 318
+			maxHeight = 56
+			format = left
+		}
+		buttonType = {
+			name = "reborn_fra_ww_rally_button"
+			position = { x = 463 y = 394 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "REBORN_FRA_WW_RALLY_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_FRA_WW_RALLY_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_fra_ww_home_text"
+			position = { x = 114 y = 485 }
+			font = "hoi_16mbs"
+			text = "REBORN_FRA_WW_HOME_ROW"
+			maxWidth = 318
+			maxHeight = 56
+			format = left
+		}
+		buttonType = {
+			name = "reborn_fra_ww_home_button"
+			position = { x = 463 y = 492 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "REBORN_FRA_WW_HOME_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_FRA_WW_HOME_TT"
+			clicksound = click_default
+		}
+	}
+}

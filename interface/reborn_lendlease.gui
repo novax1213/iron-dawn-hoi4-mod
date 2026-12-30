@@ -1,0 +1,334 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "reborn_ll_launcher_window"
+		position = { x = 1048 y = 0 }	# Iron Dawn: in the top bar, next to Straits & Canals
+		size = { width = 34 height = 36 }
+		orientation = upper_left
+
+		buttonType = {
+			name = "reborn_ll_open_button"
+			position = { x = 0 y = 3 }
+			spriteType = "GFX_iron_dawn_btn_ll"
+			pdx_tooltip = "REBORN_LL_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_ll_window"
+		position = { x = -415 y = -431 }
+		size = { width = 830 height = 862 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_frame_tile"
+		}
+
+		iconType = { name = "reborn_ll_banner" spriteType = "GFX_reborn_ll_banner" position = { x = 12 y = 12 } alwaystransparent = yes }
+		iconType = { name = "reborn_ll_panel_l" spriteType = "GFX_reborn_ll_panel_left" position = { x = 12 y = 382 } alwaystransparent = yes }
+		iconType = { name = "reborn_ll_panel_r" spriteType = "GFX_reborn_ll_panel_right" position = { x = 374 y = 382 } alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ll_close_button"
+			position = { x = -52 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_ll_sum_month"
+			position = { x = 24 y = 312 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_SUM_MONTH"
+			maxWidth = 780
+			maxHeight = 36
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_sum_sel"
+			position = { x = 24 y = 350 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_SUM_SEL"
+			maxWidth = 780
+			maxHeight = 36
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_title"
+			position = { x = 30 y = 130 }
+			font = "hoi_24header"
+			text = "REBORN_LL_TITLE"
+			maxWidth = 680
+			maxHeight = 28
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_info"
+			position = { x = 24 y = 202 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_INFO"
+			maxWidth = 730
+			maxHeight = 44
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_congress"
+			position = { x = 24 y = 254 }
+			font = "hoi_18mbs"
+			text = "REBORN_LL_CONGRESS"
+			maxWidth = 730
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_month"
+			position = { x = 24 y = 280 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_MONTH"
+			maxWidth = 730
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_members_title"
+			position = { x = 24 y = 388 }
+			font = "hoi_18mbs"
+			text = "REBORN_LL_MEMBERS"
+			maxWidth = 330
+			maxHeight = 24
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_empty"
+			position = { x = 24 y = 422 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_EMPTY"
+			maxWidth = 330
+			maxHeight = 60
+			format = left
+		}
+		gridBoxType = {
+			name = "reborn_ll_members_grid"
+			position = { x = 16 y = 418 }
+			size = { width = 350 height = 390 }
+			slotsize = { width = 350 height = 40 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 9
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_selected"
+			position = { x = 380 y = 388 }
+			font = "hoi_18mbs"
+			text = "REBORN_LL_SELECTED"
+			maxWidth = 380
+			maxHeight = 24
+			format = left
+		}
+		iconType = {
+			name = "reborn_ll_icon_rifles"
+			spriteType = "GFX_infantry_weapons_medium"
+			position = { x = 380 y = 418 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_rifles_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_rifles"
+			position = { x = 428 y = 422 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_rifles"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_rifles_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_support"
+			spriteType = "GFX_support_weapons_medium"
+			position = { x = 380 y = 462 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_support_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_support"
+			position = { x = 428 y = 466 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_support"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_support_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_artillery"
+			spriteType = "GFX_gw_artillery_medium"
+			position = { x = 380 y = 506 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_artillery_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_artillery"
+			position = { x = 428 y = 510 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_artillery"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_artillery_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_trucks"
+			spriteType = "GFX_motorised_infantry_medium"
+			position = { x = 380 y = 550 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_trucks_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_trucks"
+			position = { x = 428 y = 554 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_trucks"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_trucks_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_antitank"
+			spriteType = "GFX_interwar_antitank_medium"
+			position = { x = 380 y = 594 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_antitank_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_antitank"
+			position = { x = 428 y = 598 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_antitank"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_antitank_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_antiair"
+			spriteType = "GFX_interwar_antiair_medium"
+			position = { x = 380 y = 638 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_antiair_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_antiair"
+			position = { x = 428 y = 642 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_antiair"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_antiair_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_trains"
+			spriteType = "GFX_basic_train_medium"
+			position = { x = 380 y = 682 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_trains_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_trains"
+			position = { x = 428 y = 686 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_trains"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_trains_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_ll_icon_convoys"
+			spriteType = "GFX_convoy_medium"
+			position = { x = 380 y = 726 }
+			scale = 0.65
+			pdx_tooltip = "REBORN_LL_PKG_convoys_TT"
+		}
+		buttonType = {
+			name = "reborn_ll_send_convoys"
+			position = { x = 428 y = 730 }
+			spriteType = "GFX_reborn_cn_btn_359"
+			buttonText = "REBORN_LL_PKG_convoys"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_PKG_convoys_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ll_qty_text"
+			position = { x = 380 y = 778 }
+			font = "hoi_16mbs"
+			text = "REBORN_LL_QTY"
+			maxWidth = 420
+			maxHeight = 24
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ll_qty_m10"
+			position = { x = 380 y = 806 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "-10"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_QTY_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ll_qty_m1"
+			position = { x = 478 y = 806 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "-1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_QTY_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ll_qty_p1"
+			position = { x = 576 y = 806 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "+1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_QTY_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ll_qty_p10"
+			position = { x = 674 y = 806 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "+10"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_QTY_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_ll_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 350 height = 40 }
+
+		buttonType = {
+			name = "reborn_ll_entry_flag"
+			spriteType = "GFX_flag_small2"
+			position = { x = 8 y = 6 }
+		}
+		iconType = {
+			name = "reborn_ll_entry_flag_frame"
+			position = { x = 4 y = 2 }
+			spriteType = "GFX_small_flag_frame_thin2"
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_ll_entry_select"
+			position = { x = 56 y = 3 }
+			quadTextureSprite = "GFX_button_261x34"
+			buttonText = "REBORN_LL_ENTRY"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_LL_ENTRY_TT"
+			clicksound = click_default
+		}
+	}
+}

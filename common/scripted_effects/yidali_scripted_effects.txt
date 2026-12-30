@@ -1,0 +1,354 @@
+ita_zhimindi_gonglue = {
+	add_to_variable = {
+		ITA_total_reichskommissariats = 1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_count_down_alfred_rosenberg_upgrades > 0
+			}
+		}
+		#WARNING! If any of these values are changed - or other variables are added or removed - the same change must be done in the script block below, GER_worsen_rosenbergs_trait_effect, AND the loc string GER_rk_rosenberg_tt must be adjusted to reflect these changes
+		custom_effect_tooltip = yidali_modify_yidali_rodolfo_graziani_modifier_tt
+		add_to_variable = {
+			ITA_zhimindi_consumer_goods_factor = -0.008
+			tooltip = consumer_goods_factor_tt
+		}
+		add_to_variable = {
+			ITA_zhimindi_production_speed_arms_factory_factor = 0.01
+			tooltip = production_speed_arms_factory_factor_tt
+		}
+		add_to_variable = {
+			ITA_zhimindi_industrial_capacity_factory = 0.005
+			tooltip = industrial_capacity_factory_tt
+		}
+		subtract_from_variable = {
+			ITA_count_down_alfred_rosenberg_upgrades = 1
+		}
+		custom_effect_tooltip = yidali_times_GER_alfred_rosenberg_has_been_modified_tt
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = yidali_losing_rk_puppets_tt
+	}
+}
+
+ita_worsen_rosenbergs_trait_effect = {
+	add_to_variable = {
+		ITA_total_reichskommissariats = -1
+	}
+	if = {
+		limit = {
+			check_variable = {
+				ITA_count_down_alfred_rosenberg_upgrades < ITA_max_alfred_rosenberg_upgrades
+			}
+			#Don't go over the initial maximum limit
+		}
+		custom_effect_tooltip = yidali_modify_yidali_rodolfo_graziani_modifier_tt
+		add_to_variable = {
+			ITA_zhimindi_consumer_goods_factor = 0.008
+			tooltip = consumer_goods_factor_tt
+		}
+		add_to_variable = {
+			ITA_zhimindi_production_speed_arms_factory_factor = -0.01
+			tooltip = production_speed_arms_factory_factor_tt
+		}
+		add_to_variable = {
+			ITA_zhimindi_industrial_capacity_factory = -0.005
+			tooltip = industrial_capacity_factory_tt
+		}
+		add_to_variable = {
+			ITA_count_down_alfred_rosenberg_upgrades = 1
+		}
+		custom_effect_tooltip = yidali_times_GER_alfred_rosenberg_has_been_modified_tt
+	}
+}
+
+ITA_mofanzhimindi_bianliang_effect = {
+	set_variable = {
+		ITA_mofan_zhimindi_political_power_factor = 0.05
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_research_speed_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_consumer_goods_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_local_resources_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_production_speed_industrial_complex_factor = 0.05
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_production_speed_infrastructure_factor = 0.05
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_production_speed_supply_node_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_cic_to_overlord_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_zhimindi_mic_to_overlord_factor = 0
+	}
+	set_variable = {
+		ITA_mofan_out_of_supply_factor = 0
+	}
+}
+
+ITA_lianhegongye_bianliang_effect = {
+	set_variable = {
+		ITA_kuileigongye_industrial_capacity_factory = 0.05
+	}
+	set_variable = {
+		ITA_kuileigongye_line_change_production_efficiency_factor = 0.05
+	}
+	set_variable = {
+		ITA_kuileigongye_consumer_goods_factor = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_industry_air_damage_factor = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_industry_repair_factor = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_production_factory_max_efficiency_factor = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_production_factory_efficiency_gain_factor = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_air_equipment_upgrade_xp_cost = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_land_equipment_upgrade_xp_cost = 0
+	}
+	set_variable = {
+		ITA_kuileigongye_production_speed_buildings_factor = 0
+	}
+}
+
+ITA_sanjun_effect = {
+	set_variable = {
+		lujun_experience_gain_army_factor = 0
+	}
+	set_variable = {
+		lujun_experience_gain_army = 0.02
+	}
+	set_variable = {
+		lujun_production_speed_arms_factory_factor = 0
+	}
+	set_variable = {
+		lujun_army_org_factor = 0
+	}
+	set_variable = {
+		lujun_army_morale_factor = 0
+	}
+	set_variable = {
+		lujun_army_core_defence_factor = 0
+	}
+	set_variable = {
+		lujun_army_armor_defence_factor = 0
+	}
+	set_variable = {
+		lujun_army_armor_attack_factor = 0
+	}
+	set_variable = {
+		lujun_army_attack_speed_factor = 0
+	}
+	set_variable = {
+		lujun_production_speed_anti_air_building_factor = 0
+	}
+	set_variable = {
+		lujun_training_time_army_factor = 0
+	}
+	set_variable = {
+		lujun_conscription = 0
+	}
+	set_variable = {
+		lujun_army_defence_factor = 0
+	}
+	set_variable = {
+		lujun_army_attack_factor = 0
+	}
+	set_variable = {
+		lujun_special_forces_cap = 0
+	}
+	set_variable = {
+		lujun_max_planning_factor = 0
+	}
+	set_variable = {
+		lujun_planning_speed = 0
+	}
+	set_variable = {
+		lujun_max_command_power_mult = 0
+	}
+	set_variable = {
+		lujun_command_power_gain_mult = 0
+	}
+	set_variable = {
+		lujun_acclimatization_cold_climate_gain_factor = 0
+	}
+	set_variable = {
+		lujun_winter_attrition_factor = 0
+	}
+	set_variable = {
+		lujun_heat_attrition_factor = 0
+	}
+	set_variable = {
+		lujun_acclimatization_hot_climate_gain_factor = 0
+	}
+	set_variable = {
+		lujun_operative_slot = 0
+	}
+	set_variable = {
+		lujun_cas_damage_reduction = 0
+	}
+	set_variable = {
+		lujun_fezhengguijun_fangyu = 0
+	}
+	set_variable = {
+		lujun_feizhengguijun_zuzhidu = 0
+	}
+	set_variable = {
+		lujun_feizhengguijun_sudu = 0
+	}
+	set_variable = {
+		kongjun_air_ace_generation_chance_factor = 0
+	}
+	set_variable = {
+		kongjun_air_range_factor = 0
+	}
+	set_variable = {
+		kongjun_air_superiority_efficiency = 0
+	}
+	set_variable = {
+		kongjun_air_escort_efficiency = 0
+	}
+	set_variable = {
+		kongjun_air_intercept_efficiency = 0
+	}
+	set_variable = {
+		kongjun_air_agility_factor = 0
+	}
+	set_variable = {
+		kongjun_ground_attack_factor = 0
+	}
+	set_variable = {
+		kongjun_experience_gain_air = 0.02
+	}
+	set_variable = {
+		kongjun_conscription_factor = 0
+	}
+	set_variable = {
+		kongjun_air_strategic_bomber_bombing_factor = 0
+	}
+	set_variable = {
+		kongjun_air_cas_present_factor = 0
+	}
+	set_variable = {
+		kongjun_air_defence_factor = 0
+	}
+	set_variable = {
+		kongjun_air_accidents_factor = 0
+	}
+	set_variable = {
+		kongjun_air_training_xp_gain_factor = 0
+	}
+	set_variable = {
+		kongjun_air_manpower_requirement_factor = 0
+	}
+	set_variable = {
+		kongjun_naval_strike_attack_factor = 0
+	}
+	set_variable = {
+		kongjun_naval_strike_targetting_factor = 0
+	}
+	set_variable = {
+		kongjun_air_nav_efficiency = 0
+	}
+	set_variable = {
+		haijun_experience_gain_navy = 0.02
+	}
+	set_variable = {
+		haijun_mines_planting_by_fleets_factor = 0
+	}
+	set_variable = {
+		haijun_navy_anti_air_attack_factor = 0
+	}
+	set_variable = {
+		haijun_navy_spirit_category_type_cost_factor = 0
+	}
+	set_variable = {
+		haijun_convoy_retreat_speed = 0
+	}
+	set_variable = {
+		haijun_refit_speed = 0
+	}
+	set_variable = {
+		haijun_spotting_chance = 0
+	}
+	set_variable = {
+		haijun_repair_speed_factor = 0
+	}
+	set_variable = {
+		haijun_production_speed_dockyard_factor = 0
+	}
+	set_variable = {
+		haijun_industrial_capacity_dockyard = 0
+	}
+	set_variable = {
+		haijun_extra_marine_supply_grace = 0
+	}
+	set_variable = {
+		haijun_naval_invasion_capacity = 0
+	}
+	set_variable = {
+		haijun_naval_mines_effect_reduction = 0
+	}
+	set_variable = {
+		haijun_experience_gain_navy_unit_factor = 0
+	}
+	set_variable = {
+		haijun_naval_coordination = 0
+	}
+	set_variable = {
+		haijun_naval_equipment_upgrade_xp_cost = 0
+	}
+	set_variable = {
+		haijun_naval_morale_factor = 0
+	}
+	set_variable = {
+		haijun_screening_efficiency = 0
+	}
+	set_variable = {
+		haijun_convoy_escort_efficiency = 0
+	}
+	set_variable = {
+		haijun_navy_capital_ship_defence_factor = 0
+	}
+	set_variable = {
+		haijun_naval_accidents_chance = 0
+	}
+	set_variable = {
+		haijun_navy_screen_defence_factor = 0
+	}
+	set_variable = {
+		haijun_production_speed_coastal_bunker_factor = 0
+	}
+	set_variable = {
+		haijun_convoy_raiding_efficiency_factor = 0
+	}
+	set_variable = {
+		haijun_navy_submarine_attack_factor = 0
+	}
+	set_variable = {
+		haijun_navy_max_range_factor = 0
+	}
+	set_variable = {
+		haijun_amphibious_invasion = 0
+	}
+	set_variable = {
+		haijun_invasion_preparation = 0
+	}
+}

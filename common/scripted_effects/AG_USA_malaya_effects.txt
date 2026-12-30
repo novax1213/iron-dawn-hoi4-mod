@@ -1,0 +1,22 @@
+IRON_DAWN_USA_malaya_rubber_rights = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 333
+				state = 1023
+				state = 1024
+				state = 1059
+			}
+			is_owned_by = SAR
+			NOT = { has_state_flag = IRON_DAWN_USA_malaya_rubber }
+		}
+		set_state_flag = IRON_DAWN_USA_malaya_rubber
+		owner = {
+			give_resource_rights = {
+				receiver = USA
+				state = PREV
+				resources = { rubber }
+			}
+		}
+	}
+}

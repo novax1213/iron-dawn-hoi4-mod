@@ -1,0 +1,38 @@
+defined_text = {
+	name = GetRebornStPassage
+	text = { trigger = { has_country_flag = reborn_st_closed } localization_key = REBORN_ST_P_CLOSED }
+	text = { trigger = { has_country_flag = reborn_st_permit } localization_key = REBORN_ST_P_ALLOWED }
+	text = { localization_key = REBORN_ST_P_DEFAULT }
+}
+defined_text = {
+	name = GetRebornStTrade
+	text = { trigger = { has_country_flag = reborn_st_closed } localization_key = REBORN_ST_T_CLOSED }
+	text = { trigger = { has_country_flag = reborn_st_trading check_variable = { reborn_st_due > 0 } } localization_key = REBORN_ST_T_PAYING }
+	text = { trigger = { has_country_flag = reborn_st_trading } localization_key = REBORN_ST_T_FREE }
+	text = { localization_key = REBORN_ST_T_NONE }
+}
+defined_text = {
+	name = GetRebornStTradeSelf
+	text = { trigger = { has_country_flag = reborn_st_closed } localization_key = REBORN_ST_S_CLOSED }
+	text = { trigger = { check_variable = { reborn_st_due > 0 } } localization_key = REBORN_ST_S_PAYING }
+	text = { trigger = { has_country_flag = reborn_st_trading } localization_key = REBORN_ST_S_FREE }
+	text = { localization_key = REBORN_ST_S_NONE }
+}
+defined_text = {
+	name = GetRebornStMontreux
+	text = { trigger = { reborn_st_world_war = yes } localization_key = REBORN_ST_M_WAR }
+	text = { trigger = { reborn_st_montreux_done = yes } localization_key = REBORN_ST_M_DONE }
+	text = { localization_key = REBORN_ST_M_NOT }
+}
+defined_text = {
+	name = GetRebornStNavy
+	text = { trigger = { has_country_flag = reborn_st_closed } localization_key = REBORN_ST_N_NO }
+	text = { trigger = { has_country_flag = reborn_st_holder } localization_key = REBORN_ST_N_OWN }
+	text = { trigger = { has_country_flag = allowed_to_ist_strait has_country_flag = allowed_to_dard_strait } localization_key = REBORN_ST_N_YES }
+	text = { localization_key = REBORN_ST_N_ASK }
+}
+defined_text = {
+	name = GetRebornStFeeShown
+	text = { trigger = { has_country_flag = reborn_st_custom_fee } localization_key = REBORN_ST_FEE_CUSTOM }
+	text = { localization_key = REBORN_ST_FEE_COMMON }
+}

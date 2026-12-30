@@ -1,0 +1,198 @@
+### ==========================================================================
+### SHATTERED LAND - YALNIZ BURMA
+### Steam Workshop 1852163517
+### 29 Eylul 2026
+### ==========================================================================
+###
+### ISTENEN KAPSAM
+###     Modun 3891 dosyasindan yalniz Burma. Hindistan, Pakistan, Seylan,
+###     Nepal, Tibet, Goa, Bangladesh gibi diger ulkeler ALINMADI.
+###
+###
+### UC YENI IDEOLOJI - kullanicinin karari
+###     Burma odak agacinin 17 yeri Shattered Land'in kendi ideolojilerine
+###     dayaniyor. ruling_party = nationalist gibi satirlar ANA ideoloji
+###     istiyor, alt ideoloji yetmiyor. Kullanici "hepsini ekle" dedi:
+###         nationalist   (alt tur: nationalist)
+###         islamic       (alt tur: islamic)
+###         hindutva      (alt turler: hindutva1, buddhist)
+###     common/ideologies/00_ideologies.txt icin AGORA'nin dosyasi TABAN
+###     alindi, mevcut dort ideolojiye hic dokunulmadan uc blok eklendi.
+###     Bu oyun geneli bir degisiklik: her ulkenin siyaset ekraninda bu
+###     partiler goruneceK.
+###
+###
+### ALINAN ICERIK
+###     common/national_focus/burma.txt          170 odak
+###     common/characters/BRM.txt                AGORA tabani + 108 karakter
+###     common/ideas/burma.txt                   17 fikir
+###     common/ideas/SL_burma_bagimliliklar.txt  56 fikir (asagiya bak)
+###     history/countries/BRM - Burma.txt        SL surumu
+###     history/units/BRM_1936.txt               SL surumu
+###     interface/SL_burma_goals.gfx             182 sprite tanimi
+###     interface/SL_burma_parties.gfx           9 parti simgesi
+###     localisation/english/focus_burma_l_english.yml
+###     localisation/english/SL_burma_l_english.yml   614 anahtar
+###     gfx: 12 bayrak, 25 lider portresi, 6 parti simgesi,
+###          101 danisman portresi, 91 odak ikonu
+###
+###
+### NEDEN BAGIMLILIK DOSYASI
+###     Burma agaci, Shattered Land'in BASKA dosyalarinda tanimli 56 fikri
+###     kullaniyor (SL_admin_*, SL_comm_*, RAJ_total_war, hindutva_influence,
+###     war_for_independence ...). O dosyalari butun halinde almak AGORA'nin
+###     RAJ ve genel fikirlerini golgelerdi. Bu yuzden yalniz gereken
+###     bloklar cikarilip SL_burma_bagimliliklar.txt'ye alindi.
+###
+###
+### MODUN KENDI HATALARI - ONARILDI
+###     common/national_focus/burma.txt
+###         focus_tree blogu kapatilmamis, dosyanin parantez dengesi +1'di.
+###         Oyun dosyayi yarim okuyordu. Kapanis parantezi eklendi.
+###
+###     BUR_communist_mil2 (common/characters/BRM.txt)
+###         Boyle bir odak yok; var olan BUR_communist_mil'e yonlendirildi.
+###
+###     BRM_taming_the_dragon
+###         Ayni adli odak add_timed_idea ile 720 gun boyunca bu fikri
+###         veriyor ama fikir modun HICBIR dosyasinda tanimli degil. Odul
+###         bos kalmasin diye odagin temasina uygun olcude yazildi
+###         (army_org_factor 0.05, land_reinforce_rate 0.02).
+###
+###     BRM_advisor_nuclear_theorist / BRM_advisor_rocket_theorist
+###         BRM history'si bu iki karakteri aliyordu ama ikisi de hicbir
+###         yerde tanimli degil. Iki recruit_character satiri kaldirildi.
+###
+###
+### KAPSAM DISI BIRAKILAN ATIF
+###     PAK_searchlight
+###         Burma'nin bir odagi "Pakistan su odagi tamamladiysa" diye
+###         bakiyordu. Pakistan agaci entegre edilmedigi icin kosul zaten
+###         hic saglanamazdi; tanimsiz odak hatasi vermemesi icin
+###         always = no yazildi. Anlam ayni, hata yok.
+###
+###
+### CAKISMA VE GOLGELEME
+###     common/characters/BRM.txt   AGORA'nin dosyasi TABAN, SL'inkiler
+###                                 eklendi. AGORA'nin kendi Burma
+###                                 karakterleri duruyor.
+###     common/ideas/burma.txt      vanilla'nin ayni adli dosyasi 11 bayt
+###                                 (bos), kayip yok.
+###     history/countries/BRM       AGORA'nin 1266 baytlik kurulumu SL'in
+###                                 5738 baytlik surumuyle degisti.
+###                                 Baskent 995 Pegu yerine 288 Magwe.
+###     history/units/BRM_1936      vanilla'nin surumu golgelendi.
+###     common/ideologies           AGORA tabani korundu, uc ideoloji eklendi.
+###
+###     Burma'nin dokundugu 18 eyaletin hepsi bizim haritamizda var;
+###     288, 995 ve 997 zaten BRM'nin. Harita degisikligi GEREKMEDI,
+###     Shattered Land'in kendi eyalet ve map dosyalari ALINMADI.
+###
+###
+### DOGRULAMA
+###     karakter atfi 109  -> tanimsiz 0
+###     fikir atfi     72  -> tanimsiz 0
+###     odak atfi     118  -> tanimsiz 0
+###     ideoloji atfi  15  -> tanimsiz 0
+###     sprite dosya atfi  -> eksik 0 (shine_overlay vanilla'da)
+###     karakter portresi  -> eksik 0
+###     mod: 3660 dosya | parantez dengesi tam | yml'lerde BOM tam
+###     yedekler: agorasubmod_yedekler/_burma/
+###
+###
+### ==========================================================================
+### EK - SANAYI KURULUSLARI (29 Eylul 2026, ayni gun)
+### ==========================================================================
+###
+###     Ilk turda gozden kacti: Burma'nin sirketleri modun ayri bir
+###     dosyasinda (common/ideas/shatteredland_companies.txt) duruyor.
+###
+###     O dosyada 35 sirket var; allowed blogu BRM'yi kapsayan YALNIZ ALTI
+###     tanesi alindi. Tamamini almak Hindistan, Pakistan, Nepal gibi
+###     entegre edilmeyen ulkelerin 29 sirketini de getirirdi.
+###
+###         company_burmah_oil     (Burmah Oil)
+###         company_rub_co         (kaucuk)
+###         company_steel_co       (celik)
+###         company_ship_co        (denizcilik)
+###         company_banking_co     (bankacilik)
+###         company_coal_co        (komur)
+###
+###     -> common/ideas/SL_burma_sirketler.txt   (industrial_concern)
+###     -> interface/SL_burma_companies.gfx      6 simge tanimi
+###     -> 6 simge dosyasi ve 7 loc anahtari eklendi
+###
+###     Fikirler eksik degildi: Burma'nin 17 kendi fikri ve 56 bagimlilik
+###     fikri ilk turda gelmisti. Tarama tekrarlandi, BRM/BUR adli ya da
+###     allowed blogunda BRM gecen baska hicbir fikir kalmadi.
+###
+###
+### ==========================================================================
+### EK - DANISMAN OZELLIKLERI (29 Eylul 2026)
+### ==========================================================================
+###
+###     Belirti: oyunda Burma'nin siyasi danisman listesinde bir kismi
+###     duzgun gorunuyordu (ad + aciklama + fotograf), bir kismi yalniz
+###     ad olarak cikiyordu - ne aciklama ne simge.
+###
+###     Duzgun gorunenler AGORA'nin kendi Burma danismanlariydi; bos
+###     gorunenler Shattered Land'den gelenler.
+###
+###     SEBEP: danismanlarin traits bloklari SL'in kendi ozelliklerine
+###     bakiyor (SL_islamic_cleric_03, SL_labour_union_leader,
+###     SL_warmonger ...). Bu ozellikler common/country_leader/
+###     SLpol_traits.txt icinde ve ilk turda alinmamisti. Ozellik tanimsiz
+###     olunca motor danisman fikrini gecerli saymiyor; ne aciklama
+###     satirini basiyor ne de portreyi.
+###
+###     -> common/country_leader/SL_burma_traits.txt
+###        SLpol_traits.txt'de 344 ozellik var; yalniz BRM karakterlerinin
+###        kullandigi 54 tanesi alindi.
+###
+###     Yerellestirme zaten gelmisti (SL_ onekli anahtarlar ilk turda
+###     alinmisti): 54 ozelligin 54'unun adi, 40'inin aciklamasi var.
+###     Kalan 14'unun aciklamasi SL'de de yok; motor onlari degistirici
+###     listesinden kendi uretir.
+###
+###     Dogrulandi: BRM karakterlerinin 102 ozellik atfi -> tanimsiz 0.
+###
+###
+### ========================================================================
+### TAMAMLAMA VE HATA DUZELTMELERI (30 Eylul 2026)
+### ========================================================================
+###
+###     Canli error.log taramasinda kalan iki Burma sorunu bulundu:
+###       - BRM_1936 OOB, tanimsiz SL_INF_01 isim grubunu kullaniyordu.
+###       - Odaklardan olusan 16 generalin GFX_BRM_Gen_* sprite'lari yoktu.
+###
+###     Eklenen Burma-ozel bagimliliklar:
+###       common/unit_leader/SL_burma_traits.txt
+###       common/units/names_divisions/SL_burma_names_divisions.txt
+###       common/intelligence_agencies/SL_burma_agency.txt
+###       interface/SL_burma_leader_portraits.gfx
+###       interface/SL_burma_extra_goals.gfx
+###       interface/SL_burma_misc.gfx
+###       interface/SL_burma_texticons.gfx
+###
+###     Kaynagin yedi ozgun komutan ozelligi ve dokuz ozgun odak ikonu
+###     geri getirildi. Jade Peacock istihbarat teskilati ile ulke tarih
+###     metin simgeleri de yalniz BRM icin eklendi.
+###
+###     Son statik kontrol:
+###       odak kimligi 167 -> tekrar 0, tanimsiz baglanti 0
+###       odak ikonu 148 -> eksik sprite 0
+###       odaktan olusan general 16 -> eksik portre 0
+###       Burma dosyalari -> parantez hatasi 0, eksik texture 0
+
+### ==========================================================================
+### YAPAY ZEKA AGIRLIKLARI - 11 Ekim 2026
+### ==========================================================================
+###     Agacta hic ai_will_do yoktu; AI her catalda rastgele seciyordu ve
+###     cogu oyunda bagimsizliga sapiyordu. AI kukla iken Ingiliz dominion
+###     yolunda kalsin diye:
+###         base = 1000 BUR_eco, BUR_eco1, BUR_uni_strike, BUR_Ymba, BUR_golden_valley,
+###                     BUR_golden_valley2, BUR_Brit3, BUR_dominion
+###         kukla iken 0 (is_subject = yes)
+###                     BUR_rangoon_riots, BUR_thakin, BUR_gcba,
+###                     BUR_afpfl, BUR_freedombloc, BUR_communist_mil
+###     Oyuncu Burma'yi etkilemez; ai_will_do yalniz yapay zekaya islenir.

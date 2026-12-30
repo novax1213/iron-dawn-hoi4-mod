@@ -1,0 +1,37 @@
+### ==========================================================================
+### TESTMOD123 - YALNIZ SOVYET HARITA BOLUNMESI
+### 11 Ekim 2026
+### ==========================================================================
+###
+###     Kaynak: mod/testmod123 (AGORA+ tabanli harita modu). Yalniz Sovyet
+###     kismi alindi; Bulgaristan, Irak, Suriye ve AGORA+ kopyasi olan diger
+###     eyaletler ALINMADI.
+###
+###     YENI PROVINCE: 38 (testmod 13465-13514 icindeki Sovyet olanlar)
+###         -> 13465-13502 olarak yeniden numaralandi (ID'lerde bosluk olamaz).
+###     YENI EYALET: 8 -> 1132-1139 olarak yeniden numaralandi:
+###         testmod 1133->1132 1134->1133 1135->1134 1136->1135
+###                 1137->1136 1139->1137 1143->1138 1144->1139
+###     DEGISEN EYALET (13): 214 236 239 250 252 255 351 401 406 407 829 880 1101
+###         Testmod dosyalari oldugu gibi (insan gucu/bina paylastirmasi dahil).
+###
+###     HARITA DOSYALARI (submod artik bunlari eziyor):
+###         map/definition.csv   AGORA + 38 satir
+###         map/provinces.bmp    AGORA resmi + yalniz Sovyet bolgesindeki pikseller
+###                              (1962 piksel alindi, Sovyet disi 652 piksel geri alindi)
+###         map/unitstacks.txt   AGORA + yeni province'lerin 662 konumu
+###         map/railways.txt     AGORA + 3 Sovyet hatti (Suriye hatti alinmadi)
+###         map/buildings.txt    Sovyet eyaletlerinin satirlari testmod'dan
+###         map/strategicregions/ 133 134 135 137 150 40 (yeni province'ler eklendi)
+###     Ad dosyasi: localisation/english/AGORA_SOV_testmod_states_l_english.yml
+###
+###     NOT: Yeni province'ler cok kucuk (16-387 piksel; AGORA medyani 161).
+###     NOT: AGORA haritayi guncellerse bu dosyalar yeniden birlestirilmeli.
+###     NOT: testmod123 oyun listesinde KAPALI olmali (kendi haritasi bunlari ezer).
+### ==========================================================================
+###
+### KARARLARA YENI EYALETLER (ayni gun): bolunen eyaletleri isteyen 30 karara
+###   (olusturmalar, GER Reichskommissariat'lari, SOV/MON kararlari) yeni eyaletler
+###   eklendi: 1101->1132 236->1133 250->1134 252->1135 255->1136 351->1137 829->1138
+###   214/880->1139. 161 satir; listeler, kontrol sartlari ve cekirdek etkileri.
+###   Transcaucasia: amount 6 -> 15 (16 eyaletin %90'i).

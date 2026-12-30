@@ -1,0 +1,26 @@
+# Iron Dawn: scope is the state owner, ROOT is the occupier. True when both share the same culture or culture family.
+iron_dawn_war_kin_of_root = {
+	has_country_flag = iron_dawn_culture_heritage_fixed
+	ROOT = { has_country_flag = iron_dawn_culture_heritage_fixed }
+	check_variable = { iron_dawn_culture_origin > 0 }
+	OR = {
+		check_variable = { iron_dawn_culture_origin = ROOT.iron_dawn_culture_origin }
+		AND = {
+			check_variable = { iron_dawn_culture_family > 0 }
+			check_variable = { iron_dawn_culture_family = ROOT.iron_dawn_culture_family }
+			OR = {
+				check_variable = { iron_dawn_culture_origin = ROOT.iron_dawn_culture_origin }
+				NOR = {
+					check_variable = { iron_dawn_culture_origin = 437 }
+					check_variable = { iron_dawn_culture_origin = 15 }
+					check_variable = { iron_dawn_culture_origin = 29 }
+					check_variable = { iron_dawn_culture_origin = 7 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 437 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 15 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 29 }
+					check_variable = { ROOT.iron_dawn_culture_origin = 7 }
+				}
+			}
+		}
+	}
+}

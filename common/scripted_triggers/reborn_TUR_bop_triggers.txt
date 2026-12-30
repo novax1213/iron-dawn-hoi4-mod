@@ -1,0 +1,19 @@
+# Iron Dawn: path locks from the Kemalism-Islamism balance
+TUR_bop_ottoman_ok = {
+	custom_trigger_tooltip = {
+		tooltip = TUR_bop_ottoman_ok_tt
+		OR = {
+			NOT = { has_power_balance = { id = TUR_kemalism_islamism_bop } }
+			power_balance_value = { id = TUR_kemalism_islamism_bop value > 0.74 }
+		}
+	}
+}
+TUR_bop_kemalist_ok = {
+	custom_trigger_tooltip = {
+		tooltip = TUR_bop_kemalist_ok_tt
+		OR = {
+			NOT = { has_power_balance = { id = TUR_kemalism_islamism_bop } }
+			power_balance_value = { id = TUR_kemalism_islamism_bop value < 0 }
+		}
+	}
+}

@@ -1,0 +1,53 @@
+TUR_cw3_offensives = {
+	TUR_cw3_prepare_offensive = {
+		icon = hol_draw_up_staff_plans
+		allowed = { original_tag = TUR }
+		state_target = yes
+		targets = { 49 339 340 341 342 343 344 345 346 347 348 349 353 354 355 356 797 798 799 800 1089 1090 1091 1145 1146 1147 1148 1149 1150 }
+		target_trigger = {
+			FROM = { has_state_flag = TUR_cw3_unplanned_offensive }
+		}
+		available = {
+			NOT = { has_country_flag = TUR_cw3_preparing_offensive }
+			FROM = {
+				NOT = { has_state_flag = TUR_cw3_offensive_in_preparation }
+				OR = {
+					is_controlled_by = ROOT
+					any_neighbor_state = { is_controlled_by = ROOT }
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = { state = FROM }
+			highlight_color_before_active = 3
+			highlight_color_while_active = 2
+		}
+		on_map_mode = map_and_decisions_view
+		cost = 0
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_cw3_prepare_offensive|[From.GetName]"
+			hidden_effect = {
+				set_country_flag = { flag = TUR_cw3_preparing_offensive days = 30 value = 1 }
+				FROM = {
+					set_state_flag = { flag = TUR_cw3_offensive_in_preparation days = 30 value = 1 }
+				}
+			}
+		}
+		remove_effect = {
+			FROM = { TUR_cw3_clear_offensive = yes }
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				FROM = {
+					is_fully_controlled_by = ROOT
+					NOT = {
+						any_neighbor_state = { controller = { has_war_with = ROOT } }
+					}
+				}
+			}
+		}
+	}
+}

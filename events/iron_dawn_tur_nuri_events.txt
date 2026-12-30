@@ -1,0 +1,301 @@
+add_namespace = iron_dawn_nuri
+
+country_event = {
+	id = iron_dawn_nuri.1
+	title = iron_dawn_nuri.1.t
+	desc = iron_dawn_nuri.1.d
+	picture = GFX_report_event_journalists_speech
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iron_dawn_nuri.1.a
+		ai_chance = { base = 80 }
+		add_popularity = { ideology = fascism popularity = 0.05 }
+		army_experience = 10
+	}
+	option = {
+		name = iron_dawn_nuri.1.b
+		ai_chance = { base = 20 }
+		add_political_power = -25
+		add_popularity = { ideology = fascism popularity = 0.10 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.2
+	title = iron_dawn_nuri.2.t
+	desc = iron_dawn_nuri.2.d
+	picture = GFX_report_event_gre_militaristic_march
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iron_dawn_nuri.2.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		if = { limit = { NOT = { has_country_flag = TUR_nuri_battalions } } add_stability = -0.05 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.3
+	title = iron_dawn_nuri.3.t
+	desc = iron_dawn_nuri.3.d
+	picture = GFX_report_event_german_turkish_pact
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.3.a
+		ai_chance = { base = 100 }
+		FROM = { country_event = { id = iron_dawn_nuri.6 hours = 6 } }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = TUR_nuri_secret_deal } }
+		add_opinion_modifier = { target = FROM modifier = TUR_nuri_secret_deal }
+		add_political_power = 25
+		hidden_effect = { remove_opinion_modifier = { target = FROM modifier = GRE_strategic_enemy } }
+	}
+	option = {
+		name = iron_dawn_nuri.3.b
+		ai_chance = { base = 0 }
+		FROM = { add_political_power = 25 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.4
+	title = iron_dawn_nuri.4.t
+	desc = iron_dawn_nuri.4.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.4.a
+		ai_chance = { base = 100 }
+		FROM = { country_event = { id = iron_dawn_nuri.7 hours = 6 } }
+		FROM = { add_opinion_modifier = { target = ROOT modifier = TUR_nuri_secret_deal } }
+		add_opinion_modifier = { target = FROM modifier = TUR_nuri_secret_deal }
+		add_political_power = 25
+		hidden_effect = { remove_opinion_modifier = { target = FROM modifier = GRE_strategic_enemy } }
+	}
+	option = {
+		name = iron_dawn_nuri.4.b
+		ai_chance = { base = 0 }
+		FROM = { add_political_power = 25 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.5
+	title = iron_dawn_nuri.5.t
+	desc = iron_dawn_nuri.5.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.5.a
+		ai_chance = { base = 70 }
+		FROM = { transfer_state = 799 }
+		FROM = { add_political_power = 50 }
+	}
+	option = {
+		name = iron_dawn_nuri.5.b
+		ai_chance = { base = 30 }
+		FROM = { every_other_country = { limit = { owns_state = 799 } PREV = { create_wargoal = { type = take_state_focus target = PREV generator = { 799 } } } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.6
+	title = iron_dawn_nuri.6.t
+	desc = iron_dawn_nuri.6.d
+	picture = GFX_report_event_generic_factory
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.6.a
+		ai_chance = { base = 100 }
+		add_tech_bonus = { name = TUR_nuri_tb bonus = 1.0 uses = 1 category = cat_medium_armor }
+		add_tech_bonus = { name = TUR_nuri_tb bonus = 1.0 uses = 1 category = artillery }
+		797 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.7
+	title = iron_dawn_nuri.7.t
+	desc = iron_dawn_nuri.7.d
+	picture = GFX_report_event_airplane_factory
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.7.a
+		ai_chance = { base = 100 }
+		add_tech_bonus = { name = TUR_nuri_tb bonus = 1.0 uses = 2 category = air_equipment }
+		339 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.8
+	title = iron_dawn_nuri.8.t
+	desc = iron_dawn_nuri.8.d
+	picture = GFX_report_event_generic_oil
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iron_dawn_nuri.8.a
+		ai_chance = { base = 100 }
+		add_war_support = 0.05
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.9
+	title = iron_dawn_nuri.9.t
+	desc = iron_dawn_nuri.9.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.9.a
+		ai_chance = { base = 100 }
+		FROM = { country_event = { id = iron_dawn_nuri.10 days = 1 } }
+	}
+	option = {
+		name = iron_dawn_nuri.9.b
+		ai_chance = { base = 0 }
+		FROM = { set_country_flag = TUR_nuri_berlin_answered }
+		add_opinion_modifier = { target = FROM modifier = TUR_nuri_secret_deal }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.10
+	title = iron_dawn_nuri.10.t
+	desc = iron_dawn_nuri.10.d
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.10.a
+		ai_chance = { base = 100 }
+		set_country_flag = TUR_nuri_berlin_answered
+		add_war_support = 0.05
+		add_political_power = 50
+		FROM = { country_event = { id = iron_dawn_nuri.11 hours = 6 } }
+	}
+	option = {
+		name = iron_dawn_nuri.10.b
+		trigger = { owns_state = 229 }
+		ai_chance = { base = 0 }
+		set_country_flag = TUR_nuri_yielded
+		custom_effect_tooltip = TUR_nuri_yield_tt
+		add_stability = -0.15
+		FROM = { transfer_state = 229 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.11
+	title = iron_dawn_nuri.11.t
+	desc = iron_dawn_nuri.11.d
+	picture = GFX_report_event_german_speech
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.11.a
+		ai_chance = { base = 80 }
+		add_political_power = 50
+		add_opinion_modifier = { target = FROM modifier = TUR_nuri_broken_pact }
+	}
+	option = {
+		name = iron_dawn_nuri.11.b
+		ai_chance = { base = 20 modifier = { factor = 0 has_war_with = SOV } }
+		add_opinion_modifier = { target = FROM modifier = TUR_nuri_broken_pact }
+		create_wargoal = { type = take_state_focus target = FROM generator = { 229 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.12
+	title = iron_dawn_nuri.12.t
+	desc = iron_dawn_nuri.12.d
+	picture = GFX_report_event_generic_oil
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = iron_dawn_nuri.12.a
+		ai_chance = { base = 100 }
+		army_experience = 15
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.13
+	title = iron_dawn_nuri.13.t
+	desc = iron_dawn_nuri.13.d
+	picture = GFX_report_event_german_turkish_pact
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.13.a
+		ai_chance = { base = 85 }
+		diplomatic_relation = { country = FROM relation = military_access active = yes }
+		419 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		1000 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		add_political_power = 50
+	}
+	option = {
+		name = iron_dawn_nuri.13.b
+		ai_chance = { base = 15 }
+		FROM = { create_wargoal = { type = take_state_focus target = ROOT generator = { 419 1000 } } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.14
+	title = iron_dawn_nuri.14.t
+	desc = iron_dawn_nuri.14.d
+	picture = GFX_report_event_german_turkish_pact
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.14.a
+		ai_chance = { base = 100 }
+		FROM = { puppet = ROOT }
+	}
+	option = {
+		name = iron_dawn_nuri.14.b
+		ai_chance = { base = 0 }
+		FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.15
+	title = iron_dawn_nuri.15.t
+	desc = iron_dawn_nuri.15.d
+	picture = GFX_report_event_german_turkish_pact
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.15.a
+		ai_chance = { base = 100 }
+		FROM = { puppet = ROOT }
+	}
+	option = {
+		name = iron_dawn_nuri.15.b
+		ai_chance = { base = 0 }
+		FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_nuri.16
+	title = iron_dawn_nuri.16.t
+	desc = iron_dawn_nuri.16.d
+	picture = GFX_report_event_soldiers_marching
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_nuri.16.a
+		ai_chance = { base = 100 }
+		if = { limit = { owns_state = 676 } FROM = { transfer_state = 676 } }
+		if = { limit = { owns_state = 1103 } FROM = { transfer_state = 1103 } }
+		FROM = { puppet = ROOT }
+	}
+	option = {
+		name = iron_dawn_nuri.16.b
+		ai_chance = { base = 0 }
+		FROM = { add_state_claim = 676 add_state_claim = 1103 add_state_claim = 291 add_state_claim = 1010 add_state_claim = 1011 add_state_claim = 675 create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+	}
+}
+

@@ -1,0 +1,55 @@
+# Vichy scope. Settle each Tunisian state separately, once at formation.
+id_settle_tunisia = {
+    if = {
+        limit = {
+            country_exists = TUN
+            TUN = {
+                OR = {
+                    is_subject_of = FRA
+                    has_cosmetic_tag = TUN_protectorate
+                    has_cosmetic_tag = TUN_FRA
+                    has_cosmetic_tag = TUN_VIC
+                    AND = { is_subject = yes overlord = { original_tag = FRA } }
+                }
+            }
+        }
+        save_event_target_as = id_vichy_recipient
+        TUN = {
+            every_owned_state = {
+                limit = { is_on_continent = africa }
+                if = { limit = { is_controlled_by = ITA } transfer_state_to = ITA }
+                else_if = { limit = { is_controlled_by = IIY } transfer_state_to = IIY }
+                else = { transfer_state_to = event_target:id_vichy_recipient }
+            }
+        }
+    }
+}
+
+id_establish_bohemia = {
+    if = {
+        limit = { GER = { has_government = fascism } }
+        set_politics = { ruling_party = fascism elections_allowed = no }
+        set_popularities = { fascism = 70 neutrality = 20 democratic = 7 communism = 3 }
+    }
+    else = { set_politics = { ruling_party = GER elections_allowed = no } }
+}
+
+# German releases only. Never change Germany itself or a general German civil war.
+id_check_bohemian_release = {
+    if = {
+        limit = {
+            FROM = { tag = GER has_government = fascism }
+            NOT = { tag = GER }
+            OR = {
+                tag = RKH
+                AND = {
+                    OR = { original_tag = GER original_tag = WGR original_tag = CZE }
+                    capital_scope = { OR = { state = 9 state = 75 } }
+                    NOT = { any_owned_state = { NOT = { GER_is_RKH_state = yes } } }
+                }
+            }
+        }
+        id_establish_bohemia = yes
+        if = { limit = { NOT = { tag = RKH } } set_cosmetic_tag = RKH }
+    }
+}

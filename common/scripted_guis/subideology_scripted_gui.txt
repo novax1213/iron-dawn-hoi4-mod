@@ -1,0 +1,33 @@
+scripted_gui = {
+	subideology_name_ui = {
+		window_name = "added_ruling_party_info_countrydiplomacyview"
+		ai_enabled = { always = no }
+		context_type = selected_country_context
+		parent_window_token = selected_country_view
+		visible = {
+		}
+		effects = {
+		}
+
+	}
+
+	eif_country_faction_icon = {
+		window_name = "eif_country_faction_icon_info_countrydiplomacyview"
+        ai_enabled = { always = no }
+        context_type = selected_country_context
+        parent_window_token = selected_country_view_diplomacy
+
+        visible = {
+			is_in_faction = yes
+		}
+
+		effects = {
+		}
+
+		properties = {
+			country_faction_icon = {
+				image = "[GetFactionIcon]"
+			}
+		}
+	}
+}

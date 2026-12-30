@@ -1,0 +1,2493 @@
+focus_tree = {
+	id = LBA_loyalty_focus
+	default = no
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = LBA
+		}
+	}
+	continuous_focus_position = {
+		x = 50
+		y = 500
+	}
+	focus = {
+		id = LBA_libyan_crossroads
+		x = 28
+		y = 0
+		cost = 10
+		icon = GFX_focus_generic_improve_the_administration
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_crossroads|"
+			add_political_power = 100
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	focus = {
+		id = LBA_embrace_italian_rule
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_focus_CHI_utmost_loyalty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_libyan_crossroads
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_embrace_italian_rule|"
+			add_ideas = LBA_loyal_administration
+			add_autonomy_ratio = {
+				value = -0.05
+				localization = LBA_embrace_italian_rule_auto_tt
+			}
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_crossroads
+	}
+	focus = {
+		id = LBA_italian_settlers
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_focus_ETH_invite_italian_settlers
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_embrace_italian_rule
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_italian_settlers|"
+			add_ideas = LBA_italian_settlers_idea
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_embrace_italian_rule
+	}
+	focus = {
+		id = LBA_cultural_alignment
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_worker_administration
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_italian_settlers
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_cultural_alignment|"
+			add_ideas = LBA_cultural_alignment_idea
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_italian_settlers
+	}
+	focus = {
+		id = LBA_islamic_council
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_islamic_propaganda
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_cultural_alignment
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_islamic_council|"
+			add_ideas = LBA_islamic_council_idea
+			add_stability = 0.03
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cultural_alignment
+	}
+	focus = {
+		id = LBA_press_censorship
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_printing_press
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_cultural_alignment
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_press_censorship|"
+			add_ideas = LBA_press_bureau_idea
+			add_political_power = 40
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cultural_alignment
+	}
+	focus = {
+		id = LBA_public_works_program
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_public_works
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_islamic_council
+			focus = LBA_press_censorship
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_public_works_program|"
+			add_ideas = LBA_public_works_idea
+			add_stability = 0.04
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cultural_alignment
+	}
+	focus = {
+		id = LBA_education_reform
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_education
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_public_works_program
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_education_reform|"
+			add_ideas = LBA_education_reform_idea
+			add_political_power = 40
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			if = {
+				limit = {
+					has_idea = LBA_inadequate_education_admin
+				}
+				remove_ideas = LBA_inadequate_education_admin
+				add_ideas = LBA_education_admin_improved
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_public_works_program
+	}
+	focus = {
+		id = LBA_census_modernization
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_improve_the_administration
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_public_works_program
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_census_modernization|"
+			add_political_power = 50
+			add_stability = 0.03
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_public_works_program
+	}
+	focus = {
+		id = LBA_anti_corruption_policies
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_ARG_anti_corruption_policies
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_education_reform
+			focus = LBA_census_modernization
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_anti_corruption_policies|"
+			add_ideas = LBA_anti_corruption_idea
+			add_stability = 0.04
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_public_works_program
+	}
+	focus = {
+		id = LBA_libyan_loyalists_movement
+		x = 0
+		y = 1
+		cost = 10
+		icon = GFX_focus_AFG_contact_rural_loyalists
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_anti_corruption_policies
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_loyalists_movement|"
+			add_ideas = LBA_loyalist_movement
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.15
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_anti_corruption_policies
+	}
+	focus = {
+		id = LBA_roman_representation
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_AFG_parliamentary_democracy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_libyan_loyalists_movement
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_roman_representation|"
+			add_ideas = LBA_roman_representation_idea
+			add_political_power = 75
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_loyalists_movement
+	}
+	focus = {
+		id = LBA_legal_integration
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_AUS_lawmaking_leniency
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_libyan_loyalists_movement
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_legal_integration|"
+			add_ideas = LBA_legal_integration_idea
+			add_stability = 0.05
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_loyalists_movement
+	}
+	focus = {
+		id = LBA_deepen_the_bond
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_ITA_culto_del_duce
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_roman_representation
+			focus = LBA_legal_integration
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_deepen_the_bond|"
+			add_political_power = 60
+			add_autonomy_ratio = {
+				value = -0.1
+				localization = LBA_deepen_the_bond_auto_tt
+			}
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		available = {
+			LBA = {
+				is_subject_of = ITA
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_loyalists_movement
+	}
+	focus = {
+		id = LBA_loyal_dominion_of_italy
+		x = 0
+		y = 1
+		cost = 15
+		icon = GFX_focus_CZE_german_puppet
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_deepen_the_bond
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_loyal_dominion_of_italy|"
+			custom_effect_tooltip = LBA_form_loyal_dominion_unlock_tt
+			hidden_effect = {
+				set_country_flag = LBA_can_form_loyal_dominion
+			}
+		}
+		available = {
+			LBA = {
+				is_subject_of = ITA
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_deepen_the_bond
+	}
+	focus = {
+		id = LBA_balbo_full_authority
+		x = 2
+		y = 1
+		cost = 10
+		icon = GFX_focus_ITA_a_colonial_empire
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_loyal_dominion_of_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_balbo_full_authority|"
+			add_political_power = 75
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			if = {
+				limit = {
+					has_country_leader_with_trait = LBA_balbo_unfamiliar_governor
+				}
+				remove_trait = {
+					character = LBA_italo_balbo
+					trait = LBA_balbo_unfamiliar_governor
+					ideology = fascism_ideology
+				}
+				add_trait = {
+					character = LBA_italo_balbo
+					trait = LBA_balbo_governor_general
+					ideology = fascism_ideology
+				}
+			}
+			add_trait = {
+				character = LBA_italo_balbo
+				trait = LBA_balbo_full_authority_trait
+				ideology = fascism_ideology
+			}
+			ITA = {
+				set_autonomy = {
+					target = LBA
+					autonomous_state = autonomy_reichsprotectorate
+					freedom_level = 0.1
+				}
+			}
+			hidden_effect = {
+				set_country_flag = LBA_balbo_consolidated
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_loyal_dominion_of_italy
+	}
+	focus = {
+		id = LBA_outreach_to_egypt
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_diplomatic_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_loyal_dominion_of_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_outreach_to_egypt|"
+			add_ideas = LBA_egypt_outreach_idea
+			if = {
+				limit = {
+					EGY = {
+						exists = yes
+					}
+				}
+				add_opinion_modifier = {
+					target = EGY
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_loyal_dominion_of_italy
+	}
+	focus = {
+		id = LBA_outreach_to_the_levant
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_diplomatic_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_loyal_dominion_of_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_outreach_to_the_levant|"
+			add_political_power = 40
+			add_stability = 0.02
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_loyal_dominion_of_italy
+	}
+	focus = {
+		id = LBA_immigration_policy
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_ETH_invite_italian_settlers
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_outreach_to_egypt
+			focus = LBA_outreach_to_the_levant
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_immigration_policy|"
+			add_manpower = 5000
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_loyal_dominion_of_italy
+	}
+	focus = {
+		id = LBA_tripoli_benghazi_rivalry
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_improve_the_administration
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_immigration_policy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_tripoli_benghazi_rivalry|"
+			add_stability = 0.05
+			add_political_power = 40
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_immigration_policy
+	}
+	focus = {
+		id = LBA_governors_council
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_INS_eventual_autonomy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_immigration_policy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_governors_council|"
+			add_ideas = LBA_autonomy_council_idea
+			add_political_power = 50
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_immigration_policy
+	}
+	focus = {
+		id = LBA_local_autonomy_council
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_INS_eventual_autonomy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_tripoli_benghazi_rivalry
+			focus = LBA_governors_council
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_local_autonomy_council|"
+			add_political_power = 75
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 0
+						}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_immigration_policy
+	}
+	focus = {
+		id = LBA_pillar_of_the_empire
+		x = 0
+		y = 1
+		cost = 15
+		icon = GFX_focus_ITA_a_colonial_empire
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_local_autonomy_council
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_pillar_of_the_empire|"
+			add_ideas = LBA_pillar_of_empire_spirit
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			hidden_effect = {
+				set_global_flag = LBA_pillar_of_empire_achieved
+			}
+			if = {
+				limit = {
+					has_idea = LBA_fragmented_tribal_structure
+				}
+				remove_ideas = LBA_fragmented_tribal_structure
+				add_ideas = LBA_tribal_unity_restored
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_local_autonomy_council
+	}
+	focus = {
+		id = LBA_economic_integration_with_italy
+		x = -8
+		y = 1
+		cost = 10
+		icon = GFX_focus_INS_economic_integration
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_embrace_italian_rule
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_economic_integration_with_italy|"
+			add_ideas = LBA_economic_integration
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			custom_effect_tooltip = LBA_request_axis_aid_tt
+			if = {
+				limit = {
+					ITA = {
+						exists = yes
+					}
+				}
+				ITA = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = ITA
+					}
+				}
+			}
+			if = {
+				limit = {
+					GER = {
+						exists = yes
+					}
+				}
+				GER = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = GER
+					}
+				}
+				add_opinion_modifier = {
+					target = GER
+					modifier = LBA_gratitude_to_germany
+				}
+				GER = {
+					add_opinion_modifier = {
+						target = LBA
+						modifier = LBA_gratitude_to_germany
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_embrace_italian_rule
+	}
+	focus = {
+		id = LBA_libyan_infrastructure
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_CHL_expand_southern_infrastructure
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_economic_integration_with_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_infrastructure|"
+			add_ideas = LBA_infrastructure_boom
+			add_political_power = 50
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_economic_integration_with_italy
+	}
+	focus = {
+		id = LBA_state_owned_enterprises
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_INS_nationalized_private_sector
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_economic_integration_with_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_state_owned_enterprises|"
+			add_ideas = LBA_state_enterprises_idea
+			add_political_power = 50
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_economic_integration_with_italy
+	}
+	focus = {
+		id = LBA_cement_and_construction
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_industry_2
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_libyan_infrastructure
+			focus = LBA_state_owned_enterprises
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_cement_and_construction|"
+			add_stability = 0.02
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_economic_integration_with_italy
+	}
+	focus = {
+		id = LBA_electrification_program
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_electrification
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_cement_and_construction
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_electrification_program|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cement_and_construction
+	}
+	focus = {
+		id = LBA_road_network_expansion
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_improve_roads
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_cement_and_construction
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_road_network_expansion|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cement_and_construction
+	}
+	focus = {
+		id = LBA_railway_development
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_railroad
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_electrification_program
+			focus = LBA_road_network_expansion
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_railway_development|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+			if = {
+				limit = {
+					has_idea = LBA_libya_beyond_desert
+				}
+				remove_ideas = LBA_libya_beyond_desert
+				add_ideas = LBA_desert_supply_secured
+				random_owned_controlled_state = {
+					add_extra_state_shared_building_slots = 2
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_cement_and_construction
+	}
+	focus = {
+		id = LBA_water_and_desalination
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_farmland
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_railway_development
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_water_and_desalination|"
+			add_stability = 0.03
+			add_political_power = 30
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_railway_development
+	}
+	focus = {
+		id = LBA_fourth_shore_settlement
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_farmland
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_railway_development
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_fourth_shore_settlement|"
+			add_ideas = LBA_fourth_shore_idea
+			custom_effect_tooltip = LBA_rubber_plantation_tt
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_and_controlled_by = ROOT
+				}
+				add_resource = {
+					type = rubber
+					amount = 4
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_railway_development
+	}
+	focus = {
+		id = LBA_petroleum_survey
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_ARG_yacimientos_petroliferos_fiscales
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_water_and_desalination
+			focus = LBA_fourth_shore_settlement
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_petroleum_survey|"
+			add_ideas = LBA_petroleum_survey_idea
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_and_controlled_by = ROOT
+				}
+				add_resource = {
+					type = oil
+					amount = 6
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			custom_effect_tooltip = LBA_request_axis_aid_tt
+			if = {
+				limit = {
+					ITA = {
+						exists = yes
+					}
+				}
+				ITA = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = ITA
+					}
+				}
+			}
+			if = {
+				limit = {
+					GER = {
+						exists = yes
+					}
+				}
+				GER = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = GER
+					}
+				}
+				add_opinion_modifier = {
+					target = GER
+					modifier = LBA_gratitude_to_germany
+				}
+				GER = {
+					add_opinion_modifier = {
+						target = LBA
+						modifier = LBA_gratitude_to_germany
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_railway_development
+	}
+	focus = {
+		id = LBA_mineral_extraction
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_mineral_prospecting
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_petroleum_survey
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_mineral_extraction|"
+			add_ideas = LBA_mineral_extraction_idea
+			add_political_power = 50
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_and_controlled_by = ROOT
+				}
+				add_resource = {
+					type = tungsten
+					amount = 4
+				}
+				add_resource = {
+					type = chromium
+					amount = 3
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_petroleum_survey
+	}
+	focus = {
+		id = LBA_expand_tripoli_port
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_SOV_reinforce_western_naval_bases
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_petroleum_survey
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_expand_tripoli_port|"
+			add_ideas = LBA_tripoli_port_idea
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_petroleum_survey
+	}
+	focus = {
+		id = LBA_industrial_zones_tripoli
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_industry_investment
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_mineral_extraction
+			focus = LBA_expand_tripoli_port
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_industrial_zones_tripoli|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_petroleum_survey
+	}
+	focus = {
+		id = LBA_industrial_zones_benghazi
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_industry_investment
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_industrial_zones_tripoli
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_industrial_zones_benghazi|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_industrial_zones_tripoli
+	}
+	focus = {
+		id = LBA_state_owned_enterprises_2
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_industry_3
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_industrial_zones_tripoli
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_state_owned_enterprises_2|"
+			add_stability = 0.02
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_industrial_zones_tripoli
+	}
+	focus = {
+		id = LBA_five_year_economic_plan
+		x = 0
+		y = 2
+		cost = 15
+		icon = GFX_focus_generic_industry_3
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_industrial_zones_benghazi
+			focus = LBA_state_owned_enterprises_2
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_five_year_economic_plan|"
+			add_ideas = LBA_five_year_plan_spirit
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_and_controlled_by = ROOT
+				}
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				set_global_flag = LBA_five_year_plan_completed
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_industrial_zones_tripoli
+	}
+	focus = {
+		id = LBA_industrial_miracle
+		x = 0
+		y = 1
+		cost = 15
+		icon = GFX_focus_generic_industry_3
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_five_year_economic_plan
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_industrial_miracle|"
+			add_ideas = LBA_industry_capstone_spirit
+			random_owned_controlled_state = {
+				limit = {
+					is_owned_and_controlled_by = ROOT
+				}
+				add_resource = {
+					type = oil
+					amount = 6
+				}
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			if = {
+				limit = {
+					has_idea = LBA_colonial_economy_legacy
+				}
+				remove_ideas = LBA_colonial_economy_legacy
+				add_ideas = LBA_colonial_economy_resolved
+				add_political_power = 50
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_five_year_economic_plan
+	}
+	focus = {
+		id = LBA_trans_saharan_trade
+		x = 4
+		y = 1
+		cost = 10
+		icon = GFX_focus_CHI_negotiate_the_nine_powers_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_economic_integration_with_italy
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_trans_saharan_trade|"
+			add_ideas = LBA_trans_saharan_trade_idea
+			custom_effect_tooltip = LBA_request_axis_aid_tt
+			if = {
+				limit = {
+					ITA = {
+						exists = yes
+					}
+				}
+				ITA = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = ITA
+					}
+				}
+			}
+			if = {
+				limit = {
+					GER = {
+						exists = yes
+					}
+				}
+				GER = {
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+						producer = GER
+					}
+				}
+				add_opinion_modifier = {
+					target = GER
+					modifier = LBA_gratitude_to_germany
+				}
+				GER = {
+					add_opinion_modifier = {
+						target = LBA
+						modifier = LBA_gratitude_to_germany
+					}
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_economic_integration_with_italy
+	}
+	focus = {
+		id = LBA_libyan_currency_reform
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_currency_reforms
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_trans_saharan_trade
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_currency_reform|"
+			add_ideas = LBA_currency_reform_idea
+			add_stability = 0.05
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_trans_saharan_trade
+	}
+	focus = {
+		id = LBA_national_bank_of_libya
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_PER_national_bank
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_trans_saharan_trade
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_national_bank_of_libya|"
+			add_stability = 0.03
+			add_political_power = 40
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_trans_saharan_trade
+	}
+	focus = {
+		id = LBA_taxation_reform
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_currency_reforms
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_libyan_currency_reform
+			focus = LBA_national_bank_of_libya
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_taxation_reform|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_trans_saharan_trade
+	}
+	focus = {
+		id = LBA_customs_union_with_italy
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_GER_customs_union
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_taxation_reform
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_customs_union_with_italy|"
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_taxation_reform
+	}
+	focus = {
+		id = LBA_chamber_of_commerce
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_diplomatic_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_taxation_reform
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_chamber_of_commerce|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_taxation_reform
+	}
+	focus = {
+		id = LBA_textile_industry
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_CHL_enlarge_the_textile_industries
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_customs_union_with_italy
+			focus = LBA_chamber_of_commerce
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_textile_industry|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_taxation_reform
+	}
+	focus = {
+		id = LBA_fishing_fleet_expansion
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_PHI_rally_the_fisherfolk
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_textile_industry
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_fishing_fleet_expansion|"
+			add_manpower = 3000
+			add_political_power = 30
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_textile_industry
+	}
+	focus = {
+		id = LBA_tourism_development
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_diplomatic_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		prerequisite = {
+			focus = LBA_textile_industry
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_tourism_development|"
+			add_stability = 0.03
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_textile_industry
+	}
+	focus = {
+		id = LBA_telegraph_network
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_AFG_telegraph
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_fishing_fleet_expansion
+			focus = LBA_tourism_development
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_telegraph_network|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_textile_industry
+	}
+	focus = {
+		id = LBA_foreign_investment_drive
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_industry_investment
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_telegraph_network
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_foreign_investment_drive|"
+			custom_effect_tooltip = LBA_rubber_plantation_tt
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+				add_resource = {
+					type = rubber
+					amount = 3
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_telegraph_network
+	}
+	focus = {
+		id = LBA_trade_agreement_with_egypt
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_arms_trade
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_telegraph_network
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_trade_agreement_with_egypt|"
+			if = {
+				limit = {
+					EGY = {
+						exists = yes
+					}
+				}
+				add_opinion_modifier = {
+					target = EGY
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			add_political_power = 20
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 0
+						}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_telegraph_network
+	}
+	focus = {
+		id = LBA_trade_agreement_with_greece
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_arms_trade
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_foreign_investment_drive
+			focus = LBA_trade_agreement_with_egypt
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_trade_agreement_with_greece|"
+			if = {
+				limit = {
+					GRE = {
+						exists = yes
+					}
+				}
+				add_opinion_modifier = {
+					target = GRE
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+			add_political_power = 20
+			random_owned_controlled_state = {
+				limit = {
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_telegraph_network
+	}
+	focus = {
+		id = LBA_commercial_hub_capstone
+		x = 0
+		y = 1
+		cost = 15
+		icon = GFX_focus_generic_diplomatic_treaty
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		prerequisite = {
+			focus = LBA_trade_agreement_with_greece
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_commercial_hub_capstone|"
+			add_ideas = LBA_trade_capstone_spirit
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 3
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = dockyard
+						size > 0
+						include_locked = yes
+					}
+					is_coastal = yes
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			if = {
+				limit = {
+					has_idea = LBA_underdeveloped_industrial_base
+				}
+				remove_ideas = LBA_underdeveloped_industrial_base
+				add_ideas = LBA_industrial_base_modernized
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_trade_agreement_with_greece
+	}
+	focus = {
+		id = LBA_libyan_auxiliary_forces
+		x = 8
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_manpower
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_embrace_italian_rule
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_auxiliary_forces|"
+			add_manpower = 10000
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_embrace_italian_rule
+	}
+	focus = {
+		id = LBA_colonial_army_reform
+		x = -2
+		y = 1
+		cost = 10
+		icon = GFX_focus_PER_desert_training
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_libyan_auxiliary_forces
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_colonial_army_reform|"
+			add_ideas = LBA_colonial_army
+			army_experience = 30
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_auxiliary_forces
+	}
+	focus = {
+		id = LBA_pacify_the_senussi
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_CHL_avenge_the_pacification_of_araucania
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_colonial_army_reform
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_pacify_the_senussi|"
+			add_ideas = LBA_pacified_hinterland
+			add_stability = 0.05
+			if = {
+				limit = {
+					has_idea = LBA_senussi_resistance_wounds
+				}
+				remove_ideas = LBA_senussi_resistance_wounds
+				add_ideas = LBA_senussi_wounds_healed
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_colonial_army_reform
+	}
+	focus = {
+		id = LBA_desert_mobile_units
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_army_tanks2
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_colonial_army_reform
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_desert_mobile_units|"
+			add_ideas = LBA_desert_mobile_idea
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_colonial_army_reform
+	}
+	focus = {
+		id = LBA_artillery_corps
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_army_tanks2
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_pacify_the_senussi
+			focus = LBA_desert_mobile_units
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_artillery_corps|"
+			add_ideas = LBA_artillery_corps_idea
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_colonial_army_reform
+	}
+	focus = {
+		id = LBA_engineer_corps
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_military_academy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_artillery_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_engineer_corps|"
+			add_ideas = LBA_engineer_corps_idea
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_artillery_corps
+	}
+	focus = {
+		id = LBA_anti_tank_battalion
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_anti_tank_guns
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_artillery_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_anti_tank_battalion|"
+			add_ideas = LBA_anti_tank_idea
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_artillery_corps
+	}
+	focus = {
+		id = LBA_camel_corps
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_camel_corps
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_engineer_corps
+			focus = LBA_anti_tank_battalion
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_camel_corps|"
+			add_ideas = LBA_camel_corps_idea
+			add_manpower = 5000
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_artillery_corps
+	}
+	focus = {
+		id = LBA_military_academy_tripoli
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_generic_military_academy
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_camel_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_military_academy_tripoli|"
+			add_ideas = LBA_military_academy_idea
+			army_experience = 30
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_camel_corps
+	}
+	focus = {
+		id = LBA_reserve_mobilization_system
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_JAP_the_national_police_reserve
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_camel_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_reserve_mobilization_system|"
+			add_manpower = 8000
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_camel_corps
+	}
+	focus = {
+		id = LBA_libyan_expeditionary_corps
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_ITA_strengthen_ascari_corps
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_military_academy_tripoli
+			focus = LBA_reserve_mobilization_system
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_expeditionary_corps|"
+			add_ideas = LBA_expeditionary_corps_idea
+			army_experience = 30
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_camel_corps
+	}
+	focus = {
+		id = LBA_veteran_reintegration
+		x = -1
+		y = 1
+		cost = 10
+		icon = GFX_focus_CHL_mobilize_the_veteran_legionaries
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_libyan_expeditionary_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_veteran_reintegration|"
+			army_experience = 20
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_expeditionary_corps
+	}
+	focus = {
+		id = LBA_libyan_garrison_forces
+		x = 1
+		y = 1
+		cost = 10
+		icon = GFX_focus_BEL_legacy_of_the_belgian_airforce
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_libyan_expeditionary_corps
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_libyan_garrison_forces|"
+			add_ideas = LBA_garrison_forces_idea
+			add_manpower = 10000
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_expeditionary_corps
+	}
+	focus = {
+		id = LBA_join_italian_war_efforts
+		x = 0
+		y = 2
+		cost = 10
+		icon = GFX_focus_generic_full_social_mobilization
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		prerequisite = {
+			focus = LBA_veteran_reintegration
+			focus = LBA_libyan_garrison_forces
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_join_italian_war_efforts|"
+			add_ideas = LBA_war_efforts_idea
+			add_opinion_modifier = {
+				target = ITA
+				modifier = LBA_loyalty_to_italy
+			}
+			ITA = {
+				add_opinion_modifier = {
+					target = LBA
+					modifier = LBA_loyalty_to_italy
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = LBA_libyan_expeditionary_corps
+	}
+	focus = {
+		id = LBA_shield_of_the_dominion
+		x = 0
+		y = 1
+		cost = 15
+		icon = GFX_focus_GER_northern_shield
+		continue_if_invalid = no
+		cancel_if_invalid = yes
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		prerequisite = {
+			focus = LBA_join_italian_war_efforts
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|LBA_shield_of_the_dominion|"
+			add_ideas = LBA_shield_spirit
+			hidden_effect = {
+				set_global_flag = LBA_shield_of_dominion_completed
+			}
+			if = {
+				limit = {
+					has_idea = LBA_nascent_officer_corps
+				}
+				remove_ideas = LBA_nascent_officer_corps
+				add_ideas = LBA_professional_officer_corps
+			}
+			if = {
+				limit = {
+					has_idea = LBA_administrative_dependency_on_italy
+				}
+				remove_ideas = LBA_administrative_dependency_on_italy
+				add_ideas = LBA_administrative_autonomy_achieved
+			}
+		}
+		ai_will_do = {
+			factor = 15
+		}
+		relative_position_id = LBA_join_italian_war_efforts
+	}
+}

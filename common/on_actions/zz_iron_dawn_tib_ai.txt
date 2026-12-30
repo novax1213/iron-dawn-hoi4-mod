@@ -1,0 +1,21 @@
+# Iron Dawn: an AI China that already went to war with Tibet after Demand Tibet annexes it instead
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					has_completed_focus = CHI_id_demand_tibet
+					country_exists = TIB
+					has_war_with = TIB
+					NOT = { has_country_flag = iron_dawn_tib_annexed }
+				}
+				set_country_flag = iron_dawn_tib_annexed
+				white_peace = TIB
+				annex_country = { target = TIB transfer_troops = yes }
+				add_timed_idea = { idea = iron_dawn_tibet_union_debuff days = 365 }
+				remove_ideas = IRON_DAWN_CHI_tibet_campaign_idea
+			}
+		}
+	}
+}

@@ -1,0 +1,64 @@
+add_namespace = iron_dawn_ger_hun
+
+country_event = {
+	id = iron_dawn_ger_hun.1
+	title = iron_dawn_ger_hun.1.t
+	desc = iron_dawn_ger_hun.1.d
+	picture = GFX_report_event_german_politician_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_hun.1.a
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = FROM }
+			}
+			leave_faction = yes
+		}
+		FROM = { puppet = ROOT }
+		FROM = { country_event = { id = iron_dawn_ger_hun.2 hours = 6 } }
+	}
+
+	option = {
+		name = iron_dawn_ger_hun.1.b
+		ai_chance = {
+			base = 0
+		}
+		FROM = { country_event = { id = iron_dawn_ger_hun.3 hours = 6 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ger_hun.2
+	title = iron_dawn_ger_hun.2.t
+	desc = iron_dawn_ger_hun.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_hun.2.a
+	}
+}
+
+country_event = {
+	id = iron_dawn_ger_hun.3
+	title = iron_dawn_ger_hun.3.t
+	desc = iron_dawn_ger_hun.3.d
+	picture = GFX_report_event_german_politician_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_hun.3.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}

@@ -1,0 +1,54 @@
+on_actions = {
+	on_subject_free = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = EGY
+					has_cosmetic_tag = EGY_brit_puppet
+				}
+				drop_cosmetic_tag = yes
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = IRON_DAWN_ENG_suez_compliance }
+				}
+				set_global_flag = IRON_DAWN_ENG_suez_compliance
+				446 = {
+					if = {
+						limit = { is_owned_by = ENG }
+						set_compliance = 70
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = IRON_DAWN_EGY_sudan_given }
+					country_exists = EGY
+				}
+				set_global_flag = IRON_DAWN_EGY_sudan_given
+				every_state = {
+					limit = {
+						OR = {
+							state = 549
+							state = 551
+							state = 883
+							state = 884
+							state = 885
+							state = 886
+							state = 887
+							state = 767
+						}
+					}
+					if = {
+						limit = { is_owned_by = ENG }
+						EGY = { transfer_state = PREV }
+					}
+				}
+			}
+		}
+	}
+}

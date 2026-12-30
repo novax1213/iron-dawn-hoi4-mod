@@ -1,0 +1,354 @@
+# Iron Dawn: Soviet unrest. Scope SOV, weekly. Every breakaway nation has an unrest value 0-100 (iron_dawn_unrest_TAG).
+# Weekly gain = pressure x nation weight - 1 (+2 once its trigger city has fallen, +5 German operation, +2 sabotage, -6 secured).
+# Before the trigger city falls the value is capped at 70, afterwards at 100. At 100 (and city fallen) the nation breaks away.
+iron_dawn_sov_unrest_tick = {
+	if = {
+		limit = { has_war_with = GER }
+		set_temp_variable = { iron_dawn_p = 0 }
+		if = { limit = { has_stability < 0.60 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { has_stability < 0.45 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { has_war_support < 0.50 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { has_war_support < 0.30 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { surrender_progress > 0.10 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { surrender_progress > 0.30 } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { 202 = { iron_dawn_sov_axis_state = yes } } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { 195 = { iron_dawn_sov_axis_state = yes } } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { 217 = { iron_dawn_sov_axis_state = yes } } add_to_temp_variable = { iron_dawn_p = 1 } }
+		if = { limit = { 219 = { iron_dawn_sov_axis_state = yes } } add_to_temp_variable = { iron_dawn_p = 2 } }
+		set_temp_variable = { iron_dawn_pa = iron_dawn_sov_pct_A }
+		divide_temp_variable = { iron_dawn_pa = 50 }
+		set_temp_variable = { iron_dawn_pb = iron_dawn_sov_pct_B }
+		divide_temp_variable = { iron_dawn_pb = 50 }
+		add_to_temp_variable = { iron_dawn_p = iron_dawn_pa }
+		add_to_temp_variable = { iron_dawn_p = iron_dawn_pb }
+		# Turkmenistan
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_TMS } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 1.4 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_ca } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_TMS } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 217 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_TMS = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TMS min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_TMS = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TMS min = 0 max = 70 }
+			}
+		}
+		# Uzbekistan
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_UZB } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 1.4 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_ca } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_UZB } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 217 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_UZB = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_UZB min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_UZB = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_UZB min = 0 max = 70 }
+			}
+		}
+		# Tajikistan
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_TAJ } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 1.2 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_ca } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_TAJ } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 217 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_TAJ = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TAJ min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_TAJ = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TAJ min = 0 max = 70 }
+			}
+		}
+		# Kyrgyzstan
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_KYR } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 1.2 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_ca } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_KYR } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 217 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_KYR = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KYR min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_KYR = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KYR min = 0 max = 70 }
+			}
+		}
+		# Kazakhstan
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_KAZ } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.9 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_ca } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_KAZ } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_KAZ = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KAZ min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_KAZ = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KAZ min = 0 max = 70 }
+			}
+		}
+		# Yakutia
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_YAK } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.8 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_YAK } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_YAK = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_YAK min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_YAK = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_YAK min = 0 max = 70 }
+			}
+		}
+		# Evenkia
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_EVE } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.7 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_EVE } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_EVE = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_EVE min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_EVE = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_EVE min = 0 max = 70 }
+			}
+		}
+		# Far East
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_FER } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.6 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_FER } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_FER = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_FER min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_FER = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_FER min = 0 max = 70 }
+			}
+		}
+		# Altai
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_ALT } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.6 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_ALT } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_ALT = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_ALT min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_ALT = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_ALT min = 0 max = 70 }
+			}
+		}
+		# Buryatia
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_BYA } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.8 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_BYA } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_BYA = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_BYA min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_BYA = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_BYA min = 0 max = 70 }
+			}
+		}
+		# Khakassia
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_KHA } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.7 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_KHA } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_KHA = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KHA min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_KHA = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_KHA min = 0 max = 70 }
+			}
+		}
+		# Taymyr
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_TAY } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.5 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_TAY } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_TAY = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TAY min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_TAY = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_TAY min = 0 max = 70 }
+			}
+		}
+		# Yamal
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_YAM } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.5 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_YAM } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_YAM = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_YAM min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_YAM = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_YAM min = 0 max = 70 }
+			}
+		}
+		# Ob-Ugra
+		if = {
+			limit = { NOT = { has_country_flag = iron_dawn_frac_OVO } }
+			set_temp_variable = { iron_dawn_g = iron_dawn_p }
+			multiply_temp_variable = { iron_dawn_g = 0.5 }
+			add_to_temp_variable = { iron_dawn_g = -1 }
+			if = { limit = { has_country_flag = iron_dawn_gersup_sib } add_to_temp_variable = { iron_dawn_g = 5 } }
+			if = { limit = { has_country_flag = iron_dawn_gersab } add_to_temp_variable = { iron_dawn_g = 2 } }
+			if = { limit = { has_country_flag = iron_dawn_hold_OVO } add_to_temp_variable = { iron_dawn_g = -6 } }
+			if = {
+				limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+				add_to_temp_variable = { iron_dawn_g = 2 }
+				add_to_variable = { iron_dawn_unrest_OVO = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_OVO min = 0 max = 100 }
+			}
+			else = {
+				add_to_variable = { iron_dawn_unrest_OVO = iron_dawn_g }
+				clamp_variable = { var = iron_dawn_unrest_OVO min = 0 max = 70 }
+			}
+		}
+	}
+	else = {
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_TMS } } add_to_variable = { iron_dawn_unrest_TMS = -3 } clamp_variable = { var = iron_dawn_unrest_TMS min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_UZB } } add_to_variable = { iron_dawn_unrest_UZB = -3 } clamp_variable = { var = iron_dawn_unrest_UZB min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_TAJ } } add_to_variable = { iron_dawn_unrest_TAJ = -3 } clamp_variable = { var = iron_dawn_unrest_TAJ min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_KYR } } add_to_variable = { iron_dawn_unrest_KYR = -3 } clamp_variable = { var = iron_dawn_unrest_KYR min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_KAZ } } add_to_variable = { iron_dawn_unrest_KAZ = -3 } clamp_variable = { var = iron_dawn_unrest_KAZ min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_YAK } } add_to_variable = { iron_dawn_unrest_YAK = -3 } clamp_variable = { var = iron_dawn_unrest_YAK min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_EVE } } add_to_variable = { iron_dawn_unrest_EVE = -3 } clamp_variable = { var = iron_dawn_unrest_EVE min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_FER } } add_to_variable = { iron_dawn_unrest_FER = -3 } clamp_variable = { var = iron_dawn_unrest_FER min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_ALT } } add_to_variable = { iron_dawn_unrest_ALT = -3 } clamp_variable = { var = iron_dawn_unrest_ALT min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_BYA } } add_to_variable = { iron_dawn_unrest_BYA = -3 } clamp_variable = { var = iron_dawn_unrest_BYA min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_KHA } } add_to_variable = { iron_dawn_unrest_KHA = -3 } clamp_variable = { var = iron_dawn_unrest_KHA min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_TAY } } add_to_variable = { iron_dawn_unrest_TAY = -3 } clamp_variable = { var = iron_dawn_unrest_TAY min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_YAM } } add_to_variable = { iron_dawn_unrest_YAM = -3 } clamp_variable = { var = iron_dawn_unrest_YAM min = 0 max = 100 } }
+		if = { limit = { NOT = { has_country_flag = iron_dawn_frac_OVO } } add_to_variable = { iron_dawn_unrest_OVO = -3 } clamp_variable = { var = iron_dawn_unrest_OVO min = 0 max = 100 } }
+	}
+}
+
+# Cuts the unrest of every nation by 20 (NKVD deportations and purges).
+iron_dawn_sov_unrest_cut_all = {
+	add_to_variable = { iron_dawn_unrest_TMS = -20 }
+	clamp_variable = { var = iron_dawn_unrest_TMS min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_UZB = -20 }
+	clamp_variable = { var = iron_dawn_unrest_UZB min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_TAJ = -20 }
+	clamp_variable = { var = iron_dawn_unrest_TAJ min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_KYR = -20 }
+	clamp_variable = { var = iron_dawn_unrest_KYR min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_KAZ = -20 }
+	clamp_variable = { var = iron_dawn_unrest_KAZ min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_YAK = -20 }
+	clamp_variable = { var = iron_dawn_unrest_YAK min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_EVE = -20 }
+	clamp_variable = { var = iron_dawn_unrest_EVE min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_FER = -20 }
+	clamp_variable = { var = iron_dawn_unrest_FER min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_ALT = -20 }
+	clamp_variable = { var = iron_dawn_unrest_ALT min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_BYA = -20 }
+	clamp_variable = { var = iron_dawn_unrest_BYA min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_KHA = -20 }
+	clamp_variable = { var = iron_dawn_unrest_KHA min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_TAY = -20 }
+	clamp_variable = { var = iron_dawn_unrest_TAY min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_YAM = -20 }
+	clamp_variable = { var = iron_dawn_unrest_YAM min = 0 max = 100 }
+	add_to_variable = { iron_dawn_unrest_OVO = -20 }
+	clamp_variable = { var = iron_dawn_unrest_OVO min = 0 max = 100 }
+	add_to_variable = { iron_dawn_sov_map_dirty = 1 }
+}

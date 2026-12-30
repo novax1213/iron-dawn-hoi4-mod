@@ -1,0 +1,15 @@
+# Iron Dawn: scope is the occupier. Gives every state it occupies the compliance steps of the wartime resistance bonus.
+iron_dawn_war_resist_comp_check = {
+	every_controlled_state = {
+		limit = { NOT = { is_owned_by = ROOT } NOT = { has_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_1 } } }
+		add_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_1 }
+		add_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_2 }
+		add_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_3 }
+		add_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_4 }
+		add_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_5 }
+	}
+	every_controlled_state = {
+		limit = { NOT = { is_owned_by = ROOT } has_dynamic_modifier = { modifier = iron_dawn_war_resist_comp_1 } }
+		force_update_dynamic_modifier = yes
+	}
+}

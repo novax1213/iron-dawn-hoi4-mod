@@ -1,0 +1,86 @@
+capital = 448
+oob = "LBA_1936"
+
+set_stability = 0.5
+set_war_support = 0.6
+
+add_ideas = {
+	LBA_colonial_economy_legacy
+	LBA_fragmented_tribal_structure
+	LBA_senussi_resistance_wounds
+	LBA_inadequate_education_admin
+	LBA_libya_beyond_desert
+	LBA_administrative_dependency_on_italy
+	LBA_underdeveloped_industrial_base
+	LBA_nascent_officer_corps
+}
+
+add_offsite_building = { type = industrial_complex level = 2 }
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_recon = 1
+	support_weapons = 1
+	gw_artillery = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	basic_train = 1
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		gwtank = 1
+	}
+}
+
+set_convoys = 30
+
+#Leaders
+recruit_character = LBA_italo_balbo
+recruit_character = LBA_bashir_es_sadawi
+recruit_character = LBA_muhammadar_reda
+recruit_character = LBA_idris_senussi
+recruit_character = LBA_mustafa_al_marghani
+
+#Political Advisors
+recruit_character = LBA_sedik_al_Mahmudi
+recruit_character = LBA_Mahmud_al_Muntasir
+recruit_character = LBA_Abdollah_al_Malaki
+recruit_character = LBA_Muhammad_Sakizli
+recruit_character = LBA_Gayhri_Mansur
+recruit_character = LBA_Yusuf_Islam
+
+recruit_character = LBA_hist_omar_al_mukhtar
+
+recruit_character = LBA_ita_graziani
+recruit_character = LBA_ita_badoglio
+recruit_character = LBA_ita_bastico
+recruit_character = LBA_ita_siciliani
+recruit_character = LBA_ita_guillet
+
+recruit_character = LBA_adv_intelligence
+recruit_character = LBA_adv_army
+recruit_character = LBA_adv_economy
+recruit_character = LBA_adv_industry
+recruit_character = LBA_adv_naval
+recruit_character = LBA_adv_politic1
+recruit_character = LBA_adv_politic2
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 0
+	fascism = 100
+	communism = 0
+	neutrality = 0
+}

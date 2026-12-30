@@ -1,0 +1,25 @@
+# scope = SOV, weekly. If Germany has not entered Moscow (state 219) during 104 weeks (2 years) of war,
+# the USSR gets a resilience bonus against it. Game rule "Soviet Breakup" can switch this off.
+iron_dawn_sov_resilience_check = {
+	if = {
+		limit = {
+			has_war_with = GER
+			iron_dawn_sov_buff_on = yes
+			NOT = { has_country_flag = iron_dawn_sov_resilience_on }
+			NOT = { has_country_flag = iron_dawn_sov_moscow_lost }
+		}
+		if = {
+			limit = { 219 = { iron_dawn_sov_axis_state = yes } }
+			set_country_flag = iron_dawn_sov_moscow_lost
+		}
+		else = {
+			add_to_variable = { iron_dawn_sov_war_weeks = 1 }
+			if = {
+				limit = { check_variable = { iron_dawn_sov_war_weeks > 103 } }
+				set_country_flag = iron_dawn_sov_resilience_on
+				add_dynamic_modifier = { modifier = iron_dawn_sov_resilience }
+				every_country = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.30 } }
+			}
+		}
+	}
+}

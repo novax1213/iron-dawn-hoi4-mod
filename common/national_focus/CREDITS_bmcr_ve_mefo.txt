@@ -1,0 +1,81 @@
+### ==========================================================================
+### BETTER MECHANICS: CIVILIAN FACTORY RESOURCES ENTEGRASYONU
+### Steam Workshop 3699372876
+### 29 Eylul 2026
+### ==========================================================================
+###
+### MODUN ICERIGI
+###     Sivil fabrikalari celik, krom ve petrol tuketir hale getiriyor.
+###     On dosya, hepsi BMCR_ onekli - hicbir vanilla/AGORA dosyasini
+###     ezmiyor, golge kaybi riski yok. Dosyalar oldugu gibi kopyalandi.
+###
+###         common/scripted_effects/BMCR_scripted_effects.txt   (ana motor)
+###         common/dynamic_modifiers/BMCR_dynamic_modifiers.txt
+###         common/decisions/BMCR_rationing_decisions.txt
+###         common/decisions/categories/BMCR_categories.txt
+###         common/on_actions/BMCR_on_actions.txt
+###         common/ai_strategy/BMCR_ai_strategy.txt
+###         common/scripted_localisation/BMCR_scripted_localisation.txt
+###         events/BMCR_events.txt
+###         localisation/english/BMCR_l_english.yml
+###         localisation/russian/BMCR_l_russian.yml
+###
+###     NASIL CALISIYOR
+###         15'ten fazla sivil fabrikasi olan ulkeler kademeli olarak
+###         celik / krom / petrol tuketir. Hafif sanayi (tuketim mallari,
+###         ticaret, ozel projeler) daha az harcar; insaat ve onarim daha
+###         cok. Insaat teknolojileri tuketimi kademe basina dusurur.
+###
+###         Kitlik cezalari kaynaga gore ayrisir:
+###             celik  -> bina yapim hizi + sanayi onarim hizi duser
+###             krom   -> tuketim mallari orani yukselir
+###             petrol -> bina hizi duser, siyasi guc erir,
+###                       haftalik istikrar sizar
+###
+###         Yedi kademeli sivil yakit tayin politikasi karari eklendi.
+###         Yapay zeka yakit sifirlanana kadar Standart'ta kalir, sonra
+###         Orta Tayin'a geceR, yakit gelince geri doner.
+###
+###         Kaynak acigi varken yapay zekanin sivil fabrika insaati
+###         durdurulur (building_target = -10000).
+###
+###     CAKISMA KONTROLU
+###         On dosya adinin hicbiri vanilla, AGORA, RPT veya bizde yok.
+###         BMCR_ev namespace'i bos. resource@steel / chromium / oil
+###         tokenlari zaten senkron listede.
+###
+###     NOT: mod oyun listesinde bizden SONRA yuklu. Dosyalar birebir ayni
+###     oldugu icin fark etmez; ama BMCR dosyalarini ileride duzenlersek
+###     Workshop surumunun kapatilmasi gerekir.
+###
+###
+### ==========================================================================
+### MEFO BILLS - ASKERI BONUS %10 -> %20
+### ==========================================================================
+###
+###     MEFO Bills bu modpackte GER_mefo_bills_modifier dinamik
+###     degistiricisiyle calisiyor; degerleri degiskenlerden okuyor.
+###     Askeri tarafi tek bir degisken: askeri fabrika YAPIM HIZI.
+###
+###     history/countries/GER - Germany.txt
+###         set_variable = {
+###             GER_industrial_production_speed_arms_factory_factor = 0.1 }
+###         ->  0.2
+###
+###     Dosyanin kendi notu: "REMINDER to always update the fake NS if
+###     these numbers are altered!" 1936 ve 1939 yer imlerinde gorunen
+###     MEFO kutusu gercek degistirici degil, SAHTE bir ulusal ruh; metni
+###     elle yazilmis. Iki metin de guncellendi:
+###
+###     localisation/english/replace/AGORA_mefo_l_english.yml
+###         GER_mefo_bills_1936_fake_ns_tt   +10.00%  ->  +20.00%
+###         GER_mefo_bills_1939_fake_ns_tt   +15.00%  ->  +25.00%
+###         (1939 baslangici odaklardan +%5 aldigi icin 15 idi)
+###
+###     replace/ klasoru kullanildi: vanilla anahtarini ezerken loc key
+###     collision uretmez.
+###
+###     Dokunulmayan: tersane yapim hizi (0.1), tuketim mallari (0.1),
+###     istihbarat degerleri. Bunlar askeri bonus degil.
+###     Ingilizce disindaki dillerde yer imi metni hala eski sayiyi
+###     gosterir - oyun ici gercek deger dogru.

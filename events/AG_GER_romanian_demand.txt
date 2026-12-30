@@ -1,0 +1,70 @@
+add_namespace = iron_dawn_ger_rom
+
+country_event = {
+	id = iron_dawn_ger_rom.1
+	title = iron_dawn_ger_rom.1.t
+	desc = iron_dawn_ger_rom.1.d
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_rom.1.a
+		ai_chance = {
+			base = 100
+		}
+		if = {
+			limit = {
+				is_in_faction = yes
+				NOT = { is_in_faction_with = FROM }
+			}
+			leave_faction = yes
+		}
+		add_ideas = GER_development_of_economic_relations_ns
+		FROM = {
+			set_autonomy = {
+				target = ROOT
+				autonomy_state = autonomy_satellite
+			}
+		}
+		FROM = { country_event = { id = iron_dawn_ger_rom.2 hours = 6 } }
+	}
+
+	option = {
+		name = iron_dawn_ger_rom.1.b
+		ai_chance = {
+			base = 0
+		}
+		FROM = { country_event = { id = iron_dawn_ger_rom.3 hours = 6 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ger_rom.2
+	title = iron_dawn_ger_rom.2.t
+	desc = iron_dawn_ger_rom.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_rom.2.a
+	}
+}
+
+country_event = {
+	id = iron_dawn_ger_rom.3
+	title = iron_dawn_ger_rom.3.t
+	desc = iron_dawn_ger_rom.3.d
+	picture = GFX_report_event_german_politician_speech
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_ger_rom.3.a
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FROM
+		}
+	}
+}

@@ -1,0 +1,57 @@
+TUR_cal_protectorate_category = {
+	TUR_cal_demand_submission = {
+		icon = GFX_decision_generic_political_discourse
+		cost = 50
+		days_re_enable = 60
+		fire_only_once = no
+		targets = { ALB BUL IRQ SYR LEB JOR SAU YEM KUW EGY LBA TUN AZR GEO ARM PER }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = {
+						exists = yes
+						NOT = { is_subject_of = ROOT }
+						NOT = { has_war_with = ROOT }
+						NOT = { is_in_faction_with = ROOT }
+					}
+					AND = {
+						exists = no
+						any_state = { is_core_of = PREV NOT = { is_owned_by = ROOT } }
+					}
+				}
+			}
+		}
+		visible = { has_country_flag = TUR_cal_protectorates }
+		available = {
+			has_war = no
+			FROM = {
+				OR = {
+					exists = no
+					is_subject = yes
+					AND = { has_war = no is_faction_leader = no }
+				}
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_cal_demand_submission|[From.GetName]"
+			save_global_event_target_as = tur_cal_caliph
+			FROM = { save_global_event_target_as = tur_cal_req }
+			if = {
+				limit = { FROM = { exists = no } }
+				custom_effect_tooltip = TUR_cal_ask_owner_tt
+				random_state = {
+					limit = { is_core_of = FROM NOT = { is_owned_by = ROOT } }
+					OWNER = { save_global_event_target_as = tur_cal_asked country_event = { id = reborn_tur_cal.4 days = 1 } }
+				}
+			}
+			else_if = {
+				limit = { FROM = { is_subject = yes } }
+				custom_effect_tooltip = TUR_cal_ask_overlord_tt
+				FROM = { OVERLORD = { save_global_event_target_as = tur_cal_asked country_event = { id = reborn_tur_cal.4 days = 1 } } }
+			}
+			else = {
+				FROM = { save_global_event_target_as = tur_cal_asked country_event = { id = reborn_tur_cal.1 days = 1 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

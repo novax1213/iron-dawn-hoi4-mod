@@ -1,0 +1,3132 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = peru_focus
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	continuous_focus_position = { x = 100 y = 4050 }
+	default = no
+	shortcut = {
+		name = PRU_the_inca_empire_shortcut
+		target = PRU_our_war_of_independence
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = PRU_fascism_shortcut
+		target = PRU_the_people_serve_the_state
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = PRU_democracy_and_liberty_shortcut
+		target = PRU_the_state_serves_the_people
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = PRU_the_revolution_shortcut
+		target = PRU_communist_peru
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = PRU_the_looming_war_shortcut
+		target = PRU_address_the_border_tensions
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = PRU_fuerzas_armadas_shortcut
+		target = PRU_fuerzas_armadas
+		scroll_wheel_factor = 1.3
+	}
+	focus = {
+		id = PRU_repairing_the_nation
+		icon = GFX_PRU_perunationalism
+		x = 17
+		y = 0
+		available = {
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 10
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_repairing_the_nation|"
+			add_political_power = 100
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = PRU_the_1933_constitution...
+		icon = "GFX_focus_what_are_we"
+		prerequisite = { focus = PRU_repairing_the_nation }
+		relative_position_id = PRU_repairing_the_nation
+		x = -5
+		y = 1
+		ai_will_do = {
+			base = 40
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_1933_constitution...|"
+			add_ideas = PRU_what_is_our_nation
+		}
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = PRU_a_presidential_republic
+		icon = "GFX_focus_presidential_republic"
+		prerequisite = { focus = PRU_the_1933_constitution... }
+		relative_position_id = PRU_the_1933_constitution...
+		mutually_exclusive = { focus = PRU_the_best_of_both_worlds focus = PRU_a_parliamentary_republic }
+		x = -2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 20
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_a_presidential_republic|"
+			remove_ideas = PRU_what_is_our_nation
+			add_ideas = PRU_presidential_republic
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = PRU_a_parliamentary_republic
+		icon = "GFX_focus_parliamentary_republic"
+		prerequisite = { focus = PRU_the_1933_constitution... }
+		relative_position_id = PRU_the_1933_constitution...
+		mutually_exclusive = { focus = PRU_the_best_of_both_worlds focus = PRU_a_presidential_republic }
+		x = 2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_a_parliamentary_republic|"
+			remove_ideas = PRU_what_is_our_nation
+			add_ideas = PRU_parliamentary_republic
+			custom_effect_tooltip = PRU_facism_warning
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_STABILITY}
+	}
+	focus = {
+		id = PRU_the_best_of_both_worlds
+		icon = "GFX_goal_tripartite_pact"
+		prerequisite = { focus = PRU_the_1933_constitution... }
+		relative_position_id = PRU_the_1933_constitution...
+		mutually_exclusive = { focus = PRU_a_parliamentary_republic focus = PRU_a_presidential_republic }
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 10
+			}
+			modifier = {
+				factor = 50
+				BOL = {
+					has_completed_focus = BOL_empower_the_young_officers
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_best_of_both_worlds|"
+			remove_ideas = PRU_what_is_our_nation
+			add_ideas = PRU_mixed_republic
+		}
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_STABILITY}
+	}
+	focus = {
+		id = PRU_ban_socialism
+		icon = "GFX_ARG_rid_communism"
+		prerequisite = { focus = PRU_the_best_of_both_worlds focus = PRU_a_presidential_republic }
+		relative_position_id = PRU_the_best_of_both_worlds
+		mutually_exclusive = { focus = PRU_strengthen_civil_liberties }
+		x = -1
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 30
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 40
+			}
+			modifier = {
+				factor = 80
+				BOL = {
+					has_completed_focus = BOL_empower_the_young_officers
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_ban_socialism|"
+			add_popularity = {
+				ideology = communism
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.15
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			PRU = {
+				set_country_flag = PRU_que_exclu
+			}
+			custom_effect_tooltip = PRU_unlock_exclu_que
+			PRU_partidos_update_que = yes
+		}
+		cost = 4
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_CAUDILLISMO FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = PRU_oppress_the_communists
+		icon = GFX_goal_generic_forceful_treaty
+		prerequisite = { focus = PRU_ban_socialism }
+		relative_position_id = PRU_ban_socialism
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 40
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_oppress_the_communists|"
+			add_ideas = PRU_communist_oppression
+			add_ideas = PRU_fascist_oppression
+		}
+		cost = 8
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_strengthen_civil_liberties
+		icon = "GFX_goal_generic_national_unity"
+		prerequisite = { focus = PRU_a_parliamentary_republic focus = PRU_the_best_of_both_worlds }
+		relative_position_id = PRU_a_parliamentary_republic
+		mutually_exclusive = { focus = PRU_ban_socialism }
+		x = -1
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 40
+			modifier = {
+				factor = 80
+				BOL = {
+					has_completed_focus = BOL_placate_to_the_experienced_officers
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_strengthen_civil_liberties|"
+			if = {
+				limit = {
+					PRU = {
+						has_idea = PRU_parliamentary_republic
+					}
+				}
+				swap_ideas = {
+					remove_idea = PRU_parliamentary_republic
+					add_idea = PRU_parliamentary_republic_2
+				}
+				else = {
+					if = {
+						limit = {
+							PRU = {
+								has_idea = PRU_mixed_republic
+							}
+						}
+						swap_ideas = {
+							remove_idea = PRU_mixed_republic
+							add_idea = PRU_mixed_republic_2
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_navy_10_percent = yes
+			}
+			custom_effect_tooltip = PRU_civil_liberties
+		}
+		cost = 8
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_NAVY_RIVALRY}
+	}
+	focus = {
+		id = PRU_the_will_of_the_people
+		icon = "GFX_focus_freedom"
+		prerequisite = { focus = PRU_strengthen_civil_liberties }
+		relative_position_id = PRU_strengthen_civil_liberties
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_will_of_the_people|"
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+		}
+		cost = 4
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_address_the_border_tensions
+		icon = GFX_EUYL_address_conflict_pru_ecu_icon
+		x = 37
+		y = 0
+		offset = {
+			x = -4
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = PRU_communist_peru
+					has_completed_focus = PRU_delay_democracy
+					has_completed_focus = PRU_the_state_serves_the_people
+					has_completed_focus = PRU_the_people_serve_the_state
+				}
+			}
+		}
+		cost = 2
+		available = {
+			has_active_mission = EUYL_conflict_escalation
+			ECU = {
+				exists = yes
+			}
+		}
+		ai_will_do = {
+			base = 25
+		}
+		bypass = {
+			has_war_with = ECU
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_address_the_border_tensions|"
+			add_political_power = 20
+			custom_effect_tooltip = EUYL_will_gain_peru_ecuador_war_dynamic_modifier_tt
+		}
+	}
+	focus = {
+		id = PRU_militarize_pastaza
+		icon = GFX_PRU_march_pastaza_icon
+		x = 0
+		y = 1
+		relative_position_id = PRU_address_the_border_tensions
+		prerequisite = {
+			focus = PRU_address_the_border_tensions
+		}
+		cost = 5
+		ai_will_do = {
+			base = 15
+		}
+		available = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = PRU_ecuador_militarized_western_pastaza_tt
+					ECU = {
+						has_completed_focus = ECU_march_into_western_pastaza
+					}
+				}
+				custom_trigger_tooltip = {
+					tooltip = EUYL_border_tension_level_1_tt
+					check_variable = {
+						EUYL_peru_ecuador_threat_level > 0
+					}
+				}
+			}
+		}
+		bypass = {
+			has_war_with = ECU
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION FOCUS_FILTER_INDUSTRY FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_militarize_pastaza|"
+			add_command_power = 15
+			army_experience = 10
+			add_political_power = 10
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			if = {
+				limit = {
+					490 = {
+						is_demilitarized_zone = yes
+					}
+				}
+				490 = {
+					set_demilitarized_zone = no
+				}
+				if = {
+					limit = {
+						305 = { is_demilitarized_zone = yes }
+						ECU = {
+							exists = yes
+							NOT = {
+								has_war_with = ROOT
+							}
+						}
+					}
+					ECU = {
+						country_event = {
+							id = ecu.29
+							hours = 4
+						}
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Brigada Peruana"
+						}
+					}
+					division_template = {
+						name = "Brigada Peruana"
+						division_names_group = SPAN_INF_02
+						template_counter = 3
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+						}
+					}
+				}
+				if = {
+					limit = { has_full_control_of_state = 490 }
+					490 = {
+						create_unit = {
+							division = "name = \"Brigada Peruana\" division_template = \"Brigada Peruana\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+							owner = ROOT
+						}
+					}
+				}
+				else = {
+					random_owned_controlled_state = {
+						limit = { impassable = no }
+						create_unit = {
+							division = "name = \"Brigada Peruana\" division_template = \"Brigada Peruana\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+							owner = ROOT
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			490 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_active_mission = EUYL_conflict_escalation
+				}
+				add_days_mission_timeout = {
+					mission = EUYL_conflict_escalation
+					days = -25
+				}
+				hidden_effect = {
+					ECU = {
+						add_days_mission_timeout = {
+							mission = EUYL_conflict_escalation
+							days = -25
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_test_the_ecuadorians
+		icon = GFX_PRU_test_ecuador_icon
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_ramp_up_mobilization
+		icon = GFX_PRU_expanded_army_fascist
+		x = 0
+		y = 1
+		relative_position_id = PRU_militarize_pastaza
+		prerequisite = {
+			focus = PRU_militarize_pastaza
+		}
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_border_tension_level_3_tt
+				check_variable = {
+					EUYL_peru_ecuador_threat_level > 2
+				}
+			}
+			hidden_trigger = {
+				NOT = {
+					OR = {
+						has_global_flag = EUYL_peru_ecuador_war_triggered_flag
+						has_global_flag = EUYL_peru_ecuador_war_concluded_flag
+					}
+				}
+			}
+		}
+		bypass = {
+			has_war_with = ECU
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_ramp_up_mobilization|"
+			add_manpower = 15000
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Brigada Peruana"
+					}
+				}
+				division_template = {
+					name = "Brigada Peruana"
+					division_names_group = SPAN_INF_02
+					template_counter = 3
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+					}
+				}
+			}
+			every_controlled_state = {
+				limit = {
+					any_neighbor_state = {
+						owner = {
+							original_tag = ECU
+						}
+					}
+					state = 490
+				}
+				create_unit = {
+					division = "name = \"Brigada Peruana\" division_template = \"Brigada Peruana\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+					owner = ROOT
+				}
+			}
+			custom_effect_tooltip = EUYL_at_start_of_war_gain_following_tt
+			unlock_decision_tooltip = {
+				decision = EUYL_formalize_a_militia_regiment_in_FROM
+				show_effect_tooltip = yes
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			if = {
+				limit = {
+					has_active_mission = EUYL_conflict_escalation
+				}
+				add_days_mission_timeout = {
+					mission = EUYL_conflict_escalation
+					days = -30
+				}
+				hidden_effect = {
+					ECU = {
+						add_days_mission_timeout = {
+							mission = EUYL_conflict_escalation
+							days = -30
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_launch_the_guayaquil_offensive
+		icon = GFX_PRU_march_guayaquil_icon
+		x = 0
+		y = 1
+		relative_position_id = PRU_ramp_up_mobilization
+		prerequisite = {
+			focus = PRU_ramp_up_mobilization
+		}
+		will_lead_to_war_with = ECU
+		cost = 2.9
+		ai_will_do = {
+			base = 12
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = ECU
+					ratio > 1
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					has_civil_war = yes
+					surrender_progress > 0.04
+				}
+			}
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				NOT = {
+					has_war_with = ECU
+				}
+			}
+			modifier = {
+				factor = 100 
+				is_historical_focus_on = yes
+				has_war_with = ECU
+			}
+		}
+		available = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = EUYL_border_tension_level_5_tt
+					check_variable = {
+						EUYL_peru_ecuador_threat_level > 4
+					}
+				}
+				has_war_with = ECU
+				ECU = {
+					has_completed_focus = ECU_march_into_piura
+				}
+			}
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = EUYL_peru_ecuador_war_concluded_flag
+				}
+			}
+		}
+		bypass = {
+			has_global_flag = EUYL_peru_ecuador_war_concluded_flag
+		}
+		search_filters = {
+			FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_launch_the_guayaquil_offensive|"
+			if = {
+				limit = {
+					NOT = {
+						has_war_with = ECU
+					}
+				}
+				declare_war_on = {
+					target = ECU
+					type = annex_everything
+				}
+			}
+			custom_effect_tooltip = EUYL_modify_peru_ecuador_war_idea_by_tt
+			add_to_variable = {
+				EUYL_peru_ecuador_attack_bonus = 0.02
+				tooltip = army_attack_factor_tt
+			}
+			add_to_variable = {
+				EUYL_peru_ecuador_defense_bonus = 0.02
+				tooltip = army_defence_factor_tt
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							has_active_mission = PRU_blockade_guayaquil
+							has_active_mission = PRU_capture_guayaquil
+						}
+					}
+				}
+				activate_mission = PRU_blockade_guayaquil
+			}
+			custom_effect_tooltip = PRU_following_will_occur_if_succesfully_capture_guayaquil_tt
+			effect_tooltip = {
+				custom_effect_tooltip = EUYL_modify_peru_ecuador_war_idea_by_tt
+				add_to_variable = {
+					EUYL_peru_ecuador_attack_bonus = 0.05
+					tooltip = army_attack_factor_tt
+				}
+				add_to_variable = {
+					EUYL_peru_ecuador_defense_bonus = 0.05
+					tooltip = army_defence_factor_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_victor_of_the_peru_ecuador_war
+		icon = GFX_PRU_victor_of_peru_ecuador_war
+		x = 1
+		y = 1
+		relative_position_id = PRU_launch_the_guayaquil_offensive
+		prerequisite = {
+			focus = PRU_launch_the_guayaquil_offensive
+		}
+		mutually_exclusive = {
+			focus = PRU_loser_of_the_peru_ecuador_war
+		}
+		cost = 0
+		available = {
+			always = no
+		}
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL FOCUS_FILTER_PERU_ECUADOR_WAR
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_victor_of_the_peru_ecuador_war|"
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = PRU_loser_of_the_peru_ecuador_war
+		icon = GFX_PRU_loser_of_peru_ecuador_war
+		x = -1
+		y = 1
+		relative_position_id = PRU_launch_the_guayaquil_offensive
+		prerequisite = {
+			focus = PRU_launch_the_guayaquil_offensive
+		}
+		mutually_exclusive = {
+			focus = PRU_victor_of_the_peru_ecuador_war
+		}
+		cost = 0
+		available = {
+			always = no
+		}
+		search_filters = {
+			FOCUS_FILTER_STABILITY FOCUS_FILTER_PERU_ECUADOR_WAR
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_loser_of_the_peru_ecuador_war|"
+			add_stability = -0.1
+			add_war_support = -0.15
+		}
+	}
+	focus = {
+		id = PRU_strengthen_the_army
+		icon = GFX_ARG_quantity
+		x = 40
+		y = 0
+		allow_branch = {
+			always = no
+		}
+		offset = {
+			x = -4
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = PRU_communist_peru
+					has_completed_focus = PRU_delay_democracy
+					has_completed_focus = PRU_the_state_serves_the_people
+					has_completed_focus = PRU_the_people_serve_the_state
+				}
+			}
+		}
+		available = {
+		}
+		ai_will_do = {
+			base = 8
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 25
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_strengthen_the_army|"
+			army_experience = 10
+			add_war_support = 0.05
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+			random_owned_controlled_state = {
+				limit = {
+					any_neighbor_state = {
+						is_fully_controlled_by = ECU
+					}
+				}
+				add_building_construction = {
+					type = air_base
+					level = 1
+					instant_build = yes
+				}
+			}
+			every_controlled_state = {
+				limit = {
+					any_neighbor_state = {
+						is_fully_controlled_by = ECU
+					}
+					infrastructure < 2
+				}
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_purchase_modern_arnaments
+		icon = "GFX_focus_generic_combined_arms"
+		prerequisite = { focus = PRU_strengthen_the_army }
+		relative_position_id = PRU_strengthen_the_army
+		x = -2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_purchase_modern_arnaments|"
+			PRU = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_1
+					amount = 3000
+					producer = USA
+				}
+				add_timed_idea = { idea = PRU_purchasing_1 days = 200 }
+			}
+		}
+		cost = 2
+	}
+	focus = {
+		id = PRU_expand_our_armaments
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 2
+		y = 1
+		relative_position_id = PRU_strengthen_the_army
+		prerequisite = { focus = PRU_strengthen_the_army }
+		cost = 4
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_expand_our_armaments|"
+			EUYL_add_1_military = yes
+		}
+	}
+	focus = {
+		id = PRU_deal_with_the_economic_turmoil
+		icon = "GFX_focus_generic_concessions"
+		prerequisite = { focus = PRU_repairing_the_nation }
+		relative_position_id = PRU_repairing_the_nation
+		x = 8
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 15
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_deal_with_the_economic_turmoil|"
+			add_timed_idea = { idea = PRU_pokimane_fart days = 180}
+			custom_effect_tooltip = PRU_balance_currency_decision
+			EUYL_add_1_civilian = yes
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_peruvian_heavy_military_industry
+		icon = GFX_PRU_heavy_military_icon
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_continue_with_the_gold_standard
+		icon = GFX_goal_unknown
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_return_to_a_fiat_currency
+		icon = GFX_goal_unknown
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_improve_relations_with_the_US
+		icon = GFX_goal_unknown
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_bedrock_of_south_america
+		icon = GFX_goal_unknown
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_people_serve_the_state 
+		icon = GFX_PRU_fascism_ideology
+		prerequisite = { focus = PRU_oppress_the_communists }
+		mutually_exclusive = { focus = PRU_delay_democracy focus = PRU_the_state_serves_the_people focus = PRU_communist_peru }
+		relative_position_id = PRU_oppress_the_communists
+		x = 1
+		y = 1
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = PRU_delay_democracy
+						has_completed_focus = PRU_the_state_serves_the_people
+						has_completed_focus = PRU_communist_peru
+					}
+				}
+			}
+		}
+		available = {
+			has_country_flag = PRU_1936_elections_cancelled
+			has_civil_war = no
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				factor = 80
+				BOL = {
+					has_completed_focus = BOL_empower_the_young_officers
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_people_serve_the_state|"
+			custom_effect_tooltip = PRU_pathcivilwar_tt
+			custom_effect_tooltip = PRU_navy_abandonment_tt
+			add_political_power = 45
+			remove_ideas = PRU_fascist_oppression
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.1
+			}
+			add_ideas = fascist_influence
+			activate_mission_tooltip = PRU_overthrow_oscars_government
+			army_experience = 5
+			hidden_effect = {
+				set_variable = { PRU_chance_of_civil_war = 100 }
+				set_variable = { PRU_chance_of_peaceful_coup = 0 }
+				set_variable = { PRU_size_of_government = 0.8 }
+				set_country_flag = PRU_coup_being_planned
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_NAVY_RIVALRY}
+	}
+	focus = {
+		id = PRU_try_to_appease_oscars_supporters
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		x = 0
+		y = 1
+		relative_position_id = PRU_the_people_serve_the_state
+		prerequisite = { focus = PRU_the_people_serve_the_state }
+		cost = 2
+		ai_will_do = {
+			base = 120
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_try_to_appease_oscars_supporters|"
+			add_political_power = 10
+			custom_effect_tooltip = PRU_unlock_coup_decisions
+		}
+	}
+	focus = {
+		id = PRU_capture_the_reserves
+		icon = GFX_focus_generic_combined_arms
+		x = 3
+		y = 1
+		relative_position_id = PRU_the_people_serve_the_state
+		prerequisite = { focus = PRU_the_people_serve_the_state }
+		cost = 3
+		ai_will_do = {
+			base = 125
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_capture_the_reserves|"
+			custom_effect_tooltip = PRU_stockpile_equipment_increase_by_15
+			hidden_effect = {
+				subtract_from_variable = { PRU_size_of_government = 0.15 }
+			}
+		}
+	}
+	focus = {
+		id = PRU_disband_the_guardia_civil
+		icon = GFX_PRU_disband_guardia_civil
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_sway_the_industrial_loyalty
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -2
+		y = 2
+		relative_position_id = PRU_capture_the_reserves
+		prerequisite = { focus = PRU_try_to_appease_oscars_supporters }
+		cost = 8
+		ai_will_do = {
+			base = 70
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_sway_the_industrial_loyalty|"
+			EUYL_add_1_civilian = yes
+			add_days_mission_timeout = {
+				mission = PRU_overthrow_oscars_government
+				days = 30
+			}
+			custom_effect_tooltip = PRU_add_5_to_coup
+			custom_effect_tooltip = PRU_remove_5_from_civil_war
+			custom_effect_tooltip = PRU_stockpile_equipment_increase_by_15
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.02
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { PRU_chance_of_civil_war > 4 }
+					}
+					subtract_from_variable = { PRU_chance_of_civil_war = 5 }
+					add_to_variable = { PRU_chance_of_peaceful_coup = 5 }
+				}
+				subtract_from_variable = { PRU_size_of_government = 0.15 }
+			}
+		}
+	}
+	focus = {
+		id = PRU_bring_back_exiled_fascists
+		icon = GFX_PRU_exiled_fascists
+		x = -3
+		y = 1
+		relative_position_id = PRU_the_people_serve_the_state
+		prerequisite = { focus = PRU_the_people_serve_the_state }
+		cost = 3
+		ai_will_do = {
+			base = 75
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_bring_back_exiled_fascists|"
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.04
+			}
+			custom_effect_tooltip = PRU_add_5_to_coup
+			custom_effect_tooltip = PRU_remove_5_from_civil_war
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { PRU_chance_of_civil_war > 1 }
+					}
+					subtract_from_variable = { PRU_chance_of_civil_war = 5 }
+					add_to_variable = { PRU_chance_of_peaceful_coup = 5  }
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_relase_fascist_prisoners
+		icon = GFX_URG_set_free
+		x = -2
+		y = 1
+		relative_position_id = PRU_try_to_appease_oscars_supporters
+		prerequisite = { focus = PRU_try_to_appease_oscars_supporters }
+		prerequisite = { focus = PRU_bring_back_exiled_fascists }
+		cost = 5
+		ai_will_do = {
+			base = 90
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_relase_fascist_prisoners|"
+			add_stability = 0.05
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.01
+			}
+			custom_effect_tooltip = PRU_add_2_to_coup
+			custom_effect_tooltip = PRU_remove_2_from_civil_war
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = { PRU_chance_of_civil_war > 1 }
+					}
+					subtract_from_variable = { PRU_chance_of_civil_war = 2 }
+					add_to_variable = { PRU_chance_of_peaceful_coup = 2 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_secure_the_fascist_majority_states
+		icon = GFX_goal_generic_position_armies
+		x = 1
+		y = 1
+		relative_position_id = PRU_relase_fascist_prisoners
+		prerequisite = { focus = PRU_try_to_appease_oscars_supporters }
+		cost = 6
+		ai_will_do = {
+			base = 150
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_secure_the_fascist_majority_states|"
+			custom_effect_tooltip = PRU_states_fascist_side
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_days_mission_timeout = {
+				mission = PRU_overthrow_oscars_government
+				days = 30
+			}
+			custom_effect_tooltip = PRU_add_5_to_coup
+			custom_effect_tooltip = PRU_remove_5_from_civil_war
+			hidden_effect = {
+				491 = {
+					set_state_flag = PRU_state_is_fascist
+				}
+				494 = {
+					set_state_flag = PRU_state_is_fascist
+				}
+				if = {
+					limit = {
+						check_variable = { PRU_chance_of_civil_war > 4 }
+					}
+					subtract_from_variable = { PRU_chance_of_civil_war = 5 }
+					add_to_variable = { PRU_chance_of_peaceful_coup = 5 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_launch_the_coup
+		icon = GFX_PRU_ejercito_de_peru
+		x = -1
+		y = 1
+		relative_position_id = PRU_sway_the_industrial_loyalty
+		prerequisite = { focus = PRU_sway_the_industrial_loyalty }
+		prerequisite = { focus = PRU_secure_the_fascist_majority_states }
+		cost = 5
+		ai_will_do = {
+			base = 60
+		}
+		available = {
+			has_country_flag = PRU_coup_being_planned
+		}
+		bypass = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			NOT = {
+				has_country_flag = PRU_coup_being_planned
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_CAUDILLISMO }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_launch_the_coup|"
+			custom_effect_tooltip = PRU_coup_will_launch_tt
+			custom_effect_tooltip = PRU_add_5_to_coup
+			custom_effect_tooltip = PRU_remove_5_from_civil_war
+			hidden_effect = {
+				if = {
+					limit = { has_completed_focus = PRU_the_people_serve_the_state }
+					if = {
+						limit = {
+							check_variable = { PRU_chance_of_civil_war > 4 }
+						}
+						subtract_from_variable = { PRU_chance_of_civil_war = 5 }
+						add_to_variable = { PRU_chance_of_peaceful_coup = 5 }
+					}
+					set_temp_variable = { PRU_temp_chance_of_civil_war = PRU_chance_of_civil_war }
+					set_temp_variable = { PRU_temp_chance_of_peaceful_coup = PRU_chance_of_peaceful_coup }
+					add_to_temp_variable = { PRU_temp_chance_of_peaceful_coup = 5 }
+					subtract_from_temp_variable = { PRU_temp_chance_of_civil_war = 5 }
+					clamp_variable = {
+						var = PRU_chance_of_civil_war
+						min = 0
+						max = 100
+					}
+					clamp_variable = {
+						var = PRU_chance_of_peaceful_coup
+						min = 0
+						max = 100
+					}
+					clamp_variable = {
+						var = PRU_temp_chance_of_peaceful_coup
+						min = 0
+						max = 100
+					}
+					clamp_variable = {
+						var = PRU_temp_chance_of_civil_war
+						min = 0
+						max = 100
+					}
+					random_list = {
+						PRU_chance_of_civil_war = {
+							country_event = peru.30
+						}
+						PRU_chance_of_peaceful_coup = {
+							country_event = peru.31
+						}
+					}
+				}
+				country_event = { id = peru.32 days = 6 }
+			}
+			if = {
+				limit = { has_completed_focus = PRU_the_people_serve_the_state }
+				effect_tooltip = {
+					random_list = {
+						PRU_temp_chance_of_civil_war = {
+							country_event = peru.30
+						}
+						PRU_temp_chance_of_peaceful_coup = {
+							country_event = peru.31
+						}
+					}
+				}
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			PRU = {
+				set_country_flag = PRU_que_exclu
+			}
+			custom_effect_tooltip = PRU_unlock_exclu_que
+			PRU_partidos_update_que = yes
+		}
+	}
+	focus = {
+		id = PRU_recover_from_the_coup
+		icon = GFX_PRU_recover_coup
+		x = 0
+		y = 1
+		relative_position_id = PRU_launch_the_coup
+		prerequisite = { focus = PRU_launch_the_coup }
+		cost = 5
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_recover_from_the_coup|"
+			add_political_power = 50
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.1
+			}
+			add_timed_idea = {
+				idea = PRU_recover_from_coup
+				days = 365
+			}
+			if = {
+				limit = { has_country_flag = PRU_has_civil_war_fascism }
+				unlock_decision_category_tooltip = PRU_aftermath_of_coup
+				custom_effect_tooltip = PRU_idustrial_decisions_active_tt
+			}
+		}
+	}
+	focus = {
+		id = PRU_rearm_our_soliders
+		icon = GFX_BRA_foreign_purchases
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_enact_sticter_conscription_laws
+		icon = GFX_PRU_mobilize_reserves
+		x = 1
+		y = 1
+		relative_position_id = PRU_recover_from_the_coup
+		prerequisite = { focus = PRU_recover_from_the_coup }
+		cost = 10
+		ai_will_do = {
+			base = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_NAVY_RIVALRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_enact_sticter_conscription_laws|"
+			custom_effect_tooltip = PRU_unlock_conscription_decisions
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+		}
+	}
+	focus = {
+		id = PRU_purchase_japanese_ships
+		icon = GFX_PRU_study_italian_navy
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_establish_an_arms_purchase_deal_with_japan
+		icon = GFX_ARG_iitalian_equipment
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_contact_the_bolivians
+		icon = GFX_PRU_invite_bolivia
+		x = -1
+		y = 1
+		relative_position_id = PRU_enact_sticter_conscription_laws
+		prerequisite = { focus = PRU_recover_from_the_coup }
+		cost = 3
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+			NOT = {
+				has_war_with = BOL
+			}
+		}
+		bypass = {
+			BOL = {
+				OR = {
+					exists = no
+					has_war_with = ROOT
+					is_subject_of = ROOT
+					capital_scope = {
+						controls_or_subject_of = yes
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_contact_the_bolivians|"
+			add_political_power = 25
+			BOL = {
+				add_political_power = 25
+				add_opinion_modifier = { modifier = URG_contacted_us target = ROOT }
+			}
+			add_opinion_modifier = { modifier = URG_contacted_us target = BOL }
+		}
+	}
+	focus = {
+		id = PRU_secure_an_allience_with_bolivia
+		icon = GFX_PRU_strengthen_bolivian_relations
+		x = 0
+		y = 1
+		relative_position_id = PRU_contact_the_bolivians
+		prerequisite = { focus = PRU_contact_the_bolivians }
+		mutually_exclusive = { focus = PRU_propose_a_plan_to_bolivia focus = PRU_internal_management }
+		cost = 5
+		ai_will_do = {
+			base = 30
+			modifier = {
+				add = 100
+				BOL = {
+					has_government = fascism
+				}
+			}
+		}
+		available = {
+			NOT = {
+				has_war_with = BOL
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_secure_an_allience_with_bolivia|"
+			BOL = {
+				add_opinion_modifier = { modifier = strengthened_ties target = ROOT  }
+			}
+			add_opinion_modifier = { modifier = strengthened_ties target = BOL }
+		}
+	}
+	focus = {
+		id = PRU_propose_a_plan_to_bolivia
+		icon = GFX_coop_between_peru_and_bolivia
+		x = -3
+		y = 1
+		relative_position_id = PRU_contact_the_bolivians
+		prerequisite = { focus = PRU_contact_the_bolivians }
+		mutually_exclusive = { focus = PRU_secure_an_allience_with_bolivia focus = PRU_internal_management }
+		cost = 5
+		ai_will_do = {
+			base = 50
+			modifier = {
+				add = 50
+				BOL = {
+					has_completed_focus = BOL_make_our_ideals_official
+				}
+			}
+		}
+		available = {
+			BOL = {
+				has_capitulated = no
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_propose_a_plan_to_bolivia|"
+			BOL = { country_event = { id = peru.138 hours = 6}}
+			custom_effect_tooltip = PRU_higher_opinion_of_us_tt
+			custom_effect_tooltip = PRU_if_they_accept_then_war
+		}
+	}
+	focus = {
+		id = PRU_internal_management
+		icon = GFX_PRU_internal_management_fash
+		x = -7
+		y = 1
+		relative_position_id = PRU_contact_the_bolivians
+		prerequisite = {
+			focus = PRU_contact_the_bolivians
+		}
+		mutually_exclusive = {
+			focus = PRU_propose_a_plan_to_bolivia
+			focus = PRU_secure_an_allience_with_bolivia
+		}
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_internal_management|"
+			add_political_power = 50
+			EUYL_add_1_civilian = yes
+			EUYL_add_1_military = yes
+		}
+	}
+	focus = {
+		id = PRU_retake_our_rightful_land
+		icon = GFX_ARG_attack_chile
+		x = 0
+		y = 1
+		relative_position_id = PRU_propose_a_plan_to_bolivia
+		prerequisite = { focus = PRU_propose_a_plan_to_bolivia }
+		will_lead_to_war_with = CHL
+		will_lead_to_war_with = COL
+		will_lead_to_war_with = ECU
+		cost = 6
+		ai_will_do = {
+			base = 50
+		}
+		available = {
+			has_war = no
+			NOT = {
+				is_in_faction_with = CHL
+			}
+		}
+		bypass = {
+			OR = {
+				AND = {
+					has_completed_focus = PRU_propose_a_plan_to_bolivia
+					has_war_with = CHL
+				}
+				BOL = {
+					has_completed_focus = BOL_get_revenge_for_our_sea_access_loss
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANNEXATION FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_retake_our_rightful_land|"
+			create_wargoal = {
+				target = CHL
+				type = annex_everything
+			}
+		}
+	}
+	focus = {
+		id = PRU_the_second_war_of_the_pacific
+		icon = GFX_second_war_of_pacific_peru_side
+		x = -9
+		y = 1
+		relative_position_id = PRU_retake_our_rightful_land
+		prerequisite = { focus = PRU_retake_our_rightful_land }
+		allow_branch = {
+			has_completed_focus = PRU_the_people_serve_the_state
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		cost = 3
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_POLITICAL FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_second_war_of_the_pacific|"
+			unlock_decision_category_tooltip = ROOT_the_second_war_of_the_pacific
+		}
+	}
+	focus = {
+		id = PRU_arm_up_the_reserves
+		icon = GFX_focus_generic_manpower
+		x = 0
+		y = 1
+		relative_position_id = PRU_the_second_war_of_the_pacific
+		prerequisite = { focus = PRU_the_second_war_of_the_pacific }
+		cost = 5
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		bypass = {
+			has_completed_focus = PRU_the_second_war_of_the_pacific
+			NOT = {
+				OR = {
+					has_war_with = CHL
+					has_war_with = ECU
+					has_war_with = COL
+				}
+			}
+			OR = {
+				NOT = {
+					has_country_flag = is_in_second_war_of_the_pacific
+				}
+				has_country_flag = PRU_BOL_winner_of_war_of_pacific
+				AND = {
+					controls_state = 951
+					controls_state = 490
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC FOCUS_FILTER_ARMY_NAVY_RIVALRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_arm_up_the_reserves|"
+			add_manpower = 19500
+			custom_effect_tooltip = URG_mobilize_reserves
+			hidden_effect = {
+				division_template = {
+					name = "Reservas Militares"
+					division_names_group = SPAN_INF_02
+					is_locked = yes
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 0 y = 4 }
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"Reservas Militares\" division_template = \"Reservas Militares\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+					create_unit = {
+						division = "name = \"Reservas Militares\" division_template = \"Reservas Militares\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"Reservas Militares\" division_template = \"Reservas Militares\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+		}
+	}
+	focus = {
+		id = PRU_mobilize_our_economy
+		icon = GFX_CHL_military_economy
+		x = -2
+		y = 1
+		relative_position_id = PRU_the_second_war_of_the_pacific
+		prerequisite = { focus = PRU_the_second_war_of_the_pacific }
+		cost = 7
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		bypass = {
+			has_completed_focus = PRU_the_second_war_of_the_pacific
+			NOT = {
+				OR = {
+					has_war_with = CHL
+					has_war_with = ECU
+					has_war_with = COL
+				}
+			}
+			OR = {
+				NOT = {
+					has_country_flag = is_in_second_war_of_the_pacific
+				}
+				has_country_flag = PRU_BOL_winner_of_war_of_pacific
+				AND = {
+					controls_state = 951
+					controls_state = 490
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC FOCUS_FILTER_ARMY_NAVY_RIVALRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_mobilize_our_economy|"
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							has_idea = tot_economic_mobilisation
+							has_idea = war_economy
+						}
+					}
+				}
+				add_ideas = war_economy
+			}
+			else = {
+				add_political_power = 150
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+		}
+	}
+	focus = {
+		id = PRU_guns_for_every_soldier
+		icon = GFX_focus_generic_little_entente
+		x = 1
+		y = 2
+		relative_position_id = PRU_mobilize_our_economy
+		prerequisite = { focus = PRU_mobilize_our_economy }
+		prerequisite = { focus = PRU_arm_up_the_reserves }
+		cost = 8
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		bypass = {
+			has_completed_focus = PRU_the_second_war_of_the_pacific
+			NOT = {
+				OR = {
+					has_war_with = CHL
+					has_war_with = ECU
+					has_war_with = COL
+				}
+			}
+			OR = {
+				NOT = {
+					has_country_flag = is_in_second_war_of_the_pacific
+				}
+				has_country_flag = PRU_BOL_winner_of_war_of_pacific
+				AND = {
+					controls_state = 951
+					controls_state = 490
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC FOCUS_FILTER_ARMY_NAVY_RIVALRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_guns_for_every_soldier|"
+			EUYL_add_1_military = yes
+			add_manpower = 41500
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+		}
+	}
+	focus = {
+		id = PRU_look_for_foreign_volunteers
+		icon = GFX_goal_generic_military_deal
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_peruvian_blitzkrieg
+		icon = GFX_PRU_blitzkireg
+		x = 0
+		y = 1
+		relative_position_id = PRU_guns_for_every_soldier
+		prerequisite = { focus = PRU_guns_for_every_soldier }
+		cost = 10
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			has_country_flag = is_in_second_war_of_the_pacific
+		}
+		bypass = {
+			has_completed_focus = PRU_the_second_war_of_the_pacific
+			NOT = {
+				OR = {
+					has_war_with = CHL
+					has_war_with = ECU
+					has_war_with = COL
+				}
+			}
+			OR = {
+				NOT = {
+					has_country_flag = is_in_second_war_of_the_pacific
+				}
+				has_country_flag = PRU_BOL_winner_of_war_of_pacific
+				AND = {
+					controls_state = 951
+					controls_state = 490
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_peruvian_blitzkrieg|"
+			activate_mission_tooltip = PRU_peruvian_blitzkrieg
+		}
+	}
+	focus = {
+		id = PRU_victor_war_of_pacific
+		icon = GFX_PRU_victor_of_war_of_pacific
+		x = 0
+		y = 1
+		relative_position_id = PRU_the_peruvian_blitzkrieg
+		prerequisite = { focus = PRU_the_peruvian_blitzkrieg }
+		cost = 3
+		ai_will_do = {
+			base = 25
+		}
+		available = {
+			OR = {
+				has_country_flag = PRU_BOL_winner_of_war_of_pacific
+				AND = {
+					NOT = { has_war_with = CHL }
+					controls_state = 951
+				}
+				AND = {
+					CHL = {
+						capital_scope = { is_fully_controlled_by = PRU }
+					}
+					ECU = {
+						capital_scope = { is_fully_controlled_by = PRU }
+					}
+				}
+				CHL = { is_in_faction_with = ROOT }
+			}
+			NOT = {
+				OR = {
+					has_war_with = CHL
+					has_war_with = COL
+					has_war_with = ECU
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY FOCUS_FILTER_SECOND_WAR_OF_THE_PACIFIC }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_victor_war_of_pacific|"
+			add_stability = 0.1
+			add_war_support = 0.15
+			hidden_effect = {
+				clr_country_flag = PRU_BOL_winner_of_war_of_pacific
+			}
+		}
+	}
+	focus = {
+		id = PRU_backstab_bolivia
+		icon = GFX_focus_BOL_attack
+		x = -4
+		y = 1
+		relative_position_id = PRU_retake_our_rightful_land
+		prerequisite = { focus = PRU_retake_our_rightful_land focus = PRU_internal_management }
+		mutually_exclusive = { focus = PRU_make_our_allience_official }
+		will_lead_to_war_with = BOL
+		cost = 5
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+			if = {
+				limit = {
+					has_completed_focus = PRU_internal_management
+				}
+				has_army_manpower = {
+					size > 99999
+				}
+			}
+			NOT = {
+				is_in_faction_with = BOL
+			}
+		}
+		bypass = {
+			has_completed_focus = PRU_victor_war_of_pacific
+			OR = {
+				has_war_with = BOL
+				BOL = {
+					OR = {
+						is_subject_of = ROOT
+						capital_scope = {
+							is_controlled_by = ROOT
+						}
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_backstab_bolivia|"
+			create_wargoal = {
+				type = annex_everything
+				target = BOL
+			}
+		}
+	}
+	focus = {
+		id = PRU_make_our_allience_official
+		icon = GFX_peru-bolivia_alliance
+		x = 3
+		y = 1
+		relative_position_id = PRU_retake_our_rightful_land
+		prerequisite = {
+			focus = PRU_retake_our_rightful_land
+			focus = PRU_secure_an_allience_with_bolivia
+		}
+		mutually_exclusive = { focus = PRU_backstab_bolivia }
+		cost = 5
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+			NOT = {
+				has_war_with = BOL
+			}
+		}
+		bypass = {
+			has_completed_focus = PRU_victor_war_of_pacific
+			is_in_faction_with = BOL
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_make_our_allience_official|"
+			if = {
+				limit = {
+					is_in_faction = no
+					is_faction_leader = no
+				}
+				set_rule = { can_create_factions = yes }
+				create_faction = "La Alianza de Los Andes"
+				BOL = {
+					country_event = { id = generic.5 hours = 4 }
+				}
+			}
+			else = {
+				random_other_country = {
+					limit = {
+						is_in_faction_with = BOL
+						is_faction_leader = yes
+					}
+					country_event = { id = generic.2 hours = 6 }
+				}
+			}
+		}
+	}
+	focus = {
+		id = PRU_proclaim_peruvian_empire
+		icon = GFX_PRU_proclaim_the_peruvian_empire
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_kingdom_of_peru
+		icon = GFX_PRU_kingdom_focus
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_eternal_empire
+		icon = GFX_PRU_eternal_empire_icon
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_revenge_against_the_europeans
+		icon = GFX_focus_usa_focus_on_europe
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_a_powerful_empire
+		icon = GFX_PRU_succesful_empire
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_delay_democracy
+		icon = "GFX_focus_usa_voter_registration_act"
+		prerequisite = { focus = PRU_oppress_the_communists focus = PRU_the_will_of_the_people }
+		mutually_exclusive = { focus = PRU_the_people_serve_the_state focus = PRU_the_state_serves_the_people focus = PRU_communist_peru }
+		relative_position_id = PRU_oppress_the_communists
+		x = -17
+		y = 1
+		offset = {
+			x = 17
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = PRU_delay_democracy
+			}
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = PRU_the_people_serve_the_state
+						has_completed_focus = PRU_the_state_serves_the_people
+						has_completed_focus = PRU_communist_peru
+					}
+				}
+			}
+		}
+		available = {
+			has_civil_war = no
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_delay_democracy|"
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_our_war_of_independence
+		icon = GFX_PRU_restore_the_incan_empire
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_army_of_the_sun
+		icon = GFX_PRU_army_of_sun
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_Liberate_the_indigenous_people_of_America
+		icon = GFX_goal_tfv_saf_anti_colonialist_crusade
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_get_revenge_against_the_europeans
+		icon = GFX_goal_generic_major_war
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_state_serves_the_people
+		icon = GFX_PRU_democratic_ideals
+		prerequisite = { focus = PRU_oppress_the_communists focus = PRU_the_will_of_the_people }
+		mutually_exclusive = { focus = PRU_the_people_serve_the_state focus = PRU_delay_democracy focus = PRU_communist_peru }
+		relative_position_id = PRU_oppress_the_communists
+		x = 18
+		y = 1
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = PRU_the_people_serve_the_state
+						has_completed_focus = PRU_delay_democracy
+						has_completed_focus = PRU_communist_peru
+					}
+				}
+			}
+		}
+		offset = {
+			x = -17
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = PRU_the_state_serves_the_people
+			}
+		}
+		available = {
+			has_civil_war = no
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 80
+				BOL = {
+					has_completed_focus = BOL_side_with_the_people
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_state_serves_the_people|"
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.15
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = 0.07
+			}
+			if = {
+				limit = { has_any_power_balance = yes }
+				custom_effect_tooltip = PRU_fascist_army_rebellion
+				custom_effect_tooltip = PRU_unlock_restore_order_decision
+				hidden_effect = {
+					if = {
+						limit = { has_idea = PRU_divided_army }
+						add_ideas = PRU_rebelling_army_1
+					}
+					else_if = {
+						limit = { has_idea = PRU_pro_fascist_army }
+						add_ideas = PRU_rebelling_army_2
+					}
+					if = {
+						limit = { has_idea = PRU_naval_fascist_loyalties }
+						add_ideas = PRU_rebelling_navy_1
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		cost = 6
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_form_the_democratic_coalition
+		icon = GFX_goal_generic_dangerous_deal
+		prerequisite = { focus = PRU_the_state_serves_the_people }
+		mutually_exclusive = { focus = PRU_abandon_the_socialists }
+		relative_position_id = PRU_the_state_serves_the_people
+		x = 2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				add = 40
+				BOL = {
+					has_completed_focus = BOL_placate_to_the_experienced_officers
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_form_the_democratic_coalition|"
+			set_party_name = {
+				ideology = democratic
+				long_name = PRU_coalition_long
+				name = PRU_coalition
+			}
+		}
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_bring_in_the_communists_into_the_fold
+		icon = GFX_PRU_bring_the_commies
+		prerequisite = { focus = PRU_form_the_democratic_coalition }
+		relative_position_id = PRU_form_the_democratic_coalition
+		x = 0
+		y = 1
+		available = {
+		}
+		bypass = {
+			communism < 0.05
+		}
+		ai_will_do = {
+			base = 5
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_bring_in_the_communists_into_the_fold|"
+			set_temp_variable = {
+				var = ban_ideology_var
+				value = party_popularity@communism
+			}
+			multiply_temp_variable = {
+				var = ban_ideology_var
+				value = -1
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = ban_ideology_var
+			}
+			multiply_temp_variable = {
+				var = ban_ideology_var
+				value = -1
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = ban_ideology_var
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			set_variable = { PRU_oli_loyalty = -2 }
+			custom_effect_tooltip = PRU_unlock_friend_que
+			custom_effect_tooltip = PRU_oli_loyalty_hostile_status_text
+			PRU = {
+				set_country_flag = PRU_que_be_friend
+				set_country_flag = PRU_oli_exclu
+			}
+			PRU_partidos_update_que = yes
+			PRU_partidos_update_oli = yes
+		}
+		cost = 4
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_CAUDILLISMO}
+	}
+	focus = {
+		id = PRU_the_left_and_right_united
+		icon = GFX_PRU_left_and_right_united
+		prerequisite = { focus = PRU_bring_in_the_communists_into_the_fold }
+		relative_position_id = PRU_bring_in_the_communists_into_the_fold
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 5
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_left_and_right_united|"
+			add_ideas = PRU_left_and_right_united_idea
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_abandon_the_socialists
+		icon = GFX_goal_anti_comintern_pact
+		prerequisite = { focus = PRU_the_state_serves_the_people }
+		mutually_exclusive = { focus = PRU_form_the_democratic_coalition}
+		relative_position_id = PRU_the_state_serves_the_people
+		x = -2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 20
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_abandon_the_socialists|"
+			hidden_effect = {
+				retire_ideology_leader = democratic
+			}
+			create_country_leader = {
+				name = "Manuel Prado Ugarteche"
+				desc = "POLITICS_OSCAR_BENAVIDES_DESC"
+				picture = "gfx/leaders/PRU/portrait_per_liberal.dds"
+				expire = "1965.1.1"
+				ideology = liberalism
+				traits = {
+				}
+			}
+			set_party_name = {
+				ideology = democratic
+				long_name = PRU_liberals_long
+				name = PRU_liberals
+			}
+		}
+		cost = 3
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_pander_to_catholics
+		icon = GFX_focus_por_concordat
+		prerequisite = { focus = PRU_abandon_the_socialists }
+		relative_position_id = PRU_abandon_the_socialists
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 5
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_pander_to_catholics|"
+			add_popularity = {
+				ideology = neutrality
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.03
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			set_variable = { PRU_que_loyalty = -2 }
+			custom_effect_tooltip = PRU_unlock_friend_oli
+			custom_effect_tooltip = PRU_que_loyalty_hostile_status_text
+			PRU = {
+				set_country_flag = PRU_oli_be_friend
+				set_country_flag = PRU_que_exclu
+			}
+			PRU_partidos_update_oli = yes
+			PRU_partidos_update_que = yes
+		}
+		cost = 4
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL FOCUS_FILTER_CAUDILLISMO}
+	}
+	focus = {
+		id = PRU_supporting_religious_traditons
+		icon = GFX_PRU_pander_to_religion
+		prerequisite = { focus = PRU_pander_to_catholics }
+		relative_position_id = PRU_pander_to_catholics
+		x = 0
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 5
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_supporting_religious_traditons|"
+			custom_effect_tooltip = PRU_unlock_cooperate_with_church
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_election_day
+		icon = GFX_peru_election
+		prerequisite = { focus = PRU_supporting_religious_traditons focus = PRU_the_left_and_right_united}
+		relative_position_id = PRU_supporting_religious_traditons
+		x = 2
+		y = 1
+		available = {
+		}
+		ai_will_do = {
+			base = 25
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_election_day|"
+			if = {
+				limit = {
+					PRU = {
+						has_completed_focus = PRU_form_the_democratic_coalition
+					}
+				}
+				country_event = {
+					id = peru.131
+				}
+			}
+			if = {
+				limit = {
+					PRU = {
+						has_completed_focus = PRU_abandon_the_socialists
+					}
+				}
+				country_event = {
+					id = peru.132
+				}
+			}
+		}
+		cost = 2
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_the_coalition_wins
+		icon = GFX_PRU_coalition
+		prerequisite = { focus = PRU_election_day }
+		relative_position_id = PRU_election_day
+		mutually_exclusive = { focus = PRU_the_liberals_win }
+		x = 2
+		y = 1
+		available = {
+			NOT = {
+				has_completed_focus = PRU_the_liberals_win
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_coalition_wins|"
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+				election_frequency = 60
+				last_election = 1934.10.30
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_increase_social_spending
+		icon = GFX_ARG_subsidize_industry
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_the_liberals_win
+		icon = GFX_PRU_liberals
+		prerequisite = { focus = PRU_election_day }
+		relative_position_id = PRU_election_day
+		mutually_exclusive = { focus = PRU_the_coalition_wins }
+		x = -2
+		y = 1
+		available = {
+			NOT = {
+				has_completed_focus = PRU_the_coalition_wins
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_the_liberals_win|"
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+				election_frequency = 60
+				last_election = 1934.10.30
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_decrease_social_spending
+		icon = GFX_PRU_decrease_social_spending
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_lean_more_to_the_left
+		icon = GFX_focus_generic_join_comintern
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = { 
+		id = PRU_communist_peru
+		icon = GFX_PRU_communist
+		prerequisite = { focus = PRU_the_will_of_the_people }
+		relative_position_id = PRU_the_will_of_the_people
+		mutually_exclusive = { focus = PRU_the_state_serves_the_people }
+		mutually_exclusive = { focus = PRU_delay_democracy }
+		mutually_exclusive = { focus = PRU_the_people_serve_the_state }
+		x = 27
+		y = 1
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = PRU_the_people_serve_the_state
+						has_completed_focus = PRU_delay_democracy
+						has_completed_focus = PRU_the_state_serves_the_people
+					}
+				}
+			}
+		}
+		offset = {
+			x = -28
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = PRU_communist_peru
+			}
+		}
+		ai_will_do = {
+			base = 25
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				factor = 50
+				BOL = { has_completed_focus = BOL_placate_to_the_experienced_officers }
+			}
+		}
+		available = {
+			OR = {
+				has_character = PRU_jorge_del_prado_chávez
+				has_character = PRU_eudocio_ravines
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				factor = 40
+				BOL = {
+					has_government = communism
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_communist_peru|"
+			add_ideas = communist_influence
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			PRU_add_5_revolution_support = yes
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_political_power = 50
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			unlock_decision_category_tooltip = PRU_united_for_the_revolution
+			unlock_decision_tooltip = {
+				decision = PRU_radicalize_the_moderates_dec
+				show_effect_tooltip = yes
+				show_modifiers = yes
+			}
+			hidden_effect = {
+				country_event = {
+					id = peru.34
+					days = 4
+					random_days = 4
+					random_hours = 12
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+			if = {
+				limit = { has_any_power_balance = yes }
+				custom_effect_tooltip = PRU_going_communist_will_cause_both_army_and_navy_to_rebel_tt
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = PRU_lobby_for_national_support
+		icon = GFX_focus_generic_workers
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_gain_the_armys_support
+		icon = GFX_PRU_gain_army_support
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_thwart_the_governments_attempts
+		icon = GFX_ARG_political_assasination
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_take_hold_of_the_country
+		icon = GFX_PRU_mobilize_reserves
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_expansionist_foreign_policy
+		icon = GFX_goal_generic_major_war
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_influence_our_neighbors
+		icon = GFX_focus_commie_freedom
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_our_unique_revolution
+		icon = GFX_focus_por_latin_american_communism
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_purchase_foreign_infantry_equipment
+		icon = GFX_BRA_foreign_purchases
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_enact_conscription_laws
+		icon = GFX_PRU_mobilize_reserves
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_focus_on_winning_the_war
+		icon = GFX_second_war_of_pacific_peru_side
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_convince_others_to_join_us
+		icon = GFX_goal_generic_dangerous_deal
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_revive_the_peru_bolivian_confederation
+		icon = GFX_PRU_peru_bolivia_commonwealth
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_social_democratic_peru
+		icon = GFX_PRU_social_democracy
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_tie_social_democracies_closer
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_establish_the_mutual_support_council
+		icon = GFX_focus_generic_treaty
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_strengthen_ties_with_scandinavian_social_democrats
+		icon = GFX_PRU_work_with_scandinavia
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_strengthen_ties_with_social_democracies_in_oceania
+		icon = GFX_PRU_work_with_oceania
+		x = 18
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_purchase_french_armaments_focus
+		icon = GFX_PRU_purchase_french_armament
+		x = 20
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_reconcile_with_ecuador
+		icon = GFX_ARG_invite_ecuador
+		x = 22
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_fuerzas_armadas
+		icon = GFX_PRU_fuerzas_armadas_peruanas
+		x = 55
+		y = 0
+		cost = 1
+		offset = {
+			x = -10
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = PRU_communist_peru
+					has_completed_focus = PRU_delay_democracy
+					has_completed_focus = PRU_the_state_serves_the_people
+					has_completed_focus = PRU_the_people_serve_the_state
+				}
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_fuerzas_armadas|"
+			army_experience = 5
+			navy_experience = 5
+			air_experience = 5
+		}
+	}
+	focus = {
+		id = PRU_ejericto_peruano
+		icon = GFX_PRU_ejercito_de_peru
+		x = 0
+		y = 1
+		relative_position_id = PRU_fuerzas_armadas
+		prerequisite = { focus = PRU_fuerzas_armadas }
+		cost = 4
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_MANPOWER FOCUS_FILTER_ARMY_NAVY_RIVALRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_ejericto_peruano|"
+			army_experience = 40
+			EUYL_add_1_military = yes
+			unlock_decision_category_tooltip = south_american_armament
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_15_percent = yes
+			}
+			add_dynamic_modifier = { modifier = PRU_army_modifier }
+		}
+	}
+	focus = {
+		id = PRU_marina_de_guerra_del_peru
+		icon = GFX_PRU_marina_guerra
+		x = -6
+		y = 1
+		relative_position_id = PRU_fuerzas_armadas
+		prerequisite = { focus = PRU_fuerzas_armadas }
+		cost = 4
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_marina_de_guerra_del_peru|"
+			navy_experience = 50
+			EUYL_add_1_dockyard = yes
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_navy_15_percent = yes
+			}
+			add_dynamic_modifier = { modifier = PRU_navy_modifier }
+		}
+	}
+	focus = {
+		id = PRU_extend_naval_training
+		icon = GFX_goal_generic_amphibious_assault
+		x = 0
+		y = 1
+		relative_position_id = PRU_marina_de_guerra_del_peru
+		prerequisite = { focus = PRU_marina_de_guerra_del_peru }
+		cost = 6
+		search_filters = { FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_extend_naval_training|"
+			swap_ideas = {
+				remove_idea = PRU_pathetic_navy_1
+				add_idea = PRU_pathetic_navy_2
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_navy_10_percent = yes
+			}
+			hidden_effect = {
+				random_navy_leader = {
+					limit = {
+						NOT = { has_character_flag = SMB_naval_academy_boost }
+					}
+					add_coordination = 1
+					set_character_flag = SMB_naval_academy_boost
+				}
+				random_navy_leader = {
+					limit = {
+						NOT = { has_character_flag = SMB_naval_academy_boost }
+					}
+					add_coordination = 1
+					set_character_flag = SMB_naval_academy_boost
+				}
+				random_navy_leader = {
+					limit = {
+						NOT = { has_character_flag = SMB_naval_academy_boost }
+					}
+					add_coordination = 1
+					set_character_flag = SMB_naval_academy_boost
+				}
+			}
+			custom_effect_tooltip = PRU_modify_chilean_navy_ns_intro
+			add_to_variable = {
+				JUNO_navy_navy_spirit_category_type_cost_factor = -0.1
+				tooltip = navy_spirit_category_type_cost_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = PRU_modernize_our_weapons
+		icon = GFX_goal_generic_small_arms
+		x = -2
+		y = 1
+		relative_position_id = PRU_ejericto_peruano
+		prerequisite = { focus = PRU_ejericto_peruano }
+		cost = 5
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_RESEARCH FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_modernize_our_weapons|"
+			add_tech_bonus = {
+				name = PRU_modernize_our_weapons
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+			custom_effect_tooltip = PRU_modify_chilean_army_ns_intro
+			add_to_variable = { JUNO_army_modifier_army_org_factor = 0.03 tooltip = army_org_factor_tt }
+			add_to_variable = { JUNO_army_modifier_army_core_defence_factor = 0.04 tooltip = army_core_defence_factor_tt }
+		}
+	}
+	focus = {
+		id = PRU_recruit_new_generals
+		icon = GFX_PRU_recruit_new_generals
+		x = 2
+		y = 1
+		relative_position_id = PRU_ejericto_peruano
+		prerequisite = { focus = PRU_ejericto_peruano }
+		cost = 5
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_recruit_new_generals|"
+			custom_effect_tooltip = PRU_gain_2_generals
+			hidden_effect = {
+				create_corps_commander = {
+					name = "Manuel Morla Concha"
+					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds"
+					traits = { cavalry_officer }
+					skill = 2
+					attack_skill = 2
+					defense_skill = 1
+					planning_skill = 1
+					logistics_skill = 2
+				}
+				create_corps_commander = {
+					name = "Antonio Luna Ferreccio"
+					portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds"
+					traits = { }
+					skill = 2
+					attack_skill = 1
+					defense_skill = 2
+					planning_skill = 2
+					logistics_skill = 2
+				}
+			}
+			hidden_effect = {
+				random_army_leader = {
+					add_planning = 1
+				}
+				random_army_leader = {
+					add_planning = 1
+				}
+				random_army_leader = {
+					add_planning = 1
+				}
+			}
+			custom_effect_tooltip = PRU_modify_chilean_army_ns_intro
+			add_to_variable = { JUNO_army_modifier_experience_gain_army_factor = 0.05 tooltip = experience_gain_army_factor_tt }
+		}
+	}
+	focus = {
+		id = PRU_prepare_our_army_further
+		icon = "GFX_focus_chi_army_reform"
+		prerequisite = {
+			focus = PRU_modernize_our_weapons
+			focus = PRU_recruit_new_generals
+		}
+		relative_position_id = PRU_ejericto_peruano
+		x = 0
+		y = 2
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_prepare_our_army_further|"
+			EUYL_add_1_military = yes
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_10_percent = yes
+			}
+			custom_effect_tooltip = PRU_modify_chilean_army_ns_intro
+			add_to_variable = { JUNO_army_modifier_industrial_capacity_factory = 0.05 tooltip = industrial_capacity_factory_tt }
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_prepare_our_people
+		icon = "GFX_focus_generic_military_academy"
+		prerequisite = { focus = PRU_prepare_our_army_further }
+		relative_position_id = PRU_prepare_our_army_further
+		x = -3
+		y = 1
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_prepare_our_people|"
+			add_stability = 0.05
+			add_war_support = 0.1
+			custom_effect_tooltip = PRU_modify_chilean_army_ns_intro
+			add_to_variable = { JUNO_army_modifier_max_planning_factor = 0.03 tooltip = max_planning_factor_tt }
+			add_to_variable = { JUNO_army_modifier_army_artillery_defence_factor = 0.05 tooltip = army_artillery_defence_factor_tt }
+			add_to_variable = { JUNO_army_modifier_conscription = 0.005 tooltip = conscription_tt }
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_continue_our_military_relationship_with_the_french
+		icon = GFX_goal_unknown
+		x = 24
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_learn_from_the_germans
+		icon = GFX_goal_unknown
+		x = 26
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_increase_our_equipment_reserves
+		icon = "GFX_goal_generic_army_artillery"
+		prerequisite = { focus = PRU_prepare_our_army_further }
+		relative_position_id = PRU_prepare_our_army_further
+		x = 3
+		y = 1
+		ai_will_do = {
+			base = 1
+			modifier = {
+				add = 50
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_increase_our_equipment_reserves|"
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_army_15_percent = yes
+			}
+		}
+		cost = 8
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_naval_buildup_in_callao
+		icon = "GFX_goal_generic_navy_doctrines_tactics"
+		relative_position_id = PRU_extend_naval_training
+		prerequisite = { focus = PRU_extend_naval_training }
+		x = 0
+		y = 1
+		available = {
+			303 = {
+				is_controlled_by = ROOT
+			}
+		}
+		ai_will_do = {
+			base = 4
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PRU_naval_buildup_in_callao|"
+			303 = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = naval_base
+					level = 3
+					instant_build = yes
+					province = 12997
+				}
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					has_any_power_balance = yes
+				}
+				PRU_increase_navy_15_percent = yes
+			}
+			custom_effect_tooltip = PRU_modify_chilean_navy_ns_intro
+			add_to_variable = {
+				ROOT.JUNO_navy_refit_speed = 0.1
+				tooltip = refit_speed_tt
+			}
+			add_to_variable = {
+				ROOT.JUNO_navy_repair_speed_factor = 0.1
+				tooltip = repair_speed_factor_tt
+			}
+			add_to_variable = {
+				JUNO_navy_naval_invasion_capacity = 2
+				tooltip = naval_invasion_division_cap_tt
+			}
+		}
+		cost = 8
+		search_filters = {FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_NAVY_RIVALRY FOCUS_FILTER_HISTORICAL}
+	}
+	focus = {
+		id = PRU_work_with_the_americans
+		icon = GFX_goal_unknown
+		x = 28
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PRU_work_with_the_japanese
+		icon = GFX_goal_unknown
+		x = 30
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

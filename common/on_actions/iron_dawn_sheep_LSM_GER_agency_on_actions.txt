@@ -1,0 +1,37 @@
+# LSM meta: Germany (AI) has its intelligence agency from day 1 and gets, in this order:
+# suicide pills -> invisible ink -> passive defense (all levels), one upgrade every 30 days.
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+				if = {
+					limit = { has_intelligence_agency = no }
+					create_intelligence_agency = yes
+				}
+				if = {
+					limit = { check_variable = { LSM_GER_agency_cd > 0 } }
+					add_to_variable = { LSM_GER_agency_cd = -1 }
+				}
+				else_if = {
+					limit = { has_intelligence_agency = yes }
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_suicide_pills } }
+						upgrade_intelligence_agency = upgrade_suicide_pills
+						set_variable = { LSM_GER_agency_cd = 30 }
+					}
+					else_if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_invisible_ink } }
+						upgrade_intelligence_agency = upgrade_invisible_ink
+						set_variable = { LSM_GER_agency_cd = 30 }
+					}
+					else_if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_passive_defense } }
+						upgrade_intelligence_agency = upgrade_passive_defense
+						set_variable = { LSM_GER_agency_cd = 30 }
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,27 @@
+on_actions = {
+	on_daily_USA = {
+		effect = {
+			if = {
+				limit = {
+					has_event_target = IRON_DAWN_SPA_philippine_loyalists
+					has_war_with = event_target:IRON_DAWN_SPA_philippine_loyalists
+				}
+				white_peace = event_target:IRON_DAWN_SPA_philippine_loyalists
+				set_truce = { target = event_target:IRON_DAWN_SPA_philippine_loyalists  days = 3650 }
+			}
+
+			if = {
+				limit = {
+					has_war_with = SPR
+					SPR = { has_country_flag = IRON_DAWN_SPA_philippine_uprising_done }
+					PHI = {
+						exists = yes
+						has_war_with = SPR
+					}
+				}
+				white_peace = SPR
+				set_truce = { target = SPR  days = 3650 }
+			}
+		}
+	}
+}

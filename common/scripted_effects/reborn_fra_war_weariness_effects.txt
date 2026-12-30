@@ -1,0 +1,57 @@
+# Iron Dawn: France - War Weariness
+# Recompute months, penalties and the bar frame from reborn_fra_ww_weeks.
+reborn_fra_ww_refresh = {
+	if = { limit = { NOT = { has_variable = reborn_fra_ww_weeks } } set_variable = { reborn_fra_ww_weeks = 0 } }
+	clamp_variable = { var = reborn_fra_ww_weeks min = 0 max = 96 }
+	set_variable = { reborn_fra_ww_months = reborn_fra_ww_weeks }
+	divide_variable = { reborn_fra_ww_months = 4 }
+	round_variable = reborn_fra_ww_months
+
+	# shown on the screen as whole percents
+	set_variable = { reborn_fra_ww_pct1 = reborn_fra_ww_months }
+	set_variable = { reborn_fra_ww_pct2 = reborn_fra_ww_months }
+	multiply_variable = { reborn_fra_ww_pct2 = 2 }
+
+	# bar: frame 1 = empty, frame 21 = 24 months
+	set_variable = { reborn_fra_ww_frame = reborn_fra_ww_months }
+	multiply_variable = { reborn_fra_ww_frame = 0.8333 }
+	round_variable = reborn_fra_ww_frame
+	add_to_variable = { reborn_fra_ww_frame = 1 }
+	clamp_variable = { var = reborn_fra_ww_frame min = 1 max = 21 }
+
+	if = {
+		limit = { check_variable = { reborn_fra_ww_months > 0 } }
+		set_variable = { reborn_fra_ww_stab = reborn_fra_ww_months }
+		multiply_variable = { reborn_fra_ww_stab = -0.01 }
+		set_variable = { reborn_fra_ww_ws = reborn_fra_ww_stab }
+		set_variable = { reborn_fra_ww_pp = reborn_fra_ww_months }
+		multiply_variable = { reborn_fra_ww_pp = -0.02 }
+		set_variable = { reborn_fra_ww_mp = reborn_fra_ww_pp }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = reborn_fra_war_weariness } } }
+			add_dynamic_modifier = { modifier = reborn_fra_war_weariness }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = reborn_fra_war_weariness } }
+		remove_dynamic_modifier = { modifier = reborn_fra_war_weariness }
+	}
+}
+
+# Rally the Nation: 100 PP, -1 month at once, 90 days cooldown
+reborn_fra_ww_do_rally = {
+	add_political_power = -100
+	subtract_from_variable = { reborn_fra_ww_weeks = 4 }
+	set_variable = { reborn_fra_ww_cd_rally = 90 }
+	reborn_fra_ww_refresh = yes
+}
+
+# Bread and Wine: 75 PP and 45 days of consumer goods, -1 month when it ends, 120 days cooldown
+reborn_fra_ww_do_home = {
+	add_political_power = -75
+	set_country_flag = reborn_fra_ww_home_active
+	set_variable = { reborn_fra_ww_cd_home = 120 }
+	add_dynamic_modifier = { modifier = reborn_fra_ww_home_front days = 45 }
+	country_event = { id = reborn_fra_ww.2 days = 45 }
+}

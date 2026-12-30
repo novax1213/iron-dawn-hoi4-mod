@@ -1,0 +1,524 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_scripted_effects.txt
+# ================================================================
+# Based on Civilian Factory Resources (CFR) by original author.
+# Extended with Oil as a third industrial input resource.
+# Phase 2: Differentiated shortage effects per resource.
+# Phase 3: Differentiated light industry discounts and tech discounts.
+#           Oil shortage → weekly stability drain + building speed hit.
+# ================================================================
+
+# ----------------------------------------------------------------
+# SETTINGS
+# ----------------------------------------------------------------
+
+# Steel bracketed rates (per civ above bracket floor)
+@BMCR_steel_t1 = 0.29
+@BMCR_steel_t2 = 0.58
+@BMCR_steel_t3 = 0.87
+@BMCR_steel_t4 = 1.15
+@BMCR_steel_t5 = 1.44
+@BMCR_steel_t6 = 2.02
+@BMCR_steel_t7 = 2.88
+
+# Chromium bracketed rates
+@BMCR_chrom_t1  = 0.04
+@BMCR_chrom_t2  = 0.09
+@BMCR_chrom_t3  = 0.16
+@BMCR_chrom_t4  = 0.275
+@BMCR_chrom_t5  = 0.45
+@BMCR_chrom_t6  = 0.75
+@BMCR_chrom_t7  = 1.00
+
+# Oil bracketed rates
+@BMCR_oil_t1 = 0.05
+@BMCR_oil_t2 = 0.10
+@BMCR_oil_t3 = 0.18
+@BMCR_oil_t4 = 0.33
+@BMCR_oil_t5 = 0.60
+@BMCR_oil_t6 = 1.06
+@BMCR_oil_t7 = 1.46
+
+# --- Light industry demand discount per resource ---
+# Light industry = consumer goods + trade + special projects
+# Heavy industry = construction + repair
+# Steel: light uses 50% less (far less structural demand)
+@BMCR_steel_light_discount  = 0.50
+# Chromium: light uses 30% less (still needs quality tooling for consumer goods)
+@BMCR_chrom_light_discount  = 0.70
+# Oil: light uses only 20% less (logistics, heating, power all still needed)
+@BMCR_oil_light_discount    = 0.80
+
+# --- Construction tech discounts per tier per resource ---
+# Steel: -5% per tier (direct fabrication efficiency gains)
+@BMCR_steel_tech_discount   = 0.05
+# Chromium: -3% per tier (some precision tooling savings)
+@BMCR_chrom_tech_discount   = 0.03
+# Oil: -2% per tier (efficiency helps slightly but oil is continuous overhead)
+@BMCR_oil_tech_discount     = 0.02
+
+# --- Shortage penalty caps (at 100% deficit ratio) ---
+# Steel → build speed + repair speed
+@BMCR_max_steel_penalty         = -1.00
+# Chromium → consumer goods factor (positive = bad)
+@BMCR_max_chrom_penalty         = 0.20
+# Oil → building speed (flat modifier) + PP gain (flat modifier) + stability (weekly drain)
+@BMCR_max_oil_build_penalty     = -0.40
+@BMCR_max_oil_pp_penalty        = -0.30
+@BMCR_max_oil_stability_weekly  = -0.005   # per week at full deficit (-0.5%)
+
+# ----------------------------------------------------------------
+# END SETTINGS
+# ----------------------------------------------------------------
+
+# ================================================================
+# DYNAMIC MODIFIER MANAGEMENT
+# ================================================================
+
+BMCR_se_handle_dyn_modifiers = {
+
+    # Resource cost modifier
+    if = {
+        limit = {
+            OR = {
+                check_variable = { BMCR_steel_usage > 0 }
+                check_variable = { BMCR_chrom_usage > 0 }
+                check_variable = { BMCR_oil_usage   > 0 }
+            }
+            NOT = { has_dynamic_modifier = { modifier = BMCR_resource_modifier } }
+        }
+        add_dynamic_modifier = { modifier = BMCR_resource_modifier }
+    }
+    else_if = {
+        limit = {
+            check_variable = { BMCR_steel_usage = 0 }
+            check_variable = { BMCR_chrom_usage = 0 }
+            check_variable = { BMCR_oil_usage   = 0 }
+            has_dynamic_modifier = { modifier = BMCR_resource_modifier }
+        }
+        remove_dynamic_modifier = { modifier = BMCR_resource_modifier }
+    }
+
+    # Steel shortage modifier
+    if = {
+        limit = {
+            check_variable = { BMCR_steel_shortage_penalty < 0 }
+            NOT = { has_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier } }
+        }
+        add_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier }
+    }
+    else_if = {
+        limit = {
+            check_variable = { BMCR_steel_shortage_penalty = 0 }
+            has_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier }
+        }
+        remove_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier }
+    }
+
+    # Chromium shortage modifier
+    if = {
+        limit = {
+            check_variable = { BMCR_chrom_shortage_penalty > 0 }
+            NOT = { has_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier } }
+        }
+        add_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier }
+    }
+    else_if = {
+        limit = {
+            check_variable = { BMCR_chrom_shortage_penalty = 0 }
+            has_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier }
+        }
+        remove_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier }
+    }
+
+    # Oil shortage modifier (build speed + PP — no stability here, that's weekly)
+    if = {
+        limit = {
+            check_variable = { BMCR_oil_build_penalty < 0 }
+            NOT = { has_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier } }
+        }
+        add_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier }
+    }
+    else_if = {
+        limit = {
+            check_variable = { BMCR_oil_build_penalty = 0 }
+            has_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier }
+        }
+        remove_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier }
+    }
+
+    # Fuel rationing modifier
+    if = {
+        limit = {
+            has_country_flag = BMCR_rationing_active
+            NOT = { has_dynamic_modifier = { modifier = BMCR_rationing_modifier } }
+        }
+        add_dynamic_modifier = { modifier = BMCR_rationing_modifier }
+    }
+    else_if = {
+        limit = {
+            NOT = { has_country_flag = BMCR_rationing_active }
+            has_dynamic_modifier = { modifier = BMCR_rationing_modifier }
+        }
+        remove_dynamic_modifier = { modifier = BMCR_rationing_modifier }
+    }
+}
+
+# ================================================================
+# RESOURCE USAGE CALCULATION
+# Per-resource light industry discounts and tech discounts applied.
+# ================================================================
+
+BMCR_se_calculate_resource_usage = {
+    set_variable = { var = BMCR_steel_usage value = 0 }
+    set_variable = { var = BMCR_chrom_usage value = 0 }
+    set_variable = { var = BMCR_oil_usage   value = 0 }
+
+    set_variable = {
+        var   = BMCR_heavy_industry
+        value = num_of_civilian_factories_available_for_projects
+    }
+    set_variable = {
+        var   = BMCR_light_industry
+        value = num_of_civilian_factories
+    }
+    subtract_from_variable = {
+        var   = BMCR_light_industry
+        value = var:BMCR_heavy_industry
+    }
+
+    set_temp_variable = { var = total_civs   value = num_of_civilian_factories }
+    set_temp_variable = { var = civs_bracket value = 0 }
+    set_temp_variable = { var = tmp_s        value = 0 }
+    set_temp_variable = { var = tmp_c        value = 0 }
+    set_temp_variable = { var = tmp_o        value = 0 }
+
+    # Bracket (210+]
+    if = {
+        limit = { check_variable = { total_civs > 210 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 210 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t7 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t7 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t7 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (105-210]
+    if = {
+        limit = { check_variable = { total_civs > 105 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 105 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t6 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t6 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t6 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (75-105]
+    if = {
+        limit = { check_variable = { total_civs > 75 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 75 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t5 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t5 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t5 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (60-75]
+    if = {
+        limit = { check_variable = { total_civs > 60 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 60 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t4 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t4 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t4 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (45-60]
+    if = {
+        limit = { check_variable = { total_civs > 45 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 45 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t3 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t3 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t3 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (30-45]
+    if = {
+        limit = { check_variable = { total_civs > 30 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 30 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t2 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t2 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t2 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+    # Bracket (15-30]
+    if = {
+        limit = { check_variable = { total_civs > 15 } }
+        set_temp_variable = { var = civs_bracket value = temp_var:total_civs }
+        subtract_from_temp_variable = { var = civs_bracket value = 15 }
+        set_temp_variable = { var = tmp_s value = @BMCR_steel_t1 }
+        set_temp_variable = { var = tmp_c value = @BMCR_chrom_t1 }
+        set_temp_variable = { var = tmp_o value = @BMCR_oil_t1 }
+        multiply_temp_variable = { var = tmp_s value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_c value = temp_var:civs_bracket }
+        multiply_temp_variable = { var = tmp_o value = temp_var:civs_bracket }
+        add_to_variable = { var = BMCR_steel_usage value = temp_var:tmp_s }
+        add_to_variable = { var = BMCR_chrom_usage value = temp_var:tmp_c }
+        add_to_variable = { var = BMCR_oil_usage   value = temp_var:tmp_o }
+        subtract_from_temp_variable = { var = total_civs value = temp_var:civs_bracket }
+    }
+
+    # --- Per-resource tech discounts ---
+    set_temp_variable = { var = steel_discount value = 1 }
+    set_temp_variable = { var = chrom_discount value = 1 }
+    set_temp_variable = { var = oil_discount   value = 1 }
+
+    if = { limit = { has_tech = construction2 }
+        subtract_from_temp_variable = { var = steel_discount value = @BMCR_steel_tech_discount }
+        subtract_from_temp_variable = { var = chrom_discount value = @BMCR_chrom_tech_discount }
+        subtract_from_temp_variable = { var = oil_discount   value = @BMCR_oil_tech_discount   }
+    }
+    if = { limit = { has_tech = construction3 }
+        subtract_from_temp_variable = { var = steel_discount value = @BMCR_steel_tech_discount }
+        subtract_from_temp_variable = { var = chrom_discount value = @BMCR_chrom_tech_discount }
+        subtract_from_temp_variable = { var = oil_discount   value = @BMCR_oil_tech_discount   }
+    }
+    if = { limit = { has_tech = construction4 }
+        subtract_from_temp_variable = { var = steel_discount value = @BMCR_steel_tech_discount }
+        subtract_from_temp_variable = { var = chrom_discount value = @BMCR_chrom_tech_discount }
+        subtract_from_temp_variable = { var = oil_discount   value = @BMCR_oil_tech_discount   }
+    }
+    if = { limit = { has_tech = construction5 }
+        subtract_from_temp_variable = { var = steel_discount value = @BMCR_steel_tech_discount }
+        subtract_from_temp_variable = { var = chrom_discount value = @BMCR_chrom_tech_discount }
+        subtract_from_temp_variable = { var = oil_discount   value = @BMCR_oil_tech_discount   }
+    }
+
+    # --- Per-resource light industry weighting ---
+    if = {
+        limit = { num_of_civilian_factories > 0 }
+
+        # Steel weight
+        set_temp_variable = { var = steel_weight value = var:BMCR_light_industry }
+        multiply_temp_variable = { var = steel_weight value = @BMCR_steel_light_discount }
+        add_to_temp_variable = { var = steel_weight value = var:BMCR_heavy_industry }
+        divide_temp_variable = { var = steel_weight value = num_of_civilian_factories }
+
+        # Chromium weight
+        set_temp_variable = { var = chrom_weight value = var:BMCR_light_industry }
+        multiply_temp_variable = { var = chrom_weight value = @BMCR_chrom_light_discount }
+        add_to_temp_variable = { var = chrom_weight value = var:BMCR_heavy_industry }
+        divide_temp_variable = { var = chrom_weight value = num_of_civilian_factories }
+
+        # Oil weight
+        set_temp_variable = { var = oil_weight value = var:BMCR_light_industry }
+        multiply_temp_variable = { var = oil_weight value = @BMCR_oil_light_discount }
+        add_to_temp_variable = { var = oil_weight value = var:BMCR_heavy_industry }
+        divide_temp_variable = { var = oil_weight value = num_of_civilian_factories }
+    }
+    else = {
+        set_temp_variable = { var = steel_weight value = 0 }
+        set_temp_variable = { var = chrom_weight value = 0 }
+        set_temp_variable = { var = oil_weight   value = 0 }
+    }
+
+    # Apply tech discount * light industry weight per resource
+    multiply_temp_variable = { var = steel_discount value = temp_var:steel_weight }
+    multiply_temp_variable = { var = chrom_discount value = temp_var:chrom_weight }
+    multiply_temp_variable = { var = oil_discount   value = temp_var:oil_weight   }
+
+    multiply_variable = { var = BMCR_steel_usage value = temp_var:steel_discount }
+    multiply_variable = { var = BMCR_chrom_usage value = temp_var:chrom_discount }
+    multiply_variable = { var = BMCR_oil_usage   value = temp_var:oil_discount   }
+
+    # Apply civilian fuel rationing multiplier to oil demand
+    if = {
+        limit = { has_variable = BMCR_oil_rationing_mult }
+        multiply_variable = { var = BMCR_oil_usage value = var:BMCR_oil_rationing_mult }
+    }
+
+    round_variable = BMCR_steel_usage
+    round_variable = BMCR_chrom_usage
+    round_variable = BMCR_oil_usage
+}
+
+# ================================================================
+# SHORTAGE CALCULATIONS — Independent per resource
+# ================================================================
+
+BMCR_se_calculate_shortage_penalties = {
+
+    # Reset
+    set_variable = { var = BMCR_steel_deficit          value = 0 }
+    set_variable = { var = BMCR_chrom_deficit          value = 0 }
+    set_variable = { var = BMCR_oil_deficit            value = 0 }
+    set_variable = { var = BMCR_steel_shortage_penalty value = 0 }
+    set_variable = { var = BMCR_chrom_shortage_penalty value = 0 }
+    set_variable = { var = BMCR_oil_build_penalty      value = 0 }
+    set_variable = { var = BMCR_oil_pp_penalty         value = 0 }
+    set_variable = { var = BMCR_oil_stability_weekly   value = 0 }
+
+    # --- STEEL → build speed + repair speed ---
+    if = {
+        limit = { check_variable = { BMCR_steel_usage > 0 } }
+        set_temp_variable = { var = steel_net value = resource@steel }
+        if = {
+            limit = { check_variable = { steel_net < 0 } }
+            multiply_temp_variable = { var = steel_net value = -1 }
+            set_variable = { var = BMCR_steel_deficit value = temp_var:steel_net }
+            divide_temp_variable = { var = steel_net value = var:BMCR_steel_usage }
+            clamp_temp_variable = { var = steel_net min = 0 max = 1 }
+            multiply_temp_variable = { var = steel_net value = @BMCR_max_steel_penalty }
+            set_variable = { var = BMCR_steel_shortage_penalty value = temp_var:steel_net }
+        }
+    }
+
+    # --- CHROMIUM → consumer goods factor ---
+    if = {
+        limit = { check_variable = { BMCR_chrom_usage > 0 } }
+        set_temp_variable = { var = chrom_net value = resource@chromium }
+        if = {
+            limit = { check_variable = { chrom_net < 0 } }
+            multiply_temp_variable = { var = chrom_net value = -1 }
+            set_variable = { var = BMCR_chrom_deficit value = temp_var:chrom_net }
+            divide_temp_variable = { var = chrom_net value = var:BMCR_chrom_usage }
+            clamp_temp_variable = { var = chrom_net min = 0 max = 1 }
+            multiply_temp_variable = { var = chrom_net value = @BMCR_max_chrom_penalty }
+            set_variable = { var = BMCR_chrom_shortage_penalty value = temp_var:chrom_net }
+        }
+    }
+
+    # --- OIL → building speed (flat) + PP (flat) + stability (weekly drain) ---
+    if = {
+        limit = { check_variable = { BMCR_oil_usage > 0 } }
+        set_temp_variable = { var = oil_net value = resource@oil }
+        if = {
+            limit = { check_variable = { oil_net < 0 } }
+            multiply_temp_variable = { var = oil_net value = -1 }
+            set_variable = { var = BMCR_oil_deficit value = temp_var:oil_net }
+            divide_temp_variable = { var = oil_net value = var:BMCR_oil_usage }
+            clamp_temp_variable = { var = oil_net min = 0 max = 1 }
+
+            # Building speed flat penalty
+            set_temp_variable = { var = oil_build value = temp_var:oil_net }
+            multiply_temp_variable = { var = oil_build value = @BMCR_max_oil_build_penalty }
+            set_variable = { var = BMCR_oil_build_penalty value = temp_var:oil_build }
+
+            # PP flat penalty
+            set_temp_variable = { var = oil_pp value = temp_var:oil_net }
+            multiply_temp_variable = { var = oil_pp value = @BMCR_max_oil_pp_penalty }
+            set_variable = { var = BMCR_oil_pp_penalty value = temp_var:oil_pp }
+
+            # Weekly stability drain (applied via dynamic modifier stability_weekly)
+            set_temp_variable = { var = oil_stab value = temp_var:oil_net }
+            multiply_temp_variable = { var = oil_stab value = @BMCR_max_oil_stability_weekly }
+            set_variable = { var = BMCR_oil_stability_weekly value = temp_var:oil_stab }
+        }
+    }
+}
+
+# ================================================================
+# MASTER UPDATE
+# ================================================================
+
+BMCR_se_cleanup_non_germany = {
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BMCR_resource_modifier } }
+		remove_dynamic_modifier = { modifier = BMCR_resource_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier } }
+		remove_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier } }
+		remove_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier } }
+		remove_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier }
+	}
+	if = {
+		limit = { has_dynamic_modifier = { modifier = BMCR_rationing_modifier } }
+		remove_dynamic_modifier = { modifier = BMCR_rationing_modifier }
+	}
+	clr_country_flag = BMCR_rationing_active
+}
+
+BMCR_se_update_all = {
+	# Prioritize Economic Growth ends the whole system
+	if = {
+		limit = { tag = GER has_completed_focus = GER_prioritize_economic_growth }
+		BMCR_se_cleanup_non_germany = yes
+	}
+	else_if = {
+		limit = { tag = GER }
+		# Init rationing variables on first run if not set
+		if = {
+			limit = { NOT = { has_variable = BMCR_rationing_stance } }
+			set_variable = { var = BMCR_rationing_stance      value = 1   }
+			set_variable = { var = BMCR_oil_rationing_mult    value = 1.0 }
+			set_variable = { var = BMCR_rationing_pp_gain     value = 0   }
+			set_variable = { var = BMCR_rationing_stab_weekly value = 0   }
+			set_variable = { var = BMCR_rationing_ws_weekly   value = 0   }
+			set_variable = { var = BMCR_rationing_build_speed value = 0   }
+		}
+		if = {
+			limit = { check_variable = { BMCR_rationing_stance = 1 } }
+			set_variable = { var = BMCR_rationing_factory_output  value = 0.00 }
+			set_variable = { var = BMCR_rationing_civ_build       value = 0.02 }
+			set_variable = { var = BMCR_rationing_mil_build       value = 0.02 }
+			set_variable = { var = BMCR_rationing_fuel_gain       value = 0.00 }
+			set_country_flag = BMCR_rationing_active
+		}
+		# Autarky Achieved: civilian factories need no resources any more, fuel rationing stays
+		if = {
+			limit = { has_completed_focus = GER_autarky_achieved }
+			set_variable = { var = BMCR_steel_usage value = 0 }
+			set_variable = { var = BMCR_chrom_usage value = 0 }
+			set_variable = { var = BMCR_oil_usage   value = 0 }
+		}
+		else = { BMCR_se_calculate_resource_usage = yes }
+		BMCR_se_calculate_shortage_penalties = yes
+		BMCR_se_handle_dyn_modifiers         = yes
+	}
+}

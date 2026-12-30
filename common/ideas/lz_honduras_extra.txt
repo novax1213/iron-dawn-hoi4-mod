@@ -1,0 +1,49 @@
+ideas = {
+	country = {
+		monroe_doctrine_idea = {
+		
+			picture = monroe_doctrine_picture
+			
+			allowed = {
+				OR = {
+					tag = ARG
+					tag = CHL
+					tag = URG 
+					tag = PAR
+					tag = PRU
+					tag = BOL 
+					tag = BRA 
+					tag = ECU 
+					tag = COL 
+					tag = VEN
+					tag = PAN 
+					tag = COS
+					tag = NIC 
+					tag = HON
+					tag = ELS
+					tag = GUA 
+					tag = CUB
+					tag = HAI
+					tag = DOM
+				}
+			}
+			
+			available = {
+				is_in_faction = no
+			}
+			
+			allowed_civil_war = {
+				always = yes 
+			}
+			
+			
+			removal_cost = -1
+	
+			modifier = {
+				ai_get_ally_desire_factor = -500
+				ai_join_ally_desire_factor = -500
+				join_faction_tension = 0.5
+			}
+		}
+	}
+}

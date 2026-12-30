@@ -1,0 +1,428 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = honduran_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 0
+			tag = HON
+		}
+	}
+	initial_show_position = {
+		x = 0
+	}
+	default = no
+	shortcut = {
+		name = CEA_the_economy_shortcut
+		target = CEA_the_economy
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = CEA_armed_forces_shortcut
+		target = CEA_armed_forces
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = CEA_defense_pact_shortcut
+		target = CEA_the_defense_pact
+		scroll_wheel_factor = 1.1
+	}
+	shortcut = {
+		name = HON_mandate_of_tiburicio_shortcut
+		target = HON_the_mandate_of_tiburicio
+		scroll_wheel_factor = 1
+	}
+	shortcut = {
+		name = HON_antagonize_tiburicio_shortcut
+		target = HON_no_more_re_elections
+		scroll_wheel_factor = 0.8
+	}
+	shared_focus = CEA_the_economy
+	shared_focus = CEA_the_defense_pact
+	shared_focus = CEA_armed_forces
+	focus = {
+		id = HON_establish_banana_trading_partners
+		icon = GFX_CEA_expand_banana_icon
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_private_banana_militias
+		icon = GFX_ECU_banana_company_takeover_icon
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_branch_out_the_administration
+		icon = GFX_HON_banana_company_foreign_policy_icon
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_integrate_the_plantations_into_the_administration
+		icon = GFX_EUYL_bananer
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_no_more_re_elections
+		icon = GFX_HON_against_tiburicio_icon
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_gain_control_of_the_armed_forces
+		icon = GFX_CEA_armed_forces_HON_icon
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_royal_exiles
+		icon = GFX_focus_NOR_our_royal_claims
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_kingdom_of_honduras
+		icon = GFX_HON_kingdom_of_honduras_icon
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_imperial_military_industry
+		icon = GFX_HON_imperial_industry_icon
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_declare_the_viceroyalty_of_new_spain
+		icon = GFX_HON_declare_viceroyalty_icon
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_retake_our_lands_in_south_america
+		icon = GFX_focus_generic_south_america
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_retake_our_terrritories_in_north_america
+		icon = GFX_CEA_take_north_america_icon
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_organize_the_resistance_groups
+		icon = GFX_focus_generic_support_the_left_right
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_utilize_communist_guerilla_tactics
+		icon = GFX_focus_ITA_banda_carita
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_libre_soberana_e_independiente
+		icon = GFX_HON_libre_soberana_e_independiente_icon
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_no_compromise_on_our_freedom
+		icon = GFX_HON_future_of_democracy_icon
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_hold_general_elections
+		icon = GFX_HON_hold_general_elections_icon
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_open_up_our_commerce
+		icon = GFX_CEA_generic_export_focus_icon
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_gain_quorom_in_congress
+		icon = GFX_focus_AFG_parliamentary_democracy
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_reform_the_federal_republic_of_central_america
+		icon = GFX_CEA_reform_federal_republic_icon
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_ensure_the_security_of_the_region
+		icon = GFX_HON_federal_republic_central_america_icon
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_future_belongs_to_the_working_class
+		icon = GFX_HON_communist_path_icon
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_communism_to_the_masses
+		icon = GFX_EUYL_generic_communism_propaganda_icon
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_bolster_manuels_public_support
+		icon = GFX_HON_manuel_calix_support_icon
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_formalize_the_honduran_revolutionary_army
+		icon = GFX_EUYL_generic_commie_army_icon
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_revolution_in_the_tropics
+		icon = GFX_CEA_revolution_in_tropics_icon
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_agitate_foreign_guerilla_groups
+		icon = GFX_HON_agitate_foreign_guerilla_groups_icon
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_integrate_the_revolutionaries
+		icon = GFX_focus_AUS_danubian_socialist_communes
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_mandate_of_tiburicio
+		icon = GFX_HON_supported_tiburicio_icon
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_silence_the_partido_liberal
+		icon = GFX_HON_silence_the_partido_liberal_icon
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_initiate_an_anti_communist_campaign
+		icon = GFX_focus_GER_end_european_communism
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_establish_private_police
+		icon = GFX_HON_private_police_icon
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_totalitarian_regime
+		icon = GFX_HON_the_totalitarian_regime_icon
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_el_cariato
+		icon = GFX_HON_el_cariato_icon
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_reform_article_197
+		icon = GFX_HON_reform_article_197_icon
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_organize_the_cabinet
+		icon = GFX_goal_generic_forceful_treaty
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_allow_for_free_elections
+		icon = GFX_HON_allow_for_free_elections_icon
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_ascend_the_vice_president
+		icon = GFX_HON_abraham_leader_icon
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_deepen_our_alliance_with_guatemala
+		icon = GFX_EUYL_ally_guatemala_icon
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_demand_guatemalas_subjegation
+		icon = GFX_EUYL_attack_guatemala_icon
+		x = 18
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_restructure_our_foreign_policy
+		icon = GFX_goal_generic_position_armies
+		x = 20
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_honduras_above_all
+		icon = GFX_HON_expansionist_policy_icon
+		x = 22
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_force_prisoners_of_war_to_serve
+		icon = GFX_HON_force_prisoners_of_war_conscript_icon
+		x = 24
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_north_american_campaign
+		icon = GFX_CEA_take_north_america_icon
+		x = 26
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_the_south_american_campaign
+		icon = GFX_focus_generic_south_america
+		x = 28
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_decimate_the_league_of_central_american_dictators
+		icon = GFX_ARG_conquer_america_central
+		x = 30
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_unite_central_america
+		icon = GFX_CEA_reform_federal_republic_icon
+		x = 32
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = HON_ask_for_blz
+		icon = GFX_HON_ask_for_belize_icon
+		x = 34
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

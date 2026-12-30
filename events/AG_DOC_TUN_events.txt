@@ -1,0 +1,960 @@
+add_namespace = tunisia
+
+# The Marseille Accord (Tunisia)
+country_event = {
+	id = tunisia.1
+	title = tunisia.1.t
+	desc = tunisia.1.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.1.a
+		FRA = { country_event = tunisia.2 }
+	}
+}
+
+# The Marseille Accord (France)
+country_event = {
+	id = tunisia.2
+	title = tunisia.2.t
+	desc = tunisia.2.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.2.a
+		effect_tooltip = {
+            TUN = {
+                transfer_state = 459
+                transfer_state = 460
+                transfer_state = 513
+                transfer_state = 514
+                transfer_state = 461
+                transfer_state = 462
+            }
+        }
+        hidden_effect = {
+            TUN = { 
+                country_event = { id = tunisia.3 days = 1 }
+            }
+        }
+	}
+
+    option = {
+		name = tunisia.2.b
+		add_political_power = -100
+        hidden_effect = {
+            TUN = { 
+                country_event = { id = tunisia.4 days = 1 }
+            }
+        }
+        ai_chance = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+}
+
+# The Marseille Accord: Successful (Tunisia)
+country_event = {
+	id = tunisia.3
+	title = tunisia.3.t
+	desc = tunisia.3.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.3.a
+		transfer_state = 459
+        transfer_state = 460
+        transfer_state = 513
+        transfer_state = 514
+        transfer_state = 461
+        transfer_state = 462
+		hidden_effect = {
+			459 = { set_compliance = 65 }
+			460 = { set_compliance = 65 }
+			513 = { set_compliance = 65 }
+			514 = { set_compliance = 65 }
+			461 = { set_compliance = 65 }
+			462 = { set_compliance = 65 }
+		}
+	}
+}
+
+# The Marseille Accord: Failure (Tunisia)
+country_event = {
+	id = tunisia.4
+	title = tunisia.4.t
+	desc = tunisia.4.d
+	picture = GFX_report_event_generic_parliament
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.4.a
+	}
+}
+
+# French Sahara Purchase (France)
+country_event = {
+	id = tunisia.5
+	title = tunisia.5.t
+	desc = tunisia.5.d
+	picture = GFX_report_event_france_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.5.a
+		effect_tooltip = {
+			add_ideas = TUN_french_sahara_purchase_bonus_idea
+			TUN = {
+				if = {
+					limit = {
+						any_country = {
+							OR = {
+								original_tag = FRA
+								is_subject_of = FRA
+							}
+							has_full_control_of_state = 557
+						}
+					}
+					transfer_state = 557
+				}
+				if = {
+					limit = {
+						any_country = {
+							OR = {
+								original_tag = FRA
+								is_subject_of = FRA
+							}
+							has_full_control_of_state = 786
+						}
+					}
+					transfer_state = 786
+				}
+				if = {
+					limit = {
+						any_country = {
+							OR = {
+								original_tag = FRA
+								is_subject_of = FRA
+							}
+							has_full_control_of_state = 782
+						}
+					}
+					transfer_state = 782
+				}
+				if = {
+					limit = {
+						any_country = {
+							OR = {
+								original_tag = FRA
+								is_subject_of = FRA
+							}
+							has_full_control_of_state = 515
+						}
+					}
+					transfer_state = 515
+				}
+				if = {
+					limit = {
+						any_country = {
+							OR = {
+								original_tag = FRA
+								is_subject_of = FRA
+							}
+							has_full_control_of_state = 775
+						}
+					}
+					transfer_state = 775
+				}
+				add_timed_idea = {
+					idea = TUN_french_sahara_purchase_idea
+					days = 720
+				}
+			}
+		}
+		hidden_effect = {
+			TUN = { country_event = { id = tunisia.6 days = 1 } }
+		}
+	}
+
+	option = {
+		name = tunisia.5.a
+		add_political_power = -50
+		effect_tooltip = {
+			TUN = {
+				add_state_claim = 557
+				add_state_claim = 786
+				add_state_claim = 782
+				add_state_claim = 515
+				add_state_claim = 775
+			}
+		}
+		hidden_effect = {
+			TUN = { country_event = { id = tunisia.7 days = 1 } }
+		}
+		ai_chance = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+}
+
+# French Sahara Purchase Successful (Tunisia)
+country_event = {
+	id = tunisia.6
+	title = tunisia.6.t
+	desc = tunisia.6.d
+	picture = GFX_report_event_france_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.6.a
+		transfer_state = 557
+		add_state_core = 557
+		transfer_state = 786
+		add_state_core = 786
+		transfer_state = 782
+		add_state_core = 782
+		transfer_state = 515
+		add_state_core = 515
+		transfer_state = 775
+		add_state_core = 775
+		add_timed_idea = {
+			idea = TUN_french_sahara_purchase_idea
+			days = 720
+		}
+		FRA = {
+			add_ideas = TUN_french_sahara_purchase_bonus_idea
+		}
+	}
+}
+
+# French Sahara Purchase Failure (Tunisia)
+country_event = {
+	id = tunisia.7
+	title = tunisia.7.t
+	desc = tunisia.7.d
+	picture = GFX_report_event_france_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.7.a
+		add_state_claim = 557
+		add_state_claim = 786
+		add_state_claim = 782
+		add_state_claim = 515
+		add_state_claim = 775
+	}
+}
+
+# Ahmad II Dies - 19 June 1942
+country_event = {
+	id = tunisia.8
+	title = tunisia.8.t
+	desc = tunisia.8.d
+	picture = GFX_report_event_generic_funeral
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.8.a
+		if = {
+			limit = { has_idea = TUN_ahmad_ii_idea }
+			swap_ideas = {
+				remove_idea = TUN_ahmad_ii_idea
+				add_idea = TUN_muhammad_vii_idea
+			}
+		}
+		else_if = {
+			limit = { has_idea = TUN_ahmad_ii_idea_upgraded }
+			swap_ideas = {
+				remove_idea = TUN_ahmad_ii_idea_upgraded
+				add_idea = TUN_muhammad_vii_idea
+			}
+		}
+	}
+}
+
+# Italian Support (Italy)
+country_event = {
+	id = tunisia.9
+	title = tunisia.9.t
+	desc = tunisia.9.d
+	picture = GFX_report_event_bul_italian_equipment
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.9.a
+		TUN = { country_event = { id = tunisia.10 days = 1 } }
+	}
+
+	option = {
+		name = tunisia.9.b
+		TUN = { country_event = { id = tunisia.11 days = 1 } }
+		ai_chance = {
+			modifier = {
+				factor = 0
+			}
+		}
+	}
+}
+
+# Italy Accepts
+country_event = {
+	id = tunisia.10
+	title = tunisia.10.t
+	desc = tunisia.10.d
+	picture = GFX_report_event_bul_italian_equipment
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.10.a
+		set_country_flag = TUN_italian_gave_support
+	}
+}
+
+# Italy Refuses
+country_event = {
+	id = tunisia.11
+	title = tunisia.11.t
+	desc = tunisia.11.d
+	picture = GFX_report_event_bul_italian_equipment
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.11.a
+	}
+}
+
+# Bourguiba Secretly Meets with Muhammad VII
+country_event = {
+	id = tunisia.12
+	title = tunisia.12.t
+	desc = tunisia.12.d
+	picture = GFX_report_event_tur_sultan_and_pashas
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.12.a
+	}
+}
+
+# Join the Axis (Germany)
+country_event = {
+	id = tunisia.13
+	title = tunisia.13.t
+	desc = tunisia.13.d
+	picture = GFX_report_event_germany_politician_handshake
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.13.a
+		effect_tooltip = {
+			add_to_faction = TUN
+		}
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.14 days = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = tunisia.13.b
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.15 days = 1 }
+			}
+		}
+	}
+}
+
+# Germany Accepts
+country_event = {
+	id = tunisia.14
+	title = tunisia.14.t
+	desc = tunisia.14.d
+	picture = GFX_report_event_germany_politician_handshake
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.14.a
+		GER = {
+			add_to_faction = TUN
+		}
+	}
+}
+
+# Germany Refuses
+country_event = {
+	id = tunisia.15
+	title = tunisia.15.t
+	desc = tunisia.15.d
+	picture = GFX_report_event_germany_politician_handshake
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.15.a
+	}
+}
+
+# Join the Allies (United Kingdom)
+country_event = {
+	id = tunisia.16
+	title = tunisia.16.t
+	desc = tunisia.16.d
+	picture = GFX_report_event_eng_royal_family
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.16.a
+		effect_tooltip = {
+			add_to_faction = TUN
+		}
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.17 days = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = tunisia.16.b
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.18 days = 1 }
+			}
+		}
+	}
+}
+
+# The UK Accepts
+country_event = {
+	id = tunisia.17
+	title = tunisia.17.t
+	desc = tunisia.17.d
+	picture = GFX_report_event_eng_royal_family
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.17.a
+		ENG = {
+			add_to_faction = TUN
+		}
+	}
+}
+
+# The UK Refuses
+country_event = {
+	id = tunisia.18
+	title = tunisia.18.t
+	desc = tunisia.18.d
+	picture = GFX_report_event_eng_royal_family
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.18.a
+	}
+}
+
+# Invitation to the Caliphate's Faction (Muslim Nations)
+country_event = {
+	id = tunisia.19
+	title = tunisia.19.t
+	desc = tunisia.19.d
+	picture = GFX_report_event_indian_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.19.a
+		effect_tooltip = {
+			TUN = {
+				add_to_faction = PREV
+			}
+		}
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.20 days = 1 }
+			}
+		}
+	}
+
+	option = {
+		name = tunisia.19.b
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.21 days = 1 }
+			}
+		}
+	}
+}
+
+# Muslim Nation Accepts
+country_event = {
+	id = tunisia.20
+	title = tunisia.20.t
+	desc = tunisia.20.d
+	picture = GFX_report_event_indian_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.20.a
+		add_to_faction = FROM
+	}
+}
+
+# Muslim Nation Refuses
+country_event = {
+	id = tunisia.21
+	title = tunisia.21.t
+	desc = tunisia.21.d
+	picture = GFX_report_event_indian_parade
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.21.a
+	}
+}
+
+# Our Approach to Religious Minorities
+country_event = {
+	id = tunisia.22
+	title = tunisia.22.t
+	desc = tunisia.22.d
+	picture = GFX_report_event_tur_sultan_in_istanbul
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.22.a
+		add_ideas = TUN_limited_citizenship_for_religious_minorities_idea
+	}
+
+	option = {
+		name = tunisia.22.b
+		add_ideas = TUN_tax_religious_minorities_idea
+	}
+
+	option = {
+		name = tunisia.22.c
+		add_ideas = TUN_freedom_of_religion_idea
+	}
+}
+
+# New Education Programs
+country_event = {
+	id = tunisia.23
+	title = tunisia.23.t
+	desc = tunisia.23.d
+	picture = GFX_report_event_tur_kurds_traditionalists_thwarted
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.23.a
+		add_ideas = TUN_maliki_education_idea
+	}
+
+	option = {
+		name = tunisia.23.b
+		add_ideas = TUN_secular_education_idea
+	}
+}
+
+# Tunisia Demands Bosnia (Yugoslavia)
+country_event = {
+	id = tunisia.24
+	title = tunisia.24.t
+	desc = tunisia.24.d
+	picture = GFX_report_event_tur_military_affair
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.24.a
+		effect_tooltip = {
+			TUN = {
+				transfer_state = 104
+				transfer_state = 804
+			}
+		}
+		hidden_effect = {
+			TUN = { country_event = { id = tunisia.25 days = 1 } }
+		}
+		ai_chance = {
+			modifier = {
+				TUN = {
+					strength_ratio = {
+						tag = ROOT
+						ratio > 1
+					}
+				}
+				factor = 10
+			}
+
+			modifier = {
+				any_country = {
+					is_major = yes
+					is_in_faction_with = ROOT
+				}
+				factor = 0
+			}
+		}
+	}
+
+	option = {
+		name = tunisia.24.b
+		effect_tooltip = {
+			TUN = {
+				add_state_claim = 104
+				add_state_claim = 804
+				if = {
+					limit = {
+						BOS = { exists = yes }
+					}
+					create_wargoal = {
+						type = annex_everything
+						target = BOS
+					}
+				}
+				else = {
+					create_wargoal = {
+						type = take_claimed_state
+						target = YUG
+						generator = { 104 804 }
+					}
+				}
+			}
+		}
+		hidden_effect = {
+			TUN = { country_event = { id = tunisia.26 days = 1 } }
+		}
+	}
+}
+
+# Yugoslavia Accepts
+country_event = {
+	id = tunisia.25
+	title = tunisia.25.t
+	desc = tunisia.25.d
+	picture = GFX_report_event_tur_military_affair
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.25.a
+		transfer_state = 104
+		transfer_state = 804
+	}
+}
+
+# Yugoslavia Rejects
+country_event = {
+	id = tunisia.26
+	title = tunisia.26.t
+	desc = tunisia.26.d
+	picture = GFX_report_event_tur_military_affair
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.26.a
+		add_state_claim = 104
+		add_state_claim = 804
+		if = {
+			limit = {
+				BOS = { exists = yes }
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = BOS
+			}
+		}
+		else = {
+			create_wargoal = {
+				type = take_claimed_state
+				target = YUG
+				generator = { 104 804 }
+			}
+		}
+	}
+}
+
+# Tunisia Offers Unification
+country_event = {
+	id = tunisia.27
+	title = tunisia.27.t
+	desc = tunisia.27.d
+	picture = GFX_report_event_generic_conference
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.27.a
+		effect_tooltip = {
+			TUN = {
+				annex_country = {
+					target = ROOT
+					transfer_troops = yes
+				}
+			}
+		}
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.28 days = 1 }
+			}
+		}
+		ai_chance = {
+			modifier = {
+				TUN = {
+					strength_ratio = {
+						tag = ROOT
+						ratio > 1
+					}
+				}
+				factor = 10
+			}
+
+			modifier = {
+				has_government = communism
+				factor = 0
+			}
+		}
+	}
+
+	option = {
+		name = tunisia.27.b
+		hidden_effect = {
+			TUN = {
+				country_event = { id = tunisia.29 days = 1 }
+			}
+		}
+		ai_chance = {
+			modifier = {
+				OR = {
+					is_in_faction_with = TUN
+					is_subject_of = TUN
+				}
+				factor = 0
+			}
+		}
+	}
+}
+
+# FROM accepts
+country_event = {
+	id = tunisia.28
+	title = tunisia.28.t
+	desc = tunisia.28.d
+	picture = GFX_report_event_tur_military_affair
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.28.a
+		annex_country = {
+			target = FROM
+			transfer_troops = yes
+		}
+	}
+}
+
+# FROM refuses
+country_event = {
+	id = tunisia.29
+	title = tunisia.29.t
+	desc = tunisia.29.d
+	picture = GFX_report_event_tur_military_affair
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.29.a
+	}
+}
+
+# Intro Event
+country_event = {
+	id = tunisia.30
+	title = tunisia.30.t
+	desc = tunisia.30.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.30.a
+		country_event = tunisia.31
+	}
+
+	option = {
+		name = tunisia.30.b
+		country_event = tunisia.32
+	}
+
+	option = {
+		name = tunisia.30.c
+	}
+}
+
+# Civil War Cheat Settings
+country_event = {
+	id = tunisia.31
+	title = tunisia.31.t
+	desc = tunisia.31.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.31.a
+		set_country_flag = TUN_civil_war_cheat_strong
+		custom_effect_tooltip = TUN_cheat_menu_tt
+		effect_tooltip = {
+			add_ideas = TUN_giga_cheat_idea
+		}
+		if = {
+			limit = { has_country_flag = TUN_civil_war_cheat_weak }
+			clr_country_flag = TUN_civil_war_cheat_weak
+		}
+	}
+
+	option = {
+		name = tunisia.31.b
+		set_country_flag = TUN_civil_war_cheat_weak
+		custom_effect_tooltip = TUN_cheat_menu_tt
+		effect_tooltip = {
+			add_ideas = TUN_easy_cheat_idea
+		}
+		if = {
+			limit = { has_country_flag = TUN_civil_war_cheat_strong }
+			clr_country_flag = TUN_civil_war_cheat_strong
+		}
+	}
+
+	option = {
+		name = tunisia.31.c
+		country_event = tunisia.30
+	}
+}
+
+# Tips and Tricks Menu
+country_event = {
+	id = tunisia.32
+	title = tunisia.32.t
+	desc = tunisia.32.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.32.a
+		country_event = tunisia.30
+	}
+}
+
+# Monarchy Referendum
+country_event = {
+	id = tunisia.33
+	title = tunisia.33.t
+	desc = tunisia.33.d
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.33.a
+		hidden_effect = {
+			country_event = { id = tunisia.34 days = 7 }
+		}
+	}
+}
+
+# Referendum Result
+country_event = {
+	id = tunisia.34
+	title = tunisia.34.t
+	desc = tunisia.34.d
+	picture = GFX_report_event_election_vote
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.34.a
+		set_cosmetic_tag = TUN_republic
+		remove_ideas = TUN_muhammad_vii_idea
+		hidden_effect = {
+			country_event = { id = tunisia.35 days = 2 }
+		}
+	}
+}
+
+# Bourguiba Rally
+country_event = {
+	id = tunisia.35
+	title = tunisia.35.t
+	desc = tunisia.35.d
+	picture = GFX_report_event_tur_political_rally
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.35.a
+		hidden_effect = {
+			country_event = { id = tunisia.36 days = 3 }
+		}
+	}
+}
+
+# Aftermath of the Assassination Attempt
+country_event = {
+	id = tunisia.36
+	title = tunisia.36.t
+	desc = tunisia.36.d
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.36.a
+	}
+}
+
+# Bourgiba the Madman
+country_event = {
+	id = tunisia.37
+	title = tunisia.37.t
+	desc = tunisia.37.d
+	picture = GFX_report_event_generic_rally2
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = tunisia.37.a
+		swap_ruler_traits = { 
+			remove = TUN_tunisian_nationalist
+			add = TUN_avatar_of_baal_hammon
+		}
+	}
+}

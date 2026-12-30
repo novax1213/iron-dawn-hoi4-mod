@@ -1,0 +1,18 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = spot_shackles
+						option = yes
+					}
+				}
+				random_country = {
+					limit = { is_ai = no }
+					country_event = { id = shackles.1 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,53 @@
+on_actions = {
+
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = IRON_DAWN_prc_added_to_warlords }
+					PRC = { exists = yes }
+				}
+				set_global_flag = IRON_DAWN_prc_added_to_warlords
+				add_to_array = { global.is_chinese_warlord = PRC }
+				PRC = {
+					set_variable = { press_warlord_to_become_puppet_political_power_cost = CHI.press_warlord_to_become_puppet_political_power_cost }
+					set_variable = { press_warlord_to_become_puppet_influence_points_cost = CHI.press_warlord_to_become_puppet_influence_points_cost }
+					set_variable = { press_warlord_to_become_puppet_influence_points_trigger = CHI.press_warlord_to_become_puppet_influence_points_trigger }
+					set_variable = { CHI_warlord_integration_pp_cost = 50 }
+				}
+			}
+
+			if = {
+				limit = {
+					NOT = { has_global_flag = IRON_DAWN_warlord_reinvite_done }
+					is_in_faction = yes
+					OR = {
+						has_completed_focus = CHI_one_nation_undivided
+						has_completed_focus = CHI_lay_the_foundation_for_a_united_china
+					}
+				}
+				set_global_flag = IRON_DAWN_warlord_reinvite_done
+				every_other_country = {
+					limit = {
+						OR = {
+							tag = PRC
+							tag = HBC
+							tag = KHM
+							tag = SIK
+						}
+						exists = yes
+						is_subject = no
+						NOT = {
+							has_war_with = ROOT
+							is_in_faction_with = ROOT
+						}
+					}
+					country_event = {
+						id = SEA_china.7
+						hours = 6
+					}
+				}
+			}
+		}
+	}
+}

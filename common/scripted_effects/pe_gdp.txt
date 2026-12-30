@@ -1,0 +1,116 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+pe_read_states = {
+	set_temp_variable = { pe_t_pop = 0 }
+	set_temp_variable = { pe_t_colony = 0 }
+	set_temp_variable = { pe_t_civ = 0 }
+	set_temp_variable = { pe_t_mil = 0 }
+	set_temp_variable = { pe_t_inf = 0 }
+	every_owned_state = {
+		add_to_temp_variable = { pe_t_pop = state_population_k }
+		if = {
+			limit = { NOT = { is_core_of = PREV } }
+			add_to_temp_variable = { pe_t_colony = state_population_k }
+		}
+		add_to_temp_variable = { pe_t_civ = building_level@industrial_complex }
+		add_to_temp_variable = { pe_t_mil = building_level@arms_factory }
+		add_to_temp_variable = { pe_t_mil = building_level@dockyard }
+		set_temp_variable = { pe_t_x = 1 }
+		add_to_temp_variable = { pe_t_x = building_level@infrastructure }
+		subtract_from_temp_variable = { pe_t_x = pe_inf0 }
+		clamp_temp_variable = { var = pe_t_x min = 0 }
+		add_to_temp_variable = { pe_t_inf = pe_t_x }
+	}
+	set_variable = { pe_inf_new = pe_t_inf }
+	set_variable = { pe_pop = pe_t_pop }
+	set_temp_variable = { pe_t_heads = pe_t_pop }
+	subtract_from_temp_variable = { pe_t_heads = pe_t_colony }
+	multiply_temp_variable = { pe_t_colony = global.pe_c_colony_weight }
+	add_to_temp_variable = { pe_t_heads = pe_t_colony }
+}
+pe_inf_init = {
+	if = {
+		limit = { check_variable = { global.pe_inf_ready < 1 } }
+		set_variable = { global.pe_inf_ready = 1 }
+		every_state = {
+			limit = { check_variable = { pe_inf0 < 1 } }
+			set_variable = { pe_inf0 = building_level@infrastructure }
+			add_to_variable = { pe_inf0 = 1 }
+		}
+	}
+}
+pe_calc_eff = {
+	set_temp_variable = { pe_t_eff = 0 }
+	set_temp_variable = { pe_t_r = 0 }
+	for_each_loop = {
+		array = global.pe_c_fac_from
+		value = pe_t_b
+		index = pe_t_i
+		if = {
+			limit = { check_variable = { pe_t_f > pe_t_b } }
+			set_temp_variable = { pe_t_s = pe_t_f }
+			subtract_from_temp_variable = { pe_t_s = pe_t_b }
+			set_temp_variable = { pe_t_w = global.pe_c_fac_rate^pe_t_i }
+			subtract_from_temp_variable = { pe_t_w = pe_t_r }
+			multiply_temp_variable = { pe_t_s = pe_t_w }
+			add_to_temp_variable = { pe_t_eff = pe_t_s }
+			set_temp_variable = { pe_t_r = global.pe_c_fac_rate^pe_t_i }
+		}
+	}
+}
+pe_set_tier = {
+	set_variable = { pe_pc_div = 1 }
+	if = {
+		limit = { check_variable = { pe_pop < global.pe_c_tiny_pop } }
+		set_variable = { pe_pc_div = global.pe_c_tiny_div }
+	}
+	else_if = {
+		limit = { check_variable = { pe_pop < global.pe_c_small_pop } }
+		set_variable = { pe_pc_div = global.pe_c_small_div }
+	}
+}
+pe_calc_gdp = {
+	pe_read_states = yes
+	if = {
+		limit = {
+			check_variable = { pe_pc_div < 1 }
+			check_variable = { pe_pop > 0 }
+		}
+		pe_set_tier = yes
+	}
+	set_variable = { pe_factories = num_of_owned_factories }
+	set_temp_variable = { pe_t_f = pe_factories }
+	pe_calc_eff = yes
+	set_temp_variable = { pe_t_value = 0 }
+	set_temp_variable = { pe_t_x = pe_t_civ }
+	add_to_temp_variable = { pe_t_x = pe_t_mil }
+	if = {
+		limit = { check_variable = { pe_t_x > 0 } }
+		set_temp_variable = { pe_t_value = pe_t_civ }
+		multiply_temp_variable = { pe_t_value = global.pe_c_civ_value }
+		multiply_temp_variable = { pe_t_mil = global.pe_c_mil_value }
+		add_to_temp_variable = { pe_t_value = pe_t_mil }
+		divide_temp_variable = { pe_t_value = pe_t_x }
+		multiply_temp_variable = { pe_t_value = pe_t_eff }
+	}
+	multiply_temp_variable = { pe_t_inf = global.pe_c_inf_value }
+	add_to_temp_variable = { pe_t_value = pe_t_inf }
+	set_variable = { pe_gdp = global.pe_c_base_pc }
+	divide_variable = { pe_gdp = 1000 }
+	multiply_variable = { pe_gdp = pe_pop }
+	add_to_variable = { pe_gdp = pe_t_value }
+	set_variable = { pe_gdp_pc = 0 }
+	if = {
+		limit = { check_variable = { pe_t_heads > 0 } }
+		set_temp_variable = { pe_t_x = pe_dead_civ }
+		divide_temp_variable = { pe_t_x = 1000 }
+		add_to_temp_variable = { pe_t_x = pe_t_heads }
+		set_variable = { pe_gdp_pc = pe_t_value }
+		divide_variable = { pe_gdp_pc = pe_t_x }
+		multiply_variable = { pe_gdp_pc = 1000 }
+		add_to_variable = { pe_gdp_pc = global.pe_c_base_pc }
+		if = {
+			limit = { check_variable = { pe_pc_div > 1 } }
+			divide_variable = { pe_gdp_pc = pe_pc_div }
+		}
+	}
+}

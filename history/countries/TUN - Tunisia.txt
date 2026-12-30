@@ -1,0 +1,188 @@
+capital = 458
+
+set_convoys = 20
+starting_train_buffer = 7
+set_research_slots = 2
+set_stability = 0.5
+set_war_support = 0.2
+
+oob = "TUN_1936"
+
+if = {
+	limit = {
+		OR = {
+			has_dlc = "Together for Victory"
+			has_dlc = "Man the Guns"
+		}
+	}
+	FRA = {
+		set_autonomy = {
+			target = TUN
+			autonomous_state = autonomy_lon_mandate
+			freedom_level = 0.5
+		}
+	}
+	else = {
+		FRA = { puppet = TUN }
+	}
+}
+
+set_cosmetic_tag = TUN_protectorate
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 30
+	fascism = 5
+	communism = 5
+	neutrality = 60
+}
+
+add_ideas = {
+	TUN_ahmad_ii_idea
+	TUN_weak_industry_idea
+	TUN_agrarian_society_idea
+}
+
+# COUNTRY LEADERS
+recruit_character = TUN_marcel_peyrouton
+recruit_character = TUN_salah_farhat
+recruit_character = TUN_ahmad_ii
+
+# FIELD MARSHALS / GENERALS
+recruit_character = TUN_henri_giraud
+recruit_character = TUN_alphonse_juin
+recruit_character = TUN_marie_pierre_koenig
+recruit_character = TUN_charles_mast
+
+# ARMY/NAVY/AIR CHIEFS + HIGH COMMAND
+recruit_character = TUN_acgs
+recruit_character = TUN_acr
+recruit_character = TUN_ncm
+recruit_character = TUN_acas
+recruit_character = TUN_ai2
+recruit_character = TUN_ncs
+recruit_character = TUN_ar
+
+# ADVISORS
+recruit_character = TUN_mahmoud_materi
+recruit_character = TUN_tahar_sfar
+recruit_character = TUN_bahri_guiga
+recruit_character = TUN_hedi_nouira
+recruit_character = TUN_hamza_klibi
+recruit_character = TUN_albert_camus
+recruit_character = TUN_jacques_berque
+recruit_character = TUN_edmond_jouhaud
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	early_fighter = 1
+	early_bomber = 1
+	fuel_silos = 1
+	fuel_refining = 1
+	basic_train = 1
+}
+
+if = {
+	limit = {
+		NOT = { has_dlc = "No Step Back" }
+	}
+	set_technology = {
+		gwtank = 1
+		basic_light_tank = 1
+		basic_heavy_tank = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "No Step Back"
+	}
+	set_technology = {
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		basic_heavy_tank_chassis = 1
+		armor_tech_1 = 1
+		engine_tech_1 = 1
+	}
+}
+
+if = {
+	limit = {
+		has_dlc = "Battle for the Bosporus"
+	}
+	set_technology = { camelry = 1 }
+}
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+		set_technology = {
+		early_submarine = 1
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_heavy_cruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		basic_naval_mines = 1
+		submarine_mine_laying = 1
+		early_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		basic_battery = 1
+		basic_heavy_battery = 1
+		basic_light_battery = 1
+		basic_torpedo = 1
+		basic_depth_charges = 1
+		basic_heavy_armor_scheme = 1
+		mtg_transport = 1
+	}
+}
+
+set_variable = { TUN_industrialization_decision_cost_var = 25 }
+
+set_variable = { TUN_prestige_var = 0 }
+set_variable = { TUN_pp_bonus_var = 0 }
+set_variable = { TUN_stability_bonus_var = 0 }
+set_variable = { TUN_war_support_bonus_var = 0 }
+set_variable = { TUN_attack_bonus_var = 0 }
+set_variable = { TUN_defense_bonus_var = 0 }
+set_variable = { TUN_organization_bonus_var = 0 }
+set_variable = { TUN_morale_bonus_var = 0 }
+set_variable = { TUN_naval_attack_bonus_var = 0 }
+set_variable = { TUN_naval_defense_bonus_var = 0 }
+set_variable = { TUN_coordination_bonus_var = 0 }
+set_variable = { TUN_naval_morale_bonus_var = 0 }
+set_variable = { TUN_construction_bonus_var = 0 }
+set_variable = { TUN_factory_bonus_var = 0 }
+set_variable = { TUN_dockyard_bonus_var = 0 }
+set_variable = { TUN_research_bonus_var = 0 }
+set_variable = { TUN_pp_bonus_level = 0 }
+set_variable = { TUN_stability_bonus_level = 0 }
+set_variable = { TUN_war_support_bonus_level = 0 }
+set_variable = { TUN_attack_bonus_level = 0 }
+set_variable = { TUN_defense_bonus_level = 0 }
+set_variable = { TUN_organization_bonus_level = 0 }
+set_variable = { TUN_morale_bonus_level = 0 }
+set_variable = { TUN_naval_attack_bonus_level = 0 }
+set_variable = { TUN_naval_defense_bonus_level = 0 }
+set_variable = { TUN_coordination_bonus_level = 0 }
+set_variable = { TUN_naval_morale_bonus_level = 0 }
+set_variable = { TUN_construction_bonus_level = 0 }
+set_variable = { TUN_factory_bonus_level = 0 }
+set_variable = { TUN_dockyard_bonus_level = 0 }
+set_variable = { TUN_research_bonus_level = 0 }

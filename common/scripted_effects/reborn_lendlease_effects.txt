@@ -1,0 +1,53 @@
+# Iron Dawn: Lend-Lease & Congress (scope: USA)
+reborn_ll_members = {
+	clear_array = reborn_ll_members
+	every_other_country = {
+		limit = { is_in_faction_with = ROOT }
+		ROOT = { add_to_array = { reborn_ll_members = PREV } }
+	}
+	add_to_variable = { reborn_ll_dirty = 1 }
+}
+# copy what the selected country has received so far into USA variables (for the screen)
+reborn_ll_copy_sel = {
+	var:reborn_ll_target = {
+		ROOT = { set_variable = { reborn_ll_sel_rifles = PREV.reborn_ll_got_rifles } }
+		ROOT = { set_variable = { reborn_ll_sel_support = PREV.reborn_ll_got_support } }
+		ROOT = { set_variable = { reborn_ll_sel_artillery = PREV.reborn_ll_got_artillery } }
+		ROOT = { set_variable = { reborn_ll_sel_trucks = PREV.reborn_ll_got_trucks } }
+		ROOT = { set_variable = { reborn_ll_sel_antitank = PREV.reborn_ll_got_antitank } }
+		ROOT = { set_variable = { reborn_ll_sel_antiair = PREV.reborn_ll_got_antiair } }
+		ROOT = { set_variable = { reborn_ll_sel_trains = PREV.reborn_ll_got_trains } }
+		ROOT = { set_variable = { reborn_ll_sel_convoys = PREV.reborn_ll_got_convoys } }
+	}
+}
+# temp var reborn_ll_gain = points of the shipment
+reborn_ll_anger = {
+	add_to_variable = { reborn_ll_month = reborn_ll_gain }
+	if = {
+		limit = { check_variable = { reborn_ll_month > 40 } }
+		multiply_temp_variable = { reborn_ll_gain = 3 }
+	}
+	else_if = {
+		limit = { check_variable = { reborn_ll_month > 20 } }
+		multiply_temp_variable = { reborn_ll_gain = 2 }
+	}
+	if = {
+		limit = { has_war = yes }
+		multiply_temp_variable = { reborn_ll_gain = 0.5 }
+	}
+	add_to_variable = { reborn_ll_anger = reborn_ll_gain }
+	clamp_variable = { var = reborn_ll_anger min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { reborn_ll_anger > 99 } }
+		country_event = { id = reborn_lendlease.2 }
+	}
+	else_if = {
+		limit = {
+			check_variable = { reborn_ll_anger > 74 }
+			NOT = { has_country_flag = reborn_ll_warned }
+		}
+		set_country_flag = reborn_ll_warned
+		country_event = { id = reborn_lendlease.1 }
+	}
+	add_to_variable = { reborn_ll_dirty = 1 }
+}

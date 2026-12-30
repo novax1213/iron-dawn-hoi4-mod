@@ -1,0 +1,155 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = PBC_focus_tree
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	continuous_focus_position = { x = 100 y = 2650 }
+	default = no
+	focus = {
+		id = PBC_choose_our_leader
+		icon = GFX_PBC_choosing_leader
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_focus_on_our_armed_forces
+		icon = GFX_focus_generic_manpower
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_maneging_the_new_nation
+		icon = GFX_focus_generic_self_management
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_stabilizing_the_nation
+		icon = GFX_goal_generic_neutrality_focus
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_escelate_the_war
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_purchase_foreign_arms
+		icon = GFX_goal_generic_small_arms
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_ask_for_foreign_volunteers
+		icon = GFX_goal_generic_dangerous_deal
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_conscript_militias_across_the_country
+		icon = GFX_focus_generic_little_entente
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_prepare_for_our_expansion
+		icon = GFX_goal_generic_major_war
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_reform_the_gran_colombia
+		icon = GFX_PBC_reform_gran_colombia
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_reform_the_viceroyalty_of_rio_de_la_plata
+		icon = GFX_PBC_reform_viceroyalty
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_focus_more_on_industry
+		icon = GFX_goal_generic_consumer_goods
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_focus_more_on_our_army
+		icon = GFX_goal_generic_military_sphere
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_purchase_foreign_planes
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PBC_calm_down_the_nationalists
+		icon = GFX_goal_generic_demand_territory
+		x = 14
+		y = 0
+		cost = 3
+		ai_will_do = {
+			base = 5
+		}
+		allow_branch = {
+			has_country_flag = PBC_nationalists_rising_up
+		}
+		available = {
+			has_civil_war = no
+			hidden_trigger = {
+				NOT = {
+					OR = {
+						has_war_with = BOA
+						has_war_with = PRA
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PBC_calm_down_the_nationalists|"
+			add_stability = 0.03
+			add_war_support = 0.05
+			custom_effect_tooltip = PBC_unlock_retake_state_tt
+		}
+	}
+}

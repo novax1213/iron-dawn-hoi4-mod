@@ -1,0 +1,152 @@
+add_namespace = r56.news_event
+
+news_event = { 
+	id = r56.news_event.1116
+	title = r56.news_event.1116.t
+	desc = r56.news_event.1116.d
+	picture = GFX_news_event_EGY_crisis_in_suez
+
+	
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = r56.news_event.1116.a
+		trigger = {
+			tag = EGY
+		}
+	}
+	option = {
+		name = r56.news_event.1116.b
+		trigger = {
+			OR = {
+				original_tag = SYR
+				original_tag = LEB
+				original_tag = PAL
+				original_tag = JOR
+				original_tag = IRQ
+				original_tag = SAU
+				original_tag = YEM
+				original_tag = OMA
+				original_tag = LIB
+				original_tag = TUN
+				original_tag = ALG
+				original_tag = MOR
+				original_tag = QAT
+				original_tag = UAE
+			}
+			NOT = {
+				has_war_with = EGY
+			}
+		}
+	}
+	option = {
+		name = r56.news_event.1116.c
+		trigger = {
+			OR = {
+				original_tag = ENG
+				original_tag = FRA
+				AND = {
+					original_tag = ISR
+					NOT = {
+						is_subject_of = EGY
+						is_in_faction_with = EGY
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = r56.news_event.1116.e
+		trigger = {
+			NOT = {
+				original_tag = SYR
+				original_tag = LEB
+				original_tag = PAL
+				original_tag = JOR
+				original_tag = IRQ
+				original_tag = SAU
+				original_tag = YEM
+				original_tag = OMA
+				original_tag = LIB
+				original_tag = TUN
+				original_tag = ALG
+				original_tag = MOR
+				original_tag = QAT
+				original_tag = UAE
+				original_tag = ENG
+				original_tag = ISR
+				original_tag = FRA
+			}
+		}
+	}
+}
+
+news_event = { 
+	id = r56.news_event.1117
+	title = r56.news_event.1117.t
+	desc = r56.news_event.1117.d
+	picture = GFX_news_event_EGY_nationalist_uprising
+
+	
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = r56.news_event.1117.a
+		trigger = {
+			original_tag = EGY
+		}
+	}
+	option = {
+		name = r56.news_event.1117.b
+		trigger = {
+			original_tag = ENG
+		}
+	}
+	option = {
+		name = r56.news_event.1117.c
+		trigger = {
+			NOT = {
+				original_tag = ENG
+				original_tag = EGY
+			}
+		}
+	}
+}
+
+news_event = { 
+	id = r56.news_event.1119
+	title = r56.news_event.1119.t
+	desc = r56.news_event.1119.d
+	picture = GFX_news_event_ETH_ethiopian_warriors
+
+	
+
+	is_triggered_only = yes
+
+
+	option = {
+		name = r56.news_event.1119.a
+		trigger = {
+			original_tag = EGY
+		}
+	}
+	option = {
+		name = r56.news_event.1119.b
+		trigger = {
+			original_tag = SUD
+		}
+	}
+	option = {
+		name = r56.news_event.1119.c
+		trigger = {
+			NOT = {
+				original_tag = EGY
+				original_tag = SUD
+			}
+		}
+	}
+}

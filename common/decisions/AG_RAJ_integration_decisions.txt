@@ -1,0 +1,70 @@
+IRON_DAWN_RAJ_integration_category = {
+
+	IRON_DAWN_RAJ_integrate_bhutan_decision = {
+		icon = GFX_decision_category_generic_propaganda
+
+		allowed = { original_tag = RAJ }
+
+		visible = {
+			has_completed_focus = IRON_DAWN_RAJ_neighbour_union
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_RAJ_integration_busy_tt
+				NOT = { has_country_flag = IRON_DAWN_RAJ_integration_in_progress } # Baska bir entegrasyon surerken alinamaz
+			}
+		}
+
+		fire_only_once = yes
+		days_remove = 30
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_integrate_bhutan_decision|"
+			set_country_flag = IRON_DAWN_RAJ_integration_in_progress # Entegrasyon basladi
+		}
+
+		remove_effect = {
+			clr_country_flag = IRON_DAWN_RAJ_integration_in_progress # Entegrasyon bitti
+			every_owned_state = {
+				limit = { is_core_of = BHU }
+				add_core_of = ROOT
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	IRON_DAWN_RAJ_integrate_nepal_decision = {
+		icon = GFX_decision_category_generic_propaganda
+
+		allowed = { original_tag = RAJ }
+
+		visible = {
+			has_completed_focus = IRON_DAWN_RAJ_neighbour_union
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_RAJ_integration_busy_tt
+				NOT = { has_country_flag = IRON_DAWN_RAJ_integration_in_progress } # Baska bir entegrasyon surerken alinamaz
+			}
+		}
+
+		fire_only_once = yes
+		days_remove = 30
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_integrate_nepal_decision|"
+			set_country_flag = IRON_DAWN_RAJ_integration_in_progress # Entegrasyon basladi
+		}
+
+		remove_effect = {
+			clr_country_flag = IRON_DAWN_RAJ_integration_in_progress # Entegrasyon bitti
+			every_owned_state = {
+				limit = { is_core_of = NEP }
+				add_core_of = ROOT
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+}

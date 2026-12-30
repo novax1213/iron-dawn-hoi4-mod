@@ -1,0 +1,11 @@
+# Iron Dawn: once the growth penalty is gone the fuel penalty goes with it. Bonuses above zero from focuses stay.
+iron_dawn_chi_ineff_finish = {
+	if = {
+		limit = { check_variable = { CHI_inefficient_economy_factory_efficiency_gain_factor > -0.001 } }
+		set_variable = { CHI_inefficient_economy_factory_efficiency_gain_factor = 0 }
+		if = {
+			limit = { check_variable = { CHI_inefficient_economy_base_fuel_gain_factor < 0 } }
+			set_variable = { CHI_inefficient_economy_base_fuel_gain_factor = 0 }
+		}
+	}
+}

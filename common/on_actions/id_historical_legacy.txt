@@ -1,0 +1,19 @@
+on_actions = {
+    on_startup = {
+        effect = { every_country = { id_sync_historical_legacy = yes } }
+    }
+    # Resolve old saves, released nations and civil-war tags on their next tick.
+    on_daily = {
+        effect = {
+            if = {
+                limit = {
+                    OR = {
+                        original_tag = TUR
+                        NOT = { has_country_flag = id_world_legacy_v1 }
+                    }
+                }
+                id_sync_historical_legacy = yes
+            }
+        }
+    }
+}

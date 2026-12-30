@@ -1,0 +1,360 @@
+#####-----> MON: Historical AI Behavior <><> <><> <><> <><> <><> by Fantom
+
+MON_historical_plan = {
+	name = "Mongolian Historical AI Plan"
+	desc = "Staying aligned to USSR, promoting Choibalsan through the political struggle and then pursuing the dream of a Greater Mongolia"
+
+	allowed = {
+		original_tag = MON
+	}
+
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = MON_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = MON_AI_RANDOM_MON_COMMUNISM_HISTORICAL
+			has_game_rule = {
+				rule = MON_ai_behavior
+				option = MON_COMMUNISM_HISTORICAL
+			}
+		}
+	}
+
+	abort = {
+		OR = {
+			has_government = fascism
+			has_government = neutrality
+			has_government = democratic
+		}
+		AND = {
+			NOT = {
+				has_country_flag = mon_1935_defence_soviet_yes_assistance
+			}
+			date > 1936.02.15	#Should everything run badly and AI do wrongly, abandon the AI strategy
+		}
+	}
+
+	ai_national_focuses = {
+		# Soviet opening shown in the reference.
+		MON_hold_plenum_of_central_committee
+		MON_deal_with_genden
+		MON_ratify_mutual_assistance_treaty
+		MON_joint_technological_development
+		MON_invite_frinovsky
+		MON_secure_the_transition_of_power
+		MON_appoint_soviet_protege
+		MON_deal_with_religious_centre
+
+		# Factory rewards and the focuses required to unlock them.
+		MON_transfer_the_funds_of_mongolbank	# Prerequisite
+		MON_improve_machine_tools	# Prerequisite
+		MON_end_reliance_on_animal_husbandry	# Prerequisite
+		MON_expand_woolwashing_facilities	# industrial_complex
+		MON_build_energokombinat	# industrial_complex
+		MON_ulan_bator_promcombinat	# industrial_complex
+		MON_build_mechanical_factory	# arms_factory
+		MON_industrial_expansion	# Prerequisite
+		MON_armament_expansion	# arms_factory
+		MON_reorganize_homeland_security	# Prerequisite
+		MON_increase_border_patrols	# Prerequisite
+		MON_affirm_rearmament_program	# arms_factory, industrial_complex
+		MON_the_great_terror	# Prerequisite
+		MON_new_party_elite	# Prerequisite
+		MON_reorganize_state_agenda	# Prerequisite
+		MON_make_use_of_monastery_assets	# industrial_complex
+		MON_new_generation_of_intelligentsia	# Prerequisite
+		MON_remove_nominal_leadership	# Prerequisite
+		MON_true_hero_for_the_people	# Prerequisite
+		MON_first_five_year_plan_focus	# industrial_complex
+	}
+
+
+	traits = {
+		captain_of_industry = 10
+	}
+
+	focus_factors = {
+		# Avoid unrelated fallback picks when preferred focuses are gated.
+		MON_a_pragmatic_diplomacy = 0
+		MON_a_socialist_republic = 0
+		MON_a_unity_with_buryats = 0
+		MON_abolish_the_currency = 0
+		MON_abolish_the_secretary_system = 0
+		MON_acquire_foreign_tank_designs = 0
+		MON_adopt_sun_yat_sen_principles = 0
+		MON_adopt_tsogs_methods = 0
+		MON_advanced_fortification_studies = 0
+		MON_aerial_support_initiative = 0
+		MON_air_recon_and_intelligence_protection = 0
+		MON_amphibious_effort = 0
+		MON_appeal_for_overseas_protection = 0
+		MON_appeal_to_china = 0
+		MON_appeal_to_european_democracies = 0
+		MON_approach_japan = 0
+		MON_approach_soviet_planners = 0
+		MON_arm_civil_militia = 0
+		MON_assist_subsidized_region = 0
+		MON_assist_the_revolutionary_struggle = 0
+		MON_assists_deviants_struggle = 0
+		MON_begin_the_collectivization = 0
+		MON_bolster_national_awareness = 0
+		MON_build_the_railroads = 0
+		MON_bulwark_against_fascist_threat = 0
+		MON_capital_operations_focus = 0
+		MON_central_asia_defensive_pact = 0
+		MON_changes_within = 0
+		MON_changing_times = 0
+		MON_codify_democratic_principles = 0
+		MON_combined_arms_operations = 0
+		MON_compromise_with_lamas = 0
+		MON_confiscate_soviet_weaponry = 0
+		MON_confrontations_with_warlords = 0
+		MON_contact_the_bandits = 0
+		MON_contest_the_insurgents = 0
+		MON_continue_new_course_policy = 0
+		MON_cooperation_with_kuomintang = 0
+		MON_dealing_with_soviet_sympathisers = 0
+		MON_declare_official_neutrality = 0
+		MON_decrease_defense_budget = 0
+		MON_delegation_to_tuva = 0
+		MON_demids_legacy = 0
+		MON_democratic_foundation_of_mongolia = 0
+		MON_denounce_politizised_army = 0
+		MON_desperate_measures = 0
+		MON_destabilize_the_central_plain = 0
+		MON_develop_mongolia_proper = 0
+		MON_develop_the_rear = 0
+		MON_disagreements_with_sinkiang = 0
+		MON_divide_spheres_of_influence = 0
+		MON_dream_of_greater_mongolia = 0
+		MON_emphasise_naval_blockades = 0
+		MON_empower_hudonets = 0
+		MON_encourage_foreign_trade = 0
+		MON_encourage_southern_agriculture = 0
+		MON_end_political_opportunism = 0
+		MON_ensure_branches_independence = 0
+		MON_ensure_control_over_the_railways = 0
+		MON_ensure_mvd_loyalty = 0
+		MON_ensure_rural_support = 0
+		MON_ensure_soldier_loyalty = 0
+		MON_equipment_recovery_teams = 0
+		MON_eradicate_private_property = 0
+		MON_establish_provisional_airforce = 0
+		MON_establish_socialist_society = 0
+		MON_establish_the_trade_fleet = 0
+		MON_example_of_communist_paradise = 0
+		MON_excessive_military_build_up = 0
+		MON_expand_chahars_processing_region = 0
+		MON_expand_elementary_schools = 0
+		MON_expand_influence_into_greater_steppe = 0
+		MON_expand_the_general_staff = 0
+		MON_expand_the_role_of_urga_national_library = 0
+		MON_expand_the_treaty = 0
+		MON_expand_universal_military_act = 0
+		MON_expel_choibalsan = 0
+		MON_experimental_mobility = 0
+		MON_faciliate_cooperation_with_china = 0
+		MON_favour_stronghold_defenses = 0
+		MON_favour_young_officers = 0
+		MON_feature_compact_mortar_designs = 0
+		MON_field_hospital_initiative = 0
+		MON_finalize_army_reform = 0
+		MON_finalize_state_reforms = 0
+		MON_five_races_under_one_union = 0
+		MON_focus_on_infantry = 0
+		MON_focus_on_local_engagements = 0
+		MON_foreign_air_equipment_coordination = 0
+		MON_forge_asian_self_determination = 0
+		MON_form_the_provisional_government = 0
+		MON_form_the_rightist_cabinet = 0
+		MON_formalize_the_treaty = 0
+		MON_foundation_for_special_task_battalion = 0
+		MON_frontline_infrastructure = 0
+		MON_fruits_of_revolution = 0
+		MON_full_social_equality = 0
+		MON_fund_mongolian_naval_forces = 0
+		MON_gather_ulaanbaatar_conference = 0
+		MON_get_rich = 0
+		MON_gobi_border_realignment = 0
+		MON_gobi_training_facilities = 0
+		MON_good_old_new_ways = 0
+		MON_guard_southern_border = 0
+		MON_host_emergency_great_khural_assembly = 0
+		MON_ideological_loyalty_of_the_masses = 0
+		MON_improve_air_doctrine = 0
+		MON_improve_baigaal_dalai_industries = 0
+		MON_improve_coordination_capabilities = 0
+		MON_improve_militia_formations = 0
+		MON_improve_mining_facilities = 0
+		MON_improve_naval_doctrines = 0
+		MON_improve_transportation_network = 0
+		MON_incorporate_buddhism = 0
+		MON_incorporate_new_lands = 0
+		MON_increase_presence_in_caucasus = 0
+		MON_independent_army_structure = 0
+		MON_industrial_relocation = 0
+		MON_infiltrate_the_railway_system = 0
+		MON_infiltrate_transural_region = 0
+		MON_institute_air_landing_batallions = 0
+		MON_intensify_cooperation = 0
+		MON_intervene_in_sinkiang = 0
+		MON_investigate_improvement_opportunities = 0
+		MON_invite_foreign_investors = 0
+		MON_invite_pince_su = 0
+		MON_invite_political_exiles = 0
+		MON_invite_soviet_advisors = 0
+		MON_join_the_big_brother = 0
+		MON_joint_naval_academy = 0
+		MON_joint_pilgrimage_to_mount_wutai = 0
+		MON_large_ships_effort = 0
+		MON_launch_a_coup = 0
+		MON_launch_peoples_uprising = 0
+		MON_leader_of_the_equal = 0
+		MON_learn_from_lkhumbe_affair = 0
+		MON_lease_foreign_dockyards = 0
+		MON_legacy_of_tachanka = 0
+		MON_lessons_from_1934_rebellion = 0
+		MON_liberalize_trade_policies = 0
+		MON_limited_research_cooperation = 0
+		MON_local_command_structure = 0
+		MON_local_specialists = 0
+		MON_maritime_infantry = 0
+		MON_mass_firearm_production = 0
+		MON_matters_of_internal_affairs = 0
+		MON_means_of_propaganda = 0
+		MON_mengjian_issue = 0
+		MON_military_industries_expansion = 0
+		MON_mobilize_the_reserves = 0
+		MON_modernize_escort_tactics = 0
+		MON_modernize_transportation_system = 0
+		MON_mongolian_peoples_army = 0
+		MON_mountainous_specialization = 0
+		MON_nationalism = 0
+		MON_naval_integration = 0
+		MON_new_comintern_beacon = 0
+		MON_new_research_centres = 0
+		MON_new_veterinary_facilities = 0
+		MON_offer_facilities_for_exiled_scientists = 0
+		MON_old_heritage = 0
+		MON_one_mongolia_policy = 0
+		MON_one_union_government = 0
+		MON_open_up_the_country = 0
+		MON_oppose_soviet_colonialism = 0
+		MON_optimize_infantry_formations = 0
+		MON_ordos_plateau_exploitation = 0
+		MON_organize_army_inspection = 0
+		MON_oust_genden = 0
+		MON_partial_religious_compromise = 0
+		MON_pastures_into_farms = 0
+		MON_peace_and_prosperity = 0
+		MON_peasants_focus = 0
+		MON_plea_to_the_russian_far_east = 0
+		MON_prepare_for_the_inevitable = 0
+		MON_prepare_leftist_takeover = 0
+		MON_prioritize_small_vessels = 0
+		MON_proclaim_the_second_bogd_khanate = 0
+		MON_promote_religious_socialism = 0
+		MON_provide_for_the_people = 0
+		MON_provide_shelter_for_refugees = 0
+		MON_put_an_end_to_the_arat_system = 0
+		MON_rally_the_radicals = 0
+		MON_ratify_battleplans = 0
+		MON_reach_out_to_moscow = 0
+		MON_reassure_the_soviets = 0
+		MON_rebuke_1932_mediation_issue = 0
+		MON_reform_national_script = 0
+		MON_reform_the_high_command = 0
+		MON_reignite_the_civil_war = 0
+		MON_reject_choibalsan_advances = 0
+		MON_rely_on_national_strength = 0
+		MON_rely_on_soviet_tactics = 0
+		MON_remove_hierarchical_structures = 0
+		MON_repay_old_debths = 0
+		MON_return_of_prodigal_son = 0
+		MON_revive_forgotten_doctrines = 0
+		MON_revoke_the_kyakhta_treaty = 0
+		MON_riders_of_the_storm = 0
+		MON_sabotage_great_khural = 0
+		MON_sea_raiders = 0
+		MON_search_new_bogd_khan = 0
+		MON_secularization_of_education = 0
+		MON_secure_hexi_corridor = 0
+		MON_secure_the_rear = 0
+		MON_seek_democratic_alliances = 0
+		MON_seize_our_advantages = 0
+		MON_seize_the_power = 0
+		MON_separate_army_and_politics = 0
+		MON_shelter_the_banished = 0
+		MON_sideline_the_left = 0
+		MON_situational_aerial_presence = 0
+		MON_soldier_devotion = 0
+		MON_solidify_language_institutes = 0
+		MON_southern_development_focus = 0
+		MON_southwest_resource_prospection_area = 0
+		MON_specialization_on_vehicle_production = 0
+		MON_spread_of_anarcho_communism = 0
+		MON_stabilize_the_country = 0
+		MON_stay_on_guard = 0
+		MON_strengthen_air_land_links = 0
+		MON_strengthen_air_navy_cooperation = 0
+		MON_strengthen_buddhist_community = 0
+		MON_strengthen_existing_industrial_contracts = 0
+		MON_strengthen_tugrik = 0
+		MON_strike_against_communist_menace = 0
+		MON_strong_leader_genden = 0
+		MON_struggle_for_communal_liberation = 0
+		MON_student_exchange_program = 0
+		MON_study_foreign_radio_equipment = 0
+		MON_study_motorized_equipment = 0
+		MON_subsidise_the_military = 0
+		MON_subvert_soviet_control = 0
+		MON_suitable_high_command = 0
+		MON_support_arats = 0
+		MON_support_buddhist_monasteries = 0
+		MON_support_east_siberian_independists = 0
+		MON_support_old_officers_corps = 0
+		MON_support_tactical_decision_freedom = 0
+		MON_support_the_mechants = 0
+		MON_support_the_rebels = 0
+		MON_support_the_red_army_focus = 0
+		MON_tackle_the_eastern_threat = 0
+		MON_the_battle_for_tuva_uriankai = 0
+		MON_the_grand_stratagem = 0
+		MON_the_inevitable_counterblow = 0
+		MON_the_new_chairman = 0
+		MON_the_second_northern_expedition = 0
+		MON_the_ultimate_weapon = 0
+		MON_thinking_out_of_bounds = 0
+		MON_tolerate_religious_groups = 0
+		MON_train_specialized_crews = 0
+		MON_ulaanbaatar_national_university = 0
+		MON_unified_operational_command = 0
+		MON_utilize_available_spaces = 0
+		MON_utilize_new_designs_strength = 0
+		MON_vessels_of_the_future_war = 0
+		MON_wastness_devours = 0
+		MON_weaken_soviet_control_over_northwestern_siberia = 0
+		MON_weapon_prototype_development = 0
+		MON_welfare_focus = 0
+		MON_workers_and_peasants_unite_focus = 0
+		MON_workers_control_and_discipline = 0
+		MON_workers_focus = 0
+	}
+
+
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+#####-----> End of File <><> <><> <><> <><> <><>

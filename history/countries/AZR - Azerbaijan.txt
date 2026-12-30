@@ -1,0 +1,157 @@
+capital = 229 #Baku
+add_ideas = iron_dawn_lobby_iron_dawn_azr_no_pact_with_germany
+
+set_cosmetic_tag = SOV_colour #Only for startup
+
+oob = "AZR_1936"
+
+add_opinion_modifier = {
+	target = TUR
+	modifier = turkish_nation
+}
+
+add_opinion_modifier = {
+	target = ARM
+	modifier = historical_rivalry
+}
+set_research_slots = 3
+
+#Starting tech
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_recon = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_mountaineers = 1
+	tech_trucks = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+}
+
+set_grand_doctrine = mass_assault
+set_grand_doctrine = new_fleet_in_being
+
+if = {
+	limit = {
+		NOT = { has_dlc = "By Blood Alone" }
+	}
+	set_technology = {
+		early_fighter = 1
+	}
+}
+
+if = {
+	limit = {
+		not = { has_dlc = "Man the Guns" }
+	}
+	set_technology = {
+		early_submarine = 1
+		basic_submarine = 1
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_heavy_cruiser = 1
+		early_battleship = 1
+		early_battlecruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = {
+		has_dlc = "Man the Guns"
+	}
+	set_technology = {
+		early_ship_hull_submarine = 1
+		basic_ship_hull_submarine = 1
+		early_ship_hull_light = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		mtg_transport = 1
+		basic_battery = 1
+		basic_torpedo = 1
+	}
+}
+
+recruit_character = azr_sultan_bey_sultanov
+recruit_character = azr_mirza_asadullayev
+recruit_character = azr_javad_bey_malikyeganov
+recruit_character = azr_yevsey_gindes
+recruit_character = azr_akbar_agha_sheykhulislamov
+recruit_character = azr_rashid_bey_akhundzadeh
+recruit_character = azr_mirza_bala_mammedzade
+recruit_character = azr_ismayil_bey_jamalbeyov
+recruit_character = azr_israfil_israfilov
+recruit_character = azr_mammed_agpolad
+recruit_character = azr_baba_behbud
+recruit_character = azr_shafi_bey_rustambeyli
+recruit_character = azr_veli_bey_yadigar
+recruit_character = azr_ibrahim_bey_usubov
+recruit_character = azr_rashid_khan_kaplanov
+recruit_character = azr_mammad_yusif_jafarov
+recruit_character = characters_khosrov_bey_sultanov
+recruit_character = azr_nuri_berkoz
+recruit_character = azr_sadykh_bey_aghabeyov
+recruit_character = azr_jahangir_bey_kazimbeyli
+recruit_character = azr_javad_bey_shikhlinski
+recruit_character = azr_hazi_aslanov
+recruit_character = azr_teymur_bey_novruzov
+recruit_character = IRON_DAWN_azr_mir_jafar_baghirov
+recruit_character = azr_tarlan_aliyarbayov
+recruit_character = azr_habib_bey_salimov
+recruit_character = azr_ruhulla_akhundov
+recruit_character = azr_ahmet_bey_pepinov
+recruit_character = azr_jamshid_nakhchivanski
+recruit_character = azr_qara_bey_qarabeyov
+recruit_character = azr_feyzullah_mirza_qajar
+recruit_character = azr_jahangir_bey_novruzov
+recruit_character = azr_suleyman_bey_sulkevich
+recruit_character = azr_naghi_sheykhzamanli
+recruit_character = azr_hamid_bey_shahtakhtinski
+recruit_character = azr_mammad_hasan_hajinski
+recruit_character = azr_mustafa_mahmudov
+recruit_character = azr_nasib_bey_yusifbeyli
+recruit_character = azr_abdulhamid_bey_gaytabashi
+recruit_character = azr_jalil_javadov
+recruit_character = azr_chingiz_ildyrym
+recruit_character = azr_zuleykha_seyidmammadova
+recruit_character = azr_aliagha_shikhlinski
+recruit_character = azr_jamo_bey_hajinski
+recruit_character = azr_khalil_bey_khasmammadov
+recruit_character = azr_mir_yaqub_mehdiyev
+recruit_character = azr_mirza_davud_huseynov
+recruit_character = azr_mahammad_maharramov
+recruit_character = azr_khudadat_bey_rafibeyli
+recruit_character = azr_mustafa_bey_vakilov
+recruit_character = azr_nariman_narimanov
+recruit_character = AZR_mohammad_hassan_mirza
+recruit_character = AZR_Mir_Jafar_Baghirov
+promote_character = { character = AZR_Mir_Jafar_Baghirov ideology = stalinism }
+recruit_character = AZR_Mammad_Amin_Rasulzade
+recruit_character = AZR_Gara_Garabeyov
+recruit_character = AZR_Abdurrahman_Fatalibeyli
+recruit_character = AZR_Firudin_bey_Daryali
+recruit_character = AZR_Jamshid_Nakhichivansky
+recruit_character = AZR_Khosrov_bey_Sultanov
+
+add_ideas = {
+	eif_soviet_russian_minority_medium_ns
+	AZR_oil_idea
+	IRON_DAWN_AZR_no_pact_with_germany
+}
+
+set_popularities = {
+	democratic = 18
+	communism = 52
+	neutrality = 29
+	fascism = 1
+}
+
+set_politics = {
+	ruling_party = communism
+	last_election = "1933.7.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+
+

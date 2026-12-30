@@ -1,0 +1,68 @@
+on_actions = {
+	on_civil_war_end_before_annexation = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = TUR_cw3_offensives_active
+					OR = {
+						has_country_flag = TUR_cw3_kem
+						FROM = { has_country_flag = TUR_cw3_kem }
+					}
+					OR = {
+						has_country_flag = TUR_cw3_player
+						FROM = { has_country_flag = TUR_cw3_player }
+					}
+				}
+				TUR_cw3_end_offensives = yes
+			}
+		}
+	}
+	on_daily_TUR = {
+		effect = {
+			# Resume support when this update is loaded during an existing civil war.
+			if = {
+				limit = {
+					has_country_flag = TUR_cw3_player
+					has_civil_war = yes
+					NOT = { has_country_flag = TUR_cw3_offensives_initialized }
+				}
+				TUR_cw3_start_offensives = yes
+			}
+			else_if = {
+				limit = {
+					has_global_flag = TUR_cw3_offensives_active
+					has_civil_war = no
+				}
+				TUR_cw3_end_offensives = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = TUR_cw3_player
+					NOT = { has_country_flag = TUR_cw3_won }
+					NOT = { has_country_flag = TUR_cw3_grace }
+				}
+				TUR_cw3_daily = yes
+			}
+		}
+	}
+	on_daily_KUR = {
+		effect = {
+			KUR_load_iron_dawn_protectorate_focus_tree = yes
+			if = {
+				limit = {
+					has_country_flag = TUR_cw3_kur
+					is_subject_of = TUR
+					NOT = { has_country_flag = TUR_cw3_kur_leadership_set }
+				}
+				TUR_cw3_kurdish_protectorate_identity = yes
+			}
+			else_if = {
+				limit = {
+					has_cosmetic_tag = KUR_TUR_red_protectorate
+					NOT = { is_subject_of = TUR }
+				}
+				drop_cosmetic_tag = yes
+			}
+		}
+	}
+}

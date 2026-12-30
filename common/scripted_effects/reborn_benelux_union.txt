@@ -1,0 +1,85 @@
+# Run by the country that forms the Benelux. Only its Benelux puppets join: commanders, army, navy, air force and stockpile.
+# Benelux countries that were annexed earlier give nothing.
+REBORN_benelux_absorb_puppets = {
+	if = {
+		limit = {
+			NOT = { tag = HOL }
+			HOL = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		HOL = {
+			every_unit_leader = {
+				include_invisible = yes
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = HOL
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = BEL }
+			BEL = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		BEL = {
+			every_unit_leader = {
+				include_invisible = yes
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = BEL
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = LUX }
+			LUX = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		LUX = {
+			every_unit_leader = {
+				include_invisible = yes
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = LUX
+			transfer_troops = yes
+		}
+	}
+}

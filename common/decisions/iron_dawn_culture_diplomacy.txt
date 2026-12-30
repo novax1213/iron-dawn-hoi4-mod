@@ -1,0 +1,81 @@
+iron_dawn_culture_diplomacy = {
+	iron_dawn_culture_send_rifles = {
+		icon = GFX_decision_generic_military
+		target_array = global.countries
+		target_root_trigger = { check_variable = { iron_dawn_culture_profile > 0 } }
+		target_trigger = { FROM = { iron_dawn_culture_diplomacy_can_help = yes } }
+		available = { has_equipment = { infantry_equipment > 499 } }
+		cost = 0
+		days_re_enable = 30
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_culture_send_rifles|[From.GetName]"
+			send_equipment = { equipment = infantry_equipment amount = 500 target = FROM }
+		}
+	}
+
+	iron_dawn_culture_send_support = {
+		icon = GFX_decision_generic_military
+		target_array = global.countries
+		target_root_trigger = { check_variable = { iron_dawn_culture_profile > 0 } }
+		target_trigger = { FROM = { iron_dawn_culture_diplomacy_can_help = yes } }
+		available = { has_equipment = { support_equipment > 99 } }
+		cost = 0
+		days_re_enable = 30
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_culture_send_support|[From.GetName]"
+			send_equipment = { equipment = support_equipment amount = 100 target = FROM }
+		}
+	}
+
+	iron_dawn_culture_intervene = {
+		icon = GFX_decision_generic_military
+		target_array = global.countries
+		target_root_trigger = {
+			is_subject = no
+			check_variable = { iron_dawn_culture_profile > 0 }
+		}
+		target_trigger = {
+			FROM = { iron_dawn_culture_diplomacy_can_help = yes }
+			FROM = {
+				any_enemy_country = {
+					iron_dawn_culture_diplomacy_intervention_enemy = yes
+				}
+			}
+		}
+		cost = 0
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_culture_intervene|[From.GetName]"
+			FROM = {
+				every_enemy_country = {
+					limit = {
+						iron_dawn_culture_diplomacy_intervention_enemy = yes
+					}
+					display_individual_scopes = yes
+					ROOT = {
+						add_to_war = {
+							targeted_alliance = FROM
+							enemy = PREV
+							hostility_reason = asked_to_join
+						}
+					}
+				}
+			}
+		}
+	}
+
+	iron_dawn_culture_faction_invite = {
+		icon = GFX_decision_generic_political_discourse
+		target_array = global.countries
+		target_root_trigger = {
+			is_faction_leader = yes
+			check_variable = { iron_dawn_culture_profile > 0 }
+		}
+		target_trigger = { FROM = { iron_dawn_culture_diplomacy_can_invite = yes } }
+		cost = 0
+		days_re_enable = 30
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_culture_faction_invite|[From.GetName]"
+			FROM = { country_event = { id = iron_dawn_culture_diplomacy.1 } }
+		}
+	}
+}

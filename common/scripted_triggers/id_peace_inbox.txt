@@ -1,0 +1,11 @@
+idpt_offer_valid = {
+    has_variable = idpt_offer_from
+    var:idpt_offer_from = {
+        exists = yes
+        has_war_with = PREV
+        has_country_flag = reborn_peace_pending
+        check_variable = { reborn_peace_s_type = 0 }
+        check_variable = { reborn_peace_s_choice > 0 }
+        var:reborn_peace_s_target = { tag = PREV.PREV }
+    }
+}

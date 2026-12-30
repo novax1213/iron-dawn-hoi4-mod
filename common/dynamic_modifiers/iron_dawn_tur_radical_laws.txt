@@ -1,0 +1,20 @@
+iron_dawn_tur_radical_laws_state = {
+    icon = GFX_idea_KUR_radical_laws
+    enable = {
+        ROOT = {
+            is_controlled_by = TUR
+            NOT = { is_core_of = TUR }
+        }
+    }
+    remove_trigger = {
+        ROOT = {
+            OR = {
+                is_core_of = TUR
+                NOT = { is_controlled_by = TUR }
+            }
+        }
+    }
+
+    resistance_target = 0.20
+    compliance_growth = -0.10
+}

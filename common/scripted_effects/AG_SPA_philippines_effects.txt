@@ -1,0 +1,125 @@
+IRON_DAWN_SPA_boost_philippine_loyalists = {
+	if = {
+		limit = { has_government = fascism }
+		PHI = { add_popularity = { ideology = fascism  popularity = 0.12 } }
+	}
+	else_if = {
+		limit = { has_government = neutrality }
+		PHI = { add_popularity = { ideology = neutrality  popularity = 0.12 } }
+	}
+	else_if = {
+		limit = { has_government = democratic }
+		PHI = { add_popularity = { ideology = democratic  popularity = 0.12 } }
+	}
+	else = {
+		PHI = { add_popularity = { ideology = communism  popularity = 0.12 } }
+	}
+}
+
+IRON_DAWN_SPA_start_philippine_uprising = {
+
+	PHI = {
+		if = {
+			limit = { ROOT = { has_government = fascism } }
+			start_civil_war = {
+				ideology = fascism
+				size = 0.55
+				keep_political_leader = yes
+			}
+		}
+		else_if = {
+			limit = { ROOT = { has_government = neutrality } }
+			start_civil_war = {
+				ideology = neutrality
+				size = 0.55
+				keep_political_leader = yes
+			}
+		}
+		else_if = {
+			limit = { ROOT = { has_government = democratic } }
+			start_civil_war = {
+				ideology = democratic
+				size = 0.55
+				keep_political_leader = yes
+			}
+		}
+		else = {
+			start_civil_war = {
+				ideology = communism
+				size = 0.55
+				keep_political_leader = yes
+			}
+		}
+	}
+
+	random_other_country = {
+		limit = {
+			has_civil_war = yes
+			original_tag = PHI
+			NOT = { tag = PHI }
+		}
+		save_global_event_target_as = IRON_DAWN_SPA_philippine_loyalists
+		set_country_flag = IRON_DAWN_SPA_philippine_union_flag
+
+		if = {
+			limit = { has_government = neutrality }
+			set_cosmetic_tag = PHI_reino_de_filipinas_tag
+		}
+		else = {
+			set_cosmetic_tag = PHI_manila_tag
+		}
+
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_1
+			amount = 5000
+			producer = ROOT
+		}
+
+		division_template = {
+			name = "Milicia Hispanista"
+			template_counter = 7
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+		}
+		capital_scope = {
+			create_unit = {
+				division = "name = \"Milicia Hispanista\" division_template = \"Milicia Hispanista\" start_experience_factor = 0.3"
+				owner = PREV
+				count = 6
+				allow_spawning_on_enemy_provs = yes
+			}
+		}
+
+		set_truce = { target = USA  days = 3650 }
+		add_ai_strategy = {
+			type = ignore
+			id = USA
+			value = 200
+		}
+	}
+
+	USA = {
+		if = {
+			limit = { has_event_target = IRON_DAWN_SPA_philippine_loyalists }
+			set_truce = { target = event_target:IRON_DAWN_SPA_philippine_loyalists  days = 3650 }
+		}
+		add_ai_strategy = {
+			type = ignore
+			id = PHI
+			value = 200
+		}
+	}
+
+	if = {
+		limit = { NOT = { has_war_with = USA } }
+		set_truce = { target = USA  days = 3650 }
+	}
+
+	country_event = { id = IRON_DAWN_SPA_philippines.1 }
+}

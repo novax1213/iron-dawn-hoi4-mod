@@ -1,0 +1,132 @@
+LBA_governance_category = {
+
+	LBA_consult_dino_grandi_decision = {
+
+		icon = generic_political_discourse
+
+		allowed = { original_tag = LBA }
+
+		visible = { original_tag = LBA }
+
+		available = {
+			NOT = { has_country_flag = LBA_consulted_dino_grandi }
+		}
+
+		fire_only_once = yes
+
+		cost = 50
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|LBA_consult_dino_grandi_decision|"
+			add_political_power = 50
+			add_opinion_modifier = { target = ITA modifier = LBA_loyalty_to_italy }
+			ITA = { add_opinion_modifier = { target = LBA modifier = LBA_loyalty_to_italy } }
+			set_country_flag = LBA_consulted_dino_grandi
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	LBA_grandi_diplomatic_mission_decision = {
+
+		icon = generic_political_discourse
+
+		allowed = { original_tag = LBA }
+
+		visible = { original_tag = LBA }
+
+		available = {
+			has_country_flag = LBA_consulted_dino_grandi
+			NOT = { has_country_flag = LBA_grandi_diplomatic_mission_done }
+		}
+
+		fire_only_once = yes
+
+		cost = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|LBA_grandi_diplomatic_mission_decision|"
+			add_trait = {
+				character = LBA_dino_grandi
+				trait = LBA_adv_grandi_diplomacy
+				slot = political_advisor
+			}
+			set_country_flag = LBA_grandi_diplomatic_mission_done
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	LBA_balbo_consolidates_power_decision = {
+
+		icon = generic_political_rally
+
+		allowed = { original_tag = LBA }
+
+		visible = { original_tag = LBA }
+
+		available = {
+			NOT = { has_country_flag = LBA_balbo_consolidated }
+		}
+
+		fire_only_once = yes
+
+		cost = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|LBA_balbo_consolidates_power_decision|"
+			remove_trait = {
+				character = LBA_italo_balbo
+				trait = LBA_balbo_unfamiliar_governor
+				ideology = fascism_ideology
+			}
+			add_trait = {
+				character = LBA_italo_balbo
+				trait = LBA_balbo_governor_general
+				ideology = fascism_ideology
+			}
+			set_country_flag = LBA_balbo_consolidated
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	LBA_address_senussi_grievances_decision = {
+
+		icon = generic_military
+
+		allowed = { original_tag = LBA }
+
+		visible = { original_tag = LBA }
+
+		available = {
+			has_idea = LBA_senussi_resistance_wounds
+		}
+
+		cost = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|LBA_address_senussi_grievances_decision|"
+			remove_ideas = LBA_senussi_resistance_wounds
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+
+	LBA_reform_officer_corps_decision = {
+
+		icon = generic_military
+
+		allowed = { original_tag = LBA }
+
+		visible = { original_tag = LBA }
+
+		available = {
+			has_idea = LBA_nascent_officer_corps
+		}
+
+		cost = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|LBA_reform_officer_corps_decision|"
+			remove_ideas = LBA_nascent_officer_corps
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+}

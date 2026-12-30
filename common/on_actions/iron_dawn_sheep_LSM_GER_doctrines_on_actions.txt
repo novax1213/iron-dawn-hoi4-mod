@@ -1,0 +1,167 @@
+# LSM meta: Germany (AI) always ends up with Grand Battleplan + Mobile Infantry, Siege Artillery, Mobile Defense and Grand Assault,
+# whatever the start-of-game history or events did. Each sub-doctrine is forced once (flagged), so mastery is never reset.
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+
+				# land doctrines: skipped when a human picked an infantry build for Germany in the startup event
+				if = {
+					limit = {
+						NOT = { has_country_flag = LSM_player_infantry_build }
+						date > 1936.1.14 # give the player time to answer the startup event
+					}
+					if = {
+						limit = { NOT = { has_doctrine = grand_battleplan } }
+						set_grand_doctrine = grand_battleplan
+						clr_country_flag = LSM_GER_doc_mobile_infantry
+						clr_country_flag = LSM_GER_doc_mobile_defense
+						clr_country_flag = LSM_GER_doc_grand_assault
+						clr_country_flag = LSM_GER_doc_siege_artillery
+					}
+
+					if = {
+						limit = { NOT = { has_country_flag = LSM_GER_doc_mobile_infantry } }
+						if = {
+							limit = { NOT = { has_doctrine = mobile_infantry } }
+							set_sub_doctrine = mobile_infantry
+						}
+						set_country_flag = LSM_GER_doc_mobile_infantry
+					}
+					if = {
+						limit = { NOT = { has_country_flag = LSM_GER_doc_mobile_defense } }
+						if = {
+							limit = { NOT = { has_doctrine = mobile_defense } }
+							set_sub_doctrine = mobile_defense
+						}
+						set_country_flag = LSM_GER_doc_mobile_defense
+					}
+					if = {
+						limit = { NOT = { has_country_flag = LSM_GER_doc_grand_assault } }
+						if = {
+							limit = { NOT = { has_doctrine = grand_assault } }
+							set_sub_doctrine = grand_assault
+						}
+						set_country_flag = LSM_GER_doc_grand_assault
+					}
+					if = {
+						limit = {
+							is_special_project_completed = sp:sp_land_super_heavy_howitzer
+							NOT = { has_country_flag = LSM_GER_doc_siege_artillery }
+						}
+						if = {
+							limit = { NOT = { has_doctrine = siege_artillery } }
+							set_sub_doctrine = siege_artillery
+						}
+						set_country_flag = LSM_GER_doc_siege_artillery
+					}
+				}
+
+				# max doctrine mastery before Barbarossa (all active tracks), once
+				if = {
+					limit = {
+						date > 1939.8.1
+						NOT = { has_country_flag = LSM_GER_max_mastery_done }
+					}
+					add_mastery = {
+						amount = 100000
+					}
+					set_country_flag = LSM_GER_max_mastery_done
+				}
+
+				# air doctrines: Operational Integrity + Knights of the Air (forced once)
+				if = {
+					limit = { NOT = { has_country_flag = LSM_GER_air_doc_done } }
+					if = {
+						limit = { NOT = { has_doctrine = new_operational_integrity } }
+						set_grand_doctrine = new_operational_integrity
+					}
+					if = {
+						limit = { NOT = { has_doctrine = air_subdoctrine_dogfighting_mastery } }
+						set_sub_doctrine = air_subdoctrine_dogfighting_mastery
+					}
+					set_country_flag = LSM_GER_air_doc_done
+				}
+				# air force spirits: Industry Liaisons first, Centralized Control as command spirit, Air Crew Surveys once fighter research is done
+				if = {
+					limit = { NOT = { has_country_flag = LSM_GER_air_spirits_done } }
+					add_ideas = industry_liasons_spirit
+					add_ideas = centralized_control_spirit
+					set_country_flag = LSM_GER_air_spirits_done
+				}
+				if = {
+					limit = {
+						has_country_flag = LSM_GER_air_spirits_done
+						has_tech = fighter3
+						has_idea = industry_liasons_spirit
+					}
+					swap_ideas = {
+						remove_idea = industry_liasons_spirit
+						add_idea = air_crew_surveys_spirit
+					}
+				}
+				# improved light tank (recon): Henschel as designer
+				if = {
+					limit = {
+						has_tech = improved_light_tank_chassis
+						date > 1939.10.1
+						NOT = { has_country_flag = LSM_GER_light_recon_done }
+					}
+					create_equipment_variant = {
+						name = "Panzer II Ausf. L"
+						type = light_tank_chassis_2
+						design_team = mio:GER_henschel_organization
+						modules = {
+							main_armament_slot = tank_high_velocity_cannon
+							turret_type_slot = tank_light_three_man_tank_turret
+							suspension_type_slot = tank_interleaved_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+							special_type_slot_1 = tank_radio_1
+							special_type_slot_2 = armor_skirts
+							special_type_slot_3 = extra_ammo_storage
+							special_type_slot_4 = extra_ammo_storage
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 0
+							tank_nsb_armor_upgrade = 20
+						}
+					}
+					set_country_flag = LSM_GER_light_recon_done
+				}
+			}
+		}
+	}
+
+	# LSM meta: Germany (AI) tops up to 300 PP when the war starts, then goes total mobilisation + women in the workforce on day 1
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = LSM_GER_ww2_started }
+					OR = {
+						has_war_with = POL
+						has_war_with = FRA
+						has_war_with = ENG
+						has_war_with = SOV
+					}
+				}
+				set_country_flag = LSM_GER_ww2_started
+				if = {
+					limit = { has_political_power < 300 }
+					add_political_power = 300
+				}
+				if = {
+					limit = { NOT = { has_idea = tot_economic_mobilisation } }
+					add_ideas = tot_economic_mobilisation
+				}
+				if = {
+					limit = { NOT = { has_decision = women_in_the_workforce } }
+					activate_decision = women_in_the_workforce
+				}
+			}
+		}
+	}
+}

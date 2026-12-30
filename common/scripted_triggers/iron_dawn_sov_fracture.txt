@@ -1,0 +1,24 @@
+# Iron Dawn: state scope. True if the state is held by Germany, its faction, or its subjects.
+iron_dawn_sov_axis_state = {
+	controller = {
+		OR = {
+			tag = GER
+			is_in_faction_with = GER
+			is_subject_of = GER
+		}
+	}
+}
+
+# Game rule "Soviet Breakup". The breakup is OFF unless switched on in the game rules.
+iron_dawn_sov_breakup_on = {
+	OR = {
+		has_game_rule = { rule = iron_dawn_sov_breakup option = ALL }
+		has_game_rule = { rule = iron_dawn_sov_breakup option = BREAKUP_ONLY }
+	}
+}
+
+# The 2-year buff stays on unless switched off (also in saves made before the rule).
+iron_dawn_sov_buff_on = {
+	NOT = { has_game_rule = { rule = iron_dawn_sov_breakup option = OFF } }
+	NOT = { has_game_rule = { rule = iron_dawn_sov_breakup option = BREAKUP_ONLY } }
+}

@@ -1,0 +1,14 @@
+id_mughal_faith = {
+    id_mughal_adopt_islam = {
+        icon = GFX_idea_id_faith_islam
+        visible = { id_mughal_faith_open = yes }
+        available = { id_mughal_faith_open = yes }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = { base = 0 }
+        complete_effect = { log = "IDW|D|[Root.GetTag]|id_mughal_adopt_islam|"
+            set_country_flag = id_mughal_faith_chosen
+            add_ideas = id_faith_islam
+        }
+    }
+}

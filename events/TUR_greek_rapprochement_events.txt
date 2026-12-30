@@ -1,0 +1,407 @@
+
+add_namespace = TUR_union
+add_namespace = TUR_yakinlasma
+
+country_event = {
+	id = TUR_union.1
+	title = TUR_union.1.t
+	desc = TUR_union.1.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.1.a
+		TUR_gain_unification_support_5 = yes
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = TUR_union.1.b
+		add_political_power = -100
+		TUR_gain_unification_support_15 = yes
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = TUR_union.1.c
+		add_war_support = 0.10
+		TUR_lose_rapprochement_10 = yes
+		ai_chance = { base = 30 }
+	}
+}
+
+country_event = {
+	id = TUR_union.2
+	title = TUR_union.2.t
+	desc = TUR_union.2.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.2.a
+		add_political_power = -80
+		TUR_gain_unification_support_10 = yes
+		TUR_gain_rapprochement_5 = yes
+		ai_chance = { base = 50 }
+	}
+	option = {
+		name = TUR_union.2.b
+		TUR_gain_rapprochement_3 = yes
+		ai_chance = { base = 50 }
+	}
+}
+
+country_event = {
+	id = TUR_union.3
+	title = TUR_union.3.t
+	desc = TUR_union.3.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.3.a
+		TUR_gain_unification_support_10 = yes
+		TUR_lose_rapprochement_10 = yes
+		add_stability = -0.03
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = TUR_union.3.b
+		TUR_gain_unification_support_5 = yes
+		TUR_gain_rapprochement_5 = yes
+		ai_chance = { base = 60 }
+	}
+}
+
+country_event = {
+	id = TUR_union.4
+	title = TUR_union.4.t
+	desc = TUR_union.4.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.4.a
+		add_stability = -0.02
+		hidden_effect = { country_event = { id = TUR_union.5 days = 5 } }
+		ai_chance = { base = 40 }
+	}
+	option = {
+		name = TUR_union.4.b
+		hidden_effect = { country_event = { id = TUR_union.5 days = 5 } }
+		ai_chance = { base = 60 }
+	}
+}
+
+country_event = {
+	id = TUR_union.5
+	title = TUR_union.5.t
+	desc = TUR_union.5.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.5.a
+		TUR_gain_rapprochement_5 = yes
+		hidden_effect = { country_event = { id = TUR_union.6 days = 5 } }
+		ai_chance = { base = 55 }
+	}
+	option = {
+		name = TUR_union.5.b
+		TUR_lose_rapprochement_5 = yes
+		add_war_support = 0.05
+		hidden_effect = { country_event = { id = TUR_union.6 days = 5 } }
+		ai_chance = { base = 45 }
+	}
+}
+
+country_event = {
+	id = TUR_union.6
+	title = TUR_union.6.t
+	desc = TUR_union.6.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.6.a
+		TUR_gain_rapprochement_15 = yes
+		TUR_gain_unification_support_10 = yes
+		hidden_effect = {
+			set_country_flag = TUR_athens_friends_strong_flag
+			country_event = { id = TUR_union.7 days = 3 }
+		}
+		ai_chance = { base = 45 }
+	}
+	option = {
+		name = TUR_union.6.b
+		TUR_gain_unification_support_5 = yes
+		hidden_effect = { country_event = { id = TUR_union.7 days = 3 } }
+		ai_chance = { base = 30 }
+	}
+	option = {
+		name = TUR_union.6.c
+		TUR_lose_rapprochement_15 = yes
+		TUR_lose_unification_support_10 = yes
+		add_stability = -0.05
+		hidden_effect = {
+			set_country_flag = TUR_greek_opposition_dominant_flag
+			country_event = { id = TUR_union.7 days = 3 }
+		}
+		ai_chance = { base = 25 }
+	}
+}
+
+country_event = {
+	id = TUR_union.7
+	title = TUR_union.7.t
+	desc = TUR_union.7.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.7.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = TUR_union.8
+	title = TUR_union.8.t
+	desc = TUR_union.8.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.8.a
+		add_political_power = 50
+	}
+}
+
+country_event = {
+	id = TUR_union.9
+	title = TUR_union.9.t
+	desc = TUR_union.9.pass_d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.9.a
+		add_stability = 0.05
+		hidden_effect = { country_event = { id = TUR_union.11 days = 10 } }
+	}
+}
+
+country_event = {
+	id = TUR_union.10
+	title = TUR_union.10.t
+	desc = TUR_union.10.fail_d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.10.a
+		add_stability = -0.05
+		custom_effect_tooltip = TUR_restart_negotiations_available_tt
+	}
+}
+
+country_event = {
+	id = TUR_union.11
+	title = TUR_union.11.t
+	desc = TUR_union.11.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.11.a
+		add_political_power = 100
+	}
+}
+
+country_event = {
+	id = TUR_union.12
+	title = TUR_union.12.t
+	desc = TUR_union.12.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.12.a
+		TUR_annex_greece_effect = yes
+		set_cosmetic_tag = TUR_helleno_turkism
+		add_ideas = TUR_equal_federation_idea
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 3
+				has_government = democratic
+			}
+		}
+	}
+	option = {
+		name = TUR_union.12.b
+		TUR_annex_greece_effect = yes
+		set_cosmetic_tag = TUR_helleno_turkism
+		add_ideas = TUR_ankara_centralized_union_idea
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 3
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+		}
+	}
+	option = {
+		name = TUR_union.12.c
+		TUR_annex_greece_effect = yes
+		set_cosmetic_tag = TUR_helleno_turkism
+		add_ideas = TUR_aegean_federation_idea
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 3
+				has_government = communism
+			}
+		}
+	}
+}
+
+country_event = {
+	id = TUR_union.13
+	title = TUR_union.13.t
+	desc = TUR_union.13.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.13.a
+		add_opinion_modifier = {
+			target = TUR
+			modifier = TUR_greek_friendship
+		}
+		TUR = {
+			add_to_faction = ROOT
+			add_political_power = 50
+			custom_effect_tooltip = TUR_greece_joined_pact_tt
+			country_event = { id = TUR_union.14 days = 0 }
+		}
+		ai_chance = {
+			base = 100
+		}
+	}
+	option = {
+		name = TUR_union.13.b
+		add_stability = -0.02
+		TUR = {
+			create_wargoal = {
+				type = take_state_focus
+				target = GRE
+			}
+			add_ideas = TUR_greek_defiance_idea
+			custom_effect_tooltip = TUR_greece_refused_pact_tt
+		}
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = TUR_union.14
+	title = TUR_union.14.t
+	desc = TUR_union.14.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_union.14.a
+	}
+}
+
+country_event = {
+	id = TUR_yakinlasma.1
+	title = TUR_yakinlasma.1.t
+	desc = TUR_yakinlasma.1.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_yakinlasma.1.a
+		TUR_gain_rapprochement_20 = yes
+	}
+}
+
+country_event = {
+	id = TUR_yakinlasma.2
+	title = TUR_yakinlasma.2.t
+	desc = TUR_yakinlasma.2.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_yakinlasma.2.a
+		TUR_gain_rapprochement_15 = yes
+	}
+}
+
+country_event = {
+	id = TUR_yakinlasma.3
+	title = TUR_yakinlasma.3.t
+	desc = TUR_yakinlasma.3.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_yakinlasma.3.a
+		TUR_gain_rapprochement_10 = yes
+		add_stability = 0.01
+	}
+}
+
+country_event = {
+	id = TUR_yakinlasma.4
+	title = TUR_yakinlasma.4.t
+	desc = TUR_yakinlasma.4.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_yakinlasma.4.a
+		TUR_gain_rapprochement_20 = yes
+	}
+}
+
+country_event = {
+	id = TUR_yakinlasma.5
+	title = TUR_yakinlasma.5.t
+	desc = TUR_yakinlasma.5.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_yakinlasma.5.a
+		hidden_effect = {
+			TUR_calculate_referendum_result_effect = yes
+		}
+	}
+}

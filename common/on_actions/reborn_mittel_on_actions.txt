@@ -1,0 +1,15 @@
+# Iron Dawn: keep the Mitteleuropa name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_mittel_formed
+					NOT = { has_cosmetic_tag = GER_MITTELEUROPA }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = GER_MITTELEUROPA
+			}
+		}
+	}
+}

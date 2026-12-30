@@ -1,0 +1,371 @@
+FRA_historical_plan = {
+	name = "France historical plan"
+	desc = "Historical behavior for France"
+
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = FRA_ai_behavior
+					option = DEFAULT
+				}	
+			}
+			has_game_rule = {
+				rule = FRA_ai_behavior
+				option = DEMOCRATIC_HISTORICAL
+			}
+			has_country_flag = FRA_AI_DEMOCRATIC_HISTORICAL
+		}
+	}
+	abort = {
+		OR = {
+			GER = { has_completed_focus = GER_oppose_hitler }
+			AND = {
+				ENG = { has_completed_focus = ENG_a_change_in_course }
+				NOT = { GER = { has_completed_focus = GER_oppose_hitler } }
+			}
+			is_subject = yes
+		}
+		has_game_rule = {
+			rule = FRA_ai_behavior
+			option = DEFAULT
+		}
+	}
+
+	ai_national_focuses = {
+		#IF FRANCE CONTINUE THE FIGHT WITHOUT GOING FREE FRANCE
+		FRA_the_fight_continue
+		FRA_colonial_factories
+		FRA_colonial_dockyard
+		FRA_lets_go_alger
+		
+		#Provisional FRANCE FOCUSES
+		FRA_return_pow #Do ASAP
+		FRA_liberation
+		FRA_oath_of_kufra
+		FRA_french_liberation_army
+		FRA_epuration_legale
+		FRA_integrate_ffi
+		FRA_lend_lease
+		FRA_lessons_of_1940
+		FRA_division_blindee
+		FRA_renaissance_army
+		FRA_constituent_assembly
+		FRA_tripartisme
+		FRA_christian_democracy
+		FRA_council_of_the_republic
+		FRA_a_second_third_republic
+		FRA_the_fourth_republic
+
+		#FREE FRANCE FOCUSES
+		FRA_continue_the_fight2 #DO THIS ASAP
+		FRA_appeal_to_the_french_nation 
+		FRA_london_provisional_gov
+		FRA_appeal_to_overseas_territories
+		FRA_continue_the_fight
+		FRA_intervention_in_syria
+		FRA_british_equipement
+		FRA_the_free_french_navy
+		FRA_the_maquis
+		FRA_radio_londre
+		FRA_underground_newspaper 
+		FRA_passive_resistance
+		FRA_hidden_weapons
+		FRA_colonial_recruitment
+		FRA_refus_absurde
+		FRA_cooperation_with_the_royalists
+		FRA_reach_out_to_trade_unions
+		FRA_establish_a_gaullist_resistance
+		FRA_cooperation_with_the_communists
+		FRA_the_regiment_normandie
+		FRA_united_resistance_movements
+		FRA_bir_hakeim
+		FRA_path_to_liberation
+		FRA_connections_to_industrialists
+		FRA_the_civil_and_military_organization
+		FRA_form_the_national_committee 
+		FRA_national_council_of_the_resistance
+		FRA_french_forces_of_the_interior
+		FRA_FAFL
+		FRA_usa_equipement
+		FRA_bataillon_de_choc
+		FRA_fusiliers_marine2
+		FRA_2DB
+		FRA_CEF1
+		FRA_kieffer
+		FRA_merge_our_forces
+		FRA_army_of_liberation1 
+		FRA_form_the_provisional_government_of_the_republic
+		FRA_send_moulin
+		FRA_drop_weapons#liberation!/ pretty strong france
+		FRA_train_resistance
+		FRA_resistance_capital
+		FRA_break_german_lines
+		FRA_improvised_weapons
+		FRA_national_uprising
+
+		#times are INACCURATE RIGHT NOW, yeah maybe we do the new industry tree and after we see to make it accurate
+
+		#1936 FRANCE FOCUSES
+		FRA_they_shall_not_pass2 #DO THIS ASAP
+		FRA_war_industry # New do ASAP
+		FRA_defensive_strategems #Do ASAP whenever strengthen government support is up
+
+		#1936
+		FRA_conseil_national_economique
+		FRA_begin_rearmament
+		FRA_invest_in_the_metropole
+		FRA_reform_the_labour_laws #Popular Front
+		FRA_ban_the_leagues
+		FRA_nationalize_key_industry
+
+		#1937
+		FRA_devalue_the_franc
+		FRA_non_intervention_committee 
+		FRA_tank_s35#new
+		FRA_reorganize_the_aviation_industry
+		FRA_form_the_state_arsenals 
+		#Chautemps Starts Around Here
+		FRA_metropolitan_france 
+		FRA_industrial_expansion
+		
+		#1938
+		FRA_propaganda_minister
+		FRA_extra_research_slot_2
+		FRA_reshuffle_the_air_ministry 
+		#Daladier
+		FRA_review_foreign_policy
+		FRA_buy_time
+		FRA_go_with_britain
+		FRA_request_emergency_powers
+		FRA_fighter_focus
+	 
+		#1939
+		FRA_defensive_focus
+		FRA_promote_the_free_market
+		FRA_slum_clearing2
+		FRA_plan_v
+		FRA_end_capital_flight
+		FRA_rapid_rearmament
+		FRA_dirigisme_alt
+		FRA_defense_passive
+		FRA_anglo_french_war_council
+		FRA_dyle_plan
+
+		#1940
+		FRA_call_the_ALVF #November 1, 1939
+		FRA_division_cuirassee #May 29, 1940
+		FRA_fighter_designs # New
+		FRA_bomber_focus
+		FRA_chasseurs_alpins
+		FRA_secure_norway
+		FRA_mobilize_colonies #absolutely needed or france will run out of manpower (the focus passive defense tell the ai to produce more divisions so its likely ai will have problem with manpower in a war)
+		FRA_gendarmerie #should do before like irl but not that important
+		FRA_cas_focus
+		FRA_arms_purchases_in_the_us
+		#ARMISTICE HERE 
+		FRA_foreign_legion
+		FRA_firepower_kills
+		FRA_wargames
+		FRA_implore_patriotism #February 14, 1940
+		FRA_strengthen_government_support #August 7, 1940
+		FRA_infantry_focus
+		FRA_expedition_to_salonika #September 11, 1940
+		FRA_romanian_oil # October 16, 1940
+		 
+		#1941
+		FRA_national_unity_government #February 18, 1942
+		FRA_army_reform #June 3, 1942
+		FRA_artillery_focus #June 18, 1941
+		FRA_heavy_armor_focus #November 5, 1941
+
+		#Further stuff
+		FRA_extend_the_maginot_line
+		FRA_methodical_battle
+		FRA_naval_rearmament
+		FRA_anti_air_focus
+		FRA_bomber_designs
+		FRA_air_focus
+		FRA_modernize_the_air_army
+		FRA_heavy_bomber_focus
+		FRA_develop_colonial_dockyards
+		FRA_flying_artillery
+		FRA_colonial_air_bases
+		
+	}
+	focus_factors = {
+		FRA_the_blum_viollette_proposal = 0
+	}
+	research = {
+	}
+
+	ideas = {
+
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}
+
+# ==========================================================
+
+UFRA_historical_plan = {
+	name = "France historical plan"
+	desc = "Historical behavior for France"
+
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = FRA_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_game_rule = {
+				rule = FRA_ai_behavior
+				option = DEMOCRATIC_HISTORICAL
+			}
+			has_country_flag = FRA_AI_DEMOCRATIC_HISTORICAL
+		}
+	}
+	abort = {
+		OR = {
+			GER = { has_completed_focus = GER_oppose_hitler }
+			GER = { has_completed_focus = GER_oppose_hitler_ww }
+			AND = {
+				ENG = { has_completed_focus = ENG_a_change_in_course }
+				NOT = {
+					GER = { has_completed_focus = GER_oppose_hitler }
+					GER = { has_completed_focus = GER_oppose_hitler_ww }
+				}
+			}
+		}
+		has_game_rule = {
+			rule = FRA_ai_behavior
+			option = DEFAULT
+		}
+	}
+
+	ai_national_focuses = {
+		UFRA_diplomatic_freedom
+		UFRA_devalue_the_franc
+		UFRA_economic_policies
+		UFRA_hydroelectricity
+		UFRA_republic_lives
+		UFRA_popular_front_victory
+		UFRA_review_foreign_policy
+		UFRA_appoint_daladier
+		UFRA_reynaud_financial_reforms
+		UFRA_firmness_and_rearmement
+		UFRA_continue_popfront
+		UFRA_buy_time
+		UFRA_strengthen_government_support #July 10 1938
+		UFRA_left
+		UFRA_reform_the_labour_laws
+		UFRA_form_the_state_arsenals
+		UFRA_reorganize_the_aviation_industry
+		UFRA_general_work_council
+		UFRA_nationalize_key_industry
+		UFRA_go_with_britain
+		UFRA_reform_project_Gaston_Doumergue
+		UFRA_begin_rearmament
+		UFRA_aggressive_focus
+		UFRA_battle_of_maneuver
+		UFRA_motorized_focus
+		UFRA_mechanized_focus
+		UFRA_light_medium_armor
+		UFRA_review_tanks_role
+		UFRA_review_radio_role
+		UFRA_army_reform
+		UFRA_commit_air_industry
+		UFRA_improve_motor_industry
+		UFRA_create_matra
+		UFRA_invest_in_the_colonies
+		UFRA_algerie_france #April 30 1938
+		UFRA_military_factories
+		UFRA_invest_in_the_metropole
+		UFRA_metropolitan_france #March 10 1936
+		UFRA_industrial_expansion #May 20 1936
+		UFRA_war_games
+		UFRA_open_to_the_world
+		UFRA_the_blum_viollette_proposal
+		UFRA_naval_rearmament #October 10 1936
+		UFRA_capital_ship_focus #October 10 1936
+		UFRA_mouvement_national_laval
+		UFRA_ils_ne_passeront_pas
+		UFRA_update_weaponry
+		UFRA_military_factories #December 10 1937
+		UFRA_improved_screen_ships #February 20 1938
+		UFRA_reform_project_Gaston_Doumergue
+		UFRA_division_cuirassee
+		UFRA_extra_research_slot #November 30 1938
+		UFRA_commit_air_industry
+		UFRA_review_radio_role #February 10 1939
+		UFRA_nationalize_key_industry
+		UFRA_alpine_forts #April 20 1939
+		UFRA_war_games
+		UFRA_review_tanks_role #June 30 1939
+		UFRA_army_reform #September 10 1939
+		#UFRA_extra_research_slot_2	#November 20 1939
+		UFRA_foreign_guest_workers
+		UFRA_air_focus #January 30 1940
+		UFRA_invest_in_west_africa
+		UFRA_fighter_focus #April 10 1940
+		UFRA_cas_focus #June 20 1940
+		UFRA_invest_in_indochina
+		UFRA_heavy_fighter_focus #August 30 1940
+		UFRA_defensive_strategems #March 30 1941
+		UFRA_army_reform
+		UFRA_invest_in_syria
+		UFRA_industrialists_alliance #June 10 1941
+		UFRA_expand_the_citizenship	#August 20 1941
+		UFRA_colonial_industry
+		UFRA_reinforce_la_royale #October 30 1941
+		UFRA_encourage_immigration #January 10
+		UFRA_global_integration #March 20 1942
+		UFRA_air_doctrine #May 30 1942
+		UFRA_second_paris_renovation #August 10 1942
+		UFRA_secret_services #March 10 1943
+		UFRA_further_armament_program
+		UFRA_create_dga #May 20 1943
+		UFRA_natural_inequalities #July 30 1943
+	}
+	focus_factors = {
+	}
+	research = {
+	}
+	ideas = {
+		finances_army = 200
+		FRA_henri_marie_auguste_bineau = 100
+		smn = 60
+		ef_laws_social_hierarchy = 100
+	}
+	traits = {
+		silent_workhorse = 70
+		financial_expert = 50
+		war_industrialist = 30
+	}
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}

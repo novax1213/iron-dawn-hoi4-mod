@@ -1,0 +1,97 @@
+political_actions = {
+
+	IRON_DAWN_SOV_integrate_the_baltic = {
+
+		icon = GFX_decision_generic_form_nation
+
+		allowed = {
+			original_tag = SOV
+		}
+
+		visible = {
+			has_completed_focus = SOV_respect_baltic_self_determination
+			OR = {
+				country_exists = EST
+				country_exists = LAT
+				country_exists = LIT
+			}
+		}
+
+		available = {
+			is_subject = no
+			NOT = { has_civil_war = yes }
+
+			OR = {
+				NOT = { country_exists = EST }
+				AND = {
+					EST = {
+						NOT = { has_war_with = ROOT }
+						OR = {
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+							has_government = communism
+						}
+					}
+				}
+			}
+			OR = {
+				NOT = { country_exists = LAT }
+				AND = {
+					LAT = {
+						NOT = { has_war_with = ROOT }
+						OR = {
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+							has_government = communism
+						}
+					}
+				}
+			}
+			OR = {
+				NOT = { country_exists = LIT }
+				AND = {
+					LIT = {
+						NOT = { has_war_with = ROOT }
+						OR = {
+							is_in_faction_with = ROOT
+							is_subject_of = ROOT
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+
+		cost = 30
+
+		fire_only_once = yes
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_SOV_integrate_the_baltic|"
+			if = {
+				limit = { country_exists = EST }
+				EST = { country_event = { id = IRON_DAWN_SOV_baltic.1 hours = 1 } }
+			}
+			if = {
+				limit = { country_exists = LAT }
+				LAT = { country_event = { id = IRON_DAWN_SOV_baltic.1 hours = 2 } }
+			}
+			if = {
+				limit = { country_exists = LIT }
+				LIT = { country_event = { id = IRON_DAWN_SOV_baltic.1 hours = 3 } }
+			}
+
+			country_event = { id = IRON_DAWN_SOV_baltic.2 hours = 1 }
+
+			add_named_threat = {
+				threat = 15
+				name = IRON_DAWN_SOV_integrate_the_baltic_threat
+			}
+
+			custom_effect_tooltip = IRON_DAWN_SOV_integrate_the_baltic_tt
+		}
+	}
+}

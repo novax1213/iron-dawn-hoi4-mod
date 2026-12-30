@@ -1,0 +1,99 @@
+characters = {
+	# Maj. Gen. Kristian Knudtzon (1888-1964), founder and commander of the Danish Brigade in Sweden (DANFORCE), 1943-45
+	DEN_kristian_knudtzon = {
+		name = DEN_kristian_knudtzon
+		portraits = {
+			army = {
+				large = GFX_portrait_reborn_den_kristian_knudtzon
+			}
+		}
+		corps_commander = {
+			traits = { organizer infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1
+		}
+	}
+
+	# Lt. Col. Frode Lund Hvalkof (1893-1974), deputy commander of the Danish Brigade in Sweden
+	DEN_frode_lund_hvalkof = {
+		name = DEN_frode_lund_hvalkof
+		portraits = {
+			army = {
+				large = GFX_portrait_reborn_den_frode_lund_hvalkof
+			}
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+
+	# Mogens Fog (1904-1990), physician, co-founder of Frit Danmark and the Danish Freedom Council
+	DEN_mogens_fog = {
+		name = DEN_mogens_fog
+		portraits = {
+			civilian = {
+				large = GFX_portrait_reborn_den_mogens_fog
+				small = GFX_idea_reborn_den_mogens_fog
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEN_mogens_fog
+			allowed = { original_tag = DEN }
+			available = { is_country_leader = no }
+			traits = { resistance_leader }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# Frode Jakobsen (1906-1997), Social Democrat, leader of the resistance group Ringen, Freedom Council member
+	DEN_frode_jakobsen = {
+		name = DEN_frode_jakobsen
+		portraits = {
+			civilian = {
+				large = GFX_portrait_reborn_den_frode_jakobsen
+				small = GFX_idea_reborn_den_frode_jakobsen
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEN_frode_jakobsen
+			allowed = { original_tag = DEN }
+			available = { is_country_leader = no }
+			traits = { democratic_reformer }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# Ebbe Munck (1905-1974), journalist, Freedom Council's representative in Stockholm, link to SOE
+	DEN_ebbe_munck = {
+		name = DEN_ebbe_munck
+		portraits = {
+			civilian = {
+				large = GFX_portrait_reborn_den_ebbe_munck
+				small = GFX_idea_reborn_den_ebbe_munck
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DEN_ebbe_munck
+			allowed = { original_tag = DEN }
+			available = { is_country_leader = no }
+			traits = { smooth_talking_charmer }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

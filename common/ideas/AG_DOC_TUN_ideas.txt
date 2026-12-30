@@ -1,0 +1,1690 @@
+ideas = {
+	economy = {
+
+		TUN_commercial_economy_idea = {
+
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_commercial_economy
+			}
+			
+			cost = 50
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.25
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				production_speed_dockyard_factor = 0.10
+				conversion_cost_civ_to_mil_factor= -0.1
+				conversion_cost_mil_to_civ_factor = -0.3
+				local_resources_factor = 0.15
+			}
+
+			ai_will_do = {
+   				factor = 1000
+   			}
+		}
+	}
+
+
+	trade_laws = {
+
+		TUN_punic_mercantilism_idea = {
+
+			allowed = {
+				always = no
+			}
+
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_punic_mercantilism
+			}
+
+			cost = 50
+			removal_cost = -1
+
+			modifier = {
+				min_export = 0.25
+				consumer_goods_factor = -0.05
+				trade_opinion_factor = 0.20
+				industrial_capacity_factory = 0.15
+				industrial_capacity_dockyard = 0.15
+				production_speed_buildings_factor = 0.15
+				research_speed_factor = 0.10
+				civilian_intel_to_others = 40.0
+				navy_intel_to_others = 20.0
+			}
+
+			cancel_if_invalid = no
+
+			ai_will_do = {
+   				factor = 1000
+
+   			}
+		}
+	}
+
+
+	country = {
+        
+        TUN_ahmad_ii_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = ahmad_ii
+			
+			modifier = {
+                stability_factor = -0.05
+                political_power_factor = 0.05
+			}
+		}
+
+        TUN_ahmad_ii_idea_upgraded = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = ahmad_ii
+			
+			modifier = {
+                stability_factor = 0.05
+                political_power_factor = 0.05
+			}
+		}
+
+		TUN_muhammad_vii_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = TUN_muhammad_vii
+			
+			modifier = {
+                stability_factor = 0.15
+			}
+		}
+
+		TUN_weak_industry_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = POL_disjointed_industry
+			
+			modifier = {
+                industrial_capacity_factory = -0.30
+				industrial_capacity_dockyard = -0.30
+			}
+		}
+
+		TUN_weak_industry_idea_2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = POL_disjointed_industry
+			
+			modifier = {
+                industrial_capacity_factory = -0.15
+				industrial_capacity_dockyard = -0.15
+			}
+		}
+
+		TUN_agrarian_society_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_agrarian_society
+			
+			modifier = {
+                consumer_goods_factor = -0.10
+				production_speed_buildings_factor = -0.10
+				research_speed_factor = -0.05
+			}
+		}
+
+		TUN_agrarian_society_idea_2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_agrarian_society
+			
+			modifier = {
+                consumer_goods_factor = -0.05
+				production_speed_buildings_factor = -0.05
+				research_speed_factor = -0.025
+			}
+		}
+
+		TUN_business_boom_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_market_dynamism
+			
+			modifier = {
+				production_speed_buildings_factor = 0.25
+			}
+		}
+
+		TUN_arab_officer_corps_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = por_colonial_army
+			
+			modifier = {
+				army_morale_factor = 0.05
+				army_leader_start_level = 1
+				military_leader_cost_factor = -0.75
+			}
+		}
+
+		TUN_professional_soldiers_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_army_corruption3
+			
+			modifier = {
+				army_morale_factor = 0.05
+				army_org_factor = 0.05
+				experience_gain_army_unit_factor = 0.10
+			}
+		}
+
+		TUN_mandatory_service_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = eng_imperial_conscription
+			
+			modifier = {
+				conscription = 0.015
+			}
+		}
+
+		TUN_egalitarianism_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_liberte_egalite_solidarite
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				research_speed_factor = 0.03
+				conscription = 0.005
+				democratic_drift = 0.05
+			}
+		}
+
+		TUN_secularism_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = SOV_church_and_mosque
+			
+			modifier = {
+				research_speed_factor = 0.03
+				political_power_factor = 0.05
+				stability_weekly = 0.002
+				democratic_drift = 0.05
+			}
+		}
+
+		TUN_french_sahara_purchase_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_hyper_inflation5
+			
+			modifier = {
+				political_power_factor = -0.10
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		TUN_french_sahara_purchase_bonus_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_market_dynamism
+			
+			modifier = {
+				political_power_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		TUN_african_golden_age_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_market_dynamism
+			
+			modifier = {
+				political_power_factor = 0.05
+				consumer_goods_factor = -0.05
+				production_speed_buildings_factor = 0.10
+				industrial_capacity_dockyard = 0.10
+				industrial_capacity_factory = 0.10
+			}
+		}
+
+		TUN_tunisian_nationalism_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_war_of_resistance
+			
+			modifier = {
+				political_power_factor = -0.20
+			}
+		}
+
+		TUN_tunisian_nationalism_idea_2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_war_of_resistance
+			
+			modifier = {
+				political_power_factor = -0.15
+			}
+		}
+
+		TUN_tunisian_nationalism_idea_3 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_war_of_resistance
+			
+			modifier = {
+				political_power_factor = -0.05
+			}
+		}
+
+		TUN_tunisian_nationalism_idea_4 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_war_of_resistance2
+			
+			modifier = {
+				political_power_factor = -0.10
+				stability_factor = -0.25
+				war_support_factor = 0.25
+				weekly_manpower = 500
+				military_leader_cost_factor = -0.75
+			}
+		}
+
+		TUN_tunisian_nationalism_idea_5 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = chi_war_of_resistance2
+			
+			modifier = {
+				political_power_factor = -0.10
+				war_support_factor = 0.25
+				military_leader_cost_factor = -0.75
+				surrender_limit = 0.20
+			}
+		}
+
+		TUN_foreign_mercenaries = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				NOT = { has_country_flag = TUN_end_of_revolutionary_war }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_manpower_bonus
+			
+			modifier = {
+				consumer_goods_factor = 0.10
+				custom_modifier_tooltip = TUN_foreign_mercenaries_tt
+			}
+		}
+
+		TUN_revolutionary_zeal_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				NOT = { has_country_flag = TUN_end_of_revolutionary_war }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = hol_liberation
+			
+			modifier = {
+				army_morale_factor = 0.10
+				breakthrough_factor = 0.10
+				army_core_attack_factor = 0.075
+				army_core_defence_factor = 0.075
+				custom_modifier_tooltip = TUN_foreign_mercenaries_tt
+			}
+		}
+
+		TUN_allied_berber_tribes_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				NOT = { has_country_flag = TUN_end_of_revolutionary_war }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = por_colonial_army
+			
+			modifier = {
+				supply_consumption_factor = -0.25
+				supply_node_range = 0.20
+				custom_modifier_tooltip = TUN_foreign_mercenaries_tt
+			}
+		}
+
+		TUN_flexible_foreign_policy_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_flexible_foreign_policy
+			
+			modifier = {
+				generate_wargoal_tension = -0.30
+				guarantee_tension = -0.20
+				join_faction_tension = -0.60
+				lend_lease_tension = -0.20
+				request_lease_tension = -0.30
+				send_volunteers_tension = -0.20
+			}
+		}
+
+		TUN_mutual_prosperity_treaty_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				is_in_faction_with = TUN
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = HUN_treaty_of_triannon
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_infrastructure_factor = 0.10
+				production_speed_rail_way_factor = 0.10
+				production_speed_supply_node_factor = 0.10
+			}
+		}
+
+		TUN_army_of_the_caliphate_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = tur_kemalist_army_officers_powerful_neutral
+			
+			modifier = {
+				conscription = 0.01
+				attrition = -0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		TUN_tunis_military_academy_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = YUG_federal_defense_council
+			
+			modifier = {
+				experience_gain_army_factor = 0.05
+				experience_gain_navy_factor = 0.05
+				experience_gain_air_factor = 0.05
+			}
+		}
+
+		TUN_tunis_military_academy_idea_2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = YUG_federal_defense_council
+			
+			modifier = {
+				experience_gain_army_factor = 0.05
+				experience_gain_navy_factor = 0.05
+				experience_gain_air_factor = 0.05
+				land_doctrine_cost_factor = -0.10
+				naval_doctrine_cost_factor = -0.10
+				air_doctrine_cost_factor = -0.10
+			}
+		}
+
+		TUN_tunis_military_academy_idea_3 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = YUG_federal_defense_council
+			
+			modifier = {
+				experience_gain_army_factor = 0.05
+				experience_gain_navy_factor = 0.05
+				experience_gain_air_factor = 0.05
+				army_leader_cost_factor = -0.50
+				army_leader_start_level = 1
+				navy_leader_cost_factor = -0.50
+				navy_leader_start_level = 1
+			}
+		}
+
+		TUN_general_staff_of_the_caliphate_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = general_staff
+			
+			modifier = {
+				max_planning_factor = 0.10
+				planning_speed = 0.10
+				supply_factor = 0.05
+			}
+		}
+
+		TUN_pilot_training_programs_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_aircraft_support
+			
+			modifier = {
+				air_ace_generation_chance_factor = 0.10
+				air_untrained_pilots_penalty_factor = -0.10
+				air_accidents_factor = -0.05
+				air_weather_penalty = -0.05
+			}
+		}
+
+		TUN_optimized_dockyards_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_coastal_navy
+			
+			modifier = {
+				industrial_capacity_dockyard = 0.10
+				refit_speed = 0.10
+				repair_speed_factor = 0.10
+			}
+		}
+
+		TUN_push_for_industrialization_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = man_five_year_plan_industry
+			
+			modifier = {
+				production_speed_buildings_factor = 0.25
+				political_power_factor = -0.20
+			}
+		}
+
+		TUN_prioritized_public_welfare_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_democratic_drift_bonus
+			
+			modifier = {
+				political_power_factor = -0.05
+				consumer_goods_factor = -0.05
+				monthly_population = 0.10
+			}
+		}
+
+		TUN_prioritized_economic_growth_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_market_dynamism
+			
+			modifier = {
+				production_speed_buildings_factor = 0.10
+				stability_factor = -0.075
+			}
+		}
+
+		TUN_entrepreneurial_spirit_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_economic_increase
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_efficiency_gain_factor = 0.05
+				production_factory_start_efficiency_factor = 0.05
+			}
+		}
+
+		TUN_manufacturing_proficiency_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_production_bonus
+			
+			modifier = {
+				industrial_capacity_factory = 0.075
+				industrial_capacity_dockyard = 0.075
+			}
+		}
+
+		TUN_majlis_al_shura_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = tur_funkplan
+			
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				neutrality_drift = 0.10
+				prestige_monthly_gain = 0.25
+			}
+		}
+
+		TUN_limited_citizenship_for_religious_minorities_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = SOV_a_church_of_the_catacombs
+			
+			modifier = {
+				stability_factor = -0.10
+				prestige_monthly_gain = 0.25
+			}
+		}
+
+		TUN_tax_religious_minorities_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = EST_exploit_the_banks
+			
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		TUN_freedom_of_religion_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = SOV_church_and_mosque
+			
+			modifier = {
+				stability_factor = 0.15
+				political_power_factor = -0.10
+			}
+		}
+
+		TUN_maliki_education_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = SOV_church_and_mosque
+			
+			modifier = {
+				political_power_factor = 0.05
+				research_speed_factor = 0.03
+			}
+		}
+
+		TUN_secular_education_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = SOV_church_and_mosque
+			
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		TUN_diplomatic_outreach_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = ROM_king_carol_ii_hedonist
+			
+			modifier = {
+				political_power_factor = 0.05
+				improve_relations_maintain_cost_factor = -0.33
+				opinion_gain_monthly_factor = 0.33
+			}
+		}
+
+		TUN_giga_cheat_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				NOT = { has_country_flag = TUN_end_of_revolutionary_war }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_political_violence
+			
+			targeted_modifier = {
+				tag = FRA
+				attack_bonus_against = 0.50
+				defense_bonus_against = 0.50
+				breakthrough_bonus_against = 0.25
+			}
+		}
+
+		TUN_easy_cheat_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			available = {
+				NOT = { has_country_flag = TUN_end_of_revolutionary_war }
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_political_violence
+			
+			targeted_modifier = {
+				tag = FRA
+				attack_bonus_against = 0.25
+				defense_bonus_against = 0.25
+			}
+		}
+
+		TUN_naval_tradition_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = liberty_ships_focus
+			
+			modifier = {
+				industrial_capacity_dockyard = 0.20
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		TUN_merchant_society_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = liberty_ships_focus
+			
+			modifier = {
+				consumer_goods_factor = -0.10
+				trade_opinion_factor = 0.15
+			}
+		}
+
+		TUN_the_cult_of_baal_hammon_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = gre_venerate_the_ancient_hellenes_plato
+			
+			modifier = {
+				stability_factor = 0.10
+				monthly_population = 0.15
+			}
+		}
+
+		TUN_the_cult_of_tanit_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = gre_venerate_the_ancient_hellenes_alexander_the_great
+			
+			modifier = {
+				war_support_factor = 0.10
+				army_morale_factor = 0.075
+				naval_morale_factor = 0.075
+			}
+		}
+
+		TUN_efficient_fuel_production_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_refining_concern_1
+			
+			modifier = {
+				fuel_gain_factor_from_states = 0.25
+				trade_opinion_factor = 0.10
+			}
+		}
+
+		TUN_the_adirim_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_democratic_drift_bonus
+			
+			modifier = {
+				neutrality_drift = 0.10
+				political_power_factor = 0.10
+			}
+		}
+
+		TUN_the_miat_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_neutrality_drift_bonus
+			
+			modifier = {
+				stability_factor = 0.15
+			}
+		}
+
+		TUN_the_eigth_sack_of_rome_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = FRA_army_of_aggression_focus
+			
+			modifier = {
+				army_morale_factor = 0.10
+				naval_morale_factor = 0.10
+				stability_factor = 0.15
+			}
+		}
+
+		TUN_naval_buildup_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_navy_bonus
+			
+			modifier = {
+				industrial_capacity_dockyard = 0.30
+			}
+		}
+
+		TUN_mercenary_army_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = eng_imperial_conscription
+			
+			modifier = {
+				conscription = 0.03
+				non_core_manpower = 0.02
+				consumer_goods_factor = 0.10
+			}
+		}
+
+		TUN_mercenary_army_idea2 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = eng_imperial_conscription
+			
+			modifier = {
+				conscription = 0.03
+				non_core_manpower = 0.02
+				consumer_goods_factor = 0.10
+				planning_speed = 0.15
+				special_forces_cap = 0.33
+			}
+		}
+
+		TUN_mercenary_army_idea3 = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = eng_imperial_conscription
+			
+			modifier = {
+				conscription = 0.03
+				non_core_manpower = 0.02
+				consumer_goods_factor = 0.10
+				planning_speed = 0.15
+				special_forces_cap = 0.33
+				naval_invasion_capacity = 24
+				naval_invasion_planning_bonus_speed = 0.25
+				naval_invasion_penalty = -0.33
+			}
+		}
+
+		TUN_legacy_of_adherbal_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_coastal_defense_ships2
+			
+			modifier = {
+				naval_coordination = 0.10
+				naval_has_potf_in_combat_attack = 0.15
+				naval_has_potf_in_combat_defense = 0.15
+			}
+		}
+
+		TUN_national_development_idea = {
+			
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+            picture = generic_build_infrastructure
+			
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				production_speed_supply_node_factor = 0.10
+				production_speed_rail_way_factor = 0.10
+				production_speed_naval_base_factor = 0.10
+				production_speed_fuel_silo_factor = 0.10
+				production_speed_air_base_factor = 0.10
+			}
+		}
+    }
+
+	tank_manufacturer = {
+
+		designer = yes
+	
+		TUN_renault = {
+		
+			picture = renault
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				armor = 0.15
+			}
+			
+
+			traits = { heavy_tank_manufacturer }
+		}
+	
+		TUN_AMX = {
+		
+			picture = generic_tank_manufacturer_2
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				armor = 0.15
+			}
+			
+
+			traits = { fast_tank_manufacturer }
+		}
+
+		TUN_hotchkiss = {
+		
+			picture = generic_tank_manufacturer_3
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				armor = 0.15
+			}
+			
+
+			traits = { infantry_tank_manufacturer }
+		}
+
+		TUN_APX = {
+			picture = FRA_atelier_puteaux
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				armor = 0.15
+			}
+			
+
+			traits = { medium_tank_manufacturer }
+		}
+
+		TUN_panhard = {
+			picture = FRA_panhard
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+				has_dlc = "La Resistance"
+			}
+						
+			research_bonus = {
+				armor = 0.15
+			}
+			
+			traits = { armored_car_manufacturer }
+		}
+	}
+	
+	materiel_manufacturer = {
+			
+		designer = yes
+		
+		TUN_somua = {
+			picture = souma
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+		
+			allowed = {
+				original_tag = TUN
+			}
+
+			equipment_bonus = {
+				motorized = {
+					build_cost_ic = -0.075
+				}
+			}
+			
+			traits = { TUN_motorized_manufacturer }
+		}
+		
+		TUN_mas = {
+			picture = mas
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+
+			equipment_bonus = {
+				infantry = {
+					build_cost_ic = -0.075
+				}
+			}
+			
+			traits = { TUN_infantry_manufacturer }
+		}
+	
+		TUN_schneider = {
+			picture = schneider
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+
+			equipment_bonus = {
+				artillery = {
+					build_cost_ic = -0.075
+				}
+			}		
+			
+			traits = { TUN_artillery_manufacturer }
+		}
+	}
+
+	naval_manufacturer = {
+
+		designer = yes
+		
+		TUN_fcm = {
+			picture = fcm
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			
+			traits = { mediterranean_naval_manufacturer }
+		}
+
+		TUN_aeb = {
+			picture = TUN_aeb	
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}	
+
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			
+			traits = { convoy_escort_naval_manufacturer }
+		}
+
+		TUN_acl = {
+			picture = FRA_acl	
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			
+			traits = { atlantic_fleet_naval_manufacturer }
+		}
+
+		TUN_acf = {
+			picture = FRA_acf	
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+
+			allowed = {
+				original_tag = TUN
+			}
+						
+			research_bonus = {
+				naval_equipment = 0.15
+			}
+			
+			traits = { raiding_fleet_naval_manufacturer }
+		}
+	}
+	
+	industrial_concern = {	
+		
+		TUN_famh = {
+			picture = famh
+
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+
+			available = {
+				has_completed_focus = TUN_invite_french_corporations
+			}
+						
+			allowed = {
+				original_tag = TUN
+			}
+						
+			modifier = {
+				production_speed_buildings_factor = 0.075
+			}
+			
+			traits = { TUN_industrial_concern }
+		}
+	}
+}
+

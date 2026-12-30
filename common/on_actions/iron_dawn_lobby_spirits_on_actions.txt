@@ -1,0 +1,168 @@
+# Iron Dawn: the lobby copies of the start spirits (common/ideas/iron_dawn_lobby_spirits.txt) go away when the game starts
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { has_idea = iron_dawn_lobby_usa_monroe_doctrine_idea }
+				remove_ideas = iron_dawn_lobby_usa_monroe_doctrine_idea
+			}
+			AFG = {
+				if = { limit = { has_idea = iron_dawn_lobby_afg_subsistence_economy_modifier } remove_ideas = iron_dawn_lobby_afg_subsistence_economy_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_afg_quami_modifier } remove_ideas = iron_dawn_lobby_afg_quami_modifier }
+			}
+			ARG = {
+				if = { limit = { has_idea = iron_dawn_lobby_arg_infamous_decade_idea } remove_ideas = iron_dawn_lobby_arg_infamous_decade_idea }
+				if = { limit = { has_idea = iron_dawn_lobby_arg_corruption_scandal_idea } remove_ideas = iron_dawn_lobby_arg_corruption_scandal_idea }
+			}
+			AST = {
+				if = { limit = { has_idea = iron_dawn_lobby_ast_great_depression_taog_spirit } remove_ideas = iron_dawn_lobby_ast_great_depression_taog_spirit }
+				if = { limit = { has_idea = iron_dawn_lobby_ast_citizen_army_spirit } remove_ideas = iron_dawn_lobby_ast_citizen_army_spirit }
+			}
+			AZR = {
+				if = { limit = { has_idea = iron_dawn_lobby_iron_dawn_azr_no_pact_with_germany } remove_ideas = iron_dawn_lobby_iron_dawn_azr_no_pact_with_germany }
+			}
+			BRA = {
+				if = { limit = { has_idea = iron_dawn_lobby_bra_brazilian_political_crisis } remove_ideas = iron_dawn_lobby_bra_brazilian_political_crisis }
+			}
+			CHI = {
+				if = { limit = { has_idea = iron_dawn_lobby_chi_administration } remove_ideas = iron_dawn_lobby_chi_administration }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_economy } remove_ideas = iron_dawn_lobby_chi_economy }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_armed_forces } remove_ideas = iron_dawn_lobby_chi_armed_forces }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_illicit_trade } remove_ideas = iron_dawn_lobby_chi_illicit_trade }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_aviation } remove_ideas = iron_dawn_lobby_chi_aviation }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_countryside } remove_ideas = iron_dawn_lobby_chi_countryside }
+				if = { limit = { has_idea = iron_dawn_lobby_chi_nine_powers } remove_ideas = iron_dawn_lobby_chi_nine_powers }
+			}
+			CHL = {
+				if = { limit = { has_idea = iron_dawn_lobby_chl_political_instability } remove_ideas = iron_dawn_lobby_chl_political_instability }
+			}
+			CZE = {
+				if = { limit = { has_idea = iron_dawn_lobby_cze_ceskoslovenska_armada } remove_ideas = iron_dawn_lobby_cze_ceskoslovenska_armada }
+			}
+			ECU = {
+				if = { limit = { has_idea = iron_dawn_lobby_ecu_economic_reignition } remove_ideas = iron_dawn_lobby_ecu_economic_reignition }
+			}
+			ENG = {
+				if = { limit = { has_idea = iron_dawn_lobby_eng_royal_air_force } remove_ideas = iron_dawn_lobby_eng_royal_air_force }
+				if = { limit = { has_idea = iron_dawn_lobby_eng_rn } remove_ideas = iron_dawn_lobby_eng_rn }
+				if = { limit = { has_idea = iron_dawn_lobby_eng_royal_army_modifier } remove_ideas = iron_dawn_lobby_eng_royal_army_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_eng_stagnant_industry_modifier } remove_ideas = iron_dawn_lobby_eng_stagnant_industry_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_eng_democratic } remove_ideas = iron_dawn_lobby_reborn_pm_idea_eng_democratic }
+			}
+			ETH = {
+				if = { limit = { has_idea = iron_dawn_lobby_eth_corrupt_bureaucracy } remove_ideas = iron_dawn_lobby_eth_corrupt_bureaucracy }
+				if = { limit = { has_idea = iron_dawn_lobby_eth_industrialization } remove_ideas = iron_dawn_lobby_eth_industrialization }
+				if = { limit = { has_idea = iron_dawn_lobby_eth_international_red_cross } remove_ideas = iron_dawn_lobby_eth_international_red_cross }
+				if = { limit = { has_idea = iron_dawn_lobby_eth_army_1 } remove_ideas = iron_dawn_lobby_eth_army_1 }
+				if = { limit = { has_idea = iron_dawn_lobby_eth_navy_1 } remove_ideas = iron_dawn_lobby_eth_navy_1 }
+				if = { limit = { has_idea = iron_dawn_lobby_eth_airforce_1 } remove_ideas = iron_dawn_lobby_eth_airforce_1 }
+			}
+			FRA = {
+				if = { limit = { has_idea = iron_dawn_lobby_fra_disjointed_government } remove_ideas = iron_dawn_lobby_fra_disjointed_government }
+				if = { limit = { has_idea = iron_dawn_lobby_fpm_inefficient_economy_fake } remove_ideas = iron_dawn_lobby_fpm_inefficient_economy_fake }
+				if = { limit = { has_idea = iron_dawn_lobby_fra_military } remove_ideas = iron_dawn_lobby_fra_military }
+				if = { limit = { has_idea = iron_dawn_lobby_fra_navy } remove_ideas = iron_dawn_lobby_fra_navy }
+				if = { limit = { has_idea = iron_dawn_lobby_fra_air } remove_ideas = iron_dawn_lobby_fra_air }
+			}
+			GER = {
+				if = { limit = { has_idea = iron_dawn_lobby_ger_mefo_bills_modifier } remove_ideas = iron_dawn_lobby_ger_mefo_bills_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_ger_army_modifier } remove_ideas = iron_dawn_lobby_ger_army_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_ger_navy_fascist_modifier } remove_ideas = iron_dawn_lobby_ger_navy_fascist_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_ger_airforce_modifier } remove_ideas = iron_dawn_lobby_ger_airforce_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_ger_nazi } remove_ideas = iron_dawn_lobby_reborn_pm_idea_ger_nazi }
+			}
+			ICE = {
+				if = { limit = { has_idea = iron_dawn_lobby_ice_the_icelandic_economy_modifier } remove_ideas = iron_dawn_lobby_ice_the_icelandic_economy_modifier }
+			}
+			INS = {
+				if = { limit = { has_idea = iron_dawn_lobby_ins_dutch_east_indies } remove_ideas = iron_dawn_lobby_ins_dutch_east_indies }
+				if = { limit = { has_idea = iron_dawn_lobby_ins_royal_netherlands_east_indies_army } remove_ideas = iron_dawn_lobby_ins_royal_netherlands_east_indies_army }
+				if = { limit = { has_idea = iron_dawn_lobby_ins_great_depression } remove_ideas = iron_dawn_lobby_ins_great_depression }
+			}
+			IRE = {
+				if = { limit = { has_idea = iron_dawn_lobby_ire_gorta_beag } remove_ideas = iron_dawn_lobby_ire_gorta_beag }
+			}
+			ITA = {
+				if = { limit = { has_idea = iron_dawn_lobby_ita_ricostruzione_industriale } remove_ideas = iron_dawn_lobby_ita_ricostruzione_industriale }
+				if = { limit = { has_idea = iron_dawn_lobby_ita_military_industry } remove_ideas = iron_dawn_lobby_ita_military_industry }
+				if = { limit = { has_idea = iron_dawn_lobby_ita_regio_esercito } remove_ideas = iron_dawn_lobby_ita_regio_esercito }
+				if = { limit = { has_idea = iron_dawn_lobby_ita_regia_aeronautica } remove_ideas = iron_dawn_lobby_ita_regia_aeronautica }
+				if = { limit = { has_idea = iron_dawn_lobby_ita_regia_marina } remove_ideas = iron_dawn_lobby_ita_regia_marina }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_ita_fascist } remove_ideas = iron_dawn_lobby_reborn_pm_idea_ita_fascist }
+			}
+			JAP = {
+				if = { limit = { has_idea = iron_dawn_lobby_jap_imperial_influence_dm } remove_ideas = iron_dawn_lobby_jap_imperial_influence_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_jap_state_shinotism_dm } remove_ideas = iron_dawn_lobby_jap_state_shinotism_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_jap_imperial_army_dm } remove_ideas = iron_dawn_lobby_jap_imperial_army_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_jap_imperial_navy_dm } remove_ideas = iron_dawn_lobby_jap_imperial_navy_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_jap_army_and_naval_air_services_dm } remove_ideas = iron_dawn_lobby_jap_army_and_naval_air_services_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_jap_early_industrialization_efforts_dm } remove_ideas = iron_dawn_lobby_jap_early_industrialization_efforts_dm }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_jap_okada } remove_ideas = iron_dawn_lobby_reborn_pm_idea_jap_okada }
+			}
+			LIB = {
+				if = { limit = { has_idea = iron_dawn_lobby_lib_history_of_segregation_dmod } remove_ideas = iron_dawn_lobby_lib_history_of_segregation_dmod }
+			}
+			LUX = {
+				if = { limit = { has_idea = iron_dawn_lobby_bel_customs_union } remove_ideas = iron_dawn_lobby_bel_customs_union }
+			}
+			MAN = {
+				if = { limit = { has_idea = iron_dawn_lobby_man_army_modifier } remove_ideas = iron_dawn_lobby_man_army_modifier }
+			}
+			PER = {
+				if = { limit = { has_idea = iron_dawn_lobby_per_inefficient_army_dmod } remove_ideas = iron_dawn_lobby_per_inefficient_army_dmod }
+				if = { limit = { has_idea = iron_dawn_lobby_per_power_of_clergy_dmod } remove_ideas = iron_dawn_lobby_per_power_of_clergy_dmod }
+			}
+			PHI = {
+				if = { limit = { has_idea = iron_dawn_lobby_phi_island_nation } remove_ideas = iron_dawn_lobby_phi_island_nation }
+				if = { limit = { has_idea = iron_dawn_lobby_phi_the_great_depression } remove_ideas = iron_dawn_lobby_phi_the_great_depression }
+				if = { limit = { has_idea = iron_dawn_lobby_phi_philippine_army } remove_ideas = iron_dawn_lobby_phi_philippine_army }
+				if = { limit = { has_idea = iron_dawn_lobby_phi_american_interference } remove_ideas = iron_dawn_lobby_phi_american_interference }
+			}
+			POR = {
+				if = { limit = { has_idea = iron_dawn_lobby_por_bp_ghosts_of_the_first_republic } remove_ideas = iron_dawn_lobby_por_bp_ghosts_of_the_first_republic }
+			}
+			PRC = {
+				if = { limit = { has_idea = iron_dawn_lobby_prc_central_committee } remove_ideas = iron_dawn_lobby_prc_central_committee }
+				if = { limit = { has_idea = iron_dawn_lobby_prc_the_chinese_red_army } remove_ideas = iron_dawn_lobby_prc_the_chinese_red_army }
+				if = { limit = { has_idea = iron_dawn_lobby_prc_agrarian_society } remove_ideas = iron_dawn_lobby_prc_agrarian_society }
+			}
+			RAJ = {
+				if = { limit = { has_idea = iron_dawn_lobby_raj_agrarian_society } remove_ideas = iron_dawn_lobby_raj_agrarian_society }
+			}
+			ROM = {
+				if = { limit = { has_idea = iron_dawn_lobby_rom_political_void_idea } remove_ideas = iron_dawn_lobby_rom_political_void_idea }
+				if = { limit = { has_idea = iron_dawn_lobby_rom_trained_generals_idea } remove_ideas = iron_dawn_lobby_rom_trained_generals_idea }
+				if = { limit = { has_idea = iron_dawn_lobby_rom_economic_dynamic_idea } remove_ideas = iron_dawn_lobby_rom_economic_dynamic_idea }
+			}
+			SOV = {
+				if = { limit = { has_idea = iron_dawn_lobby_sov_second_five_year_plan } remove_ideas = iron_dawn_lobby_sov_second_five_year_plan }
+				if = { limit = { has_idea = iron_dawn_lobby_sov_soviet_airforce } remove_ideas = iron_dawn_lobby_sov_soviet_airforce }
+				if = { limit = { has_idea = iron_dawn_lobby_sov_the_red_army } remove_ideas = iron_dawn_lobby_sov_the_red_army }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_sov_communist } remove_ideas = iron_dawn_lobby_reborn_pm_idea_sov_communist }
+			}
+			SWE = {
+				if = { limit = { has_idea = iron_dawn_lobby_swe_folkhemmet } remove_ideas = iron_dawn_lobby_swe_folkhemmet }
+			}
+			TUR = {
+				if = { limit = { has_idea = iron_dawn_lobby_neutrality_influence_idea } remove_ideas = iron_dawn_lobby_neutrality_influence_idea }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_tur_kemalist } remove_ideas = iron_dawn_lobby_reborn_pm_idea_tur_kemalist }
+			}
+			URG = {
+				if = { limit = { has_idea = iron_dawn_lobby_urg_the_terra_dictatorship } remove_ideas = iron_dawn_lobby_urg_the_terra_dictatorship }
+			}
+			USA = {
+				if = { limit = { has_idea = iron_dawn_lobby_usa_army_modifier } remove_ideas = iron_dawn_lobby_usa_army_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_usa_army_aircorps_modifier } remove_ideas = iron_dawn_lobby_usa_army_aircorps_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_usa_navy_modifier } remove_ideas = iron_dawn_lobby_usa_navy_modifier }
+				if = { limit = { has_idea = iron_dawn_lobby_reborn_pm_idea_usa_democratic } remove_ideas = iron_dawn_lobby_reborn_pm_idea_usa_democratic }
+			}
+			XSM = {
+				if = { limit = { has_idea = iron_dawn_lobby_chi_ma_clique_collective } remove_ideas = iron_dawn_lobby_chi_ma_clique_collective }
+			}
+			YEM = {
+				if = { limit = { has_idea = iron_dawn_lobby_yem_underdeveloped_industry } remove_ideas = iron_dawn_lobby_yem_underdeveloped_industry }
+				if = { limit = { has_idea = iron_dawn_lobby_yem_armed_forces_dmod } remove_ideas = iron_dawn_lobby_yem_armed_forces_dmod }
+			}
+		}
+	}
+}

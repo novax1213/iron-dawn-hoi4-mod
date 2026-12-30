@@ -1,0 +1,44 @@
+# Iron Dawn: AI Guangdong and Guangxi go straight down the Liangguang branch and unite.
+reborn_liangguang_beeline_plan = {
+	name = "Liangguang beeline"
+	desc = "AI Guangdong and Guangxi rush the Liangguang focuses"
+
+	allowed = {
+		OR = {
+			original_tag = GDC
+			original_tag = GXC
+		}
+		has_dlc = "No Compromise, No Surrender"
+	}
+	enable = {
+		NOT = { has_completed_focus = GXC_declare_opposition }
+	}
+	abort = {
+		has_completed_focus = GXC_declare_opposition
+	}
+
+	ai_national_focuses = {
+		GXC_the_japanese_visit
+		GXC_question_chiangs_authority
+		GXC_rumors_of_deposition
+		GXC_the_scorched_earth_speech
+		GXC_denounce_chiang
+		GXC_formation_of_the_nraja
+		GXC_declare_opposition
+	}
+
+	focus_factors = {
+		CHI_sea_join_the_republican_government = 0
+		CHI_sea_power_struggle = 0
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	weight = {
+		factor = 100.0
+	}
+}

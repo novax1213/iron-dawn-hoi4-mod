@@ -1,0 +1,176 @@
+iron_dawn_jap_rng_cat = {
+	# replaces the focus JAP_reorganized_national_government
+	iron_dawn_jap_form_rng = {
+		icon = GFX_decision_generic_form_nation
+		allowed = { original_tag = JAP }
+		highlight_states = {
+			highlight_state_targets = { state = 613 }
+		}
+		visible = {
+			OR = {
+				has_war_with = CHI
+				has_country_flag = iron_dawn_jap_shanghai_held
+			}
+			NOT = { country_exists = RNG }
+			NOT = { MAN = { has_completed_focus = MAN_tsr_national_cooperation_government } }
+		}
+		available = {
+			is_subject = no
+			OR = {
+				has_government = neutrality
+				has_government = fascism
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_jap_shanghai_take_tt
+				613 = { state_is_fully_controlled_by_ROOT_or_subject = yes }
+			}
+			if = {
+				limit = { has_country_flag = iron_dawn_jap_shanghai_held }
+				custom_trigger_tooltip = {
+					tooltip = iron_dawn_jap_shanghai_30_tt
+					NOT = { has_country_flag = iron_dawn_jap_shanghai_wait }
+				}
+			}
+			else = {
+				custom_trigger_tooltip = {
+					tooltip = iron_dawn_jap_shanghai_30b_tt
+					always = no
+				}
+			}
+		}
+		fire_only_once = yes
+		ai_will_do = { base = 100 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_jap_form_rng|"
+			hidden_effect = { set_country_flag = iron_dawn_jap_rng_formed }
+	
+				# Establishes the Reorganized National Government
+				613 = {
+					add_core_of = RNG
+					transfer_state_to = RNG
+				}
+				hidden_effect = {
+					CHI = {
+						every_core_state = {
+							set_state_flag = is_state_rng_wants_flag 
+						}
+					}
+				}
+	
+				custom_effect_tooltip =  generic_skip_one_line_tt
+	
+				set_autonomy = {
+					target = RNG
+					autonomous_state = autonomy_wtt_imperial_protectorate
+					end_wars = no
+					end_civil_wars = no
+				}
+				RNG = {
+					country_event = {
+						id = SEA_japan_foreign_policy.49
+						hours = 2
+					}
+					hidden_effect = {
+						inherit_technology = CHI 
+					}
+				}
+				IF = {
+					limit = {
+						OR = {
+							NOT = {
+								has_dlc = "No Compromise, No Surrender"
+							}
+							CHI = {
+								NOT = {
+									has_completed_focus = CHI_prepare_for_a_change_in_leadership
+								}
+							}
+						}
+						CHI = {
+							exists = yes
+							has_war_with = ROOT
+						}
+					}
+					CHI = {
+						country_event = {
+							id = SEA_japan_foreign_policy.61
+							hours = 1
+							random_hours = 2
+						}	
+					}
+				}
+	
+				add_ai_strategy = {
+				    type = befriend
+				    id = RNG
+				    value = 100
+				}
+				add_ai_strategy = {
+				    type = protect
+				    id = RNG
+				    value = 50
+				}
+	
+				custom_effect_tooltip =  generic_skip_one_line_tt
+	
+				custom_effect_tooltip = iron_dawn_rng_cores_tt
+				hidden_effect = { iron_dawn_rng_all_china_cores = yes }
+				custom_effect_tooltip = JAP_reorganized_national_government_tt
+	
+				IF = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					custom_effect_tooltip =  generic_skip_one_line_tt
+					JAP_create_yoshio_kodama_operative = yes
+				}
+	
+				IF = {
+					limit = {
+						USA = {
+							has_war = no
+						}
+					}
+					custom_effect_tooltip = generic_skip_one_line_tt
+					USA = { add_war_support = 0.05 } 
+					#custom_effect_tooltip = generic_skip_one_line_tt
+				}
+	
+				# CHI = {
+				# 	every_core_state = {
+				# 		limit = {
+				# 			is_owned_and_controlled_by = ROOT
+				# 			NOT = {
+				# 				state = 745 # Kwantung Leased Territory
+				# 				state = 609 # Easty Hebei
+				# 				state = 611 # South Chahar
+				# 				state = 612 # Chahar
+				# 				region = 155 # West Manchuria
+				# 				region = 242 # North Manchuria
+				# 				region = 243 # East Manchuria
+				# 				state = 728 # Gouangzhouwan
+				# 				state = 729 # Macau
+				# 				state = 326 # Hong Kong
+				# 				state = 743 # Qingdao
+				# 				state = 524 # Taiwan
+				# 				state = 1039 # Hebei-Chahar
+				# 				state = 591 # Hainan
+				# 			}
+				# 		}
+				# 		add_core_of = RNG
+				# 		transfer_state_to = RNG
+				# 	}
+				# }
+	
+				hidden_effect = {
+					RNG = {
+						add_equipment_to_stockpile = { 
+							type = convoy_1
+							amount = 50
+							producer = JAP
+						}	
+					}
+				}
+		}
+	}
+}

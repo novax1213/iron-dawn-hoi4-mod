@@ -1,0 +1,28 @@
+IRON_DAWN_ENG_africa_war_fronts = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_war = yes
+		any_owned_state = { is_on_continent = africa }
+		surrender_progress < 0.3
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = area_priority
+		id = north_africa
+		value = 40
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = north_africa
+		value = 20
+	}
+
+	ai_strategy = {
+		type = front_control
+		area = africa
+		priority = 10
+		ordertype = front
+		manual_attack = no
+	}
+}

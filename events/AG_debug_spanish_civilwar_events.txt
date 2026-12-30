@@ -1,0 +1,32 @@
+add_namespace = IRON_DAWN_debug_spanish_civilwar
+
+country_event = {
+	id = IRON_DAWN_debug_spanish_civilwar.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		country_event = { id = lar_spain.1 }
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_debug_spanish_civilwar.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { country_exists = SPD }
+			annex_country = { target = SPD transfer_troops = yes }
+		}
+		if = {
+			limit = { country_exists = SPB }
+			annex_country = { target = SPB transfer_troops = yes }
+		}
+		if = {
+			limit = { country_exists = SPC }
+			annex_country = { target = SPC transfer_troops = yes }
+		}
+	}
+}

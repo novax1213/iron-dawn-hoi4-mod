@@ -1,0 +1,14 @@
+ITA_adriatic_territory_secured = {
+	OR = {
+		is_owned_and_controlled_by = ROOT
+		AND = {
+			owner = { is_subject_of = ROOT }
+			controller = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+	}
+}

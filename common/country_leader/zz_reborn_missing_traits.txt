@@ -1,0 +1,144 @@
+# Iron Dawn: traits our characters use that the old 00_traits.txt copy lacks (taken from the current game)
+leader_traits = {
+
+	ROM_agrarian_revolutionary = {
+		random = no
+		sprite = 13
+
+		stability_factor = -0.05
+		communism_drift = 0.05
+		global_building_slots_factor = 0.1
+		consumer_goods_factor = -0.10
+	}
+
+	ROM_arms_industrialist = {
+		sprite = 10
+		random = no
+
+		production_speed_arms_factory_factor = 0.1
+		military_industrial_organization_funds_gain = 0.1
+		military_industrial_organization_research_bonus = 0.1
+	}
+
+	ROM_arms_industrialist_non_aat = {
+		sprite = 10
+		random = no
+
+		production_speed_arms_factory_factor = 0.1
+		tank_manufacturer_cost_factor = -0.2
+		materiel_manufacturer_cost_factor = -0.2
+		aircraft_manufacturer_cost_factor = -0.2
+		naval_manufacturer_cost_factor = -0.2
+	}
+
+	ROM_aviation_technocrat = {
+		random = no
+		sprite = 10
+		production_speed_air_base_factor = 0.15
+		production_speed_dockyard_factor = 0.10
+		industrial_capacity_factory = 0.05
+	}
+
+	ROM_corporatist_economist = {
+		random = no
+		sprite = 13
+		consumer_goods_factor = -0.05
+		global_building_slots_factor = 0.2
+		fascism_drift = 0.02
+	}
+
+	ROM_cultural_sociologist = {
+		random = no
+		sprite = 13
+		stability_factor = 0.15
+		compliance_gain = 0.02
+		political_power_factor = 0.05
+	}
+
+	ROM_cynical_pragmatist = {
+		random = no
+		sprite = 13
+		political_power_factor = 0.20
+		stability_factor = -0.10
+		drift_defence_factor = -0.10
+	}
+
+	ROM_financial_wizard = {
+		random = no
+		sprite = 10
+		consumer_goods_factor = -0.10
+		production_factory_max_efficiency_factor = 0.05
+		production_speed_industrial_complex_factor = 0.05
+	}
+
+	ROM_incompetent_prime_minister = {
+		random = no
+		sprite = 13
+
+		democratic_drift = -0.05
+		fascism_drift = 0.02
+		stability_factor = -0.1
+		political_power_factor = 0.1
+	}
+
+	ROM_industrial_magnate = {
+		sprite = 10
+		random = yes
+		production_speed_industrial_complex_factor = 0.15
+		production_speed_infrastructure_factor = 0.15
+		production_speed_rail_way_factor = 0.15
+		political_power_factor = -0.15
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 1.8
+				date < 1939.1.1
+			}
+		}
+	}
+
+	ROM_national_doctor = {
+		random = no
+		sprite = 13
+		party_popularity_stability_factor = 0.05
+		experience_loss_factor = -0.10
+		army_org_regain = 0.05
+		conscription_factor = 0.05
+	}
+
+	ROM_orthodox_propagandist = {
+		random = no
+		sprite = 13
+		war_support_factor = 0.10
+		fascism_drift = 0.05
+		army_morale_factor = 0.05
+	}
+
+	ROM_petrochemical_genius = {
+		sprite = 10
+		random = no
+
+		fuel_gain_factor = 0.15
+		fuel_gain_factor_from_states = 0.1
+		local_resources_factor = 0.1
+	}
+
+	ROM_prince_of_terror = {
+		random = no
+		sprite = 13
+		resistance_damage_to_garrison = -0.25
+		foreign_subversive_activites = -0.3
+		stability_factor = 0.05
+		custom_modifier_tooltip = generic_skip_one_line_tt
+		custom_modifier_tooltip = ROM_anti_iron_guard_proponent
+	}
+
+	ROM_the_marshal = {
+		random = no
+		sprite = 13
+		stability_factor = -0.03
+		conscription = 0.015
+		army_morale_factor = 0.05
+	}
+}

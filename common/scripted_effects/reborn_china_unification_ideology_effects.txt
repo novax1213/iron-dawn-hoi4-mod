@@ -1,0 +1,41 @@
+# Iron Dawn: China Unification ideology step (scope: warlord, ROOT: China)
+reborn_cu_add_root_popularity = {
+	if = {
+		limit = { ROOT = { has_government = democratic } }
+		add_popularity = { ideology = democratic popularity = 0.2 }
+	}
+	if = {
+		limit = { ROOT = { has_government = fascism } }
+		add_popularity = { ideology = fascism popularity = 0.2 }
+	}
+	if = {
+		limit = { ROOT = { has_government = communism } }
+		add_popularity = { ideology = communism popularity = 0.2 }
+	}
+	if = {
+		limit = { ROOT = { has_government = neutrality } }
+		add_popularity = { ideology = neutrality popularity = 0.2 }
+	}
+}
+reborn_cu_convert_to_root = {
+	if = {
+		limit = { ROOT = { has_government = democratic } }
+		add_popularity = { ideology = democratic popularity = 0.2 }
+		set_politics = { ruling_party = democratic elections_allowed = no }
+	}
+	if = {
+		limit = { ROOT = { has_government = fascism } }
+		add_popularity = { ideology = fascism popularity = 0.2 }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+	}
+	if = {
+		limit = { ROOT = { has_government = communism } }
+		add_popularity = { ideology = communism popularity = 0.2 }
+		set_politics = { ruling_party = communism elections_allowed = no }
+	}
+	if = {
+		limit = { ROOT = { has_government = neutrality } }
+		add_popularity = { ideology = neutrality popularity = 0.2 }
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+}

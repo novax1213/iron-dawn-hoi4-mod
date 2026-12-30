@@ -1,0 +1,57 @@
+iron_dawn_sov_pct_refresh = {
+	set_variable = { iron_dawn_sov_pct_A = 0 }
+	if = { limit = { 218 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 2 } }
+	if = { limit = { 260 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	if = { limit = { 227 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	if = { limit = { 221 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	if = { limit = { 234 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	if = { limit = { 238 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	if = { limit = { 239 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_A = 1 } }
+	multiply_variable = { iron_dawn_sov_pct_A = 95 }
+	divide_variable = { iron_dawn_sov_pct_A = 8 }
+	if = { limit = { 217 = { iron_dawn_sov_axis_state = yes } } set_variable = { iron_dawn_sov_pct_A = 100 } }
+	set_variable = { iron_dawn_sov_pct_B = 0 }
+	if = { limit = { 242 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 2 } }
+	if = { limit = { 224 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 222 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 220 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 223 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 205 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 247 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 246 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	if = { limit = { 206 = { iron_dawn_sov_axis_state = yes } } add_to_variable = { iron_dawn_sov_pct_B = 1 } }
+	multiply_variable = { iron_dawn_sov_pct_B = 95 }
+	divide_variable = { iron_dawn_sov_pct_B = 10 }
+	if = { limit = { 219 = { iron_dawn_sov_axis_state = yes } } set_variable = { iron_dawn_sov_pct_B = 100 } }
+	set_variable = { iron_dawn_sov_hold_ok = 0 }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 1 } NOT = { has_country_flag = iron_dawn_frac_TMS } NOT = { has_country_flag = iron_dawn_hold_TMS } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 2 } NOT = { has_country_flag = iron_dawn_frac_UZB } NOT = { has_country_flag = iron_dawn_hold_UZB } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 3 } NOT = { has_country_flag = iron_dawn_frac_TAJ } NOT = { has_country_flag = iron_dawn_hold_TAJ } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 4 } NOT = { has_country_flag = iron_dawn_frac_KYR } NOT = { has_country_flag = iron_dawn_hold_KYR } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 5 } NOT = { has_country_flag = iron_dawn_frac_KAZ } NOT = { has_country_flag = iron_dawn_hold_KAZ } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 6 } NOT = { has_country_flag = iron_dawn_frac_YAK } NOT = { has_country_flag = iron_dawn_hold_YAK } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 7 } NOT = { has_country_flag = iron_dawn_frac_EVE } NOT = { has_country_flag = iron_dawn_hold_EVE } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 8 } NOT = { has_country_flag = iron_dawn_frac_FER } NOT = { has_country_flag = iron_dawn_hold_FER } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 9 } NOT = { has_country_flag = iron_dawn_frac_ALT } NOT = { has_country_flag = iron_dawn_hold_ALT } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 10 } NOT = { has_country_flag = iron_dawn_frac_BYA } NOT = { has_country_flag = iron_dawn_hold_BYA } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 11 } NOT = { has_country_flag = iron_dawn_frac_KHA } NOT = { has_country_flag = iron_dawn_hold_KHA } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 12 } NOT = { has_country_flag = iron_dawn_frac_TAY } NOT = { has_country_flag = iron_dawn_hold_TAY } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 13 } NOT = { has_country_flag = iron_dawn_frac_YAM } NOT = { has_country_flag = iron_dawn_hold_YAM } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 14 } NOT = { has_country_flag = iron_dawn_frac_OVO } NOT = { has_country_flag = iron_dawn_hold_OVO } } set_variable = { iron_dawn_sov_hold_ok = 1 } }
+	set_variable = { iron_dawn_sov_sel_unrest = 0 }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 1 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_TMS } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 2 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_UZB } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 3 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_TAJ } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 4 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_KYR } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 5 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_KAZ } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 6 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_YAK } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 7 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_EVE } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 8 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_FER } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 9 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_ALT } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 10 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_BYA } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 11 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_KHA } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 12 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_TAY } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 13 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_YAM } }
+	if = { limit = { check_variable = { iron_dawn_sov_sel = 14 } } set_variable = { iron_dawn_sov_sel_unrest = iron_dawn_unrest_OVO } }
+	add_to_variable = { iron_dawn_sov_map_dirty = 1 }
+}

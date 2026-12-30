@@ -1,0 +1,1904 @@
+guiTypes = {
+	# Iron Dawn: third research tab, lives in the technology tab (parent_window_token = technology_tab)
+	containerWindowType = {	# Iron Dawn: Resource Research tab, inside the game's Research Slots view (y = -36 = the tab row)
+		name = "reborn_resres_tab_window"
+		position = { x = 0 y = 0 }
+		size = { width = 550 height = 100% }
+		clipping = no
+		buttonType = {
+			name = "reborn_resres_tab_button"
+			position = { x = 188 y = -36 }
+			quadTextureSprite = "GFX_reborn_research_tab"
+			buttonText = "REBORN_RESRES_TAB"
+			buttonFont = "hoi_16mbs"
+			frame = 2
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_resres_tab_button_active"
+			position = { x = 188 y = -36 }
+			quadTextureSprite = "GFX_reborn_research_tab"
+			buttonText = "REBORN_RESRES_TAB"
+			buttonFont = "hoi_16mbs"
+			frame = 1
+			clicksound = click_default
+		}
+	}
+
+
+	containerWindowType = {	# Iron Dawn: own window, right of the Research window
+			name = "reborn_resres_panel_s_window"
+			position = { x = 552 y = 78 }
+			size = { width = 550 height = 640 }
+			clipping = no
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window2_1b_border"
+			}
+			buttonType = {
+				name = "reborn_resres_close_x"
+				position = { x = -44 y = 10 }
+				quadTextureSprite = "GFX_closebutton"
+				Orientation = "UPPER_RIGHT"
+				pdx_tooltip = "CLOSE"
+				clicksound = click_close
+			}
+
+
+		instantTextBoxType = {
+			name = "reborn_resres_title"
+			position = { x = 20 y = 14 }
+			font = "hoi_24header"
+			text = "REBORN_RESRES_TITLE"
+			maxWidth = 500
+			maxHeight = 30
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_resres_info"
+			position = { x = 20 y = 52 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_INFO"
+			maxWidth = 510
+			maxHeight = 40
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_resres_full_text"
+			position = { x = 20 y = 92 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_FULL"
+			maxWidth = 510
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_resres_free_text"
+			position = { x = 20 y = 92 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_FREE"
+			maxWidth = 510
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_mixed_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 120 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_mixed_running"
+			position = { x = 392 y = 147 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_mixed_done_icon"
+			spriteType = "GFX_synth_resources_mixed_7_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_mixed_done"
+			position = { x = 104 y = 134 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_MIXED"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_icon"
+			spriteType = "GFX_synth_resources_mixed_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_2_icon"
+			spriteType = "GFX_synth_resources_mixed_2_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_2_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_2"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_2_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_2"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_2_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_2_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_3_icon"
+			spriteType = "GFX_synth_resources_mixed_3_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_3_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_3"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_3_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_3"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_3_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_3_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_4_icon"
+			spriteType = "GFX_synth_resources_mixed_4_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_4_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_4_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_4_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_5_icon"
+			spriteType = "GFX_synth_resources_mixed_5_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_5_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_5"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_5_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_5"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_5_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_5_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_6_icon"
+			spriteType = "GFX_synth_resources_mixed_6_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_6_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_6"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_6_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_6"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_6_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_6_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_mixed_7_icon"
+			spriteType = "GFX_synth_resources_mixed_7_medium"
+			position = { x = 26 y = 132 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_7_name"
+			position = { x = 104 y = 132 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_mixed_7"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_mixed_7_sub"
+			position = { x = 104 y = 160 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_mixed_7"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_mixed_7_btn"
+			position = { x = 395 y = 141 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_mixed_7_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_sa_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 204 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_sa_running"
+			position = { x = 392 y = 231 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_sa_done_icon"
+			spriteType = "GFX_synth_resources_sa_6_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_sa_done"
+			position = { x = 104 y = 218 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_SA"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_1_icon"
+			spriteType = "GFX_synth_resources_sa_1_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_1_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_1"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_1_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_1"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_1_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_1_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_2_icon"
+			spriteType = "GFX_synth_resources_sa_2_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_2_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_2"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_2_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_2"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_2_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_2_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_3_icon"
+			spriteType = "GFX_synth_resources_sa_3_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_3_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_3"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_3_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_3"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_3_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_3_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_4_icon"
+			spriteType = "GFX_synth_resources_sa_4_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_4_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_4_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_4_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_5_icon"
+			spriteType = "GFX_synth_resources_sa_5_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_5_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_5"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_5_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_5"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_5_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_5_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_sa_6_icon"
+			spriteType = "GFX_synth_resources_sa_6_medium"
+			position = { x = 26 y = 216 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_6_name"
+			position = { x = 104 y = 216 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_sa_6"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_sa_6_sub"
+			position = { x = 104 y = 244 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_sa_6"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_sa_6_btn"
+			position = { x = 395 y = 225 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_sa_6_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_tc_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 288 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_tc_running"
+			position = { x = 392 y = 315 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_tc_done_icon"
+			spriteType = "GFX_synth_resources_tc_6_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_tc_done"
+			position = { x = 104 y = 302 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_TC"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_1_icon"
+			spriteType = "GFX_synth_resources_tc_1_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_1_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_1"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_1_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_1"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_1_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_1_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_2_icon"
+			spriteType = "GFX_synth_resources_tc_2_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_2_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_2"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_2_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_2"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_2_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_2_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_3_icon"
+			spriteType = "GFX_synth_resources_tc_3_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_3_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_3"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_3_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_3"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_3_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_3_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_4_icon"
+			spriteType = "GFX_synth_resources_tc_4_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_4_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_4_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_4_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_5_icon"
+			spriteType = "GFX_synth_resources_tc_5_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_5_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_5"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_5_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_5"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_5_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_5_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_synth_resources_tc_6_icon"
+			spriteType = "GFX_synth_resources_tc_6_medium"
+			position = { x = 26 y = 300 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_6_name"
+			position = { x = 104 y = 300 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_resources_tc_6"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_resources_tc_6_sub"
+			position = { x = 104 y = 328 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_resources_tc_6"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_resources_tc_6_btn"
+			position = { x = 395 y = 309 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_resources_tc_6_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 372 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_running"
+			position = { x = 392 y = 399 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_fuel_done_icon"
+			spriteType = "GFX_fuel_refining5_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_done"
+			position = { x = 104 y = 386 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_FUEL"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_fuel_silos_icon"
+			spriteType = "GFX_fuel_silos_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_silos_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_silos"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_silos_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_silos"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_silos_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_silos_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining_icon"
+			spriteType = "GFX_fuel_refining_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining2_icon"
+			spriteType = "GFX_fuel_refining2_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining2_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining2"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining2_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining2"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining2_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining2_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining3_icon"
+			spriteType = "GFX_fuel_refining3_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining3_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining3"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining3_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining3"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining3_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining3_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining4_icon"
+			spriteType = "GFX_fuel_refining4_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining4_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining4_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining4_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining5_icon"
+			spriteType = "GFX_fuel_refining5_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining5_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining5"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining5_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining5"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining5_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining5_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_fuel_refining6_icon"
+			spriteType = "GFX_fuel_refining5_medium"
+			position = { x = 26 y = 384 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining6_name"
+			position = { x = 104 y = 384 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_fuel_refining6"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_fuel_refining6_sub"
+			position = { x = 104 y = 412 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_fuel_refining6"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_fuel_refining6_btn"
+			position = { x = 395 y = 393 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_fuel_refining6_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_oil_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 456 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_running"
+			position = { x = 392 y = 483 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_oil_done_icon"
+			spriteType = "GFX_modern_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_done"
+			position = { x = 104 y = 470 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_OIL"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_synth_oil_experiments_icon"
+			spriteType = "GFX_synth_oil_experiments_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_oil_experiments_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_synth_oil_experiments"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_synth_oil_experiments_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_synth_oil_experiments"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_synth_oil_experiments_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_synth_oil_experiments_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_oil_processing_icon"
+			spriteType = "GFX_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_processing_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_oil_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_processing_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_oil_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_oil_processing_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_oil_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_improved_oil_processing_icon"
+			spriteType = "GFX_improved_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_improved_oil_processing_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_improved_oil_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_improved_oil_processing_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_improved_oil_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_improved_oil_processing_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_improved_oil_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_advanced_oil_processing_icon"
+			spriteType = "GFX_advanced_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_advanced_oil_processing_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_advanced_oil_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_advanced_oil_processing_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_advanced_oil_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_advanced_oil_processing_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_advanced_oil_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_modern_oil_processing_icon"
+			spriteType = "GFX_modern_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_modern_oil_processing_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_modern_oil_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_modern_oil_processing_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_modern_oil_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_modern_oil_processing_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_modern_oil_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_oil_processing4_icon"
+			spriteType = "GFX_modern_oil_processing_medium"
+			position = { x = 26 y = 468 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_processing4_name"
+			position = { x = 104 y = 468 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_oil_processing4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_oil_processing4_sub"
+			position = { x = 104 y = 496 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_oil_processing4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_oil_processing4_btn"
+			position = { x = 395 y = 477 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_oil_processing4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_rubber_card"
+			spriteType = "GFX_reborn_resres_card"
+			position = { x = 12 y = 540 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_running"
+			position = { x = 392 y = 567 }
+			font = "hoi_16mbs"
+			text = "REBORN_RESRES_RUNNING"
+			maxWidth = 130
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_rubber_done_icon"
+			spriteType = "GFX_modern_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_done"
+			position = { x = 104 y = 554 }
+			font = "hoi_18mbs"
+			text = "REBORN_RESRES_DONE_RUBBER"
+			maxWidth = 280
+			maxHeight = 48
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "rr_rubber_processing_icon"
+			spriteType = "GFX_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_processing_name"
+			position = { x = 104 y = 552 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_rubber_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_processing_sub"
+			position = { x = 104 y = 580 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_rubber_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_rubber_processing_btn"
+			position = { x = 395 y = 561 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_rubber_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_improved_rubber_processing_icon"
+			spriteType = "GFX_improved_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_improved_rubber_processing_name"
+			position = { x = 104 y = 552 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_improved_rubber_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_improved_rubber_processing_sub"
+			position = { x = 104 y = 580 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_improved_rubber_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_improved_rubber_processing_btn"
+			position = { x = 395 y = 561 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_improved_rubber_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_advanced_rubber_processing_icon"
+			spriteType = "GFX_advanced_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_advanced_rubber_processing_name"
+			position = { x = 104 y = 552 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_advanced_rubber_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_advanced_rubber_processing_sub"
+			position = { x = 104 y = 580 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_advanced_rubber_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_advanced_rubber_processing_btn"
+			position = { x = 395 y = 561 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_advanced_rubber_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_modern_rubber_processing_icon"
+			spriteType = "GFX_modern_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_modern_rubber_processing_name"
+			position = { x = 104 y = 552 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_modern_rubber_processing"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_modern_rubber_processing_sub"
+			position = { x = 104 y = 580 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_modern_rubber_processing"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_modern_rubber_processing_btn"
+			position = { x = 395 y = 561 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_modern_rubber_processing_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		iconType = {
+			name = "rr_rubber_plant4_icon"
+			spriteType = "GFX_modern_rubber_processing_medium"
+			position = { x = 26 y = 552 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_plant4_name"
+			position = { x = 104 y = 552 }
+			font = "hoi_18mbs"
+			text = "reborn_resres_name_rubber_plant4"
+			maxWidth = 285
+			maxHeight = 24
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "rr_rubber_plant4_sub"
+			position = { x = 104 y = 580 }
+			font = "hoi_16mbs"
+			text = "reborn_resres_sub_rubber_plant4"
+			maxWidth = 285
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "rr_rubber_plant4_btn"
+			position = { x = 395 y = 561 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "REBORN_RESRES_START"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "reborn_resres_rubber_plant4_btn_tt"
+			oversound = ui_menu_over
+			clicksound = click_default
+		}
+
+		}
+
+	containerWindowType = {	# Iron Dawn: Resource Research tab, inside the game's Experimental Facilities view (y = -36 = the tab row)
+		name = "reborn_resres_tab_f_window"
+		position = { x = 0 y = 0 }
+		size = { width = 550 height = 100% }
+		clipping = no
+		buttonType = {
+			name = "reborn_resres_tab_button"
+			position = { x = 188 y = -36 }
+			quadTextureSprite = "GFX_reborn_research_tab"
+			buttonText = "REBORN_RESRES_TAB"
+			buttonFont = "hoi_16mbs"
+			frame = 2
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_resres_tab_button_active"
+			position = { x = 188 y = -36 }
+			quadTextureSprite = "GFX_reborn_research_tab"
+			buttonText = "REBORN_RESRES_TAB"
+			buttonFont = "hoi_16mbs"
+			frame = 1
+			clicksound = click_default
+		}
+	}
+}

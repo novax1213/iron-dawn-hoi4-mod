@@ -1,0 +1,46 @@
+IRON_DAWN_FSA_unify_category = {
+
+	IRON_DAWN_FSA_unify_arab_lands_decision = {
+		icon = GFX_decision_category_generic_propaganda
+
+		allowed = { original_tag = FSA }
+
+		visible = { always = yes }
+
+		fire_only_once = yes
+
+		cost = 150
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_FSA_unify_arab_lands_decision|"
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = SAU
+						is_core_of = YEM
+						is_core_of = BHR
+						is_core_of = FSA
+						is_core_of = OMA
+						is_core_of = IMO
+						is_core_of = UAE
+						is_core_of = QAT
+						is_core_of = IRQ
+						is_core_of = SYR
+						is_core_of = KUW
+						is_core_of = JOR
+						is_core_of = LEB
+						is_core_of = PAL
+						is_core_of = EGY
+						is_core_of = LBA
+						is_core_of = ALG
+						is_core_of = MOR
+						is_core_of = TUN
+						is_core_of = SUD
+					}
+				}
+				add_core_of = ROOT
+			}
+		}
+
+		ai_will_do = { factor = 10 }
+	}
+}

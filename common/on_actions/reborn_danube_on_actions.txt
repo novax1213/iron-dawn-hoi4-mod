@@ -1,0 +1,39 @@
+# Iron Dawn: keep the Danubian Federation name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_AUS = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_danube_formed
+					NOT = { has_cosmetic_tag = DANUBE_FEDERATION }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = DANUBE_FEDERATION
+			}
+		}
+	}
+	on_weekly_HUN = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_danube_formed
+					NOT = { has_cosmetic_tag = DANUBE_FEDERATION }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = DANUBE_FEDERATION
+			}
+		}
+	}
+	on_weekly_ROM = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_danube_formed
+					NOT = { has_cosmetic_tag = DANUBE_FEDERATION }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = DANUBE_FEDERATION
+			}
+		}
+	}
+}

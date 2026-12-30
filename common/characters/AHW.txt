@@ -1,0 +1,85 @@
+characters={
+	AHW_khazal_bin_jabir={
+		name=AHW_khazal_bin_jabir
+		portraits={
+			civilian={
+				large=GFX_reborn_photo_AHW_khazal_bin_jabir
+			}
+			army={
+				large=GFX_reborn_photo_AHW_khazal_bin_jabir
+			}
+		}
+		field_marshal={
+			traits={ infantry_officer defensive_doctrine unyielding_defender }
+			skill=2
+			attack_skill=2
+			defense_skill=1
+			planning_skill=2
+			logistics_skill=1
+			visible = {
+				NOT = {
+					OR = {
+					    has_government = fascism
+					    has_government = communism
+					    has_government = democratic
+					}	
+				}
+			}
+		}
+		country_leader={
+			desc="POLITICS_KHAZAL_BIN_JABIR_DESC"
+			ideology=monarchism
+			traits={ }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+	AHW_abdullah_bin_khazal={
+		name=AHW_abdullah_bin_khazal
+		portraits={
+			army={
+				small="GFX_"
+			}
+			army={
+				large="gfx/leaders/SAU/Portrait_Arabia_Generic_land_2.dds"
+			}
+		}
+		corps_commander={
+			traits={ politically_connected infantry_officer hill_fighter }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			visible = {
+				has_government = neutrality
+			}
+		}
+	}
+	AHW_hassan_nezam={
+		name=AHW_hassan_nezam
+		portraits={
+			civilian={
+				large="gfx/leaders/AHW/Portrait_Hassan_Nezam.dds"
+			}
+		}
+		country_leader={
+			ideology=leninism
+			expire="1965.1.1.1"
+			id=-1
+		}
+		field_marshal={
+			traits={ media_personality politically_connected infantry_officer }
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			visible = {
+				OR = {
+					has_government = communism
+				}
+			}
+		}
+	}
+}

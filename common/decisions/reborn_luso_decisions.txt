@@ -1,0 +1,144 @@
+# Iron Dawn: Lusophone Union formable, in the Form New Nation category
+formable_nations_mod_category = {
+
+	reborn_luso_form = {
+		icon = reborn_luso
+		allowed = { OR = { original_tag = POR original_tag = BRA } }
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = { state = 112 state = 179 state = 180 state = 181 state = 296 state = 540 state = 544 state = 697 state = 698 state = 702 state = 705 state = 795 state = 796 state = 891 state = 892 state = 896 state = 897 state = 280 state = 495 state = 496 state = 497 state = 498 state = 499 state = 500 state = 501 state = 502 state = 503 state = 504 state = 505 state = 935 state = 936 state = 937 state = 938 state = 939 state = 940 state = 941 state = 942 state = 943 state = 944 state = 961 state = 962 state = 963 state = 964 state = 965 state = 966 state = 967 state = 968 state = 969 }
+		}
+
+		visible = {
+			NOT = { has_global_flag = reborn_luso_formed }
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_luso_portugal_tt
+				112 = { is_owned_and_controlled_by = ROOT }
+				179 = { is_owned_and_controlled_by = ROOT }
+				180 = { is_owned_and_controlled_by = ROOT }
+				181 = { is_owned_and_controlled_by = ROOT }
+				296 = { is_owned_and_controlled_by = ROOT }
+				540 = { is_owned_and_controlled_by = ROOT }
+				544 = { is_owned_and_controlled_by = ROOT }
+				697 = { is_owned_and_controlled_by = ROOT }
+				698 = { is_owned_and_controlled_by = ROOT }
+				702 = { is_owned_and_controlled_by = ROOT }
+				705 = { is_owned_and_controlled_by = ROOT }
+				795 = { is_owned_and_controlled_by = ROOT }
+				796 = { is_owned_and_controlled_by = ROOT }
+				891 = { is_owned_and_controlled_by = ROOT }
+				892 = { is_owned_and_controlled_by = ROOT }
+				896 = { is_owned_and_controlled_by = ROOT }
+				897 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_luso_brazil_tt
+				280 = { is_owned_and_controlled_by = ROOT }
+				495 = { is_owned_and_controlled_by = ROOT }
+				496 = { is_owned_and_controlled_by = ROOT }
+				497 = { is_owned_and_controlled_by = ROOT }
+				498 = { is_owned_and_controlled_by = ROOT }
+				499 = { is_owned_and_controlled_by = ROOT }
+				500 = { is_owned_and_controlled_by = ROOT }
+				501 = { is_owned_and_controlled_by = ROOT }
+				502 = { is_owned_and_controlled_by = ROOT }
+				503 = { is_owned_and_controlled_by = ROOT }
+				504 = { is_owned_and_controlled_by = ROOT }
+				505 = { is_owned_and_controlled_by = ROOT }
+				935 = { is_owned_and_controlled_by = ROOT }
+				936 = { is_owned_and_controlled_by = ROOT }
+				937 = { is_owned_and_controlled_by = ROOT }
+				938 = { is_owned_and_controlled_by = ROOT }
+				939 = { is_owned_and_controlled_by = ROOT }
+				940 = { is_owned_and_controlled_by = ROOT }
+				941 = { is_owned_and_controlled_by = ROOT }
+				942 = { is_owned_and_controlled_by = ROOT }
+				943 = { is_owned_and_controlled_by = ROOT }
+				944 = { is_owned_and_controlled_by = ROOT }
+				961 = { is_owned_and_controlled_by = ROOT }
+				962 = { is_owned_and_controlled_by = ROOT }
+				963 = { is_owned_and_controlled_by = ROOT }
+				964 = { is_owned_and_controlled_by = ROOT }
+				965 = { is_owned_and_controlled_by = ROOT }
+				966 = { is_owned_and_controlled_by = ROOT }
+				967 = { is_owned_and_controlled_by = ROOT }
+				968 = { is_owned_and_controlled_by = ROOT }
+				969 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = { tooltip = is_puppet_tt OR = { is_subject = no has_global_flag = puppets_allowed } }
+		}
+
+		priority = 10
+		fire_only_once = yes
+		cost = 0
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|reborn_luso_form|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_country_flag = reborn_luso_formed
+			set_global_flag = reborn_luso_formed
+			set_cosmetic_tag = LUSOPHONE_UNION
+			add_ideas = reborn_luso
+			custom_effect_tooltip = reborn_luso_cores_tt
+			hidden_effect = {
+				sound_effect = complete_focus
+				112 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				179 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				180 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				181 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				296 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				540 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				544 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				697 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				698 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				702 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				705 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				795 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				796 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				891 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				892 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				896 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				897 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				280 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				495 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				496 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				497 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				498 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				499 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				500 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				501 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				502 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				503 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				504 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				505 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				935 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				936 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				937 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				938 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				939 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				940 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				941 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				942 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				943 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				944 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				961 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				962 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				963 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				964 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				965 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				966 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				967 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				968 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				969 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+# every Satellite of Germany gets Germany's own level (icon and factory shares)
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			every_subject_country = {
+				limit = { has_autonomy_state = autonomy_satellite }
+				set_country_flag = iron_dawn_reichsbund_member
+				ROOT = { set_autonomy = { target = PREV autonomy_state = autonomy_ger_reichsbund freedom_level = 0.5 end_wars = no end_civil_wars = no } }
+			}
+		}
+	}
+}

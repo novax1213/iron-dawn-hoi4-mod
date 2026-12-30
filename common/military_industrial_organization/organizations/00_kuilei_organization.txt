@@ -1,0 +1,330 @@
+#########################################
+#####坦克######## 
+kuilei_fiat_organization = {
+	name = kuilei_fiat_organization
+	include = generic_tank_organization
+	icon = GFX_idea_fiat
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = kuilei_italian_trucks
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_tank_general_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		visible = {
+			FROM = {
+				original_tag = ITA
+			}
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_strengthen_northern_industry
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+####船#### 
+kuilei_cantiere_navale_di_ancona_organization = {
+	name = kuilei_cantiere_navale_di_ancona_organization
+	include = generic_raider_ship_organization
+	icon = GFX_idea_ITA_cantera_navale_di_ancona
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = haijun_marine_nationale
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_ship_general_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_modernize_the_mezzogiorno
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+kuilei_cantieri_navali_tosi_organization = {
+	name = kuilei_cantieri_navali_tosi_organization
+	include = generic_submarine_organization
+	icon = GFX_idea_ITA_cantieri_navali_tosi
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = haijun_marine_nationale
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_ship_submarine_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_modernize_the_mezzogiorno
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+####飞机#### 
+kuilei_macchi_organization = {
+	name = kuilei_macchi_organization
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_macchi
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = kuilei_italian_aircraft
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_plane_fighter_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_strengthen_northern_industry
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+kuilei_caproni_organization = {
+	name = kuilei_caproni_organization
+	include = generic_cas_aircraft_organization
+	icon = GFX_idea_caproni
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = kuilei_italian_aircraft
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_plane_cas_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_strengthen_northern_industry
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+kuilei_crda_cant_organization = {
+	name = kuilei_crda_cant_organization
+	include = generic_naval_aircraft_organization
+	icon = GFX_idea_ITA_crda_cant
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			owner = {
+				has_completed_focus = kuilei_italian_aircraft
+			}
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_plane_naval_bomber_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_strengthen_northern_industry
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+}
+
+#军需品 
+kuilei_brescia_arsenal_organization = {
+	name = kuilei_brescia_arsenal_organization
+	include = generic_support_equipment_organization
+	icon = GFX_idea_ITA_brescia_arsenal
+	allowed = {
+		always = yes
+	}
+	available = {
+		owner = {
+			has_completed_focus = kuilei_italian_trucks
+		}
+	}
+	visible = {
+		owner = {
+			has_focus_tree = yidali_de_dog_aoi
+		}
+	}
+	add_trait = {
+		token = ITA_mio_trait_new_industrialization_program
+		name = ITA_new_industrialization_program
+		icon = GFX_generic_mio_department_icon_infantry_production
+		special_trait_background = yes
+		position = {
+			x = 9
+			y = 0
+		}
+		available = {
+			ITA = {
+				has_completed_focus = ITA_new_industrialization_program
+				has_completed_focus = ITA_strengthen_northern_industry
+			}
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.1
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1
+		}
+	}
+	trait = {
+		token = SWE_bofors_fly_swatter
+		name = SWE_bofors_fly_swatter
+		icon = GFX_generic_mio_department_icon_anti_air
+		special_trait_background = yes
+		position = {
+			x = 3
+			y = 0
+		}
+		available = {
+			owner = {
+	    		has_completed_focus = kongjun_buy_aa_from_sweden
+	    	}
+		}
+		limit_to_equipment_type = {
+			anti_air_equipment
+		}
+		equipment_bonus = {
+			air_attack = 0.1
+			ap_attack = 0.05
+		}
+	}
+}

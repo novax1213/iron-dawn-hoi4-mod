@@ -1,0 +1,32 @@
+TUR_mdr_category = {
+
+	TUR_mdr_reshuffle = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = TUR }
+		available = { has_country_flag = TUR_mdr_path }
+		cost = 50
+		days_re_enable = 120
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_mdr_reshuffle|"
+			add_to_variable = { TUR_mdr_unrest = -15 }
+			clamp_variable = { var = TUR_mdr_unrest min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_mdr_salaries = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = TUR }
+		available = { has_country_flag = TUR_mdr_path }
+		cost = 75
+		days_re_enable = 90
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_mdr_salaries|"
+			add_to_variable = { TUR_mdr_unrest = -10 }
+			clamp_variable = { var = TUR_mdr_unrest min = 0 max = 100 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

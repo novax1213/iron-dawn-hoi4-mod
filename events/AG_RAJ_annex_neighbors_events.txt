@@ -1,0 +1,41 @@
+add_namespace = iron_dawn_raj_annex
+
+country_event = {
+	id = iron_dawn_raj_annex.1
+	title = iron_dawn_raj_annex.1.t
+	desc = iron_dawn_raj_annex.1.d
+	picture = GFX_report_event_generic_peaceful_annexation
+
+	is_triggered_only = yes
+
+	option = { # Kabul
+		name = iron_dawn_raj_annex.1.a
+		ai_chance = { base = 100 }
+		transfer_units_fraction = { # Ordu, donanma, hava, techizat ve komutanlari RAJ'a aktar
+			target = FROM
+			size = 1
+		}
+		FROM = {
+			annex_country = { target = ROOT transfer_troops = yes }
+		}
+	}
+
+	option = { # Ret
+		name = iron_dawn_raj_annex.1.b
+		ai_chance = { base = 0 }
+		FROM = { country_event = iron_dawn_raj_annex.2 } # RAJ'a ret bildirimi
+	}
+}
+
+country_event = {
+	id = iron_dawn_raj_annex.2
+	title = iron_dawn_raj_annex.2.t
+	desc = iron_dawn_raj_annex.2.d
+	picture = GFX_report_event_generic_peaceful_annexation
+
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_raj_annex.2.a
+	}
+}

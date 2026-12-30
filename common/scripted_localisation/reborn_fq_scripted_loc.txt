@@ -1,0 +1,19 @@
+# Iron Dawn: Odak Sirasi durum satiri
+defined_text = {
+	name = GetRebornFQStatus
+	text = {
+		trigger = { NOT = { reborn_fq_has_tree = yes } }
+		localization_key = REBORN_FQ_STATUS_NOTREE
+	}
+	text = {
+		trigger = { check_variable = { reborn_fq_cur > 0 } }
+		localization_key = REBORN_FQ_STATUS_RUNNING
+	}
+	text = {
+		trigger = { check_variable = { reborn_fq_queue^num > 0 } }
+		localization_key = REBORN_FQ_STATUS_WAITING
+	}
+	text = {
+		localization_key = REBORN_FQ_STATUS_EMPTY
+	}
+}

@@ -1,0 +1,395 @@
+# Iron Dawn: the Red Shadow (Lenin's return)
+
+# cheat for tests: "effect iron_dawn_ks_force = yes" in the console as the Soviet Union
+iron_dawn_ks_force = {
+	SOV = { iron_dawn_ks_open_letter = yes }
+}
+
+# cheat for tests: "effect iron_dawn_ks_war = yes" starts the civil war at once, with all four supporters
+# through an event, so that it also works while a state is selected in the console
+iron_dawn_ks_war = {
+	SOV = { country_event = { id = iron_dawn_ks.101 } }
+}
+iron_dawn_ks_war_now = {
+	if = {
+		limit = {
+			tag = SOV
+			has_civil_war = no
+			NOT = { has_country_flag = sov_ks_lenin_leads }
+		}
+		set_country_flag = sov_ks_active
+		set_country_flag = sov_ks_found
+		set_country_flag = sov_ks_must_move
+		set_country_flag = sov_ks_in_finland
+		set_variable = { sov_ks_health = 40 }
+		load_focus_tree = { tree = iron_dawn_red_shadow_tree keep_completed = yes }
+		complete_national_focus = SOV_ks_red_shadow
+		complete_national_focus = SOV_ks_workers
+		complete_national_focus = SOV_ks_sailors
+		complete_national_focus = SOV_ks_officers
+		complete_national_focus = SOV_ks_old_guard
+		complete_national_focus = SOV_ks_call_of_the_old_guard
+		complete_national_focus = SOV_ks_out_of_the_shadows
+		mark_focus_tree_layout_dirty = yes
+		iron_dawn_ks_civil_war = yes
+	}
+}
+
+# the flag stops the daily roll at once, before the letter is answered
+iron_dawn_ks_open_letter = {
+	set_country_flag = sov_ks_active
+	country_event = { id = iron_dawn_ks.1 hours = 1 }
+}
+
+iron_dawn_ks_suspicion_clamp = {
+	clamp_variable = { var = sov_ks_suspicion min = 0 max = 100 }
+}
+iron_dawn_ks_suspicion_up = {
+	custom_effect_tooltip = sov_ks_suspicion_up_tt
+	hidden_effect = { add_to_variable = { sov_ks_suspicion = 10 } iron_dawn_ks_suspicion_clamp = yes }
+}
+
+iron_dawn_ks_weekly = {
+	add_to_variable = { sov_ks_suspicion = 2 }
+	iron_dawn_ks_suspicion_clamp = yes
+	if = {
+		limit = { check_variable = { sov_ks_suspicion > 99 } }
+		clr_country_flag = sov_ks_hunt
+		if = {
+			limit = { has_country_flag = sov_ks_in_finland }
+			country_event = { id = iron_dawn_ks.13 days = 1 }
+		}
+		else = { country_event = { id = iron_dawn_ks.14 days = 1 } }
+	}
+}
+
+# Molotov leaves with Stalin; Rykov is prime minister until the revolution in Mexico
+iron_dawn_ks_prime_minister = {
+	if = {
+		limit = { has_idea = reborn_pm_idea_SOV_communist }
+		remove_ideas = reborn_pm_idea_SOV_communist
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_lenin_in_chair }
+		if = {
+			limit = { has_idea = sov_ks_pm_rykov }
+			remove_ideas = sov_ks_pm_rykov
+		}
+		if = {
+			limit = { NOT = { has_idea = sov_ks_pm_lenin } }
+			add_ideas = sov_ks_pm_lenin
+		}
+	}
+	else_if = {
+		limit = { NOT = { has_idea = sov_ks_pm_rykov } }
+		add_ideas = sov_ks_pm_rykov
+	}
+}
+
+# one of the four secret letters was answered
+iron_dawn_ks_contact = {
+	custom_effect_tooltip = sov_ks_contact_tt
+	hidden_effect = { add_to_variable = { sov_ks_support = 1 } }
+	iron_dawn_ks_suspicion_up = yes
+}
+
+iron_dawn_ks_end_path = {
+	clr_country_flag = sov_ks_active
+	clr_country_flag = sov_ks_hunt
+	set_country_flag = sov_ks_over
+}
+
+# The revolution takes power. Lenin leads the country at once and becomes prime minister in iron_dawn_ks_lenin_in_chair.
+iron_dawn_ks_take_power = {
+	clr_country_flag = sov_ks_hunt
+	set_country_flag = sov_ks_lenin_leads
+	set_cosmetic_tag = SOV_ks_lenin
+	hidden_effect = { iron_dawn_ks_prime_minister = yes }
+	recruit_character = SOV_ks_vladimir_lenin
+	recruit_character = SOV_ks_nadezhda_krupskaya
+	promote_character = { character = SOV_ks_vladimir_lenin ideology = leninism }
+	custom_effect_tooltip = sov_ks_not_yet_tt
+	hidden_effect = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
+		}
+		if = {
+			limit = { has_dynamic_modifier = { modifier = SOV_factionalism_modifier } }
+			remove_dynamic_modifier = { modifier = SOV_factionalism_modifier }
+		}
+		every_army_leader = {
+			limit = { has_trait = trait_SOV_cowed_by_stalin_army }
+			remove_unit_leader_trait = trait_SOV_cowed_by_stalin_army
+		}
+		every_navy_leader = {
+			limit = { has_trait = trait_SOV_cowed_by_stalin_navy }
+			remove_unit_leader_trait = trait_SOV_cowed_by_stalin_navy
+		}
+		if = {
+			limit = { has_template = "NKVD Pogranichnaya Diviziya" }
+			set_division_template_lock = { division_template = "NKVD Pogranichnaya Diviziya" is_locked = no }
+		}
+	}
+}
+
+# after the coup or after the war
+iron_dawn_ks_secure_power = {
+	set_country_flag = sov_ks_victory
+	set_global_flag = SOV_soviet_civil_war_over
+	add_ideas = sov_ks_father_of_the_revolution
+	hidden_effect = { country_event = { id = iron_dawn_ks.12 days = 240 random_days = 160 } }
+}
+
+# after the revolution in Mexico, or when there is no Mexico left to win
+iron_dawn_ks_lenin_in_chair = {
+	set_country_flag = sov_ks_lenin_in_chair
+	iron_dawn_ks_prime_minister = yes
+	add_political_power = 100
+}
+
+iron_dawn_ks_mexico_turns_red = {
+	MEX = {
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		set_politics = { ruling_party = communism elections_allowed = no }
+		set_popularities = { democratic = 0 fascism = 0 neutrality = 0 communism = 100 }
+		recruit_character = MEX_ks_vladimir_lenin
+		promote_character = { character = MEX_ks_vladimir_lenin ideology = leninism }
+	}
+	puppet = MEX
+	iron_dawn_ks_lenin_in_chair = yes
+}
+
+# chance of the uprising: 20% at 30% communism, 100% at 100% communism
+iron_dawn_ks_mexico_uprising = {
+	set_temp_variable = { ks_chance = MEX.party_popularity@communism }
+	multiply_temp_variable = { ks_chance = 114.3 }
+	subtract_from_temp_variable = { ks_chance = 14.2 }
+	if = {
+		limit = { MEX = { has_government = communism } }
+		set_temp_variable = { ks_chance = 101 }
+	}
+	set_variable = { sov_ks_mexico_die = 0 }
+	randomize_variable = { var = sov_ks_mexico_die distribution = uniform min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { sov_ks_mexico_die < ks_chance } }
+		country_event = { id = iron_dawn_ks.15 }
+	}
+	else = { country_event = { id = iron_dawn_ks.16 } }
+}
+
+iron_dawn_ks_retire_stalinists = {
+	if = {
+		limit = { has_character = SOV_iosif_stalin }
+		retire_character = SOV_iosif_stalin
+	}
+	if = {
+		limit = { has_character = SOV_lavrenty_beriya }
+		retire_character = SOV_lavrenty_beriya
+	}
+	if = {
+		limit = { has_character = SOV_nikolay_yezhov }
+		retire_character = SOV_nikolay_yezhov
+	}
+	if = {
+		limit = { has_character = SOV_vsevolod_merkulov }
+		retire_character = SOV_vsevolod_merkulov
+	}
+	if = {
+		limit = { has_character = SOV_lazar_kaganovich }
+		retire_character = SOV_lazar_kaganovich
+	}
+	if = {
+		limit = { has_character = SOV_vyacheslav_molotov }
+		retire_character = SOV_vyacheslav_molotov
+	}
+}
+
+iron_dawn_ks_red_guards = {
+	division_template = {
+		name = "Krasnaya Gvardiya"
+		division_names_group = SOV_INF_01
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+		}
+	}
+	every_owned_state = {
+		limit = {
+			has_state_flag = sov_ks_red_state
+			is_controlled_by = ROOT
+			impassable = no
+		}
+		create_unit = {
+			division = "name = \"Krasnaya Gvardiya\" division_template = \"Krasnaya Gvardiya\" start_experience_factor = 0.2 start_equipment_factor = 0.8" owner = ROOT
+		}
+	}
+	195 = {
+		create_unit = {
+			division = "name = \"Putilovskaya Krasnaya Gvardiya\" division_template = \"Krasnaya Gvardiya\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = ROOT count = 4
+		}
+	}
+}
+
+# The second civil war: Lenin keeps SOV, Stalin's loyalists get everything that was not won over
+iron_dawn_ks_civil_war = {
+	SOV_initiate_civil_war = yes
+
+	195 = { set_state_flag = sov_ks_red_state }
+	208 = { set_state_flag = sov_ks_red_state }
+	213 = { set_state_flag = sov_ks_red_state }
+	215 = { set_state_flag = sov_ks_red_state }
+	216 = { set_state_flag = sov_ks_red_state }
+	244 = { set_state_flag = sov_ks_red_state }
+	263 = { set_state_flag = sov_ks_red_state }
+	264 = { set_state_flag = sov_ks_red_state }
+	1112 = { set_state_flag = sov_ks_red_state }
+	if = {
+		limit = { has_country_flag = sov_ks_officers }
+		204 = { set_state_flag = sov_ks_red_state }
+		206 = { set_state_flag = sov_ks_red_state }
+		207 = { set_state_flag = sov_ks_red_state }
+		209 = { set_state_flag = sov_ks_red_state }
+		210 = { set_state_flag = sov_ks_red_state }
+		241 = { set_state_flag = sov_ks_red_state }
+		242 = { set_state_flag = sov_ks_red_state }
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_workers }
+		248 = { set_state_flag = sov_ks_red_state }
+		253 = { set_state_flag = sov_ks_red_state }
+		351 = { set_state_flag = sov_ks_red_state }
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_sailors }
+		214 = { set_state_flag = sov_ks_red_state }
+		879 = { set_state_flag = sov_ks_red_state }
+		880 = { set_state_flag = sov_ks_red_state }
+	}
+
+	set_variable = { SOV_civil_war_start_state = 195 }
+	set_variable = { SOV_stalinist_civil_war_start_state = 219 }
+	set_capital = { state = 195 remember_old_capital = no }
+
+	# the part of the armed forces that stays with Stalin
+	set_temp_variable = { ks_army = 0.7 }
+	set_temp_variable = { ks_navy = 0.7 }
+	set_temp_variable = { ks_air = 0.75 }
+	if = {
+		limit = { has_country_flag = sov_ks_officers }
+		subtract_from_temp_variable = { ks_army = 0.2 }
+		subtract_from_temp_variable = { ks_air = 0.2 }
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_sailors }
+		subtract_from_temp_variable = { ks_navy = 0.45 }
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_old_guard }
+		subtract_from_temp_variable = { ks_army = 0.05 }
+	}
+	if = {
+		limit = { has_country_flag = sov_ks_coup_failed }
+		add_to_temp_variable = { ks_army = 0.1 }
+	}
+	if = {
+		limit = { is_ai = yes }
+		subtract_from_temp_variable = { ks_army = 0.2 }
+	}
+
+	if = {
+		limit = { is_faction_leader = yes }
+		dismantle_faction = yes
+	}
+
+	iron_dawn_ks_take_power = yes
+
+	start_civil_war = {
+		ideology = communism
+		ruling_party = communism
+		capital = 219
+		states = all
+		states_filter = {
+			NOT = { has_state_flag = sov_ks_red_state }
+			is_fully_controlled_by = ROOT
+		}
+		size = 0.7
+		army_ratio = var:ks_army
+		navy_ratio = var:ks_navy
+		air_ratio = var:ks_air
+		keep_political_leader = yes
+		keep_unit_leaders_trigger = {
+			NOT = { has_trait = trait_SOV_stalinist }
+		}
+	}
+
+	random_country = {
+		limit = {
+			original_tag = SOV
+			has_war_with = ROOT
+			has_government = communism
+		}
+		set_cosmetic_tag = stalinist_soviet_union # country tag alias SOS
+		if = {
+			limit = { SOV = { has_character = SOV_iosif_stalin } }
+			SOV = { SOV_iosif_stalin = { set_nationality = SOS } }
+			promote_character = { character = SOV_iosif_stalin ideology = stalinism }
+		}
+		else = {
+			SOV = { SOV_lavrenty_beriya = { set_nationality = SOS } }
+			promote_character = { character = SOV_lavrenty_beriya ideology = stalinism }
+		}
+		# SOV flags may be copied to the new country
+		clr_country_flag = sov_ks_active
+		clr_country_flag = sov_ks_lenin_leads
+		clr_country_flag = sov_ks_hunt
+		load_focus_tree = { tree = soviet_focus keep_completed = no }
+		complete_national_focus = SOV_the_path_of_marxism_leninism
+		complete_national_focus = SOV_the_centre
+		set_popularities = {
+			communism = SOV.SOV_communist_support_before_civil_war
+			democratic = SOV.SOV_democratic_support_before_civil_war
+			fascism = SOV.SOV_fascist_support_before_civil_war
+			neutrality = SOV.SOV_neutrality_support_before_civil_war
+		}
+		set_variable = { SOV_surrender_modifier = -0.5 }
+		if = {
+			limit = { SOV = { has_country_flag = sov_ks_old_guard } }
+			add_stability = -0.15
+		}
+		SOV_set_up_dynamic_modifiers_civil_war = yes
+		add_ideas = sov_ks_loyalty_in_doubt
+		SOV = {
+			every_unit_leader = {
+				limit = { has_trait = trait_SOV_stalinist }
+				set_nationality = SOS
+			}
+		}
+	}
+
+	every_controlled_state = {
+		limit = {
+			NOT = { has_state_flag = sov_ks_red_state }
+			is_fully_controlled_by = ROOT
+			is_owned_by = ROOT
+		}
+		SOS = { transfer_state = PREV }
+	}
+
+	iron_dawn_ks_red_guards = yes
+	add_timed_idea = { idea = sov_ks_october_again days = 270 }
+	if = {
+		limit = { has_country_flag = sov_ks_workers }
+		add_equipment_to_stockpile = { type = infantry_equipment amount = 12000 producer = SOV }
+	}
+	news_event = { id = iron_dawn_ks_news.1 hours = 8 }
+	# the game's own end-of-war events only know the left, the right and the exiles; iron_dawn_ks.11 replaces them
+	clr_global_flag = SOV_soviet_civil_war
+}

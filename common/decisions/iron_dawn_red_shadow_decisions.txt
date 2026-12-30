@@ -1,0 +1,175 @@
+iron_dawn_ks_category = {
+	iron_dawn_ks_send_agent = {
+		icon = generic_operation
+		visible = { NOT = { has_country_flag = sov_ks_found } }
+		cost = 35
+		days_remove = 45
+		ai_will_do = { base = 100 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_send_agent|"
+			iron_dawn_ks_suspicion_up = yes
+		}
+		remove_effect = {
+			random_list = {
+				80 = { country_event = { id = iron_dawn_ks.3 } }
+				20 = { country_event = { id = iron_dawn_ks.4 } }
+			}
+		}
+	}
+	iron_dawn_ks_move_to_finland = {
+		icon = generic_operation
+		visible = {
+			has_country_flag = sov_ks_must_move
+			NOT = { has_country_flag = sov_ks_in_finland }
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 30
+		ai_will_do = { base = 100 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_move_to_finland|"
+			custom_effect_tooltip = sov_ks_move_tt
+		}
+		remove_effect = { country_event = { id = iron_dawn_ks.6 } }
+	}
+	iron_dawn_ks_medicine = {
+		icon = generic_civil_support
+		visible = { has_country_flag = sov_ks_found }
+		available = { custom_trigger_tooltip = { tooltip = sov_ks_health_not_full_tt check_variable = { sov_ks_health < 100 } } }
+		cost = 25
+		days_re_enable = 45
+		ai_will_do = { base = 1 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_medicine|"
+			custom_effect_tooltip = sov_ks_health_up_tt
+			hidden_effect = {
+				add_to_variable = { sov_ks_health = 15 }
+				clamp_variable = { var = sov_ks_health min = 0 max = 100 }
+				add_to_variable = { sov_ks_suspicion = 4 }
+				iron_dawn_ks_suspicion_clamp = yes
+			}
+		}
+	}
+	iron_dawn_ks_cover_tracks = {
+		icon = generic_break_treaty
+		available = { custom_trigger_tooltip = { tooltip = sov_ks_suspicion_exists_tt check_variable = { sov_ks_suspicion > 10 } } }
+		cost = 20
+		days_re_enable = 30
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 100 check_variable = { sov_ks_suspicion > 50 } }
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_cover_tracks|"
+			custom_effect_tooltip = sov_ks_suspicion_down_tt
+			hidden_effect = { subtract_from_variable = { sov_ks_suspicion = 30 } iron_dawn_ks_suspicion_clamp = yes }
+		}
+	}
+}
+
+iron_dawn_ks_mexico_category = {
+	iron_dawn_ks_mexico_spread = {
+		icon = generic_civil_support
+		visible = { country_exists = MEX MEX = { NOT = { has_government = communism } } }
+		available = {
+			NOT = { has_war_with = MEX }
+			MEX = { communism < 0.99 }
+		}
+		cost = 25
+		days_remove = 14
+		ai_will_do = {
+			base = 50
+			modifier = { factor = 0 MEX = { communism > 0.6 } }
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_mexico_spread|"
+			custom_effect_tooltip = sov_ks_mexico_spread_tt
+		}
+		remove_effect = {
+			MEX = { add_popularity = { ideology = communism popularity = 0.07 } }
+		}
+	}
+	iron_dawn_ks_mexico_revolution = {
+		icon = generic_ignite_civil_war
+		visible = { country_exists = MEX }
+		available = {
+			NOT = { has_war_with = MEX }
+			OR = {
+				MEX = { communism > 0.299 }
+				MEX = { has_government = communism }
+			}
+		}
+		cost = 50
+		days_re_enable = 60
+		ai_will_do = {
+			base = 0
+			modifier = { add = 100 OR = { MEX = { communism > 0.6 } MEX = { has_government = communism } } }
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_mexico_revolution|"
+			custom_effect_tooltip = sov_ks_mexico_chance_tt
+			hidden_effect = { iron_dawn_ks_mexico_uprising = yes }
+		}
+	}
+	# way out when somebody has annexed Mexico
+	iron_dawn_ks_no_mexico = {
+		icon = generic_political_actions
+		visible = { NOT = { country_exists = MEX } }
+		fire_only_once = yes
+		cost = 100
+		ai_will_do = { base = 100 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_no_mexico|"
+			iron_dawn_ks_lenin_in_chair = yes
+		}
+	}
+}
+
+iron_dawn_ks_world_category = {
+	iron_dawn_ks_export_revolution = {
+		icon = generic_prepare_civil_war
+		target_root_trigger = { has_country_flag = sov_ks_world_revolution_decisions }
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { has_government = communism }
+				is_subject = no
+				OR = {
+					is_major = yes
+					any_neighbor_country = { OR = { tag = SOV is_subject_of = SOV } }
+				}
+			}
+		}
+		visible = {
+			NOT = { has_war_with = FROM }
+			NOT = { has_wargoal_against = FROM }
+			NOT = { is_in_faction_with = FROM }
+		}
+		available = { is_subject = no }
+		cost = 50
+		days_re_enable = 60
+		ai_will_do = {
+			base = 1
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 0 strength_ratio = { tag = FROM ratio < 1.3 } }
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_export_revolution|[From.GetName]"
+			create_wargoal = { type = puppet_wargoal_focus target = FROM }
+			FROM = { add_popularity = { ideology = communism popularity = 0.05 } }
+		}
+	}
+	iron_dawn_ks_against_the_world = {
+		icon = generic_ignite_civil_war
+		visible = { has_completed_focus = SOV_ks_world_soviet_republic }
+		available = { is_subject = no }
+		fire_only_once = yes
+		cost = 150
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_against_the_world|"
+			every_other_country = {
+				limit = {
+					is_major = yes
+					NOT = { has_government = communism }
+					NOT = { is_in_faction_with = ROOT }
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = { create_wargoal = { type = puppet_wargoal_focus target = PREV } }
+			}
+			add_named_threat = { threat = 20 name = sov_ks_world_threat }
+			add_timed_idea = { idea = sov_ks_storm_the_heavens days = 180 }
+		}
+	}
+}

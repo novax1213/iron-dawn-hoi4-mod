@@ -1,0 +1,39 @@
+# Iron Dawn: Vanguard Turkiye, flag and map color follow the ruling ideology (the name stays the same)
+reborn_vanguard_turkiye_set_tag = {
+	if = {
+		limit = { has_government = democratic }
+		if = { limit = { NOT = { has_cosmetic_tag = TUR_VANGUARD_DEM } } set_cosmetic_tag = TUR_VANGUARD_DEM }
+	}
+	else_if = {
+		limit = { has_government = communism }
+		if = { limit = { NOT = { has_cosmetic_tag = TUR_VANGUARD_RED } } set_cosmetic_tag = TUR_VANGUARD_RED }
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		if = { limit = { NOT = { has_cosmetic_tag = TUR_VANGUARD_FAS } } set_cosmetic_tag = TUR_VANGUARD_FAS }
+	}
+	else = {
+		if = { limit = { NOT = { has_cosmetic_tag = TUR_VANGUARD } } set_cosmetic_tag = TUR_VANGUARD }
+	}
+}
+
+# Run by Turkey (ROOT): its subjects that own a Vanguard state join with land, army, navy, planes, stockpile and commanders
+reborn_vanguard_turkiye_absorb_puppets = {
+	every_subject_country = {
+		limit = { any_owned_state = { OR = { state = 554 state = 677 state = 680 state = 799 state = 1082 state = 1083 state = 553 state = 455 state = 454 state = 291 state = 675 state = 676 state = 1010 state = 1011 state = 1103 state = 266 state = 410 state = 411 state = 412 state = 413 state = 414 state = 416 state = 417 state = 418 state = 419 state = 420 state = 421 state = 1000 state = 1001 state = 1002 state = 1003 state = 1004 state = 267 state = 415 state = 1005 state = 1006 state = 1007 state = 1008 state = 1009 } } }
+		every_unit_leader = {
+			include_invisible = yes
+			limit = { is_country_leader = no }
+			set_nationality = ROOT
+		}
+		transfer_units_fraction = {
+			target = ROOT
+			size = 1
+			stockpile_ratio = 1
+			army_ratio = 1
+			navy_ratio = 1
+			air_ratio = 1
+		}
+		ROOT = { annex_country = { target = PREV transfer_troops = yes } }
+	}
+}

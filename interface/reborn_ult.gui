@@ -1,0 +1,496 @@
+guiTypes = {
+	# Iron Dawn: Ultimatom (savaş ilanının yerine)
+	# Açma butonu: diplomasi ekranının Actions listesinde, vanilla "Justify War goal" satırının yerindeki "Ultimatum"
+	# satırı (interface/reborn_ultrow.gui, common/scripted_guis/reborn_ultrow_scripted_gui.txt)
+	# Dokular barış penceresiyle ortak: interface/reborn_peace.gfx
+
+	# ================================================================ Gönderen penceresi
+	containerWindowType = {
+		name = "reborn_ult_window"
+		position = { x = -350 y = -250 }
+		size = { width = 700 height = 500 }
+		orientation = center
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_rp_window_bg"
+		}
+
+		iconType = {
+			name = "reborn_ult_corner_l"
+			spriteType = "GFX_rp_corner_war_l"
+			position = { x = 10 y = 8 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_ult_corner_r"
+			spriteType = "GFX_rp_corner_war_r"
+			position = { x = 572 y = 8 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_ult_header"
+			spriteType = "GFX_rp_header"
+			position = { x = 138 y = 22 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_title"
+			position = { x = 138 y = 32 }
+			font = "hoi_30header"
+			text = "REBORN_ULT_TITLE"
+			maxWidth = 425
+			maxHeight = 40
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_sub"
+			position = { x = 25 y = 88 }
+			font = "hoi_18mbs"
+			text = "REBORN_ULT_SUB"
+			maxWidth = 650
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_ult_panel_l"
+			spriteType = "GFX_rp_panel_left"
+			position = { x = 25 y = 125 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_ult_panel_r"
+			spriteType = "GFX_rp_panel_right"
+			position = { x = 362 y = 125 }
+			alwaystransparent = yes
+		}
+
+		# ---- Talepler (sol panel)
+		buttonType = {
+			name = "reborn_ult_dem_claims"
+			position = { x = 71 y = 142 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_ULT_DEM_CLAIMS"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_CLAIMS_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_claims_sel"
+			position = { x = 71 y = 142 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_ULT_DEM_CLAIMS"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_CLAIMS_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_cores"
+			position = { x = 71 y = 176 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_ULT_DEM_CORES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_CORES_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_cores_sel"
+			position = { x = 71 y = 176 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_ULT_DEM_CORES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_CORES_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_states"
+			position = { x = 71 y = 210 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_ULT_DEM_STATES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_STATES_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_states_sel"
+			position = { x = 71 y = 210 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_ULT_DEM_STATES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_STATES_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_puppet"
+			position = { x = 71 y = 244 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_ULT_DEM_PUPPET"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_PUPPET_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_puppet_sel"
+			position = { x = 71 y = 244 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_ULT_DEM_PUPPET"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_PUPPET_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_annex"
+			position = { x = 71 y = 278 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_ULT_DEM_ANNEX"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_ANNEX_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ult_dem_annex_sel"
+			position = { x = 71 y = 278 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_ULT_DEM_ANNEX"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_ULT_DEM_ANNEX_TT"
+			clicksound = click_action
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_summary"
+			position = { x = 45 y = 318 }
+			font = "Main_14_black"
+			text = "REBORN_ULT_SUMMARY"
+			maxWidth = 272
+			maxHeight = 112
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		# ---- Eyalet listesi (sağ panel)
+		instantTextBoxType = {
+			name = "reborn_ult_list_title"
+			position = { x = 382 y = 140 }
+			font = "hoi_18mbs"
+			text = "REBORN_ULT_LIST_TITLE"
+			maxWidth = 272
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_list_hint"
+			position = { x = 382 y = 145 }
+			font = "Main_14_black"
+			text = "REBORN_ULT_LIST_HINT"
+			maxWidth = 272
+			maxHeight = 280
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_ult_list_box"
+			position = { x = 372 y = 166 }
+			size = { width = 292 height = 262 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 2 bottom = 2 }
+			clipping = yes
+
+			gridboxtype = {
+				name = "reborn_ult_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 270 height = 1 }
+				slotsize = { width = 270 height = 31 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		# ---- Alt satır
+		buttonType = {
+			name = "reborn_ult_exit"
+			position = { x = 112 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_PEACE_EXIT"
+			buttonFont = "hoi_18mbs"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_pending"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_PEACE_PENDING"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_busy"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_ULT_BUSY"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_already"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_ULT_ALREADY"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_full"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_ULT_FULL"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_ult_send"
+			position = { x = 450 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_ULT_SEND"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "ID_ULT_SEND_TT"
+			clicksound = click_default
+		}
+	}
+
+	# Eyalet satırları (GetRebornUltStateEntry seçer)
+	containerWindowType = {
+		name = "reborn_ult_state_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 270 height = 31 }
+		clipping = yes
+
+		buttonType = {
+			name = "reborn_ult_state_btn"
+			position = { x = 25 y = 1 }
+			spriteType = "GFX_rp_button"
+			pdx_tooltip = "REBORN_ULT_STATE_ADD_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_state_text"
+			position = { x = 31 y = 6 }
+			font = "hoi_16mbs"
+			text = "REBORN_ULT_STATE_NAME"
+			maxWidth = 208
+			maxHeight = 18
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+	containerWindowType = {
+		name = "reborn_ult_state_entry_sel"
+		position = { x = 0 y = 0 }
+		size = { width = 270 height = 31 }
+		clipping = yes
+
+		buttonType = {
+			name = "reborn_ult_state_btn_sel"
+			position = { x = 25 y = 1 }
+			spriteType = "GFX_rp_button_sel"
+			pdx_tooltip = "REBORN_ULT_STATE_REMOVE_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ult_state_text"
+			position = { x = 31 y = 6 }
+			font = "hoi_16mbs"
+			text = "REBORN_ULT_STATE_NAME_SEL"
+			maxWidth = 208
+			maxHeight = 18
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# ================================================================ Gelen ultimatom (alanın önüne açılır)
+	containerWindowType = {
+		name = "reborn_inbox_window"
+		position = { x = -350 y = -250 }
+		size = { width = 700 height = 500 }
+		orientation = center
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_rp_window_bg"
+		}
+
+		iconType = {
+			name = "reborn_inbox_corner_l"
+			spriteType = "GFX_rp_corner_war_l"
+			position = { x = 10 y = 8 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_inbox_corner_r"
+			spriteType = "GFX_rp_corner_war_r"
+			position = { x = 572 y = 8 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_inbox_header"
+			spriteType = "GFX_rp_header"
+			position = { x = 138 y = 22 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_inbox_title"
+			position = { x = 138 y = 32 }
+			font = "hoi_30header"
+			text = "REBORN_INBOX_TITLE"
+			maxWidth = 425
+			maxHeight = 40
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_inbox_sub"
+			position = { x = 25 y = 88 }
+			font = "hoi_18mbs"
+			text = "REBORN_INBOX_SUB"
+			maxWidth = 650
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_inbox_panel_l"
+			spriteType = "GFX_rp_panel_left"
+			position = { x = 25 y = 125 }
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_inbox_panel_r"
+			spriteType = "GFX_rp_panel_right"
+			position = { x = 362 y = 125 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_inbox_body"
+			position = { x = 45 y = 145 }
+			font = "Main_14_black"
+			text = "REBORN_INBOX_BODY"
+			maxWidth = 272
+			maxHeight = 285
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_inbox_list_title"
+			position = { x = 382 y = 140 }
+			font = "hoi_18mbs"
+			text = "REBORN_INBOX_LIST_TITLE"
+			maxWidth = 272
+			maxHeight = 22
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_inbox_list_hint"
+			position = { x = 382 y = 145 }
+			font = "Main_14_black"
+			text = "REBORN_INBOX_LIST_HINT"
+			maxWidth = 272
+			maxHeight = 280
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_inbox_list_box"
+			position = { x = 372 y = 166 }
+			size = { width = 292 height = 262 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 2 bottom = 2 }
+			clipping = yes
+
+			gridboxtype = {
+				name = "reborn_inbox_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 270 height = 1 }
+				slotsize = { width = 270 height = 24 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		buttonType = {
+			name = "reborn_inbox_reject"
+			position = { x = 112 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_INBOX_REJECT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_INBOX_REJECT_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_inbox_accept"
+			position = { x = 450 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_INBOX_ACCEPT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_INBOX_ACCEPT_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_inbox_state_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 270 height = 24 }
+		clipping = yes
+
+		instantTextBoxType = {
+			name = "reborn_inbox_state_text"
+			position = { x = 12 y = 3 }
+			font = "hoi_16mbs"
+			text = "REBORN_INBOX_STATE_NAME"
+			maxWidth = 250
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+		}
+	}
+}

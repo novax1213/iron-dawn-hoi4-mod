@@ -1,0 +1,176 @@
+SOV_safe = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		always = yes
+	}
+
+	abort = {
+		OR = {
+			GER = { surrender_progress > 0.01 }
+			date > 1944.1.1
+		}
+	}
+
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 398
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 653
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 582
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 651
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 572
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 405
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 249
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 251
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 829
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 217
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 234
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 137
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 252
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 253
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 254
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 247
+		value = 300
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 248
+		value = 300
+	}
+}
+SOV_1939_research = { 
+	allowed = { 
+		original_tag = SOV
+	}
+	enable = {
+		date > 1938.9.1
+	}
+	abort = { 
+		has_tech = range_improvements
+		has_tech = survivability_studies
+		has_tech = aa_hmg
+		has_tech = engines_3
+	}
+	ai_strategy = {
+		type = research_tech
+		id = range_improvements
+		value = 3000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = range_improvements
+		value = 3000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = survivability_studies
+		value = 1000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = survivability_studies
+		value = 1000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = aa_hmg
+		value = 1000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = aa_hmg
+		value = 1000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = engines_3
+		value = 500
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_3
+		value = 500
+	}
+}
+SOV_research_improved_light_airframe = { 
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_completed_focus = SOV_increase_aircraft_production
+	}
+	abort = {
+		has_tech = improved_small_airframe
+	}
+	ai_strategy = {
+		type = research_tech
+		id = improved_small_airframe
+		value = 9999
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_small_airframe
+		value = 9999
+	}
+}

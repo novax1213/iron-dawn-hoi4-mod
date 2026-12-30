@@ -1,0 +1,147 @@
+guiTypes = {
+	containerWindowType = {
+		name = "reborn_ww_launcher_window"
+		position = { x = 1010 y = 0 }	# Iron Dawn: in the top bar, right of the nukes box
+		size = { width = 34 height = 36 }
+		orientation = upper_left
+
+		buttonType = {
+			name = "reborn_ww_open_button"
+			position = { x = 0 y = 3 }
+			spriteType = "GFX_iron_dawn_btn_ww"
+			pdx_tooltip = "REBORN_WW_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_ww_window"
+		position = { x = -720 y = 190 }
+		size = { width = 560 height = 470 }
+		orientation = upper_right
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_ww_frame"
+		}
+
+		iconType = { name = "reborn_ww_banner" spriteType = "GFX_reborn_cn_ww_banner" position = { x = 12 y = 12 } alwaystransparent = yes }
+		iconType = { name = "reborn_ww_rowbg_st" spriteType = "GFX_reborn_cn_ww_row" position = { x = 18 y = 162 } alwaystransparent = yes }
+		iconType = { name = "reborn_ww_rowbg_suez" spriteType = "GFX_reborn_cn_ww_row" position = { x = 18 y = 220 } alwaystransparent = yes }
+		iconType = { name = "reborn_ww_rowbg_panama" spriteType = "GFX_reborn_cn_ww_row" position = { x = 18 y = 278 } alwaystransparent = yes }
+		iconType = { name = "reborn_ww_rowbg_kiel" spriteType = "GFX_reborn_cn_ww_row" position = { x = 18 y = 336 } alwaystransparent = yes }
+		iconType = { name = "reborn_ww_rowbg_hormuz" spriteType = "GFX_reborn_cn_ww_row" position = { x = 18 y = 394 } alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ww_close_button"
+			position = { x = -52 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_ww_title"
+			position = { x = 26 y = 86 }
+			font = "hoi_20b"
+			text = "REBORN_WW_TITLE"
+			maxWidth = 460
+			maxHeight = 28
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "reborn_ww_st_text"
+			position = { x = 24 y = 166 }
+			font = "hoi_16mbs"
+			text = "REBORN_WW_ST_ROW"
+			maxWidth = 380
+			maxHeight = 50
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ww_st_button"
+			position = { x = 412 y = 174 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_WW_ST_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_WW_ST_BTN_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ww_suez_text"
+			position = { x = 24 y = 224 }
+			font = "hoi_16mbs"
+			text = "REBORN_WW_SUEZ_ROW"
+			maxWidth = 380
+			maxHeight = 50
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ww_suez_button"
+			position = { x = 412 y = 232 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_WW_SUEZ_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_WW_SUEZ_BTN_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ww_panama_text"
+			position = { x = 24 y = 282 }
+			font = "hoi_16mbs"
+			text = "REBORN_WW_PANAMA_ROW"
+			maxWidth = 380
+			maxHeight = 50
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ww_panama_button"
+			position = { x = 412 y = 290 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_WW_PANAMA_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_WW_PANAMA_BTN_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ww_kiel_text"
+			position = { x = 24 y = 340 }
+			font = "hoi_16mbs"
+			text = "REBORN_WW_KIEL_ROW"
+			maxWidth = 380
+			maxHeight = 50
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ww_kiel_button"
+			position = { x = 412 y = 348 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_WW_KIEL_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_WW_KIEL_BTN_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "reborn_ww_hormuz_text"
+			position = { x = 24 y = 398 }
+			font = "hoi_16mbs"
+			text = "REBORN_WW_HORMUZ_ROW"
+			maxWidth = 380
+			maxHeight = 50
+			format = left
+		}
+		buttonType = {
+			name = "reborn_ww_hormuz_button"
+			position = { x = 412 y = 406 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_WW_HORMUZ_BTN"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_WW_HORMUZ_BTN_TT"
+			clicksound = click_default
+		}
+	}
+}

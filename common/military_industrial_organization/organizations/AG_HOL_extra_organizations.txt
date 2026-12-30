@@ -1,0 +1,99 @@
+HOL_aviolanda_organization = {
+	include = generic_naval_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_2
+
+	allowed = {
+		original_tag = HOL
+	}
+
+	visible = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	available = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_aviolanda_flying_boat_hulls
+		name = HOL_mio_trait_aviolanda_flying_boat_hulls
+		icon = GFX_generic_mio_trait_icon_air_range
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_patrol_fuel_tanks
+		all_parents = { generic_mio_trait_patrol_fuel_tanks }
+		position = { x = 0 y = 2 }
+		equipment_bonus = {
+			air_range = 0.1
+			surface_detection = 0.05
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_aviolanda_torpedo_racks
+		name = HOL_mio_trait_aviolanda_torpedo_racks
+		icon = GFX_generic_mio_trait_icon_naval_strike_attack
+		special_trait_background = yes
+		relative_position_id = generic_mio_larger_bomb_loads
+		all_parents = { generic_mio_larger_bomb_loads }
+		position = { x = 0 y = 1 }
+		equipment_bonus = {
+			naval_strike_attack = 0.08
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+}
+
+HOL_philips_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_2
+
+	allowed = {
+		original_tag = HOL
+	}
+
+	visible = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	available = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_philips_radio_sets
+		name = HOL_mio_trait_philips_radio_sets
+		icon = GFX_generic_mio_trait_icon_reliability
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_efficient_scale_up
+		all_parents = { generic_mio_trait_efficient_scale_up }
+		position = { x = 0 y = 1 }
+		limit_to_equipment_type = { support_equipment }
+		equipment_bonus = {
+			reliability = 0.1
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_philips_vacuum_tubes
+		name = HOL_mio_trait_philips_vacuum_tubes
+		icon = GFX_generic_mio_trait_icon_efficiency_cap
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_private_tenders
+		all_parents = { generic_mio_trait_private_tenders }
+		position = { x = 0 y = 1 }
+		production_bonus = {
+			production_efficiency_cap_factor = 0.05
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+}

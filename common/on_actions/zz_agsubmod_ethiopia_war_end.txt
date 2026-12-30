@@ -1,0 +1,35 @@
+on_actions = {
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					tag = ITA
+					country_exists = ETH
+					ETH = {
+						is_ai = yes
+						has_capitulated = yes
+						is_in_faction = no
+					}
+					OR = {
+						has_war_with = ETH
+						any_country = {
+							is_subject_of = ITA
+							has_war_with = ETH
+						}
+					}
+					NOT = {
+						any_other_country = {
+							NOT = { tag = ETH }
+							is_in_faction_with = ETH
+						}
+					}
+				}
+				annex_country = {
+					target = ETH
+					transfer_troops = no
+				}
+			}
+		}
+	}
+
+}

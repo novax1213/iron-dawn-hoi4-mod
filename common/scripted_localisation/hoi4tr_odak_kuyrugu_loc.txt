@@ -1,0 +1,104 @@
+# HOI4TR odak kuyrugu (v9, 12.12.2026). BOM YOK. Adlar/simgeler: hoi4tr_odak_kuyrugu_veri_loc*.txt (uretilmis).
+defined_text = {
+	name = hoi4tr_oq_qstatus
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 1 } }
+		localization_key = HOI4TR_OQ_S1
+	}
+	text = {
+		trigger = {
+			check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 3 }
+			has_country_flag = hoi4tr_oq_paused
+		}
+		localization_key = HOI4TR_OQ_S3P
+	}
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 3 } }
+		localization_key = HOI4TR_OQ_S3
+	}
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 4 } }
+		localization_key = HOI4TR_OQ_S4
+	}
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 5 } }
+		localization_key = HOI4TR_OQ_S5
+	}
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 6 } }
+		localization_key = HOI4TR_OQ_S6
+	}
+	text = {
+		trigger = { check_variable = { hoi4tr_oq_st^hoi4tr_oq_i = 8 } }
+		localization_key = HOI4TR_OQ_S8
+	}
+	text = {
+		localization_key = HOI4TR_OQ_S2
+	}
+}
+
+defined_text = {
+	name = hoi4tr_oq_summary
+	text = {
+		trigger = {
+			has_country_flag = hoi4tr_oq_paused
+			has_country_flag = hoi4tr_oq_cancel_paused
+		}
+		localization_key = HOI4TR_OQ_SUM_CANCEL_PAUSED
+	}
+	text = {
+		trigger = { has_country_flag = hoi4tr_oq_paused }
+		localization_key = HOI4TR_OQ_SUM_PAUSED
+	}
+	text = {
+		trigger = { hoi4tr_oq_idle = no }
+		localization_key = HOI4TR_OQ_SUM_BUSY
+	}
+	text = {
+		localization_key = HOI4TR_OQ_SUM_IDLE
+	}
+}
+
+defined_text = {
+	name = hoi4tr_oq_pause_label
+	text = {
+		trigger = { has_country_flag = hoi4tr_oq_paused }
+		localization_key = HOI4TR_OQ_RESUME
+	}
+	text = {
+		localization_key = HOI4TR_OQ_PAUSE_TXT
+	}
+}
+
+defined_text = {
+	name = hoi4tr_oq_hide_label
+	text = {
+		trigger = { has_country_flag = hoi4tr_oq_hide }
+		localization_key = HOI4TR_OQ_SHOW_TXT
+	}
+	text = {
+		localization_key = HOI4TR_OQ_HIDE_TXT
+	}
+}
+
+defined_text = {
+	name = hoi4tr_oq_stopped_btn_label
+	text = {
+		trigger = { has_country_flag = hoi4tr_oq_cancel_paused }
+		localization_key = HOI4TR_OQ_STOPPED_TXT
+	}
+	text = {
+		localization_key = HOI4TR_OQ_PAUSED_TXT
+	}
+}
+
+defined_text = {
+	name = hoi4tr_oq_stopped_btn_tt
+	text = {
+		trigger = { has_country_flag = hoi4tr_oq_cancel_paused }
+		localization_key = HOI4TR_OQ_STOPPED_TT
+	}
+	text = {
+		localization_key = HOI4TR_OQ_PAUSED_TT
+	}
+}

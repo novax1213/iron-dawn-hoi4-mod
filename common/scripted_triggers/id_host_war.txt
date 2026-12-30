@@ -1,0 +1,18 @@
+id_ht_can_start_war = {
+    id_ht_world_pair = yes
+    var:global.id_ht_actor = { NOT = { has_war_with = global.id_ht_target } }
+}
+id_ht_can_end_war = {
+    id_ht_world_pair = yes
+    var:global.id_ht_actor = { has_war_with = global.id_ht_target }
+}
+id_ht_can_declare_war = {
+    id_ht_can_start_war = yes
+    var:global.id_ht_actor = {
+        has_wargoal_against = global.id_ht_target
+        NOT = { is_ally_with = global.id_ht_target }
+    }
+}
+id_ht_can_invite_faction = {
+    id_ht_world_pair = yes
+}

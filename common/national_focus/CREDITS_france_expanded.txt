@@ -1,0 +1,546 @@
+### FRANCE EXPANDED
+### Steam Workshop 3133019320, surum 1.4
+### Aktarim: 22 Eylul 2026
+###
+### Kullanici karari: "hepsini entegre o modun."
+###
+###
+### ==========================================================================
+### AKTARILAN
+### ==========================================================================
+###     885 dosya, 55,3 MB.
+###     Modun icerik alanlarinin tamami: common, events, history, interface,
+###     localisation (english + french), gfx, music.
+###
+###     gfx/interface   398 dosya      history/states    83 dosya
+###     gfx/leaders     127            common/*          ~60
+###     gfx/flags        96            events            ~12
+###     gfx/event_pic    34            localisation      ~18
+###
+###
+### ==========================================================================
+### HARITA ALINMADI - teknik zorunluluk, tercih degil
+### ==========================================================================
+###     FE dort harita dosyasi gonderiyor:
+###         map/definition.csv   map/adjacencies.csv
+###         map/railways.txt     map/terrain.bmp
+###
+###     Olculdu: FE'nin definition.csv'si vanilla'nin BIREBIR aynisi.
+###         vanilla 13414 vilayet | AGORA 13465 | FE 13414
+###         FE'nin ekledigi vilayet: 0
+###         FE ile AGORA arasinda ayni numara farkli renk: 0
+###
+###     AGORA haritaya 51 vilayet eklemis. FE'nin vanilla kopyasini almak o
+###     51 vilayeti ve onlara bagli her eyaleti silerdi - harita komple
+###     bozulurdu. FE zaten haritada hicbir sey degistirmiyor, o dosyalar
+###     sadece tasima fazlasi. Bu yuzden map/ klasoru aktarilmadi.
+###
+###     Ayni sekilde FE'nin 83 history/states dosyasi SIFIR yeni eyalet
+###     kimligi getiriyor; hepsi mevcut eyaletleri yeniden yaziyor. Bizim
+###     1119-1129 araligimizla da, AGORA'nin eyaletleriyle de cakisma yok.
+###
+###
+### ==========================================================================
+### FRANSA: IKI MOD, IKI AYRI ELDEN GECIRME
+### ==========================================================================
+###     Bu ikisi Fransa'yi birbirinden bagimsiz bastan yaziyor.
+###
+###     AGORA'nin Fransasi - ana agac YOK, vanilla'nin french_focus'unu
+###     kullaniyor, uzerine on ayri agac koyuyor:
+###         france_beginning     9 odak      free_france         63
+###         france_shared      199          vichy_france        32
+###         france_bonapartist  75          france_communist    46
+###         france_democratic   62          france_fascist      51
+###         france_queenist     60          france_royalist     34
+###
+###     FE'nin Fransasi - ana agaci komple degistiriyor:
+###         france.txt         513 odak   (vanilla 173 KB -> 566 KB)
+###         free_france         51        vichy_france        42
+###         provisional_france  37
+###
+###     Kullanici "hepsi" dedigi icin FE'nin surumleri alindi. AGORA'nin
+###     on Fransiz agaci DOSYA ADLARI FARKLI oldugu icin silinmedi -
+###     france_*.txt adlari FE'de yok, yan yana yukleniyorlar. FE yalniz
+###     vanilla'nin france.txt'sini ve AGORA'nin free_france / vichy_france /
+###     abdacom dosyalarini golgeliyor.
+###
+###     Aktarim oncesi tahmin 212 kirik atifti. Aktarim sonrasi OLCUM:
+###     dokuz kirik odak atifi. Cunku AGORA'nin agaclari buyuk olcude kendi
+###     kendine yeten dosyalar.
+###
+###
+### ==========================================================================
+### BIZIM DOSYALARIMIZLA CAKISAN 13 DOSYA - birlestirildi
+### ==========================================================================
+###     FE surumu taban alindi, bizim eklerimiz uzerine yeniden uygulandi.
+###
+###     On Cinhindi eyaleti   add_core_of = JIC geri kondu
+###         1017 Trung Bo, 1066 Mekong Delta, 1067 Battambang, 1068 Bassac,
+###         1069 Lan Chang, 286 Indochina, 670 Laos, 671 Annam, 741 Cambodia
+###         434 Arunachal Pradesh -> CHI + PRC
+###         FE bu eyaletlerin sahipligini FRA'dan VIN'e cekiyor; o
+###         degisiklik KORUNDU, biz yalniz kendi core satirimizi ekledik.
+###
+###     common/countries/cosmetic.txt
+###         ITA_adriatic, LBA_loyal_dominion, ITA_ostrogoth,
+###         TUR_helleno_turkism geri kondu.
+###
+###     common/bookmarks/the_gathering_storm.txt
+###         default_country = LBA ve LBA yer imi girdisi geri kondu.
+###         Not: AGORA bu dosyada vanilla'nin 41 ulkesini 22'ye indirmisti;
+###         FE'nin surumu vanilla tabanli oldugu icin simdi 42 ulke var.
+###         blitzkrieg.txt'te de AGORA 34 -> 1'e indirmisti, simdi 34.
+###
+###     events/LAR_Spain.txt
+###         iki puppet -> set_autonomy protectorate degisikligimiz geri kondu.
+###
+###
+### ==========================================================================
+### FE'NIN KENDI HATALARI - DUZELTILDI
+### ==========================================================================
+###     1. events/anton.txt - kapanmamis parantez
+###        fra.4 olay blogu (satir ~567) hic kapanmiyor: 189 acilis,
+###        188 kapanis. Motor dosyanin kalanini yanlis okur.
+###        Kaynakta da bozuk, bizim kopyalamamizdan degil.
+###        -> eksik kapanis eklendi.
+###
+###     2. history/units/FRA_1939_naval_legacy.txt - kapanmamis parantez
+###        instant_effect blogu (satir ~340): 549 acilis, 548 kapanis.
+###        Kaynakta da bozuk. -> eksik kapanis eklendi.
+###
+###     3. GER_stasi_modifier iki kere tanimli
+###        AGORA wuw_dynamic_modifiers.txt icinde tanimliyor, FE de kendi
+###        zz_dynamic_modifiers.txt'sinde. Ikisi de etkin -> duplicate
+###        database id. -> FE'nin 20 satirlik kopyasi kaldirildi.
+###
+###     4. France.447 diye bir olay yok
+###        FE'nin vichy_france.txt'si VIC_emergency_powers odaginda
+###        France.447'yi cagiriyor. O olay ne vanilla'da, ne AGORA'da, ne de
+###        FE'nin kendisinde tanimli. -> cagri kaldirildi, odagin gercek
+###        odulu (add_country_leader_trait = emergency_powers) yerinde.
+###
+###
+### ==========================================================================
+### AKTARIM SONRASI OLCUM
+### ==========================================================================
+###     gercek cift olay tanimi        0   (9599 olay tanimi tarandi)
+###     gercek cift odak tanimi        0
+###     cift dinamik degistirici       0   (GER_stasi_modifier duzeltildi)
+###     karsiliksiz eyalet atifi       0
+###     FE Fransiz odaklarinin metni   578/578 tam
+###     mod butunlugu                  538 txt, 113 yml, 54 gfx - hepsi
+###                                    parantez dengeli, yml'lerde BOM var
+###
+###     NOT: ilk denetimlerde yuzlerce sahte "cift tanim" cikti. Iki desen
+###     hatasiydi: (a) dosyalar CRLF, `[ \t]*$` satir sonundaki \r yuzunden
+###     tutmuyordu; (b) `country_event = { id = X days = 2 }` gibi CAGRILAR
+###     tanim sayiliyordu. Ikisi de duzeltildikten sonra gercek sayi sifir.
+###
+###
+### ==========================================================================
+### KALAN - FE'nin kendi olu atiflari, dokunulmadi
+### ==========================================================================
+###     Bunlar FE'nin baska modlardan ya da kendi eski surumunden kalma
+###     atiflari. error.log'a satir yazarlar ama oynanisi kirmazlar.
+###
+###     odak (6 tane, FE kaynakli)
+###         BEL_european_community, BEL_the_council_of_europe
+###             autonomous_states/wuw_european_union_puppet.txt
+###             (WuW DLC odaklari - DLC yoksa zaten tanimsiz)
+###         BRA_invite_foreign_companies   FRA_organization.txt
+###         FRA_ally_with_the_poles        FPMdecisions.txt
+###         FRA_intervention_in_north_africa   decisions/FRA.txt
+###         IRQ_demand_greater_stake_in_the_company, IRQ_kurdish_revolt,
+###         IRQ_nationalize_the_anglo_iraqi_oil_company   FPMevents.txt
+###
+###     fikir (FE kaynakli olanlar)
+###         COG_the_arme_populaire_de_liberation_idea, FPM_the_national_bloc,
+###         FRA_Protected_by_the_maginot_line, FRA_disjointed_government
+###         ve birkac tane daha (france.txt, FPM_on_actions.txt)
+###
+###     Istenirse tek tek R56/vanilla karsiliklariyla tamamlanabilir ya da
+###     atiflar kaldirilabilir. Oyun turunda error.log'a bakmak daha verimli:
+###     bu atiflarin cogu ancak ilgili odak tamamlaninca tetiklenir.
+###
+###
+### ==========================================================================
+### ONCEDEN VAR OLAN, FE ILE ILGISIZ
+### ==========================================================================
+###     Saudi_Arabia_plus.txt, china_nationalist.txt, Azerbaijan.txt,
+###     persia.txt, soviet.txt icindeki karsiliksiz fikir ve olay atiflari
+###     onceki aktarimlardan kaliyor. ww_BEL_* ve ww_congo_* olaylari
+###     sahip olunmayan DLC'lere ait.
+###
+###
+### URETIM BETIKLERI
+###     scratchpad/fe_analiz.py        catisma yuzeyi
+###     scratchpad/fe_bagimlilik2.py   iki yonlu bagimlilik olcumu
+###     scratchpad/fe_cift.py          cift tanim on taramasi
+###     scratchpad/fe_aktar.py         kopyalama
+###     scratchpad/fe_birlestir.py     10 eyalet dosyasi
+###     scratchpad/fe_birlestir2.py    cosmetic / bookmark / LAR_Spain
+###     scratchpad/fe_onar.py          GER_stasi_modifier + France.447
+###     scratchpad/fe_olay.py          tanim/cagri ayrimi
+###     scratchpad/fe_denetim2.py      aktarim sonrasi tam denetim
+###
+###
+### ==========================================================================
+### ILK OYUN TURU - ONARIMLAR
+### 22 Eylul 2026
+### ==========================================================================
+###
+### GOLGE KAYBI - benim aktarim hatam, en buyuk grup
+###     FE bir paylasimli dosyayi kendi surumuyle degistirdiginde AGORA'nin
+###     ayni dosyaya eklemis oldugu tanimlar gizleniyor. Aktarimda bunu
+###     yalnizca bizim 13 dosyamiz icin kontrol etmistim; asil kayip baska
+###     dosyalardaydi. Hepsi FE surumu TABAN kalacak sekilde geri eklendi -
+###     FE'nin kendi tanimlarina dokunulmadi, yalniz FE'de OLMAYAN adlar
+###     AGORA'dan alindi.
+###
+###     common/countries/cosmetic.txt              163 kozmetik tag
+###         (545'e tamamlandi, eksik kalan yok)
+###     common/ideas/france.txt                     47 Fransiz fikri
+###     common/characters/FRA.txt                   20 Fransiz karakteri
+###         FRA_gabriel_auphan ve FRA_jean_marie_abrial dahil - log'daki
+###         fra_completed.txt hatalari bunlardandi
+###     common/decisions/FRA.txt                    10 karar (97'ye cikti)
+###     common/ai_strategy/FRA.txt                  11 AI stratejisi
+###     common/ai_strategy_plans/*                  12 AI plani
+###     common/characters/SYR.txt                    1 karakter FRA_henri_dentz
+###     common/country_tag_aliases/tag_aliases.txt  13 alias
+###         AAR ACR ARC BRC BUS BZE CVE END FAR IBR IJA JAC PRS
+###         Log'daki "Unknown effect-type: BRC / BZE / ACR / AAR / END"
+###         satirlarinin tamami bundandi - ARG, BRA, SPR, brazil ve
+###         portugal dosyalarinda yaklasik 60 satir.
+###     common/raids/categories/raid_categories.txt  naval_commando_raids
+###         INS, AST ve SIA'nin baskin turleri buna bagliydi.
+###     organizations/FRA_organization.txt           3 kurulus
+###         FRA_amx_organization, FRA_SNCAC_organization,
+###         FRA_levasseur_organization - odak agaci mio: ile cagiriyordu.
+###     common/bookmarks/*.txt                       AGORA surumune donuldu
+###         AGORA bu iki yer imini bilerek budamis (41 -> 22 ve 34 -> 1),
+###         cunku kendi iceriginde vanilla'nin o odaklari ve fikirleri yok.
+###         FE'nin vanilla tabanli surumu yuzlerce "Invalid focus" ve
+###         "Invalid idea" satiri uretiyordu. Bizim LBA eklememiz uzerine
+###         yeniden uygulandi.
+###
+###
+### FE'NIN KENDI HATALARI
+###     common/raids/land_infiltration_custom_fml.txt
+###         15 yorum satiri diyez isaretini kaybetmis ("list of equipment
+###         archetypes and numbers", "Raiding unit modifiers", "Target
+###         Modifiers", "Damage to unit", "Unit Experience", "Other unit
+###         effects"). Motor onlari kod saniyor, dosyanin yarisini
+###         okuyamiyor ve FFI_weapons_depot_raid hic yuklenmiyordu.
+###         NOT: 32-57 arasindaki "infantry_equipment < 0" gibi satirlar
+###         gecerli karsilastirma, dokunulmadi.
+###
+###     FRA_organization.txt - FRA_aeb_organization iki kere tanimliydi
+###         (production_capacity_factor 0.1 ve 0.05). Motor ilkini
+###         kullaniyordu; ikinci tanim kaldirildi, deger degismedi.
+###
+###     common/ideas/france.txt - sncf, smn, csf, cfp
+###         AGORA'nin france_completed_ideas.txt dosyasinda zaten tanimli,
+###         "Duplicate idea" veriyorlardi. FE'nin kopyalari kaldirildi.
+###
+###     common/national_focus/france.txt
+###         remove_core x5 ve add_core x4 - eski HOI4 sozdizimi, artik
+###         gecersiz. Eyalet kapsamina cevrildi:
+###             remove_core = 670   ->   670 = { remove_core_of = THIS }
+###
+###     common/ideas/empire.txt
+###         hidden_modifier fikir icinde gecerli degil; biri modifier
+###         yapildi, digeri zaten bir modifier blogunun icindeydi, sarmali
+###         kaldirildi. can_join_opposite_factions diye bir modifier yok,
+###         satir silindi.
+###
+###     common/characters/VIN.txt
+###         Uc karakterde karakter duzeyinde visible blogu vardi, gecersiz.
+###         Ucunde de hemen ustunde ayni kosulu tasiyan available blogu
+###         oldugu icin kontrol kaybolmadan kaldirildi.
+###
+###     relative_position_id sirasi - 14 odak
+###         free_france 6, provisional_france 4, vichy_france 4 odak,
+###         konumunu KENDINDEN SONRA yazilmis bir odaga gore veriyordu.
+###         HOI4 hedefin daha once yazilmis olmasini sart kosuyor; aksi
+###         halde odak sifir noktasina dusuyor ve agacta ust uste biniyor.
+###         Odak bloklari topolojik siralandi. Metin birebir tasindi -
+###         dosya uzunlugu bayt bayt ayni kaldi, yalniz sira degisti.
+###
+###     FRA_the_marshall_plan - yanlis kosullu ikon sozdizimi
+###         FE soyle yazmisti:
+###             icon = { trigger = { ... }  value = GFX_x }
+###         HOI4'un odak ikonu bicimi bu degil. Vanilla'nin bicimine
+###         cevrildi:
+###             icon = { GFX_x = { <kosul> }   GFX_y = yes }
+###         Dort hatayi birden kapatiyor: "Non assign trigger" iki kere,
+###         "does not have a default icon case", "Missing icon" ve shine.
+###
+###     vichy_france.txt - ulke kapsaminda eyalet etkisi
+###         add_extra_state_shared_building_slots ve
+###         add_building_construction dogrudan completion_reward icindeydi.
+###         Ayni dosyanin baska yerindeki dogru kullanimin sarmali
+###         (random_owned_state + limit) eklendi.
+###
+###     Eksik shine sprite'lari
+###         GFX_focus_FRA_avantgarde ve
+###         GFX_focus_generic_vichy_france_triumphant_focus tanimliydi ama
+###         shine karsiliklari yoktu.
+###         -> interface/AGORA_FE_focus_shine.gfx
+###         Doku yollari kaynak gfx dosyalarindan OKUNDU, tahmin degil.
+###
+###     gfx/entities/fml_French_Tanks.asset -> zz_fml_French_Tanks.asset
+###         HOI4 asset dosyalarini ad sirasiyla okuyor ve bir clone hedefi
+###         daha once kayitli olmali. "fml_" adi vanilla'nin
+###         units_artillery.asset ve units_cavalry.asset dosyalarindan
+###         ONCE geliyordu, o yuzden FRA_artillery_entity ve
+###         FRA_cavalry_entity bulunamiyordu - 12 hata satiri.
+###         "zz_" oneki sonra okunmasini sagliyor.
+###
+###
+### KALAN - dokunulmadi, sebepleri
+###     "Couldn't find parent clone entity FRA_medium_armor_1_entity" (1)
+###         Bu entity hicbir katmanda yok. Log'un basinda "Could not find
+###         DLC 'French Tanks Unit Pack'" yaziyor - FE o DLC'nin modelini
+###         klonluyor. DLC alinmadan cozulemez.
+###
+###     "Duplicate of ... entity added to entity system" (4)
+###         FE infantry_rifle_entity, infantry_2_entity,
+###         FRA_infantry_2_entity ve FRA_vehicle_infantry_rifle_entity'yi
+###         bilerek yeniden tanimliyor (kendi modelleri). Son tanim
+###         kazaniyor, yani FE'nin modeli yukleniyor - istenen davranis.
+###         Uyari, hata degil.
+###
+###     "Subunit is not of support type: elephantry" (1)
+###         Onceki turlardan, bilincli tercih.
+###
+###     "recruit_character should only happen in game/history files"
+###         france.txt:2713 - FE'nin tercihi, oyunu kirmiyor.
+###
+###     FRA_jet_effort2 / FRA_nuclear_effort tek tarafli mutually_exclusive
+###         FE'nin dengesi; duzeltmek agacin anlamini degistirir.
+###
+###
+### DOGRULAMA
+###     mod: 2710 dosya | 539 txt, 113 yml, 55 gfx
+###     parantez dengesi hepsinde tam, yml'lerin hepsinde BOM var,
+###     mod icinde yedek dosya yok.
+###     AGORA'nin FRA kararlari: 63/63 mevcut (bizde toplam 97).
+###     AGORA'nin kozmetik tag'leri: 545/545 mevcut, eksik yok.
+###
+###
+### URETIM BETIKLERI (bu tur)
+###     scratchpad/fe_onar.py ... fe_onar5.py
+###     scratchpad/fe_sirala.py            odak topolojik siralama
+###     scratchpad/fe_golge_kaybi.py       golge kaybi taramasi
+###     scratchpad/fe_golge_birlestir.py   kayip tanimlarin geri eklenmesi
+###
+###
+### ==========================================================================
+### IKINCI OYUN TURU - BIRLESTIRICI HATASI VE ONARIMI
+### 22 Eylul 2026
+### ==========================================================================
+###
+### BENIM HATAM - once bunu
+###     Gecen turdaki golge birlestiricisi blok konumlarini YORUMSUZ metinde
+###     buluyor, sonra ORIJINAL metinden o ofsetlerle diliml1yordu. Yorumlar
+###     silindigi icin ofsetler kayiyor ve bloklar kimligin ORTASINDAN
+###     kesiliyordu:
+###         "FRA_disjointed_government"  ->  "vernment"
+###         "equipment"                  ->  "quipment"
+###         "research_slot_2"            ->  "rch_slot_2"
+###     Alti dosya bozuldu ve oyun onlari yarim okudu.
+###
+###     COZUM: dosyalar yedekten geri alindi, birlestirme yorumlari ve
+###     tirnak icini ATLAYAN ama ofset kaydirmayan bir tarayiciyla
+###     yeniden yapildi. Sonuc dogrulandi - sekiz dosyanin hepsinde
+###     parantez dengesi tam, kesik kimlik yok.
+###
+###     Yeniden eklenen:
+###         cosmetic.txt                       146 kozmetik tag
+###         ideas/france.txt                    46 fikir
+###         characters/FRA.txt                  17 karakter
+###         decisions/FRA.txt                    8 karar
+###         ai_strategy/FRA.txt                 12 strateji
+###         ai_strategy_plans/*                 11 plan
+###
+###     FRA_henri_dentz cift tanimliydi ("Multiple character have the tag").
+###     Sebep: kontrol AGORA'nin kendi dosyalarini da sayiyordu ama onlar
+###     bizim tarafimizdan GOLGELENIYOR - yani etkin degiller. Kontrol
+###     golge kuralina gore yeniden yazildi; karakter artik yalniz
+###     characters/FRA.txt icinde, bir kez.
+###
+###
+### EYALET VE VILAYET CAKISMALARI - gercek entegrasyon sorunu
+###     AGORA Suriye'yi (Latakia 1082, Homs 1083) ve Pasifik'i
+###     (Vanuatu 1071) bolup vilayetleri ana eyaletlerden almis. FE'nin
+###     ana eyalet dosyalari VANILLA KOPYASI oldugu icin onlari hala
+###     sahipleniyordu:
+###         680 Deir-az-Zur  <-> 1083 Homs      7513 10383 12316 12442
+###         635 New Caledonia<-> 1071 Vanuatu   1237 4247 12120
+###         677 Aleppo       <-> 1083 Homs      1056 1072
+###         677 Aleppo       <-> 1082 Latakia   1088 10087
+###     -> 11 vilayet FE'nin dosyalarindan cikarildi.
+###
+###     Ters yonde: AGORA'nin ekledigi uc vilayet sahipsiz kalmisti
+###     ("MAP_ERROR: land province has no state").
+###         13441, 13456  ->  677 Aleppo
+###         13457         ->  554 Syria
+###     -> kendi eyaletlerine geri eklendi.
+###
+###     Dogrulandi: cakisan vilayet 0, sahipsiz kara vilayeti 0.
+###
+###
+### ONCEKI OTURUMLARDAN KALAN GOLGE KAYBI
+###     common/ideas/azerbaijan.txt - 29 AGORA fikri
+###     Bu FE ile ilgili degil; onceki bir aktarimda dusmus. AGORA'nin
+###     yer imi ve Azerbaycan odak agaci onlara atif yapiyor. Yer imi
+###     AGORA surumune donunce hata gorunur oldu. Geri eklendi.
+###
+###
+### FE'NIN KENDI HATALARI - ikinci tur
+###     common/raids/land_infiltration_custom_fml.txt
+###         Satir SONUNDAKI yorumlar da diyez kaybetmis:
+###             start_reference = 15  Resistance below 15 doesn't help
+###             reference = 4  More than 4 DIVs in the target Province...
+###             damage = 1  levels of damage
+###         Motor "15 Resistance" ve "1 levels" diye okuyup patliyordu.
+###         Alti satir onarildi; dosyada duz metin satiri kalmadi.
+###
+###     provisional_france.txt:1622
+###         `FML_ffi = yes = yes` - ikinci atama fazla, parser patliyor.
+###
+###     events/anton.txt:72
+###         every_core_state icinde `is_controlled_by = VIC` ETKI olarak
+###         yazilmis; o bir tetikleyici. limit sarmaline alindi.
+###
+###     FRA_organization.txt
+###         has_mio_trait ve unlock_mio_policy_tooltip TOKEN bekler,
+###         gorunen adi degil. Iki atif token'a cevrildi
+###         (FRA_mio_trait_standardized_turrets_apx).
+###
+###
+### KALAN - dokunulmadi
+###     FRA_medium_armor_1_entity (1)
+###         "French Tanks Unit Pack" DLC'si yok; FE o modeli klonluyor.
+###
+###     "Duplicate of ... entity" (4)
+###         FE kendi modellerini bilerek yeniden tanimliyor, son tanim
+###         kazaniyor - istenen davranis.
+###
+###     form_commonwealth (1)
+###         Vanilla'nin kararI; AGORA formable_nation_decisions.txt'yi
+###         kendi surumuyle degistirip bu karari BILEREK dusurmus.
+###         FE'nin FPMevents.txt'si onu activate_decision ile cagiriyor.
+###         Vanilla surumunu geri koymak AGORA'nin formable sistemiyle
+###         catisabilir, o yuzden birakildi.
+###
+###     FRA_jet_effort2 / FRA_nuclear_effort tek tarafli mutually_exclusive
+###     elephantry (1)
+###     recruit_character uyarilari - FE bunu cok kullaniyor, oyunu kirmiyor
+###     FMLevents.txt:1024 medium_tank_equipment, france.390 base-factor
+###     border war on_win / on_lose / on_cancel
+###     loc key collisions - bilincli ezmeler
+###
+###
+### DOGRULAMA
+###     mod: 2710 dosya | 539 txt, 113 yml, 55 gfx
+###     parantez dengesi hepsinde tam, yml'lerde BOM var, yedek yok
+###     cakisan vilayet 0 | sahipsiz kara vilayeti 0
+###     golge kaybi: atif alan gercek kayip 0
+###     (kalan 16 "kayip" efekt anahtari ve focus_tree alani - yanlis pozitif)
+###
+###
+### ==========================================================================
+### UCUNCU OYUN TURU - SINIR SAVASI HATASI VE BUYUK GOLGE KAYBI
+### 22 Eylul 2026
+### ==========================================================================
+###
+### HATA
+###     [effectimplementation.cpp]: invalid on_win / on_lose / on_cancel
+###     event for start border war   (iki kez, toplam alti satir)
+###
+### KOK SEBEP - golge kaybi, yine
+###     Tum etkin katmanlardaki her start_border_war blogu tarandi. Tek
+###     sorunlu blok AGORA'nin france_queenist.txt dosyasindaki Navarre
+###     sinir savasi cikti; french_border_conflict.2/.3/.4 olaylarini
+###     cagiriyor ama bu olaylar tanimli degildi.
+###
+###     Sebep: AGORA bu olaylari events/France.txt icinde tanimliyor.
+###     France Expanded'in ayni adli dosyasi bizim modda o dosyayi
+###     ezdigi icin AGORA'nin oradaki tum tanimlari gizlendi.
+###
+###     Kaybolan 34 olay:
+###         qof.*                    31 - Fransa Kralicesi odak agacinin
+###                                       TAMAMI. Odak agaci duruyordu ama
+###                                       hicbir odagi olay uretmiyordu.
+###         french_border_conflict.*  3 - Navarre sinir savasi sonuclari
+###     Hepsine hala atif vardi (france_queenist.txt).
+###
+### COZUM
+###     events/AGORA_France_golge_kurtarma.txt  (yeni, 1147 satir)
+###         add_namespace = qof
+###         add_namespace = french_border_conflict
+###         + AGORA'dan alinan 34 olay blogu
+###     FE'nin events/France.txt dosyasina DOKUNULMADI; yalniz FE'de
+###     bulunmayan olaylar ayri dosyaya alindi. Boylece iki mod da
+###     kendi Fransa olaylarini koruyor.
+###
+###     Dogrulandi: parantez dengesi 0, cift tanim yok, namespace'ler
+###     birer kez, atif yapilan fikir/odak/eyalet/kozmetik tag hepsi var.
+###
+###
+### EKSIK LOCALISATION - AGORA'nin kendi bosLugu
+###     qof.15.d ... qof.19.d  (bes desc anahtari)
+###     AGORA baslIklari yazmis, aciklamalari yazmamis. Olaylar zaten hic
+###     atesLenmedigi icin fark edilmemis. Simdi gorunur hale geldiler.
+###         qof.15 Almanya'ya Alsace-Lorraine ultimatomu
+###         qof.16 Belcika ve Luksemburg'a katilma ultimatomu
+###         qof.17 Italya'ya Tunus ultimatomu
+###         qof.18 ABD'den Louisiana satin alma teklifi
+###         qof.19 Iskocya icin siyasi destek istegi
+###     -> localisation/english/AGORA_FRA_qof_eksik_l_english.yml
+###        Vanilla tonunda, kisa ve diplomatik yazildi.
+###
+###
+### MOD GENELI GOLGE TARAMASI
+###     events/ klasorunun tamami tarandi: bizim ezdigimiz her olay
+###     dosyasi kaynagiyla karsilastirildi.
+###         golgelenip kimlik kaybeden olay dosyasi : 0
+###         atif alan kayip olay                    : 0
+###     Ayni tarama common/ icin de tekrarlandi. Kalan bulgular yanlis
+###     pozitif: bir odak adiyla ayni ada sahip FIKIR atiflari, baska
+###     klasorde tanimli olay kimlikleri, ve kullanilmayan loc anahtarlari.
+###
+###     Gercekten tanimsiz kalan tek grup, daha once de belgelenen
+###     has_completed_focus tetikleyicileri (vanilla/baska mod odaklari;
+###     bizim daha buyuk odak agaclarimiz onlari degistirdi). Benzer adli
+###     karsiligi olmadigi difflib ile 18.563 odak uzerinde dogrulandi.
+###
+###
+### ONCEKI TURDAN KAPANAN MADDELER
+###     border war on_win / on_lose / on_cancel   -> ONARILDI (bu tur)
+###     FMLevents.txt medium_tank_equipment       -> medium_tank_chassis
+###     france.390 mean_time_to_happen            -> kaldirildi
+###     FRA_jet_effort2 tek tarafli ME            -> FRA_nuclear_effort2,
+###                                                  karsilikli yazildi
+###     unlock_mio_policy_tooltip                 -> satir kaldirildi
+###                                                  (boyle bir policy yok)
+###     vichy_france.txt France.447               -> france.447 (kucuk harf;
+###         olay events/FMLevents.txt:1012'de VAR, onceki tur yanlis
+###         teshis konup cagri silinmisti, geri kondu)
+###
+###
+### BILINEN VE KABUL EDILEN - Fransa olaylari
+###     AGORA ve FE ayni vanilla olaylarini (france.1, france.2, france.3,
+###     france.10 ... toplam 20 kimlik) farkli iceriklerle yeniden
+###     tanimliyor. FE'nin surumu kazaniyor. "Modun hepsini entegre et"
+###     istegi geregi bu bilincli bir tercih; Fransa icerigi FE'nin
+###     versiyonuyla oynanIyor.
+###
+###
+### DOGRULAMA
+###     mod: 2712 dosya | 547 txt, 114 yml, 55 gfx
+###     parantez dengesi hepsinde tam | yml'lerin hepsinde BOM | yedek yok
+###     sorunlu start_border_war blogu: 0  (9534 tanimli olay tarandi)
+###     events/ golge kaybi: 0

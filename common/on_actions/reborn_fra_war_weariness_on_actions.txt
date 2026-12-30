@@ -1,0 +1,67 @@
+# Iron Dawn: France - War Weariness
+# Every week at war with Germany adds a week of weariness; at peace with Germany it fades twice as fast.
+# Penalty grows every 4 weeks (one month) and stops growing after 24 months:
+# per month -1% stability, -1% war support, -2% political power, -2% recruitable population.
+on_actions = {
+	on_weekly_FRA = {
+		effect = {
+			if = {
+				limit = { has_war_with = GER }
+				add_to_variable = { reborn_fra_ww_weeks = 1 }
+				add_to_variable = { reborn_fra_ww_war_weeks = 1 }
+			}
+			else_if = {
+				limit = { check_variable = { reborn_fra_ww_weeks > 0 } }
+				subtract_from_variable = { reborn_fra_ww_weeks = 2 }
+			}
+
+			# cooldowns count down in days
+			if = {
+				limit = { check_variable = { reborn_fra_ww_cd_rally > 0 } }
+				subtract_from_variable = { reborn_fra_ww_cd_rally = 7 }
+				clamp_variable = { var = reborn_fra_ww_cd_rally min = 0 max = 90 }
+			}
+			if = {
+				limit = { check_variable = { reborn_fra_ww_cd_home > 0 } }
+				subtract_from_variable = { reborn_fra_ww_cd_home = 7 }
+				clamp_variable = { var = reborn_fra_ww_cd_home min = 0 max = 120 }
+			}
+
+			reborn_fra_ww_refresh = yes
+
+			if = {
+				limit = {
+					has_dynamic_modifier = { modifier = reborn_fra_war_weariness }
+					NOT = { has_country_flag = reborn_fra_ww_told }
+				}
+				set_country_flag = reborn_fra_ww_told
+				country_event = { id = reborn_fra_ww.1 }
+			}
+
+			# the AI uses the measures on its own
+			if = {
+				limit = {
+					is_ai = yes
+					has_war_with = GER
+				check_variable = { reborn_fra_ww_weeks > 3 }
+				has_war_support > 0.15
+				has_political_power > 99
+				check_variable = { reborn_fra_ww_cd_rally < 1 }
+				}
+				reborn_fra_ww_do_rally = yes
+			}
+			else_if = {
+				limit = {
+					is_ai = yes
+					has_war_with = GER
+				check_variable = { reborn_fra_ww_weeks > 3 }
+				has_stability > 0.2
+				has_political_power > 74
+				check_variable = { reborn_fra_ww_cd_home < 1 }
+				NOT = { has_country_flag = reborn_fra_ww_home_active }
+				}
+				reborn_fra_ww_do_home = yes
+			}
+		}
+	}
+}

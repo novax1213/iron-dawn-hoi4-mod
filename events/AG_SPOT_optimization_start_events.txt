@@ -1,0 +1,173 @@
+﻿#eo
+#this file not a vanilla file
+
+add_namespace = optimization.start.event
+
+country_event = {
+	
+	id = optimization.start.event.1
+	title = optimization.start.event.1.title
+	desc = optimization.start.event.1.description
+	
+	is_triggered_only = yes
+	
+	trigger = {
+		date < 1936.1.5
+		is_ai = yes
+	}
+	
+	option = {
+		name = optimization.start.event.1.option_yes
+		
+		if = {
+			limit= {
+			
+				NOT = {
+			
+					OR = {
+						tag = SOV
+						tag = RUS
+						tag = AUH
+						tag = QIN
+						tag = BYZ
+						tag = OTT
+						tag = ROM
+						tag = GER
+						tag = ITA
+						tag = ROM
+						tag = HUN
+						tag = YUG
+						tag = BUL
+						tag = GRE
+						tag = TUR
+						tag = AUS
+						tag = CZE
+						tag = POL
+						tag = BEL
+						tag = HOL
+						tag = DEN
+						tag = NOR
+						tag = SPR
+						tag = FRA
+						tag = LUX
+						tag = ENG
+						tag = USA
+						tag = FIN
+						tag = CAN
+						tag = MEX
+						tag = SAF
+						tag = RAJ
+						tag = AST
+						tag = NZL
+						tag = TAG
+						tag = POR
+						tag = MEN
+						tag = MAN
+						tag = CHI
+						tag = YUN
+						tag = GXC
+						tag = XSM
+						tag = INS
+						tag = MAL
+						tag = JAP
+						tag = SIA
+						tag = PHI
+						tag = SIK
+						tag = PRC
+						tag = SHX
+						tag = ETH
+						tag = ALB
+						tag = EST
+						tag = LIT
+						tag = LAT
+						tag = KHM
+						tag = GSM
+						tag = NXM
+						tag = XIC
+						tag = SIC
+						tag = HBC
+						tag = SND
+						tag = GDC	
+						tag = AFG
+						tag = ARG
+						tag = ARM
+						tag = ASY
+						tag = ATC
+						tag = AZR
+						tag = BHU
+						tag = BLR
+						tag = BOL
+						tag = BRA
+						tag = CHL
+						tag = COG
+						tag = COL
+						tag = COS
+						tag = CRO
+						tag = CUB
+						tag = ECU
+						tag = ELS
+						tag = ETS
+						tag = GUA
+						tag = HAI
+						tag = HAW
+						tag = HON
+						tag = ICE
+						tag = IRE
+						tag = IRQ
+						tag = JIC
+						tag = KIS
+						tag = KUM
+						tag = LBA
+						tag = LIB
+						tag = NIC
+						tag = PAN
+						tag = PAR
+						tag = PER
+						tag = PRU
+						tag = PSA
+						tag = RDS
+						tag = RNG
+						tag = RSI
+						tag = SAU
+						tag = SCC
+						tag = SDC
+						tag = SKC
+						tag = SWE
+						tag = SWI
+						tag = TNG
+						tag = URG
+						tag = VEN
+						tag = XIA
+						tag = YEM
+						tag = ZXL
+					}
+				}
+			
+			}
+
+			hidden_effect = {
+				add_ideas = optimization_game_speed_balance
+				
+				set_rule = { #DLC
+					can_not_declare_war = yes
+				}
+				country_lock_all_division_template = yes
+						
+			}			
+		
+		}else ={
+		
+		}
+		ai_chance = { factor = 100 }
+		
+	}
+	
+	option = {
+		name = optimization.start.event.1.option_no
+		
+		ai_chance = { factor = 0 }
+		
+		
+	}	
+}
+#eo

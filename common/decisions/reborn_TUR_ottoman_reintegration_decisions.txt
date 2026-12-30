@@ -1,0 +1,831 @@
+# Iron Dawn: Ottoman reintegration. The eyalets of 'Re-form the Ottoman Empire' slowly become cores,
+# the same way Germany's 'Integrate Countries into the European Union' decisions work:
+# pay political power, wait out the timer, and the eyalet's states that we own and control become cores.
+TUR_ott_reintegration_category = {
+
+	TUR_ott_reintegrate_rumelia = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 47 state = 185 state = 731 state = 184 state = 1096 state = 1097 state = 1105 state = 1098 state = 48 state = 801 state = 212 state = 211 state = 1094 state = 1095 state = 106 state = 970 state = 803 state = 802 state = 108 state = 105 state = 107 state = 44 state = 805 state = 934 }
+		}
+
+		visible = {
+			OR = {
+				47 = { TUR_ott_reint_state_pending = yes }
+				185 = { TUR_ott_reint_state_pending = yes }
+				731 = { TUR_ott_reint_state_pending = yes }
+				184 = { TUR_ott_reint_state_pending = yes }
+				1096 = { TUR_ott_reint_state_pending = yes }
+				1097 = { TUR_ott_reint_state_pending = yes }
+				1105 = { TUR_ott_reint_state_pending = yes }
+				1098 = { TUR_ott_reint_state_pending = yes }
+				48 = { TUR_ott_reint_state_pending = yes }
+				801 = { TUR_ott_reint_state_pending = yes }
+				212 = { TUR_ott_reint_state_pending = yes }
+				211 = { TUR_ott_reint_state_pending = yes }
+				1094 = { TUR_ott_reint_state_pending = yes }
+				1095 = { TUR_ott_reint_state_pending = yes }
+				106 = { TUR_ott_reint_state_pending = yes }
+				970 = { TUR_ott_reint_state_pending = yes }
+				803 = { TUR_ott_reint_state_pending = yes }
+				802 = { TUR_ott_reint_state_pending = yes }
+				108 = { TUR_ott_reint_state_pending = yes }
+				105 = { TUR_ott_reint_state_pending = yes }
+				107 = { TUR_ott_reint_state_pending = yes }
+				44 = { TUR_ott_reint_state_pending = yes }
+				805 = { TUR_ott_reint_state_pending = yes }
+				934 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				47 = { TUR_ott_reint_state_ready = yes }
+				185 = { TUR_ott_reint_state_ready = yes }
+				731 = { TUR_ott_reint_state_ready = yes }
+				184 = { TUR_ott_reint_state_ready = yes }
+				1096 = { TUR_ott_reint_state_ready = yes }
+				1097 = { TUR_ott_reint_state_ready = yes }
+				1105 = { TUR_ott_reint_state_ready = yes }
+				1098 = { TUR_ott_reint_state_ready = yes }
+				48 = { TUR_ott_reint_state_ready = yes }
+				801 = { TUR_ott_reint_state_ready = yes }
+				212 = { TUR_ott_reint_state_ready = yes }
+				211 = { TUR_ott_reint_state_ready = yes }
+				1094 = { TUR_ott_reint_state_ready = yes }
+				1095 = { TUR_ott_reint_state_ready = yes }
+				106 = { TUR_ott_reint_state_ready = yes }
+				970 = { TUR_ott_reint_state_ready = yes }
+				803 = { TUR_ott_reint_state_ready = yes }
+				802 = { TUR_ott_reint_state_ready = yes }
+				108 = { TUR_ott_reint_state_ready = yes }
+				105 = { TUR_ott_reint_state_ready = yes }
+				107 = { TUR_ott_reint_state_ready = yes }
+				44 = { TUR_ott_reint_state_ready = yes }
+				805 = { TUR_ott_reint_state_ready = yes }
+				934 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 120
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				47 = { TUR_ott_reint_core_state = yes }
+				185 = { TUR_ott_reint_core_state = yes }
+				731 = { TUR_ott_reint_core_state = yes }
+				184 = { TUR_ott_reint_core_state = yes }
+				1096 = { TUR_ott_reint_core_state = yes }
+				1097 = { TUR_ott_reint_core_state = yes }
+				1105 = { TUR_ott_reint_core_state = yes }
+				1098 = { TUR_ott_reint_core_state = yes }
+				48 = { TUR_ott_reint_core_state = yes }
+				801 = { TUR_ott_reint_core_state = yes }
+				212 = { TUR_ott_reint_core_state = yes }
+				211 = { TUR_ott_reint_core_state = yes }
+				1094 = { TUR_ott_reint_core_state = yes }
+				1095 = { TUR_ott_reint_core_state = yes }
+				106 = { TUR_ott_reint_core_state = yes }
+				970 = { TUR_ott_reint_core_state = yes }
+				803 = { TUR_ott_reint_core_state = yes }
+				802 = { TUR_ott_reint_core_state = yes }
+				108 = { TUR_ott_reint_core_state = yes }
+				105 = { TUR_ott_reint_core_state = yes }
+				107 = { TUR_ott_reint_core_state = yes }
+				44 = { TUR_ott_reint_core_state = yes }
+				805 = { TUR_ott_reint_core_state = yes }
+				934 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_morea_crete_kibris = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 186 state = 182 state = 187 state = 164 state = 183 state = 1142 }
+		}
+
+		visible = {
+			OR = {
+				186 = { TUR_ott_reint_state_pending = yes }
+				182 = { TUR_ott_reint_state_pending = yes }
+				187 = { TUR_ott_reint_state_pending = yes }
+				164 = { TUR_ott_reint_state_pending = yes }
+				183 = { TUR_ott_reint_state_pending = yes }
+				1142 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				186 = { TUR_ott_reint_state_ready = yes }
+				182 = { TUR_ott_reint_state_ready = yes }
+				187 = { TUR_ott_reint_state_ready = yes }
+				164 = { TUR_ott_reint_state_ready = yes }
+				183 = { TUR_ott_reint_state_ready = yes }
+				1142 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 150
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				186 = { TUR_ott_reint_core_state = yes }
+				182 = { TUR_ott_reint_core_state = yes }
+				187 = { TUR_ott_reint_core_state = yes }
+				164 = { TUR_ott_reint_core_state = yes }
+				183 = { TUR_ott_reint_core_state = yes }
+				1142 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_bosnia = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 104 state = 804 state = 103 state = 1141 state = 1092 state = 1093 state = 163 }
+		}
+
+		visible = {
+			OR = {
+				104 = { TUR_ott_reint_state_pending = yes }
+				804 = { TUR_ott_reint_state_pending = yes }
+				103 = { TUR_ott_reint_state_pending = yes }
+				1141 = { TUR_ott_reint_state_pending = yes }
+				1092 = { TUR_ott_reint_state_pending = yes }
+				1093 = { TUR_ott_reint_state_pending = yes }
+				163 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				104 = { TUR_ott_reint_state_ready = yes }
+				804 = { TUR_ott_reint_state_ready = yes }
+				103 = { TUR_ott_reint_state_ready = yes }
+				1141 = { TUR_ott_reint_state_ready = yes }
+				1092 = { TUR_ott_reint_state_ready = yes }
+				1093 = { TUR_ott_reint_state_ready = yes }
+				163 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				104 = { TUR_ott_reint_core_state = yes }
+				804 = { TUR_ott_reint_core_state = yes }
+				103 = { TUR_ott_reint_core_state = yes }
+				1141 = { TUR_ott_reint_core_state = yes }
+				1092 = { TUR_ott_reint_core_state = yes }
+				1093 = { TUR_ott_reint_core_state = yes }
+				163 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_danube_moldova = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 46 state = 971 state = 79 state = 81 state = 77 state = 766 state = 84 state = 76 state = 83 state = 82 }
+		}
+
+		visible = {
+			OR = {
+				46 = { TUR_ott_reint_state_pending = yes }
+				971 = { TUR_ott_reint_state_pending = yes }
+				79 = { TUR_ott_reint_state_pending = yes }
+				81 = { TUR_ott_reint_state_pending = yes }
+				77 = { TUR_ott_reint_state_pending = yes }
+				766 = { TUR_ott_reint_state_pending = yes }
+				84 = { TUR_ott_reint_state_pending = yes }
+				76 = { TUR_ott_reint_state_pending = yes }
+				83 = { TUR_ott_reint_state_pending = yes }
+				82 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				46 = { TUR_ott_reint_state_ready = yes }
+				971 = { TUR_ott_reint_state_ready = yes }
+				79 = { TUR_ott_reint_state_ready = yes }
+				81 = { TUR_ott_reint_state_ready = yes }
+				77 = { TUR_ott_reint_state_ready = yes }
+				766 = { TUR_ott_reint_state_ready = yes }
+				84 = { TUR_ott_reint_state_ready = yes }
+				76 = { TUR_ott_reint_state_ready = yes }
+				83 = { TUR_ott_reint_state_ready = yes }
+				82 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				46 = { TUR_ott_reint_core_state = yes }
+				971 = { TUR_ott_reint_core_state = yes }
+				79 = { TUR_ott_reint_core_state = yes }
+				81 = { TUR_ott_reint_core_state = yes }
+				77 = { TUR_ott_reint_core_state = yes }
+				766 = { TUR_ott_reint_core_state = yes }
+				84 = { TUR_ott_reint_core_state = yes }
+				76 = { TUR_ott_reint_core_state = yes }
+				83 = { TUR_ott_reint_core_state = yes }
+				82 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_halep = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 677 state = 1082 state = 1083 state = 680 state = 554 state = 799 }
+		}
+
+		visible = {
+			OR = {
+				677 = { TUR_ott_reint_state_pending = yes }
+				1082 = { TUR_ott_reint_state_pending = yes }
+				1083 = { TUR_ott_reint_state_pending = yes }
+				680 = { TUR_ott_reint_state_pending = yes }
+				554 = { TUR_ott_reint_state_pending = yes }
+				799 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				677 = { TUR_ott_reint_state_ready = yes }
+				1082 = { TUR_ott_reint_state_ready = yes }
+				1083 = { TUR_ott_reint_state_ready = yes }
+				680 = { TUR_ott_reint_state_ready = yes }
+				554 = { TUR_ott_reint_state_ready = yes }
+				799 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				677 = { TUR_ott_reint_core_state = yes }
+				1082 = { TUR_ott_reint_core_state = yes }
+				1083 = { TUR_ott_reint_core_state = yes }
+				680 = { TUR_ott_reint_core_state = yes }
+				554 = { TUR_ott_reint_core_state = yes }
+				799 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_beirut = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 454 state = 455 state = 553 }
+		}
+
+		visible = {
+			OR = {
+				454 = { TUR_ott_reint_state_pending = yes }
+				455 = { TUR_ott_reint_state_pending = yes }
+				553 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				454 = { TUR_ott_reint_state_ready = yes }
+				455 = { TUR_ott_reint_state_ready = yes }
+				553 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 100
+		days_remove = 75
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				454 = { TUR_ott_reint_core_state = yes }
+				455 = { TUR_ott_reint_core_state = yes }
+				553 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_baghdad = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 676 state = 1103 state = 675 state = 291 state = 1010 state = 1011 }
+		}
+
+		visible = {
+			OR = {
+				676 = { TUR_ott_reint_state_pending = yes }
+				1103 = { TUR_ott_reint_state_pending = yes }
+				675 = { TUR_ott_reint_state_pending = yes }
+				291 = { TUR_ott_reint_state_pending = yes }
+				1010 = { TUR_ott_reint_state_pending = yes }
+				1011 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				676 = { TUR_ott_reint_state_ready = yes }
+				1103 = { TUR_ott_reint_state_ready = yes }
+				675 = { TUR_ott_reint_state_ready = yes }
+				291 = { TUR_ott_reint_state_ready = yes }
+				1010 = { TUR_ott_reint_state_ready = yes }
+				1011 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				676 = { TUR_ott_reint_core_state = yes }
+				1103 = { TUR_ott_reint_core_state = yes }
+				675 = { TUR_ott_reint_core_state = yes }
+				291 = { TUR_ott_reint_core_state = yes }
+				1010 = { TUR_ott_reint_core_state = yes }
+				1011 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_lahsa = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 656 state = 765 state = 658 state = 292 state = 857 state = 858 state = 854 state = 859 state = 678 state = 294 state = 1014 state = 1013 state = 1015 state = 1016 }
+		}
+
+		visible = {
+			OR = {
+				656 = { TUR_ott_reint_state_pending = yes }
+				765 = { TUR_ott_reint_state_pending = yes }
+				658 = { TUR_ott_reint_state_pending = yes }
+				292 = { TUR_ott_reint_state_pending = yes }
+				857 = { TUR_ott_reint_state_pending = yes }
+				858 = { TUR_ott_reint_state_pending = yes }
+				854 = { TUR_ott_reint_state_pending = yes }
+				859 = { TUR_ott_reint_state_pending = yes }
+				678 = { TUR_ott_reint_state_pending = yes }
+				294 = { TUR_ott_reint_state_pending = yes }
+				1014 = { TUR_ott_reint_state_pending = yes }
+				1013 = { TUR_ott_reint_state_pending = yes }
+				1015 = { TUR_ott_reint_state_pending = yes }
+				1016 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				656 = { TUR_ott_reint_state_ready = yes }
+				765 = { TUR_ott_reint_state_ready = yes }
+				658 = { TUR_ott_reint_state_ready = yes }
+				292 = { TUR_ott_reint_state_ready = yes }
+				857 = { TUR_ott_reint_state_ready = yes }
+				858 = { TUR_ott_reint_state_ready = yes }
+				854 = { TUR_ott_reint_state_ready = yes }
+				859 = { TUR_ott_reint_state_ready = yes }
+				678 = { TUR_ott_reint_state_ready = yes }
+				294 = { TUR_ott_reint_state_ready = yes }
+				1014 = { TUR_ott_reint_state_ready = yes }
+				1013 = { TUR_ott_reint_state_ready = yes }
+				1015 = { TUR_ott_reint_state_ready = yes }
+				1016 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 120
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				656 = { TUR_ott_reint_core_state = yes }
+				765 = { TUR_ott_reint_core_state = yes }
+				658 = { TUR_ott_reint_core_state = yes }
+				292 = { TUR_ott_reint_core_state = yes }
+				857 = { TUR_ott_reint_core_state = yes }
+				858 = { TUR_ott_reint_core_state = yes }
+				854 = { TUR_ott_reint_core_state = yes }
+				859 = { TUR_ott_reint_core_state = yes }
+				678 = { TUR_ott_reint_core_state = yes }
+				294 = { TUR_ott_reint_core_state = yes }
+				1014 = { TUR_ott_reint_core_state = yes }
+				1013 = { TUR_ott_reint_core_state = yes }
+				1015 = { TUR_ott_reint_core_state = yes }
+				1016 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_jeddah_habesh_yemen = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 679 state = 855 state = 856 state = 1104 state = 293 state = 1086 state = 659 state = 992 }
+		}
+
+		visible = {
+			OR = {
+				679 = { TUR_ott_reint_state_pending = yes }
+				855 = { TUR_ott_reint_state_pending = yes }
+				856 = { TUR_ott_reint_state_pending = yes }
+				1104 = { TUR_ott_reint_state_pending = yes }
+				293 = { TUR_ott_reint_state_pending = yes }
+				1086 = { TUR_ott_reint_state_pending = yes }
+				659 = { TUR_ott_reint_state_pending = yes }
+				992 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				679 = { TUR_ott_reint_state_ready = yes }
+				855 = { TUR_ott_reint_state_ready = yes }
+				856 = { TUR_ott_reint_state_ready = yes }
+				1104 = { TUR_ott_reint_state_ready = yes }
+				293 = { TUR_ott_reint_state_ready = yes }
+				1086 = { TUR_ott_reint_state_ready = yes }
+				659 = { TUR_ott_reint_state_ready = yes }
+				992 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				679 = { TUR_ott_reint_core_state = yes }
+				855 = { TUR_ott_reint_core_state = yes }
+				856 = { TUR_ott_reint_core_state = yes }
+				1104 = { TUR_ott_reint_core_state = yes }
+				293 = { TUR_ott_reint_core_state = yes }
+				1086 = { TUR_ott_reint_core_state = yes }
+				659 = { TUR_ott_reint_core_state = yes }
+				992 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_egypt = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 907 state = 447 state = 446 state = 453 state = 452 state = 456 state = 457 state = 552 state = 767 state = 551 state = 883 }
+		}
+
+		visible = {
+			OR = {
+				907 = { TUR_ott_reint_state_pending = yes }
+				447 = { TUR_ott_reint_state_pending = yes }
+				446 = { TUR_ott_reint_state_pending = yes }
+				453 = { TUR_ott_reint_state_pending = yes }
+				452 = { TUR_ott_reint_state_pending = yes }
+				456 = { TUR_ott_reint_state_pending = yes }
+				457 = { TUR_ott_reint_state_pending = yes }
+				552 = { TUR_ott_reint_state_pending = yes }
+				767 = { TUR_ott_reint_state_pending = yes }
+				551 = { TUR_ott_reint_state_pending = yes }
+				883 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				907 = { TUR_ott_reint_state_ready = yes }
+				447 = { TUR_ott_reint_state_ready = yes }
+				446 = { TUR_ott_reint_state_ready = yes }
+				453 = { TUR_ott_reint_state_ready = yes }
+				452 = { TUR_ott_reint_state_ready = yes }
+				456 = { TUR_ott_reint_state_ready = yes }
+				457 = { TUR_ott_reint_state_ready = yes }
+				552 = { TUR_ott_reint_state_ready = yes }
+				767 = { TUR_ott_reint_state_ready = yes }
+				551 = { TUR_ott_reint_state_ready = yes }
+				883 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 120
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				907 = { TUR_ott_reint_core_state = yes }
+				447 = { TUR_ott_reint_core_state = yes }
+				446 = { TUR_ott_reint_core_state = yes }
+				453 = { TUR_ott_reint_core_state = yes }
+				452 = { TUR_ott_reint_core_state = yes }
+				456 = { TUR_ott_reint_core_state = yes }
+				457 = { TUR_ott_reint_core_state = yes }
+				552 = { TUR_ott_reint_core_state = yes }
+				767 = { TUR_ott_reint_core_state = yes }
+				551 = { TUR_ott_reint_core_state = yes }
+				883 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_tripolitania = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 448 state = 661 state = 449 state = 662 state = 450 state = 451 state = 663 state = 273 }
+		}
+
+		visible = {
+			OR = {
+				448 = { TUR_ott_reint_state_pending = yes }
+				661 = { TUR_ott_reint_state_pending = yes }
+				449 = { TUR_ott_reint_state_pending = yes }
+				662 = { TUR_ott_reint_state_pending = yes }
+				450 = { TUR_ott_reint_state_pending = yes }
+				451 = { TUR_ott_reint_state_pending = yes }
+				663 = { TUR_ott_reint_state_pending = yes }
+				273 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				448 = { TUR_ott_reint_state_ready = yes }
+				661 = { TUR_ott_reint_state_ready = yes }
+				449 = { TUR_ott_reint_state_ready = yes }
+				662 = { TUR_ott_reint_state_ready = yes }
+				450 = { TUR_ott_reint_state_ready = yes }
+				451 = { TUR_ott_reint_state_ready = yes }
+				663 = { TUR_ott_reint_state_ready = yes }
+				273 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				448 = { TUR_ott_reint_core_state = yes }
+				661 = { TUR_ott_reint_core_state = yes }
+				449 = { TUR_ott_reint_core_state = yes }
+				662 = { TUR_ott_reint_core_state = yes }
+				450 = { TUR_ott_reint_core_state = yes }
+				451 = { TUR_ott_reint_core_state = yes }
+				663 = { TUR_ott_reint_core_state = yes }
+				273 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_tunis_algeria = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 458 state = 665 state = 459 state = 460 state = 513 state = 514 }
+		}
+
+		visible = {
+			OR = {
+				458 = { TUR_ott_reint_state_pending = yes }
+				665 = { TUR_ott_reint_state_pending = yes }
+				459 = { TUR_ott_reint_state_pending = yes }
+				460 = { TUR_ott_reint_state_pending = yes }
+				513 = { TUR_ott_reint_state_pending = yes }
+				514 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				458 = { TUR_ott_reint_state_ready = yes }
+				665 = { TUR_ott_reint_state_ready = yes }
+				459 = { TUR_ott_reint_state_ready = yes }
+				460 = { TUR_ott_reint_state_ready = yes }
+				513 = { TUR_ott_reint_state_ready = yes }
+				514 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 175
+		days_remove = 90
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				458 = { TUR_ott_reint_core_state = yes }
+				665 = { TUR_ott_reint_core_state = yes }
+				459 = { TUR_ott_reint_core_state = yes }
+				460 = { TUR_ott_reint_core_state = yes }
+				513 = { TUR_ott_reint_core_state = yes }
+				514 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_kirim = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 137 state = 196 }
+		}
+
+		visible = {
+			OR = {
+				137 = { TUR_ott_reint_state_pending = yes }
+				196 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				137 = { TUR_ott_reint_state_ready = yes }
+				196 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 75
+		days_remove = 60
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				137 = { TUR_ott_reint_core_state = yes }
+				196 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+
+	TUR_ott_reintegrate_kafkasya = {
+		icon = generic_form_nation
+		allowed = { original_tag = TUR }
+
+		highlight_states = {
+			highlight_state_targets = { state = 1085 }
+		}
+
+		visible = {
+			OR = {
+				1085 = { TUR_ott_reint_state_pending = yes }
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = TUR_ott_reint_req_tt
+				1085 = { TUR_ott_reint_state_ready = yes }
+			}
+		}
+
+		cost = 75
+		days_remove = 60
+
+		ai_will_do = {
+			base = 10
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = TUR_ott_reint_effect_tt
+			hidden_effect = {
+				1085 = { TUR_ott_reint_core_state = yes }
+				TUR_ott_state_names_update = yes
+			}
+		}
+	}
+}

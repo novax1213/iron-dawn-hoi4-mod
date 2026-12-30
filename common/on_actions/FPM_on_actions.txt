@@ -1,0 +1,1303 @@
+on_actions = {
+	on_startup = {
+		effect = {
+
+			FRA = {
+				remove_ideas = FPM_inefficient_economy_fake
+				set_nationality = {
+					target_country = CZE
+					character = FRA_louis_faucher
+				}
+				mio:FRA_morane_saulnier_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_dewoitine_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_caudron_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_bleriot_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_bloch_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_breguet_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_amiot_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_liore_et_olivier_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_potez_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_farman_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_loire_nieuport_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+				mio:FRA_latecoere_organization = {
+					set_mio_flag = FRA_aviation_mio
+				}
+
+			}
+
+			RCG = {
+				if = {
+					limit = {
+						exists = yes
+						has_government = communism
+					}
+					FRA_ensure_christophe_gbenye_leads_RCG = yes
+				}
+			}
+
+			CAM = {
+				if = {
+					limit = { has_character = CAM_tou_samouth }
+					CAM_tou_samouth = {
+						set_portraits = {
+							civilian = {
+								large = GFX_portrait_cambodia_tou_samouth
+							}
+						}
+					}
+				}
+			}
+			
+			ENG = {
+				set_autonomy = {
+				target = PAL
+				autonomous_state = autonomy_lon_mandate
+				freedom_level = 0.15
+				}
+				set_autonomy = {
+				target = JOR
+				autonomous_state = autonomy_lon_mandate
+				freedom_level = 0.85
+				}
+			}
+
+			PAL = {
+				set_politics = {
+					ruling_party = neutrality
+					last_election = "1936.1.1"
+					election_frequency = 48
+					elections_allowed = yes
+				}
+				set_popularities = {
+					neutrality = 60
+					democratic = 30
+					fascism = 6
+					communism = 4 
+				}
+				PAL_harold_macmichael = {
+					add_country_leader_role = {
+						country_leader = {
+							ideology = oligarchism
+							traits = {  }
+							expire = "1969.1.1.1"
+							id = -1
+						}
+					}
+				}
+			}
+
+			JOR = {
+				set_politics = {
+					ruling_party = neutrality
+					last_election = "1936.1.1"
+					election_frequency = 48
+					elections_allowed = yes
+				}
+				set_popularities = {
+					democratic = 25
+					fascism = 20
+					communism = 5
+					neutrality = 50
+				}
+				JOR_abdullah_bin_al_hussein = {
+					add_country_leader_role = {
+						country_leader = {
+							ideology = despotism
+							traits = {  }
+							expire = "1951.1.1.1"
+							id = -1
+						}
+					}
+				}
+			}
+
+			YUG = {
+				give_guarantee = CZE
+				give_guarantee = ROM
+			}
+		}
+		effect = {
+			
+			IF = {
+				limit = {
+					date < "1936.2.2"
+				}
+				FRA = {
+					#History Primer
+					country_event = {
+						id = france.332
+						days = 1
+					}
+					# Hoare-Laval Pact
+					country_event = {
+						id = francepm.1
+						days = 22
+					}	
+					# Blum Attacked
+					country_event = {
+						id = france.350
+						days = 46
+					}
+					#Tintin!
+					country_event = {
+						id = ww_BEL_event_misc.2
+						days = 835
+					} 
+					
+					
+					#Rif War Veterans (Used in Legitimist Path)
+					FRA_alphonse_georges = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+					FRA_henri_giraud = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+					FRA_gastonhenri_billotte = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+					FRA_charles_nogues = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+					FRA_andre_corap = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+					FRA_joseph_doumenc = {
+						set_character_flag = FRA_rif_war_veteran
+					}
+
+				}
+				BEL = { 
+					#Tintin!
+					country_event = { 
+						id = ww_BEL_event_misc.2
+						days = 470
+					}
+				}
+			}
+			
+		}
+		effect = {
+			IRQ = {
+				give_resource_rights = { receiver = FRA state = 676 }
+				give_resource_rights = { receiver = FRA state = 1010 }
+			}
+		}
+		effect = {
+			every_country = {
+				limit = {
+					NOT = {
+						original_tag = FRA
+					}
+				}
+				FRA = {
+					add_relation_modifier = {
+						target = PREV
+						modifier = FRA_uncompetitive_exports
+					}
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = UNPREDICTABLEGERMANY
+						option = RANDOMATTACK
+					}
+					is_historical_focus_on = yes
+				}
+				random_list = {
+					33 = {
+						set_global_flag = ATTACKSPRING40
+					}
+					33 = {
+						set_global_flag = ATTACKWINTER40
+					}
+					33 = {
+						set_global_flag = ATTACKFALL39
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				GER = {
+					set_country_flag = manstein_plan_picked
+				}
+			}
+		}
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = asia_colonization_status
+						option = ASIA_DECOLONIZED
+					}
+				}
+				FRA = {
+					set_autonomy = { target = VIN autonomy_state = autonomy_free }
+				}
+				286 = {
+					add_core_of = VIN
+				}
+				VIN = {
+					drop_cosmetic_tag = yes
+					release = CAM
+					release = LAO
+					set_politics = {
+						ruling_party = communism
+					}
+				}
+			}
+		}
+		effect = {
+			# European targets used by the decisions unlocked by "A Red Europe".
+			every_country = {
+				limit = {
+					capital_scope = { is_on_continent = europe }
+				}
+				add_to_array = {
+					array = FRA.FRA_european_targets_array
+					value = THIS
+				}
+			}
+		}
+	}
+
+	# Keep the European target array current when countries are released after startup.
+	on_release_as_puppet = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = RCG
+					has_government = communism
+				}
+				FRA_ensure_christophe_gbenye_leads_RCG = yes
+			}
+			if = {
+				limit = {
+					original_tag = CAM
+					has_character = CAM_tou_samouth
+				}
+				CAM_tou_samouth = {
+					set_portraits = {
+						civilian = {
+							large = GFX_portrait_cambodia_tou_samouth
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						capital_scope = { is_on_continent = europe }
+					}
+				}
+				add_to_array = {
+					array = FRA.FRA_european_targets_array
+					value = THIS
+				}
+			}
+			if = {
+				limit = {
+					ROOT = { has_country_flag = FRA_spurred_communist_cw_flag }
+				}
+				add_to_array = {
+					array = FRA.started_communist_cw_here
+					value = THIS
+				}
+			}
+		}
+	}
+
+	on_release_as_free = {
+		effect = {
+			# Laos and Cambodia inherit the structural Indochinese penalties.
+			if = {
+				limit = {
+					OR = {
+						original_tag = LAO
+						original_tag = CAM
+					}
+				}
+				add_ideas = {
+					VIN_unequal_economic_developement
+					VIN_illiteracy
+				}
+			}
+
+			if = {
+				limit = {
+					original_tag = RCG
+					has_government = communism
+				}
+				FRA_ensure_christophe_gbenye_leads_RCG = yes
+			}
+			if = {
+				limit = {
+					original_tag = CAM
+					has_character = CAM_tou_samouth
+				}
+				CAM_tou_samouth = {
+					set_portraits = {
+						civilian = {
+							large = GFX_portrait_cambodia_tou_samouth
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						capital_scope = { is_on_continent = europe }
+					}
+				}
+				add_to_array = {
+					array = FRA.FRA_european_targets_array
+					value = THIS
+				}
+			}
+			if = {
+				limit = {
+					ROOT = { has_country_flag = FRA_spurred_communist_cw_flag }
+				}
+				add_to_array = {
+					array = FRA.started_communist_cw_here
+					value = THIS
+				}
+			}
+		}
+	}
+
+	# ROOT is the newly independent subject; FROM is its former overlord.
+	on_subject_free = {
+		effect = {
+			# Laos and Cambodia inherit the structural Indochinese penalties.
+			if = {
+				limit = {
+					OR = {
+						original_tag = LAO
+						original_tag = CAM
+					}
+				}
+				add_ideas = {
+					VIN_unequal_economic_developement
+					VIN_illiteracy
+				}
+			}
+		}
+	}
+
+	on_new_term_election = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = RCG
+					has_government = communism
+				}
+				FRA_ensure_christophe_gbenye_leads_RCG = yes
+			}
+		}
+		random_events = {
+			100 = francepm.10
+			100 = francepm.19
+		}
+	}
+
+	on_government_change = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = RCG
+					has_government = communism
+				}
+				FRA_ensure_christophe_gbenye_leads_RCG = yes
+			}
+		}
+	}
+
+	# Save-game compatibility for the communist decolonization branch.
+	on_daily_FRA = {
+		effect = {
+			# Repositions Sister Republics created by an older version of the mod
+			# onto the midpoint between annexation and integrated puppet.
+			every_subject_country = {
+				limit = {
+					has_autonomy_state = autonomy_sister_republic
+					NOT = { has_country_flag = FRA_sister_autonomy_midpoint_initialized }
+				}
+				ROOT = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_sister_republic
+						freedom_level = 0.5
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+				set_country_flag = FRA_sister_autonomy_midpoint_initialized
+			}
+
+			# Save-game migration for a German revolutionary camp created before
+			# its delayed leader/economy initialization was introduced.
+			if = {
+				limit = { check_variable = { FRA.started_communist_cw_here^num > 0 } }
+			every_country = {
+				limit = {
+					original_tag = GER
+					has_dynamic_modifier = { modifier = GER_stasi_modifier }
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+					NOT = { has_country_flag = FRA_german_operation_setup_migrated }
+				}
+				if = {
+					limit = {
+						OR = {
+							has_civil_war = yes
+							NOT = { is_subject_of = FRA }
+						}
+					}
+					set_country_flag = FRA_german_operation_communist_camp_flag
+				}
+				else = {
+					FRA_apply_german_operation_mefo = yes
+				}
+				country_event = { id = fpmdiploevents.70 hours = 6 }
+				set_country_flag = FRA_german_operation_setup_migrated
+			}
+
+			# Save-game cleanup for Spanish communist entities created by French
+			# operations before their inherited Carlist/recovery spirits were removed.
+			every_country = {
+				limit = {
+					has_government = communism
+					OR = {
+						original_tag = SPR
+						original_tag = SPA
+					}
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+					NOT = { has_country_flag = FRA_spanish_revolution_spirits_removed }
+				}
+				country_event = { id = fpmdiploevents.71 hours = 6 }
+			}
+
+			# Save-game initialization of Victory or Death and removal of any
+			# premature faction membership while a tracked civil war is active.
+			every_country = {
+				limit = {
+					has_government = communism
+					has_civil_war = yes
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+				}
+				FRA_prepare_revolutionary_civil_war_entity = yes
+			}
+
+			# Save-game initialization of Anti-Fascist Measures for the German,
+			# Italian and Spanish revolutionary camps.
+			every_country = {
+				limit = {
+					has_government = communism
+					OR = {
+						original_tag = GER
+						original_tag = ITA
+						original_tag = SPR
+						original_tag = SPA
+					}
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+					NOT = { has_country_flag = FRA_revolutionary_anti_fascist_measures_permanent_initialized }
+				}
+				country_event = { id = fpmdiploevents.72 hours = 6 }
+			}
+
+			# Save-game initialization of the permanent post-war recovery spirit.
+			every_country = {
+				limit = {
+					has_government = communism
+					has_civil_war = no
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+					NOT = { has_idea = GER_national_revitalization_ns }
+				}
+				add_ideas = GER_national_revitalization_ns
+			}
+
+			# Finalizes revolutionary entities from saves created before the
+			# post-war faction and historical-capital handling was introduced.
+			every_country = {
+				limit = {
+					has_government = communism
+					has_civil_war = no
+					is_subject_of = FRA
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+					NOT = { has_country_flag = FRA_revolutionary_postwar_setup_initialized }
+				}
+				FRA_finalize_revolutionary_civil_war_entity = yes
+			}
+			}
+
+			# Migrate saves in which the European Commune was formed before its
+			# expansion decisions were separated from the vanilla European Union.
+			if = {
+				limit = {
+					has_cosmetic_tag = EUR_commune
+					has_country_flag = form_european_union_flag
+					NOT = { has_country_flag = FRA_form_european_commune_flag }
+				}
+				set_country_flag = FRA_form_european_commune_flag
+				clr_country_flag = form_european_union_flag
+				clr_global_flag = form_european_union_flag
+			}
+
+			# This spirit was previously added to France by the Indochina focus.
+			if = {
+				limit = {
+					has_completed_focus = FRA_indochina_independence
+					has_idea = FRA_french_influence
+				}
+				remove_ideas = FRA_french_influence
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_maghreb_independence }
+				MOR = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+				TUN = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_indochina_independence }
+				VIN = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+				LAO = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+				CAM = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_syrian_independence }
+				SYR = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_west_african_independence }
+				SEN = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_central_african_independence }
+				RCG = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_Madagascar_independence }
+				MAD = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_Tahiti_independence }
+				TAH = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_american_independences }
+				CAY = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+				GDL = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			if = {
+				limit = { has_completed_focus = FRA_algerian_question }
+				ALG = {
+					if = {
+						limit = {
+							exists = yes
+							NOT = { has_idea = COG_the_arme_populaire_de_liberation_idea }
+						}
+						add_ideas = COG_the_arme_populaire_de_liberation_idea
+					}
+				}
+			}
+
+			# Once foreign colonial rule has disappeared from continental Africa,
+			# allow the Central African Union to proclaim the African Union.
+			if = {
+				limit = {
+					has_completed_focus = FRA_ultimatum_to_congo_belge
+					NOT = { has_country_flag = FRA_african_union_event_triggered }
+					RCG = {
+						exists = yes
+						has_government = communism
+						not = { has_war_with = ROOT }
+					}
+					ALG = {
+						exists = yes
+						has_government = communism
+						not = { has_war_with = ROOT }
+					}
+					all_state = {
+						OR = {
+							NOT = { is_on_continent = africa }
+							controller = {
+								OR = {
+									tag = FRA
+									is_subject_of = FRA
+									AND = {
+										is_subject = no
+										capital_scope = { is_on_continent = africa }
+									}
+								}
+							}
+						}
+					}
+				}
+				set_country_flag = FRA_african_union_event_triggered
+				country_event = { id = fpmdiploevents.75 }
+			}
+
+			# The German focus applies its economic spirit to current Volkskommissariats,
+			# while the creation event handles future ones. This fallback covers both
+			# current and future French Sister Republics, regardless of how they were created.
+			if = {
+				limit = { has_completed_focus = FRA_integrate_subjects_economies }
+				every_subject_country = {
+					limit = {
+						has_autonomy_state = autonomy_sister_republic
+						NOT = { has_idea = FRA_sister_republic_economic_integration }
+					}
+					add_ideas = FRA_sister_republic_economic_integration
+				}
+			}
+
+			if = {
+				limit = {
+					has_completed_focus = FRA_the_proletarian_legion
+					any_of_scopes = {
+						array = FRA.started_communist_cw_here
+						has_civil_war = yes
+					}
+				}
+				if = {
+					limit = { NOT = { has_idea = FRA_proletarian_legion_ns } }
+					add_ideas = FRA_proletarian_legion_ns
+				}
+				for_each_scope_loop = {
+					array = FRA.started_communist_cw_here
+					if = {
+						limit = {
+							has_government = communism
+							has_civil_war = yes
+							NOT = { has_idea = FRA_international_brigades_recipient_ns }
+						}
+						add_ideas = FRA_international_brigades_recipient_ns
+					}
+				}
+			}
+		}
+	}
+
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = { 
+					FROM = {
+						OR = {
+							is_in_faction_with = FRA
+							original_tag = FRA
+						}
+					}
+					FRA = {
+						has_completed_focus = FRA_fund_socialist_parties
+					}
+					ROOT = {
+						OR = {
+							has_government = democratic
+							has_government = neutrality
+						}
+					}
+				}
+				ROOT = {
+					add_timed_idea = {
+						idea = FPM_demsoc_rally
+						days = 730
+					}
+				}
+			}
+		}
+	}
+
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					FROM = {
+						original_tag = FRA
+					}
+					FROM.FROM = {
+						state = 16
+					}
+					FRA = {
+						has_capitulated = no
+					}
+					NOT = { has_global_flag = fall_of_france }
+				}
+				FRA = {
+					country_event = france.101
+				}
+			}
+			if = {
+				limit = {
+					tag = FRA
+					has_country_leader = {
+						character = FRA_charles_de_gaulle
+					}
+					FROM.FROM = {
+						is_core_of = ROOT
+						not = { has_state_flag = FRA_core_state_economic_devastation }
+					}
+					has_global_flag = fall_of_france
+				}
+				FROM.FROM = {
+					set_state_flag = FRA_core_state_economic_devastation
+					add_dynamic_modifier = {
+						modifier = FRA_economic_devastation
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						tag = FRA
+					}
+					FROM.FROM = {
+						is_core_of = FRA
+						has_state_flag = FRA_core_state_economic_devastation
+						has_dynamic_modifier = {
+							modifier = FRA_economic_devastation
+						}
+					}
+				}
+				FROM.FROM = {
+					clr_state_flag = FRA_core_state_economic_devastation
+					remove_dynamic_modifier = {
+						modifier = FRA_economic_devastation
+					}
+					if = {
+						limit = {
+							industrial_complex > 0
+						}
+						damage_building = { type = industrial_complex damage = 1.2 }
+					}
+					if = {
+						limit = {
+							arms_factory > 0
+						}
+						damage_building = { type = arms_factory damage = 1.2 }
+					}
+					if = {
+						limit = {
+							infrastructure > 0
+						}
+						damage_building = { type = infrastructure damage = 2.4 }
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = FRA #to avoid third party taking over
+					FROM = {
+						is_in_faction_with = GER
+					}
+					FROM.FROM = {
+						is_core_of = FRA
+						NOT = {
+							state = 459
+							state = 460
+							state = 513
+						}
+					}
+					FRA = {
+						has_capitulated = yes
+						is_in_faction_with = USA
+					}
+					NOT = { has_global_flag = operation_overlord_happened }
+				}
+				news_event = newsfml.115
+			}
+		}
+		
+	}
+
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					FROM = {
+						tag = SWI
+						has_government = democratic
+						has_completed_focus = SWI_promote_guisan
+					}
+					FRA = {
+						has_completed_focus = FRA_manoeuvre_H
+						NOT = { has_capitulated = yes }
+					}
+					NOT = { has_global_flag = FPM_manoeuvre_h_activated }
+				}
+
+				set_global_flag = FPM_manoeuvre_h_activated
+
+				SWI = {
+					give_military_access = FRA
+					activate_targeted_decision = {
+						target = GER
+						decision = SWI_seize_fascist_gold
+					}
+				}
+
+				GER = {
+					add_timed_idea = {
+						idea = SWI_frozen_assets
+						days = 365
+					}
+				}
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					FROM = { tag = BEL }
+					has_global_flag = mechelen_incident_happened
+					GER = {
+						has_war_with = FRA
+					}
+				}
+				FRA = {
+					country_event = france.445
+				}
+			}	
+		}
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					FROM = {
+						tag = BEL
+					}
+					is_historical_focus_on = yes
+					GER = {
+						has_war_with = FRA
+					}
+				}
+				GER = {
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = BLITZKRIEG
+								option = FMLEASY
+							}
+						}
+						add_timed_idea = { idea = GER_fall_gelb_medium days = 70 }
+					}
+					else_if = {
+						limit = {
+							has_game_rule = {
+								rule = BLITZKRIEG
+								option = FMLMEDIUM
+							}
+						}
+						add_timed_idea = { idea = GER_fall_gelb_hard days = 70 }
+					}
+
+					else_if = {
+						limit = {
+							has_game_rule = {
+								rule = BLITZKRIEG
+								option = FMLBLITZ
+							}
+						}
+						add_timed_idea = { idea = GER_fall_gelb_blitz days = 140 }
+					}
+					else = {
+						add_timed_idea = { idea = GER_fall_gelb_easy days = 70 }
+					}
+				}
+			}
+		}
+		# effect = {
+		# 	if = {
+		# 		limit = {
+		# 			tag = SOV
+		# 			FROM = { tag = FIN }
+		# 			NOT = {
+		# 				has_global_flag = france_got_winter_war
+		# 			}
+		# 			GER = {
+		# 				has_war_with = FRA
+		# 			}
+		# 		}
+		# 		FRA = {
+		# 			country_event = france.445
+		# 		}
+		# 	}	
+		# }
+	}
+
+	on_monthly_FRA = {
+		effect = {
+			if = {
+				limit = {
+					NOT = {
+						OR = {
+							has_completed_focus = FRA_ban_the_leagues
+							has_completed_focus = FRA_ban_communism
+						}
+					}
+					has_country_flag = FRA_blum_attacked
+					has_country_flag = FPM_political_violence
+				}
+				random_list = {
+					90 ={
+					}
+					10 = {
+						if = {
+							limit = {
+								has_completed_focus = FRA_form_the_popular_front
+							}
+							country_event = lar_france_political_violence.1
+						}
+						if = {
+							limit = {
+								has_completed_focus = FRA_revive_the_national_bloc
+							}
+							country_event = lar_france_political_violence.2
+						}
+					}
+
+				}
+			}
+		}
+		effect = {
+			# Fallback for French-backed uprisings that do not use the civil-war end action.
+			every_country = {
+				limit = {
+					has_government = communism
+					has_war = no
+					NOT = { is_subject_of = FRA }
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+				}
+				FRA = {
+					puppet = PREV
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_sister_republic
+						freedom_level = 0.5
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+				set_country_flag = FRA_sister_autonomy_midpoint_initialized
+				if = {
+					limit = { has_country_flag = FRA_german_operation_communist_camp_flag }
+					FRA_apply_german_operation_mefo = yes
+					clr_country_flag = FRA_german_operation_communist_camp_flag
+				}
+				if = {
+					limit = { NOT = { has_idea = GER_national_revitalization_ns } }
+					add_ideas = GER_national_revitalization_ns
+				}
+				FRA_finalize_revolutionary_civil_war_entity = yes
+				clr_country_flag = FRA_spurred_communist_cw_flag
+			}
+
+			# Save-game fallback for revolutionary puppets created before the Sister Republic level existed.
+			every_country = {
+				limit = {
+					has_government = communism
+					is_subject_of = FRA
+					NOT = { has_autonomy_state = autonomy_sister_republic }
+					is_in_array = {
+						array = FRA.started_communist_cw_here
+						value = THIS
+					}
+				}
+				FRA = {
+					set_autonomy = {
+						target = PREV
+						autonomy_state = autonomy_sister_republic
+						freedom_level = 0.5
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+				set_country_flag = FRA_sister_autonomy_midpoint_initialized
+			}
+		}
+	}
+
+	# Communist camps created by French revolutionary actions become French puppets after winning.
+	on_civil_war_end = {
+		effect = {
+			if = {
+				limit = {
+					FRA = { exists = yes }
+					ROOT = {
+						has_government = communism
+						NOT = { is_subject_of = FRA }
+						is_in_array = {
+							array = FRA.started_communist_cw_here
+							value = THIS
+						}
+					}
+				}
+				FRA = {
+					puppet = ROOT
+					set_autonomy = {
+						target = ROOT
+						autonomy_state = autonomy_sister_republic
+						freedom_level = 0.5
+						end_wars = no
+						end_civil_wars = no
+					}
+				}
+				ROOT = {
+					set_country_flag = FRA_sister_autonomy_midpoint_initialized
+					if = {
+						limit = { has_country_flag = FRA_german_operation_communist_camp_flag }
+						FRA_apply_german_operation_mefo = yes
+						clr_country_flag = FRA_german_operation_communist_camp_flag
+					}
+					if = {
+						limit = { NOT = { has_idea = GER_national_revitalization_ns } }
+						add_ideas = GER_national_revitalization_ns
+					}
+					FRA_finalize_revolutionary_civil_war_entity = yes
+					clr_country_flag = FRA_spurred_communist_cw_flag
+				}
+			}
+		}
+	}
+
+	# Also catches tracked uprisings resolved through a peace conference.
+	on_peaceconference_ended = {
+		effect = {
+			if = {
+				limit = {
+					FRA = { exists = yes }
+				}
+				every_country = {
+					limit = {
+						has_government = communism
+						has_war = no
+						NOT = { is_subject_of = FRA }
+						is_in_array = {
+							array = FRA.started_communist_cw_here
+							value = THIS
+						}
+					}
+					FRA = {
+						puppet = PREV
+						set_autonomy = {
+							target = PREV
+							autonomy_state = autonomy_sister_republic
+							freedom_level = 0.5
+							end_wars = no
+							end_civil_wars = no
+						}
+					}
+					set_country_flag = FRA_sister_autonomy_midpoint_initialized
+					if = {
+						limit = { has_country_flag = FRA_german_operation_communist_camp_flag }
+						FRA_apply_german_operation_mefo = yes
+						clr_country_flag = FRA_german_operation_communist_camp_flag
+					}
+					if = {
+						limit = { NOT = { has_idea = GER_national_revitalization_ns } }
+						add_ideas = GER_national_revitalization_ns
+					}
+					FRA_finalize_revolutionary_civil_war_entity = yes
+					clr_country_flag = FRA_spurred_communist_cw_flag
+				}
+			}
+		}
+	}
+
+	on_ruling_party_change = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = FRA
+					has_completed_focus = FRA_ban_the_leagues
+					NOT = { has_cosmetic_tag = FRA_rocque }
+					has_government = neutrality
+					has_country_leader = {
+						character = FRA_francois_de_la_rocque
+						ruling_only = yes
+					}
+				}
+				set_cosmetic_tag = FRA_rocque
+			}
+		}
+
+		effect = {
+			if = {
+				limit = {
+					FRA = {
+						has_completed_focus = FRA_root_out_imperialism
+					}
+					ROOT = {
+						has_government = communism
+						has_civil_war = no
+						is_in_array = {
+							array = FRA.started_communist_cw_here
+							value = THIS
+						}
+						NOT = { is_in_faction_with = FRA }
+					}
+				}
+				ROOT = {
+					country_event = {
+						id = wuw_FRA_diplomacy.83
+						hours = 6
+					}
+				}
+			}
+		}
+	}
+}

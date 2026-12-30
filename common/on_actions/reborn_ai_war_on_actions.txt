@@ -1,0 +1,20 @@
+# Iron Dawn: AI war goal block
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_ai_nojustify } } }
+				add_dynamic_modifier = { modifier = reborn_ai_nojustify }
+			}
+		}
+	}
+	# released or newly formed countries
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_ai_nojustify } } }
+				add_dynamic_modifier = { modifier = reborn_ai_nojustify }
+			}
+		}
+	}
+}

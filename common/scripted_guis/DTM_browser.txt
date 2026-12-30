@@ -1,0 +1,993 @@
+# ============================================================================
+# Division Template Manager - browser window logic
+# Interface layout: interface/DTM_browser.gui
+# Core effects:     common/scripted_effects/DTM_functions.txt
+#
+# Each panel is its own scripted gui with its own visible block (the engine
+# does not reliably hide sub-containers via <name>_visible triggers). Panels
+# attach to the main frame via parent_scripted_gui so the window is moveable
+# and the panels follow; their positions are relative to the main frame.
+# Selection states use frame 2 of the 2-frame sort-button sprites, driven by
+# the dtm_ui_frames / dtm_row_frames / dtm_pal_frames / dtm_sup_frames arrays.
+# ============================================================================
+
+scripted_gui = {
+
+	# "Template Manager" button in the Recruit & Deploy header; toggles the
+	# manager. Attached to deployment_tab so it is only visible (and clickable)
+	# while that menu is open. The manager window itself stays independent, and
+	# attached-window positions are top-left relative.
+	dtm_open_button_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "dtm_open_button_window"
+		parent_window_token = deployment_tab
+
+		visible = {
+			always = yes
+		}
+
+			effects = {
+			dtm_open_button_click = {
+				if = {
+					limit = { check_variable = { dtm_window_open = 1 } }
+					set_variable = { dtm_window_open = 0 }
+				}
+				else = {
+					# Rebuild the database on every open so edits to the user
+					# database file are picked up after a game restart.
+					DTM_init_database = yes
+					# On the first open in a campaign, start clean: no filters and
+					# the first template selected. After that, keep the last used
+					# filter and selection across close and reopen. These are saved
+					# player variables, so dtm_first_open_done guards the reset to
+					# run only once per campaign.
+					if = {
+						limit = { NOT = { check_variable = { dtm_first_open_done = 1 } } }
+						set_variable = { dtm_filter_cat = 0 }
+						set_variable = { dtm_filter_stage = 0 }
+						set_variable = { dtm_sel_id = 0 }
+						set_variable = { dtm_first_open_done = 1 }
+					}
+					if = {
+						limit = { check_variable = { dtm_tab = 0 } }
+						set_variable = { dtm_tab = 1 }
+					}
+					if = {
+						limit = { check_variable = { dtm_tab = 2 } NOT = { check_variable = { dtm_companion_present = 1 } } }
+						set_variable = { dtm_tab = 1 }
+					}
+					if = {
+						limit = { check_variable = { dtm_tab = 3 } }
+						DTM_exp_init = yes
+					}
+					else = {
+						DTM_build_list = yes
+					}
+					DTM_update_ui_frames = yes
+					set_variable = { dtm_window_open = 1 }
+				}
+				add_to_variable = { dtm_dirty = 1 }
+			}
+		}
+	}
+
+	# Main window frame: background, title, close button, tabs, footer.
+	dtm_browser_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "dtm_browser_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+		}
+
+			effects = {
+			dtm_close_button_click = {
+				set_variable = { dtm_window_open = 0 }
+				add_to_variable = { dtm_dirty = 1 }
+			}
+			dtm_tab_builtin_click = {
+				set_variable = { dtm_tab = 1 }
+				set_variable = { dtm_sel_id = 0 }
+				DTM_build_list = yes
+				DTM_update_ui_frames = yes
+			}
+			dtm_tab_user_click = {
+				if = {
+					limit = { check_variable = { dtm_companion_present = 1 } }
+					set_variable = { dtm_tab = 2 }
+					set_variable = { dtm_sel_id = 0 }
+					DTM_build_list = yes
+					DTM_update_ui_frames = yes
+				}
+			}
+			dtm_tab_export_click = {
+				set_variable = { dtm_tab = 3 }
+				set_variable = { dtm_sel_id = 0 }
+				DTM_exp_init = yes
+				DTM_update_ui_frames = yes
+				add_to_variable = { dtm_dirty = 1 }
+			}
+			# Read-only design tabs. dtm_tab 4/5/6 maps to design kind 1/2/3 and
+			# reuses the same list rebuild as the two template browse tabs.
+			dtm_tab_tank_click = {
+				set_variable = { dtm_tab = 4 }
+				set_variable = { dtm_sel_id = 0 }
+				DTM_build_list = yes
+				DTM_update_ui_frames = yes
+			}
+			dtm_tab_plane_click = {
+				set_variable = { dtm_tab = 5 }
+				set_variable = { dtm_sel_id = 0 }
+				DTM_build_list = yes
+				DTM_update_ui_frames = yes
+			}
+			dtm_tab_ship_click = {
+				set_variable = { dtm_tab = 6 }
+				set_variable = { dtm_sel_id = 0 }
+				DTM_build_list = yes
+				DTM_update_ui_frames = yes
+			}
+		}
+
+		triggers = {
+			dtm_tab_user_visible = {
+				check_variable = { dtm_companion_present = 1 }
+			}
+		}
+
+		properties = {
+			dtm_tab_builtin = {
+				frame = dtm_ui_frames^0
+			}
+			dtm_tab_user = {
+				frame = dtm_ui_frames^1
+			}
+			dtm_tab_export = {
+				frame = dtm_ui_frames^2
+			}
+			dtm_tab_tank = {
+				frame = dtm_ui_frames^3
+			}
+			dtm_tab_plane = {
+				frame = dtm_ui_frames^4
+			}
+			dtm_tab_ship = {
+				frame = dtm_ui_frames^5
+			}
+		}
+	}
+
+	# Category/stage filter rows - on both browse tabs (Library + My Templates).
+	dtm_filter_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_filter_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			NOT = { check_variable = { dtm_tab = 3 } }
+		}
+
+		effects = {
+			dtm_fcat_all_click = {
+				set_variable = { dtm_filter_cat = 0 }
+				DTM_apply_filter = yes
+			}
+			dtm_fcat_inf_click = {
+				set_variable = { dtm_filter_cat = 1 }
+				DTM_apply_filter = yes
+			}
+			dtm_fcat_arm_click = {
+				set_variable = { dtm_filter_cat = 2 }
+				DTM_apply_filter = yes
+			}
+			dtm_fcat_mob_click = {
+				set_variable = { dtm_filter_cat = 3 }
+				DTM_apply_filter = yes
+			}
+			dtm_fcat_spec_click = {
+				set_variable = { dtm_filter_cat = 4 }
+				DTM_apply_filter = yes
+			}
+			dtm_fcat_gar_click = {
+				set_variable = { dtm_filter_cat = 5 }
+				DTM_apply_filter = yes
+			}
+			dtm_fstage_all_click = {
+				set_variable = { dtm_filter_stage = 0 }
+				DTM_apply_filter = yes
+			}
+			dtm_fstage_early_click = {
+				set_variable = { dtm_filter_stage = 1 }
+				DTM_apply_filter = yes
+			}
+			dtm_fstage_mid_click = {
+				set_variable = { dtm_filter_stage = 2 }
+				DTM_apply_filter = yes
+			}
+			dtm_fstage_late_click = {
+				set_variable = { dtm_filter_stage = 3 }
+				DTM_apply_filter = yes
+			}
+		}
+
+		properties = {
+			dtm_fcat_all = {
+				frame = dtm_ui_frames^6
+			}
+			dtm_fcat_inf = {
+				frame = dtm_ui_frames^7
+			}
+			dtm_fcat_arm = {
+				frame = dtm_ui_frames^8
+			}
+			dtm_fcat_mob = {
+				frame = dtm_ui_frames^9
+			}
+			dtm_fcat_spec = {
+				frame = dtm_ui_frames^10
+			}
+			dtm_fcat_gar = {
+				frame = dtm_ui_frames^11
+			}
+			dtm_fstage_all = {
+				frame = dtm_ui_frames^12
+			}
+			dtm_fstage_early = {
+				frame = dtm_ui_frames^13
+			}
+			dtm_fstage_mid = {
+				frame = dtm_ui_frames^14
+			}
+			dtm_fstage_late = {
+				frame = dtm_ui_frames^15
+			}
+		}
+	}
+
+	# Shared row list - every browse tab (Library, My Templates, Tanks, Planes,
+	# Ships). The rows are always dtm_list, so the row click, the row frames and
+	# the row icon bindings are written once here and never per tab.
+	dtm_list_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_list_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			NOT = { check_variable = { dtm_tab = 3 } }
+		}
+
+		effects = {
+			dtm_row_select_click = {
+				set_variable = { dtm_sel_id = dtm_list^i }
+				set_variable = { dtm_msg = 9 }
+				DTM_detail_load = yes
+				DTM_update_row_frames = yes
+			}
+		}
+
+		properties = {
+			dtm_row_select = {
+				frame = dtm_row_frames^i
+			}
+			dtm_row_default_icon = {
+				image = "[DTM_GetRowDefaultIcon]"
+			}
+			dtm_row_template_icon = {
+				image = "[DTM_GetRowTemplateIcon]"
+			}
+			# Design rows only. The frame is bound as well as the image because
+			# the eight ship roles are frames of one vanilla strip; tank and plane
+			# roles are single-frame sprites and sit on frame 1, which is also what
+			# template rows carry, so this is inert on them.
+			dtm_row_role_icon = {
+				image = "[DTM_GetRowRoleIcon]"
+				frame = dtm_rowroleframe^i
+			}
+		}
+
+		dynamic_lists = {
+			dtm_list_grid = {
+				array = dtm_list
+				entry_container = "dtm_list_entry"
+			}
+		}
+	}
+
+	# Template detail panel - Library and My Templates tabs.
+	dtm_library_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_detail_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			OR = {
+				check_variable = { dtm_tab = 1 }
+				check_variable = { dtm_tab = 2 }
+			}
+		}
+
+		effects = {
+			dtm_load_button_click = {
+				set_temp_variable = { dtm_bypass_tech = 0 }
+				DTM_load_selected = yes
+			}
+			dtm_load_button_control_shift_click = {
+				set_temp_variable = { dtm_bypass_tech = 1 }
+				DTM_load_selected = yes
+			}
+			dtm_edit_button_click = {
+				DTM_edit_selected = yes
+			}
+		}
+
+		triggers = {
+			dtm_load_button_click_enabled = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			dtm_edit_button_click_enabled = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			# preview cells: hide the unit icon on empty (-1) slots
+			dtm_det_cell_icon_visible = {
+				check_variable = { dtm_det_cell^i > -1 }
+			}
+			dtm_det_sup_icon_visible = {
+				check_variable = { dtm_det_sup^i > -1 }
+			}
+			dtm_det_reg_icon_visible = {
+				check_variable = { dtm_det_reg^i > -1 }
+			}
+			dtm_det_cell_err_visible = { check_variable = { dtm_det_cellerr^i = 1 } }
+			dtm_det_sup_err_visible = { check_variable = { dtm_det_superr^i = 1 } }
+			dtm_det_reg_err_visible = { check_variable = { dtm_det_regerr^i = 1 } }
+		}
+
+		properties = {
+			dtm_detail_emblem = {
+				image = "[DTM_GetDetailIcon]"
+			}
+			dtm_det_cell_icon = {
+				image = "[DTM_GetDetCellIcon]"
+			}
+			dtm_det_sup_icon = {
+				image = "[DTM_GetDetSupIcon]"
+			}
+			dtm_det_reg_icon = {
+				image = "[DTM_GetDetRegIcon]"
+			}
+			# Dynamic images are used instead of per-entry _visible bindings so the
+			# failed Add to Country result refreshes reliably in both list tabs.
+			# slot plates: frame 1 = filled box (with connector line), 2 = empty
+			dtm_det_cell_bg = {
+				frame = dtm_det_cellbgf^i
+			}
+			dtm_det_sup_bg = {
+				frame = dtm_det_supbgf^i
+			}
+			dtm_det_reg_bg = {
+				frame = dtm_det_regbgf^i
+			}
+		}
+
+		dynamic_lists = {
+			# read-only composition preview (25 cells + 5 support slots + 5
+			# regimental slots; the reg grid reuses the 0-4 index array)
+			dtm_det_cell_grid = {
+				array = global.dtm_exp_cell_ids
+				entry_container = "dtm_det_cell_entry"
+			}
+			dtm_det_sup_grid = {
+				array = global.dtm_exp_supslot_ids
+				entry_container = "dtm_det_sup_entry"
+			}
+			dtm_det_reg_grid = {
+				array = global.dtm_exp_supslot_ids
+				entry_container = "dtm_det_reg_entry"
+			}
+		}
+	}
+
+	# Design detail panel - Tanks, Planes and Ships tabs. Read-only: no click
+	# effects at all, so there is no Edit and no Add to Country here. The list
+	# beside it is dtm_list_ui, shared with the two template browse tabs.
+	dtm_design_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_design_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab > 3 }
+		}
+
+		effects = {
+			dtm_dsg_add_button_click = {
+				set_temp_variable = { dtm_bypass_tech = 0 }
+				DTM_dsg_add_to_country = yes
+			}
+			dtm_dsg_add_button_control_shift_click = {
+				set_temp_variable = { dtm_bypass_tech = 1 }
+				DTM_dsg_add_to_country = yes
+			}
+		}
+
+		triggers = {
+			# Everything in the pane that describes a design is hidden when there
+			# is none: an empty filter result would otherwise leave a stray
+			# "Production Cost: 0" beside the select-a-design hint.
+			dtm_dsg_resources_visible = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			dtm_dsg_row1_err_visible = { check_variable = { dtm_dsg_err^i = 1 } }
+			dtm_dsg_row2_err_visible = { check_variable = { dtm_dsg_err2^i = 1 } }
+			dtm_dsg_cost_visible = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			dtm_dsg_stat_line_visible = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			dtm_dsg_chassis_name_visible = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			# The hull's own technology, marked on the blueprint because the chassis
+			# owns no module cell to mark.
+			dtm_dsg_chassis_err_visible = {
+				check_variable = { dtm_dsg_err_chassis = 1 }
+			}
+			# An upgrade block appears only when the design buys levels in it, so a
+			# hull that merely declares refit upgrades shows nothing rather than a
+			# row of zeroes. The steppers are drawn permanently disabled: they are
+			# what makes the block read as the native designer, but this pane
+			# reports a design rather than editing one.
+			dtm_dsg_upg1_visible = {
+				check_variable = { global.dtm_dsg_upg1^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg1_lvl_visible = {
+				check_variable = { global.dtm_dsg_upg1^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg1_dec_visible = {
+				check_variable = { global.dtm_dsg_upg1^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg1_inc_visible = {
+				check_variable = { global.dtm_dsg_upg1^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg2_visible = {
+				check_variable = { global.dtm_dsg_upg2^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg2_lvl_visible = {
+				check_variable = { global.dtm_dsg_upg2^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg2_dec_visible = {
+				check_variable = { global.dtm_dsg_upg2^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg2_inc_visible = {
+				check_variable = { global.dtm_dsg_upg2^dtm_sel_id = 1 }
+			}
+			dtm_dsg_upg1_dec_click_enabled = { always = no }
+			dtm_dsg_upg1_inc_click_enabled = { always = no }
+			dtm_dsg_upg2_dec_click_enabled = { always = no }
+			dtm_dsg_upg2_inc_click_enabled = { always = no }
+			dtm_dsg_add_button_visible = {
+				check_variable = { dtm_sel_id > 0 }
+			}
+			# Greyed out once this campaign has already applied the design.
+			dtm_dsg_add_button_click_enabled = {
+				NOT = { check_variable = { global.dtm_dsg_made^dtm_sel_id = 1 } }
+			}
+		}
+
+		properties = {
+			dtm_dsg_emblem = {
+				image = "[DTM_GetDsgEmblem]"
+			}
+			# blueprint backdrop and line art, both 508x248 and centred
+			dtm_dsg_preview_bg = {
+				image = "[DTM_GetDsgPreviewBg]"
+			}
+			dtm_dsg_preview_art = {
+				image = "[DTM_GetDsgArt]"
+			}
+			# module cells are icon-only; unfilled slots resolve to GFX_EMSI_empty
+			dtm_dsg_row1_icon = {
+				image = "[DTM_GetDsgModIcon]"
+			}
+			dtm_dsg_row2_icon = {
+				image = "[DTM_GetDsgModIcon2]"
+			}
+		}
+
+		dynamic_lists = {
+			# Two fixed six-slot rows above and below the blueprint. Both iterate
+			# the same generated index array; the row split lives in the data
+			# (dtm_dsg_mod vs dtm_dsg_mod2) because an entry indexes with ^i.
+			dtm_dsg_row1_grid = {
+				array = global.dtm_dsg_row1_ids
+				entry_container = "dtm_dsg_row1_entry"
+			}
+			dtm_dsg_row2_grid = {
+				array = global.dtm_dsg_row2_ids
+				entry_container = "dtm_dsg_row2_entry"
+			}
+		}
+	}
+
+	# Template Export panel - Export tab only.
+	dtm_export_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_export_window"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab = 3 }
+		}
+
+		effects = {
+			dtm_exp_filter_combat_click = {
+				set_variable = { dtm_exp_line_filter = 1 }
+				DTM_exp_build_palette = yes
+			}
+			dtm_exp_filter_mobile_click = {
+				set_variable = { dtm_exp_line_filter = 2 }
+				DTM_exp_build_palette = yes
+			}
+			dtm_exp_filter_infantry_click = {
+				set_variable = { dtm_exp_line_filter = 3 }
+				DTM_exp_build_palette = yes
+			}
+			dtm_exp_filter_armored_click = {
+				set_variable = { dtm_exp_line_filter = 4 }
+				DTM_exp_build_palette = yes
+			}
+			dtm_exp_filter_mobile_support_click = {
+				set_variable = { dtm_exp_line_filter = 5 }
+				DTM_exp_build_palette = yes
+			}
+			dtm_exp_show_special_click = {
+				DTM_exp_toggle_special = yes
+			}
+			dtm_exp_aux_support_tab_click = {
+				set_variable = { dtm_exp_aux_tab = 1 }
+				DTM_update_pal_frames = yes
+			}
+			dtm_exp_aux_reg_tab_click = {
+				set_variable = { dtm_exp_aux_tab = 2 }
+				DTM_update_pal_frames = yes
+			}
+			# Cell/slot indices use row index i. Battalion palette rows map through
+			# dtm_exp_pal_ids because filtering changes their visible order.
+			dtm_cell_btn_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_cell_click_do = yes
+			}
+			dtm_cell_btn_right_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_cell_rclick_do = yes
+			}
+			dtm_supslot_btn_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_supslot_click_do = yes
+			}
+			dtm_supslot_btn_right_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_supslot_rclick_do = yes
+			}
+			dtm_regslot_btn_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_regslot_click_do = yes
+			}
+			dtm_regslot_btn_right_click = {
+				set_variable = { dtm_exp_click_idx = i }
+				DTM_exp_regslot_rclick_do = yes
+			}
+			dtm_pal_btn_click = {
+				set_variable = { dtm_exp_brush = dtm_exp_pal_ids^i }
+				set_variable = { dtm_exp_brush_kind = 0 }
+				DTM_update_pal_frames = yes
+				DTM_exp_recalc = yes
+			}
+			dtm_exp_scan_click = {
+				if = {
+					limit = { check_variable = { dtm_exp_source_open = 1 } }
+					set_variable = { dtm_exp_source_open = 0 }
+				}
+				else = {
+					DTM_exp_rebuild_sources = yes
+					set_variable = { dtm_exp_source_open = 1 }
+					set_variable = { dtm_exp_form_open = 0 }
+				}
+				add_to_variable = { dtm_dirty = 1 }
+			}
+			dtm_exp_clear_click = {
+				DTM_exp_clear = yes
+			}
+			# Export opens the settings form popup; the actual log write happens
+			# on the form's confirm button.
+			dtm_exp_export_click = {
+				DTM_exp_form_open_do = yes
+			}
+			dtm_exp_addcountry_click = {
+				set_temp_variable = { dtm_bypass_tech = 0 }
+				DTM_exp_add_to_country = yes
+			}
+			dtm_exp_addcountry_control_shift_click = {
+				set_temp_variable = { dtm_bypass_tech = 1 }
+				DTM_exp_add_to_country = yes
+			}
+		}
+
+		triggers = {
+			dtm_exp_export_click_enabled = {
+				check_variable = { dtm_exp_bats > 0 }
+			}
+			dtm_exp_addcountry_click_enabled = {
+				check_variable = { dtm_exp_bats > 0 }
+			}
+			dtm_cell_err_visible = { check_variable = { dtm_exp_cellerr^i = 1 } }
+			dtm_supslot_err_visible = { check_variable = { dtm_exp_superr^i = 1 } }
+			dtm_regslot_err_visible = { check_variable = { dtm_exp_regerr^i = 1 } }
+		}
+
+		properties = {
+			dtm_exp_filter_combat = {
+				frame = dtm_exp_filter_frames^0
+			}
+			dtm_exp_filter_mobile = {
+				frame = dtm_exp_filter_frames^1
+			}
+			dtm_exp_filter_infantry = {
+				frame = dtm_exp_filter_frames^2
+			}
+			dtm_exp_filter_armored = {
+				frame = dtm_exp_filter_frames^3
+			}
+			dtm_exp_filter_mobile_support = {
+				frame = dtm_exp_filter_frames^4
+			}
+			dtm_exp_show_special = {
+				frame = dtm_exp_show_special_frame
+			}
+			dtm_exp_aux_support_tab = {
+				frame = dtm_exp_aux_tab_frames^0
+			}
+			dtm_exp_aux_reg_tab = {
+				frame = dtm_exp_aux_tab_frames^1
+			}
+			dtm_exp_brush_icon = {
+				image = "[DTM_GetBrushIcon]"
+			}
+			dtm_cell_icon = {
+				image = "[DTM_GetCellIcon]"
+			}
+			dtm_supslot_icon = {
+				image = "[DTM_GetSupSlotIcon]"
+			}
+			dtm_regslot_icon = {
+				image = "[DTM_GetRegSlotIcon]"
+			}
+			dtm_pal_icon = {
+				image = "[DTM_GetPalIcon]"
+			}
+			dtm_pal_btn = {
+				frame = dtm_pal_frames^i
+			}
+			# slot plates: Designer states all use frame 1 so plus/lock cells
+			# share the same rectangular background as occupied cells.
+			dtm_cell_btn = {
+				frame = dtm_exp_cellbgf^i
+			}
+			dtm_supslot_btn = {
+				frame = dtm_exp_supbgf^i
+			}
+			dtm_regslot_btn = {
+				frame = dtm_exp_regbgf^i
+			}
+		}
+
+		dynamic_lists = {
+			dtm_exp_cell_grid = {
+				array = global.dtm_exp_cell_ids
+				entry_container = "dtm_exp_cell_entry"
+			}
+			dtm_exp_supslot_grid = {
+				array = global.dtm_exp_supslot_ids
+				entry_container = "dtm_exp_supslot_entry"
+			}
+			# regimental row reuses the 0-4 slot index array (one slot per column)
+			dtm_exp_reg_grid = {
+				array = global.dtm_exp_supslot_ids
+				entry_container = "dtm_exp_regslot_entry"
+			}
+			dtm_exp_pal_grid = {
+				array = dtm_exp_pal_ids
+				entry_container = "dtm_exp_pal_entry"
+			}
+		}
+	}
+
+	# Designer support-company palette tab.
+	dtm_export_support_palette_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_exp_spal_area"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab = 3 }
+			check_variable = { dtm_exp_aux_tab = 1 }
+		}
+
+		effects = {
+			dtm_spal_btn_click = {
+				set_variable = { dtm_exp_brush = dtm_exp_spal_visible^i }
+				set_variable = { dtm_exp_brush_kind = 1 }
+				DTM_update_pal_frames = yes
+				DTM_exp_recalc = yes
+			}
+		}
+
+		properties = {
+			dtm_spal_icon = {
+				image = "[DTM_GetSPalIcon]"
+			}
+			dtm_spal_btn = {
+				frame = dtm_spal_frames^i
+			}
+		}
+
+		dynamic_lists = {
+			dtm_exp_spal_grid = {
+				array = dtm_exp_spal_visible
+				entry_container = "dtm_exp_spal_entry"
+			}
+		}
+	}
+
+	# Designer regimental-support palette tab.
+	dtm_export_reg_palette_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_exp_rpal_area"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab = 3 }
+			check_variable = { dtm_exp_aux_tab = 2 }
+		}
+
+		effects = {
+			dtm_rpal_btn_click = {
+				set_variable = { dtm_exp_brush = dtm_exp_rpal_visible^i }
+				set_variable = { dtm_exp_brush_kind = 2 }
+				DTM_update_pal_frames = yes
+				DTM_exp_recalc = yes
+			}
+		}
+
+		properties = {
+			dtm_rpal_icon = {
+				image = "[DTM_GetRPalIcon]"
+			}
+			dtm_rpal_btn = {
+				frame = dtm_rpal_frames^i
+			}
+		}
+
+		dynamic_lists = {
+			dtm_exp_rpal_grid = {
+				array = dtm_exp_rpal_visible
+				entry_container = "dtm_exp_rpal_entry"
+			}
+		}
+	}
+
+	# Export settings form popup. Opened by the Export button; lets the user
+	# pick the list name (word lists - HOI4 has no text input), description,
+	# type, stage and emblem before the entry line is written.
+	dtm_export_form_popup_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_exp_form_popup"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab = 3 }
+			check_variable = { dtm_exp_form_open = 1 }
+		}
+
+		effects = {
+			# Scrollable name/description pickers: click a row to select it.
+			# Effect name MUST equal the button name + "_click".
+			dtm_expf_na_row_btn_click = {
+				set_variable = { dtm_exp_pick_idx = i }
+				DTM_exp_pick_name_a = yes
+			}
+			dtm_expf_nb_row_btn_click = {
+				set_variable = { dtm_exp_pick_idx = i }
+				DTM_exp_pick_name_b = yes
+			}
+			dtm_expf_desc_row_btn_click = {
+				set_variable = { dtm_exp_pick_idx = i }
+				DTM_exp_pick_desc = yes
+			}
+			dtm_expf_icon_row_btn_click = {
+				set_variable = { dtm_exp_pick_idx = i }
+				DTM_exp_pick_icon = yes
+			}
+			# Type / Stage toggle-button rows (fixed sets, like the library filters).
+			dtm_expf_type1_click = {
+				set_variable = { dtm_exp_pick_idx = 1 }
+				DTM_exp_set_cat = yes
+			}
+			dtm_expf_type2_click = {
+				set_variable = { dtm_exp_pick_idx = 2 }
+				DTM_exp_set_cat = yes
+			}
+			dtm_expf_type3_click = {
+				set_variable = { dtm_exp_pick_idx = 3 }
+				DTM_exp_set_cat = yes
+			}
+			dtm_expf_type4_click = {
+				set_variable = { dtm_exp_pick_idx = 4 }
+				DTM_exp_set_cat = yes
+			}
+			dtm_expf_type5_click = {
+				set_variable = { dtm_exp_pick_idx = 5 }
+				DTM_exp_set_cat = yes
+			}
+			dtm_expf_stage1_click = {
+				set_variable = { dtm_exp_pick_idx = 1 }
+				DTM_exp_set_stage = yes
+			}
+			dtm_expf_stage2_click = {
+				set_variable = { dtm_exp_pick_idx = 2 }
+				DTM_exp_set_stage = yes
+			}
+			dtm_expf_stage3_click = {
+				set_variable = { dtm_exp_pick_idx = 3 }
+				DTM_exp_set_stage = yes
+			}
+			dtm_expf_confirm_click = {
+				DTM_export_log = yes
+				DTM_exp_form_close_do = yes
+			}
+			dtm_expf_cancel_click = {
+				DTM_exp_form_close_do = yes
+			}
+		}
+
+		triggers = {
+			dtm_expf_confirm_click_enabled = {
+				check_variable = { dtm_exp_bats > 0 }
+			}
+		}
+
+		properties = {
+			dtm_expf_na_row_btn = {
+				frame = dtm_exp_na_frames^i
+			}
+			dtm_expf_nb_row_btn = {
+				frame = dtm_exp_nb_frames^i
+			}
+			dtm_expf_desc_row_btn = {
+				frame = dtm_exp_desc_frames^i
+			}
+			dtm_expf_icon_row_btn = {
+				frame = dtm_exp_icon_frames^i
+			}
+			dtm_expf_icon_row_icon = {
+				image = "[DTM_GetExpfIconRow]"
+			}
+			dtm_expf_icon_preview = {
+				image = "[DTM_GetExpfIconSel]"
+			}
+			dtm_expf_type1 = { frame = dtm_exp_cat_frames^0 }
+			dtm_expf_type2 = { frame = dtm_exp_cat_frames^1 }
+			dtm_expf_type3 = { frame = dtm_exp_cat_frames^2 }
+			dtm_expf_type4 = { frame = dtm_exp_cat_frames^3 }
+			dtm_expf_type5 = { frame = dtm_exp_cat_frames^4 }
+			dtm_expf_stage1 = { frame = dtm_exp_stage_frames^0 }
+			dtm_expf_stage2 = { frame = dtm_exp_stage_frames^1 }
+			dtm_expf_stage3 = { frame = dtm_exp_stage_frames^2 }
+		}
+
+		dynamic_lists = {
+			dtm_expf_na_grid = {
+				array = global.dtm_exp_na_ids
+				entry_container = "dtm_expf_na_entry"
+			}
+			dtm_expf_nb_grid = {
+				array = global.dtm_exp_nb_ids
+				entry_container = "dtm_expf_nb_entry"
+			}
+			dtm_expf_desc_grid = {
+				array = global.dtm_exp_desc_ids
+				entry_container = "dtm_expf_desc_entry"
+			}
+			dtm_expf_icon_grid = {
+				array = global.dtm_exp_icon_ids
+				entry_container = "dtm_expf_icon_entry"
+			}
+		}
+	}
+
+	# Source selector popup. This is its own scripted GUI because nested
+	# container visibility is unreliable in HOI4 scripted GUI.
+	dtm_export_source_popup_ui = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		parent_scripted_gui = dtm_browser_ui
+		window_name = "dtm_exp_source_popup"
+
+		dirty = dtm_dirty
+
+		visible = {
+			check_variable = { dtm_window_open = 1 }
+			check_variable = { dtm_tab = 3 }
+			check_variable = { dtm_exp_source_open = 1 }
+		}
+
+		effects = {
+			dtm_exp_source_refresh_click = {
+				DTM_exp_rebuild_sources = yes
+			}
+			dtm_exp_source_close_click = {
+				set_variable = { dtm_exp_source_open = 0 }
+				add_to_variable = { dtm_dirty = 1 }
+			}
+			# change_scope on dtm_exp_source_grid makes this run in the clicked
+			# unit-leader scope, so the loader can read that army directly.
+			dtm_exp_source_select_click = {
+				DTM_exp_load_source = yes
+			}
+		}
+
+		triggers = {
+			dtm_exp_source_empty_visible = {
+				check_variable = { dtm_exp_source_count < 1 }
+			}
+			dtm_exp_source_summary_visible = {
+				check_variable = { dtm_exp_source_count > 0 }
+			}
+		}
+
+		dynamic_lists = {
+			dtm_exp_source_grid = {
+				array = dtm_exp_sources
+				entry_container = "dtm_exp_source_entry"
+				change_scope = yes
+			}
+		}
+	}
+}

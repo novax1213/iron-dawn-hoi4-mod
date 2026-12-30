@@ -1,0 +1,308 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/urg.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	URG_gabriel_terra = {
+		instance = {
+			allowed = { 
+				has_dlc = "Trial of Allegiance"
+			}
+			portraits = {
+				civilian = {
+					large = GFX_reborn_photo_URG_gabriel_terra
+				}
+			}
+			country_leader = {
+				ideology = despotism
+				traits = { batllista_traditionalist }
+				expire = "1965.1.1.1"
+				id = -1
+			}
+		}
+		instance = {
+			allowed = { 
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			portraits={
+				civilian={
+					large=GFX_reborn_photo_URG_gabriel_terra
+				}
+			}
+			country_leader={
+				ideology=despotism
+				expire="1965.1.1.1"
+				id=-1
+			}
+		}
+	}
+	URG_alfredo_baldomir_ferrari = {
+		instance = {
+			allowed = { 
+				has_dlc = "Trial of Allegiance"
+			}
+			portraits = {
+				civilian = {
+					large = GFX_reborn_photo_URG_alfredo_baldomir_ferrari # TODO JA, correct portraits plz
+				}
+			}
+			country_leader = {
+				ideology = liberalism
+				traits = { pro_allied_politician }
+				expire = "1965.1.1.1"
+				id = -1
+			}
+			corps_commander = {
+				traits = { brilliant_strategist }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+				legacy_id = -1
+				visible = {
+					OR = {
+						has_government = democratic
+						has_government = neutrality
+					}
+				}
+			}
+		}
+		instance = {
+			allowed = { 
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			portraits={
+				civilian={
+					large=GFX_reborn_photo_URG_alfredo_baldomir_ferrari
+				}
+			}
+			country_leader={
+				ideology=liberalism
+				expire="1965.1.1.1"
+				id=-1
+			}
+		}
+	}
+	URG_ernesto_sanchez_elizondo={
+		advisor={
+			cost = 100
+			
+			slot = theorist
+			idea_token = URG_ernesto_sanchez_elizondo
+			ledger = air
+				allowed = {
+					original_tag = URG
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+		}
+
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_ernesto_sanchez_elizondo
+			}
+		}
+	}
+	URG_a_martin_de_la_flores={
+		advisor={
+			
+			
+			slot = air_chief
+			idea_token = URG_a_martin_de_la_flores
+			allowed = {
+					original_tag = URG
+				}
+				traits = {
+					air_chief_night_operations_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_a_martin_de_la_flores
+			}
+		}
+	}
+	URG_hector_lopez_camara={
+		advisor={
+			
+			
+			slot = high_command
+			idea_token = URG_hector_lopez_camara
+			ledger = army
+				allowed = {
+					original_tag = URG
+				}
+				traits = {
+					army_logistics_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_hector_lopez_camara
+			}
+		}
+	}
+	URG_enrico_amancias_rodriguez={
+		advisor={
+			
+			
+			slot = army_chief
+			idea_token = URG_enrico_amancias_rodriguez
+			allowed = {
+					original_tag = URG
+				}
+				traits = {
+					army_chief_drill_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_enrico_amancias_rodriguez
+			}
+		}
+	}
+	URG_eleazar_diaz_caminate={
+		advisor={
+			
+			
+			slot = high_command
+			idea_token = URG_eleazar_diaz_caminate
+			ledger = army
+				allowed = {
+					original_tag = URG
+				}
+				traits = {
+					army_concealment_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_eleazar_diaz_caminate
+			}
+		}
+	}
+	URG_alfredo_baldomir={
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = URG_alfredo_baldomir
+				allowed  = {
+					original_tag  = URG
+				}
+				traits  = {
+					war_industrialist 
+				}
+			}
+			portraits={
+				civilian = {
+					small = GFX_reborn_idea_URG_alfredo_baldomir
+				}
+				army={
+					small=GFX_reborn_idea_URG_alfredo_baldomir
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Trial of Allegiance" }
+			}
+			advisor={
+				slot = political_advisor
+				idea_token = URG_alfredo_baldomir
+				allowed  = {
+					original_tag  = URG
+				}
+				traits  = {
+					war_industrialist 
+				}
+			}
+
+			portraits={
+				civilian = {
+					small = GFX_reborn_idea_URG_alfredo_baldomir
+				}
+				army={
+					small=GFX_reborn_idea_URG_alfredo_baldomir
+				}
+			}
+		}
+	}
+	URG_horacio_arredondo={
+		advisor={
+			slot = political_advisor
+			idea_token = URG_horacio_arredondo
+			allowed  = {
+					original_tag  = URG
+				}
+				traits  = {
+					popular_figurehead 
+				}
+		}
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_horacio_arredondo
+			}
+		}
+	}
+	URG_emilio_frugoni={
+		advisor={
+			slot = political_advisor
+			idea_token = URG_emilio_frugoni
+			allowed  = {
+					original_tag  = URG
+				}
+				traits  = {
+					smooth_talking_charmer 
+				}
+		}
+		portraits={
+			army={
+				small=GFX_reborn_idea_URG_emilio_frugoni
+			}
+		}
+	}
+	URG_domingo_mendivil={
+		advisor={
+			slot = political_advisor
+			idea_token = URG_domingo_mendivil
+			allowed  = {
+				original_tag  = URG
+			}
+			available = {}
+			traits  = { URG_minister_of_defense }
+		}
+		portraits={
+			civilian={
+				small="GFX_portrait_URG_domingo_mendivil_small"
+			}
+		}
+	}
+}

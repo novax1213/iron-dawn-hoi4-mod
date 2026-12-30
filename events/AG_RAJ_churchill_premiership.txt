@@ -1,0 +1,30 @@
+add_namespace = GOE_RAJ_churchill_pm
+
+country_event = {
+	id = GOE_RAJ_churchill_pm.1
+	title = GOE_RAJ_churchill_pm.1.t
+	desc = GOE_RAJ_churchill_pm.1.desc
+	picture = GFX_report_event_degaulle_churchill
+
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = GOE_RAJ_churchill_pm.1.a
+
+		ai_chance = {
+			factor = 100
+		}
+
+		ENG_winston_churchill = {
+			promote_character = yes
+		}
+	}
+
+	option = { # Refuse
+		name = GOE_RAJ_churchill_pm.1.b
+
+		ai_chance = {
+			factor = 0
+		}
+	}
+}

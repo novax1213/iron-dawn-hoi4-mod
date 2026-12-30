@@ -1,0 +1,26 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { NOT = { has_country_flag = iron_dawn_culture_heritage_initialized } }
+				iron_dawn_culture_diplomacy_initialize = yes
+			}
+		}
+	}
+	# Also handle countries released later and campaigns loaded from older versions.
+	on_daily = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = iron_dawn_culture_heritage_initialized } }
+				iron_dawn_culture_diplomacy_initialize = yes
+			}
+			else_if = {
+				limit = {
+					has_country_flag = iron_dawn_culture_heritage_fixed
+					NOT = { has_country_flag = iron_dawn_culture_heritage_displayed }
+				}
+				iron_dawn_culture_show_heritage = yes
+			}
+		}
+	}
+}

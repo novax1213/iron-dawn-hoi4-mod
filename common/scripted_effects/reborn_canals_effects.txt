@@ -1,0 +1,685 @@
+# Iron Dawn: Canals (holder scope unless noted)
+
+# ===================== Suez Canal (holder: controller of state 446)
+reborn_cn_suez_fill_list = {
+	clear_array = global.reborn_cn_suez_list
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_suez_holder }
+			OR = {
+				has_country_flag = reborn_cn_suez_trading
+				has_country_flag = reborn_cn_suez_permit
+				has_country_flag = reborn_cn_suez_closed
+			}
+			NOT = { is_in_array = { global.reborn_cn_suez_list = THIS } }
+		}
+		add_to_array = { global.reborn_cn_suez_list = THIS }
+	}
+}
+
+reborn_cn_suez_pay = {
+	set_variable = { reborn_cn_suez_income = 0 }
+	set_variable = { reborn_cn_suez_payers = 0 }
+	set_variable = { reborn_cn_suez_allowed = 0 }
+	set_variable = { reborn_cn_suez_closed_n = 0 }
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_cn_suez_holder } }
+		if = { limit = { has_country_flag = reborn_cn_suez_permit } ROOT = { add_to_variable = { reborn_cn_suez_allowed = 1 } } }
+		if = { limit = { has_country_flag = reborn_cn_suez_closed } ROOT = { add_to_variable = { reborn_cn_suez_closed_n = 1 } } }
+		clamp_variable = { var = global.reborn_cn_suez_fee min = 0 max = 2 }
+		if = {
+			limit = { has_country_flag = reborn_cn_suez_custom }
+			clamp_variable = { var = reborn_cn_suez_fee min = 0 max = 2 }
+			set_variable = { reborn_cn_suez_price = reborn_cn_suez_fee }
+		}
+		else = { set_variable = { reborn_cn_suez_price = global.reborn_cn_suez_fee } }
+		if = {
+			limit = {
+				has_country_flag = reborn_cn_suez_trading
+				NOT = { has_country_flag = reborn_cn_suez_closed }
+				check_variable = { reborn_cn_suez_price > 0 }
+			}
+			set_variable = { reborn_cn_suez_due = reborn_cn_suez_price }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_suez_payer } } }
+				add_dynamic_modifier = { modifier = reborn_cn_suez_payer }
+			}
+			force_update_dynamic_modifier = yes
+			ROOT = { add_to_variable = { reborn_cn_suez_income = PREV.reborn_cn_suez_due } }
+			ROOT = { add_to_variable = { reborn_cn_suez_payers = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_suez_payer } }
+			set_variable = { reborn_cn_suez_due = 0 }
+			remove_dynamic_modifier = { modifier = reborn_cn_suez_payer }
+		}
+	}
+	set_variable = { reborn_cn_suez_income_neg = reborn_cn_suez_income }
+	multiply_variable = { reborn_cn_suez_income_neg = -1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_suez_receiver } } }
+		add_dynamic_modifier = { modifier = reborn_cn_suez_receiver }
+	}
+	force_update_dynamic_modifier = yes
+	add_to_variable = { global.reborn_cn_suez_dirty = 1 }
+}
+
+reborn_cn_suez_scan = {
+	every_country = {
+		limit = { has_country_flag = reborn_cn_suez_trading }
+		clr_country_flag = reborn_cn_suez_trading
+	}
+	# seller = this country; buyers were collected by its own on_weekly (reborn_a_trade_on_actions.txt)
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_suez_holder }
+			check_variable = { reborn_trade_buyers^num > 0 }
+			OR = { reborn_cn_suez_side_a = yes reborn_cn_suez_side_b = yes }
+		}
+		save_event_target_as = reborn_cn_y
+		for_each_scope_loop = {
+			array = reborn_trade_buyers
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_country_flag = reborn_cn_suez_holder }
+					OR = {
+						AND = {
+							reborn_cn_suez_side_a = yes
+							event_target:reborn_cn_y = { reborn_cn_suez_side_b = yes }
+						}
+						AND = {
+							reborn_cn_suez_side_b = yes
+							event_target:reborn_cn_y = { reborn_cn_suez_side_a = yes }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = reborn_cn_suez_closed
+							event_target:reborn_cn_y = { has_country_flag = reborn_cn_suez_closed }
+						}
+					}
+					meta_effect = {
+						text = { every_purchase_contract = { limit = { seller = [Y] } cancel_purchase_contract = yes } }
+						Y = "[reborn_cn_y.GetTag]"
+					}
+				}
+				else = {
+					set_country_flag = reborn_cn_suez_trading
+					if = {
+						limit = { NOT = { is_in_array = { global.reborn_cn_suez_list = THIS } } }
+						add_to_array = { global.reborn_cn_suez_list = THIS }
+					}
+				}
+			}
+		}
+	}
+	reborn_cn_suez_pay = yes
+}
+
+# scope: a country
+reborn_cn_suez_set_allowed = {
+	if = {
+		limit = { has_country_flag = reborn_cn_suez_closed }
+		clr_country_flag = SUEZ_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	set_country_flag = reborn_cn_suez_permit
+	clr_country_flag = reborn_cn_suez_closed
+}
+reborn_cn_suez_set_closed = {
+	clr_country_flag = reborn_cn_suez_permit
+	set_country_flag = reborn_cn_suez_closed
+	set_country_flag = SUEZ_CANAL_BLOCKED_FOR_COUNTRY
+}
+reborn_cn_suez_set_default = {
+	if = {
+		limit = { has_country_flag = reborn_cn_suez_closed }
+		clr_country_flag = SUEZ_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	clr_country_flag = reborn_cn_suez_permit
+	clr_country_flag = reborn_cn_suez_closed
+	clr_country_flag = reborn_cn_suez_custom
+}
+# scope: the country that controls the canal state this week
+reborn_cn_suez_take_over = {
+	if = {
+		limit = { NOT = { has_country_flag = reborn_cn_suez_holder } }
+		every_country = {
+			limit = { has_country_flag = reborn_cn_suez_holder }
+			clr_country_flag = reborn_cn_suez_holder
+			clr_country_flag = reborn_cn_suez_open
+			set_variable = { reborn_cn_suez_income = 0 }
+			set_variable = { reborn_cn_suez_income_neg = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = reborn_cn_suez_receiver } }
+				remove_dynamic_modifier = { modifier = reborn_cn_suez_receiver }
+			}
+		}
+		set_country_flag = reborn_cn_suez_holder
+		clr_country_flag = reborn_cn_suez_info_open
+		reborn_cn_suez_set_default = yes
+		if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_suez_payer } }
+			remove_dynamic_modifier = { modifier = reborn_cn_suez_payer }
+		}
+		set_variable = { reborn_cn_suez_due = 0 }
+		set_variable = { reborn_cn_suez_fee = 0 }
+		set_variable = { global.reborn_cn_suez_fee = 0 }
+	}
+	save_global_event_target_as = reborn_cn_suez_holder
+}
+
+# ===================== Panama Canal (holder: controller of state 685)
+reborn_cn_panama_fill_list = {
+	clear_array = global.reborn_cn_panama_list
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_panama_holder }
+			OR = {
+				has_country_flag = reborn_cn_panama_trading
+				has_country_flag = reborn_cn_panama_permit
+				has_country_flag = reborn_cn_panama_closed
+			}
+			NOT = { is_in_array = { global.reborn_cn_panama_list = THIS } }
+		}
+		add_to_array = { global.reborn_cn_panama_list = THIS }
+	}
+}
+
+reborn_cn_panama_pay = {
+	set_variable = { reborn_cn_panama_income = 0 }
+	set_variable = { reborn_cn_panama_payers = 0 }
+	set_variable = { reborn_cn_panama_allowed = 0 }
+	set_variable = { reborn_cn_panama_closed_n = 0 }
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_cn_panama_holder } }
+		if = { limit = { has_country_flag = reborn_cn_panama_permit } ROOT = { add_to_variable = { reborn_cn_panama_allowed = 1 } } }
+		if = { limit = { has_country_flag = reborn_cn_panama_closed } ROOT = { add_to_variable = { reborn_cn_panama_closed_n = 1 } } }
+		clamp_variable = { var = global.reborn_cn_panama_fee min = 0 max = 2 }
+		if = {
+			limit = { has_country_flag = reborn_cn_panama_custom }
+			clamp_variable = { var = reborn_cn_panama_fee min = 0 max = 2 }
+			set_variable = { reborn_cn_panama_price = reborn_cn_panama_fee }
+		}
+		else = { set_variable = { reborn_cn_panama_price = global.reborn_cn_panama_fee } }
+		if = {
+			limit = {
+				has_country_flag = reborn_cn_panama_trading
+				NOT = { has_country_flag = reborn_cn_panama_closed }
+				check_variable = { reborn_cn_panama_price > 0 }
+			}
+			set_variable = { reborn_cn_panama_due = reborn_cn_panama_price }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_panama_payer } } }
+				add_dynamic_modifier = { modifier = reborn_cn_panama_payer }
+			}
+			force_update_dynamic_modifier = yes
+			ROOT = { add_to_variable = { reborn_cn_panama_income = PREV.reborn_cn_panama_due } }
+			ROOT = { add_to_variable = { reborn_cn_panama_payers = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_panama_payer } }
+			set_variable = { reborn_cn_panama_due = 0 }
+			remove_dynamic_modifier = { modifier = reborn_cn_panama_payer }
+		}
+	}
+	set_variable = { reborn_cn_panama_income_neg = reborn_cn_panama_income }
+	multiply_variable = { reborn_cn_panama_income_neg = -1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_panama_receiver } } }
+		add_dynamic_modifier = { modifier = reborn_cn_panama_receiver }
+	}
+	force_update_dynamic_modifier = yes
+	add_to_variable = { global.reborn_cn_panama_dirty = 1 }
+}
+
+reborn_cn_panama_scan = {
+	every_country = {
+		limit = { has_country_flag = reborn_cn_panama_trading }
+		clr_country_flag = reborn_cn_panama_trading
+	}
+	# seller = this country; buyers were collected by its own on_weekly (reborn_a_trade_on_actions.txt)
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_panama_holder }
+			check_variable = { reborn_trade_buyers^num > 0 }
+			OR = { reborn_cn_panama_side_a = yes reborn_cn_panama_side_b = yes }
+		}
+		save_event_target_as = reborn_cn_y
+		for_each_scope_loop = {
+			array = reborn_trade_buyers
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_country_flag = reborn_cn_panama_holder }
+					OR = {
+						AND = {
+							reborn_cn_panama_side_a = yes
+							event_target:reborn_cn_y = { reborn_cn_panama_side_b = yes }
+						}
+						AND = {
+							reborn_cn_panama_side_b = yes
+							event_target:reborn_cn_y = { reborn_cn_panama_side_a = yes }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = reborn_cn_panama_closed
+							event_target:reborn_cn_y = { has_country_flag = reborn_cn_panama_closed }
+						}
+					}
+					meta_effect = {
+						text = { every_purchase_contract = { limit = { seller = [Y] } cancel_purchase_contract = yes } }
+						Y = "[reborn_cn_y.GetTag]"
+					}
+				}
+				else = {
+					set_country_flag = reborn_cn_panama_trading
+					if = {
+						limit = { NOT = { is_in_array = { global.reborn_cn_panama_list = THIS } } }
+						add_to_array = { global.reborn_cn_panama_list = THIS }
+					}
+				}
+			}
+		}
+	}
+	reborn_cn_panama_pay = yes
+}
+
+# scope: a country
+reborn_cn_panama_set_allowed = {
+	if = {
+		limit = { has_country_flag = reborn_cn_panama_closed }
+		clr_country_flag = PANAMA_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	set_country_flag = reborn_cn_panama_permit
+	clr_country_flag = reborn_cn_panama_closed
+}
+reborn_cn_panama_set_closed = {
+	clr_country_flag = reborn_cn_panama_permit
+	set_country_flag = reborn_cn_panama_closed
+	set_country_flag = PANAMA_CANAL_BLOCKED_FOR_COUNTRY
+}
+reborn_cn_panama_set_default = {
+	if = {
+		limit = { has_country_flag = reborn_cn_panama_closed }
+		clr_country_flag = PANAMA_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	clr_country_flag = reborn_cn_panama_permit
+	clr_country_flag = reborn_cn_panama_closed
+	clr_country_flag = reborn_cn_panama_custom
+}
+# scope: the country that controls the canal state this week
+reborn_cn_panama_take_over = {
+	if = {
+		limit = { NOT = { has_country_flag = reborn_cn_panama_holder } }
+		every_country = {
+			limit = { has_country_flag = reborn_cn_panama_holder }
+			clr_country_flag = reborn_cn_panama_holder
+			clr_country_flag = reborn_cn_panama_open
+			set_variable = { reborn_cn_panama_income = 0 }
+			set_variable = { reborn_cn_panama_income_neg = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = reborn_cn_panama_receiver } }
+				remove_dynamic_modifier = { modifier = reborn_cn_panama_receiver }
+			}
+		}
+		set_country_flag = reborn_cn_panama_holder
+		clr_country_flag = reborn_cn_panama_info_open
+		reborn_cn_panama_set_default = yes
+		if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_panama_payer } }
+			remove_dynamic_modifier = { modifier = reborn_cn_panama_payer }
+		}
+		set_variable = { reborn_cn_panama_due = 0 }
+		set_variable = { reborn_cn_panama_fee = 0 }
+		set_variable = { global.reborn_cn_panama_fee = 0 }
+	}
+	save_global_event_target_as = reborn_cn_panama_holder
+}
+
+# ===================== Kiel Canal (holder: controller of state 58)
+reborn_cn_kiel_fill_list = {
+	clear_array = global.reborn_cn_kiel_list
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_kiel_holder }
+			OR = {
+				has_country_flag = reborn_cn_kiel_trading
+				has_country_flag = reborn_cn_kiel_permit
+				has_country_flag = reborn_cn_kiel_closed
+			}
+			NOT = { is_in_array = { global.reborn_cn_kiel_list = THIS } }
+		}
+		add_to_array = { global.reborn_cn_kiel_list = THIS }
+	}
+}
+
+reborn_cn_kiel_pay = {
+	set_variable = { reborn_cn_kiel_income = 0 }
+	set_variable = { reborn_cn_kiel_payers = 0 }
+	set_variable = { reborn_cn_kiel_allowed = 0 }
+	set_variable = { reborn_cn_kiel_closed_n = 0 }
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_cn_kiel_holder } }
+		if = { limit = { has_country_flag = reborn_cn_kiel_permit } ROOT = { add_to_variable = { reborn_cn_kiel_allowed = 1 } } }
+		if = { limit = { has_country_flag = reborn_cn_kiel_closed } ROOT = { add_to_variable = { reborn_cn_kiel_closed_n = 1 } } }
+		clamp_variable = { var = global.reborn_cn_kiel_fee min = 0 max = 2 }
+		if = {
+			limit = { has_country_flag = reborn_cn_kiel_custom }
+			clamp_variable = { var = reborn_cn_kiel_fee min = 0 max = 2 }
+			set_variable = { reborn_cn_kiel_price = reborn_cn_kiel_fee }
+		}
+		else = { set_variable = { reborn_cn_kiel_price = global.reborn_cn_kiel_fee } }
+		if = {
+			limit = {
+				has_country_flag = reborn_cn_kiel_trading
+				NOT = { has_country_flag = reborn_cn_kiel_closed }
+				check_variable = { reborn_cn_kiel_price > 0 }
+			}
+			set_variable = { reborn_cn_kiel_due = reborn_cn_kiel_price }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_kiel_payer } } }
+				add_dynamic_modifier = { modifier = reborn_cn_kiel_payer }
+			}
+			force_update_dynamic_modifier = yes
+			ROOT = { add_to_variable = { reborn_cn_kiel_income = PREV.reborn_cn_kiel_due } }
+			ROOT = { add_to_variable = { reborn_cn_kiel_payers = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_kiel_payer } }
+			set_variable = { reborn_cn_kiel_due = 0 }
+			remove_dynamic_modifier = { modifier = reborn_cn_kiel_payer }
+		}
+	}
+	set_variable = { reborn_cn_kiel_income_neg = reborn_cn_kiel_income }
+	multiply_variable = { reborn_cn_kiel_income_neg = -1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_kiel_receiver } } }
+		add_dynamic_modifier = { modifier = reborn_cn_kiel_receiver }
+	}
+	force_update_dynamic_modifier = yes
+	add_to_variable = { global.reborn_cn_kiel_dirty = 1 }
+}
+
+reborn_cn_kiel_scan = {
+	every_country = {
+		limit = { has_country_flag = reborn_cn_kiel_trading }
+		clr_country_flag = reborn_cn_kiel_trading
+	}
+	# seller = this country; buyers were collected by its own on_weekly (reborn_a_trade_on_actions.txt)
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_kiel_holder }
+			check_variable = { reborn_trade_buyers^num > 0 }
+			OR = { reborn_cn_kiel_side_a = yes reborn_cn_kiel_side_b = yes }
+		}
+		save_event_target_as = reborn_cn_y
+		for_each_scope_loop = {
+			array = reborn_trade_buyers
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_country_flag = reborn_cn_kiel_holder }
+					OR = {
+						AND = {
+							reborn_cn_kiel_side_a = yes
+							event_target:reborn_cn_y = { reborn_cn_kiel_side_b = yes }
+						}
+						AND = {
+							reborn_cn_kiel_side_b = yes
+							event_target:reborn_cn_y = { reborn_cn_kiel_side_a = yes }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = reborn_cn_kiel_closed
+							event_target:reborn_cn_y = { has_country_flag = reborn_cn_kiel_closed }
+						}
+					}
+					meta_effect = {
+						text = { every_purchase_contract = { limit = { seller = [Y] } cancel_purchase_contract = yes } }
+						Y = "[reborn_cn_y.GetTag]"
+					}
+				}
+				else = {
+					set_country_flag = reborn_cn_kiel_trading
+					if = {
+						limit = { NOT = { is_in_array = { global.reborn_cn_kiel_list = THIS } } }
+						add_to_array = { global.reborn_cn_kiel_list = THIS }
+					}
+				}
+			}
+		}
+	}
+	reborn_cn_kiel_pay = yes
+}
+
+# scope: a country
+reborn_cn_kiel_set_allowed = {
+	if = {
+		limit = { has_country_flag = reborn_cn_kiel_closed }
+		clr_country_flag = KIEL_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	set_country_flag = reborn_cn_kiel_permit
+	clr_country_flag = reborn_cn_kiel_closed
+}
+reborn_cn_kiel_set_closed = {
+	clr_country_flag = reborn_cn_kiel_permit
+	set_country_flag = reborn_cn_kiel_closed
+	set_country_flag = KIEL_CANAL_BLOCKED_FOR_COUNTRY
+}
+reborn_cn_kiel_set_default = {
+	if = {
+		limit = { has_country_flag = reborn_cn_kiel_closed }
+		clr_country_flag = KIEL_CANAL_BLOCKED_FOR_COUNTRY
+	}
+	clr_country_flag = reborn_cn_kiel_permit
+	clr_country_flag = reborn_cn_kiel_closed
+	clr_country_flag = reborn_cn_kiel_custom
+}
+# scope: the country that controls the canal state this week
+reborn_cn_kiel_take_over = {
+	if = {
+		limit = { NOT = { has_country_flag = reborn_cn_kiel_holder } }
+		every_country = {
+			limit = { has_country_flag = reborn_cn_kiel_holder }
+			clr_country_flag = reborn_cn_kiel_holder
+			clr_country_flag = reborn_cn_kiel_open
+			set_variable = { reborn_cn_kiel_income = 0 }
+			set_variable = { reborn_cn_kiel_income_neg = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = reborn_cn_kiel_receiver } }
+				remove_dynamic_modifier = { modifier = reborn_cn_kiel_receiver }
+			}
+		}
+		set_country_flag = reborn_cn_kiel_holder
+		clr_country_flag = reborn_cn_kiel_info_open
+		reborn_cn_kiel_set_default = yes
+		if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_kiel_payer } }
+			remove_dynamic_modifier = { modifier = reborn_cn_kiel_payer }
+		}
+		set_variable = { reborn_cn_kiel_due = 0 }
+		set_variable = { reborn_cn_kiel_fee = 0 }
+		set_variable = { global.reborn_cn_kiel_fee = 0 }
+	}
+	save_global_event_target_as = reborn_cn_kiel_holder
+}
+
+# ===================== Strait of Hormuz (holder: controller of state 412)
+reborn_cn_hormuz_fill_list = {
+	clear_array = global.reborn_cn_hormuz_list
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_hormuz_holder }
+			OR = {
+				has_country_flag = reborn_cn_hormuz_trading
+				has_country_flag = reborn_cn_hormuz_permit
+				has_country_flag = reborn_cn_hormuz_closed
+			}
+			NOT = { is_in_array = { global.reborn_cn_hormuz_list = THIS } }
+		}
+		add_to_array = { global.reborn_cn_hormuz_list = THIS }
+	}
+}
+
+reborn_cn_hormuz_pay = {
+	set_variable = { reborn_cn_hormuz_income = 0 }
+	set_variable = { reborn_cn_hormuz_payers = 0 }
+	set_variable = { reborn_cn_hormuz_allowed = 0 }
+	set_variable = { reborn_cn_hormuz_closed_n = 0 }
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_cn_hormuz_holder } }
+		if = { limit = { has_country_flag = reborn_cn_hormuz_permit } ROOT = { add_to_variable = { reborn_cn_hormuz_allowed = 1 } } }
+		if = { limit = { has_country_flag = reborn_cn_hormuz_closed } ROOT = { add_to_variable = { reborn_cn_hormuz_closed_n = 1 } } }
+		clamp_variable = { var = global.reborn_cn_hormuz_fee min = 0 max = 2 }
+		if = {
+			limit = { has_country_flag = reborn_cn_hormuz_custom }
+			clamp_variable = { var = reborn_cn_hormuz_fee min = 0 max = 2 }
+			set_variable = { reborn_cn_hormuz_price = reborn_cn_hormuz_fee }
+		}
+		else = { set_variable = { reborn_cn_hormuz_price = global.reborn_cn_hormuz_fee } }
+		if = {
+			limit = {
+				has_country_flag = reborn_cn_hormuz_trading
+				NOT = { has_country_flag = reborn_cn_hormuz_closed }
+				check_variable = { reborn_cn_hormuz_price > 0 }
+			}
+			set_variable = { reborn_cn_hormuz_due = reborn_cn_hormuz_price }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_hormuz_payer } } }
+				add_dynamic_modifier = { modifier = reborn_cn_hormuz_payer }
+			}
+			force_update_dynamic_modifier = yes
+			ROOT = { add_to_variable = { reborn_cn_hormuz_income = PREV.reborn_cn_hormuz_due } }
+			ROOT = { add_to_variable = { reborn_cn_hormuz_payers = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_hormuz_payer } }
+			set_variable = { reborn_cn_hormuz_due = 0 }
+			remove_dynamic_modifier = { modifier = reborn_cn_hormuz_payer }
+		}
+	}
+	set_variable = { reborn_cn_hormuz_income_neg = reborn_cn_hormuz_income }
+	multiply_variable = { reborn_cn_hormuz_income_neg = -1 }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = reborn_cn_hormuz_receiver } } }
+		add_dynamic_modifier = { modifier = reborn_cn_hormuz_receiver }
+	}
+	force_update_dynamic_modifier = yes
+	add_to_variable = { global.reborn_cn_hormuz_dirty = 1 }
+}
+
+reborn_cn_hormuz_scan = {
+	every_country = {
+		limit = { has_country_flag = reborn_cn_hormuz_trading }
+		clr_country_flag = reborn_cn_hormuz_trading
+	}
+	# seller = this country; buyers were collected by its own on_weekly (reborn_a_trade_on_actions.txt)
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_cn_hormuz_holder }
+			check_variable = { reborn_trade_buyers^num > 0 }
+			OR = { reborn_cn_hormuz_side_a = yes reborn_cn_hormuz_side_b = yes }
+		}
+		save_event_target_as = reborn_cn_y
+		for_each_scope_loop = {
+			array = reborn_trade_buyers
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_country_flag = reborn_cn_hormuz_holder }
+					OR = {
+						AND = {
+							reborn_cn_hormuz_side_a = yes
+							event_target:reborn_cn_y = { reborn_cn_hormuz_side_b = yes }
+						}
+						AND = {
+							reborn_cn_hormuz_side_b = yes
+							event_target:reborn_cn_y = { reborn_cn_hormuz_side_a = yes }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = reborn_cn_hormuz_closed
+							event_target:reborn_cn_y = { has_country_flag = reborn_cn_hormuz_closed }
+						}
+					}
+					meta_effect = {
+						text = { every_purchase_contract = { limit = { seller = [Y] } cancel_purchase_contract = yes } }
+						Y = "[reborn_cn_y.GetTag]"
+					}
+				}
+				else = {
+					set_country_flag = reborn_cn_hormuz_trading
+					if = {
+						limit = { NOT = { is_in_array = { global.reborn_cn_hormuz_list = THIS } } }
+						add_to_array = { global.reborn_cn_hormuz_list = THIS }
+					}
+				}
+			}
+		}
+	}
+	reborn_cn_hormuz_pay = yes
+}
+
+# scope: a country
+reborn_cn_hormuz_set_allowed = {
+	if = {
+		limit = { has_country_flag = reborn_cn_hormuz_closed }
+		clr_country_flag = HORMUZ_STRAIT_BLOCKED_FOR_COUNTRY
+	}
+	set_country_flag = reborn_cn_hormuz_permit
+	clr_country_flag = reborn_cn_hormuz_closed
+}
+reborn_cn_hormuz_set_closed = {
+	clr_country_flag = reborn_cn_hormuz_permit
+	set_country_flag = reborn_cn_hormuz_closed
+	set_country_flag = HORMUZ_STRAIT_BLOCKED_FOR_COUNTRY
+}
+reborn_cn_hormuz_set_default = {
+	if = {
+		limit = { has_country_flag = reborn_cn_hormuz_closed }
+		clr_country_flag = HORMUZ_STRAIT_BLOCKED_FOR_COUNTRY
+	}
+	clr_country_flag = reborn_cn_hormuz_permit
+	clr_country_flag = reborn_cn_hormuz_closed
+	clr_country_flag = reborn_cn_hormuz_custom
+}
+# scope: the country that controls the canal state this week
+reborn_cn_hormuz_take_over = {
+	if = {
+		limit = { NOT = { has_country_flag = reborn_cn_hormuz_holder } }
+		every_country = {
+			limit = { has_country_flag = reborn_cn_hormuz_holder }
+			clr_country_flag = reborn_cn_hormuz_holder
+			clr_country_flag = reborn_cn_hormuz_open
+			set_variable = { reborn_cn_hormuz_income = 0 }
+			set_variable = { reborn_cn_hormuz_income_neg = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = reborn_cn_hormuz_receiver } }
+				remove_dynamic_modifier = { modifier = reborn_cn_hormuz_receiver }
+			}
+		}
+		set_country_flag = reborn_cn_hormuz_holder
+		clr_country_flag = reborn_cn_hormuz_info_open
+		reborn_cn_hormuz_set_default = yes
+		if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_cn_hormuz_payer } }
+			remove_dynamic_modifier = { modifier = reborn_cn_hormuz_payer }
+		}
+		set_variable = { reborn_cn_hormuz_due = 0 }
+		set_variable = { reborn_cn_hormuz_fee = 0 }
+		set_variable = { global.reborn_cn_hormuz_fee = 0 }
+	}
+	save_global_event_target_as = reborn_cn_hormuz_holder
+}

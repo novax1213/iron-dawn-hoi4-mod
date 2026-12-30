@@ -1,0 +1,1626 @@
+ideas = {
+
+	country = {
+		
+		#maybe I should just make the popular front a dynamic modifier lol
+		FPM_the_popular_front_1 = { #og popular front
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.6
+				communism_acceptance = 20
+			}
+		}
+	
+		FPM_the_popular_front_2 = { #popular front but dead
+			picture = trotskyite_plot
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.2
+				stability_factor = -0.05
+			}
+		}
+		FPM_the_popular_front_3 = { #popular front but commie
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.6
+				communism_acceptance = 20
+				communism_drift = 0.05
+				stability_factor = -0.05
+			}
+		}
+		FPM_the_popular_front_4 = { #popular front but liberal and kinda dead
+			picture = trotskyite_plot
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.4
+			}
+		}
+		FPM_the_popular_front_5 = { #popular front but liberal and not dead
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.6
+				stability_factor = 0.05
+			}
+		}
+
+		FPM_nicods_constitution = { #popular front but demsucc
+			picture = trotskyite_plot_purged
+
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+		
+			removal_cost = -1
+			
+			modifier = {
+				communism_acceptance = 20
+				economy_cost_factor = -0.1
+				trade_laws_cost_factor = -0.1
+			}
+		}
+
+		FPM_thorez_constitution = { #popular front but tankie
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				communism_acceptance = 50
+				drift_defence_factor = 0.1
+				political_advisor_cost_factor = -0.15
+			}
+		}
+
+		FPM_republican_concentration = {
+			picture = generic_democratic_drift_bonus
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.4
+			}
+		}
+
+		FPM_national_unity_government_1 = { #popular front but big tent?????
+			picture = generic_political_support
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.6
+			}
+		}
+		FPM_national_unity_government_2 = { #popular front but bigger tent?????
+			picture = generic_political_support
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.8
+				stability_factor = 0.05
+			}
+		}
+
+		FPM_the_national_bloc_1 = { #og national bloc
+			picture = generic_democratic_drift_bonus
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				political_power_gain = 0.4
+				fascism_acceptance = 20
+				neutrality_acceptance = 20
+			}
+		}
+		FPM_the_national_bloc_2 = { #national bloc but "fascist" 
+			picture = generic_democratic_drift_bonus
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_acceptance = 20
+				neutrality_acceptance = 20
+				political_power_gain = 0.6
+			}
+		}
+		FPM_union_concessions = {
+			picture = FRA_factory_strikes
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				industrial_capacity_factory = -0.05
+				industrial_capacity_dockyard = -0.05
+				production_factory_max_efficiency_factor = -0.05
+				production_speed_buildings_factor = -0.05
+			}
+		}
+		FPM_legal_equality = {
+			picture = generic_constitutional_guarantees
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = 0.25
+				conscription_factor = 0.1
+				industrial_capacity_factory	= 0.1
+			}
+		}
+		FPM_restricted_voting = {
+			picture = generic_democratic_opposition
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = 0.1
+			}
+		}
+		FPM_traditional_gender_roles = {
+			picture = generic_democratic_opposition
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				political_advisor_cost_factor = 0.05
+			}
+		}
+		FPM_inflation_1 = {
+			picture = chi_hyper_inflation
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = inflation_1_tt
+			}
+		}
+		FPM_inflation_2 = {
+			picture = chi_hyper_inflation2
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = inflation_2_tt
+			}
+		}
+		FPM_inflation_3 = {
+			picture = chi_hyper_inflation3
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = inflation_3_tt
+			}
+		}
+		FPM_inflation_4 = {
+			picture = chi_hyper_inflation4
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = inflation_4_tt
+			}
+		}
+		FPM_inflation_5 = {
+			picture = chi_hyper_inflation5
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				custom_modifier_tooltip = inflation_5_tt
+			}
+		}
+		FPM_devalue_the_franc = {
+			picture = generic_foreign_capital
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				stability_factor = -0.05
+				trade_opinion_factor = 0.1
+			}
+		}
+		FPM_business_cartels = {
+			picture = generic_deal_with_the_devil
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.15
+				production_speed_buildings_factor = -0.1
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+				production_factory_max_efficiency_factor = -0.05
+				production_factory_efficiency_gain_factor = -0.05
+				stability_weekly = -0.005
+			}
+		}
+		FPM_integrated_business_cartels = {
+			picture = generic_deal_with_the_devil2 
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.05
+				industrial_capacity_factory = 0.05
+				industrial_capacity_dockyard = 0.05	
+			}
+		}
+		FPM_purged_military = {
+			picture = SOV_conspiracy_in_the_academy_army
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain_mult = -0.2
+				max_command_power = -40
+				army_leader_cost_factor = 0.1
+			}
+		}
+		FPM_purged_administration_1 = {
+			picture = generic_purge
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = -0.1
+				political_advisor_cost_factor = 0.1
+			}
+		}
+		FPM_purged_administration_2 = {
+			picture = generic_purge
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = -0.2
+				political_advisor_cost_factor = 0.2
+			}
+		}
+		FPM_inefficient_economy_fake = {
+			picture = generic_local_self_management
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = 0.2
+				industrial_capacity_factory = -0.2
+				industrial_capacity_dockyard = -0.2
+			}
+		}
+		FPM_franco_soviet_econ_treaty = {
+			picture = generic_goods_red_bonus
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+			}
+		}
+		FPM_franco_soviet_mil_treaty = {
+			picture = generic_goods_red_bonus
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_arms_factory_factor = 0.12
+			}
+		}
+		FRA_first_five_year_plan = {
+			picture = SOV_second_five_year_plan
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				local_building_slots_factor = 0.25
+			}
+		}
+		FRA_second_five_year_plan = {
+			picture = SOV_third_five_year_plan
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = communism
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				local_building_slots_factor = 0.25
+				consumer_goods_factor = -0.05
+				local_resources_factor = 0.15
+				industrial_capacity_factory = 0.15
+				production_factory_max_efficiency_factor = 0.1
+
+				
+			}
+		}
+		FPM_democratic_socialism = {
+			picture = generic_democratic_drift_bonus
+			allowed = {
+				original_tag = FRA
+				always= no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				drift_defence_factor = 0.1
+				communism_drift = 0.05
+				political_power_factor = 0.05
+				stability_factor = 0.025
+			}
+		}
+		FPM_expand_the_deuxieme_bureau = {
+			picture = generic_spy_intel
+			allowed = {
+				original_tag = FRA
+				always= no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				agency_upgrade_time = -0.15
+				foreign_subversive_activites = -0.25
+				operation_cost = -0.2
+				operation_outcome = 0.5
+				operative_slot = 2
+			}
+		}
+		FPM_export_the_revolution = {
+			picture = generic_spy_coup
+			allowed = {
+				original_tag = FRA
+				always= no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				agency_upgrade_time = -0.15
+				foreign_subversive_activites = -0.25
+				operation_cost = -0.2
+				operation_outcome = 0.15
+				operation_coup_government_outcome = 0.2
+				boost_ideology_mission_factor = 0.3
+				propaganda_mission_factor = 0.3
+				operative_slot = 2
+				own_operative_detection_chance_factor = -0.1
+			}
+		}
+		FRA_securite_sociale = {
+			picture = FRA_securite_sociale
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 0.30
+				experience_loss_factor = -0.30
+			}
+		}
+
+		FRA_general_confederation_of_labor = {
+			picture = FIN_finnish_federation_of_trade_unions
+			allowed = {
+				original_tag = FRA
+				always= no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				industrial_capacity_factory = 0.12
+				industrial_capacity_dockyard = 0.12
+				production_speed_buildings_factor = 0.12
+
+			}
+		}	
+
+		FPM_european_integration = {
+			picture = generic_constitutional_guarantees
+			allowed = {
+				always= no
+			}
+			allowed_civil_war = {
+				OR = {
+					has_government = communism
+					has_country_leader_ideology = socialism
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				autonomy_gain = -0.3
+			}
+		}
+
+		FPM_anglo_french_war_council = {
+			picture = fra_francobritish
+			allowed = {
+				always= no
+			}
+			allowed_civil_war = {
+				is_ally_with = ENG
+			}
+			available = {
+				AND = {
+					FRA = {
+						has_focus_tree = french_focus
+					}
+					ENG = {
+						has_focus_tree = british_focus
+					}
+				}
+				OR = {
+					AND = {
+						original_tag = FRA
+						NOT = {
+							has_war_with = ENG
+						}
+					}
+					AND = {
+						original_tag = ENG
+						NOT = {
+							has_war_with = FRA
+						}
+					}
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				command_power_gain = 0.33
+				max_planning_factor = 0.15
+			}
+		}
+		FPM_preemptive_strike_ger = {
+			picture = FRA_army_of_aggression_focus
+			allowed = {
+				always= no
+			}
+			allowed_civil_war = {
+				is_ally_with = ENG
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = GER
+				attack_bonus_against = 0.1
+				breakthrough_bonus_against = 0.1
+			}
+		}
+		FPM_preemptive_strike_sov = {
+			picture = FRA_army_of_aggression_focus
+			allowed = {
+				always= no
+			}
+			allowed_civil_war = {
+				is_ally_with = ENG
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.1
+				breakthrough_bonus_against = 0.1
+			}
+		}
+		FRA_third_invasion_of_mexico = {
+			picture = FRA_army_of_aggression_focus
+			allowed = {
+				always= no
+			}
+			allowed_civil_war = {
+				is_ally_with = ENG
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			removal_cost = -1
+
+			targeted_modifier = {
+				tag = MEX
+				attack_bonus_against = 0.1
+				breakthrough_bonus_against = 0.1
+			}
+		}
+		FPM_meager_protections = {
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			modifier = {
+				industrial_capacity_factory = -0.125
+				industrial_capacity_dockyard = -0.125
+			}
+		}
+
+		FRA_constitutional_reform = {
+
+			picture = generic_constitutional_guarantees
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+						
+			available = {
+				has_focus_tree = french_focus
+			}
+
+			modifier = {
+				stability_weekly = 0.0025
+				political_power_gain = 0.25
+			}
+		}
+
+		FRA_celebrate_motherhood = {
+
+			picture = ITA_battaglie_per_la_nascite
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				monthly_population = 0.3
+				political_power_factor = 0.05
+			}
+		}
+		FRA_proletarian_nationalism = {
+
+			picture = FRA_matignon_agreements
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				production_factory_max_efficiency_factor = 0.1
+			}
+		}
+		FRA_action_francais = {
+
+			picture = CHL_french_aristocracy
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				monthly_population = 0.1
+				political_power_factor = 0.15
+				stability_weekly = 0.001
+			}
+		}
+		FRA_rapproachment_with_church = {
+
+			picture = ITA_papal_state_ns
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				war_support_factor = 0.1
+				political_power_gain = 0.1
+			}
+		}
+		FRA_catholic_diplomacy = {
+
+			picture = ITA_papal_state_ns
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				war_support_factor = 0.1
+				political_power_gain = 0.1
+				enemy_declare_war_tension = 0.66
+				guarantee_cost = -0.25
+				justify_war_goal_time = -0.25
+				puppet_cost_factor = -0.33
+			}
+		}
+		FRA_maurrassisme = {
+
+			picture = CHL_french_aristocracy
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				monthly_population = 0.2
+				political_power_factor = 0.2
+				stability_weekly = 0.002
+			}
+		}
+
+		FRA_maurrassisme2 = {
+
+			picture = CHL_french_aristocracy
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				monthly_population = 0.2
+				political_power_factor = 0.2
+				stability_weekly = 0.002
+				drift_defence_factor = 0.25
+				neutrality_drift = 0.04
+			}
+		}
+
+		FRA_protect_private_interests = {
+
+			picture = generic_foreign_capital
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		FRA_gain_military_backing = {
+
+			picture = generic_foreign_capital
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				command_power_gain_mult = -0.2
+				experience_gain_army_factor = -0.1
+				experience_gain_navy_factor = -0.1
+				experience_gain_air_factor = -0.1
+			}
+		}
+
+		FPM_popular_army = {
+
+			picture = ast_volunteer_defence_corps
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		FPM_media_connections = {
+
+			picture = received_attache
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				political_power_factor = 0.05
+			}
+		}
+
+		FPM_absolutism = {
+
+			picture = generic_oppression
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				drift_defence_factor = 0.05
+			}
+		}
+
+		FPM_war_heroes = {
+
+			picture = generic_reserve_divisions
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				command_power_gain_mult = 0.05
+			}
+		}
+
+		FPM_revolutionary_wave = {
+
+			picture = generic_morale_bonus
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				army_breakthrough_against_major_factor = 0.05
+			}
+		}
+
+		FPM_popular_monarchy = {
+
+			picture = generic_political_support
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = neutrality
+				}
+			}
+
+			modifier = {
+				party_popularity_stability_factor = 0.1
+				political_power_factor = 0.12
+			}
+		}
+
+		FPM_jean_3 = {
+
+			picture = FRA_jean_duke_of_guise
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+		
+		FPM_henri_6 = {
+
+			picture = FRA_henry_count_of_paris 
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+
+			modifier = {
+				global_building_slots_factor = 0.05
+			}
+		}
+
+		FRA_commit_to_appeasement = {
+
+			picture = generic_deal_with_the_devil 
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			modifier = {
+				political_power_factor = 0.1
+				guarantee_cost = 1
+				production_speed_arms_factory_factor = 0.2
+				industrial_capacity_factory = 0.1
+			}
+		}
+
+		FRA_invest_in_our_weaker_allies = {
+
+			picture = RAJ_external_investments
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			modifier = {
+				consumer_goods_factor = 0.1
+			}
+		}
+
+		FRA_coal_and_steel = {
+
+			picture = can_wartime_prices_and_trade_board 
+			allowed = {
+				NOT = {
+					has_war_with = FRA
+					has_war_with = BEL
+					has_war_with = LUX
+					has_war_with = HOL
+					has_war_with = ITA
+					has_war_with = WGR
+				}
+			}
+
+
+			modifier = {
+				country_resource_steel = 50
+				country_resource_coal = 25
+			}
+		}
+
+		FPM_support_labour_good = { #
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = ENG
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = ENG
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				communism_drift = 0.1
+			}
+		}
+
+		FPM_support_labour = { #
+			picture = trotskyite_plot_purged
+			allowed = {
+				original_tag = ENG
+				always = no
+			}
+
+			allowed_civil_war = {
+				original_tag = ENG
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				communism_drift = 0.05
+			}
+		}
+
+		FPM_demsoc_rally = { #
+			picture = trotskyite_plot_purged
+
+			removal_cost = -1
+
+			modifier = {
+				communism_drift = 0.07
+				drift_defence_factor = -0.1
+				custom_modifier_tooltip = FPM_demsoc_rally_tt
+			}
+		}
+
+		# French communist influence used by the "Spreading the Red Flame" decisions.
+		FRA_communist_influence = {
+			name = FRA_communist_influence
+			picture = generic_communism_drift_bonus
+			removal_cost = -1
+
+			cancel = {
+				communism > 0.4
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						is_subject = no
+						communism > 0.39
+					}
+					country_event = {
+						id = wuw_FRA_diplomacy.75
+						hours = 6
+					}
+				}
+			}
+
+			modifier = {
+				communism_drift = 0.1
+				custom_modifier_tooltip = FRA_communist_influence_tt
+			}
+		}
+
+		# Economic integration granted to French Sister Republics by FRA_integrate_subjects_economies.
+		FRA_sister_republic_economic_integration = {
+			name = FRA_sister_republic_economic_integration
+			picture = new_economic_policy
+			removal_cost = -1
+
+			cancel = {
+				NOT = { is_subject_of = FRA }
+				NOT = { has_government = communism }
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.1
+				cic_to_overlord_factor = 0.25
+				mic_to_overlord_factor = 0.25
+			}
+		}
+
+		FRA_proletarian_legion_ns = {
+			name = FRA_proletarian_legion_ns
+			picture = SPR_international_brigades
+			removal_cost = -1
+
+			cancel = {
+				NOT = {
+					any_of_scopes = {
+						array = FRA.started_communist_cw_here
+						has_civil_war = yes
+					}
+				}
+			}
+
+			modifier = {
+				send_volunteer_size = 4
+				air_volunteer_cap = 2
+				weekly_manpower = 1000
+				custom_modifier_tooltip = generic_skip_one_line_tt
+				custom_modifier_tooltip = FRA_proletarian_legion_ns_tt
+			}
+		}
+
+		FRA_international_brigades_recipient_ns = {
+			name = FRA_proletarian_legion_ns
+			picture = SPR_international_brigades
+			removal_cost = -1
+
+			cancel = {
+				NOT = { has_civil_war = yes }
+			}
+
+			modifier = {
+				send_volunteer_size = 4
+				air_volunteer_cap = 2
+				weekly_manpower = 1000
+			}
+		}
+
+		FRA_revolutionary_victory_or_death_ns = {
+			name = FRA_revolutionary_victory_or_death_ns
+			picture = HUN_the_rakosi_battalion_idea
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				NOT = { has_civil_war = yes }
+			}
+
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.15
+			}
+		}
+
+		FRA_proletarian_solidarity_subject_ns = {
+			name = FRA_proletarian_solidarity_subject
+			picture = generic_production_bonus
+			removal_cost = -1
+
+			cancel = {
+				NOT = {
+					is_subject_of = FRA
+				}
+			}
+
+			modifier = {
+				production_speed_buildings_factor = 0.15
+				cic_to_overlord_factor = 0.1
+				mic_to_overlord_factor = 0.1
+			}
+		}
+
+		FRA_proletarian_solidarity_ns = {
+			name = FRA_proletarian_solidarity_ns
+			picture = generic_production_bonus
+
+			cancel = {
+				has_war_with = FRA
+			}
+
+			targeted_modifier = {
+				tag = FRA
+				extra_trade_to_target_factor = 0.25
+				trade_cost_for_target_factor = -0.15
+			}
+
+			modifier = {
+				trade_opinion_factor = 0.25
+				trade_laws_cost_factor = -0.15
+			}
+		}
+
+		FRA_swiss_gold = {
+			picture = SPR_relocate_the_gold_reserves
+			allowed = {
+				original_tag = FRA
+				always = no
+			}
+			allowed_civil_war = {
+				original_tag = FRA
+			}
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+
+		# Granted to colonial subjects supported by France.
+		FRA_supporting_colonial_independence_idea = {
+			picture = FRA_national_resistance_council
+			name = FRA_supporting_independence_idea
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+
+			modifier = {
+				autonomy_gain = 0.4
+				political_power_factor = 0.1
+			}
+		}
+
+		# Granted to countries accepting France's resource-trade proposal.
+		FRA_french_trade_ns = {
+			allowed = { always = no }
+
+			picture = GER_german_trade
+
+			removal_cost = -1
+
+			cancel = {
+				has_war_with = FRA
+			}
+
+			on_add = {
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						has_country_flag = FRA_getting_offshore_civ_flag
+					}
+					add_offsite_building = { type = industrial_complex level = -1 }
+					clr_country_flag = FRA_getting_offshore_civ_flag
+				}
+				if = {
+					limit = {
+						has_opinion_modifier = FRA_trading_partners
+					}
+					remove_opinion_modifier = {
+						target = FRA
+						modifier = FRA_trading_partners
+					}
+				}
+			}
+
+			targeted_modifier = {
+				tag = FRA
+
+				trade_cost_for_target_factor = -0.2
+				custom_modifier_tooltip = FRA_french_trade_offshore_tt
+			}
+		}
+	}	
+}

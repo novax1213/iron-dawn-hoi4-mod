@@ -1,0 +1,134 @@
+HOL_rijkswerf_willemsoord_organization = {
+	include = generic_escort_ship_organization
+	icon = GFX_idea_HOL_rijkswerf_willemsoord
+
+	allowed = {
+		original_tag = HOL
+	}
+
+	visible = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	available = {
+		FROM = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_high_pressure_boilers
+		name = HOL_mio_trait_high_pressure_boilers
+		icon = GFX_generic_mio_trait_icon_maximum_speed
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_high_speed_mine_hunting_equipment
+		all_parents = { generic_mio_trait_high_speed_mine_hunting_equipment }
+		position = { x = -1 y = 1 }
+		equipment_bonus = {
+			naval_speed = 0.1
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_torpedo_reloads
+		name = HOL_mio_trait_torpedo_reloads
+		icon = GFX_generic_mio_trait_icon_torpedo_attack
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_fleet_escorts
+		all_parents = { generic_mio_trait_fleet_escorts }
+		position = { x = 0 y = 1 }
+		limit_to_equipment_type = { screen_ship }
+		equipment_bonus = {
+			torpedo_attack = 0.1
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_fire_control
+		name = HOL_mio_trait_fire_control
+		icon = GFX_generic_mio_trait_icon_anti_air_attack
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_high_speed_mine_hunting_equipment
+		all_parents = { generic_mio_trait_high_speed_mine_hunting_equipment }
+		position = { x = 1 y = 1 }
+		limit_to_equipment_type = { mio_cat_eq_all_cruiser carrier }
+		equipment_bonus = {
+			anti_air_attack = 0.1
+			naval_light_gun_hit_chance_factor = 0.025
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_state_naval_yard
+		name = HOL_mio_trait_state_naval_yard
+		icon = GFX_generic_mio_trait_icon_production_capacity
+		special_trait_background = yes
+		relative_position_id = HOL_mio_trait_imperial_shipbuilding_programme
+		position = { x = -1 y = 0 }
+		production_bonus = {
+			production_capacity_factor = 0.05 # Uretim kapasitesi +%5
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_imperial_shipbuilding_programme
+		name = HOL_mio_trait_imperial_shipbuilding_programme
+		icon = GFX_generic_mio_department_icon_facilities
+		special_trait_background = yes
+		relative_position_id = generic_mio_trait_fleet_escorts
+		position = { x = 3 y = 0 }
+		available = {
+			FROM = {
+				num_of_naval_factories > 14 # En az 15 tersane
+			}
+		}
+		production_bonus = {
+			production_capacity_factor = 0.1 # Uretim kapasitesi +%10
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_dry_dock_expansion
+		name = HOL_mio_trait_dry_dock_expansion
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		special_trait_background = yes
+		relative_position_id = HOL_mio_trait_state_naval_yard
+		all_parents = { HOL_mio_trait_state_naval_yard }
+		position = { x = 0 y = 1 }
+		production_bonus = {
+			production_efficiency_gain_factor = 0.1 # Verimlilik kazanimi +%10
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = HOL_mio_trait_standardised_hull_designs
+		name = HOL_mio_trait_standardised_hull_designs
+		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		special_trait_background = yes
+		relative_position_id = HOL_mio_trait_imperial_shipbuilding_programme
+		all_parents = { HOL_mio_trait_imperial_shipbuilding_programme }
+		position = { x = 0 y = 1 }
+		production_bonus = {
+			production_cost_factor = -0.05 # Uretim maliyeti -%5
+		}
+		ai_will_do = {
+			base = 2
+		}
+	}
+}

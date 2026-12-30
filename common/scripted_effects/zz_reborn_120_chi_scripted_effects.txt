@@ -1,0 +1,91 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/scripted_effects/chi_scripted_effects.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+CHI_clear_dubious_loyalty_effect = {
+	clr_character_flag = can_flip_to_prc
+	if = {
+		limit = {
+			has_trait = CHI_dubious_loyalty
+		}
+		remove_trait = {
+			trait = CHI_dubious_loyalty
+		}
+	}
+	if = {
+		limit = {
+			has_trait = SIC_dubious_loyalty
+		}
+		remove_trait = {
+			trait = SIC_dubious_loyalty
+		}
+	}
+	if = {
+		limit = {
+			has_trait = YUN_dubious_loyalty
+		}
+		remove_trait = {
+			trait = YUN_dubious_loyalty
+		}
+	}
+	if = {
+		limit = {
+			has_trait = XSM_dubious_loyalty
+		}
+		remove_trait = {
+			trait = XSM_dubious_loyalty
+		}
+	}
+}
+CHI_reinstate_officers_from_PRC_effect = {
+	PRC = {
+		every_character = {
+			limit = {
+				is_in_array = {
+					array = ROOT.PRC_officers_lost_to_PRC
+					value = THIS.id
+				}
+			}
+			set_nationality = ROOT
+			CHI_clear_dubious_loyalty_effect = yes
+		}
+	}
+	clear_array = PRC_officers_lost_to_PRC
+}
+CHI_reinstate_watched_officers_from_PRC_effect = {
+	PRC = {
+		every_character = {
+			limit = {
+				is_in_array = {
+					array = ROOT.PRC_officers_lost_to_PRC
+					value = THIS.id
+				}
+			}
+			set_nationality = ROOT
+			if = {
+				limit = {
+					NOT = {
+						has_trait = CHI_watched_officer
+					}
+				}
+				add_trait = {
+					trait = CHI_watched_officer
+				}
+			}
+		}
+	}
+	clear_array = PRC_officers_lost_to_PRC
+}
+CHI_purge_officers_from_PRC_effect = {
+	PRC = {
+		every_character = {
+			limit = {
+				is_in_array = {
+					array = ROOT.PRC_officers_lost_to_PRC
+					value = THIS.id
+				}
+			}
+			retire = yes
+		}
+	}
+	clear_array = PRC_officers_lost_to_PRC
+}

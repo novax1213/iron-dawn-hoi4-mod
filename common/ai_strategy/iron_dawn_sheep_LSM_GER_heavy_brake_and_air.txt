@@ -1,0 +1,184 @@
+# LSM meta: the heavy tank stockpile brake. A big stockpile means the factories go to other equipment (the Machine God path keeps its own rules).
+LSM_GER_heavy_brake_1 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_equipment = { heavy_tank_chassis > 1499 }
+		NOT = { has_country_flag = LSM_MG_stage1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = -20
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -30
+	}
+}
+
+LSM_GER_heavy_brake_2 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_equipment = { heavy_tank_chassis > 2999 }
+		NOT = { has_country_flag = LSM_MG_stage1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = -30
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -60
+	}
+}
+
+LSM_GER_heavy_brake_3 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_equipment = { heavy_tank_chassis > 5999 }
+		NOT = { has_country_flag = LSM_MG_stage1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -100
+	}
+}
+
+# LSM meta: more air for Germany. Fighters get extra floors from 100 mills, and CAS from 200.
+LSM_GER_more_air_100 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 99
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 30
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 40
+	}
+}
+
+LSM_GER_more_air_200 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 199
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 35
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cas
+		value = 20
+	}
+}
+
+LSM_GER_more_air_300 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 299
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 35
+	}
+}
+
+LSM_GER_more_air_400 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 399
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 35
+	}
+}
+
+LSM_GER_more_air_500 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 499
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 35
+	}
+}
+
+LSM_GER_more_air_600 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = improved_small_airframe
+		num_of_military_factories > 599
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 35
+	}
+}

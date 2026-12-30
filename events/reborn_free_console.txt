@@ -1,0 +1,14 @@
+﻿add_namespace = reborn_free
+
+# Iron Dawn: console helper. "event reborn_free.1" frees the player country from its overlord
+country_event = {
+	id = reborn_free.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		every_other_country = {
+			limit = { has_subject = ROOT }
+			end_puppet = ROOT
+		}
+	}
+}

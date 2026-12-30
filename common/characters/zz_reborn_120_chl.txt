@@ -1,0 +1,461 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/chl.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	CHL_arturo_alessandri = {
+		instance = {
+			allowed = { 
+				has_dlc = "Trial of Allegiance"
+			}
+		
+			name = CHL_arturo_alessandri
+			portraits = {
+				civilian = {
+					large = GFX_reborn_photo_CHL_arturo_alessandri
+				}
+			}
+			country_leader = {
+				ideology = liberalism
+				traits = { JUNO_the_lion_of_tarapaca }
+				expire = "1965.1.1.1"
+				id = -1
+			}
+		}
+		instance = {
+			allowed = { 
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+		
+			name = CHL_arturo_alessandri
+			portraits = {
+				civilian = {
+					large = GFX_reborn_photo_CHL_arturo_alessandri
+				}
+			}
+			country_leader = {
+				ideology = liberalism
+				expire = "1965.1.1.1"
+				id = -1
+			}
+		}
+	}
+	CHL_e_novoa_fuentes = {
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			advisor = {
+				slot = high_command
+				idea_token = CHL_e_novoa_fuentes
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				traits = {
+					army_regrouping_3 
+				}
+
+				visible = {
+					NOT = {
+						always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+					}
+				}
+
+				cost = 200
+
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			field_marshal = {
+				traits = { skilled_staffer organizer expert_delegator }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 3
+				legacy_id = -1
+				visible = {
+					NOT = {
+						always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+					}
+				}
+			}
+			name = CHL_e_novoa_fuentes
+			portraits = {
+				army = {
+					large = GFX_reborn_photo_CHL_e_novoa_fuentes
+					small = GFX_portrait_CHL_e_novoa_fuentes_small
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			advisor = {
+				slot = army_chief
+				idea_token = CHL_e_novoa_fuentes
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				traits = {
+					army_chief_defensive_2
+				}
+
+				cost = 100
+
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+			name = CHL_e_novoa_fuentes
+			portraits = {
+				army = {
+					small = "GFX_idea_generic_army_south_america_2"
+				}
+			}
+		}
+	}
+	CHL_arturo_espinoza_mujica = {
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			advisor = {	
+				slot = high_command
+				idea_token = CHL_arturo_espinoza_mujica
+				ledger = army
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				traits = {
+					army_entrenchment_2
+				}
+
+				available = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+						}
+					}
+				}
+
+				visible = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+						}
+					}
+				}
+
+				cost = 100
+
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			corps_commander = {
+				traits = { infantry_leader }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+				legacy_id = -1
+				visible = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+						}
+					}
+				}
+			}
+			name = CHL_arturo_espinoza_mujica
+			portraits = {
+				army = {
+					large = GFX_portrait_CHL_arturo_espinoza_mujica
+					small = GFX_portrait_CHL_arturo_espinoza_mujica_small
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			advisor = {	
+				slot = high_command
+				idea_token = CHL_arturo_espinoza_mujica
+				ledger = army
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				traits = {
+					army_artillery_2
+				}
+
+				cost = 100
+
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+			# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+			name = CHL_arturo_espinoza_mujica
+			portraits = {
+				army = {
+					small = "GFX_idea_generic_army_south_america_4"
+				}
+			}
+		}
+	}
+	CHL_ernesto_m_orlando = {
+		advisor = {
+			slot = high_command
+			idea_token = CHL_ernesto_m_orlando
+			ledger = army
+
+			allowed = {
+				original_tag = CHL
+			}
+
+			traits = {
+				army_infantry_2
+			}
+
+			cost = 100
+
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name = CHL_ernesto_m_orlando
+		portraits = {
+			army = {
+				small = GFX_reborn_idea_CHL_ernesto_m_orlando
+			}
+		}
+	}
+	CHL_ariosto_herrera = {
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			advisor = {
+				slot = theorist
+				idea_token = CHL_ariosto_herrera
+				ledger = army
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				cost = 100
+				
+				traits = {
+					military_theorist
+				}
+
+				available = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+							CHL_has_left_wing_government = yes
+						}
+					}
+					OR = {
+						has_government = neutrality
+						has_government = democratic
+						AND = {
+							has_government = fascism
+							always = no # Iron Dawn: odak yok (CHL_sway_ariosto_hererra)
+						}
+					}
+				}
+
+				visible = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+							AND = {
+								has_government = fascism
+								NOT = {
+									always = no # Iron Dawn: odak yok (CHL_sway_ariosto_hererra)
+								}
+							}
+						}
+					}
+				}
+			}
+			corps_commander = {
+				traits = { media_personality infantry_leader }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+				legacy_id = -1
+				visible = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+							# has_country_flag = Ariostazo_happened
+						}
+					}
+					OR = {
+						has_government = neutrality
+						has_government = democratic
+						AND = {
+							has_government = fascism
+							always = no # Iron Dawn: odak yok (CHL_sway_ariosto_hererra)
+						}
+					}
+				}
+			}
+			name = CHL_ariosto_herrera
+			portraits = {
+				army = {
+					large = GFX_portrait_CHL_ariosto_herrera
+					small = GFX_portrait_CHL_ariosto_herrera_small
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			advisor = {
+				slot = theorist
+				idea_token = CHL_ariosto_herrera
+				ledger = air
+
+				allowed = {
+					original_tag = CHL
+				}
+
+				cost = 100
+				
+				traits = {
+					air_warfare_theorist
+				}
+			}
+			# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+			name = CHL_ariosto_herrera
+			portraits = {
+				army = {
+					small = "GFX_idea_generic_air_south_america_1"
+				}
+			}
+		}
+	}
+	CHL_gustavo_ross_santa_maria = {
+		instance = {
+			allowed = {
+				has_dlc = "Trial of Allegiance"
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = CHL_gustavo_ross_santa_maria
+
+				allowed  = {
+					original_tag  = CHL
+				}
+
+				traits  = {
+					JUNO_minister_of_finance 
+				}
+
+				available = {
+					OR = {
+						has_government = democratic
+						has_government = neutrality
+					}
+					NOT = {
+						always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+					}
+					NOT = {
+						has_country_leader = {
+							ruling_only = yes
+							character = CHL_gustavo_ross_santa_maria
+						}
+					}
+				}
+
+				visible = {
+					NOT = {
+						OR = {
+							always = no # Iron Dawn: odak yok (CHL_address_the_mapuche_conflict)
+							has_government = communism
+							has_government = fascism
+						}
+					}
+				}
+			}
+			# This should be gettable later
+			#country_leader = {
+			#	ideology = liberalism
+			#	expire = "1965.1.1.1"
+			#	id = -1
+			#	traits  = {
+			#		JUNO_stock_market_financier
+			#	}
+			#}
+			name = CHL_gustavo_ross_santa_maria
+			portraits = {
+				civilian = {
+					large = GFX_reborn_photo_CHL_gustavo_ross_santa_maria
+					small = GFX_reborn_idea_CHL_gustavo_ross_santa_maria
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = {
+					has_dlc = "Trial of Allegiance"
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = CHL_gustavo_ross_santa_maria
+
+				allowed  = {
+					original_tag  = CHL
+				}
+
+				traits  = {
+					armaments_organizer 
+				}
+			}
+			# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+			name = CHL_gustavo_ross_santa_maria
+			portraits = {
+				army = {
+					small = GFX_reborn_idea_CHL_gustavo_ross_santa_maria
+				}
+			}
+		}
+	}
+}

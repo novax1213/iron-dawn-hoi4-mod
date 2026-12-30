@@ -1,0 +1,530 @@
+# Iron Dawn: Ultimatom reddedilince başlayan savaş hazırlığı (vanilla "Justify War goal" yerine)
+# Akış:
+#   reborn_ult_reject -> reborn_just_start (THIS = gönderen, ROOT = reddeden)
+#   - Gönderen hedefe zaten savaş ilan edebiliyorsa (savaş hedefi var), talep edilen savaş hedefleri hemen verilir.
+#   - Yoksa boş bir yuvaya (0-2) sayaç kurulur. Süre vanilla gerekçelendirme formülüne göre hesaplanır
+#     (reborn_just_calc_days): ultimatom penceresi açılırken bulunur, gönderilince hedefe yazılır (reborn_inbox_days).
+#   - Her gün reborn_just_tick (on_daily) kalan günü günceller. Süre bitince savaş hedefleri verilir
+#     (reborn_just_give_wargoals) ve oyuncu vanilla "Declare war" ile savaş ilan edebilir.
+#   - Sağ üstteki geri sayım paneli: common/scripted_guis/reborn_just_scripted_gui.txt
+# Yuva değişkenleri (gönderende), k = 0, 1, 2:
+#   reborn_just_t<k> hedef, reborn_just_n<k> toplam gün, reborn_just_e<k> bitiş günü (global.num_days ile),
+#   reborn_just_l<k> kalan gün, reborn_just_q<k> çubuk karesi (0-20), reborn_just_s<k> talep edilen eyaletler,
+#   reborn_just_a<k> / reborn_just_p<k> bayrak: tam fetih / kukla talebi
+# Yuvalar hep baştan dolu tutulur (biri bitince sonrakiler bir yukarı kayar), panelde boşluk kalmaz.
+
+# Gerekçelendirme süresi (gün), vanilla tanımlarına göre (common/defines/00_defines.lua, NDiplomacy):
+#   maliyet = 30 x (hedefin fabrikaları / en büyük ülkenin fabrikaları), günde 0.2 -> en fazla 150 gün
+#   dünya gerilimi %100'de -%50, hedef savaştaki bir majörse -%75,
+#   justify_war_goal_time (biz) ve enemy_justify_war_goal_time (hedef) çarpanları, en az 10 gün
+# THIS = hedef, ROOT = gönderen. Sonuç: geçici değişken reborn_days
+reborn_just_calc_days = {
+	set_temp_variable = { reborn_maxf = 1 }
+	every_country = {
+		if = {
+			limit = { check_variable = { num_of_factories > reborn_maxf } }
+			set_temp_variable = { reborn_maxf = num_of_factories }
+		}
+	}
+	set_temp_variable = { reborn_days = num_of_factories }
+	multiply_temp_variable = { reborn_days = 150 }
+	divide_temp_variable = { reborn_days = reborn_maxf }
+	set_temp_variable = { reborn_f = global.threat }
+	multiply_temp_variable = { reborn_f = -0.5 }
+	add_to_temp_variable = { reborn_f = 1 }
+	multiply_temp_variable = { reborn_days = reborn_f }
+	if = {
+		limit = {
+			is_major = yes
+			has_war = yes
+		}
+		multiply_temp_variable = { reborn_days = 0.25 }
+	}
+	set_temp_variable = { reborn_f = ROOT.modifier@justify_war_goal_time }
+	add_to_temp_variable = { reborn_f = modifier@enemy_justify_war_goal_time }
+	add_to_temp_variable = { reborn_f = 1 }
+	clamp_temp_variable = {
+		var = reborn_f
+		min = 0.1
+	}
+	multiply_temp_variable = { reborn_days = reborn_f }
+	clamp_temp_variable = {
+		var = reborn_days
+		min = 10
+		max = 365
+	}
+	round_temp_variable = reborn_days
+}
+
+# THIS = gönderen, ROOT = ultimatomu reddeden ülke (reborn_ult_reject'ten çağrılır)
+reborn_just_start = {
+	if = {
+		# Zaten savaş ilan edebiliyoruz: beklemeye gerek yok
+		limit = { has_wargoal_against = ROOT }
+		reborn_just_now = yes
+	}
+	else_if = {
+		limit = { NOT = { has_variable = reborn_just_t0 } }
+		reborn_just_fill_0 = yes
+		ROOT = { PREV = { country_event = { id = reborn_war.3 } } }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = reborn_just_t1 } }
+		reborn_just_fill_1 = yes
+		ROOT = { PREV = { country_event = { id = reborn_war.3 } } }
+	}
+	else_if = {
+		limit = { NOT = { has_variable = reborn_just_t2 } }
+		reborn_just_fill_2 = yes
+		ROOT = { PREV = { country_event = { id = reborn_war.3 } } }
+	}
+	else = {
+		# Üç yuva dolu (gönder butonu bunu engeller, buraya düşülmemeli)
+		reborn_just_now = yes
+	}
+}
+
+# Savaş hedeflerini hemen verir. THIS = gönderen, ROOT = reddeden ülke
+reborn_just_now = {
+	save_event_target_as = reborn_just_us
+	ROOT = { save_event_target_as = reborn_just_tg }
+	set_temp_variable = { reborn_wg_annex = 0 }
+	set_temp_variable = { reborn_wg_puppet = 0 }
+	if = { limit = { ROOT = { has_country_flag = reborn_in_annex } } set_temp_variable = { reborn_wg_annex = 1 } }
+	if = { limit = { ROOT = { has_country_flag = reborn_in_puppet } } set_temp_variable = { reborn_wg_puppet = 1 } }
+	clear_array = reborn_wg_states
+	for_each_loop = {
+		array = ROOT.reborn_inbox_states
+		add_to_array = { reborn_wg_states = v }
+	}
+	reborn_just_give_wargoals = yes
+	ROOT = { PREV = { country_event = { id = reborn_war.5 } } }
+}
+
+# Talebe göre savaş hedefleri. THIS = gönderen
+# Girdi: event_target:reborn_just_us (gönderen), event_target:reborn_just_tg (hedef),
+#        geçici reborn_wg_annex / reborn_wg_puppet (1 ya da 0), gönderendeki reborn_wg_states dizisi
+# Tam fetih -> annex_everything. Eyaletler: bizim çekirdeğimizse take_core_state, değilse eyalete hak iddia
+# edilir (add_state_claim) ve take_claimed_state. Kukla -> puppet_wargoal_focus.
+reborn_just_give_wargoals = {
+	if = {
+		limit = { check_variable = { reborn_wg_annex = 1 } }
+		create_wargoal = {
+			type = annex_everything
+			target = event_target:reborn_just_tg
+		}
+		# Oyuncunun Declare war satırı savaşı annex_everything ile açsın (reborn_dwar_declare)
+		add_to_array = { reborn_wg_annex_list = event_target:reborn_just_tg }
+	}
+	else = {
+		set_temp_variable = { reborn_wg_core = 0 }
+		set_temp_variable = { reborn_wg_claim = 0 }
+		for_each_scope_loop = {
+			array = reborn_wg_states
+			if = {
+				limit = { is_owned_by = event_target:reborn_just_tg }
+				if = {
+					limit = { is_core_of = event_target:reborn_just_us }
+					set_temp_variable = { reborn_wg_core = 1 }
+				}
+				else = {
+					set_temp_variable = { reborn_wg_claim = 1 }
+					if = {
+						limit = { NOT = { is_claimed_by = event_target:reborn_just_us } }
+						event_target:reborn_just_us = { add_state_claim = PREV }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { check_variable = { reborn_wg_claim = 1 } }
+			create_wargoal = {
+				type = take_claimed_state
+				target = event_target:reborn_just_tg
+			}
+		}
+		if = {
+			limit = { check_variable = { reborn_wg_core = 1 } }
+			create_wargoal = {
+				type = take_core_state
+				target = event_target:reborn_just_tg
+			}
+		}
+		if = {
+			limit = { check_variable = { reborn_wg_puppet = 1 } }
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = event_target:reborn_just_tg
+			}
+		}
+		# İstenen eyaletlerin hepsi el değiştirdiyse bile savaş açılabilsin
+		if = {
+			limit = { NOT = { has_wargoal_against = event_target:reborn_just_tg } }
+			create_wargoal = {
+				type = annex_everything
+				target = event_target:reborn_just_tg
+			}
+		}
+	}
+	clear_array = reborn_wg_states
+}
+
+# Her gün (common/on_actions/reborn_ult_on_actions.txt). Sondan başa: bir yuva boşalınca kayanlar bugün zaten işlendi.
+reborn_just_tick = {
+	if = {
+		limit = { has_country_flag = reborn_just_active }
+		reborn_just_tick_2 = yes
+		reborn_just_tick_1 = yes
+		reborn_just_tick_0 = yes
+		if = {
+			limit = { NOT = { has_variable = reborn_just_t0 } }
+			clr_country_flag = reborn_just_active
+		}
+	}
+}
+
+# Yuva 0'i doldurur. THIS = gönderen, ROOT = reddeden ülke
+reborn_just_fill_0 = {
+	set_variable = { reborn_just_t0 = ROOT }
+	set_variable = { reborn_just_n0 = 30 }
+	if = {
+		limit = { ROOT = { has_variable = reborn_inbox_days } }
+		set_variable = { reborn_just_n0 = ROOT.reborn_inbox_days }
+	}
+	set_variable = { reborn_just_e0 = global.num_days }
+	add_to_variable = { reborn_just_e0 = reborn_just_n0 }
+	set_variable = { reborn_just_l0 = reborn_just_n0 }
+	set_variable = { reborn_just_q0 = 20 }
+	clr_country_flag = reborn_just_a0
+	clr_country_flag = reborn_just_p0
+	if = { limit = { ROOT = { has_country_flag = reborn_in_annex } } set_country_flag = reborn_just_a0 }
+	if = { limit = { ROOT = { has_country_flag = reborn_in_puppet } } set_country_flag = reborn_just_p0 }
+	clear_array = reborn_just_s0
+	for_each_loop = {
+		array = ROOT.reborn_inbox_states
+		add_to_array = { reborn_just_s0 = v }
+	}
+	set_country_flag = reborn_just_active
+}
+
+# Yuva 1'i doldurur. THIS = gönderen, ROOT = reddeden ülke
+reborn_just_fill_1 = {
+	set_variable = { reborn_just_t1 = ROOT }
+	set_variable = { reborn_just_n1 = 30 }
+	if = {
+		limit = { ROOT = { has_variable = reborn_inbox_days } }
+		set_variable = { reborn_just_n1 = ROOT.reborn_inbox_days }
+	}
+	set_variable = { reborn_just_e1 = global.num_days }
+	add_to_variable = { reborn_just_e1 = reborn_just_n1 }
+	set_variable = { reborn_just_l1 = reborn_just_n1 }
+	set_variable = { reborn_just_q1 = 20 }
+	clr_country_flag = reborn_just_a1
+	clr_country_flag = reborn_just_p1
+	if = { limit = { ROOT = { has_country_flag = reborn_in_annex } } set_country_flag = reborn_just_a1 }
+	if = { limit = { ROOT = { has_country_flag = reborn_in_puppet } } set_country_flag = reborn_just_p1 }
+	clear_array = reborn_just_s1
+	for_each_loop = {
+		array = ROOT.reborn_inbox_states
+		add_to_array = { reborn_just_s1 = v }
+	}
+	set_country_flag = reborn_just_active
+}
+
+# Yuva 2'i doldurur. THIS = gönderen, ROOT = reddeden ülke
+reborn_just_fill_2 = {
+	set_variable = { reborn_just_t2 = ROOT }
+	set_variable = { reborn_just_n2 = 30 }
+	if = {
+		limit = { ROOT = { has_variable = reborn_inbox_days } }
+		set_variable = { reborn_just_n2 = ROOT.reborn_inbox_days }
+	}
+	set_variable = { reborn_just_e2 = global.num_days }
+	add_to_variable = { reborn_just_e2 = reborn_just_n2 }
+	set_variable = { reborn_just_l2 = reborn_just_n2 }
+	set_variable = { reborn_just_q2 = 20 }
+	clr_country_flag = reborn_just_a2
+	clr_country_flag = reborn_just_p2
+	if = { limit = { ROOT = { has_country_flag = reborn_in_annex } } set_country_flag = reborn_just_a2 }
+	if = { limit = { ROOT = { has_country_flag = reborn_in_puppet } } set_country_flag = reborn_just_p2 }
+	clear_array = reborn_just_s2
+	for_each_loop = {
+		array = ROOT.reborn_inbox_states
+		add_to_array = { reborn_just_s2 = v }
+	}
+	set_country_flag = reborn_just_active
+}
+
+reborn_just_tick_0 = {
+	if = {
+		limit = { has_variable = reborn_just_t0 }
+		if = {
+			# Gerek kalmadı: hedef yok oldu, zaten savaştayız, aynı ittifaktayız ya da kukla ilişkisi var
+			limit = {
+				OR = {
+					is_subject = yes
+					var:reborn_just_t0 = {
+						OR = {
+							exists = no
+							has_war_with = PREV
+							is_in_faction_with = PREV
+							is_subject_of = PREV
+						}
+					}
+				}
+			}
+			reborn_just_free_0 = yes
+		}
+		else = {
+			set_variable = { reborn_just_l0 = reborn_just_e0 }
+			subtract_from_variable = { reborn_just_l0 = global.num_days }
+			if = {
+				limit = { check_variable = { reborn_just_l0 < 1 } }
+				reborn_just_finish_0 = yes
+			}
+			else = {
+				set_variable = { reborn_just_q0 = reborn_just_l0 }
+				multiply_variable = { reborn_just_q0 = 20 }
+				divide_variable = { reborn_just_q0 = reborn_just_n0 }
+				round_variable = reborn_just_q0
+				clamp_variable = {
+					var = reborn_just_q0
+					min = 0
+					max = 20
+				}
+			}
+		}
+	}
+}
+
+reborn_just_tick_1 = {
+	if = {
+		limit = { has_variable = reborn_just_t1 }
+		if = {
+			# Gerek kalmadı: hedef yok oldu, zaten savaştayız, aynı ittifaktayız ya da kukla ilişkisi var
+			limit = {
+				OR = {
+					is_subject = yes
+					var:reborn_just_t1 = {
+						OR = {
+							exists = no
+							has_war_with = PREV
+							is_in_faction_with = PREV
+							is_subject_of = PREV
+						}
+					}
+				}
+			}
+			reborn_just_free_1 = yes
+		}
+		else = {
+			set_variable = { reborn_just_l1 = reborn_just_e1 }
+			subtract_from_variable = { reborn_just_l1 = global.num_days }
+			if = {
+				limit = { check_variable = { reborn_just_l1 < 1 } }
+				reborn_just_finish_1 = yes
+			}
+			else = {
+				set_variable = { reborn_just_q1 = reborn_just_l1 }
+				multiply_variable = { reborn_just_q1 = 20 }
+				divide_variable = { reborn_just_q1 = reborn_just_n1 }
+				round_variable = reborn_just_q1
+				clamp_variable = {
+					var = reborn_just_q1
+					min = 0
+					max = 20
+				}
+			}
+		}
+	}
+}
+
+reborn_just_tick_2 = {
+	if = {
+		limit = { has_variable = reborn_just_t2 }
+		if = {
+			# Gerek kalmadı: hedef yok oldu, zaten savaştayız, aynı ittifaktayız ya da kukla ilişkisi var
+			limit = {
+				OR = {
+					is_subject = yes
+					var:reborn_just_t2 = {
+						OR = {
+							exists = no
+							has_war_with = PREV
+							is_in_faction_with = PREV
+							is_subject_of = PREV
+						}
+					}
+				}
+			}
+			reborn_just_free_2 = yes
+		}
+		else = {
+			set_variable = { reborn_just_l2 = reborn_just_e2 }
+			subtract_from_variable = { reborn_just_l2 = global.num_days }
+			if = {
+				limit = { check_variable = { reborn_just_l2 < 1 } }
+				reborn_just_finish_2 = yes
+			}
+			else = {
+				set_variable = { reborn_just_q2 = reborn_just_l2 }
+				multiply_variable = { reborn_just_q2 = 20 }
+				divide_variable = { reborn_just_q2 = reborn_just_n2 }
+				round_variable = reborn_just_q2
+				clamp_variable = {
+					var = reborn_just_q2
+					min = 0
+					max = 20
+				}
+			}
+		}
+	}
+}
+
+# Yuva 0'in süresi doldu: savaş hedefleri, haber, yuvayı boşalt. THIS = ROOT = gönderen
+reborn_just_finish_0 = {
+	save_event_target_as = reborn_just_us
+	var:reborn_just_t0 = { save_event_target_as = reborn_just_tg }
+	set_temp_variable = { reborn_wg_annex = 0 }
+	set_temp_variable = { reborn_wg_puppet = 0 }
+	if = { limit = { has_country_flag = reborn_just_a0 } set_temp_variable = { reborn_wg_annex = 1 } }
+	if = { limit = { has_country_flag = reborn_just_p0 } set_temp_variable = { reborn_wg_puppet = 1 } }
+	clear_array = reborn_wg_states
+	for_each_loop = {
+		array = reborn_just_s0
+		add_to_array = { reborn_wg_states = v }
+	}
+	reborn_just_give_wargoals = yes
+	var:reborn_just_t0 = { PREV = { country_event = { id = reborn_war.5 } } }
+	reborn_just_free_0 = yes
+}
+
+# Yuva 1'in süresi doldu: savaş hedefleri, haber, yuvayı boşalt. THIS = ROOT = gönderen
+reborn_just_finish_1 = {
+	save_event_target_as = reborn_just_us
+	var:reborn_just_t1 = { save_event_target_as = reborn_just_tg }
+	set_temp_variable = { reborn_wg_annex = 0 }
+	set_temp_variable = { reborn_wg_puppet = 0 }
+	if = { limit = { has_country_flag = reborn_just_a1 } set_temp_variable = { reborn_wg_annex = 1 } }
+	if = { limit = { has_country_flag = reborn_just_p1 } set_temp_variable = { reborn_wg_puppet = 1 } }
+	clear_array = reborn_wg_states
+	for_each_loop = {
+		array = reborn_just_s1
+		add_to_array = { reborn_wg_states = v }
+	}
+	reborn_just_give_wargoals = yes
+	var:reborn_just_t1 = { PREV = { country_event = { id = reborn_war.5 } } }
+	reborn_just_free_1 = yes
+}
+
+# Yuva 2'in süresi doldu: savaş hedefleri, haber, yuvayı boşalt. THIS = ROOT = gönderen
+reborn_just_finish_2 = {
+	save_event_target_as = reborn_just_us
+	var:reborn_just_t2 = { save_event_target_as = reborn_just_tg }
+	set_temp_variable = { reborn_wg_annex = 0 }
+	set_temp_variable = { reborn_wg_puppet = 0 }
+	if = { limit = { has_country_flag = reborn_just_a2 } set_temp_variable = { reborn_wg_annex = 1 } }
+	if = { limit = { has_country_flag = reborn_just_p2 } set_temp_variable = { reborn_wg_puppet = 1 } }
+	clear_array = reborn_wg_states
+	for_each_loop = {
+		array = reborn_just_s2
+		add_to_array = { reborn_wg_states = v }
+	}
+	reborn_just_give_wargoals = yes
+	var:reborn_just_t2 = { PREV = { country_event = { id = reborn_war.5 } } }
+	reborn_just_free_2 = yes
+}
+
+# Yuvayı boşaltır, sonrakileri bir yukarı kaydırır
+reborn_just_free_0 = {
+	if = {
+		limit = { has_variable = reborn_just_t1 }
+		reborn_just_move_1_0 = yes
+		reborn_just_free_1 = yes
+	}
+	else = { reborn_just_clear_0 = yes }
+}
+reborn_just_free_1 = {
+	if = {
+		limit = { has_variable = reborn_just_t2 }
+		reborn_just_move_2_1 = yes
+		reborn_just_clear_2 = yes
+	}
+	else = { reborn_just_clear_1 = yes }
+}
+reborn_just_free_2 = {
+	reborn_just_clear_2 = yes
+}
+
+reborn_just_move_1_0 = {
+	set_variable = { reborn_just_t0 = reborn_just_t1 }
+	set_variable = { reborn_just_n0 = reborn_just_n1 }
+	set_variable = { reborn_just_e0 = reborn_just_e1 }
+	set_variable = { reborn_just_l0 = reborn_just_l1 }
+	set_variable = { reborn_just_q0 = reborn_just_q1 }
+	clr_country_flag = reborn_just_a0
+	clr_country_flag = reborn_just_p0
+	if = { limit = { has_country_flag = reborn_just_a1 } set_country_flag = reborn_just_a0 }
+	if = { limit = { has_country_flag = reborn_just_p1 } set_country_flag = reborn_just_p0 }
+	clear_array = reborn_just_s0
+	for_each_loop = {
+		array = reborn_just_s1
+		add_to_array = { reborn_just_s0 = v }
+	}
+}
+
+reborn_just_move_2_1 = {
+	set_variable = { reborn_just_t1 = reborn_just_t2 }
+	set_variable = { reborn_just_n1 = reborn_just_n2 }
+	set_variable = { reborn_just_e1 = reborn_just_e2 }
+	set_variable = { reborn_just_l1 = reborn_just_l2 }
+	set_variable = { reborn_just_q1 = reborn_just_q2 }
+	clr_country_flag = reborn_just_a1
+	clr_country_flag = reborn_just_p1
+	if = { limit = { has_country_flag = reborn_just_a2 } set_country_flag = reborn_just_a1 }
+	if = { limit = { has_country_flag = reborn_just_p2 } set_country_flag = reborn_just_p1 }
+	clear_array = reborn_just_s1
+	for_each_loop = {
+		array = reborn_just_s2
+		add_to_array = { reborn_just_s1 = v }
+	}
+}
+
+reborn_just_clear_0 = {
+	clear_variable = reborn_just_t0
+	clear_variable = reborn_just_n0
+	clear_variable = reborn_just_e0
+	clear_variable = reborn_just_l0
+	clear_variable = reborn_just_q0
+	clr_country_flag = reborn_just_a0
+	clr_country_flag = reborn_just_p0
+	clear_array = reborn_just_s0
+}
+
+reborn_just_clear_1 = {
+	clear_variable = reborn_just_t1
+	clear_variable = reborn_just_n1
+	clear_variable = reborn_just_e1
+	clear_variable = reborn_just_l1
+	clear_variable = reborn_just_q1
+	clr_country_flag = reborn_just_a1
+	clr_country_flag = reborn_just_p1
+	clear_array = reborn_just_s1
+}
+
+reborn_just_clear_2 = {
+	clear_variable = reborn_just_t2
+	clear_variable = reborn_just_n2
+	clear_variable = reborn_just_e2
+	clear_variable = reborn_just_l2
+	clear_variable = reborn_just_q2
+	clr_country_flag = reborn_just_a2
+	clr_country_flag = reborn_just_p2
+	clear_array = reborn_just_s2
+}
+
+# Önceki deneme sürümünden kalan "savaş ilan edemez" kuralını kaldırır (common/on_actions/reborn_ult_on_actions.txt)
+reborn_nodw_cleanup = {
+	clear_rule = { can_not_declare_war = yes }
+	clr_country_flag = reborn_nodw
+}

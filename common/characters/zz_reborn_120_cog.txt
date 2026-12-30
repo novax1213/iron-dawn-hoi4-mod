@@ -1,0 +1,92 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/cog.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	COG_pedro_vii_alfonso = {
+
+		name = COG_pedro_vii_alfonso
+
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_COG_pedro_vii_alfonso
+				small = GFX_portrait_COG_pedro_vii_alfonso_small
+			}
+		}
+
+		#country_leader = {
+		#	ideology = despotism
+		#	traits = { manikongo_of_kongo }
+		#	expire = "1969.1.1.1"
+		#	id = -1
+		#}
+
+		field_marshal = {
+			traits = { politically_connected organizer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1 
+			visible = {
+				has_country_leader = {
+					ruling_only = yes
+					character = COG_pedro_vii_alfonso
+				}	
+			}
+		}
+
+	}
+	COG_cristophe_gbenye = {
+		
+		name = COG_cristophe_gbenye
+
+		portraits = {
+			army = {
+				large = GFX_reborn_photo_COG_cristophe_gbenye
+				small = GFX_portrait_COG_christophe_gbenye_small
+			}
+		}
+		
+		corps_commander = {
+			traits = { jungle_rat trickster guerilla_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1 
+			visible = {
+				AND = {
+					is_subject = no
+					has_government = communism
+				}
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = COG_cristophe_gbenye
+			allowed = {
+				original_tag = COG
+			}
+			visible = {
+				is_subject = no
+			}
+			available = {
+				AND = {
+					is_subject = no
+					has_government = communism
+				}
+			}
+			traits = {
+				army_concealment_1
+			}
+			cost =  50
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		
+	}
+}

@@ -1,0 +1,22 @@
+add_namespace = IRON_DAWN_SOV_tank
+
+country_event = {
+	id = IRON_DAWN_SOV_tank.1
+	title = IRON_DAWN_SOV_tank.1.t
+	desc = IRON_DAWN_SOV_tank.1.d
+	picture = GFX_report_event_SOV_tank_column
+
+	is_triggered_only = yes
+
+	option = { # Tank saldirisi
+		name = IRON_DAWN_SOV_tank.1.a
+		ai_chance = { base = 50 }
+		add_ideas = IRON_DAWN_SOV_tank_offensive_doctrine
+	}
+
+	option = { # Tank savunmasi
+		name = IRON_DAWN_SOV_tank.1.b
+		ai_chance = { base = 50 }
+		add_ideas = IRON_DAWN_SOV_tank_defensive_doctrine
+	}
+}

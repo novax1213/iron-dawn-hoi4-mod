@@ -1,0 +1,372 @@
+add_namespace = azerbaijan
+add_namespace = btwe_news
+
+country_event = {
+    id = azerbaijan.126
+    title = azerbaijan.126.t
+    desc = azerbaijan.126.d
+    picture = GFX_report_event_bul_military_parade_vidin
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.126.a
+        ai_chance = {
+            factor = 100
+        }
+		set_cosmetic_tag = AZR_SEL
+		news_event = { id = btwe_news.17 hours = 6 }
+		add_war_support = 0.1
+		every_state = {
+			limit = { is_core_of = TUR }
+			add_core_of = ROOT
+			}
+			353 = { add_core_of = ROOT }
+			350 = { add_core_of = ROOT }
+    }
+}
+
+country_event = {
+    id = azerbaijan.34
+    title = azerbaijan.34.t
+    desc = azerbaijan.34.d
+    picture = GFX_report_event_generic_communist_militia
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.34.a
+        ai_chance = {
+            factor = 100
+        }
+    }
+}
+
+country_event = {
+    id = azerbaijan.48
+    title = azerbaijan.48.t
+    desc = azerbaijan.48.d
+    picture = GFX_report_event_ARG_coup_consolidating
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.48.a
+        ai_chance = {
+            factor = 100
+        }
+    }
+
+}
+
+country_event = {
+    id = azerbaijan.49
+    title = azerbaijan.49.t
+    desc = azerbaijan.49.d
+    picture = GFX_report_event_PER_reza_shah_pahlavi
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.49.a
+        ai_chance = {
+            factor = 100
+        }
+    }
+
+}
+
+country_event = {
+    id = azerbaijan.54
+    title = azerbaijan.54.t
+    desc = azerbaijan.54.d
+    picture = GFX_report_event_german_turkish_pact
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.54.a
+        ai_chance = {
+            base = 5
+						modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 24
+				} 
+			}
+									modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 49
+				} 
+			}
+												modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 79
+				} 
+			}
+			modifier = {
+				factor = 2
+				AZR = {
+				is_in_faction = yes
+				}
+			}
+        }
+        AZR = {
+             country_event = azerbaijan.55
+        }
+    }
+
+    option = {
+        name = azerbaijan.54.b
+                ai_chance = {
+            base = 5
+						modifier = {
+				factor = 2
+				is_in_faction = yes
+			}
+        }
+        AZR = {
+             country_event = azerbaijan.56
+        }
+    }
+}
+
+country_event = {
+    id = azerbaijan.55
+    title = azerbaijan.55.t
+    desc = azerbaijan.55.d
+    picture = GFX_report_event_soldiers_marching
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.55.a
+        ai_chance = {
+            factor = 100
+        }
+        AZR = {
+			transfer_state = 553
+			transfer_state = 554
+			transfer_state = 680
+			transfer_state = 677
+			transfer_state = 799
+			transfer_state = 1082
+			transfer_state = 1083
+        }
+    }
+}
+
+country_event = {
+    id = azerbaijan.56
+    title = azerbaijan.56.t
+    desc = azerbaijan.56.d
+    picture = GFX_report_event_chinese_soldiers_01
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.56.a
+        ai_chance = {
+            factor = 100
+        }
+        AZR = {
+                create_wargoal = {
+				target = FRA
+				type = annex_everything
+				expire = 0
+			}
+        }
+    }
+}
+
+country_event = {
+    id = azerbaijan.57
+    title = azerbaijan.57.t
+    desc = azerbaijan.57.d
+    picture = GFX_report_event_german_turkish_pact
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.57.a
+        ai_chance = {
+            base = 5
+						modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 24
+				} 
+			}
+									modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 49
+				} 
+			}
+												modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 79
+				} 
+			}
+			modifier = {
+				factor = 2
+				AZR = {
+				is_in_faction = yes
+				}
+			}
+        }
+        AZR = {
+             country_event = azerbaijan.58
+        }
+    }
+
+    option = {
+        name = azerbaijan.57.b
+                ai_chance = {
+            base = 5
+						modifier = {
+				factor = 2
+				is_in_faction = yes
+			}
+        }
+        AZR = {
+             country_event = azerbaijan.59
+        }
+    }
+}
+
+country_event = {
+    id = azerbaijan.58
+    title = azerbaijan.58.t
+    desc = azerbaijan.58.d
+    picture = GFX_report_event_soldiers_marching
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.58.a
+        ai_chance = {
+            factor = 100
+        }
+        AZR = {
+			transfer_state = 455
+			transfer_state = 454
+			transfer_state = 1014
+			transfer_state = 765
+			transfer_state = 658
+			transfer_state = 992
+			transfer_state = 659
+        }
+		AZR = {
+		annex_country = {
+		target = OMA
+		transfer_troops = yes 
+		} 
+		}
+		AZR = {
+		annex_country = {
+		target = KUW
+		transfer_troops = yes 
+		} 
+		}
+    }
+}
+
+country_event = {
+    id = azerbaijan.59
+    title = azerbaijan.59.t
+    desc = azerbaijan.59.d
+    picture = GFX_report_event_chinese_soldiers_01
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.59.a
+        ai_chance = {
+            factor = 100
+        }
+        AZR = {
+                create_wargoal = {
+				target = ENG
+				type = annex_everything
+				expire = 0
+			}
+        }
+    }
+}
+
+country_event = {
+	id = azerbaijan.63
+	title = azerbaijan.63.t
+	desc = azerbaijan.63.d
+	picture = GFX_report_event_generic_military_parade
+
+	fire_only_once = yes   
+
+	is_triggered_only = yes
+	option = {
+		name = azerbaijan.63.a
+		ai_chance = { base = 5 }
+		promote_character = AZR_mohammad_hassan_mirza
+		set_country_leader_name = {
+		ideology = neutrality
+		name = AZR_mohammad_hassan_shah
+		}
+
+	}
+}
+
+country_event = {
+    id = azerbaijan.75
+    title = azerbaijan.75.t
+    desc = azerbaijan.75.d
+    picture = GFX_report_event_chinese_soldiers_01
+
+    is_triggered_only = yes
+
+   ###invite mirza mohamed
+    option = {
+        name = azerbaijan.75.a
+        ai_chance = {
+            factor = 100
+        }
+        country_event = { id = azerbaijan.63 days = 1 }
+		set_country_flag = AZR_persian_king_flag
+    }
+
+	### our own mirza general
+	option = {
+        name = azerbaijan.75.b
+        ai_chance = {
+            factor = 100
+        }
+        promote_character = azr_feyzullah_mirza_qajar
+		set_country_leader_name = {
+		ideology = neutrality
+		name = azr_feyzullah_shah_qajar
+		}
+    }
+}
+
+news_event = {
+	id = btwe_news.17
+	title = btwe_news.17.t
+	desc = btwe_news.17.d
+	picture = GFX_news_event_generic_parliament
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = btwe_news.17.a
+	}
+}

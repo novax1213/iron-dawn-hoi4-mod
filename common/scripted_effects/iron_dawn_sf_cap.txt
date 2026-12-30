@@ -1,0 +1,146 @@
+# Iron Dawn: special forces cap = 5% of regular battalions, minimum 24, as in vanilla.
+# The army size it looks at falls at once but rises slowly, so turning small divisions into
+# 50 width ones for a moment does not raise the cap.
+iron_dawn_sf_count = {
+	set_temp_variable = { id_sf_now = num_battalions }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@amphibious_armor }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@amphibious_heavy_armor }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@amphibious_light_armor }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@amphibious_mechanized }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@amphibious_medium_armor }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@hq_paratrooper }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@marine }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@marine_commando }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@mech_shocktroop }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@mot_shocktroop }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@mountaineers }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@paratrooper }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@ranger_battalion }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@shocktroop }
+	subtract_from_temp_variable = { id_sf_now = num_battalions_with_type@ski_battalion }
+	clamp_temp_variable = { var = id_sf_now min = 0 }
+}
+iron_dawn_sf_write = {
+	set_temp_variable = { id_sf_cap = iron_dawn_sf_army }
+	multiply_temp_variable = { id_sf_cap = 0.05 }
+	clamp_temp_variable = { var = id_sf_cap min = 24 }
+	set_temp_variable = { id_sf_mult = modifier@special_forces_cap }
+	add_to_temp_variable = { id_sf_mult = 1 }
+	multiply_temp_variable = { id_sf_cap = id_sf_mult }
+	round_temp_variable = id_sf_cap
+	set_variable = { iron_dawn_sf_cap_value = id_sf_cap }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_sf_cap } } }
+		add_dynamic_modifier = { modifier = iron_dawn_sf_cap }
+	}
+}
+# start of the game and AI: follow the army size directly
+iron_dawn_sf_direct = {
+	iron_dawn_sf_count = yes
+	set_variable = { iron_dawn_sf_army = id_sf_now }
+	iron_dawn_sf_write = yes
+}
+# players, every day: down at once, up by 5% of the gap but at least 3 battalions
+iron_dawn_sf_slow = {
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_sf_cap } } }
+		iron_dawn_sf_direct = yes
+	}
+	else = {
+		iron_dawn_sf_count = yes
+		set_temp_variable = { id_sf_step = id_sf_now }
+		subtract_from_temp_variable = { id_sf_step = iron_dawn_sf_army }
+		if = {
+			limit = { check_variable = { id_sf_step > 3 } }
+			multiply_temp_variable = { id_sf_step = 0.05 }
+			clamp_temp_variable = { var = id_sf_step min = 3 }
+		}
+		add_to_variable = { iron_dawn_sf_army = id_sf_step }
+		iron_dawn_sf_write = yes
+		iron_dawn_sf_punish = yes
+	}
+}
+# players, every day: only turning a regular division into a special forces one deletes, never
+# recruiting, reinforcing or editing a template that already has special forces in it.
+# Converting: same number of divisions, more divisions with special forces, fewer regular battalions.
+# No marks on divisions: variables there turned out to be unreliable (2026-12-26).
+# shortcut: the game cannot tell which division was converted, so as many special forces divisions as
+# were converted are deleted; use division marks if the game ever supports them.
+# Needs id_sf_now from iron_dawn_sf_count.
+iron_dawn_sf_punish = {
+	set_temp_variable = { id_sf_have = num_battalions }
+	subtract_from_temp_variable = { id_sf_have = id_sf_now }
+	set_temp_variable = { id_sf_div = num_divisions }
+	set_temp_variable = { id_sf_with = 0 }
+	every_country_division = {
+		limit = {
+			OR = {
+				division_has_battalion_in_template = amphibious_armor
+				division_has_battalion_in_template = amphibious_heavy_armor
+				division_has_battalion_in_template = amphibious_light_armor
+				division_has_battalion_in_template = amphibious_mechanized
+				division_has_battalion_in_template = amphibious_medium_armor
+				division_has_battalion_in_template = marine
+				division_has_battalion_in_template = mech_shocktroop
+				division_has_battalion_in_template = mot_shocktroop
+				division_has_battalion_in_template = mountaineers
+				division_has_battalion_in_template = paratrooper
+				division_has_battalion_in_template = ranger_battalion
+				division_has_battalion_in_template = shocktroop
+				division_has_battalion_in_template = ski_battalion
+			}
+		}
+		add_to_temp_variable = { id_sf_with = 1 }
+	}
+	if = {
+		limit = {
+			has_variable = iron_dawn_sf_with_yesterday
+			check_variable = { id_sf_with > iron_dawn_sf_with_yesterday }
+		}
+		log = "SFCHECK [Root.GetTag] sfdiv [?iron_dawn_sf_with_yesterday|0]>[?id_sf_with|0] sf [?iron_dawn_sf_yesterday|0]>[?id_sf_have|0] regular [?iron_dawn_sf_reg_yesterday|0]>[?id_sf_now|0] div [?iron_dawn_sf_div_yesterday|0]>[?id_sf_div|0]"
+		if = {
+			limit = {
+				NOT = { has_country_flag = iron_dawn_sf_skip }
+				check_variable = { id_sf_now < iron_dawn_sf_reg_yesterday }
+				check_variable = { id_sf_div = iron_dawn_sf_div_yesterday }
+			}
+			set_temp_variable = { id_sf_left = id_sf_with }
+			subtract_from_temp_variable = { id_sf_left = iron_dawn_sf_with_yesterday }
+			set_variable = { iron_dawn_sf_shown_old = iron_dawn_sf_yesterday }
+			set_variable = { iron_dawn_sf_shown_new = id_sf_have }
+			set_variable = { iron_dawn_sf_shown_cap = iron_dawn_sf_cap_value }
+			set_variable = { iron_dawn_sf_shown_div = id_sf_left }
+			log = "IDW|SFX|[Root.GetTag]|[?iron_dawn_sf_shown_old|0]|[?iron_dawn_sf_shown_new|0]|[?iron_dawn_sf_shown_cap|0]|[?iron_dawn_sf_shown_div|0]"
+			subtract_from_temp_variable = { id_sf_with = id_sf_left }
+			while_loop_effect = {
+				limit = { check_variable = { id_sf_left > 0 } }
+				subtract_from_temp_variable = { id_sf_left = 1 }
+				random_country_division = {
+					limit = {
+						OR = {
+							division_has_battalion_in_template = amphibious_armor
+							division_has_battalion_in_template = amphibious_heavy_armor
+							division_has_battalion_in_template = amphibious_light_armor
+							division_has_battalion_in_template = amphibious_mechanized
+							division_has_battalion_in_template = amphibious_medium_armor
+							division_has_battalion_in_template = marine
+							division_has_battalion_in_template = mech_shocktroop
+							division_has_battalion_in_template = mot_shocktroop
+							division_has_battalion_in_template = mountaineers
+							division_has_battalion_in_template = paratrooper
+							division_has_battalion_in_template = ranger_battalion
+							division_has_battalion_in_template = shocktroop
+							division_has_battalion_in_template = ski_battalion
+						}
+					}
+					destroy_unit = yes
+				}
+			}
+			country_event = { id = iron_dawn_sf.1 }
+		}
+	}
+	set_variable = { iron_dawn_sf_yesterday = id_sf_have }
+	set_variable = { iron_dawn_sf_reg_yesterday = id_sf_now }
+	set_variable = { iron_dawn_sf_div_yesterday = id_sf_div }
+	set_variable = { iron_dawn_sf_with_yesterday = id_sf_with }
+}

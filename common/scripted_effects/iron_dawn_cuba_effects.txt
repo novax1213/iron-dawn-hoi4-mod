@@ -1,0 +1,65 @@
+# Iron Dawn: Cuba (ROOT) takes in the subject whose scope this runs in: army, navy, planes, stockpile and commanders move over,
+# its states start at 60% compliance and never have resistance under Cuba
+iron_dawn_cuba_absorb = {
+	iron_dawn_cuba_take_mexico = yes
+	every_owned_state = { set_state_flag = iron_dawn_cuba_integrate_state }
+	every_unit_leader = {
+		include_invisible = yes
+		limit = { is_country_leader = no }
+		set_nationality = ROOT
+	}
+	transfer_units_fraction = {
+		target = ROOT
+		size = 1
+		stockpile_ratio = 1
+		army_ratio = 1
+		navy_ratio = 1
+		air_ratio = 1
+	}
+	ROOT = {
+		annex_country = { target = PREV transfer_troops = yes }
+		every_state = {
+			limit = { has_state_flag = iron_dawn_cuba_integrate_state }
+			if = {
+				limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+				set_compliance = 60
+				add_dynamic_modifier = { modifier = iron_dawn_cuba_calm }
+			}
+		}
+		# force_disable_resistance deletes the occupation data and the compliance with it, so a modifier keeps resistance at zero
+		country_event = { id = iron_dawn_cuba.90 days = 1 }
+	}
+}
+
+# runs in the annexed country: Mexico's companies open for Cuba (ROOT), its advisors and military staff move over
+iron_dawn_cuba_take_mexico = {
+	if = {
+		limit = { original_tag = MEX ROOT = { original_tag = CUB } }
+		ROOT = { set_country_flag = iron_dawn_cuba_has_mexico }
+		if = { limit = { has_character = MEX_manuel_perez_trevino } MEX_manuel_perez_trevino = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_abelardo_rodriguez } MEX_abelardo_rodriguez = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_manuel_avila_camacho } MEX_manuel_avila_camacho = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_othon_blanco } MEX_othon_blanco = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_heriberto_corona } MEX_heriberto_corona = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_enrique_estrada } MEX_enrique_estrada = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_agustin_olachea } MEX_agustin_olachea = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_saturnino_cedillo } MEX_saturnino_cedillo = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_matias_santos_ramos } MEX_matias_santos_ramos = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_gilberto_limon } MEX_gilberto_limon = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_leon_trotsky } MEX_leon_trotsky = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_antonio_cardenas_rodriguez } MEX_antonio_cardenas_rodriguez = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_luis_farell } MEX_luis_farell = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_jesus_garza_siller } MEX_jesus_garza_siller = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_pablo_macias } MEX_pablo_macias = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_jose_gonzalo_escobar } MEX_jose_gonzalo_escobar = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_hector_meixueiro } MEX_hector_meixueiro = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_vicente_lombardo } MEX_vicente_lombardo = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_jose_vasconcelos } MEX_jose_vasconcelos = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_bartolome_garcia_correa } MEX_bartolome_garcia_correa = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_aaron_saenz } MEX_aaron_saenz = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_eduardo_hay } MEX_eduardo_hay = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_luis_montes_de_oca } MEX_luis_montes_de_oca = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_alberto_pani } MEX_alberto_pani = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+		if = { limit = { has_character = MEX_pablo_gonzalez } MEX_pablo_gonzalez = { if = { limit = { is_country_leader = no } set_nationality = ROOT } } }
+	}
+}

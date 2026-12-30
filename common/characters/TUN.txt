@@ -1,0 +1,827 @@
+characters = {
+	# COUNTRY LEADERS
+	TUN_marcel_peyrouton = { 
+		name = "Marcel Peyrouton"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Marcel_Peyrouton.dds"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			desc = "POLITICS_MARCEL_PEYROUTON_DESC"
+			traits = { TUN_colonial_administrator }
+		}
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+		}
+	}
+
+	TUN_habib_bourguiba = { 
+		name = "Habib Bourguiba"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Habib_Bourguiba.dds"
+			}
+			army = {
+				small = GFX_idea_TUN_habib_bourguiba
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			expire = "1965.1.1.1"
+			desc = "POLITICS_HABIB_BOURGUIBA_DESC"
+			traits = { TUN_tunisian_nationalist }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_habib_bourguiba_idea
+			name = "Habib Bourguiba"
+			traits = { TUN_tunisian_nationalist }
+			available = {
+				TUN_habib_bourguiba = {
+					is_country_leader = no
+				}
+			}
+		}
+	}
+
+	TUN_salah_farhat = { 
+		name = "Salah Farhat"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Salah_Farhat.dds"
+			}
+			army = {
+				small = GFX_idea_TUN_salah_farhat
+			}
+		}
+		country_leader = {
+			ideology = socialism
+			expire = "1965.1.1.1"
+			desc = "POLITICS_SALAH_FARHAT_DESC"
+			traits = { TUN_liberal_lawyer }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_salah_farhat_idea
+			name = "Salah Farhat"
+			traits = { TUN_liberal_lawyer }
+			available = {
+				TUN_salah_farhat = {
+					is_country_leader = no
+				}
+			}
+		}
+	}
+
+	TUN_ahmad_ii = { 
+		name = "Ahmad II"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Ahmad_II.dds"
+			}
+		}
+	}
+
+	TUN_muhammad_vii = { 
+		name = "Muhammad VII"
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_TUN_muhammad_vii
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			desc = "POLITICS_MUHAMMAD_VII_DESC"
+			traits = { TUN_amir_al_muminin }
+		}
+	}
+
+	# FIELD MARSHALS/GENERALS
+	TUN_henri_giraud = { 
+		name = "Henri Giraud"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Henri_Giraud.dds"
+				small = GFX_idea_TUN_henri_giraud_idea
+			}
+		}
+		field_marshal = {
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			traits = { offensive_doctrine war_hero infantry_leader }
+			visible = {
+				has_completed_focus = TUN_request_a_french_military_mission
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUN_henri_giraud_idea
+			traits = { army_chief_offensive_2 }
+			cost = 100
+			available = {
+				has_completed_focus = TUN_request_a_french_military_mission
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_alphonse_juin = { 
+		name = "Alphonse Juin"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Alphonse_Juin.dds"
+				small = GFX_idea_TUN_alphonse_juin
+			}
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { organizer }
+			visible = {
+				has_completed_focus = TUN_request_a_french_military_mission
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_alphonse_juin_idea
+			traits = { army_regrouping_2 }
+			available = {
+				has_completed_focus = TUN_request_a_french_military_mission
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+		advisor = {
+			slot = theorist
+			cost = 150
+			idea_token = TUN_alphonse_juin_theorist_idea
+			traits = { grand_battle_plan_expert }
+			available = {
+				has_completed_focus = TUN_request_a_french_military_mission
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_marie_pierre_koenig = { 
+		name = "Marie-Pierre Kœnig"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Marie-Pierre_Kœnig.dds"
+				small = GFX_idea_TUN_marie_pierre_koenig_idea
+			}
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { infantry_leader }
+			visible = {
+				has_completed_focus = TUN_rally_the_army_of_africa
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_marie_pierre_koenig_idea
+			traits = { army_entrenchment_2 }
+			available = {
+				has_completed_focus = TUN_rally_the_army_of_africa
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_charles_mast = { 
+		name = "Charles Mast"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Charles_Mast.dds"
+				small = GFX_idea_TUN_charles_mast_idea
+			}
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { inflexible_strategist }
+			visible = {
+				has_completed_focus = TUN_rally_the_army_of_africa
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_charles_mast_idea
+			traits = { army_infantry_2 }
+			available = {
+				has_completed_focus = TUN_rally_the_army_of_africa
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_abd_el_krim = { 
+		name = "Abd el-Krim"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Abd_el-Krim.dds"
+				small = GFX_idea_TUN_abd_el_krim
+			}
+		}
+		field_marshal = {
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
+			traits = { war_hero desert_fox hill_fighter inspirational_leader }
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_ally_berber_tribesmen
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = TUN_abd_el_krim_idea
+			traits = { army_chief_maneuver_3 }
+			cost = 150
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_ally_berber_tribesmen
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = TUN_abd_el_krim_idea2
+			traits = { military_theorist }
+			cost = 150
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_ally_berber_tribesmen
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+	}
+
+	TUN_ivan_belyaev = { 
+		name = "Ivan Belyaev"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Ivan_Belyaev.dds"
+				small = GFX_idea_TUN_ivan_belyaev
+			}
+		}
+		corps_commander = {
+			skill = 4
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 4
+			traits = { trait_engineer organizer }
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_ivan_belyaev_idea
+			traits = { army_artillery_2 }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+	}
+
+	TUN_nikolai_ern = { 
+		name = "Nikolai Ern"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Nikolai_Ern.dds"
+				small = GFX_idea_TUN_nikolai_ern
+			}
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			traits = { cavalry_leader }
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_nikolai_ern_idea
+			traits = { army_cavalry_2 }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+	}
+
+	TUN_ivor_thord_gray = { 
+		name = "Ivor Thord-Gray"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Ivor_Thord-Gray.dds"
+				small = GFX_idea_TUN_ivor_thord_gray
+			}
+		}
+		corps_commander = {
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+			traits = { cavalry_leader infantry_leader }
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_ivor_thord_gray_idea
+			traits = { army_infantry_2 }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+	}
+
+	TUN_jan_pienaar = { 
+		name = "Jan Pienaar"
+		portraits = {
+			army = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Jan_Pienaar.dds"
+				small = GFX_idea_TUN_jan_pienaar
+			}
+		}
+		corps_commander = {
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { trait_engineer }
+			visible = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+		}
+		advisor = {
+			slot = high_command
+			cost = 100
+			idea_token = TUN_jan_pienaar_idea
+			traits = { army_entrenchment_2 }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_recruit_foreign_mercenaries
+			}
+			visible = {
+				NOT = { has_completed_focus = TUN_stick_with_france }
+			}
+		}
+	}
+
+	# ADMIRALS
+	
+
+	# ADVISORS
+	TUN_mahmoud_materi = {
+		name = "Mahmoud El Materi"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_arab_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_mahmoud_el_materi_idea
+			name = "Mahmoud El Materi"
+			traits = { popular_figurehead }
+		}
+	}
+
+	TUN_tahar_sfar = {
+		name = "Tahar Sfar"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_arab_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_tahar_sfar_idea
+			name = "Tahar Sfar"
+			traits = { smooth_talking_charmer }
+		}
+	}
+
+	TUN_hedi_nouira = {
+		name = "Hédi Nouira"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_arab_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_hedi_nouira_idea
+			name = "Hédi Nouira"
+			traits = { captain_of_industry }
+		}
+	}
+
+	TUN_bahri_guiga = {
+		name = "Bahri Guiga"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_democratic_reformer_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_bahri_guiga_idea
+			name = "Bahri Guiga"
+			traits = { silent_workhorse }
+		}
+	}
+
+	TUN_hamza_klibi = {
+		name = "Hamza Klibi"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_communist_revolutionary_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_hamza_klibi_idea
+			name = "Hamza Klibi"
+			traits = { head_of_intelligence }
+			available = {
+				has_intelligence_agency = yes
+			}
+		}
+	}
+
+	TUN_albert_camus = {
+		name = "Albert Camus"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUN/Portrait_TUN_Albert_Camus.dds"
+			}
+			army = {
+				small = GFX_idea_TUN_albert_camus
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_albert_camus_idea
+			name = "Albert Camus"
+			cost = 100
+			traits = { TUN_pied_noir_journalist }
+			available = {
+				has_completed_focus = TUN_the_marseille_accord
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_jacques_berque = {
+		name = "Jacques Berque"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_jacques_berque_idea
+			name = "Jacques Berque"
+			cost = 100
+			traits = { TUN_agriculturalist }
+			available = {
+				has_completed_focus = TUN_the_marseille_accord
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_yasin_atiyeh = {
+		name = "Yasin Atiyeh"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_army_art_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_yasin_atiyeh_idea
+			name = "Yasin Atiyeh"
+			cost = 100
+			traits = { TUN_loyal_imam }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_assemble_a_council_of_imams
+			}
+			visible = {
+				NOT = { 
+					has_completed_focus = TUN_stick_with_france 
+					always = no # Removed non-loyal Dreams of Carthage path: TUN_return_to_our_republican_roots
+				}
+			}
+		}
+	}
+
+	TUN_eisa_hadad = {
+		name = "Eisa Hadad"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_arab_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_eisa_hadad_idea
+			name = "Eisa Hadad"
+			cost = 100
+			traits = { TUN_chamberlain }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_tour_the_nation
+			}
+			visible = {
+				NOT = { 
+					has_completed_focus = TUN_stick_with_france 
+					always = no # Removed non-loyal Dreams of Carthage path: TUN_return_to_our_republican_roots
+				}
+			}
+		}
+	}
+
+	TUN_salah_ben_youssef = {
+		name = "Salah ben Youssef"
+		portraits = {
+			army = {
+				small = GFX_idea_TUN_salah_ben_youssef
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_salah_ben_youssef_idea
+			name = "Salah ben Youssef"
+			cost = 0
+			traits = { TUN_suffete }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_elect_a_second_suffete
+			}
+			visible = {
+				NOT = { 
+					has_completed_focus = TUN_stick_with_france 
+					always = no # Removed non-loyal Dreams of Carthage path: TUN_dawn_of_the_husainid_caliphate
+				}
+			}
+		}
+	}
+
+	TUN_benjamin_kane = {
+		name = "Benjamin Kane"
+		portraits = {
+			army = {
+				small = GFX_idea_TUN_benjamin_kane
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_benjamin_kane_idea
+			name = "Benjamin Kane"
+			cost = 100
+			traits = { TUN_merc_headhunter }
+			available = {
+				always = no # Removed non-loyal Dreams of Carthage path: TUN_diverse_officer_corps
+			}
+			visible = {
+				NOT = { 
+					has_completed_focus = TUN_stick_with_france 
+					always = no # Removed non-loyal Dreams of Carthage path: TUN_dawn_of_the_husainid_caliphate
+				}
+			}
+		}
+	}
+
+	# CHIEFS / HIGH COMMAND / THEORISTS
+	TUN_acgs = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_arab_1"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TUN_acgs
+			traits = {
+				air_chief_ground_support_1
+			}
+		}
+	}
+
+	TUN_acr = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_arab_3"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TUN_acr
+			traits = { air_chief_reform_1 }
+		}
+	}
+
+	TUN_edmond_jouhaud = {
+		name = "Edmond Jouhaud"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_army_europe_6
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = TUN_edmond_jouhaud
+			traits = { air_chief_ground_support_2 }
+			available = {
+				has_completed_focus = TUN_rally_the_army_of_africa
+			}
+			visible = {
+				always = yes # Tunisia remains under France; independence path is unavailable.
+			}
+		}
+	}
+
+	TUN_ncm = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_arab_3"
+			}
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = TUN_ncm
+			traits = { navy_chief_maneuver_1 }
+		}
+	}
+
+	TUN_acas = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_air_arab_2"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUN_acas
+			ledger = air 
+			traits = { air_close_air_support_1 }
+		}
+	}
+
+	TUN_ai2 = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_arab_3"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUN_ai2
+			ledger = army 
+			traits = { army_infantry_1 }
+		}
+	}
+
+	TUN_ncs = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_navy_arab_2"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUN_ncs
+			ledger = navy 
+			traits = { navy_capital_ship_1 }
+		}
+	}
+
+	TUN_ar = {
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_arab_1"
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = TUN_ar
+			ledger = army 
+			traits = { army_regrouping_1 }
+		}
+	}
+
+	# FILLER CHARACTERS - Prevents automatic generation of character with traits we don't want (Thanks, Paradox!)
+	TUN_dem_filler = {
+		name = "ERROR"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_democratic_reformer_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_dem_filler_idea
+			name = "ERROR"
+			traits = { democratic_reformer }
+			visible = { always = no }
+		}
+	}
+
+	TUN_com_filler = {
+		name = "ERROR"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_democratic_reformer_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_com_filler_idea
+			name = "ERROR"
+			traits = { communist_revolutionary }
+			visible = { always = no }
+		}
+	}
+
+	TUN_fas_filler = {
+		name = "ERROR"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_democratic_reformer_middle_eastern_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUN_fas_filler_idea
+			name = "ERROR"
+			traits = { fascist_demagogue }
+			visible = { always = no }
+		}
+	}
+}
+
+

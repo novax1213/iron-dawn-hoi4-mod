@@ -1,0 +1,203 @@
+#
+# List of options showing in the Game Rules screen
+#
+# format is:
+# rule_token = {
+	#	name = "TEXT_KEY_FOR_NAME"
+	#	required_dlc = "Name of the Required DLC"
+	#	desc = "TEXT_KEY_FOR_LONG_DESC"
+	#	group = "TEXT_KEY_FOR_GROUP"					# Used for filtering. A single rule can be in multiple groups
+	#	icon = gfx_option_token							# Optional icon
+	#	option = {										# Unless other specified, the first option is the default option
+		#		name = option_token
+		#		text = "TEXT_KEY_FOR_OPTION_NAME"
+		#		allow_achievements = no						# Achievements cannot be earned if one or more game rules are set to an option that has this property set to no.
+		#													# If not specified, this is set to yes for default options and no for all other options.
+		#	}
+	#	default = {										# Specify an option with the "default" token to override the behavior of treating the first option as the default.
+		#		name = option_token
+		#		text = "TEXT_KEY_FOR_OPTION_NAME"
+		#		...
+		#	}
+	# }
+
+##### GENEL
+
+#allow_ai_optimisation = {
+#	name = "RULE_ALLOW_AI_OPTIMISATION"
+#	group = "RULE_GROUP_IRON_DAWN"
+#	icon = "GFX_kick_from_faction"
+#	default = {
+#		name = "ALLOWED"
+#		text = "RULE_OPTION_ALLOWED"
+#		desc = "RULE_ALLOW_AI_OPTIMISATION_ALLOWED_DESC"
+#	}
+#	option = {
+#		name = "BLOCKED"
+#		text = "RULE_OPTION_BLOCKED"
+#		desc = "RULE_ALLOW_AI_OPTIMISATION_BLOCKED_DESC"
+#		allow_achievements = yes
+#	}
+#}
+
+# demobilization_options = {
+# 	name = "RULE_DEMOB_OPTIONS"
+# 	group = "RULE_GROUP_GAMEPLAY"
+# 	icon = "GFX_game_rule_demobilization"
+# 	default = {
+# 		name = "STANDARD"
+# 		text = "RULE_OPTION_DEMOB_EXISTS"
+# 		desc = "RULE_OPTION_DEMOB_EXISTS_DESC"
+# 		allow_achievements = yes
+# 	}
+# 	option = {
+# 		name = "AI_ONLY"
+# 		text = "RULE_OPTION_DEMOB_AI_ONLY"
+# 		desc = "RULE_OPTION_DEMOB_AI_ONLY_DESC"
+# 		allow_achievements = yes
+# 	}
+# 	option = {
+# 		name = "NONE"
+# 		text = "RULE_OPTION_DEMOB_OFF"
+# 		desc = "RULE_OPTION_DEMOB_OFF_DESC"
+# 		allow_achievements = yes
+# 	}
+# }
+
+#ST TOOL
+
+allow_state_transfer_tool = {
+	name = "RULE_ALLOW_ST_TOOL"
+	group = "RULE_GROUP_IRON_DAWN"
+	#icon = "GFX_release_nations"
+	default = {
+		name = "ALLOWED"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_ST_TOOL_ALLOWED_DESC"
+	}
+	option = {
+		name = "UNLIMITED"
+		text = "RULE_OPTION_ST_TOOL_UNLIMITED"
+		desc = "RULE_ALLOW_ST_TOOL_UNLIMITED_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_ST_TOOL_BLOCKED_DESC"
+	}
+}
+
+allow_subject_transfers = {
+	name = "RULE_ALLOW_SUBJECT_TRANSFERS"
+	group = "RULE_GROUP_IRON_DAWN"
+	#icon = "GFX_release_nations"
+	default = {
+		name = "FREE"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_SUBJECT_TRANSFERS_FREE_DESC"
+	}
+	option = {
+		name = "LOW_AUTONOMY_ONLY"
+		text = "Low Autonomy Only" #TODO
+		desc = "RULE_ALLOW_SUBJECT_TRANSFERS_LOW_AUTONOMY_ONLY_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_SUBJECT_TRANSFERS_BLOCKED_DESC"
+	}
+}
+
+allow_resource_transfer = {
+	name = "RULE_ALLOW_RESOURCE_TRANSFER"
+	group = "RULE_GROUP_IRON_DAWN"
+	default = {
+		name = "ALLOWED"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_AZERBAIJAN_RULE_ALLOWED_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_AZERBAIJAN_RULE_BLOCKED_DESC"
+	}
+}
+
+#PROPAGANDA
+
+prca_ai_campaings_enabled = {
+	name = "PRCA_RULE_AI_CAMPAINGS_ENABLED"
+	group = "RULE_GROUP_IRON_DAWN"
+	default = {
+		name = "ALLOWED"
+		text = RULE_OPTION_ALLOWED
+		desc = "PRCA_RULE_AI_CAMPAINGS_ENABLED_ALLOWED_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = RULE_OPTION_BLOCKED
+		desc = "PRCA_RULE_AI_CAMPAINGS_ENABLED_BLOCKED_DESC"
+		allow_achievements = yes
+	}
+}
+
+prca_sov_campaings_enabled = {
+	name = "PRCA_RULE_SOV_CAMPAINGS_ENABLED"
+	group = "RULE_GROUP_IRON_DAWN"
+	default = {
+		name = "ALLOWED"
+		text = RULE_OPTION_ALLOWED
+		desc = "PRCA_RULE_SOV_CAMPAINGS_ENABLED_ALLOWED_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = RULE_OPTION_BLOCKED
+		desc = "PRCA_RULE_SOV_CAMPAINGS_ENABLED_BLOCKED_DESC"
+		allow_achievements = yes
+	}
+}
+
+####BURADA SADECE MULTIPLAYER'DA GEREKLI ŞEYLER OLACAK
+
+ef_historical_only = {
+	name = "RULE_EF_HISTORICAL_ONLY"
+	group = "RULE_GROUP_IRON_DAWN"  #Rules of Engagement
+	icon = "GFX_boosting_party_popularity"
+	default = {
+		name = "DISABLED"
+		text = "Disabled"
+		desc = "RULE_EF_HISTORICAL_ONLY_DISABLED_DESC"
+	}
+	option = {
+		name = "ENABLED"
+		text = "Enabled"
+		desc = "RULE_EF_HISTORICAL_ONLY_ENABLED_DESC"
+	}
+	option = {
+		name = "ENABLED_EU"
+		text = "Enabled - Only Europe"
+		desc = "RULE_EF_HISTORICAL_ONLY_EU_ENABLED_DESC"
+	}
+}
+
+delete_south_american_states = {
+	name = "RULE_ALLOW_DELETE_STATES"
+	group = "RULE_GROUP_IRON_DAWN"
+	group = "RULE_GROUP_GAME_SETUP"
+	icon = "GFX_take_over_faction_leadership"
+	default = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_DELETE_STATES_BLOCKED_DESC"
+	}
+	option = {
+		name = "ALLOWED"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_DELETE_STATES_ALLOWED_DESC"
+	}
+	option = {
+		name = "ALLOWED_BRA"
+		text = "RULE_OPTION_ALLOWED_BRA"
+		desc = "RULE_ALLOW_DELETE_STATES_ALLOWED_BRA_DESC"
+	}
+}

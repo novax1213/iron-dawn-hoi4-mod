@@ -1,0 +1,184 @@
+formable_nations_mod_category = { # Iron Dawn Form New Nation kategorisi
+	IRON_DAWN_form_anglo_french_kingdom = {
+		icon = IRON_DAWN_anglo_french_kingdom_proclaim
+		on_map_mode = decision_view_only
+
+		ai_will_do = {
+			base = 1
+		}
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+			
+			original_tag = ENG
+			NOT = { has_country_flag = IRON_DAWN_anglo_french_kingdom_formed }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 14 # Brittany
+				state = 15 # Normandy
+				state = 16 # Ile de France
+				state = 17 # Franche-Comte
+				state = 18 # Champagne
+				state = 1140
+				state = 19 # Aquitaine
+				state = 20 # Rhone
+				state = 21 # Bouches-du-Rhone
+				state = 22 # Languedoc
+				state = 23 # Poitou
+				state = 24 # Centre
+				state = 25 # Limousin
+				state = 26 # Auvergne
+				state = 27 # Bourgogne
+				state = 28 # Alsace-Lorraine
+				state = 29 # Nord-Pas-de-Calais
+				state = 30 # Loire
+				state = 31 # Midi Pyrenees
+				state = 32 # Alpes
+				state = 33 # Centre-Sud
+				state = 735 # Savoy
+				state = 785 # Picardy
+				state = 806 # Pyrenees-Atlantiques
+				state = 851 # Var
+				state = 120 # Scottish Highlands
+				state = 121 # Lothian
+				state = 122 # Wales
+				state = 123 # South-West England
+				state = 125 # East Anglia
+				state = 126 # Greater London Area
+				state = 127 # Sussex
+				state = 128 # West Midlands
+				state = 129 # East Midlands
+				state = 130 # Yorkshire
+				state = 131 # Northumberland
+				state = 132 # Lancashire
+				state = 133 # Lanark
+				state = 136 # Aberdeenshire
+				state = 338 # Gloucestershire
+				state = 931 # Cumbria
+				state = 113 # Leinster
+				state = 134 # Connaught
+				state = 135 # Munster
+				state = 119 # Northern Ireland
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = { tooltip = IRON_DAWN_already_formed_a_nation_tt NOT = { has_country_flag = IRON_DAWN_formed_a_nation } }
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_anglo_french_required_states_tt
+				controls_state = 14 # Brittany
+				controls_state = 15 # Normandy
+				controls_state = 16 # Ile de France
+				controls_state = 17 # Franche-Comte
+				controls_state = 18 # Champagne
+				controls_state = 1140
+				controls_state = 19 # Aquitaine
+				controls_state = 20 # Rhone
+				controls_state = 21 # Bouches-du-Rhone
+				controls_state = 22 # Languedoc
+				controls_state = 23 # Poitou
+				controls_state = 24 # Centre
+				controls_state = 25 # Limousin
+				controls_state = 26 # Auvergne
+				controls_state = 27 # Bourgogne
+				controls_state = 28 # Alsace-Lorraine
+				controls_state = 29 # Nord-Pas-de-Calais
+				controls_state = 30 # Loire
+				controls_state = 31 # Midi Pyrenees
+				controls_state = 32 # Alpes
+				controls_state = 33 # Centre-Sud
+				controls_state = 735 # Savoy
+				controls_state = 785 # Picardy
+				controls_state = 806 # Pyrenees-Atlantiques
+				controls_state = 851 # Var
+				controls_state = 120 # Scottish Highlands
+				controls_state = 121 # Lothian
+				controls_state = 122 # Wales
+				controls_state = 123 # South-West England
+				controls_state = 125 # East Anglia
+				controls_state = 126 # Greater London Area
+				controls_state = 127 # Sussex
+				controls_state = 128 # West Midlands
+				controls_state = 129 # East Midlands
+				controls_state = 130 # Yorkshire
+				controls_state = 131 # Northumberland
+				controls_state = 132 # Lancashire
+				controls_state = 133 # Lanark
+				controls_state = 136 # Aberdeenshire
+				controls_state = 338 # Gloucestershire
+				controls_state = 931 # Cumbria
+				controls_state = 113 # Leinster
+				controls_state = 134 # Connaught
+				controls_state = 135 # Munster
+				controls_state = 119 # Northern Ireland
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_form_anglo_french_kingdom|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_cosmetic_tag = IRON_DAWN_ANGLO_FRENCH_KINGDOM
+			add_stability = 0.10 # Istikrar +%10
+			add_war_support = 0.10 # Savas destegi +%10
+			custom_effect_tooltip = IRON_DAWN_anglo_french_cores_tt
+
+			hidden_effect = {
+				sound_effect = complete_focus
+				set_country_flag = IRON_DAWN_anglo_french_kingdom_formed
+				set_global_flag = IRON_DAWN_anglo_french_kingdom_formed
+				set_country_flag = unform_available # Iron Dawn: diger formable'lari gizle
+				add_state_core = 14 # Brittany
+				add_state_core = 15 # Normandy
+				add_state_core = 16 # Ile de France
+				add_state_core = 17 # Franche-Comte
+				add_state_core = 18 # Champagne
+				add_state_core = 1140
+				add_state_core = 19 # Aquitaine
+				add_state_core = 20 # Rhone
+				add_state_core = 21 # Bouches-du-Rhone
+				add_state_core = 22 # Languedoc
+				add_state_core = 23 # Poitou
+				add_state_core = 24 # Centre
+				add_state_core = 25 # Limousin
+				add_state_core = 26 # Auvergne
+				add_state_core = 27 # Bourgogne
+				add_state_core = 28 # Alsace-Lorraine
+				add_state_core = 29 # Nord-Pas-de-Calais
+				add_state_core = 30 # Loire
+				add_state_core = 31 # Midi Pyrenees
+				add_state_core = 32 # Alpes
+				add_state_core = 33 # Centre-Sud
+				add_state_core = 735 # Savoy
+				add_state_core = 785 # Picardy
+				add_state_core = 806 # Pyrenees-Atlantiques
+				add_state_core = 851 # Var
+				add_state_core = 120 # Scottish Highlands
+				add_state_core = 121 # Lothian
+				add_state_core = 122 # Wales
+				add_state_core = 123 # South-West England
+				add_state_core = 125 # East Anglia
+				add_state_core = 126 # Greater London Area
+				add_state_core = 127 # Sussex
+				add_state_core = 128 # West Midlands
+				add_state_core = 129 # East Midlands
+				add_state_core = 130 # Yorkshire
+				add_state_core = 131 # Northumberland
+				add_state_core = 132 # Lancashire
+				add_state_core = 133 # Lanark
+				add_state_core = 136 # Aberdeenshire
+				add_state_core = 338 # Gloucestershire
+				add_state_core = 931 # Cumbria
+				add_state_core = 113 # Leinster
+				add_state_core = 134 # Connaught
+				add_state_core = 135 # Munster
+				add_state_core = 119 # Northern Ireland
+			}
+		}
+	}
+}

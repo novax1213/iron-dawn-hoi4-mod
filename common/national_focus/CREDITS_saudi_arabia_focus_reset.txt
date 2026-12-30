@@ -1,0 +1,120 @@
+### Saudi Arabia national focus Reset
+### Steam Workshop 3553239027  (surum 1.16)
+### Kaynak mod Road to 56 (CN) icin yazilmis, buraya AGORA'ya uyacak sekilde alindi.
+###
+### ALINAN ICERIK (603 dosya)
+###     common/national_focus/Saudi_Arabia_plus.txt      506 focus, agac id: Saudi_Arabia_focus
+###     common/national_focus/SAU_titlebar_styles.txt    baslik cubugu stilleri
+###     common/ideas/Saudi_Arabia_ideas.txt              ulusal ruhlar
+###     common/decisions/SAU_decisions.txt + kategorileri
+###     common/dynamic_modifiers, modifiers, opinion_modifiers
+###     common/on_actions/00_Saudi_on_actions.txt
+###     common/operations/LaR_SAU_operations.txt
+###     common/technology_sharing/SAU_technology_sharing.txt
+###     common/technologies/plus_infantry.txt            2 yeni teknoloji
+###     common/country_leader/0_generic_plus.txt         53 yeni lider ozelligi
+###     common/game_rules/01_game_rules_plus.txt
+###     common/autonomous_states/aosiman_xingshengzhi.txt
+###     common/ai_strategy/SAU_ai_qinxing.txt
+###     common/military_industrial_organization/.../00_ASUA_organization.txt
+###     events/SAU_generic.txt
+###     portraits/01_SAU_portraits.txt
+###     history/countries/{SAU,BHR,QAT}                  AGORA'nin dosyalarinin yerine gecer
+###     interface/Saudi_Arabia_*.gfx + .gui
+###     gfx/ 545 dosya (portreler, focus ikonlari, bayraklar, event gorselleri)
+###     music/ 16 dosya
+###     localisation/english/ 7 dosya
+###
+### AGORA'YI EZMEMEK ICIN YENIDEN ADLANDIRILANLAR
+###     common/characters/SAU.txt          -> AGORA_SAUreset_SAU.txt
+###     common/characters/BHR.txt          -> AGORA_SAUreset_BHR.txt
+###     common/characters/QAT.txt          -> AGORA_SAUreset_QAT.txt
+###     scripted_effects/SAU_...           -> AGORA_SAUreset_scripted_effects.txt
+###     scripted_localisation/SAU_...      -> AGORA_SAUreset_scripted_localisation.txt
+###     MIO/SAU_organization.txt           -> AGORA_SAUreset_SAU_organization.txt
+###     ai_strategy_plans/SAU_historical_strategy_plan.txt -> AGORA_SAUreset_historical_strategy_plan.txt
+###     ai_strategy_plans/SAU_alternate_strategy_plan.txt  -> AGORA_SAUreset_alternate_strategy_plan.txt
+###
+### ALINMAYANLAR (bilerek)
+###     descriptor.mod, thumbnail.png                    mod kimligi
+###     interface/frontendmainviewbg.gfx                 AGORA'nin ana menu gorselini ezerdi
+###     common/bookmarks/the_gathering_storm.txt         AGORA + submod yer imini ezerdi
+###     common/decisions/categories/00_AAA_categories.txt  form_arabia_category zaten AGORA'da
+###                                                        tanimli, duplicate hatasi verirdi
+###     localisation/german, localisation/simp_chinese
+###
+### YAPILAN DUZELTMELER
+###     SAU_historical_plan -> SAU_reset_historical_plan  (AGORA'daki ayni id ile duplicate oluyordu)
+###     interface/AGORA_SAUreset_missing_icons.gfx        R56'ya ait 2 eksik techizat ikonu
+###                                                       vanilla karsiliklarina baglandi
+###     localisation/.../AGORA_SAUreset_fixes_l_english.yml
+###                                                       ceviride eksik kalan 1 focus adi eklendi
+###                                                       (Saudi_Arabia_laxide_cuihui_xila)
+###
+### AGACLARIN ONCELIGI
+###     AGORA saudi_focus       tag = SAU icin add = 10
+###     bu mod Saudi_Arabia_focus  tag = SAU icin add = 20   <- SAU bu agaci kullanir
+###     AGORA SAU.txt ve SAU_communist.txt zaten tamamen yorum satiri, etkisiz.
+
+### HATA AYIKLAMA TURU 2 (error.log)
+###     common/game_rules/01_game_rules_plus.txt
+###         SAU_ai_behavior -> SAU_reset_ai_behavior  (AGORA 00_game_rules_2.txt ayni id'yi
+###         farkli secenek listesiyle tanimliyor). 16 referans guncellendi.
+###     common/ideas/AGORA_SAUreset_extra_ideas.txt
+###         ARG_economic_reactivation_idea yerine SAU_reset_economic_reactivation tanimlandi.
+###     Saudi_Arabia_plus.txt: cl_tech -> ca_tech
+###     events/SAU_generic.txt
+###         7 ciplak karakter kapsami random_character + is_character kalibina cevrildi
+###         limit'i olmayan 1 if blogu sarmalandi
+###     history/countries/{SAU,BHR,QAT}
+###         R56 doktrin teknolojileri (grand_battle_plan, trench_warfare, air_superiority,
+###         fleet_in_being, battlefleet_concentration, convoy_sailing) 1.19'da artik yok
+###         (doktrinler common/doctrines altina tasindi) -> set_technology'den cikarildi.
+###     events/SAU_generic.txt IRQ focus'lari
+###         AGORA'nin iraq.txt'si vanilla dosyayi ezdigi icin vanilla IRQ focus'lari yok.
+###         IRQ_rally_behind_the_hashemite_dynasty -> IRQ_continue_with_the_hashemites
+###         IRQ_promote_kurdish_culture -> AGORA karsiligi yok, else_if dali kaldirildi.
+###     common/characters/AGORA_SAUreset_IRQ_extra.txt  (YENI)
+###         Mod bu 4 Irakliyi Road to 56'dan bekliyor, AGORA'da tanimli degiller:
+###         IRQ_ahmed_barzani, IRQ_husain_al_rahhal, IRQ_ibrahim_al_ghandanfari,
+###         IRQ_jamil_abdul_wahab. Generic Arap portreleriyle tanimlandilar.
+###         Barzani'nin govdesiz add_advisor_role'una danisman blogu eklendi.
+###     localisation/.../AGORA_SAUreset_fixes_l_english.yml
+###         19 danisman idea_token'i + 4 yeni karakter adi icin loc eklendi.
+
+### HATA AYIKLAMA TURU 3
+###     descriptor.mod + agorasubmod.mod
+###         "Agora RolePlay Tools V2" bagimlilik olarak eklendi. Iki mod da yalniz
+###         AGORA'ya bagliydi, sira belirsizdi ve bizim duzeltilmis
+###         events/xp0.txt ile common/game_rules/AgoraRoleplayToolsHostRules.txt
+###         dosyalarimiz onlarinkini ezmiyordu.
+###     Saudi_Arabia_plus.txt: varsayilan ikon durumu "GFX_x = { }" degil
+###         "GFX_x = yes" olmaliymis (vanilla 00_technology yaniltmisti), 7 yerde duzeltildi.
+###     events/SAU_generic.txt + events/belgium.txt
+###         threat 0-100 olceginde yazilmisti, motor 0.0-1.0 bekliyor: 15 yerde bolundu.
+###     events/SAU_generic.txt
+###         PER_united_progressive_parties (vanilla, AGORA ezmis) ->
+###         PER_creation_of_tudeh_party
+###     common/on_actions/00_Saudi_on_actions.txt
+###         retire_character generic_* -> SAU_generic_* (3 adet);
+###         hicbir yerde tanimli olmayan generic_head_of_intelligence satiri silindi.
+###     history/countries/SAU - Saudi Arabia.txt
+###         SAU_yihewan_daqingzhensi ("Ulema Council") kaynak modda hic tanimlanmamis,
+###         recruit satiri silindi.
+###     common/game_rules/01_game_rules_plus.txt
+###         on_actions RANDOM secenegini kullaniyordu, kuralda yoktu: eklendi.
+###     common/ai_strategy_plans/* + on_actions
+###         Onceki turdaki yeniden adlandirmada 0x01 kontrol bayti sizmis ve
+###         "rule = " onekini yutmustu; 16 referans onarildi.
+
+### HATA AYIKLAMA TURU 4 (otomatik tur araci: ~/.hoi4_hata_dongusu)
+###     events/SAU_generic.txt + common/on_actions/00_Saudi_on_actions.txt
+###         SAU_teshu_shijian.1 ve .2 kendi trigger bloklariyla her gun
+###         taraniyordu ("Event is set to trigger every day"). Ikisi de
+###         is_triggered_only yapildi, kosullar yeni on_daily_SAU on_action'ina
+###         tasindi. Degerlendirme sikligi ayni.
+###     BILEREK BIRAKILAN
+###         recruit_character uyarisi (AGORA_JIC_events.txt:19 ve
+###         00_Saudi_on_actions.txt:36). Ikisi de oyun basinda kosuyor; motorun
+###         tavsiyesi "history dosyasinda olsun" ama bunun icin EGY ve JAP
+###         history dosyalarinin komple ezilmesi gerekirdi.

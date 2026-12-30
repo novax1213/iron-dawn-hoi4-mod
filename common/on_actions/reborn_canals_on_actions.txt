@@ -1,0 +1,98 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { controls_state = 446 }
+				reborn_cn_suez_take_over = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_cn_suez_holder }
+				every_country = {
+					limit = {
+						has_country_flag = reborn_cn_suez_permit
+						has_war_with = ROOT
+					}
+					reborn_cn_suez_set_default = yes
+				}
+				reborn_cn_suez_fill_list = yes
+				reborn_cn_suez_scan = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { controls_state = 685 }
+				reborn_cn_panama_take_over = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_cn_panama_holder }
+				every_country = {
+					limit = {
+						has_country_flag = reborn_cn_panama_permit
+						has_war_with = ROOT
+					}
+					reborn_cn_panama_set_default = yes
+				}
+				reborn_cn_panama_fill_list = yes
+				reborn_cn_panama_scan = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { controls_state = 58 }
+				reborn_cn_kiel_take_over = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_cn_kiel_holder }
+				every_country = {
+					limit = {
+						has_country_flag = reborn_cn_kiel_permit
+						has_war_with = ROOT
+					}
+					reborn_cn_kiel_set_default = yes
+				}
+				reborn_cn_kiel_fill_list = yes
+				reborn_cn_kiel_scan = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { controls_state = 412 }
+				reborn_cn_hormuz_take_over = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_cn_hormuz_holder }
+				every_country = {
+					limit = {
+						has_country_flag = reborn_cn_hormuz_permit
+						has_war_with = ROOT
+					}
+					reborn_cn_hormuz_set_default = yes
+				}
+				reborn_cn_hormuz_fill_list = yes
+				reborn_cn_hormuz_scan = yes
+			}
+		}
+	}
+}

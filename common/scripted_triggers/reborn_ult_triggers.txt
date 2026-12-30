@@ -1,0 +1,84 @@
+# Iron Dawn: Ultimatom koşulları
+#
+# --- Actions listesindeki "Ultimatum" satırı (common/scripted_guis/reborn_ultrow_scripted_gui.txt)
+# Kapsam: THIS = diplomasi ekranı açık olan ülke, ROOT = oyuncu
+# Motor listedeki tek bir satırı gizlemeye izin vermiyor; bu yüzden vanilla "Justify War goal" satırının
+# tam üstüne kendi satırımızı çiziyoruz. Listede önce görünen scripted diplomatic action'lar gelir, sonra
+# vanilla eylemler: Declare war, hemen ardından Justify War goal. Yani Justify'ın sırası = 1 + görünen
+# scripted eylem sayısı. Aşağıdaki iki koşul EiF Iron Dawn'nın visible bloklarının kopyasıdır
+# (common/scripted_diplomatic_actions/eif_trade_deal.txt ve TS_volunteers_diplomatic_actions.txt):
+# EiF bunları değiştirirse burası da değişmeli.
+
+# Kendi satırımız sadece insan oyuncuda, başka bir ülkeye bakarken ve savaşta değilken çizilir
+reborn_ultrow_shown = {
+	always = no	# Iron Dawn: the game's own Justify War goal and Declare war rows are used against everyone; Ultimatum opens from the Demand row
+}
+
+# EiF eylemleri "remove_all_multiplayer_tools = ALLOWED" kuralında gizlenir
+reborn_ultrow_mp_tools = {
+	NOT = {
+		has_game_rule = {
+			rule = remove_all_multiplayer_tools
+			option = ALLOWED
+		}
+	}
+}
+
+# "Trade Deal" ya da "Cancel Trade Deal" satırı görünüyor (ikisi aynı anda görünmez)
+reborn_ultrow_trade = {
+	NOT = { has_war_with = ROOT }
+	reborn_ultrow_mp_tools = yes
+	OR = {
+		NOT = {
+			is_in_array = {
+				array = ROOT.trade_deal
+				value = THIS.id
+			}
+		}
+		NOT = { has_opinion_modifier = cw_embargo_trade }
+	}
+}
+
+# "Recall Volunteers" (EiF) satırı görünüyor
+reborn_ultrow_recall = {
+	has_volunteers_amount_from = {
+		tag = ROOT
+		count > 0
+	}
+	reborn_ultrow_mp_tools = yes
+}
+
+# --- Savaş hazırlığı sayacı (common/scripted_effects/reborn_just_effects.txt)
+
+# THIS = oyuncu: üç yuvanın hepsi dolu, yeni ultimatom gönderilemez
+reborn_just_full = {
+	has_variable = reborn_just_t0
+	has_variable = reborn_just_t1
+	has_variable = reborn_just_t2
+}
+
+# THIS = hedef, ROOT = oyuncu: bu ülkeye karşı zaten savaş hazırlığımız var
+reborn_just_against = {
+	OR = {
+		AND = {
+			ROOT = { has_variable = reborn_just_t0 }
+			check_variable = { ROOT.reborn_just_t0 = THIS }
+		}
+		AND = {
+			ROOT = { has_variable = reborn_just_t1 }
+			check_variable = { ROOT.reborn_just_t1 = THIS }
+		}
+		AND = {
+			ROOT = { has_variable = reborn_just_t2 }
+			check_variable = { ROOT.reborn_just_t2 = THIS }
+		}
+	}
+}
+
+# --- Oyuncunun "Declare war" satırı (common/scripted_guis/reborn_dwar_scripted_gui.txt)
+# THIS = bakılan ülke, ROOT = oyuncu: savaş hedefimiz var ve savaş açılabilir
+reborn_dwar_ready = {
+	NOT = { has_war_with = ROOT }
+	reborn_war_can_declare = yes
+	ROOT = { has_wargoal_against = PREV }
+}

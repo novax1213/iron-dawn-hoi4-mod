@@ -1,0 +1,21 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					ITA = { exists = yes }
+				}
+				ITA = {
+					remove_ideas = finances_army
+					remove_ideas = finances_resources
+					remove_ideas = finances_civilian
+					remove_ideas = finances_foreign
+					remove_ideas = finances_science
+					remove_ideas = finances_science_ideology
+					remove_ideas = ITA_rapid_militarize_hist
+					add_ideas = ITA_rapid_militarize
+				}
+			}
+		}
+	}
+}

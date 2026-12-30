@@ -1,0 +1,2625 @@
+add_namespace = France
+
+country_event = {
+	id = france.309
+	title = france.309.t
+	desc = france.309.d
+	picture = GFX_report_event_japanese_soldiers_02
+
+	fire_only_once = yes
+
+	trigger = {
+		is_historical_focus_on = yes
+		date > 1945.08.15
+		FRA = {
+ 			NOT = {
+   				has_war_with = JAP
+ 			}
+		}
+		FRA = {
+ 			NOT = {
+   				has_war_with = GER
+ 			}
+		}
+		FRA = {
+ 			has_focus_tree = provisional_france_focus
+		}
+		VIN = {
+			is_subject_of = FRA
+		}
+    }
+
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = france.309.a
+		set_autonomy = { target = VIN autonomy_state = autonomy_dominion } 
+		add_stability = -0.03
+		VIN = {
+			set_politics = {
+				ruling_party = communism
+			}
+			set_popularities = {
+				democratic = 20
+				fascism = 5
+				communism = 70
+				neutrality = 5
+			}
+		}
+		hidden_effect = {
+			FRA = {
+				country_event = {
+					id = france.310
+					days = 365
+				}
+			}
+		}
+	}
+}
+
+#indochina war
+country_event = {
+	id = france.310
+	title = france.310.t
+	desc = france.310.d
+	picture = GFX_report_event_ast_navy
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = france.310.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		hidden_effect = {
+			D04 = {
+				set_politics = {
+					ruling_party = democratic
+				}
+				set_popularities = {
+					democratic = 95
+					fascism = 0
+					communism = 0
+					neutrality = 5
+				}
+			}
+			FRA = {
+				country_event = {
+					id = france.311
+					days = 2
+				}
+			}
+			IF = {
+				limit = {
+					VIN = {
+						is_subject_of = FRA
+					}
+				}
+				VIN = {
+					start_civil_war = {
+						ideology = communism
+						size = 0.8
+					}
+				}
+			}
+			else = {
+				12075 = {
+					add_resistance = 100
+				}
+				7075 = {
+					add_resistance = 100
+				}
+				10016 = {
+					add_resistance = 100
+				}
+			}
+		}
+	}
+}
+#should we join ???
+country_event = {
+	id = france.311
+	title = france.311.t
+	desc = france.311.d
+	picture = GFX_report_event_france_parade
+
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	mean_time_to_happen = {
+	}
+	
+	option = {
+		name = france.311.a
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = 250
+		add_war_support = -0.05
+		add_ideas = FRA_icn_war
+		declare_war_on = {
+			target = VIN
+			type = annex_everything
+		}
+	}
+	option = {
+		name = france.311.b
+		add_political_power = -250
+		add_stability = 0.03
+	}
+}
+
+#Mechelen Incident - GER
+country_event = {
+	id = france.344
+	title = france.344.t
+	desc = france.344.d
+	picture = GFX_report_event_spr_plane_crash
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.344.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		set_country_flag = manstein_plan_picked
+	}
+	option = {
+		name = france.344.b
+		clr_country_flag = manstein_plan_picked
+		set_country_flag = halder_plan_picked
+	}
+}
+
+#Petain trial
+country_event = {
+	id = france.343
+	title = france.343.t
+	desc = france.343.d
+	picture = GFX_report_event_FRA_petain
+
+	fire_only_once = yes
+
+	trigger = {
+		NOT = { country_exists = VIC }
+		has_completed_focus = FRA_constituent_assembly
+	    }
+
+	mean_time_to_happen = {
+	}
+	
+	option = {
+		name = france.343.a
+		add_political_power = 150
+		add_stability = -0.10
+	}
+	option = {
+		name = france.343.b
+		ai_chance = {
+			factor = 100
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = 15
+		add_stability = 0.02
+	}
+	option = {
+		name = france.343.c
+		add_political_power = -200
+		add_stability = 0.10
+	}
+}
+
+#Mechelen incident
+country_event = {
+	id = france.345
+	title = france.345.t
+	desc = france.345.d
+	picture = GFX_report_event_spr_plane_crash
+
+	fire_only_once = yes
+
+	trigger = {
+		has_war_with = GER
+		GER = {
+			is_ai = yes #temporary
+		}
+		date > 1940.01.01
+		is_ally_with = ENG
+		has_idea = FRA_phoney_war2
+		POL = { is_ally_with = ENG }
+		POL = { has_capitulated = yes }	
+		original_tag = FRA
+		is_in_faction_with = ENG
+		has_completed_focus = FRA_defensive_focus
+		BEL = {
+			exists = yes
+			has_government = democratic
+ 		    NOT = {
+   				has_war_with = GER
+ 			}
+		}
+		HOL = {
+ 			NOT = {
+   				has_war_with = GER
+ 			}
+		}
+		surrender_progress < 0.01
+		OR = {
+			has_game_rule = {
+				rule = UNPREDICTABLEGERMANY
+				option = SPRING40
+			}
+			has_global_flag = ATTACKSPRING40
+		}
+    }
+
+	mean_time_to_happen = {
+		days = 8
+	}
+
+	immediate = {
+		set_global_flag = mechelen_incident_happened
+	}
+	
+	option = {
+		name = france.345.a
+		custom_effect_tooltip = mechelin_incident_tt
+		hidden_effect = {
+		GER = { 
+ 			country_event = {
+     			id = france.344
+ 				days = 1
+ 				}
+ 			}
+		}
+	}
+}
+
+#plan outcomes
+country_event = {
+	id = france.445
+	title = france.445.t
+	desc = france.445.d
+	picture = GFX_report_event_german_troops_paris
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.445.a
+		clr_global_flag = mechelen_incident_happened
+		if = {
+			limit = {
+				GER = {
+					has_country_flag = manstein_plan_picked 
+				}
+				has_country_flag = dyle_plan_picked
+			}
+			8 = {
+				add_dynamic_modifier = {
+					modifier = GER_new_plan
+					scope = GER
+					days = 35
+				}
+			}
+			980 = {
+				add_dynamic_modifier = {
+					modifier = GER_new_plan
+					scope = GER
+					days = 35
+				}
+			}
+			18 = {
+				add_dynamic_modifier = {
+					modifier = GER_new_plan
+					scope = GER
+					days = 35
+				}
+			}
+			785 = {
+				add_dynamic_modifier = {
+					modifier = GER_new_plan
+					scope = GER
+					days = 35
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				GER = {
+					has_country_flag = halder_plan_picked
+				}
+				has_country_flag = dyle_plan_picked
+			}
+			977 = {
+				add_dynamic_modifier = {
+					modifier = FRA_dyle_plan
+					scope = FRA
+					days = 35
+				}
+			}
+			34 = {
+				add_dynamic_modifier = {
+					modifier = FRA_dyle_plan
+					scope = FRA
+					days = 35
+				}
+			}
+			35 = {
+				add_dynamic_modifier = {
+					modifier = FRA_dyle_plan
+					scope = FRA
+					days = 35
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				GER = {
+					has_country_flag = manstein_plan_picked
+				}
+				has_country_flag = escaut_plan_picked
+			}
+			18 = {
+				add_dynamic_modifier = {
+					modifier = FRA_escaut_plan
+					scope = FRA
+					days = 35
+				}
+			}
+			29 = {
+				add_dynamic_modifier = {
+					modifier = FRA_escaut_plan
+					scope = FRA
+					days = 35
+				}
+			}
+			6 = {
+				add_dynamic_modifier = {
+					modifier = FRA_escaut_plan
+					scope = FRA
+					days = 35
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				GER = {
+					has_country_flag = halder_plan_picked
+				}
+				has_country_flag = escaut_plan_picked
+			}
+			977 = {
+				add_dynamic_modifier = {
+					modifier = GER_old_plan
+					scope = GER
+					days = 35
+				}
+			}
+			34 = {
+				add_dynamic_modifier = {
+					modifier = GER_old_plan
+					scope = GER
+					days = 35
+				}
+			}
+			6 = {
+				add_dynamic_modifier = {
+					modifier = GER_old_plan
+					scope = GER
+					days = 35
+				}
+			}
+			29 = {
+				add_dynamic_modifier = {
+					modifier = GER_old_plan
+					scope = GER
+					days = 35
+				}
+			}
+		}
+		else = {
+			if = {
+				limit = { 
+					GER = {
+						has_country_flag = halder_plan_picked
+					}
+				}
+				977 = {
+					add_dynamic_modifier = {
+						modifier = GER_old_plan
+						scope = GER
+						days = 35
+					}
+				}
+				34 = {
+					add_dynamic_modifier = {
+						modifier = GER_old_plan
+						scope = GER
+						days = 35
+					}
+				}
+				6 = {
+					add_dynamic_modifier = {
+						modifier = GER_old_plan
+						scope = GER
+						days = 35
+					}
+				}
+				29 = {
+					add_dynamic_modifier = {
+						modifier = GER_old_plan
+						scope = GER
+						days = 35
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					GER = {
+						has_country_flag = manstein_plan_picked 
+					}
+				}
+				8 = {
+					add_dynamic_modifier = {
+						modifier = GER_new_plan
+						scope = GER
+						days = 35
+					}
+				}
+				980 = {
+					add_dynamic_modifier = {
+						modifier = GER_new_plan
+						scope = GER
+						days = 35
+					}
+				}
+				18 = {
+					add_dynamic_modifier = {
+						modifier = GER_new_plan
+						scope = GER
+						days = 35
+					}
+				}
+				785 = {
+					add_dynamic_modifier = {
+						modifier = GER_new_plan
+						scope = GER
+						days = 35
+					}
+				}
+			}
+			else = {
+				clr_global_flag = mechelen_incident_happened
+			}
+		}
+	}
+}
+
+# country_event = {
+# 	id = france.446
+# 	title = france.445.t
+# 	desc = france.445.d
+# 	picture = GFX_report_event_german_troops_paris
+
+# 	fire_only_once = yes
+
+# 	is_triggered_only = yes
+
+# 	immediate = {
+# 		hidden_effect = {
+# 			GER = {
+# 				country_event = france.446
+# 			}
+# 		}
+# 	}
+	
+# 	option = {
+# 		name = france.445.a
+# 		effect_tooltip = {
+# 			if = {
+# 				limit = {
+# 					GER = { has_country_flag = manstein_plan_picked }
+# 					FRA = { has_country_flag = dyle_plan_picked }
+# 				}
+# 				8 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_new_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				980 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_new_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				18 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_new_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				785 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_new_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					GER = { has_country_flag = halder_plan_picked }
+# 					FRA = { has_country_flag = dyle_plan_picked }
+# 				}
+# 				977 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_dyle_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 				34 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_dyle_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 				35 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_dyle_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					GER = { has_country_flag = manstein_plan_picked }
+# 					FRA = { has_country_flag = escaut_plan_picked }
+# 				}
+# 				18 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_escaut_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 				29 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_escaut_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 				6 = {
+# 					add_dynamic_modifier = {
+# 						modifier = FRA_escaut_plan
+# 						scope = FRA
+# 						days = 35
+# 					}
+# 				}
+# 			}
+# 			if = {
+# 				limit = {
+# 					GER = { has_country_flag = halder_plan_picked }
+# 					FRA = { has_country_flag = escaut_plan_picked }
+# 				}
+# 				977 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_old_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				34 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_old_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				6 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_old_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 				29 = {
+# 					add_dynamic_modifier = {
+# 						modifier = GER_old_plan
+# 						scope = GER
+# 						days = 35
+# 					}
+# 				}
+# 			}
+# 			else = {
+# 				if = {
+# 					limit = { 
+# 						GER = {
+# 							has_country_flag = halder_plan_picked
+# 						}
+# 					}
+# 					977 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_old_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					34 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_old_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					6 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_old_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					29 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_old_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 				}
+# 				if = {
+# 					limit = {
+# 						GER = {
+# 							has_country_flag = manstein_plan_picked 
+# 						}
+# 					}
+# 					8 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_new_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					980 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_new_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					18 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_new_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 					785 = {
+# 						add_dynamic_modifier = {
+# 							modifier = GER_new_plan
+# 							scope = GER
+# 							days = 35
+# 						}
+# 					}
+# 				}
+# 			}
+# 		}
+# 	}
+# }
+
+#ricard
+country_event = {
+	id = france.346
+	title = france.346.t
+	desc = france.346.d
+	picture = GFX_report_event_FRA_ricard
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		has_government = democratic
+		date > 1938.04.04
+		date < 1938.10.25
+	 	has_war = no
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.346.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = 1
+		21 = {
+			add_building_construction = {
+			type = industrial_complex
+			level = 1
+			}
+			add_extra_state_shared_building_slots = 1
+		} 
+	}
+	option = {
+		name = france.346.b
+		add_political_power = -1
+		21 = {
+			add_building_construction = {
+			type = industrial_complex
+			level = 1
+			}
+			add_extra_state_shared_building_slots = 1
+		} 
+	}
+}
+#catapult for england
+country_event = {
+	id = france.380
+	title = france.380.t
+	desc = france.380.d
+	picture = GFX_report_event_soldiers_in_france
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = ENG
+		has_country_leader = { ruling_only = yes character = ENG_winston_churchill }
+		has_government = democratic
+		has_war_with = GER
+		if = {
+			limit = { country_exists = VIC }
+			VIC = {
+				NOT = { has_war_with = GER }
+			}
+		}
+    }
+
+	mean_time_to_happen = {
+		days = 25
+	}
+	
+	option = {
+		name = france.380.a
+		VIC = { country_event = france.381 }
+	}
+}
+
+country_event = {
+	id = france.381
+	title = france.381.t
+	desc = france.381.d
+	picture = GFX_report_event_generic_conference
+
+	is_triggered_only = yes
+	
+	#accept
+	option = {
+		ai_chance = {
+			factor = 10
+			modifier = {
+				factor = 0
+				has_opinion = { target = ENG value < -99 }
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = ENG value > -50 }
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = ENG value > -25 }
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = ENG value > 0 }
+			}
+		}
+		name = france.381.a
+		ENG = { country_event = { id = france.382 } }
+		hidden_effect = {
+			news_event = { id = news.332 days = 1 }
+		}
+		transfer_navy = { target = ENG }
+	}
+	#decline
+	option = {
+		ai_chance = {
+			factor = 90
+		}
+		name = france.381.b
+		ENG = { country_event = { id = france.383 } }
+	}
+}
+
+#Mers-El-Kebir Raid: Notification event for French accepted
+country_event = {
+	id = france.382
+	title = france.382.t
+	desc = france.382.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+	
+	#excellent
+	option = {
+		name = france.382.a
+	}
+}
+
+#Mers-El-Kebir Raid: British informed of rejection; choice of going through with bombardment or not
+country_event = {
+	id = france.383
+	title = france.383.t
+	desc = france.383.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+	
+	#bombard!
+	option = {
+		ai_chance = {
+			factor = 85
+		}
+		name = france.383.a
+		add_popularity = { ideology = democratic popularity = -0.05 }
+		add_war_support = 0.05
+		random_other_country = {
+			limit = {
+				original_tag = FRA
+				has_government = neutrality
+			}
+			add_war_support = 0.05
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = FRA_mers_el_kebir
+			}
+		}
+		if = {
+			limit = {
+				GER = { has_government = fascism }
+			}
+			GER = { add_popularity = { ideology = fascism popularity = 0.05 } }
+		}
+		if = {
+			limit = {
+				GER = { has_government = neutrality }
+			}
+			GER = { add_popularity = { ideology = neutrality popularity = 0.05 } }
+		}
+		USA = { set_country_flag = mers_el_kebir_raid }
+		hidden_effect = {
+			news_event = { id = news.333 days = 1 }
+		}
+		random_list = {
+			60 = {
+				random_other_country = {
+					limit = {
+						original_tag = FRA
+						has_government = neutrality
+					}
+					destroy_ships = {
+						type = ship_hull_light
+						count = 1
+					}
+					destroy_ships = {
+						type = ship_hull_heavy
+						count = 1
+					}
+				}
+			}
+			30 = {
+				random_other_country = {
+					limit = {
+						original_tag = FRA
+						has_government = neutrality
+					}
+					destroy_ships = {
+						type = ship_hull_light
+						count = 2
+					}
+					destroy_ships = {
+						type = ship_hull_heavy
+						count = 2
+					}
+				}
+			}
+			10 = {
+				random_other_country = {
+					limit = {
+						original_tag = FRA
+						has_government = neutrality
+					}
+					destroy_ships = {
+						type = ship_hull_light
+						count = 4
+					}
+					destroy_ships = {
+						type = ship_hull_heavy
+						count = 3
+					}
+				}
+			}
+		}
+	}
+	#let it go
+	option = {
+		ai_chance = {
+			factor = 15
+			modifier = {
+				factor = 0
+				FROM = { has_opinion = { target = ENG value < -99 } }
+			}
+			modifier = {
+				factor = 1.5
+				FROM = { has_opinion = { target = ENG value > -50 } }
+			}
+			modifier = {
+				factor = 1.5
+				FROM = { has_opinion = { target = ENG value > -25 } }
+			}
+			modifier = {
+				factor = 2
+				FROM = { has_opinion = { target = ENG value > 0 } }
+			}
+		}
+		name = france.383.b
+		add_war_support = -0.05
+	}
+}
+
+#to debuff vichy 
+country_event = {
+	id = france.447
+	title = france.447.t
+	desc = france.447.d
+	picture = GFX_report_event_FRA_b1
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.447.a
+		add_equipment_to_stockpile = {
+					type = medium_tank_chassis
+					amount = -2000
+				}
+		add_equipment_to_stockpile = {
+				type = artillery_equipment
+					amount = -7000
+				}
+		add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -30000
+			}
+		add_equipment_to_stockpile = {
+				type = support_equipment
+				amount = -5000
+			}
+		add_stability = -0.20
+		add_war_support = -0.25
+	}
+}
+
+country_event = {
+	id = france.337
+	title = france.337.t
+	desc = france.337.d
+	picture = GFX_report_event_bunker_01
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1938.06.06
+		date < 1939.06.06
+		has_war = no
+	 	has_idea = FRA_protected_by_the_maginot_line
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.337.a
+		add_war_support = 0.01
+	}
+}
+
+country_event = { #darlan take power
+    id = france.667
+    title = france.667.t
+    desc = france.667.d
+    fire_only_once = yes
+    picture = GFX_report_event_FRA_army_lineup_africa
+
+    is_triggered_only = yes
+
+    option = {
+        name = france.667.a
+        add_political_power = -250
+	ENG = { add_to_faction = VIC }
+	hidden_effect = {
+			news_event = { id = newsfml.125 days = 2 }
+		}
+	declare_war_on = {
+			target = GER
+			type = annex_everything
+		}
+	if = {
+ 			limit = { 
+ 				ENG = { has_war_with = GER }
+ 			}
+ 			add_to_war = { 
+ 				targeted_alliance = ENG
+ 				enemy = GER 
+ 				hostility_reason = asked_to_join
+ 			}
+		}
+	hidden_effect = {
+	remove_ideas = FRA_occupation_costs_4
+	remove_ideas = FRA_anti_bolshevist_volunteers
+	remove_ideas = FRA_mandatory_work_service
+	remove_ideas = FRA_occupation_costs_3
+	remove_ideas = FRA_occupation_costs_2
+	remove_ideas = FRA_occupation_costs_1
+	remove_ideas = VIC_bad1
+	remove_ideas = VIC_bad2
+	retire_character = FRA_marcel_cachin
+	retire_character = FRA_andre_marty
+	retire_character = FRA_charles_huntziger
+	retire_character = FRA_touchon
+	retire_character = FRA_andre_corap
+	retire_character = FRA_emile_laure
+	retire_character = FRA_rene_prioux
+	retire_character = FRA_charles_huntziger
+	retire_character = FRA_maxime_weygand
+	retire_character = FRA_edourad_requin
+	retire_character = FRA_victor_bourret
+	retire_character = FRA_joseph_doumenc
+	retire_character = FRA_jean_flavigny
+	retire_character = FRA_bougrain
+	retire_character = FRA_colson
+	retire_character = FRA_antoinemariebenoit_besson
+	retire_character = FRA_rene_olry
+	retire_character = FRA_pierre_laval
+	retire_character = FRA_philippe_henriot
+	retire_character = FRA_jacques_doriot
+	retire_character = FRA_marcel_bucard
+	retire_character = FRA_eugene_deloncle
+	retire_character = FRA_charles_maurras
+	retire_character = FRA_pierre_etienne_flandin
+	retire_character = FRA_auphan
+	retire_character = FRA_marcel_gensoul
+	retire_character = FRA_georges_blanchard
+	retire_character = FRA_henri_dentz
+	retire_character = FRA_jeanpierre_esteva
+	retire_character = FRA_marquis
+	retire_character = FRA_jean_de_laborde
+	retire_character = FRA_marcel_deat
+	retire_character = FRA_philippe_fequant
+	retire_character = FRA_jean_romatet
+	retire_character = FRA_jean_decoux
+			}
+	create_corps_commander = {
+				name = "Louis Koeltz"
+				GFX = GFX_portrait_koeltz
+				skill = 2
+				traits = {  }
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+			}
+			create_corps_commander = {
+				name = "Henry Martin"
+				GFX = GFX_portrait_martin
+				skill = 2
+				traits = {  }
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 2
+			}
+			create_corps_commander = {
+				name = "Joseph de Goislard de Monsabert"
+				GFX = GFX_portrait_montsabert
+				skill = 3
+				traits = { naval_invader }
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+	hidden_effect = {
+		VIC = { 
+ 			country_event = {
+     			id = france.669
+ 				days = 175
+ 				}
+ 			}
+		VIC = { 
+ 			country_event = {
+     			id = france.668
+ 				days = 40
+ 				}
+ 			}
+	}
+	add_country_leader_role = {
+				character = FRA_francois_darlan
+				country_leader = {
+					ideology = despotism
+					expire = "1965.1.1.1"
+					id = -1
+				}
+				promote_leader = yes 
+			}
+   		 }
+}
+
+country_event = { #giraud take power
+    id = france.668
+    title = france.668.t
+    desc = france.668.d
+    fire_only_once = yes
+    picture = GFX_report_event_generic_funeral
+
+    is_triggered_only = yes
+
+    option = {
+        name = france.668.a
+        add_political_power = -150
+	remove_ideas = VIC_no_factions
+
+		add_country_leader_role = {
+			character = FRA_henri_giraud
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = despotism
+				traits = {
+				}
+			}
+			promote_leader = yes
+			}
+		}
+}
+
+country_event = {
+	id = france.669
+	title = france.669.t
+	desc = france.669.d
+	picture = GFX_report_event_FRA_army_lineup
+
+	fire_only_once = yes
+
+	 is_triggered_only = yes
+	
+	option = {
+		name = france.669.a
+		add_war_support = -0.10
+	}
+	option = {
+		name = france.669.b
+		FRA = {
+			change_tag_from = VIC
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		FRA = { 
+ 			country_event = {
+     			id = fra.5
+ 				days = 2
+ 				}
+ 			}
+	}
+}
+
+country_event = {
+	id = france.666
+	title = france.666.t
+	desc = france.666.d
+	picture = GFX_report_event_bul_ff_troops_panzer
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.666.a
+		hidden_effect = {
+		news_event = { id = newsfml.121 days = 1 random_days = 1 }
+		news_event = { id = newsfml.114 days = 15 random_days = 2 }
+		}
+		GER = { 
+ 			transfer_state = 33
+			transfer_state = 25
+			transfer_state = 31
+			transfer_state = 22
+			transfer_state = 26
+			transfer_state = 20
+			transfer_state = 32
+			transfer_state = 1
+			transfer_state = 851
+			transfer_state = 21
+			transfer_state = 735
+ 		}
+		GER = { 
+ 			country_event = {
+     				id = fra.11
+ 				days = 1
+ 				}
+ 			}
+		VIC = {
+		set_capital = { state = 459 }
+		add_state_core = 459
+		VIC = { 
+ 			country_event = {
+     			id = france.667
+ 				days = 2
+ 				}
+ 			}
+		}
+	}
+}
+
+#5e colonne
+country_event = {
+	id = france.888
+	title = france.888.t
+	desc = france.888.d
+	picture = GFX_report_event_FRA_army_lineup
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.888.a
+		add_timed_idea = {
+				idea = FRA_5_colonne
+				days = 365
+		}
+	}
+}
+
+#citroen
+country_event = {
+	id = france.360
+	title = france.360.t
+	desc = france.360.d
+	picture = GFX_report_event_FRA_citroen
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1936.09.06
+		date < 1937.09.06
+		has_war = no
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.360.a
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			mio:FRA_citroene_organization = {
+				add_mio_funds = 1000
+			}
+		}
+		else = {
+			add_tech_bonus = {
+				name = FRA_mechanized_focus
+				bonus = 0.25
+				uses = 1
+				category = cat_mechanized_equipment
+			}
+		}
+	}
+}
+
+#citroen 2
+country_event = {
+	id = france.361
+	title = france.361.t
+	desc = france.361.d
+	picture = GFX_report_event_FRA_2cv
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1945.01.01
+		has_completed_focus = FRA_liberation
+		surrender_progress < 0.02
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.361.a
+		add_stability = 0.01
+	}
+	option = {
+		name = france.361.b
+		add_political_power = 10
+	}
+}
+#lev sedov
+country_event = {
+	id = france.320
+	title = france.320.t
+	desc = france.320.d
+	picture = GFX_report_event_generic_funeral
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1938.02.02
+		SOV = {
+			has_war = no	
+   			has_country_leader = {
+				character = SOV_iosif_stalin
+				ruling_only = yes
+ 			}
+		}
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.320.a
+	}
+}
+
+#weygand return!
+country_event = {
+	id = france.321
+	title = france.321.t
+	desc = france.321.d
+	picture = GFX_report_event_FRA_weygand
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		is_historical_focus_on = yes
+		date > 1942.02.02
+		has_completed_focus = FRA_liberation
+		USA = { is_ally_with = FRA }
+		NOT = { country_exists = VIC }
+		GER = {
+			has_war = yes	
+		}
+    }
+
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = france.321.a
+		add_stability = 0.03
+		add_political_power = -75
+	}
+	option = {
+		name = france.321.b
+		add_stability = -0.03
+		add_political_power = 125
+		add_war_support = -0.03
+		hidden_effect = {
+			FRA = {
+				country_event = {
+					id = france.322
+					days = 365
+				}
+			}
+		}
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}
+
+#weygand is free
+country_event = {
+	id = france.322
+	title = france.322.t
+	desc = france.322.d
+	picture = GFX_report_event_generic_read_write
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.322.a
+		add_stability = 0.03
+		add_war_support = 0.03
+	}
+}
+
+#end of the stavisky affaire
+country_event = {
+	id = france.332
+	title = france.332.t
+	desc = france.332.d
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.332.a
+		add_political_power = 50
+	}
+}
+
+# clichy shootout
+country_event = {
+	id = france.340
+	title = france.340.t
+	desc = {
+		text = france.340.d2
+		trigger = {
+			has_completed_focus = FRA_ban_the_leagues
+		}
+
+	}
+	desc = {
+		text = france.340.d1
+		trigger = {
+			NOT = {
+				has_completed_focus = FRA_ban_the_leagues
+			}
+		}
+
+	}
+	picture = GFX_report_event_FRA_clichy
+
+	fire_only_once = yes
+
+	trigger = {
+		has_country_leader = {
+			character = FRA_leon_blum
+			ruling_only = yes
+		}
+		original_tag = FRA
+		date > 1936.12.30
+		date < 1937.03.30
+	 	has_war = no
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.340.a
+		if = {
+			limit = {
+				NOT = {
+					has_completed_focus = FRA_ban_the_leagues
+				}
+			}
+			add_stability = -0.05
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.1
+			}
+		}
+		else = {
+			add_timed_idea = {
+				idea = FRA_french_social_party_popularity
+				days = 730
+			}
+			add_political_power = -10
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = clichy_tt
+		}
+	}
+}
+
+# #Greves paris
+# country_event = {
+# 	id = france.342
+# 	title = france.342.t
+# 	desc = france.342.d
+# 	picture = GFX_report_event_worker_protests
+
+# 	fire_only_once = yes
+
+# 	trigger = {
+# 		original_tag = FRA
+# 		date > 1937.12.20
+# 		date < 1938.3.01
+# 		has_idea = FPM_disjointed_government1
+# 		has_government = democratic
+# 		has_completed_focus = FRA_form_the_popular_front
+# 		has_country_leader = {
+# 			character = FRA_camille_chautemps
+# 			ruling_only = yes
+# 		}
+# 		NOT = {
+# 			has_country_flag = chautemps_attemps_to_restore_pop_front
+# 		}
+# 		has_war = no
+#     }
+
+# 	mean_time_to_happen = {
+# 		days = 1
+# 	}
+	
+# 	option = {
+# 		name = france.342.a
+# 		add_stability = -0.02
+# 		add_political_power = -10
+# 	}
+# }
+
+#Chautemps attemps to govern without socialists
+country_event = {
+	id = france.347
+	title = france.347.t
+	desc = france.347.d
+	picture = GFX_report_event_worker_protests
+
+	trigger = {
+		original_tag = FRA
+		date > 1937.12.01
+		date < 1938.3.01
+		has_dynamic_modifier = { modifier = FRA_disjointed_government }
+		has_government = democratic
+		has_completed_focus = FRA_form_the_popular_front
+		has_country_leader = {
+			character = FRA_camille_chautemps
+			ruling_only = yes
+		}
+		NOT = {
+			has_country_flag = chautemps_attemps_to_restore_pop_front
+		}
+		has_war = no
+    }
+
+	fire_only_once = yes	
+
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	
+	option = {
+		name = france.347.a
+		add_stability = -0.05
+	}
+}
+
+country_event = {
+	id = france.348
+	title = france.348.t
+	desc = france.348.d
+	picture = GFX_report_event_generic_rally
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.348.a
+		add_political_power = 20
+		add_timed_idea = {
+			idea = FRA_sports_promoted
+			days = 365
+		}
+	}
+}
+
+#expo 1937
+country_event = {
+	id = france.341
+	title = france.341.t
+	desc = france.341.d
+	picture = GFX_report_event_FRA_exposition
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1937.05.05
+		date < 1938.10.25
+	 	has_war = no
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.341.a
+		add_stability = 0.01
+		hidden_effect = {
+			news_event = { id = newsfml.112 days = 1 }
+		}
+	}
+}
+#tour de france
+country_event = {
+	id = france.338
+	title = france.338.t
+	desc = france.338.d
+	picture = GFX_report_event_FRA_bike
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		date > 1938.07.01
+		date < 1939.01.01
+	 	has_war = no
+    }
+
+	mean_time_to_happen = {
+		days = 5
+	}
+	
+	option = {
+		name = france.338.a
+		add_political_power = 5
+	}
+}
+
+country_event = { #Exodus
+	id = france.330
+	title = france.330.t
+	desc = france.330.d
+	picture = GFX_news_FRA_exode
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		has_war_with = GER
+		BEL = { is_ally_with = FRA }
+		BEL = {
+   			 has_war_with = GER
+		}
+		BEL = {
+			surrender_progress > 0
+		}
+  	 }
+
+	 mean_time_to_happen = {
+		days = 1
+	 }
+
+	option = {
+		name = france.330.a
+		FRA = {
+				add_timed_idea = { idea = FRA_refugees days = 60 }
+			}
+		HOL = {
+				add_timed_idea = { idea = FRA_refugees days = 30 }
+			}
+		BEL = {
+				add_timed_idea = { idea = FRA_refugees days = 60 }
+		}
+	}
+}
+
+#retirada
+country_event = {
+	id = france.336
+	title = france.336.t
+	desc = france.336.d
+	picture = GFX_report_event_spr_the_maquis
+
+	trigger = {
+		SPR = {
+			OR = {
+				has_global_flag = SPR_franco_won
+				has_global_flag = SPR_carlists_won
+				has_global_flag = SPR_falange_won
+			}
+		}
+		has_government = democratic
+		original_tag = FRA
+	}
+
+	fire_only_once = yes
+
+	option = {
+		name = france.336.a
+		add_political_power = 10
+		add_manpower = 5400
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		add_equipment_to_stockpile = {
+        		type = infantry_equipment_1
+			amount = 1500
+			producer = SPR
+		}
+	}
+	option = {
+		name = france.336.b
+		add_stability = -0.1
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		add_war_support = 0.05
+		add_manpower = 100000
+		add_political_power = -10
+	}
+}
+
+#choose plan
+country_event = {
+	id = france.339
+	title = france.339.t
+	desc = france.339.d
+	picture = GFX_report_event_FRA_army_lineup
+	is_triggered_only = yes
+
+	fire_only_once = yes
+
+	option = {
+		name = france.339.a
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 100
+				is_historical_focus_on = yes
+			}
+		}
+		add_political_power = 50
+		army_experience = 5
+		set_country_flag = dyle_plan_picked
+		if = {
+			limit = {
+				has_dynamic_modifier = {
+					modifier = FRA_military_dynamic_modifier
+				}
+			}
+			FML_dyle_plan = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_completed_focus = FRA_franco_belgian_accords
+					has_completed_focus = FRA_go_with_belgium
+				}
+				NOT = {
+					has_war_with = HOL
+					HOL = {
+						is_in_faction = no
+					}
+				}
+			}
+			HOL = {
+				if = {
+					limit = { ROOT = { has_government = democratic } }
+					country_event = {
+						id = fpmdiploevents.13
+					}
+				}
+				else_if = {
+					limit = { ROOT = { is_faction_leader = yes } }
+					country_event = generic.5
+				}
+				else_if = {
+					limit = { 
+						ROOT = { 
+							is_in_faction = yes 
+						} 
+					}
+					random_other_country = {
+						limit = {
+							is_in_faction_with = ROOT
+							is_faction_leader = yes
+						}
+						ROOT = { set_variable = { faction_leader = PREV } }
+					}
+					country_event = lar_fra_reconnect_to_the_balkans.1
+				}
+			}
+		}
+	}
+	option = {
+		name = france.339.b
+		ai_chance = {
+			factor = 50
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		army_experience = 5
+		set_country_flag = escaut_plan_picked
+		if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_military_dynamic_modifier
+					}
+				}
+				FML_escaut_plan = yes
+			}
+	}
+}
+
+#blitz/breakthrough
+country_event = {
+	id = france.333
+	title = france.333.t
+	desc = france.333.d
+	picture = GFX_report_event_FRA_r35
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		has_civil_war = no
+		has_dynamic_modifier = { modifier = FRA_disjointed_government }
+		surrender_progress > 0.01
+    }
+
+	mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = france.333.a
+		remove_ideas = FRA_protected_by_the_maginot_line
+		every_army_leader = {
+				limit = {
+					is_assigned = yes
+					FRA_is_leading_army_in_case_yellow_zone = yes
+				}
+				add_trait = { trait = shocked_officer }
+			}
+		#de Portes
+		if = {
+			limit = {
+				has_country_leader = {
+					character = FRA_paul_reynaud
+				}
+			}
+			add_country_leader_trait = indecisive
+		}
+		add_ideas = FRA_blitzkrieg
+		hidden_effect = {
+			country_event = {
+				id = france.444
+				days = 10
+				random_days = 10
+				random_hours = 24
+			}
+		}
+	}
+}
+
+#tensions armee afrique free france
+country_event = {
+	id = france.390
+	title = france.390.t
+	desc = france.390.d
+	picture = GFX_report_event_FRA_army_lineup_africa
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = france.390.a
+		FRA_alphonse_juin = {
+			add_unit_leader_trait = tensions_officer
+		}
+		FRA_henri_giraud = {
+			add_unit_leader_trait = tensions_officer
+		}
+		FRA_jean_de_lattre_de_tassigny = {
+			add_unit_leader_trait = tensions_officer
+		}
+		add_ideas = FRA_tensions_army_africa
+	}
+}
+
+country_event = {
+	id = france.444
+	title = france.444.t
+	desc = france.444.d
+	picture = GFX_report_event_FRA_b1
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.444.a
+		remove_ideas = FRA_blitzkrieg
+		every_army_leader = {
+			limit = {
+				has_trait = shocked_officer
+			}
+			remove_trait = { trait = shocked_officer }
+		}
+		if = {
+			limit = {
+				has_country_leader = {
+					character = FRA_paul_reynaud
+				}
+			}
+			remove_country_leader_trait = indecisive
+		}
+	}
+}
+
+#billotte die
+country_event = {
+	id = france.331
+	title = france.331.t
+	desc = france.331.d
+	picture = GFX_report_event_soldiers_in_france
+
+	fire_only_once = yes
+	
+	trigger = {
+		surrender_progress > 0.05
+		original_tag = FRA
+		has_war_with = GER
+		BEL = { is_ally_with = FRA }
+		BEL = {
+   			 has_war_with = GER
+		}
+  	}
+
+    mean_time_to_happen = {
+		days = 2
+	}
+	
+	option = {
+		name = france.331.a
+		custom_effect_tooltip = FLM_billotte_die
+		army_experience = -15
+		hidden_effect = {
+			retire_character = FRA_gastonhenri_billotte
+		}
+	}
+}
+
+#vichy or free france ?
+country_event = {
+	id = france.555
+	title = france.555.t
+	desc = france.555.d
+	picture = GFX_report_event_french_tanks
+	fire_only_once = yes
+	is_triggered_only = yes
+
+	option = {
+		name = france.555.a
+		set_legitimacy = 5
+		hidden_effect = {
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_romatet
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_rene_olry
+			} 
+			set_nationality = {
+				target_country = VIC
+				character = FRA_gensoul
+			} 
+			set_nationality = {
+				target_country = VIC
+				character = FRA_pierre_taittinger
+			} 
+			set_nationality = {
+				target_country = VIC
+				character = FRA_bougrain
+			} 
+			set_nationality = {
+				target_country = VIC
+				character = FRA_charles_nogues
+			} 
+			set_nationality = {
+				target_country = VIC
+				character = FRA_charles_conde 
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_aubert_frere
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_garchery	
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_marquis	
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_paul_paiolle
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_rene_prioux
+			}
+			set_nationality = {
+				target_country = VIC
+					character = FRA_joseph_doumenc
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_maxime_weygand
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_de_lattre_de_tassigny
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_antoinemariebenoit_besson
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_hering
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_charles_huntziger
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_andre_corap
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_robert_altmayer
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_pretelat
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_victor_bourret
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_touchon
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_flavigny
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_bethouart
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_alfred_heurtaux
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_pierre_laval
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_emile_laure
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_audet
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_colson
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_georges_blanchard
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_henry_freydenberg
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_henri_blehaut
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_charles_platon
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_georges_robert
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jeanpierre_esteva
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_de_laborde
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_philippe_fequant
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_edourad_requin
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jeanmarie_charles_abrial
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jeanpierre_esteva
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_marie_abrial
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_francois_darlan
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_decoux
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_auphan
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_marie_bergeret
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_marcel_gensoul
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jean_francois_jannekeyn
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_pierre_etienne_flandin
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_philippe_henriot
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_pierre_pucheu
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_eugene_deloncle
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_marcel_bucard
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_jacques_doriot
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_marcel_deat
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_charles_maurras
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_alphonse_georges
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_robert_odic
+			}
+
+			##########################################
+
+			set_nationality = {
+				target_country = FRA
+				character = FRA_koening
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_charles_de_gaulle
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_philippe_leclerc
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_argenlieu
+			}	
+			set_nationality = {
+				target_country = FRA
+				character = FRA_legentilhomme
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_henry_tanguy
+			}	
+			set_nationality = {
+				target_country = FRA
+				character = FRA_alphonse_juin
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_martial_valin
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_louis_kahn
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_emile_muselier
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_frederic_irene_joliot_curie
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_alfred_heurtaux
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_charles_tillon
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_vigerie
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_vincent_auriol
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_rene_massigli
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_zivony_peshkov
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_roger_salengro #dude is dead lol
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_felix_gouin
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_paul_baudouin
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_napoleon_vi
+			}
+			set_nationality = {
+				target_country = FRA
+				character = FRA_larminat
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_henri_dentz
+			}
+			set_nationality = {
+				target_country = VIC
+				character = FRA_henri_giraud  #might change that since he is in jail
+			}
+
+			##########################################
+			retire_character = FRA_francois_de_la_rocque
+			retire_character = FRA_georges_monnet
+			retire_character = FRA_gastonhenri_billotte
+			retire_character = FRA_jacques_duclos
+			retire_character = FRA_guy_la_chambre
+			retire_character = FRA_georges_valois
+			retire_character = FRA_marx_dormoy
+			retire_character = FRA_edouard_herriot
+			retire_character = FRA_charles_conde 
+			retire_character = FRA_paguezy
+			retire_character = FRA_hartung
+			retire_character = FRA_eugune_mittelhausser
+			retire_character = FRA_bilotte
+			retire_character = FRA_bigot
+			retire_character = FRA_joseph_vuillemin 
+			retire_character = FRA_maurice_gamelin
+			retire_character = FRA_alfred_montagne
+			retire_character = FRA_paul_beynet
+			retire_character = FRA_charles_michon
+			retire_character = FRA_victor_denain
+			retire_character = FRA_rene_emile_godfroy
+			retire_character = FRA_camille_chautemps
+			retire_character = FRA_georges_bonnet
+			retire_character = FRA_jean_zay
+			retire_character = FRA_maurice_gauche
+			retire_character = FRA_jean_duke_of_guise
+			retire_character = FRA_henry_count_of_paris
+			retire_character = FRA_alphonse_i
+			retire_character = FRA_jacques_ii
+			retire_character = FRA_petiet
+			retire_character = FRA_georges_mandel
+			retire_character = FRA_paul_reynaud
+			retire_character = FRA_edouard_daladier
+			retire_character = FRA_leon_blum
+			retire_character = FRA_paul_baudouin
+			retire_character = FRA_leon_daudet
+			retire_character = FRA_maurice_thorez
+			retire_character = FRA_rene_nicod
+			retire_character = FRA_roger_salengro
+			retire_character = FRA_georges_durand_viel
+		}
+	}
+}
+
+#phoney war
+country_event = {
+	id = france.335
+	title = france.335.t
+	desc = france.335.d
+	picture = GFX_report_event_generic_defensive_preparations
+
+	fire_only_once = yes
+
+	trigger = {
+		original_tag = FRA
+		has_war_with = GER
+		date > 1939.07.17
+		NOT = {
+			any_allied_country = {
+				any_controlled_state = {
+					is_owned_by = GER
+					is_core_of = GER
+				}
+			}
+		}
+		is_ally_with = ENG
+		POL = { is_ally_with = ENG }
+		POL = { has_capitulated = yes }	
+		if = {
+			limit = {
+				is_ai = yes
+			}
+			casualties_inflicted_by = {
+    			opponent = GER
+    			thousands < 50
+			}
+		}
+		else = {
+			casualties_inflicted_by = {
+    			opponent = GER
+    			thousands < 11
+			}
+		}
+		BEL = {
+ 			NOT = {
+   				has_war_with = GER
+ 			}
+		}
+		HOL = {
+ 			NOT = {
+   				has_war_with = GER
+ 			}
+		}
+		surrender_progress < 0.01
+		is_historical_focus_on = yes
+    }
+	
+	option = {
+		name = france.335.a
+		hidden_effect = {
+			play_song = daladier_allocution
+			FRA = {
+				country_event = {
+					id = france.888
+					days = 20
+				}
+			}
+		}
+		add_timed_idea = { idea = FRA_phoney_war2  days = 200 }
+		add_war_support = -0.05
+		GER = { country_event = germany.337 }
+		ENG = { country_event = germany.338 }
+		IF = {
+			limit = {
+				has_war_with = ITA
+			}
+			ITA = {
+				add_timed_idea = { idea = GER_phoney_war days = 200 }
+			}
+		}
+		hidden_effect = {
+			news_event = { id = newsfml.113 days = 1 }
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = UNPREDICTABLEGERMANY
+							option = WINTER40
+						}
+						has_global_flag = ATTACKWINTER40
+					}
+					GER = {
+						is_ai = yes
+					}
+				}
+				GER = {
+					reduce_focus_completion_cost = {
+						focus = { GER_around_maginot }
+						cost = 14
+					}
+				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = UNPREDICTABLEGERMANY
+							option = RANDOMATTACK
+						}
+						has_game_rule = {
+							rule = UNPREDICTABLEGERMANY
+							option = FALL39
+						}
+						has_global_flag = ATTACKFALL39
+					}
+					GER = {
+						is_ai = yes
+					}
+				}
+				GER = {
+					complete_national_focus = GER_around_maginot
+				}
+			}
+		}
+	}
+}
+
+#weygand
+country_event = {
+	id = france.334
+	title = france.334.t
+	desc = france.334.d
+	picture = GFX_report_event_FRA_weygand
+
+	fire_only_once = yes
+
+	is_triggered_only = yes
+
+	option = {
+		name = france.334.a
+		retire_character = FRA_maurice_gamelin
+		add_timed_idea = { idea = FRA_weygand_is_here days = 30 }
+	}
+}
+
+# anti air
+country_event = {
+	id = france.96
+	title = france.96.t
+	desc = france.96.d
+	picture = GFX_report_event_france_tank_production
+
+	is_triggered_only = yes
+	
+	option = {
+		name = france.96.a
+		16 = {
+			add_building_construction = {
+				type = anti_air_building
+				level = 2
+				instant_build = yes
+			}
+		}
+		18 = {
+			add_building_construction = {
+				type = anti_air_building
+				level = 2
+				instant_build = yes
+			}
+		}
+		785 = {
+			add_building_construction = {
+				type = anti_air_building
+				level = 2
+				instant_build = yes
+			}
+		}
+		29 = {
+			add_building_construction = {
+				type = anti_air_building
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+
+	option = {
+		name = france.96.b
+		add_equipment_to_stockpile = {
+			type = anti_air_equipment_1
+				amount = 1000
+			}
+	}
+}
+

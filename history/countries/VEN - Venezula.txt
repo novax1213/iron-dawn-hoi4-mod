@@ -1,0 +1,299 @@
+capital = 307
+add_ideas = iron_dawn_lobby_usa_monroe_doctrine_idea
+add_ideas = {
+	VEN_abrupt_government_transition_3
+	VEN_transition_to_democracy
+	VEN_dependent_on_oil_extraction_1
+	VEN_underground_communist_movement
+	VEN_outdated_army
+	limited_exports
+}
+oob = "VEN_1936"
+if = {
+	limit = { has_dlc = "Man the Guns" }
+		set_naval_oob = "VEN_1936_naval_mtg"
+	else = {
+		set_naval_oob = "VEN_1936_naval_legacy"
+	}
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			iw_small_airframe = 1
+			aa_lmg = 1
+		}
+	else = {
+		set_technology = {
+			early_fighter = 1
+			cv_early_fighter = 1
+		}
+	}
+}
+
+set_variable = { VEN_civil_war_communists_counter_val = 15 }
+set_variable = { VEN_civil_war_government_counter_val = 20 }
+
+set_variable = { VEN_time_to_recover_economically = 365 }
+set_variable = { VEN_time_to_recover_militarily = 365 }
+
+set_variable = { VEN_days_until_political_escalation = 80 } ## Fascist Path
+set_variable = { VEN_cost_to_construct_mil_factory = 175 }
+
+set_variable = { VEN_times_sold_resource_rights = 0 }
+
+## Escalantes Dementia
+set_variable = { VEN_progress_to_cure = 0 }
+set_variable = { VEN_medical_equipment = 0 }
+set_variable = { VEN_medical_equipment_limit = 100 }
+
+activate_mission = VEN_looming_oil_strike
+
+VEN_initiate_balance_of_power = yes 
+
+## Consider changing the foreign factions to the ideologies, to make it easier lol
+
+country_event = { ## Oil Discovery in Miocene Tar Sands
+	id = venezuela.1
+	days = 10
+	random_hours = 13
+}
+
+country_event = { ## February Massacre
+	id = venezuela.2
+	days = 44
+	random_hours = 8
+}
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	tech_support = 1
+	tech_trucks = 1
+	tech_recon = 1
+	gw_artillery = 1
+	fuel_silos = 1
+	fuel_refining = 1
+}
+
+create_dynamic_country = {
+    original_tag = VEN
+    set_country_flag = VEN_communist_venezuela
+	set_politics = {
+		ruling_party = communism
+	}
+	set_cosmetic_tag = CVE_communist
+	set_research_slots = 3
+    reserve_dynamic_country = yes
+}
+
+recruit_character = EUYL_VEN_eleazar_lopez_contreras
+recruit_character = VEN_romelo_bentancourt
+recruit_character = VEN_arnold_margarie
+recruit_character = VEN_juan_bautista_fuenmayor
+recruit_character = VEN_luis_figueroa
+recruit_character = VEN_patricio_franco
+recruit_character = VEN_isaias_medina_angarita
+recruit_character = VEN_humberto_santabria_villa
+recruit_character = VEN_carlos_molina_talavayo
+recruit_character = VEN_roberto_de_luca_varesano
+recruit_character = VEN_carlos_garcia_mendoza
+recruit_character = VEN_miguel_diaz_fraile
+recruit_character = VEN_victor_sanchez_croes
+recruit_character = VEN_antonio_casas_gonzalez
+recruit_character = VEN_carlos_ramos_diaz
+recruit_character = VEN_david_lopez_henriques
+recruit_character = VEN_jose_polares_pavon
+recruit_character = VEN_tomas_contreras_villalobos
+recruit_character = VEN_carlos_delgado_chalbaud
+recruit_character = VEN_manuel_diaz_rodriguez
+recruit_character = VEN_romulo_gallegos_freire
+recruit_character = VEN_isidoro_ruiz_tuerro
+recruit_character = VEN_rodolfo_quintero
+recruit_character = VEN_revolutionary_army
+recruit_character = VEN_junta
+recruit_character = VEN_francisco_antonio_riquez
+recruit_character = VEN_felix_galavis_figueroa
+recruit_character = VEN_armed_civilians
+recruit_character = VEN_santos_dominici
+recruit_character = VEN_marcos_perez_jimenez
+recruit_character = VEN_gustavo_machado
+recruit_character = VEN_rafael_simon_urbina
+recruit_character = VEN_diogenes_escalante
+recruit_character = VEN_german_suarez_flamerich
+recruit_character = VEN_wolfgang_larrazabal
+recruit_character = VEN_asamblea_nacional
+recruit_character = VEN_laureano_vallenilla_lanz
+recruit_character = VEN_laureano_vallenilla_lanz_planchart
+recruit_character = VEN_oscar_emilio_ghersy
+recruit_character = VEN_felix_roman_moreno
+recruit_character = VEN_audelino_moreno
+recruit_character = VEN_oscar_mazzei_carta
+recruit_character = VEN_roberto_de_jesus_vargas_diaz
+
+add_ideas = VEN_felix_galavis_figueroa_idea ### Governor of Distrito Capital
+
+promote_character = EUYL_VEN_eleazar_lopez_contreras ## people reported some bugs of Contreras not being leader
+
+for_each_scope_loop = {
+	array = core_states
+
+	set_state_flag = venezuelan_starting_state
+	if = {
+		limit = {
+			has_resources_amount = {
+				resource = oil
+				amount > 5
+			}
+		}
+		add_dynamic_modifier = { modifier = VEN_inefficient_oil_extraction_1 }
+	}
+
+	remove_core_of = CVE
+
+	if = {
+		limit = {
+			OR = {
+				state = 489
+				state = 307
+			}
+		}
+		set_state_flag = VEN_controlled_by_CVE
+	}
+}
+
+938 = { add_dynamic_modifier = { modifier = EUYL_native_population } }
+943 = { add_dynamic_modifier = { modifier = EUYL_native_population } }
+
+
+set_country_flag = monroe_doctrine
+
+set_convoys = 20
+set_stability = 0.43
+set_research_slots = 3
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 15
+	fascism = 1
+	communism = 16
+	neutrality = 68
+}
+
+if = {
+	limit = { not = { has_dlc = "Man the Guns" } }
+	set_technology = {
+		early_submarine = 1
+		early_destroyer = 1
+		early_light_cruiser = 1
+		transport = 1
+	}
+}
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		early_ship_hull_heavy = 1
+		basic_battery = 1
+		coastal_defense_ships = 1
+		mtg_transport = 1
+		basic_torpedo = 1
+		basic_depth_charges = 1
+		coastal_defense_ships = 1
+	}
+}
+
+### VARIANTS ###
+# 1936 Start #
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	# Light Cruiser #
+	create_equipment_variant = {
+		name = "Libertad Class"				
+		type = ship_hull_cruiser_coastal_defense_ship
+		name_group = VEN_CL_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_medium_battery_1
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_armor_slot = empty
+			fixed_ship_secondaries_slot = empty
+			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			rear_1_custom_slot = ship_torpedo_1
+		}
+	}
+	# Destroyers #
+	create_equipment_variant = {
+		name = "Bolivar Class"				
+		type = ship_hull_light_1
+		name_group = VEN_DD_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_battery_slot = ship_light_battery_1
+			fixed_ship_anti_air_slot = ship_anti_air_1
+			fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+			fixed_ship_radar_slot = empty
+			fixed_ship_engine_slot = light_ship_engine_1
+			fixed_ship_torpedo_slot = ship_torpedo_1
+			mid_1_custom_slot = empty
+			rear_1_custom_slot = empty
+		}
+	}
+	# Submarines #
+	create_equipment_variant = {
+		name = "Bolivar Class"				
+		type = ship_hull_submarine_1
+		name_group = VEN_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_torpedo_slot = ship_torpedo_sub_1
+			fixed_ship_engine_slot = sub_ship_engine_1
+			rear_1_custom_slot = empty
+		}
+	}
+}
+1939.1.1 = {
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		# Destroyers #
+		create_equipment_variant = {
+			name = "Bolivar Class"				
+			type = ship_hull_light_1
+			name_group = VEN_DD_HISTORICAL
+			parent_version = 0
+			modules = {
+				fixed_ship_battery_slot = ship_light_battery_1
+				fixed_ship_anti_air_slot = ship_anti_air_1
+				fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+				fixed_ship_radar_slot = empty
+				fixed_ship_engine_slot = light_ship_engine_1
+				fixed_ship_torpedo_slot = ship_torpedo_1
+				mid_1_custom_slot = empty
+				rear_1_custom_slot = empty
+			}
+		}
+		# Submarines #
+		create_equipment_variant = {
+			name = "Bolivar Class"				
+			type = ship_hull_submarine_1
+			name_group = VEN_SS_HISTORICAL
+			parent_version = 0
+			modules = {
+				fixed_ship_torpedo_slot = ship_torpedo_sub_1
+				fixed_ship_engine_slot = sub_ship_engine_1
+				rear_1_custom_slot = empty
+			}
+		}
+	}
+}

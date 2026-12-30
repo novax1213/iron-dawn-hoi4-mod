@@ -1,0 +1,2325 @@
+# Iron Dawn: hidden focus tree of the Red Shadow. No country starts with it, iron_dawn_ks.6 loads it.
+focus_tree = {
+	id = iron_dawn_red_shadow_tree
+	country = { factor = 0 }
+	default = no
+	continuous_focus_position = { x = 55 y = 1600 }
+	shared_focus = SOV_infrastructure_effort_nsb
+	shared_focus = SOV_heavy_industry
+	initial_show_position = { focus = SOV_ks_red_shadow }
+	focus = {
+		id = SOV_ks_red_shadow
+		icon = GFX_focus_SOV_the_path_of_marxism_leninism
+		x = 27
+		y = 0
+		cost = 3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 50 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_shadow|"
+			add_political_power = 50
+			custom_effect_tooltip = sov_ks_letters_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_keep_the_machines
+		icon = GFX_goal_generic_production
+		x = 13
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_keep_the_machines|"
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = SOV_ks_machines bonus = 1 uses = 1 category = industry }
+			custom_effect_tooltip = sov_ks_fix_keep_the_machines_tt
+			hidden_effect = {
+			if = { limit = { check_variable = { SOV_fyp_production_factory_efficiency_gain_factor < 0 } } set_variable = { SOV_fyp_production_factory_efficiency_gain_factor = 0 } }
+			if = { limit = { check_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor < 0 } } set_variable = { SOV_defense_industry_production_factory_efficiency_gain_factor = 0 } }
+			if = { limit = { check_variable = { SOV_defense_industry_line_change_production_efficiency_factor < 0 } } set_variable = { SOV_defense_industry_line_change_production_efficiency_factor = 0 } }
+			force_update_dynamic_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_red_army_reborn
+		icon = GFX_goal_generic_army_mobilization
+		x = 41
+		y = 0
+		cost = 6
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_army_reborn|"
+			add_ideas = sov_ks_red_army
+			army_experience = 25
+			custom_effect_tooltip = sov_ks_fix_red_army_reborn_tt
+			hidden_effect = {
+			if = { limit = { check_variable = { SOV_the_red_army_army_org_factor < 0 } } set_variable = { SOV_the_red_army_army_org_factor = 0 } }
+			force_update_dynamic_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_sailors_of_the_aurora
+		icon = GFX_goal_generic_navy_cruiser
+		x = 20
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sailors_of_the_aurora|"
+			add_ideas = sov_ks_red_fleet
+			navy_experience = 25
+			custom_effect_tooltip = sov_ks_fix_sailors_of_the_aurora_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_shipyard_staff_purged } remove_ideas = SOV_shipyard_staff_purged }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_two_chairs
+		icon = GFX_focus_SOV_socialism_in_one_country
+		x = 48
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_two_chairs|"
+			add_ideas = sov_ks_two_countries
+			add_political_power = 100
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = SOV_ks_kazan_school
+		icon = GFX_focus_generic_tankette
+		x = 34
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_kazan_school|"
+			add_ideas = sov_ks_steel_1
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SOV_ks_workers
+		icon = GFX_goal_generic_syndicalist_workers
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_red_shadow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_workers|"
+			set_country_flag = sov_ks_workers
+			custom_effect_tooltip = sov_ks_workers_tt
+			iron_dawn_ks_contact = yes
+		}
+	}
+	focus = {
+		id = SOV_ks_sailors
+		icon = GFX_focus_SOV_reinforce_western_naval_bases
+		x = 26
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_red_shadow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sailors|"
+			set_country_flag = sov_ks_sailors
+			custom_effect_tooltip = sov_ks_sailors_tt
+			iron_dawn_ks_contact = yes
+		}
+	}
+	focus = {
+		id = SOV_ks_officers
+		icon = GFX_focus_SOV_approach_tukahchevsky
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_red_shadow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 50 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_officers|"
+			set_country_flag = sov_ks_officers
+			custom_effect_tooltip = sov_ks_officers_tt
+			iron_dawn_ks_contact = yes
+		}
+	}
+	focus = {
+		id = SOV_ks_old_guard
+		icon = GFX_focus_SOV_ally_zinovyevists
+		x = 30
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_red_shadow }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_old_guard|"
+			set_country_flag = sov_ks_old_guard
+			custom_effect_tooltip = sov_ks_old_guard_tt
+			iron_dawn_ks_contact = yes
+		}
+	}
+	focus = {
+		id = SOV_ks_magnitogorsk
+		icon = GFX_focus_generic_steel
+		x = 12
+		y = 1
+		cost = 6
+		prerequisite = { focus = SOV_ks_keep_the_machines }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_magnitogorsk|"
+			if = { limit = { 582 = { is_owned_by = ROOT } } add_resource = { type = steel amount = 16 state = 582 } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_volga_power
+		icon = GFX_focus_generic_hydroelectric_energy
+		x = 14
+		y = 1
+		cost = 6
+		prerequisite = { focus = SOV_ks_keep_the_machines }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_volga_power|"
+			if = { limit = { 251 = { is_owned_by = ROOT } } 251 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 251 = { is_owned_by = ROOT } } 251 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_soldiers_councils
+		icon = GFX_goal_generic_syndicalist_army_soldiers
+		x = 40
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_red_army_reborn }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_soldiers_councils|"
+			add_war_support = 0.05
+			army_experience = 15
+			add_manpower = 50000
+			custom_effect_tooltip = sov_ks_fix_soldiers_councils_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_politicized_military } remove_ideas = SOV_politicized_military }
+			if = { limit = { has_idea = SOV_politicized_military_humanism } remove_ideas = SOV_politicized_military_humanism }
+			if = { limit = { has_idea = SOV_politicized_military_keep } remove_ideas = SOV_politicized_military_keep }
+			if = { limit = { has_idea = SOV_politicized_military_keep_humanism } remove_ideas = SOV_politicized_military_keep_humanism }
+			if = { limit = { has_idea = SOV_politicized_military_swap } remove_ideas = SOV_politicized_military_swap }
+			if = { limit = { has_idea = SOV_politicized_military_swap_humanism } remove_ideas = SOV_politicized_military_swap_humanism }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_deep_operations
+		icon = GFX_goal_generic_army_doctrines
+		x = 42
+		y = 1
+		cost = 6
+		prerequisite = { focus = SOV_ks_red_army_reborn }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_deep_operations|"
+			army_experience = 50
+			if = { limit = { has_idea = sov_ks_red_army } swap_ideas = { remove_idea = sov_ks_red_army add_idea = sov_ks_red_army_2 } }
+			else = { add_ideas = sov_ks_red_army_2 }
+			custom_effect_tooltip = sov_ks_fix_deep_operations_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_training_activities_curtailed } remove_ideas = SOV_training_activities_curtailed }
+			if = { limit = { has_idea = SOV_military_reorganization_ns } remove_ideas = SOV_military_reorganization_ns }
+			if = { limit = { check_variable = { SOV_the_red_army_experience_loss_factor > 0 } } set_variable = { SOV_the_red_army_experience_loss_factor = 0 } }
+			force_update_dynamic_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_red_submarines
+		icon = GFX_goal_generic_navy_submarine
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_sailors_of_the_aurora }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_submarines|"
+			add_tech_bonus = { name = SOV_ks_submarines bonus = 1 uses = 2 category = ss_tech }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_red_falcons
+		icon = GFX_goal_generic_build_airforce
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_sailors_of_the_aurora }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_falcons|"
+			add_ideas = sov_ks_red_falcons
+			air_experience = 25
+			custom_effect_tooltip = sov_ks_fix_red_falcons_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_ground_based_training } remove_ideas = SOV_ground_based_training }
+			if = { limit = { has_idea = SOV_duplicate_research_efforts } remove_ideas = SOV_duplicate_research_efforts }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_accidents_factor > 0 } } set_variable = { SOV_soviet_airforce_air_accidents_factor = 0 } }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor < 0 } } set_variable = { SOV_soviet_airforce_air_ace_generation_chance_factor = 0 } }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_night_penalty > 0 } } set_variable = { SOV_soviet_airforce_air_night_penalty = 0 } }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_weather_penalty > 0 } } set_variable = { SOV_soviet_airforce_air_weather_penalty = 0 } }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor > 0 } } set_variable = { SOV_soviet_airforce_air_wing_xp_loss_when_killed_factor = 0 } }
+			if = { limit = { check_variable = { SOV_soviet_airforce_air_training_xp_gain_factor < 0 } } set_variable = { SOV_soviet_airforce_air_training_xp_gain_factor = 0 } }
+			force_update_dynamic_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_tampico
+		icon = GFX_focus_generic_offshore_oil_rig
+		x = 46
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_two_chairs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_tampico|"
+			if = { limit = { 251 = { is_owned_by = ROOT } } add_resource = { type = oil amount = 8 state = 251 } }
+			add_fuel = 20000
+			if = { limit = { country_exists = MEX } MEX = { random_owned_controlled_state = { limit = { is_core_of = MEX } add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 1 instant_build = yes } add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_gather
+		icon = GFX_focus_generic_treaty
+		x = 48
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_two_chairs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_gather|"
+			hidden_effect = {
+				13 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				191 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				811 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				812 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				813 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				12 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				190 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				808 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				809 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				810 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				11 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				189 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				814 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				815 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				111 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				145 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				146 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				147 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				148 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				149 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				150 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				722 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				926 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				927 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				928 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				929 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				930 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				10 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				87 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				90 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				98 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				1099 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				92 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				91 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				93 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				94 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				95 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				96 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				97 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				784 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				78 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				766 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				80 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+				329 = { if = { limit = { NOT = { is_core_of = SOV } NOT = { is_claimed_by = SOV } } add_claim_by = SOV } }
+			}
+			custom_effect_tooltip = sov_ks_claims_tt
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = SOV_ks_below_florida
+		icon = GFX_goal_generic_navy_cruiser
+		x = 50
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_two_chairs }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 5 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_below_florida|"
+			navy_experience = 25
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 40 producer = SOV }
+		}
+	}
+	focus = {
+		id = SOV_ks_koshkin
+		icon = GFX_focus_generic_tank_production
+		x = 33
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_kazan_school }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_koshkin|"
+			add_tech_bonus = { name = SOV_ks_koshkin bonus = 1 uses = 2 category = armor }
+			if = { limit = { 221 = { is_owned_by = ROOT } } 221 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_tankograd
+		icon = GFX_focus_generic_stalinist_industry
+		x = 35
+		y = 1
+		cost = 5
+		prerequisite = { focus = SOV_ks_kazan_school }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_tankograd|"
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_call_of_the_old_guard
+		icon = GFX_focus_SOV_the_supreme_soviet
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_workers focus = SOV_ks_sailors focus = SOV_ks_officers focus = SOV_ks_old_guard }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 60 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_call_of_the_old_guard|"
+			add_political_power = 75
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = SOV_ks_machine_tools
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 13
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_magnitogorsk focus = SOV_ks_volga_power }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_machine_tools|"
+			if = { limit = { 252 = { is_owned_by = ROOT } } 252 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = SOV_ks_tools bonus = 1 uses = 1 category = cat_production }
+		}
+	}
+	focus = {
+		id = SOV_ks_kuzbass
+		icon = GFX_goal_generic_coal_mining
+		x = 11
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_magnitogorsk }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_kuzbass|"
+			if = { limit = { 572 = { is_owned_by = ROOT } } add_resource = { type = coal amount = 20 state = 572 } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } add_resource = { type = steel amount = 8 state = 572 } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } 572 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_turksib
+		icon = GFX_goal_generic_railway_construction
+		x = 15
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_volga_power }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_turksib|"
+			if = { limit = { 585 = { is_owned_by = ROOT } } 585 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } 572 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 585 = { is_owned_by = ROOT } } 585 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_universal_training
+		icon = GFX_goal_generic_recruitment
+		x = 39
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_soldiers_councils }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_universal_training|"
+			add_manpower = 150000
+			add_tech_bonus = { name = SOV_ks_training bonus = 1 uses = 2 category = infantry_weapons }
+		}
+	}
+	focus = {
+		id = SOV_ks_god_of_war
+		icon = GFX_goal_generic_army_artillery
+		x = 41
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_soldiers_councils focus = SOV_ks_deep_operations }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_god_of_war|"
+			add_tech_bonus = { name = SOV_ks_artillery bonus = 1 uses = 2 category = artillery }
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_steel_cavalry
+		icon = GFX_goal_generic_army_tanks
+		x = 43
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_deep_operations }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_steel_cavalry|"
+			add_tech_bonus = { name = SOV_ks_steel_cavalry bonus = 1 uses = 2 category = armor }
+			if = { limit = { 221 = { is_owned_by = ROOT } } 221 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_northern_yards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 18
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_red_submarines }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_northern_yards|"
+			if = { limit = { 214 = { is_owned_by = ROOT } } 214 = { add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = SOV_ks_screens bonus = 1 uses = 1 category = dd_tech }
+		}
+	}
+	focus = {
+		id = SOV_ks_fighters
+		icon = GFX_goal_generic_air_fighter
+		x = 20
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_red_falcons }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_fighters|"
+			add_tech_bonus = { name = SOV_ks_fighters bonus = 1 uses = 2 category = light_air }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_long_arm
+		icon = GFX_goal_generic_air_bomber
+		x = 22
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_red_falcons }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_long_arm|"
+			add_tech_bonus = { name = SOV_ks_bombers bonus = 1 uses = 2 category = heavy_air category = medium_air }
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_three_letters
+		icon = GFX_focus_SOV_baltic_security
+		x = 46
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_gather }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 25 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_three_letters|"
+			if = {
+				limit = { country_exists = EST EST = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = EST } }
+				EST = { country_event = { id = iron_dawn_ks.18 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = LAT LAT = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = LAT } }
+				LAT = { country_event = { id = iron_dawn_ks.18 days = 1 } }
+			}
+			if = {
+				limit = { country_exists = LIT LIT = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = LIT } }
+				LIT = { country_event = { id = iron_dawn_ks.18 days = 1 } }
+			}
+			custom_effect_tooltip = sov_ks_letters3_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_old_friends
+		icon = GFX_focus_FIN_finnish_influence_in_the_baltic
+		x = 48
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_gather }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 25 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_old_friends|"
+			if = {
+				limit = { country_exists = FIN FIN = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = FIN } }
+				FIN = { country_event = { id = iron_dawn_ks.19 days = 1 } }
+			}
+			custom_effect_tooltip = sov_ks_finland_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_bessarabia
+		icon = GFX_focus_generic_attack_romania
+		x = 50
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_gather }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 25 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_bessarabia|"
+			if = {
+				limit = { country_exists = ROM ROM = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = ROM } }
+				ROM = { country_event = { id = iron_dawn_ks.22 days = 1 } }
+			}
+			custom_effect_tooltip = sov_ks_bessarabia_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_mechanised_corps
+		icon = GFX_focus_generic_army_tanks2
+		x = 32
+		y = 2
+		cost = 6
+		prerequisite = { focus = SOV_ks_koshkin }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_mechanised_corps|"
+			if = { limit = { has_idea = sov_ks_steel_1 } swap_ideas = { remove_idea = sov_ks_steel_1 add_idea = sov_ks_steel_2 } }
+			else = { add_ideas = sov_ks_steel_2 }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SOV_ks_ten_thousand_engines
+		icon = GFX_focus_generic_tank_assembly
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_koshkin focus = SOV_ks_tankograd }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 15 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_ten_thousand_engines|"
+			add_fuel = 30000
+			if = { limit = { 251 = { is_owned_by = ROOT } } 251 = { add_building_construction = { type = fuel_silo level = 2 instant_build = yes } } }
+			add_command_power = 20
+		}
+	}
+	focus = {
+		id = SOV_ks_repair_under_fire
+		icon = GFX_goal_continuous_repairments
+		x = 36
+		y = 2
+		cost = 5
+		prerequisite = { focus = SOV_ks_tankograd }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 15 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_repair_under_fire|"
+			add_equipment_to_stockpile = { type = support_equipment amount = 1000 producer = SOV }
+			add_equipment_to_stockpile = { type = motorized_equipment amount = 500 producer = SOV }
+			army_experience = 15
+		}
+	}
+	focus = {
+		id = SOV_ks_out_of_the_shadows
+		icon = GFX_goal_generic_railroad
+		x = 27
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_ks_call_of_the_old_guard }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 200 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_underground_tt NOT = { has_country_flag = sov_ks_lenin_leads } }
+			date > 1936.12.31
+			has_civil_war = no
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_out_of_the_shadows|"
+			custom_effect_tooltip = sov_ks_train_tt
+			hidden_effect = { country_event = { id = iron_dawn_ks.7 days = 2 } }
+		}
+	}
+	focus = {
+		id = SOV_ks_synthetic_rubber
+		icon = GFX_focus_generic_rubber
+		x = 12
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_kuzbass focus = SOV_ks_machine_tools }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_synthetic_rubber|"
+			if = { limit = { 223 = { is_owned_by = ROOT } } 223 = { add_building_construction = { type = synthetic_refinery level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = SOV_ks_rubber bonus = 1 uses = 2 category = cat_synth_rubber category = cat_synth_oil }
+		}
+	}
+	focus = {
+		id = SOV_ks_second_baku
+		icon = GFX_goal_generic_oil_refinery
+		x = 14
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_turksib focus = SOV_ks_machine_tools }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_second_baku|"
+			if = { limit = { 251 = { is_owned_by = ROOT } } add_resource = { type = oil amount = 10 state = 251 } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } add_resource = { type = oil amount = 8 state = 582 } }
+			if = { limit = { 251 = { is_owned_by = ROOT } } 251 = { add_building_construction = { type = fuel_silo level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_motor_rifles
+		icon = GFX_goal_generic_army_motorized
+		x = 42
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_god_of_war }
+		prerequisite = { focus = SOV_ks_steel_cavalry }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_motor_rifles|"
+			add_tech_bonus = { name = SOV_ks_motor bonus = 1 uses = 2 category = motorized_equipment category = cat_mechanized_equipment }
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SOV_ks_sword_and_sail
+		icon = GFX_goal_generic_combined_arms_artillery_antiair_antitank
+		x = 20
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_northern_yards }
+		prerequisite = { focus = SOV_ks_fighters }
+		prerequisite = { focus = SOV_ks_long_arm }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sword_and_sail|"
+			army_experience = 20
+			navy_experience = 20
+			air_experience = 20
+			add_command_power = 20
+		}
+	}
+	focus = {
+		id = SOV_ks_curzon
+		icon = GFX_focus_generic_communist_attack_poland
+		x = 47
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_ks_three_letters focus = SOV_ks_old_friends focus = SOV_ks_bessarabia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 15 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+			has_civil_war = no
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_curzon|"
+			if = {
+				limit = { country_exists = POL POL = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = POL } }
+				if = {
+					limit = { country_exists = GER GER = { NOT = { is_subject_of = SOV } } NOT = { has_war_with = GER } }
+					GER = { country_event = { id = iron_dawn_ks.30 days = 1 } }
+					custom_effect_tooltip = sov_ks_1772_tt
+				}
+				else = {
+					POL = { country_event = { id = iron_dawn_ks.29 days = 1 } }
+					custom_effect_tooltip = sov_ks_curzon_tt
+				}
+			}
+			army_experience = 25
+		}
+	}
+	focus = {
+		id = SOV_ks_sorokin
+		icon = GFX_goal_generic_secret_documents
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = SOV_ks_three_letters focus = SOV_ks_old_friends focus = SOV_ks_bessarabia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sorokin|"
+			hidden_effect = { country_event = { id = iron_dawn_ks.23 hours = 6 } }
+			custom_effect_tooltip = sov_ks_sorokin_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_kirov_giants
+		icon = GFX_focus_generic_heavy_tank
+		x = 33
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_mechanised_corps focus = SOV_ks_ten_thousand_engines }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_kirov_giants|"
+			add_tech_bonus = { name = SOV_ks_kirov_giants bonus = 1 uses = 2 category = armor }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_spearhead
+		icon = GFX_focus_generic_tank_assault
+		x = 35
+		y = 3
+		cost = 6
+		prerequisite = { focus = SOV_ks_ten_thousand_engines focus = SOV_ks_repair_under_fire }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_spearhead|"
+			add_doctrine_cost_reduction = { name = SOV_ks_spearhead cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = SOV_ks_all_power
+		icon = GFX_focus_SOV_socialism_in_one_country
+		x = 27
+		y = 4
+		cost = 5
+		prerequisite = { focus = SOV_ks_out_of_the_shadows }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_all_power|"
+			add_political_power = 150
+			add_stability = 0.05
+			add_popularity = { ideology = communism popularity = 0.1 }
+			custom_effect_tooltip = sov_ks_fix_all_power_tt
+			hidden_effect = {
+			if = { limit = { has_idea = trotskyite_plot_nsb } remove_ideas = trotskyite_plot_nsb }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_academy
+		icon = GFX_focus_research
+		x = 13
+		y = 4
+		cost = 8
+		prerequisite = { focus = SOV_ks_synthetic_rubber focus = SOV_ks_second_baku }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_academy|"
+			if = { limit = { amount_research_slots < 6 } add_research_slot = 1 }
+			else = { add_tech_bonus = { name = sov_ks_slot bonus = 0.5 uses = 2 category = industry category = electronics } }
+			add_tech_bonus = { name = SOV_ks_academy bonus = 1 uses = 1 category = electronics category = nuclear }
+			custom_effect_tooltip = sov_ks_fix_academy_tt
+			hidden_effect = {
+			if = { limit = { check_variable = { SOV_fyp_consumer_goods_factor > 0 } } set_variable = { SOV_fyp_consumer_goods_factor = 0 } }
+			force_update_dynamic_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_army_of_the_proletariat
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
+		x = 41
+		y = 4
+		cost = 8
+		prerequisite = { focus = SOV_ks_universal_training }
+		prerequisite = { focus = SOV_ks_motor_rifles }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_army_of_the_proletariat|"
+			if = { limit = { has_idea = sov_ks_red_army_2 } swap_ideas = { remove_idea = sov_ks_red_army_2 add_idea = sov_ks_red_army_3 } }
+			else = { add_ideas = sov_ks_red_army_3 }
+			add_command_power = 30
+		}
+	}
+	focus = {
+		id = SOV_ks_greater_russia
+		icon = GFX_focus_SOV_proclaim_soviet_hegemony
+		x = 48
+		y = 4
+		cost = 7
+		prerequisite = { focus = SOV_ks_curzon focus = SOV_ks_sorokin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_greater_russia|"
+			add_ideas = sov_ks_greater_russia
+			add_manpower = 100000
+			if = {
+				limit = {
+					463 = { is_owned_by = USA }
+					NOT = { has_war_with = USA }
+					num_of_civilian_factories > 2
+				}
+				custom_effect_tooltip = sov_ks_alaska_tt
+				hidden_effect = { USA = { country_event = { id = iron_dawn_ks.32 hours = 6 } } }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_steel_fist
+		icon = GFX_goal_generic_socialism_fist
+		x = 34
+		y = 4
+		cost = 8
+		prerequisite = { focus = SOV_ks_kirov_giants }
+		prerequisite = { focus = SOV_ks_spearhead }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_steel_fist|"
+			if = { limit = { has_idea = sov_ks_steel_2 } swap_ideas = { remove_idea = sov_ks_steel_2 add_idea = sov_ks_steel_3 } }
+			else = { add_ideas = sov_ks_steel_3 }
+			add_command_power = 30
+		}
+	}
+	focus = {
+		id = SOV_ks_red_ocean
+		icon = GFX_goal_generic_navy_carrier
+		x = 20
+		y = 4
+		cost = 7
+		prerequisite = { focus = SOV_ks_sword_and_sail }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		ai_will_do = { factor = 5 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_ocean|"
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = dockyard level = 2 instant_build = yes } } }
+			if = { limit = { 214 = { is_owned_by = ROOT } } 214 = { add_building_construction = { type = dockyard level = 1 instant_build = yes } } }
+			navy_experience = 50
+			air_experience = 25
+			add_tech_bonus = { name = SOV_ks_red_ocean bonus = 1 uses = 2 category = light_air category = ss_tech }
+		}
+	}
+	focus = {
+		id = SOV_ks_rehabilitate
+		icon = GFX_focus_generic_women_in_military
+		x = 25
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_all_power }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_rehabilitate|"
+			if = { limit = { has_idea = sov_ks_scars } swap_ideas = { remove_idea = sov_ks_scars add_idea = sov_ks_scars_2 } }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_1 } remove_ideas = SOV_purged_junior_army_officers_1 }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_2 } remove_ideas = SOV_purged_junior_army_officers_2 }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_3 } remove_ideas = SOV_purged_junior_army_officers_3 }
+			if = { limit = { has_idea = SOV_purged_junior_navy_officers_1 } remove_ideas = SOV_purged_junior_navy_officers_1 }
+			if = { limit = { has_idea = SOV_purged_junior_navy_officers_2 } remove_ideas = SOV_purged_junior_navy_officers_2 }
+			if = { limit = { has_idea = SOV_purged_junior_navy_officers_3 } remove_ideas = SOV_purged_junior_navy_officers_3 }
+			if = { limit = { has_idea = SOV_anti_soviet_military_thinking_banned_army } remove_ideas = SOV_anti_soviet_military_thinking_banned_army }
+			if = { limit = { has_idea = SOV_anti_soviet_military_thinking_banned_navy } remove_ideas = SOV_anti_soviet_military_thinking_banned_navy }
+			if = { limit = { has_idea = SOV_anti_soviet_military_thinking_banned_airforce } remove_ideas = SOV_anti_soviet_military_thinking_banned_airforce }
+			add_manpower = 60000
+			army_experience = 25
+			custom_effect_tooltip = sov_ks_fix_rehabilitate_tt
+			hidden_effect = {
+			iron_dawn_ks_free_the_purged = yes
+			country_event = { id = iron_dawn_ks.28 days = 2 }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_equipment_effects_1 } remove_ideas = SOV_purged_junior_army_officers_equipment_effects_1 }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_equipment_effects_2 } remove_ideas = SOV_purged_junior_army_officers_equipment_effects_2 }
+			if = { limit = { has_idea = SOV_purged_junior_army_officers_equipment_effects_3 } remove_ideas = SOV_purged_junior_army_officers_equipment_effects_3 }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_better_fewer
+		icon = GFX_goal_generic_tackle_corruption
+		x = 27
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_all_power }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_better_fewer|"
+			add_ideas = sov_ks_rabkrin
+			custom_effect_tooltip = sov_ks_fix_better_fewer_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_understaffed_bureaucracy } remove_ideas = SOV_understaffed_bureaucracy }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_tame_the_cheka
+		icon = GFX_focus_SOV_purge_zinovyevists
+		x = 29
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_all_power }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_tame_the_cheka|"
+			add_ideas = sov_ks_rule_of_law
+			if = { limit = { has_idea = SOV_nikolay_yezhov } remove_ideas = SOV_nikolay_yezhov }
+			add_political_power = 50
+			custom_effect_tooltip = sov_ks_fix_tame_the_cheka_tt
+			hidden_effect = {
+			if = { limit = { has_idea = SOV_organized_wreckers_idea } remove_ideas = SOV_organized_wreckers_idea }
+			if = { limit = { has_idea = SOV_nkvd_moral_army } remove_ideas = SOV_nkvd_moral_army }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_one_gauge
+		icon = GFX_goal_generic_railway_construction
+		x = 47
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_greater_russia }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_one_gauge|"
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 408 = { is_owned_by = ROOT } } 408 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } 572 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 60 producer = SOV }
+		}
+	}
+	focus = {
+		id = SOV_ks_hundred_languages
+		icon = GFX_focus_AFG_integrate_tajik_and_uzbek_republics
+		x = 49
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_greater_russia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_hundred_languages|"
+			every_owned_state = { limit = { NOT = { is_core_of = ROOT } compliance < 100 } add_compliance = 20 }
+			add_stability = 0.05
+			if = { limit = { amount_research_slots < 6 } add_research_slot = 1 }
+			else = { add_tech_bonus = { name = sov_ks_slot bonus = 0.5 uses = 2 category = industry category = electronics } }
+		}
+	}
+	focus = {
+		id = SOV_ks_read_mein_kampf
+		icon = GFX_focus_generic_communism_anti_fascism
+		x = 41
+		y = 5
+		cost = 5
+		prerequisite = { focus = SOV_ks_army_of_the_proletariat }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_read_mein_kampf|"
+			add_ideas = sov_ks_antifascist_1
+			custom_effect_tooltip = sov_ks_radio_tt
+			hidden_effect = {
+				country_event = { id = iron_dawn_ks.26 days = 45 }
+				country_event = { id = iron_dawn_ks.25 days = 120 random_days = 90 }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_secret_room
+		icon = GFX_focus_research2
+		x = 13
+		y = 5
+		cost = 6
+		prerequisite = { focus = SOV_ks_academy }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_secret_room|"
+			add_tech_bonus = { name = SOV_ks_secret_room bonus = 0.75 uses = 3 category = electronics category = industry }
+		}
+	}
+	focus = {
+		id = SOV_ks_true_socialism
+		icon = GFX_focus_generic_socialist_science
+		x = 22
+		y = 6
+		cost = 8
+		prerequisite = { focus = SOV_ks_rehabilitate focus = SOV_ks_better_fewer }
+		mutually_exclusive = { focus = SOV_ks_world_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_true_socialism|"
+			add_political_power = 100
+			add_stability = 0.1
+			custom_effect_tooltip = sov_ks_bukharin_tt
+			set_country_flag = sov_ks_bukharin_allowed
+		}
+	}
+	focus = {
+		id = SOV_ks_world_revolution
+		icon = GFX_focus_SOV_international_union_of_soviet_republics
+		x = 32
+		y = 6
+		cost = 8
+		prerequisite = { focus = SOV_ks_better_fewer focus = SOV_ks_tame_the_cheka }
+		mutually_exclusive = { focus = SOV_ks_true_socialism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_world_revolution|"
+			add_ideas = sov_ks_permanent_revolution
+			add_war_support = 0.1
+		}
+	}
+	focus = {
+		id = SOV_ks_elbe_to_pacific
+		icon = GFX_focus_generic_asia_liberation
+		x = 48
+		y = 6
+		cost = 8
+		prerequisite = { focus = SOV_ks_one_gauge focus = SOV_ks_hundred_languages }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_elbe_to_pacific|"
+			if = { limit = { has_idea = sov_ks_greater_russia } swap_ideas = { remove_idea = sov_ks_greater_russia add_idea = sov_ks_eurasia } } else = { add_ideas = sov_ks_eurasia }
+			add_command_power = 30
+		}
+	}
+	focus = {
+		id = SOV_ks_ghost_in_berlin
+		icon = GFX_goal_generic_wolf_pack
+		x = 39
+		y = 6
+		cost = 5
+		prerequisite = { focus = SOV_ks_read_mein_kampf }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_ghost_in_berlin|"
+			if = { limit = { country_exists = GER } GER = { add_timed_idea = { idea = sov_ks_ghost_in_berlin days = 365 } } }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = SOV_ks_lenin_line
+		icon = GFX_goal_generic_fortification
+		x = 41
+		y = 6
+		cost = 5
+		prerequisite = { focus = SOV_ks_read_mein_kampf }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_lenin_line|"
+			if = { limit = { 206 = { is_owned_by = ROOT } } 206 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 207 = { is_owned_by = ROOT } } 207 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 200 = { is_owned_by = ROOT } } 200 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 201 = { is_owned_by = ROOT } } 201 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 198 = { is_owned_by = ROOT } } 198 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 199 = { is_owned_by = ROOT } } 199 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = bunker level = 3 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			add_ideas = sov_ks_general_winter
+		}
+	}
+	focus = {
+		id = SOV_ks_sorokina_tank
+		icon = GFX_goal_generic_army_tanks
+		x = 43
+		y = 6
+		cost = 5
+		prerequisite = { focus = SOV_ks_read_mein_kampf }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sorokina_tank|"
+			add_tech_bonus = { name = SOV_ks_sorokina_tank bonus = 1 uses = 2 category = armor }
+			if = { limit = { 221 = { is_owned_by = ROOT } } 221 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			set_country_flag = sov_ks_t34
+			custom_effect_tooltip = sov_ks_t34_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_tsiolkovsky
+		icon = GFX_focus_rocketry
+		x = 12
+		y = 6
+		cost = 6
+		prerequisite = { focus = SOV_ks_secret_room }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 5 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_tsiolkovsky|"
+			add_tech_bonus = { name = SOV_ks_tsiolkovsky bonus = 1 uses = 2 category = rocketry }
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_building_construction = { type = rocket_site level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_kurchatov
+		icon = GFX_focus_generic_nuclear_development
+		x = 14
+		y = 6
+		cost = 6
+		prerequisite = { focus = SOV_ks_secret_room }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_kurchatov|"
+			add_tech_bonus = { name = SOV_ks_kurchatov bonus = 1 uses = 2 category = nuclear }
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_building_construction = { type = nuclear_reactor level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_second_nep
+		icon = GFX_focus_generic_treaty
+		x = 19
+		y = 7
+		cost = 8
+		prerequisite = { focus = SOV_ks_true_socialism }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_second_nep|"
+			add_ideas = sov_ks_nep
+		}
+	}
+	focus = {
+		id = SOV_ks_goelro
+		icon = GFX_focus_generic_electricity
+		x = 22
+		y = 7
+		cost = 8
+		prerequisite = { focus = SOV_ks_true_socialism }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_goelro|"
+			add_ideas = sov_ks_goelro
+			if = { limit = { 217 = { is_owned_by = ROOT } } 217 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 251 = { is_owned_by = ROOT } } 251 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_cooperation
+		icon = GFX_goal_generic_agriculture
+		x = 25
+		y = 7
+		cost = 8
+		prerequisite = { focus = SOV_ks_true_socialism }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_cooperation|"
+			add_ideas = sov_ks_cooperatives
+		}
+	}
+	focus = {
+		id = SOV_ks_reconcile_trotsky
+		icon = GFX_focus_fra_loyalty_trotzky
+		x = 29
+		y = 7
+		cost = 6
+		prerequisite = { focus = SOV_ks_world_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_reconcile_trotsky|"
+			if = {
+				limit = { has_character = SOV_lev_trotsky NOT = { has_global_flag = trotsky_dead } }
+				set_country_flag = sov_ks_trotsky_allowed
+				custom_effect_tooltip = sov_ks_trotsky_tt
+				hidden_effect = {
+					SOV_lev_trotsky = { clr_character_flag = SOV_exiled_flag }
+					if = {
+						limit = { has_global_flag = AAT_trotsky_in_mexico }
+						set_global_flag = flag_trotsky_returning_to_ussr_from_mexico
+						MEX = { country_event = { id = mexico.22 hours = 1 } }
+					}
+					else_if = {
+						limit = { has_global_flag = NOR_trotsky_in_norway }
+						set_global_flag = flag_trotsky_returning_to_ussr_from_norway
+						set_global_flag = NOR_trotsky_in_soviet
+						clr_global_flag = NOR_trotsky_in_norway
+						NOR = { country_event = { id = mexico.22 hours = 1 } }
+					}
+				}
+				add_political_power = 50
+			}
+			else = {
+				custom_effect_tooltip = sov_ks_trotsky_dead_tt
+				add_war_support = 0.1
+				army_experience = 50
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_bury_one_country
+		icon = GFX_focus_eng_liberate_the_home_of_marx
+		x = 32
+		y = 7
+		cost = 6
+		prerequisite = { focus = SOV_ks_world_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_bury_one_country|"
+			add_political_power = 100
+			add_popularity = { ideology = communism popularity = 0.1 }
+			set_country_flag = sov_ks_world_revolution_decisions
+			custom_effect_tooltip = sov_ks_world_decisions_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_third_international
+		icon = GFX_focus_generic_join_comintern
+		x = 35
+		y = 7
+		cost = 6
+		prerequisite = { focus = SOV_ks_world_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_third_international|"
+			add_ideas = sov_ks_international
+			set_rule = { can_create_factions = yes }
+			if = {
+				limit = { is_faction_leader = yes }
+				set_faction_name = sov_ks_international_faction
+			}
+			else_if = {
+				limit = { is_in_faction = no }
+				create_faction_from_template = { template = faction_template_comintern name = sov_ks_international_faction }
+				hidden_effect = { every_subject_country = { ROOT = { add_to_faction = PREV } } }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_last_border
+		icon = GFX_focus_generic_world_peace
+		x = 48
+		y = 7
+		cost = 8
+		prerequisite = { focus = SOV_ks_elbe_to_pacific }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_last_border|"
+			add_political_power = 100
+			add_war_support = 0.1
+		}
+	}
+	focus = {
+		id = SOV_ks_behind_the_urals
+		icon = GFX_focus_SOV_south_manchuria_railway
+		x = 39
+		y = 7
+		cost = 6
+		prerequisite = { focus = SOV_ks_ghost_in_berlin }
+		prerequisite = { focus = SOV_ks_lenin_line }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_behind_the_urals|"
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } 572 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_general_winter
+		icon = GFX_focus_generic_winter_warfare
+		x = 41
+		y = 7
+		cost = 5
+		prerequisite = { focus = SOV_ks_lenin_line }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_general_winter|"
+			add_tech_bonus = { name = SOV_ks_winter bonus = 1 uses = 2 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = 8000 producer = SOV }
+			add_manpower = 100000
+		}
+	}
+	focus = {
+		id = SOV_ks_katyusha
+		icon = GFX_focus_rocketry
+		x = 43
+		y = 7
+		cost = 5
+		prerequisite = { focus = SOV_ks_sorokina_tank }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_katyusha|"
+			add_tech_bonus = { name = SOV_ks_katyusha bonus = 1 uses = 2 category = rocketry category = artillery }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_red_moon
+		icon = GFX_focus_eng_global_defense
+		x = 13
+		y = 7
+		cost = 8
+		prerequisite = { focus = SOV_ks_tsiolkovsky }
+		prerequisite = { focus = SOV_ks_kurchatov }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 10 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_moon|"
+			add_war_support = 0.05
+			add_stability = 0.05
+			add_political_power = 100
+			add_tech_bonus = { name = SOV_ks_red_moon bonus = 1 uses = 3 category = industry category = electronics category = nuclear }
+		}
+	}
+	focus = {
+		id = SOV_ks_nepmen
+		icon = GFX_goal_generic_trade_interdiction
+		x = 18
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_second_nep }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_nepmen|"
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 252 = { is_owned_by = ROOT } } 252 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			add_political_power = 50
+		}
+	}
+	focus = {
+		id = SOV_ks_concessions
+		icon = GFX_focus_generic_monetary_union
+		x = 20
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_second_nep }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_concessions|"
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = SOV_ks_concessions bonus = 1 uses = 1 category = industry }
+			every_other_country = { limit = { is_major = yes NOT = { has_war_with = ROOT } } add_opinion_modifier = { target = ROOT modifier = sov_ks_good_business } }
+		}
+	}
+	focus = {
+		id = SOV_ks_electrify_the_east
+		icon = GFX_focus_generic_public_works_A
+		x = 22
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_goelro }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_electrify_the_east|"
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } }
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+			if = { limit = { 572 = { is_owned_by = ROOT } } 572 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_end_collectivisation
+		icon = GFX_goal_generic_land_reform
+		x = 24
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_cooperation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_end_collectivisation|"
+			add_stability = 0.05
+			add_manpower = 80000
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_red_universities
+		icon = GFX_focus_research
+		x = 26
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_cooperation }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_red_universities|"
+			add_ideas = sov_ks_universities
+			if = { limit = { amount_research_slots < 6 } add_research_slot = 1 }
+			else = { add_tech_bonus = { name = sov_ks_slot bonus = 0.5 uses = 2 category = industry category = electronics } }
+		}
+	}
+	focus = {
+		id = SOV_ks_war_commissar
+		icon = GFX_focus_SOV_builder_of_the_red_army
+		x = 28
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_reconcile_trotsky }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_war_commissar|"
+			add_ideas = sov_ks_war_commissar
+			army_experience = 30
+		}
+	}
+	focus = {
+		id = SOV_ks_armoured_trains
+		icon = GFX_goal_generic_army_tanks
+		x = 30
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_reconcile_trotsky }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_armoured_trains|"
+			add_tech_bonus = { name = SOV_ks_armoured_trains bonus = 1 uses = 2 category = armor }
+			if = { limit = { 221 = { is_owned_by = ROOT } } 221 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 217 = { is_owned_by = ROOT } } 217 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_iskra
+		icon = GFX_goal_generic_radio_development_2
+		x = 32
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_bury_one_country }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_iskra|"
+			add_ideas = sov_ks_iskra
+			add_tech_bonus = { name = SOV_ks_iskra bonus = 1 uses = 1 category = electronics }
+			every_other_country = { limit = { is_major = yes NOT = { has_government = communism } } add_popularity = { ideology = communism popularity = 0.04 } }
+		}
+	}
+	focus = {
+		id = SOV_ks_brigades
+		icon = GFX_focus_SOV_support_spanish_poum
+		x = 34
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_third_international }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_brigades|"
+			add_war_support = 0.05
+			army_experience = 25
+			add_manpower = 50000
+			if = { limit = { SPR = { exists = yes has_civil_war = yes } } SPR = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3000 producer = SOV } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_bridges_to_asia
+		icon = GFX_focus_generic_asia_liberation
+		x = 36
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_third_international }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_bridges_to_asia|"
+			if = { limit = { PRC = { exists = yes } } PRC = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4000 producer = SOV } add_political_power = 100 } add_opinion_modifier = { target = PRC modifier = sov_ks_good_business } }
+			add_war_support = 0.03
+		}
+	}
+	focus = {
+		id = SOV_ks_evening_in_zurich
+		icon = GFX_goal_lenin3
+		x = 48
+		y = 8
+		cost = 5
+		prerequisite = { focus = SOV_ks_last_border }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 100 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_evening_in_zurich|"
+			hidden_effect = { country_event = { id = iron_dawn_ks.27 hours = 6 } }
+			custom_effect_tooltip = sov_ks_end_tt
+		}
+	}
+	focus = {
+		id = SOV_ks_one_step_back
+		icon = GFX_goal_generic_army_doctrines
+		x = 40
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_behind_the_urals focus = SOV_ks_general_winter }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_one_step_back|"
+			add_doctrine_cost_reduction = { name = SOV_ks_one_step_back cost_reduction = 0.5 uses = 2 category = land_doctrine }
+			army_experience = 50
+		}
+	}
+	focus = {
+		id = SOV_ks_partisans
+		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+		x = 42
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_general_winter focus = SOV_ks_katyusha }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_partisans|"
+			add_ideas = sov_ks_partisans
+			add_manpower = 100000
+		}
+	}
+	focus = {
+		id = SOV_ks_honest_figures
+		icon = GFX_focus_generic_industrial_experts
+		x = 13
+		y = 8
+		cost = 6
+		prerequisite = { focus = SOV_ks_red_moon }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 30 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_honest_figures|"
+			add_ideas = sov_ks_arsenal
+		}
+	}
+	focus = {
+		id = SOV_ks_tax_in_kind
+		icon = GFX_goal_generic_banking
+		x = 19
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_nepmen }
+		prerequisite = { focus = SOV_ks_concessions }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_tax_in_kind|"
+			if = { limit = { has_idea = sov_ks_nep } swap_ideas = { remove_idea = sov_ks_nep add_idea = sov_ks_nep_2 } }
+			else = { add_ideas = sov_ks_nep_2 }
+		}
+	}
+	focus = {
+		id = SOV_ks_engineers
+		icon = GFX_focus_generic_industry_3
+		x = 22
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_electrify_the_east }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_engineers|"
+			if = { limit = { 252 = { is_owned_by = ROOT } } 252 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 398 = { is_owned_by = ROOT } } 398 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			add_tech_bonus = { name = SOV_ks_engineers bonus = 1 uses = 2 category = industry category = cat_production }
+		}
+	}
+	focus = {
+		id = SOV_ks_union_of_equals
+		icon = GFX_focus_AFG_integrate_tajik_and_uzbek_republics
+		x = 25
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_end_collectivisation }
+		prerequisite = { focus = SOV_ks_red_universities }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_union_of_equals|"
+			add_ideas = sov_ks_union_of_equals
+			if = { limit = { FIN = { exists = yes NOT = { has_war_with = ROOT } } } diplomatic_relation = { country = FIN relation = non_aggression_pact active = yes } }
+		}
+	}
+	focus = {
+		id = SOV_ks_mobilised_republic
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 29
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_war_commissar }
+		prerequisite = { focus = SOV_ks_armoured_trains }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_mobilised_republic|"
+			add_ideas = sov_ks_war_communism
+			if = { limit = { 245 = { is_owned_by = ROOT } } 245 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_april_theses
+		icon = GFX_focus_SOV_the_supreme_soviet
+		x = 32
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_iskra }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_april_theses|"
+			add_political_power = 100
+			if = { limit = { has_idea = sov_ks_scars_2 } remove_ideas = sov_ks_scars_2 }
+			if = { limit = { has_idea = sov_ks_scars } remove_ideas = sov_ks_scars }
+			add_named_threat = { threat = 5 name = sov_ks_world_threat }
+		}
+	}
+	focus = {
+		id = SOV_ks_chains_of_empire
+		icon = GFX_focus_generic_africa_liberation
+		x = 35
+		y = 9
+		cost = 8
+		prerequisite = { focus = SOV_ks_brigades }
+		prerequisite = { focus = SOV_ks_bridges_to_asia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_chains_of_empire|"
+			every_other_country = { limit = { is_subject = yes NOT = { is_subject_of = SOV } OR = { is_subject_of = ENG is_subject_of = FRA is_subject_of = JAP } } add_popularity = { ideology = communism popularity = 0.08 } }
+			add_command_power = 25
+		}
+	}
+	focus = {
+		id = SOV_ks_great_encirclement
+		icon = GFX_focus_SOV_the_glory_of_the_red_army_communism
+		x = 41
+		y = 9
+		cost = 7
+		prerequisite = { focus = SOV_ks_one_step_back }
+		prerequisite = { focus = SOV_ks_partisans }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 40 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_great_encirclement|"
+			if = { limit = { has_idea = sov_ks_antifascist_1 } swap_ideas = { remove_idea = sov_ks_antifascist_1 add_idea = sov_ks_antifascist_2 } }
+			else = { add_ideas = sov_ks_antifascist_2 }
+			add_command_power = 40
+		}
+	}
+	focus = {
+		id = SOV_ks_arsenal
+		icon = GFX_focus_generic_military_industry
+		x = 12
+		y = 9
+		cost = 7
+		prerequisite = { focus = SOV_ks_honest_figures }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_arsenal|"
+			if = { limit = { 582 = { is_owned_by = ROOT } } 582 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 249 = { is_owned_by = ROOT } } 249 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_million_roofs
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 14
+		y = 9
+		cost = 7
+		prerequisite = { focus = SOV_ks_honest_figures }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_million_roofs|"
+			if = { limit = { 219 = { is_owned_by = ROOT } } 219 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			if = { limit = { 252 = { is_owned_by = ROOT } } 252 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = industrial_complex level = 2 instant_build = yes } } }
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = SOV_ks_shield
+		icon = GFX_goal_generic_fortification
+		x = 20
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_tax_in_kind focus = SOV_ks_engineers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_shield|"
+			if = { limit = { 221 = { is_owned_by = ROOT } } 221 = { add_extra_state_shared_building_slots = 2 add_building_construction = { type = arms_factory level = 2 instant_build = yes } } }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } }
+			if = { limit = { 206 = { is_owned_by = ROOT } } 206 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 200 = { is_owned_by = ROOT } } 200 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+			if = { limit = { 195 = { is_owned_by = ROOT } } 195 = { add_building_construction = { type = bunker level = 2 instant_build = yes province = { all_provinces = yes limit_to_border = yes } } } }
+		}
+	}
+	focus = {
+		id = SOV_ks_decree_on_peace
+		icon = GFX_goal_generic_peaceful_diplomacy
+		x = 24
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_engineers focus = SOV_ks_union_of_equals }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_decree_on_peace|"
+			add_political_power = 100
+			add_stability = 0.05
+			every_neighbor_country = { limit = { NOT = { has_war_with = ROOT } } add_opinion_modifier = { target = ROOT modifier = sov_ks_good_business } }
+		}
+	}
+	focus = {
+		id = SOV_ks_road_to_warsaw
+		icon = GFX_focus_generic_attack_poland
+		x = 29
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_mobilised_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+			has_civil_war = no
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_road_to_warsaw|"
+			if = { limit = { POL = { exists = yes NOT = { has_government = communism } } } create_wargoal = { type = puppet_wargoal_focus target = POL } }
+		}
+	}
+	focus = {
+		id = SOV_ks_german_october
+		icon = GFX_goal_generic_demand_territory
+		x = 32
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_april_theses }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+			has_civil_war = no
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_german_october|"
+			if = { limit = { GER = { exists = yes NOT = { has_government = communism } } } create_wargoal = { type = puppet_wargoal_focus target = GER } }
+			GER = { add_popularity = { ideology = communism popularity = 0.08 } }
+		}
+	}
+	focus = {
+		id = SOV_ks_sunrise
+		icon = GFX_focus_generic_attack_manchukuo
+		x = 35
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_chains_of_empire }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+			has_civil_war = no
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_sunrise|"
+			if = { limit = { JAP = { exists = yes NOT = { has_government = communism } } } create_wargoal = { type = puppet_wargoal_focus target = JAP } }
+			if = { limit = { MAN = { exists = yes NOT = { has_government = communism } } } create_wargoal = { type = puppet_wargoal_focus target = MAN } }
+		}
+	}
+	focus = {
+		id = SOV_ks_to_berlin
+		icon = GFX_goal_generic_socialism_fist
+		x = 41
+		y = 10
+		cost = 5
+		prerequisite = { focus = SOV_ks_great_encirclement }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		ai_will_do = { factor = 200 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+			has_war_with = GER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_to_berlin|"
+			add_timed_idea = { idea = sov_ks_to_berlin days = 240 }
+			add_war_support = 0.1
+		}
+	}
+	focus = {
+		id = SOV_ks_workshop_of_the_world
+		icon = GFX_focus_generic_industry_3
+		x = 13
+		y = 10
+		cost = 8
+		prerequisite = { focus = SOV_ks_arsenal }
+		prerequisite = { focus = SOV_ks_million_roofs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		ai_will_do = { factor = 20 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_workshop_of_the_world|"
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_republic_of_soviets
+		icon = GFX_focus_SOV_proclaim_soviet_hegemony
+		x = 22
+		y = 11
+		cost = 10
+		prerequisite = { focus = SOV_ks_shield }
+		prerequisite = { focus = SOV_ks_decree_on_peace }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_republic_of_soviets|"
+			if = { limit = { has_idea = sov_ks_scars_2 } remove_ideas = sov_ks_scars_2 }
+			if = { limit = { has_idea = sov_ks_scars } remove_ideas = sov_ks_scars }
+			add_ideas = sov_ks_republic_of_soviets
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = SOV_ks_world_soviet_republic
+		icon = GFX_focus_SOV_found_the_warsaw_pact
+		x = 32
+		y = 11
+		cost = 10
+		prerequisite = { focus = SOV_ks_road_to_warsaw focus = SOV_ks_german_october focus = SOV_ks_sunrise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_world_soviet_republic|"
+			add_ideas = sov_ks_world_republic
+			custom_effect_tooltip = sov_ks_against_the_world_tt
+			add_war_support = 0.1
+		}
+	}
+	focus = {
+		id = SOV_ks_second_spring
+		icon = GFX_goal_lenin3
+		x = 27
+		y = 12
+		cost = 8
+		prerequisite = { focus = SOV_ks_republic_of_soviets focus = SOV_ks_world_soviet_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		ai_will_do = { factor = 1 }
+		cancel_if_invalid = yes
+		available = {
+			custom_trigger_tooltip = { tooltip = sov_ks_victory_tt has_country_flag = sov_ks_victory }
+			custom_trigger_tooltip = { tooltip = sov_ks_chair_tt has_country_flag = sov_ks_lenin_in_chair }
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|SOV_ks_second_spring|"
+			if = {
+				limit = { has_country_leader = { character = SOV_ks_vladimir_lenin ruling_only = yes } }
+				remove_country_leader_trait = iron_dawn_old_revolutionary
+				add_country_leader_trait = iron_dawn_second_spring
+			}
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+}

@@ -1,0 +1,1130 @@
+ideas = {
+	country = {
+		HON_poor_banana_exports_1 = {
+			name = HON_poor_banana_exports
+			picture = HON_poor_banana_exports_icon
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = -0.5
+				consumer_goods_factor = 0.05
+				industrial_capacity_factory = -0.05
+
+				custom_modifier_tooltip = HON_this_national_spirit_will_progressively_worsen_tt
+			}
+		}
+
+		HON_poor_banana_exports_2 = {
+			name = HON_poor_banana_exports
+			picture = HON_poor_banana_exports_icon
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = -0.5
+				consumer_goods_factor = 0.15
+				industrial_capacity_factory = -0.1
+				production_speed_buildings_factor = -0.05
+
+				custom_modifier_tooltip = HON_this_national_spirit_will_progressively_worsen_tt
+			}
+		}
+
+		HON_poor_banana_exports_3 = {
+			name = HON_poor_banana_exports
+			picture = HON_poor_banana_exports_icon
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = -0.5
+				consumer_goods_factor = 0.25
+				industrial_capacity_factory = -0.2
+				production_speed_buildings_factor = -0.15
+
+				custom_modifier_tooltip = HON_this_national_spirit_will_progressively_worsen_tt
+			}
+		}
+
+		HON_poor_banana_exports_4 = {
+			name = HON_poor_banana_exports
+			picture = HON_poor_banana_exports_icon
+
+			available = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				trade_opinion_factor = -0.5
+				consumer_goods_factor = 0.45
+				industrial_capacity_factory = -0.3
+				production_speed_buildings_factor = -0.25
+
+				custom_modifier_tooltip = HON_this_national_spirit_will_progressively_worsen_tt
+			}
+		}
+
+		HON_memory_of_the_second_civil_war = {
+			picture = HON_memory_of_second_civil_war_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.15
+
+				custom_modifier_tooltip = HON_activity_status_tt
+			}
+		}
+
+		HON_diversified_economy_1 = {
+			name = HON_diversified_economy
+			picture = ARG_economic_reactivation
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			on_remove = {
+				add_ideas = HON_diversified_economy_2
+			}
+
+			modifier = {
+				stability_factor = -0.05
+				consumer_goods_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		HON_diversified_economy_2 = {
+			name = HON_diversified_economy
+			picture = ARG_economic_reactivation
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				consumer_goods_factor = -0.1
+				industrial_capacity_factory = 0.075
+			}
+		}
+
+		HON_only_with_roads_can_we_prosper_idea = {
+			name = HON_only_with_roads_can_we_prosper
+			picture = ARG_invest_in_roads
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_speed_rail_way_factor = 0.05
+				production_speed_infrastructure_factor = 0.05
+			}
+		}
+
+		HON_the_third_honduran_civil_war = {
+			picture = HON_civil_war_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				has_civil_war = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				surrender_limit = 1
+				max_surrender_limit_offset = 0.15
+				ai_get_ally_desire_factor = -200
+				ai_join_ally_desire_factor = -200
+			}
+		}
+
+		HON_allegience_with_the_catholic_church_idea = {
+			name = HON_allegience_with_the_catholic_church
+			picture = MEX_church_power_5
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				political_power_gain = 0.1
+				stability_factor = 0.05
+				consumer_goods_factor = 0.1
+			}
+		}
+
+		HON_guerilla_tactics = {
+			picture = chi_army_corruption3
+
+			allowed = {
+				always = no 
+			}
+
+			available = {
+				has_civil_war = yes
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				has_civil_war = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				army_core_attack_factor = 0.1
+				army_core_defence_factor = 0.1
+				custom_modifier_tooltip = EUYL_this_national_spirit_will_only_be_active_as_long_as_you_are_in_a_civil_war_tt
+			}
+		}
+
+		HON_royal_exiles_civ_war = {
+			picture = por_monarchist_uprising
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				has_civil_war = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+				army_morale_factor = -0.01
+				neutrality_drift = 0.06
+				custom_modifier_tooltip = EUYL_this_national_spirit_will_only_be_active_as_long_as_you_are_in_a_civil_war_tt
+			}
+		}
+
+		HON_the_crown_of_the_west_idea = {
+			name = HON_the_crown_of_the_west
+			picture = ARG_monroe_doctrine_idea
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				compliance_growth = 0.1
+				resistance_decay = 0.2
+			}
+		}
+
+		HON_international_truck_trade = {
+			picture = HON_international_trade_truck_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				trade_laws_cost_factor = -0.3
+				trade_opinion_factor = 0.75
+				industrial_capacity_factory = 0.15
+			}
+		}
+
+		HON_banana_plantation_funds = {
+			picture = PER_fund_state_intelligence_idea
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			available = {
+				has_civil_war = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+				custom_modifier_tooltip = EUYL_this_national_spirit_will_only_be_active_as_long_as_you_are_in_a_civil_war_tt
+			}
+		}
+
+		HON_communism_to_the_masses_level_1 = {
+			name = HON_communism_to_the_masses_name
+			picture = ARG_civil_war_commie
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				communism < 0.4 
+			}
+
+			on_remove = {
+				add_ideas = HON_communism_to_the_masses_level_2
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				communism_drift = 0.1
+			}
+		}
+
+		HON_communism_to_the_masses_level_2 = {
+			name = HON_communism_to_the_masses_name
+			picture = ARG_civil_war_commie
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				communism > 0.34
+				communism < 0.64
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						communism > 0.6 
+					}
+					add_ideas = HON_communism_to_the_masses_level_3
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				communism_drift = 0.1
+				political_power_gain = 0.05
+			}
+		}
+
+		HON_communism_to_the_masses_level_3 = {
+			name = HON_communism_to_the_masses_name
+			picture = ARG_civil_war_commie
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				communism > 0.6
+				communism < 0.79
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						communism > 0.74
+					}
+					add_ideas = HON_communism_to_the_masses_level_4
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				communism_drift = 0.1
+				political_power_gain = 0.07
+				stability_factor = 0.05
+			}
+		}
+
+		HON_communism_to_the_masses_level_4 = {
+			name = HON_communism_to_the_masses_name
+			picture = ARG_civil_war_commie
+
+			allowed = {
+				always = no
+			}
+
+			available = {
+				communism > 0.74
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				communism_drift = 0.1
+				political_power_gain = 0.07
+				stability_factor = 0.05
+				industrial_capacity_factory = 0.05
+				consumer_goods_factor = -0.1
+			}
+		}
+
+		HON_the_honduran_revolutionary_army_1 = {
+			name = HON_the_honduran_revolutionary_army
+			picture = HON_revolutionary_army_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+			}
+		}
+
+		HON_the_honduran_revolutionary_army_2 = {
+			name = HON_the_honduran_revolutionary_army
+			picture = HON_revolutionary_army_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription = 0.04
+				conscription_factor = 0.1
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		HON_national_production = {
+			picture = HON_national_production_icon
+
+			available = {
+				has_idea = closed_economy
+			}
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				industrial_capacity_factory = 0.15
+				production_speed_buildings_factor = 0.1
+				global_building_slots_factor = 0.1
+				local_resources_factor = 0.1
+				industry_free_repair_factor = 0.15
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_start_efficiency_factor = 0.1
+
+				custom_modifier_tooltip = EUYL_this_national_spirit_is_only_active_as_long_as_our_trade_law_is_on_closed_economy_tt
+				custom_modifier_tooltip = EUYL_free_trade_will_be_inaccesible_tt
+			}
+		}
+
+		HON_paying_off_debt = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			on_remove = {
+				EUYL_add_1_civilian = yes 
+				add_ideas = HON_payed_off_debt
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.25
+				production_speed_buildings_factor = -0.1
+			}
+		}
+
+		HON_payed_off_debt = {
+			picture = generic_economic_increase
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+			
+			modifier = {
+				consumer_goods_factor = -0.1
+				production_speed_buildings_factor = 0.05
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		HON_ley_de_policia = {
+			picture = HON_ley_de_policia_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription_factor = 0.1
+				mobilization_speed = 0.1
+				political_power_gain = 0.1
+				army_core_defence_factor = 0.05
+				war_support_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		HON_ley_de_policia_2 = {
+			name = HON_ley_de_policia
+			picture = HON_ley_de_policia_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription_factor = 0.1
+				mobilization_speed = 0.1
+				political_power_gain = 0.15
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.05
+				war_support_factor = 0.05
+				stability_factor = -0.05
+			}
+		}
+
+		HON_tightened_security_laws = {
+			picture = generic_secret_police
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						has_country_leader = {
+							character = HON_tiburcio_carías_andino
+							ruling_only = yes 
+						}
+					}
+					HON_add_5_control_over_nation = yes
+				}
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_weekly = 0.001
+				consumer_goods_factor = 0.05
+				political_power_gain = 0.05
+				neutrality_drift = 0.01
+				drift_defence_factor = 0.5
+				monthly_population = 0.25
+			}
+		}
+
+		HON_exile_political_opponents_idea = {
+			name = HON_exile_political_opponents
+			picture = RAJ_private_military_complex
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				weekly_manpower = -50
+				stability_factor = 0.05
+				political_power_factor = 0.05
+			}
+		}
+
+		HON_dedicate_resources_to_our_military_program_idea = {
+			name = HON_dedicate_resources_to_our_military_program
+			picture = HON_national_industry_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription = 0.01
+				industrial_capacity_factory = 0.05
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+
+		HON_honduras_above_all_idea = {
+			name = HON_honduras_above_all
+			picture = HON_honduras_above_all_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				political_power_gain = -0.05
+				mobilization_laws_cost_factor = 0.05
+			}
+		}
+
+		HON_anything_for_the_canal = {
+			picture = GER_attack_usa
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			targeted_modifier = {
+				tag = USA
+				attack_bonus_against = 0.2
+				defense_bonus_against = 0.1
+			}
+
+			modifier = {
+				political_power_factor = -0.2
+				consumer_goods_factor = 0.5
+			}
+		}
+
+		HON_war_refugees = {
+			name = ARG_war_refugees
+			picture = chi_army_corruption3
+
+			allowed = { always = no }
+
+			allowed_civil_war = { always = yes }
+
+			removal_cost = -1
+
+			modifier = {
+				non_core_manpower = 0.1
+				conscription = 0.02
+			}
+		}
+
+		HON_honduras_bows_to_no_one_idea = {
+			name = HON_honduras_bows_to_no_one
+			picture = HON_honduras_bows_to_no_one_idea_icon
+
+			allowed = { always = no }
+
+			allowed_civil_war = { always = yes }
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_against_major_factor = 0.1
+				army_defence_against_major_factor = 0.05
+				conscription_factor = 0.05
+				supply_consumption_factor = -0.1
+				research_speed_factor = 0.03
+				industrial_capacity_factory = 0.03
+				production_factory_max_efficiency_factor = 0.03
+			}
+		}
+
+		HON_honduran_global_hegemony_idea = {
+			name = HON_honduran_global_hegemony
+			picture = COG_the_invisible_roof
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				justify_war_goal_time = -0.5
+				compliance_growth = 0.2
+				resistance_growth = -0.15
+			}
+		}
+
+		HON_improve_the_army_idea = {
+			name = HON_improve_the_army
+			picture = HON_honduras_above_all_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				conscription = 0.03
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.1
+				experience_gain_army_factor = 0.1
+			}
+		}
+
+		HON_restructured_internals = {
+			picture = generic_political_support
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				political_power_gain = 0.1 
+				drift_defence_factor = 0.5
+			}
+		}
+
+		HON_BANADESA_idea = {
+			name = "BANADESA"
+			picture = HON_banadesa_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.03
+				consumer_goods_factor = -0.1
+			}
+		}
+
+		HON_the_banana_company_administration_1 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1 
+				consumer_goods_factor = -0.2
+				production_speed_buildings_factor = -0.15
+			}
+		}
+
+		HON_the_banana_company_administration_2 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1 
+				consumer_goods_factor = -0.2
+			}
+		}
+
+		HON_the_banana_company_administration_3 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1 
+				consumer_goods_factor = -0.2
+				production_speed_buildings_factor = -0.15
+				conscription = 0.06
+			}
+		}
+
+		HON_the_banana_company_administration_4 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.1 
+				consumer_goods_factor = -0.2
+				conscription = 0.06
+			}
+		}
+		HON_the_banana_company_administration_5 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.2
+				conscription = 0.06
+				compliance_gain = 0.15
+			}
+		}
+
+		HON_the_banana_company_administration_6 = {
+			name = HON_the_banana_company_administration
+			picture = ECU_banana_company_idea_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_gain = 0.2
+				consumer_goods_factor = -0.25
+				conscription = 0.06
+				compliance_gain = 0.15
+			}
+		}
+
+		HON_improved_private_militias = {
+			picture = MEX_politicised_army_2
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+			}
+		}
+
+		HON_banana_trade_idea = {
+			name = HON_banana_trade
+			picture = ECU_banana_trade_icon
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+	}
+
+	industrial_concern = {
+		HON_BANADESA = {
+			name = "BANADESA"
+			picture = HON_banadesa_icon
+			
+			cost = 150
+			
+			allowed = {
+				original_tag = HON
+			}
+			
+			available = {
+				always = no
+			}
+			
+			research_bonus = {
+				industry = 0.1
+				synth_resources = 0.1
+			}
+			
+			modifier = {
+				trade_laws_cost_factor = -0.1
+				production_factory_max_efficiency_factor = 0.05
+				consumer_goods_factor = -0.25
+			}
+			
+			traits = { EUYL_banking_entity }
+			
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+}

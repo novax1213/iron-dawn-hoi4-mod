@@ -1,0 +1,4501 @@
+
+#####################
+# ECONOMY TREE #
+#####################
+
+shared_focus = {
+	id = CEA_the_economy
+
+	dynamic = yes
+
+	icon = {
+		GFX_CEA_honduran_economy_icon = {
+			original_tag = HON
+		}
+		GFX_CEA_salvadorian_economy_icon = {
+			original_tag = ELS
+		}
+		GFX_CEA_nicaraguan_economy_icon = {
+			original_tag = NIC
+		}
+		GFX_CEA_panamanian_economy = {
+			original_tag = PAN
+		}
+		GFX_CEA_guatemalan_economy_icon = {
+			original_tag = GUA
+		}
+		GFX_CEA_costa_rican_economy_icon = {
+			original_tag = COS
+		}
+		GFX_focus_generic_industry_3 = yes
+	}
+
+	x = 8
+	y = 0
+
+	ai_will_do = {
+		base = 15
+	}
+
+	available = {
+		has_civil_war = no
+	}
+
+	cost = 2.9
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_economy|"
+		add_timed_idea = {
+			idea = CEA_revitalize_the_ROOT_industry
+			days = 180
+		}
+
+		if = {
+			limit = {
+				has_active_mission = CEA_brewing_strikes
+			}
+			add_days_mission_timeout = {
+				mission = CEA_brewing_strikes
+				days = 60
+			}
+		}
+	}
+}
+
+## Mini Coffee Sub Tree
+shared_focus = {
+	id = CEA_address_the_coffee_plantations
+	icon = GFX_focus_generic_coffee
+	cost = 5
+	x = 0
+	y = 1
+	relative_position_id = CEA_the_economy
+	prerequisite = {
+		focus = CEA_the_economy
+	}
+
+	allow_branch = {
+		has_country_flag = CEA_coffee_CA_country_flag
+	}
+
+	available = {
+		has_civil_war = no
+		has_idea = CEA_coffee_production_1
+
+		if = {
+			limit = {
+				original_tag = NIC 
+			}
+			NOT = {
+				any_controlled_state = {
+					has_dynamic_modifier = {
+						modifier = BOL_underdeveloped_province
+					}
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_address_the_coffee_plantations|"
+		swap_ideas = {
+			remove_idea = CEA_coffee_production_1
+			add_idea = CEA_coffee_production_2
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_coffee_exports
+	icon = GFX_CEA_coffee_exports_icon
+	cost = 7.2
+	x = -1
+	y = 1
+	relative_position_id = CEA_address_the_coffee_plantations
+	prerequisite = {
+		focus = CEA_address_the_coffee_plantations
+	}
+
+	mutually_exclusive = {
+		focus = CEA_nationalize_the_coffee_industry
+	}
+
+	available = {
+		num_of_factories > 9
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_coffee_exports|"
+		swap_ideas = {
+			remove_idea = CEA_coffee_production_2
+			add_idea = CEA_coffee_production_4
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_nationalize_the_coffee_industry
+	icon = GFX_CEA_nationalized_coffee_icon
+	cost = 7.2
+	x = 1
+	y = 1
+	relative_position_id = CEA_address_the_coffee_plantations
+	prerequisite = {
+		focus = CEA_address_the_coffee_plantations
+	}
+
+	mutually_exclusive = {
+		focus = CEA_coffee_exports
+	}
+
+	available = {
+		num_of_factories > 9
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_nationalize_the_coffee_industry|"
+		swap_ideas = {
+			remove_idea = CEA_coffee_production_2
+			add_idea = CEA_coffee_production_3
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_force_out_the_banana_companies
+	icon = GFX_CEA_cancel_banana_icon
+	cost = 5
+	x = 8
+	y = 1
+	relative_position_id = CEA_the_economy
+	prerequisite = {
+		focus = CEA_the_economy
+	}
+	mutually_exclusive = {
+		focus = CEA_depend_further_on_the_united_states
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = COS
+		}
+	}
+
+	available = {
+		is_subject = no 
+		has_civil_war = no
+		if = {
+			limit = {
+				original_tag = HON
+			}
+			NOT = {
+				has_country_flag = HON_recently_modified_american_owned_industry_flag
+			}
+		}
+	}
+
+	allow_branch = {
+		NOT = {
+			original_tag = PAN
+		}
+	}
+
+	ai_will_do = {
+		base = 7
+		modifier = {
+			factor = 0
+			is_historical_focus_on = yes 
+		}
+		modifier = {
+			factor = 1.4
+			OR = {
+				has_government = fascism
+				has_government = communism
+			}
+		}
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL FOCUS_FILTER_ANTI_AMERICAN_FOCUS
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_force_out_the_banana_companies|"
+		swap_ideas = {
+			remove_idea = CEA_the_banana_republic
+			add_idea = CEA_repaying_the_american_debt
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_unlock_decisions_to_pay_off_debt_tt
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_opinion_modifier = {
+			target = USA
+			modifier = CEA_kicked_out_our_companies
+		}
+
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = CEA_kicked_out_our_companies
+			}
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_we_have_two_years_to_pay_off_debt_tt
+
+		if = {
+			limit = {
+				OR = {
+					original_tag = NIC
+					original_tag = HON
+				}
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = EUYL_available_as_industrial_concern_tt
+			show_ideas_tooltip = CEA_rosario_mining_company_1
+		}
+
+		if = {
+			limit = {
+				original_tag = HON
+			}
+			HON_level_down_american_owned_industry = yes
+		}
+
+		hidden_effect = {
+			activate_mission = CEA_pay_off_the_debt
+		}
+	}
+}
+
+## Full Economic Independence ##
+shared_focus = {
+	id = HON_full_economic_independence
+	icon = GFX_HON_economic_independence_icon
+	x = 4
+	y = 1
+	relative_position_id = CEA_force_out_the_banana_companies
+	prerequisite = {
+		focus = CEA_force_out_the_banana_companies
+	}
+
+	cost = 5 
+
+	allow_branch = {
+		original_tag = HON
+	}
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = HON_does_not_have_economy_law_american_owned_industry_tt
+			NOT = {
+				OR = {
+					has_idea = HON_american_owned_industry_1
+					has_idea = HON_american_owned_industry_2
+					has_idea = HON_american_owned_industry_3
+					has_idea = HON_american_owned_industry_4
+					has_idea = HON_american_owned_industry_5
+					has_idea = HON_american_owned_industry_6
+					has_idea = HON_american_owned_industry_7
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ANTI_AMERICAN_FOCUS
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_full_economic_independence|"
+		EUYL_add_1_civilian = yes 
+	}
+}
+
+## Mobilize the Economy ##
+shared_focus = {
+	id = HON_mobilize_the_economy
+	icon = GFX_focus_generic_mass_production
+	x = 4
+	y = 1
+	relative_position_id = CEA_force_out_the_banana_companies
+	prerequisite = {
+		focus = CEA_force_out_the_banana_companies
+	}
+
+	cost = 10
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	available = {
+		is_subject = no 
+		NOT = {
+			has_idea = CEA_repaying_the_american_debt
+		}
+		if = {
+			limit = {
+				original_tag = HON 
+			}
+			custom_trigger_tooltip = {
+				tooltip = HON_does_not_have_economy_law_american_owned_industry_tt
+				NOT = {
+					OR = {
+						has_idea = HON_american_owned_industry_1
+						has_idea = HON_american_owned_industry_2
+						has_idea = HON_american_owned_industry_3
+						has_idea = HON_american_owned_industry_4
+						has_idea = HON_american_owned_industry_5
+						has_idea = HON_american_owned_industry_6
+						has_idea = HON_american_owned_industry_7
+					}
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_mobilize_the_economy|"
+		EUYL_level_up_conscription_law = yes 
+		EUYL_level_up_mobilization_law = yes
+		EUYL_add_1_military = yes
+	}
+}
+
+shared_focus = {
+	id = CEA_dismantle_the_plantation_monopoly
+	icon = GFX_focus_generic_subjugation
+	x = 2
+	y = 1
+	relative_position_id = CEA_force_out_the_banana_companies
+	prerequisite = {
+		focus = CEA_force_out_the_banana_companies
+	}
+
+	cost = 5
+
+	ai_will_do = {
+		base = 4
+	}
+
+	available = {
+		is_subject = no 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_dismantle_the_plantation_monopoly|"
+		add_political_power = 25
+		unlock_decision_tooltip = CEA_dismantle_the_plantation_in_FROM
+
+		if = {
+			limit = {
+				original_tag = HON 
+			}
+			custom_effect_tooltip = HON_removing_all_plantations_will_remove_poor_banana_exports_national_spirit_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_nationalize_the_industry
+	icon = GFX_ARG_nationalize_industry
+	x = 0
+	y = 1
+	relative_position_id = CEA_force_out_the_banana_companies
+	prerequisite = {
+		focus = CEA_force_out_the_banana_companies
+	}
+
+	cost = 10
+
+	ai_will_do = {
+		base = 4
+	}
+
+	available = {
+		is_subject = no 
+		if = {
+			limit = {
+				original_tag = HON
+			}
+			NOT = {
+				has_country_flag = HON_recently_modified_american_owned_industry_flag
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ANTI_AMERICAN_FOCUS
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_nationalize_the_industry|"
+		add_political_power = 25
+		EUYL_add_1_civilian = yes
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_if_you_still_have_active_plantations_following_occur_tt
+
+		effect_tooltip = {
+			add_stability = -0.05
+		}
+
+		if = {
+			limit = {
+				original_tag = HON
+			}
+			HON_level_down_american_owned_industry = yes
+		}
+		else = {
+			add_ideas = ARG_nationalized_the_industry
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					any_controlled_state = {
+						OR = {
+							has_dynamic_modifier = {
+								modifier = CEA_local_banana_production
+							}
+							has_dynamic_modifier = {
+								modifier = CEA_improved_banana_production
+							}
+						}
+					}
+				}
+				add_stability = -0.05
+			}
+		}
+	}
+}
+
+## Diversify the Economy ##
+shared_focus = {
+	id = HON_diversify_the_economy
+	icon = GFX_focus_AFG_a_modern_economy
+	x = 0
+	y = 2
+	relative_position_id = CEA_nationalize_the_industry
+	prerequisite = {
+		focus = CEA_nationalize_the_industry
+	}
+
+	cost = 10
+
+	allow_branch = {
+		original_tag = HON
+	}
+
+	available = {
+		NOT = {
+			has_country_flag = HON_recently_modified_american_owned_industry_flag
+		}
+		custom_trigger_tooltip = {
+			tooltip = CEA_no_active_plantations_tt
+			NOT = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+		}
+	}
+
+	search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY FOCUS_FILTER_ANTI_AMERICAN_FOCUS }
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_diversify_the_economy|"
+		EUYL_add_1_civilian = yes 
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+		add_timed_idea = {
+			idea = HON_diversified_economy_1
+			days = 365
+		}
+		custom_effect_tooltip = PRU_effect_when_idea_removed_tt
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = HON_diversified_economy_1
+				add_idea = HON_diversified_economy_2
+			}
+		}
+
+		HON_level_down_american_owned_industry = yes
+	}
+}
+
+shared_focus = {
+	id = CEA_an_industrial_economy
+	icon = GFX_focus_generic_low_cost_housing
+	cost = 10
+	x = 1
+	y = 1
+	relative_position_id = CEA_nationalize_the_industry
+	prerequisite = {
+		focus = CEA_nationalize_the_industry
+	}
+	prerequisite = {
+		focus = CEA_dismantle_the_plantation_monopoly
+	}
+
+	ai_will_do = {
+		base = 5
+	}
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = CEA_no_active_plantations_tt
+			NOT = {
+				any_controlled_state = {
+					OR = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+				}
+			}
+		}
+		NOT = {
+			has_idea = CEA_repaying_the_american_debt
+		}
+		if = {
+			limit = {
+				original_tag = GUA
+			}
+			custom_trigger_tooltip = {
+				tooltip = GUA_balanced_development_tt
+				NOT = {
+					OR = {
+						has_idea = GUA_uneven_economic_development_1
+						has_idea = GUA_uneven_economic_development_2
+						has_idea = GUA_uneven_economic_development_3
+					}
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_an_industrial_economy|"
+		EUYL_add_2_civilian = yes
+	}
+}
+
+shared_focus = {
+	id = CEA_depend_further_on_the_united_states
+	icon = GFX_PAR_invite_american_investors
+	x = 4
+	y = 1
+	relative_position_id = CEA_the_economy
+	prerequisite = {
+		focus = CEA_the_economy
+	}
+	mutually_exclusive = {
+		focus = CEA_force_out_the_banana_companies
+	}
+
+	allow_branch = {
+		NOT = {
+			original_tag = PAN
+		}
+	}
+
+	ai_will_do = {
+		base = 8
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = COS
+		}
+	}
+
+	cost = 5
+
+	available = {
+		if = {
+			limit = {
+				original_tag = HON 
+			}
+			NOT = {
+				has_completed_focus = HON_the_future_belongs_to_the_working_class
+			}
+		}
+		has_civil_war = no
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_depend_further_on_the_united_states|"
+		add_political_power = 50
+
+		custom_effect_tooltip = CEA_cost_to_ask_for_financing_reduced_tt
+
+		custom_effect_tooltip = CEA_usa_more_likely_to_demand_profit_cuts_tt
+
+		if = {
+			limit = {
+				original_tag = HON 
+			}
+			custom_effect_tooltip = HON_american_owned_industry_can_be_improved_but_will_be_impossible_to_remove_tt
+		}
+
+		subtract_from_variable = {
+			CEA_request_financing_cost = 15
+		}
+	}
+}
+
+## HONDURAN SUBTREE BANANA PATH ##
+# The black hand of Zemurray #
+shared_focus = {
+	id = HON_the_black_hand_of_zemurray
+	icon = GFX_HON_black_hand_of_zamurray_icon
+	cost = 7.2
+	x = 0
+	y = 1
+
+	allow_branch = {
+		original_tag = HON
+	}
+
+	relative_position_id = CEA_depend_further_on_the_united_states
+
+	prerequisite = {
+		focus = CEA_depend_further_on_the_united_states
+	}
+
+	available = {
+		NOT = {
+			has_war_with = USA
+		}
+		NOT = {
+			has_country_flag = HON_recently_modified_american_owned_industry_flag
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_the_black_hand_of_zemurray|"
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_political_power = 25
+		add_stability = -0.02
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = available_political_advisor
+		show_ideas_tooltip = HON_sam_zemurray_idea
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_you_can_allow_zemurray_to_acquisition_territory_tt
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes 
+					}
+				}
+			}
+			HON_level_up_american_owned_industry = yes
+		}
+	}
+}
+
+## Expand United Fruit's Influence ##
+shared_focus = {
+	id = HON_expand_united_fruits_influence
+	icon = GFX_HON_expand_united_fruit_icon
+	x = 0
+	y = 2
+	relative_position_id = HON_the_black_hand_of_zemurray
+	prerequisite = {
+		focus = HON_the_black_hand_of_zemurray
+	}
+
+	cost = 10 
+
+	available = {
+		OR = {
+			AND = {
+				has_country_flag = CEA_mal_de_panama_flag
+				NOT = {
+					has_idea = CEA_mal_de_panama
+				}
+			}
+			any_controlled_state = {
+				has_dynamic_modifier = {
+					modifier = CEA_state_owned_by_sam_zemurray
+				}
+			}
+			num_of_factories > 9
+		}
+		NOT = {
+			has_country_flag = HON_recently_modified_american_owned_industry_flag
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_expand_united_fruits_influence|"
+		add_political_power = -10
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		EUYL_add_1_civilian = yes
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		swap_ideas = {
+			remove_idea = CEA_united_fruit_company
+			add_idea = CEA_united_fruit_company_2
+		}
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes 
+					}
+				}
+			}
+			HON_level_up_american_owned_industry = yes
+		}
+	}
+}
+
+## Import American Military Companies ##
+shared_focus = {
+	id = CEA_import_american_companies
+	icon = GFX_CEA_import_american_companies_icon
+	x = -2
+	y = 2
+	relative_position_id = CEA_depend_further_on_the_united_states
+	prerequisite = {
+		focus = CEA_depend_further_on_the_united_states
+	}
+
+	cost = 10
+
+	available = {
+		USA = {
+			has_opinion = {
+				target = ROOT
+				value > 50
+			}
+		}
+		if = {
+			limit = {
+				original_tag = HON
+			}
+			NOT = {
+				has_country_flag = HON_recently_modified_american_owned_industry_flag
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_import_american_companies|"
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			custom_effect_tooltip = CEA_lockeed_ford_chrysler_available_as_MIO_tt
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			mio:USA_ford_motor_company_organization = {
+				add_mio_funds = 750
+			}
+			mio:USA_chrysler_organization = {
+				add_mio_funds = 750
+			}
+			mio:USA_lockheed_organization = {
+				add_mio_funds = 750
+			}
+		}
+		else = {
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = lockheed_CEA
+			show_ideas_tooltip = ford_motor_company_CEA
+			show_ideas_tooltip = chrysler_CEA
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		EUYL_add_1_military = yes
+
+		if = {
+			limit = {
+				original_tag = HON
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes 
+					}
+				}
+			}
+			HON_level_up_american_owned_industry = yes
+		}
+	}
+}
+
+### Generic Banana Republic Path ### ## ONLY THIS FOCUS IS SHARED WITH HONDURASSSSS AAAAAAAAAA ##
+shared_focus = {
+	id = CEA_improve_the_plantations
+	icon = GFX_EUYL_bananer
+	cost = 5
+	x = 0
+	y = 1
+	relative_position_id = CEA_depend_further_on_the_united_states
+	prerequisite = {
+		focus = CEA_depend_further_on_the_united_states
+	}
+
+	allow_branch = {
+		NOT = {
+			original_tag = PAN
+		}
+	}
+
+	ai_will_do = {
+		base = 2
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_improve_the_plantations|"
+		add_political_power = 25
+		unlock_decision_tooltip = CEA_improve_the_plantation_in_FROM
+	}
+}
+
+## Unique Honduran Foucs | Restore the Golden Crop
+shared_focus = {
+	id = HON_restore_the_golden_crop
+	icon = GFX_CEA_expand_banana_icon
+	x = -1
+	y = 1
+	relative_position_id = CEA_improve_the_plantations
+	prerequisite = {
+		focus = CEA_improve_the_plantations
+		focus = HON_the_black_hand_of_zemurray
+	}
+
+	allow_branch = {
+		original_tag = HON
+	}
+
+	cost = 5
+
+	available = {
+		has_country_flag = CEA_mal_de_panama_flag
+
+		custom_trigger_tooltip = {
+			tooltip = CEA_any_controlled_state_has_active_banana_plantations_tt
+			any_controlled_state = {
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_restore_the_golden_crop|"
+		custom_effect_tooltip = HON_if_affected_by_mal_de_panama_tt
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = CEA_mal_de_panama
+				add_idea = CEA_protection_over_our_crops
+			}
+			add_stability = 0.05
+			add_political_power = 25
+		}
+		custom_effect_tooltip = CHL_skip_one_line_tt
+		custom_effect_tooltip = HON_if_not_affected_by_mal_de_panama_tt
+		effect_tooltip = {
+			add_stability = 0.03
+			add_political_power = 10
+			add_ideas = CEA_protection_over_our_crops
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					has_idea = CEA_mal_de_panama
+				}
+				swap_ideas = {
+					remove_idea = CEA_mal_de_panama
+					add_idea = CEA_protection_over_our_crops
+				}
+				add_stability = 0.05
+				add_political_power = 25
+			}
+			else = {
+				add_stability = 0.03
+				add_political_power = 10
+				add_ideas = CEA_protection_over_our_crops
+			}
+		}
+	}
+}
+
+## Re-Establish our Foothold in the Banana Market ##
+shared_focus = {
+	id = HON_re_establish_our_foothold_in_the_banana_market
+	icon = GFX_HON_reestablish_banana_market_dominance_icon
+	x = 0
+	y = 2
+	relative_position_id = CEA_improve_the_plantations
+	prerequisite = {
+		focus = CEA_improve_the_plantations
+	}
+
+	cost = 7.2
+
+	available = {
+		OR = {
+			has_idea = free_trade
+			custom_trigger_tooltip = {
+				tooltip = HON_any_controlled_state_has_improved_banana_production_tt
+				any_controlled_state = {
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+		NOT = {
+			has_country_flag = HON_recently_modified_american_owned_industry_flag
+		}
+	}
+
+	allow_branch = {
+		original_tag = HON
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_re_establish_our_foothold_in_the_banana_market|"
+		HON_remove_poor_banana_exports = yes 
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes 
+					}
+				}
+			}
+			HON_level_up_american_owned_industry = yes
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_agriculture_above_all
+	icon = GFX_focus_generic_agricultural_subsidies
+
+	cost = 8
+	ai_will_do = {
+		base = 10
+	}
+
+	x = 0
+	y = 1
+	relative_position_id = CEA_improve_the_plantations
+	prerequisite = {
+		focus = CEA_improve_the_plantations
+	}
+
+	allow_branch = {
+		NOT = {
+			OR = {
+				original_tag = HON
+				original_tag = PAN
+			}
+		}
+	}
+
+	available = {
+		has_country_flag = CEA_mal_de_panama_flag
+
+		any_controlled_state = {
+			OR = {
+				has_dynamic_modifier = {
+					modifier = CEA_local_banana_production
+				}
+				has_dynamic_modifier = {
+					modifier = CEA_improved_banana_production
+				}
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_agriculture_above_all|"
+		add_ideas = CEA_agriculture_above_all_idea
+
+		if = {
+			limit = {
+				has_idea = CEA_mal_de_panama
+			}
+			remove_ideas = CEA_mal_de_panama
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_gold_from_the_soil
+	icon = GFX_CEA_expand_banana_icon
+	x = -1
+	y = 1
+	relative_position_id = CEA_agriculture_above_all
+	prerequisite = {
+		focus = CEA_agriculture_above_all
+	}
+
+	cost = 10
+
+	available = {
+		num_of_factories > 9
+		has_idea = CEA_agriculture_above_all_idea
+		any_controlled_state = {
+			has_dynamic_modifier = {
+				modifier = CEA_improved_banana_production
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_gold_from_the_soil|"
+		EUYL_add_1_civilian = yes
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		swap_ideas = {
+			remove_idea = CEA_agriculture_above_all_idea
+			add_idea = CEA_agriculture_above_all_idea_2
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_USA_root_economic_cooperation
+	dynamic = yes
+
+	icon = {
+		GFX_CEA_america_cooperation_honduras_icon = {
+			original_tag = HON
+		}
+		GFX_CEA_america_cooperation_nicaragua_icon = {
+			OR = {
+				original_tag = NIC
+				original_tag = ELS
+			}
+		}
+		GFX_CEA_america_cooperation_guatemala_icon = {
+			original_tag = GUA
+		}
+		GFX_CEA_america_cooperation_costa_rica_icon = {
+			original_tag = COS
+		}
+		GFX_focus_generic_american_investments = yes
+	}
+
+	offset = {
+		x = 0
+		y = 1
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	cost = 10
+
+	x = 1
+	y = 1
+
+	relative_position_id = CEA_agriculture_above_all
+	prerequisite = {
+		focus = CEA_agriculture_above_all
+		focus = HON_re_establish_our_foothold_in_the_banana_market
+		focus = HON_expand_united_fruits_influence
+	}
+
+	available = {
+		num_of_factories > 9
+		USA = { exists = yes }
+		NOT = {
+			has_war_with = USA
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_USA_root_economic_cooperation|"
+		custom_effect_tooltip = CEA_american_financing_decisions_now_add_civilian_factory_tt
+	}
+}
+
+## Overcoming the Great Depression ##
+shared_focus = {
+	id = HON_overcoming_the_great_depression
+	icon = GFX_focus_generic_economic_recovery
+	x = -1
+	y = 1
+	relative_position_id = HON_re_establish_our_foothold_in_the_banana_market
+	prerequisite = {
+		focus = HON_re_establish_our_foothold_in_the_banana_market
+	}
+	prerequisite = {
+		focus = HON_expand_united_fruits_influence
+	}
+
+	cost = 10
+
+	available = {
+		NOT = {
+			has_country_flag = HON_recently_modified_american_owned_industry_flag
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_overcoming_the_great_depression|"
+		EUYL_add_2_civilian = yes 
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes 
+					}
+				}
+			}
+			HON_level_up_american_owned_industry = yes
+		}
+	}
+}
+
+## Protect the Plantations at all Cost ##
+shared_focus = {
+	id = HON_protect_the_plantations_at_all_cost
+	icon = GFX_HON_protect_plantations_icon
+	x = -1
+	y = 1
+	relative_position_id = HON_expand_united_fruits_influence
+	prerequisite = {
+		focus = HON_expand_united_fruits_influence
+		focus = HON_re_establish_our_foothold_in_the_banana_market
+	}
+
+	cost = 8
+
+	available = {
+		has_civil_war = no 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_MANPOWER
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|HON_protect_the_plantations_at_all_cost|"
+		EUYL_level_up_conscription_law = yes 
+
+		EUYL_add_1_military = yes
+	}
+}
+
+shared_focus = {
+	id = CEA_infraustrcure_investments
+	icon = GFX_focus_generic_road_investment
+	cost = 5
+	x = -7
+	y = 1
+	relative_position_id = CEA_the_economy
+
+	offset = {
+		x = -4
+		y = 0
+		trigger = {
+			original_tag = GUA
+		}
+	}
+
+	offset = {
+		x = -2
+		y = 0
+		trigger = {
+			original_tag = NIC
+		}
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	offset = {
+		x = 2
+		y = 0
+		trigger = {
+			original_tag = PAN
+		}
+	}
+
+	offset = {
+		x = -2
+		y = 0
+		trigger = {
+			original_tag = COS
+		}
+	}
+
+	prerequisite = {
+		focus = CEA_the_economy
+	}
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_infraustrcure_investments|"
+		custom_effect_tooltip = CEA_every_state_with_3_or_less_receive_1_tt
+		every_controlled_state = {
+			limit = {
+				infrastructure < 3
+				is_owned_by = ROOT
+			}
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_timed_idea = {
+			idea = ARG_invest_in_infrastructure
+			days = 365
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_extract_coal
+	icon = GFX_focus_generic_coal_mining
+	cost = 5
+	x = -4
+	y = 1
+	relative_position_id = CEA_infraustrcure_investments
+	prerequisite = {
+		focus = CEA_infraustrcure_investments
+	}
+
+	ai_will_do = {
+		base = 2
+		modifier = {
+			factor = 5
+			num_of_factories > 29
+		}
+	}
+
+	available = {
+		num_of_controlled_states > 0
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_extract_coal|"
+		random_owned_controlled_state = {
+			limit = {
+				is_core_of = ROOT 
+				NOT = {
+					has_state_category = wasteland
+				}
+			}
+			add_resource = {
+				type = coal
+				amount = 5
+			}
+		}
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		unlock_decision_tooltip = augment_the_coal_mines_in_FROM
+	}
+}
+
+shared_focus = {
+	id = CEA_strengthen_the_local_industry
+	icon = GFX_goal_generic_construct_civ_factory
+	x = 2
+	y = 1
+	relative_position_id = CEA_infraustrcure_investments
+	prerequisite = {
+		focus = CEA_infraustrcure_investments
+	}
+
+	available = {
+		if = {
+			limit = {
+				original_tag = GUA
+			}
+			custom_trigger_tooltip = {
+				tooltip = GUA_balanced_development_tt
+				NOT = {
+					OR = {
+						has_idea = GUA_uneven_economic_development_1
+						has_idea = GUA_uneven_economic_development_2
+						has_idea = GUA_uneven_economic_development_3
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				original_tag = NIC 
+			}
+			NOT = {
+				any_controlled_state = {
+					has_dynamic_modifier = {
+						modifier = BOL_underdeveloped_province
+					}
+				}
+			}
+		}
+		is_subject = no
+	}
+
+	cost = 7.2
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_strengthen_the_local_industry|"
+		custom_effect_tooltip = CEA_if_stability_over_70_tt
+
+		effect_tooltip = {
+			EUYL_add_2_civilian = yes
+		}
+
+		custom_effect_tooltip = CEA_if_stability_below_70_tt
+
+		effect_tooltip = {
+			EUYL_add_1_civilian = yes
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					has_stability > 0.7
+				}
+				EUYL_add_2_civilian = yes
+				} else = {
+				EUYL_add_1_civilian = yes
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_open_new_mines
+	icon = GFX_focus_generic_mining_industry
+	cost = 10
+	x = 1
+	y = 1
+	relative_position_id = CEA_strengthen_the_local_industry
+	prerequisite = {
+		focus = CEA_strengthen_the_local_industry
+	}
+
+	available = {
+		num_of_factories > 12
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_open_new_mines|"
+		random_owned_controlled_state = {
+			add_resource = {
+				type = steel
+				amount = 5
+			}
+		}
+		random_owned_controlled_state = {
+			add_resource = {
+				type = chromium
+				amount = 7
+			}
+		}
+		random_owned_controlled_state = {
+			add_resource = {
+				type = tungsten
+				amount = 2
+			}
+		}
+		random_owned_controlled_state = {
+			add_resource = {
+				type = rubber
+				amount = 2
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_the_ROOT_military_industry
+	dynamic = yes
+
+	icon = {
+		GFX_CEA_honduras_military_icon = {
+			original_tag = HON
+		}
+		GFX_CEA_salvador_military_icon = {
+			original_tag = ELS
+		}
+		GFX_CEA_nicaragua_military_icon = {
+			original_tag = NIC
+		}
+		GFX_CEA_panama_military_icon = {
+			original_tag = PAN
+		}
+		GFX_CEA_guatemala_military_icon = {
+			original_tag = GUA
+		}
+		GFX_CEA_costa_rica_military_icon = {
+			original_tag = COS
+		}
+		GFX_focus_generic_military_industry = yes
+	}
+
+	x = -2
+	y = 1
+	relative_position_id = CEA_infraustrcure_investments
+	prerequisite = {
+		focus = CEA_infraustrcure_investments
+	}
+
+	cost = 6
+
+	available = {
+		if = {
+			limit = {
+				original_tag = GUA
+			}
+			custom_trigger_tooltip = {
+				tooltip = GUA_balanced_development_tt
+				NOT = {
+					OR = {
+						has_idea = GUA_uneven_economic_development_1
+						has_idea = GUA_uneven_economic_development_2
+						has_idea = GUA_uneven_economic_development_3
+					}
+				}
+			}
+		}
+		if = {
+			limit = {
+				original_tag = NIC 
+			}
+			NOT = {
+				any_controlled_state = {
+					has_dynamic_modifier = {
+						modifier = BOL_underdeveloped_province
+					}
+				}
+			}
+		}
+		is_subject = no
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ARMY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_ROOT_military_industry|"
+		army_experience = 10
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		EUYL_add_1_military = yes
+	}
+}
+
+shared_focus = {
+	id = CEA_oil_extraction_efforts
+	icon = GFX_CEA_generic_oil_army_icon
+	x = -1
+	y = 1
+	relative_position_id = CEA_the_ROOT_military_industry
+	prerequisite = {
+		focus = CEA_the_ROOT_military_industry
+	}
+
+	cost = 10
+
+	available = {
+		has_civil_war = no
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_oil_extraction_efforts|"
+		EUYL_add_1_military = yes
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		random_owned_controlled_state = {
+			add_resource = {
+				type = oil
+				amount = 4
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_railway_expansion
+	cost = 5
+	icon = GFX_focus_generic_railroad
+	x = 0
+	y = 1
+	relative_position_id = CEA_infraustrcure_investments
+	prerequisite = {
+		focus = CEA_infraustrcure_investments
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_railway_expansion|"
+		add_ideas = CEA_railway_expansion_idea
+	}
+}
+
+
+shared_focus = {
+	id = CEA_transportation_of_goods
+	icon = GFX_focus_SOV_the_road_of_life
+	x = -1
+	y = 1
+	relative_position_id = CEA_strengthen_the_local_industry
+	prerequisite = {
+		focus = CEA_strengthen_the_local_industry
+	}
+	prerequisite = {
+		focus = CEA_railway_expansion
+	}
+
+	cost = 10
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_transportation_of_goods|"
+		if = {
+			limit = {
+				has_idea = CEA_railway_expansion_idea
+			}
+			swap_ideas = {
+				remove_idea = CEA_railway_expansion_idea
+				add_idea = CEA_railway_expansion_idea_2
+			}
+		}
+		else = {
+			swap_ideas = {
+				remove_idea = CEA_railway_expansion_idea_3
+				add_idea = CEA_railway_expansion_idea_4
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_improved_arms_transport
+	icon = GFX_focus_generic_tank_assembly
+	x = 1
+	y = 1
+	relative_position_id = CEA_the_ROOT_military_industry
+	prerequisite = {
+		focus = CEA_the_ROOT_military_industry
+	}
+	prerequisite = {
+		focus = CEA_railway_expansion
+	}
+
+	cost = 10
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_improved_arms_transport|"
+		if = {
+			limit = {
+				has_idea = CEA_railway_expansion_idea
+			}
+			swap_ideas = {
+				remove_idea = CEA_railway_expansion_idea
+				add_idea = CEA_railway_expansion_idea_3
+			}
+		}
+		else = {
+			swap_ideas = {
+				remove_idea = CEA_railway_expansion_idea_2
+				add_idea = CEA_railway_expansion_idea_4
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_root_adjective_scholars
+	icon = GFX_focus_research
+	x = 0
+	y = 2
+	relative_position_id = CEA_railway_expansion
+	prerequisite = {
+		focus = CEA_transportation_of_goods
+		focus = CEA_improved_arms_transport
+	}
+
+	cost = 10
+
+	available = {
+		num_of_factories > 10
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_root_adjective_scholars|"
+		add_research_slot = 1
+
+		if = {
+			limit = {
+				original_tag = HON 
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = HON_manuel_zuniga_huete
+		}
+	}
+}
+
+## Only available for Honduras and Nicaragua | Rosario Mining Company
+shared_focus = {
+	id = CEA_the_rosario_mining_company
+	icon = GFX_goal_generic_construction2
+	x = 0
+	y = 2
+	relative_position_id = CEA_transportation_of_goods
+	prerequisite = {
+		focus = CEA_transportation_of_goods
+	}
+
+	cost = 10
+
+	allow_branch = {
+		OR = {
+			original_tag = HON
+			original_tag = NIC
+		}
+	}
+
+	available = {
+		NOT = {
+			has_war_with = USA
+		}
+		USA = { exists = yes }
+		OR = {
+			has_completed_focus = CEA_depend_further_on_the_united_states
+			has_completed_focus = CEA_force_out_the_banana_companies
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_rosario_mining_company|"
+		random_owned_controlled_state = {
+			add_resource = {
+				type = steel
+				amount = 4
+			}
+		}
+		random_owned_controlled_state = {
+			add_resource = {
+				type = tungsten
+				amount = 2
+			}
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_if_completed_focus_force_out_companies_tt
+
+		custom_effect_tooltip = EUYL_available_as_industrial_concern_tt
+		show_ideas_tooltip = CEA_rosario_mining_company_1
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = CEA_if_completed_focus_depend_on_us_further_tt
+
+		effect_tooltip = {
+			add_ideas = CEA_rosario_mining_company_2
+		}
+
+		hidden_effect = {
+			if = {
+				limit = {
+					has_completed_focus = CEA_depend_further_on_the_united_states
+				}
+				add_ideas = CEA_rosario_mining_company_2
+			}
+		}
+	}
+}
+
+
+#### SHARED ARMED FORCES BRANCHES ####
+shared_focus = {
+	id = CEA_armed_forces
+
+	dynamic = yes
+
+	icon = {
+		GFX_CEA_armed_forces_HON_icon = {
+			original_tag = HON
+		}
+		GFX_CEA_armed_forces_ELS_icon = {
+			original_tag = ELS
+		}
+		GFX_CEA_armed_forces_NIC_icon = {
+			original_tag = NIC
+		}
+		GFX_CEA_armed_forces_PAN_icon = {
+			original_tag = PAN
+		}
+		GFX_CEA_armed_forces_GUA_icon = {
+			original_tag = GUA
+		}
+		GFX_CEA_armed_forces_COS_icon = {
+			original_tag = COS
+		}
+		GFX_goal_generic_army_doctrines = yes
+	}
+
+	x = 75
+	y = 0
+
+	offset = {
+		x = 8
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	offset = {
+		x = 4
+		y = 0
+		trigger = {
+			original_tag = COS
+		}
+	}
+
+	offset = {
+		x = -22
+		y = 0
+		trigger = {
+			has_game_rule = {
+				rule = obsolete_focus_branches_visibility
+				option = HIDE
+			}
+			original_tag = HON
+			OR = {
+				has_completed_focus = HON_no_more_re_elections
+				has_completed_focus = HON_the_mandate_of_tiburicio
+				has_global_flag = HON_sam_zemurray_easter_egg_flag
+			}
+		}
+	}
+
+	# offset = {
+	# 	x = -16
+	# 	y = 0
+	# 	trigger = {
+	# 		has_game_rule = {
+	# 			rule = obsolete_focus_branches_visibility
+	# 			option = HIDE
+	# 		}
+	# 		original_tag = PAN
+	# 		OR = {
+	# 			has_completed_focus = PAN_denounce_the_poor_administration
+	# 			has_completed_focus = PAN_prepare_for_the_getyear_panamanian_general_elections
+	# 		}
+	# 	}
+	# }
+
+	ai_will_do = {
+		base = 2
+	}
+
+	cost = 2.9
+
+	available = {
+		has_civil_war = no 
+		# if = {
+		# 	limit = {
+		# 		original_tag = COS 
+		# 	}
+		# 	OR = {
+		# 		has_completed_focus = COS_the_1936_elections
+		# 		has_completed_focus = COS_tend_to_the_people_of_costa_rica
+		# 	}
+		# }
+	}
+
+	search_filters = {
+		FOCUS_FILTER_AIR_XP FOCUS_FILTER_ARMY_XP FOCUS_FILTER_NAVY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_armed_forces|"
+		army_experience = 10
+		navy_experience = 15
+		air_experience = 15
+	}
+}
+
+shared_focus = {
+	id = CEA_enforce_mandatory_trainings
+	icon = GFX_focus_generic_little_entente
+	cost = 5
+	x = -4
+	y = 1
+	relative_position_id = CEA_armed_forces
+	prerequisite = {
+		focus = CEA_armed_forces
+	}
+
+	ai_will_do = {
+		base = 2
+	}
+
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_enforce_mandatory_trainings|"
+		add_timed_idea = {
+			idea = CEA_enforced_mandatory_training_idea_1
+			days = 365
+		}
+		custom_effect_tooltip = PRU_effect_when_idea_removed_tt
+		effect_tooltip = {
+			swap_ideas = {
+				remove_idea = CEA_enforced_mandatory_training_idea_1
+				add_idea = CEA_enforced_mandatory_training_idea_2
+			}
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		army_experience = 15
+	}
+}
+
+shared_focus = {
+	id = CEA_modernize_our_infantry_equipment
+	icon = GFX_goal_generic_small_arms
+	cost = 7.2
+	x = -2
+	y = 1
+	relative_position_id = CEA_enforce_mandatory_trainings
+	prerequisite = {
+		focus = CEA_enforce_mandatory_trainings
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_modernize_our_infantry_equipment|"
+		add_tech_bonus = {
+			name = ARG_modernize_our_infantry_equipment
+			bonus = 0.75
+			uses = 2
+			category = infantry_weapons
+		}
+	}
+}
+
+shared_focus = {
+	id = CEA_establish_jungle_regiments
+	icon = GFX_BRA_jungle_regiments
+	cost = 8
+	x = 1
+	y = 1
+	relative_position_id = CEA_modernize_our_infantry_equipment
+	prerequisite = {
+		focus = CEA_modernize_our_infantry_equipment
+	}
+
+	cost = 8
+
+	available = {
+		OR = {
+			threat > 0.2
+			has_war_support > 0.5 
+			num_of_controlled_states > 3
+		}
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_establish_jungle_regiments|"
+		add_ideas = CEA_jungle_regiments_idea
+
+		custom_effect_tooltip = EUYL_enables_the_ability_to_cross_the_darien_gap_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = EUYL_darien_crossing_enabled_flag
+					}
+				}
+				set_country_flag = EUYL_darien_crossing_enabled_flag
+			}
+		}
+	}
+}
+
+shared_focus = { ## Military Police 
+	id = CEA_military_police
+	icon = GFX_EUYL_generic_soldier_recruit_icon
+	cost = 10
+	x = 0
+	y = 3
+	relative_position_id = CEA_enforce_mandatory_trainings
+	prerequisite = {
+		focus = CEA_enforce_mandatory_trainings
+	}
+
+	available = {
+		custom_trigger_tooltip = {
+			tooltip = CEA_has_improved_version_of_enforced_mandatory_training_tt
+			OR = {
+				has_idea = CEA_enforced_mandatory_training_idea_2
+				has_idea = CEA_enforced_mandatory_training_idea_3
+			}
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_military_police|"
+		swap_ideas = {
+			remove_idea = CEA_enforced_mandatory_training_idea_2
+			add_idea = CEA_enforced_mandatory_training_idea_3
+		}
+	}
+}
+
+### Import American Weapons ##
+shared_focus = {
+	id = CEA_import_american_weapons
+	icon = GFX_CEA_import_american_weapons_icon
+	cost = 10
+	x = -1
+	y = 1
+	relative_position_id = CEA_modernize_our_infantry_equipment
+	prerequisite = {
+		focus = CEA_modernize_our_infantry_equipment
+	}
+
+	ai_will_do = {
+		base = 2
+	}
+
+	available = {
+		USA = {
+			exists = yes 
+			NOT = {
+				has_war_with = ROOT
+			}
+		}
+		custom_trigger_tooltip = {
+			tooltip = CEA_has_improved_version_of_enforced_mandatory_training_tt
+			OR = {
+				has_idea = CEA_enforced_mandatory_training_idea_2
+				has_idea = CEA_enforced_mandatory_training_idea_3
+			}
+		}
+	}
+	
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_import_american_weapons|"
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_equipment_subsidy = {
+				cic = 500
+				equipment_type = infantry_equipment
+				seller_tags  = { USA }
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = USA
+			}
+		}
+		else = {
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 2000
+				producer = USA
+			}
+		}
+
+		# if = {
+		# 	limit = {
+		# 		original_tag = PAN 
+		# 	}
+		# 	PAN_move_5_towards_america = yes
+		# }
+	}
+}
+
+## Modernize our Artillery 
+shared_focus = {
+	id = CEA_modernize_our_artillery
+	icon = GFX_goal_generic_army_artillery2
+	cost = 7.2
+	x = 3
+	y = 1
+	relative_position_id = CEA_enforce_mandatory_trainings
+	prerequisite = {
+		focus = CEA_enforce_mandatory_trainings
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_modernize_our_artillery|"
+		add_tech_bonus = {
+			name = CEA_modernize_our_artillery
+			bonus = 0.75
+			uses = 2
+			category = artillery
+		}
+	}
+}
+
+## Mobile Warfare ##
+shared_focus = {
+	id = CEA_mobile_warfare
+	icon = GFX_goal_generic_army_motorized
+	cost = 8
+	x = 1
+	y = 1
+	relative_position_id = CEA_enforce_mandatory_trainings
+	prerequisite = {
+		focus = CEA_enforce_mandatory_trainings
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_mobile_warfare|"
+		add_tech_bonus = {
+			name = CEA_mobile_warfare
+			bonus = 0.75
+			uses = 1
+			category = motorized_equipment
+		}
+		add_tech_bonus = {
+			name = CEA_mobile_warfare
+			bonus = 0.75
+			uses = 2
+			category = cat_mechanized_equipment
+		}
+	}
+}
+
+## Armored Production ##
+shared_focus = {
+	id = CEA_armored_effort
+	icon = GFX_focus_generic_tank_production
+	cost = 10
+	x = 0
+	y = 1
+	relative_position_id = CEA_mobile_warfare
+	prerequisite = {
+		focus = CEA_mobile_warfare
+	}
+
+	available = {
+		num_of_factories > 6
+		custom_trigger_tooltip = {
+			tooltip = CEA_has_improved_version_of_enforced_mandatory_training_tt
+			OR = {
+				has_idea = CEA_enforced_mandatory_training_idea_2
+				has_idea = CEA_enforced_mandatory_training_idea_3
+			}
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_armored_effort|"
+		EUYL_add_1_military = yes 
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_tech_bonus = {
+			name = CEA_armored_effort
+			bonus = 0.5
+			uses = 3
+			category = armor
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_breakthrough_progress = {
+			specialization = specialization_land
+			value = 0.5
+		}
+	}
+}
+
+## The Army of ROOT.GetName 
+shared_focus = {
+	id = CEA_the_army_of_ROOT
+	icon = GFX_focus_chi_army_reform
+	cost = 10
+	x = 0
+	y = 1
+	relative_position_id = CEA_military_police
+	prerequisite = {
+		focus = CEA_military_police
+	}
+
+	available = {
+		has_army_manpower = {
+			size > 29999
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_army_of_ROOT|"
+		army_experience = 50
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_doctrine_cost_reduction = {
+			name = CEA_the_army_of_ROOT
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+	}
+}
+
+## Invest in the Airforce ## im genuinely drunk while doing this lmfaooo
+shared_focus = {
+	id = CEA_invest_in_the_airforce
+	icon = GFX_goal_generic_air_fighter
+	cost = 6
+	x = 0
+	y = 1
+	relative_position_id = CEA_armed_forces
+	prerequisite = {
+		focus = CEA_armed_forces
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_invest_in_the_airforce|"
+		add_timed_idea = {
+			idea = ARG_expand_air_force
+			days = 500
+		}
+	}
+}
+
+## Ground Support ##
+shared_focus  = {
+	id = CEA_ground_support
+	icon = GFX_focus_generic_tank_air_support
+	cost = 8
+	x = 0
+	y = 2
+	relative_position_id = CEA_invest_in_the_airforce
+	prerequisite = {
+		focus = CEA_invest_in_the_airforce
+	}
+	prerequisite = {
+		focus = CEA_modernize_our_artillery
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_ground_support|"
+		add_ideas = CEA_ground_support_idea
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_tech_bonus = {
+			name = CEA_ground_support
+			bonus = 0.5
+			uses = 2
+			category = cas_bomber
+		}
+	}
+}
+
+## No Pilot Left Behind ##
+shared_focus = {
+	id = CEA_no_pilot_left_behind
+	icon = GFX_EUYL_generic_pilot_icon
+	cost = 10
+	x = 0
+	y = 1
+	relative_position_id = CEA_ground_support
+	prerequisite = {
+		focus = CEA_ground_support
+	}
+
+	search_filters = {
+		FOCUS_FILTER_AIR_XP FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_no_pilot_left_behind|"
+		air_experience = 50
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_doctrine_cost_reduction = {
+			name = CEA_no_pilot_left_behind
+			cost_reduction = 0.5
+			uses = 2
+			category = air_doctrine
+		}
+	}
+}
+
+## The Naval Forces of ROOT ##
+shared_focus = {
+	id = CEA_the_naval_forces_of_ROOT
+	icon = GFX_focus_generic_navy_battleship2
+	cost = 5
+	x = 5
+	y = 1
+	relative_position_id = CEA_armed_forces
+	prerequisite = {
+		focus = CEA_armed_forces
+	}
+
+	available = {
+		any_controlled_state = {
+			is_coastal = yes 
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_naval_forces_of_ROOT|"
+		navy_experience = 15
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_doctrine_cost_reduction = {
+			name = CEA_the_naval_forces_of_ROOT
+			cost_reduction = 0.1
+			uses = 1
+			category = naval_doctrine
+		}
+	}
+}
+
+### Naval Production ###
+shared_focus = {
+	id = CEA_naval_production
+	icon = GFX_goal_generic_construct_naval_dockyard
+	cost = 7.2
+	x = 2
+	y = 1
+	relative_position_id = CEA_the_naval_forces_of_ROOT
+	prerequisite = {
+		focus = CEA_the_naval_forces_of_ROOT
+	}
+
+	available = {
+		any_controlled_state = {
+			is_coastal = yes 
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_naval_production|"
+		add_ideas = CEA_naval_production_idea
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		EUYL_add_1_dockyard = yes
+	}
+}
+
+## Import Foreign Fighters ##
+shared_focus = {
+	id = CEA_import_foreign_fighters
+	icon = GFX_goal_generic_air_fighter2
+	cost = 10
+	x = 1
+	y = 1
+	relative_position_id = CEA_invest_in_the_airforce
+	prerequisite = {
+		focus = CEA_invest_in_the_airforce
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_import_foreign_fighters|"
+		add_tech_bonus = {
+			name = CEA_import_foreign_fighters
+			bonus = 0.75
+			uses = 2
+			category = light_fighter
+			category = cat_heavy_fighter
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		IF = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_equipment_subsidy = {
+				cic = 500
+				equipment_type = small_plane_airframe
+				seller_tags = { USA JAP ENG FRA ITA GER SOV } 
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_equipment_to_stockpile = { 
+					type = small_plane_airframe_0
+					amount = 10
+					producer = ENG
+				}
+				add_equipment_to_stockpile = { 
+					type = small_plane_airframe_1
+					amount = 10
+					producer = GER
+				}
+			}
+			ELSE = {
+				add_equipment_to_stockpile = { 
+					type = fighter_equipment_1
+					amount = 10
+					producer = ENG
+				}
+				add_equipment_to_stockpile = { 
+					type = fighter_equipment_1
+					amount = 10
+					producer = GER
+				}
+			}
+		}
+		ELSE = {
+			IF = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_equipment_to_stockpile = { 
+					type = small_plane_airframe_0
+					amount = 25
+					producer = ENG
+				}
+				add_equipment_to_stockpile = { 
+					type = small_plane_airframe_1
+					amount = 25
+					producer = GER
+				}
+			}
+			ELSE = {
+				add_equipment_to_stockpile = { 
+					type = fighter_equipment_1
+					amount = 25
+					producer = ENG
+				}
+				add_equipment_to_stockpile = { 
+					type = fighter_equipment_1
+					amount = 25
+					producer = GER
+				}
+			}
+		}		
+	}
+}
+
+shared_focus = {
+	id = CEA_fund_bomber_production
+	icon = GFX_focus_SWE_marauder_bombers
+	cost = 10
+	x = 3
+	y = 1
+	relative_position_id = CEA_invest_in_the_airforce
+	prerequisite = {
+		focus = CEA_invest_in_the_airforce
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_fund_bomber_production|"
+		add_tech_bonus = {
+			name = CEA_fund_bomber_production
+			bonus = 0.5
+			uses = 2
+			category = tactical_bomber
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_breakthrough_progress = {
+			specialization = specialization_air
+			value = 0.5
+		}
+	}
+}
+
+## Screening Ships ##
+shared_focus = {
+	id = CEA_screening_ships
+	icon = GFX_focus_generic_destroyer
+	cost = 10
+	x = 0
+	y = 1
+	relative_position_id = CEA_the_naval_forces_of_ROOT
+	prerequisite = {
+		focus = CEA_the_naval_forces_of_ROOT
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_screening_ships|"
+		add_tech_bonus = {
+			name = CEA_screening_ships
+			bonus = 1.0
+			uses = 1
+			category = ss_tech
+		}
+		add_tech_bonus = {
+			name = CEA_screening_ships
+			bonus = 1.0
+			uses = 1
+			category = dd_tech
+		}
+	}
+}
+
+## Produce Naval Bomber ##
+shared_focus = {
+	id = CEA_produce_naval_bombers
+	icon = GFX_goal_generic_air_naval_bomber
+	cost = 10
+	x = -1
+	y = 1
+	relative_position_id = CEA_screening_ships
+	prerequisite = {
+		focus = CEA_screening_ships
+	}
+	prerequisite = {
+		focus = CEA_fund_bomber_production
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_produce_naval_bombers|"
+		add_ideas = CEA_produce_naval_bombers_idea
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_tech_bonus = {
+			name = CEA_produce_naval_bombers
+			bonus = 0.5
+			uses = 1
+			category = naval_air
+		}
+		add_tech_bonus = {
+			name = CEA_produce_naval_bombers
+			bonus = 0.65
+			uses = 1
+			category = naval_bomber
+		}	
+	}
+}
+
+## Heavy Ship Effort ##
+shared_focus = {
+	id = CEA_heavy_ship_effort
+	icon = GFX_goal_generic_navy_battleship
+	cost = 10
+	x = 1
+	y = 1
+	relative_position_id = CEA_screening_ships
+	prerequisite = {
+		focus = CEA_screening_ships
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_heavy_ship_effort|"
+		add_tech_bonus = {
+			name = CEA_heavy_ship_effort
+			bonus = 1.0
+			uses = 1
+			category = bb_tech
+		}
+		add_tech_bonus = {
+			name = CEA_heavy_ship_effort
+			bonus = 0.75
+			uses = 2
+			#category = cl_tech	
+			category = ca_tech	
+		}
+	}
+}
+
+### Breakthrough in our Naval Technology ##
+shared_focus = {
+	id = CEA_breakthrough_in_our_naval_technology
+	icon = GFX_focus_generic_navy_research_bonus
+	cost = 10
+	x = 0
+	y = 2
+	relative_position_id = CEA_screening_ships
+	prerequisite = {
+		focus = CEA_screening_ships
+	}
+
+	available = {
+		has_navy_size = {
+			size > 9
+		}
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH FOCUS_FILTER_NAVY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_breakthrough_in_our_naval_technology|"
+		navy_experience = 50
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_breakthrough_progress = {
+			specialization = specialization_naval
+			value = 0.5
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_doctrine_cost_reduction = {
+			name = CEA_breakthrough_in_our_naval_technology
+			cost_reduction = 0.5
+			uses = 2
+			category = naval_doctrine
+		}
+	}
+}
+
+### JOINT CENTRAL AMERICAN FOCUSES WHEN IN FACTION ###
+joint_focus = {
+	id = CEA_the_defense_pact
+	icon = GFX_CEA_the_defense_pact_icon
+	relative_position_id = CEA_the_economy
+	x = 7
+	y = 6
+
+	offset = {
+		x = 2
+		y = 1
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	offset = {
+		x = 0
+		y = 2
+		trigger = {
+			original_tag = PAN
+		}
+	}
+
+	offset = {
+		x = -2
+		y = 0
+		trigger = {
+			original_tag = GUA
+		}
+	}
+
+	offset = {
+		x = 0
+		y = 2
+		trigger = {
+			OR = {
+				original_tag = GUA
+				original_tag = ELS
+				original_tag = NIC
+				original_tag = COS
+			}
+		}
+	}
+
+	cost = 2.9
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes
+	}
+
+    cancel_if_invalid = yes
+    continue_if_invalid = no
+    available_if_capitulated = no
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = { CEA_basic_available_trigger = yes }
+
+	search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_defense_pact|"
+		custom_effect_tooltip = CEA_add_national_defense_pact_ideas_tt
+		hidden_effect = {
+			add_dynamic_modifier = {
+				modifier = CEA_defense_pact_army
+			}
+			add_dynamic_modifier = {
+				modifier = CEA_defense_pact_industry
+			}
+			add_dynamic_modifier = {
+				modifier = CEA_defense_pact_politics
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_stability = 0.02
+		add_political_power = 25
+	}
+
+	completion_reward_joint_member = {
+		add_stability = 0.01 
+		add_political_power = 15
+	}
+}
+
+joint_focus = {
+	id = CEA_prevent_foreign_political_influence
+	icon = GFX_EUYL_generic_no_spy_icon
+	x = 0
+	y = 2
+	relative_position_id = CEA_the_defense_pact
+	prerequisite = {
+		focus = CEA_the_defense_pact
+	}
+
+	cost = 5
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_prevent_foreign_political_influence|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_politics_ns_intro
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_drift_defence_factor = 0.2
+				tooltip = drift_defence_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_political_power = 15
+		if = {
+			limit = {
+				is_in_faction = yes 
+				has_dlc = "No Compromise, No Surrender"
+			}
+			event_target:CENTRAL_AMERICAN_FACTION_CREATOR = {
+				add_faction_goal_slot = {
+					category  = short_term
+					value = 1 
+				}
+			}
+		}
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_drift_defence_factor = 0.2
+			}
+		}
+	}
+}
+
+### Enhance Foreign Relations
+joint_focus = {
+	id = CEA_enhance_foreign_relations
+	icon = GFX_focus_RAJ_to_shake_the_world
+	x = 1
+	y = 1
+	relative_position_id = CEA_prevent_foreign_political_influence
+	prerequisite = {
+		focus = CEA_prevent_foreign_political_influence
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_enhance_foreign_relations|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_politics_ns_intro
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_improve_relations_maintain_cost_factor = -0.25
+				tooltip = improve_relations_maintain_cost_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_improve_relations_maintain_cost_factor = -0.25
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		
+	}
+}
+
+### Embrace Foreign Trade ##
+joint_focus = {
+	id = CEA_embrace_foreign_trade
+	icon = GFX_goal_generic_positive_trade_relations
+	x = 0
+	y = 2
+	relative_position_id = CEA_enhance_foreign_relations
+	prerequisite = {
+		focus = CEA_enhance_foreign_relations
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMIC_GROWTH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_embrace_foreign_trade|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_politics_ns_intro
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_trade_laws_cost_factor = -0.1
+				tooltip = trade_laws_cost_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_timed_idea = {
+			idea = CEA_trade_initiative_originator
+			days = 365
+		}
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_trade_laws_cost_factor = -0.1
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_timed_idea = {
+			idea = CEA_trade_initiative_member
+			days = 300
+		}
+	}
+}
+
+### Regional Political Reforms ###
+joint_focus = {
+	id = CEA_regional_political_reforms
+	icon = GFX_CEA_political_reforms_icon
+	x = -1
+	y = 1
+	relative_position_id = CEA_prevent_foreign_political_influence
+	prerequisite = {
+		focus = CEA_prevent_foreign_political_influence
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+		has_civil_war = no
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward_joint_originator = {
+		add_political_power = 50
+	}
+
+	completion_reward_joint_member = {
+		add_political_power = 30
+	}
+}
+
+### Establish a Unified Parliament ###
+joint_focus = {
+	id = CEA_establish_a_unified_parliament
+	icon = GFX_focus_AFG_parliamentary_democracy
+	x = 1
+	y = 1
+	relative_position_id = CEA_regional_political_reforms
+	prerequisite = {
+		focus = CEA_regional_political_reforms
+	}
+	prerequisite = {
+		focus = CEA_enhance_foreign_relations
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_establish_a_unified_parliament|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_politics_ns_intro
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_political_power_factor = 0.1
+				tooltip = political_power_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_political_power_factor = 0.1
+			}
+		}
+	}
+}
+
+### Cooperate with the local Manufacturers ###
+joint_focus = {
+	id = CEA_cooperate_with_the_local_manufacturers
+	icon = GFX_goal_generic_production
+	x = 0
+	y = 2
+	relative_position_id = CEA_regional_political_reforms
+	prerequisite = {
+		focus = CEA_regional_political_reforms
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_POLITICAL
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_cooperate_with_the_local_manufacturers|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_politics_ns_intro
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_economy_cost_factor = -0.1
+				tooltip = economy_cost_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_timed_idea = {
+			idea = CEA_manufacturing_initiative_originator
+			days = 240
+		}
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_political_economy_cost_factor = -0.1
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_timed_idea = {
+			idea = CEA_manufacturing_initiative_member
+			days = 180
+		}
+	}
+}
+
+## No Compromise on our Future
+joint_focus = {
+	id = CEA_no_compromise_on_our_future
+	icon = GFX_focus_freedom
+	x = -1
+	y = 1
+	relative_position_id = CEA_embrace_foreign_trade
+	prerequisite = {
+		focus = CEA_embrace_foreign_trade
+	}
+	prerequisite = {
+		focus = CEA_cooperate_with_the_local_manufacturers
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+		has_civil_war = no
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_STABILITY
+	}
+
+	completion_reward_joint_originator = {
+		add_stability = 0.1
+	}
+
+	completion_reward_joint_member = {
+		add_stability = 0.05
+	}
+}
+
+### Economic Cooperation 
+joint_focus = {
+	id = CEA_economic_cooperation
+	icon = GFX_focus_generic_industry_3
+	x = -5
+	y = 1
+	relative_position_id = CEA_the_defense_pact
+	prerequisite = {
+		focus = CEA_the_defense_pact
+	}
+
+	cost = 5
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_economic_cooperation|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_industrial_complex_factor = 0.05
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_industrial_complex_factor = 0.05
+			}
+		}
+	}
+}
+
+## Peg our Currencies to the same rate
+joint_focus = {
+	id = CEA_peg_our_currencies_to_the_same_rate
+	icon = GFX_focus_mex_privatisation
+	x = -3
+	y = 1
+	relative_position_id = CEA_the_defense_pact
+	prerequisite = {
+		focus = CEA_the_defense_pact
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_peg_our_currencies_to_the_same_rate|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_factory_max_efficiency_factor = 0.03
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_factory_max_efficiency_factor = 0.03
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+		}
+	}
+}
+
+## Improved Consumer Purchasing Power
+joint_focus = {
+	id = CEA_improved_consumer_purchasing_power
+	icon = GFX_focus_RAJ_trickle_down_economics
+	x = 0
+	y = 1
+	relative_position_id = CEA_peg_our_currencies_to_the_same_rate
+	prerequisite = {
+		focus = CEA_peg_our_currencies_to_the_same_rate
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_improved_consumer_purchasing_power|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industrial_capacity_factory = 0.02
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industry_free_repair_factor = 0.05
+				tooltip = MODIFIER_INDUSTRY_FREE_REPAIR_FACTOR
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industrial_capacity_factory = 0.02
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_consumer_goods_factor = -0.05
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industry_free_repair_factor = 0.05
+			}
+		}
+	}
+}
+
+## Push Joint Industrial Reforms ##
+joint_focus = {
+	id = CEA_push_joint_industrial_reforms
+	icon = GFX_goal_generic_construct_civ_factory
+	x = -1
+	y = 3
+	relative_position_id = CEA_peg_our_currencies_to_the_same_rate
+	prerequisite = {
+		focus = CEA_peg_our_currencies_to_the_same_rate
+	}
+	prerequisite = {
+		focus = CEA_economic_cooperation
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_push_joint_industrial_reforms|"
+		EUYL_add_1_civilian = yes 
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_line_change_production_efficiency_factor = 0.05
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_line_change_production_efficiency_factor = 0.05
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+		}
+	}
+}
+
+## Establish a regional Electrical Grid ##
+joint_focus = {
+	id = CEA_establish_a_regional_electrical_grid
+	icon = GFX_focus_generic_electrification
+	x = -1
+	y = 1
+	relative_position_id = CEA_economic_cooperation
+	prerequisite = {
+		focus = CEA_economic_cooperation
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_establish_a_regional_electrical_grid|"
+		unlock_decision_tooltip = { 
+			decision = CEA_construct_a_power_grid_in_FROM
+			show_modifiers = yes 
+			show_effect_tooltip = yes 
+		}
+		custom_effect_tooltip = EUYL_decisions_will_be_available_in_economic_policy_tt
+	}
+
+	completion_reward_joint_originator = {
+		random_owned_controlled_state = {
+			add_extra_state_shared_building_slots = 1
+		}
+	}
+}
+
+## Improve the Rails ##
+joint_focus = {
+	id = CEA_improve_the_rails
+	icon = GFX_focus_generic_railroad
+	x = -1
+	y = 1
+	relative_position_id = CEA_establish_a_regional_electrical_grid
+	prerequisite = {
+		focus = CEA_establish_a_regional_electrical_grid
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		any_controlled_state = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_power_grid_present_in_this_state_tt
+				has_dynamic_modifier = {
+					modifier = PAR_power_grid_present
+				}
+			}
+		}
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_improve_the_rails|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_rail_way_factor = 0.1
+				tooltip = production_speed_rail_way_factor_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_supply_node_factor = 0.1
+				tooltip = production_speed_supply_node_factor_tt
+			}
+		}
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_supply_node_range = 0.05 tooltip = supply_node_range_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_rail_way_factor = 0.1
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_supply_node_factor = 0.1
+			}
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_supply_node_range = 0.05 }
+		}
+	}
+}
+
+## Joint Urban Planning ##
+joint_focus = {
+	id = CEA_joint_urban_planning
+	icon = GFX_focus_generic_low_cost_housing
+	x = 0
+	y = 2
+	relative_position_id = CEA_establish_a_regional_electrical_grid
+	prerequisite = {
+		focus = CEA_establish_a_regional_electrical_grid
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		any_controlled_state = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_power_grid_present_in_this_state_tt
+				has_dynamic_modifier = {
+					modifier = PAR_power_grid_present
+				}
+			}
+		}
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_joint_urban_planning|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_global_building_slots_factor = 0.1
+				tooltip = global_building_slots_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_global_building_slots_factor = 0.1
+			}
+		}
+	}
+}
+
+## Standardize our Manufacturing ##
+joint_focus = {
+	id = CEA_standardize_our_manufacturing
+	icon = GFX_focus_generic_reorient_production
+	x = 1
+	y = 1
+	relative_position_id = CEA_push_joint_industrial_reforms
+	prerequisite = {
+		focus = CEA_push_joint_industrial_reforms
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		num_of_factories > 9
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_standardize_our_manufacturing|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industrial_capacity_factory = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_arms_factory_factor = 0.05
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_industrial_capacity_factory = 0.05
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_arms_factory_factor = 0.05
+			}
+		}
+	}
+}
+
+## The Mines are Calling ##
+joint_focus = {
+	id = CEA_the_mines_are_calling
+	icon = GFX_focus_generic_resource_extraction
+	x = -1
+	y = 1
+	relative_position_id = CEA_cooperate_with_the_local_manufacturers
+	prerequisite = {
+		focus = CEA_cooperate_with_the_local_manufacturers
+	}
+	prerequisite = {
+		focus = CEA_standardize_our_manufacturing
+	}
+
+	cost = 10 
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		num_of_controlled_states > 0
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_mines_are_calling|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_local_resources_factor = 0.05
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_lack_of_resource_penalty_factor = -0.1
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		EUYL_add_1_civilian = yes 
+		random_owned_controlled_state = {
+			add_resource = {
+				type = steel
+				amount = 5
+			}
+		}
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_local_resources_factor = 0.05
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_lack_of_resource_penalty_factor = -0.1
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		random_owned_controlled_state = {
+			add_resource = {
+				type = steel
+				amount = 2
+			}
+			add_resource = {
+				type = chromium
+				amount = 1
+			}
+		}
+	}
+}
+
+## An Industry that Keeps Growing 
+joint_focus = {
+	id = CEA_an_industry_that_keeps_growing
+	icon = GFX_CEA_industry_forward_icon
+	x = -1
+	y = 2
+	relative_position_id = CEA_push_joint_industrial_reforms
+	prerequisite = {
+		focus = CEA_push_joint_industrial_reforms
+	}
+	prerequisite = {
+		focus = CEA_joint_urban_planning
+	}
+
+	cost = 10 
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_an_industry_that_keeps_growing|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_industrial_complex_factor = 0.02
+				tooltip = production_speed_industrial_complex_factor_tt
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_line_change_production_efficiency_factor = 0.05
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		EUYL_add_2_civilian = yes 
+		hidden_effect = {
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_industrial_complex_factor = 0.02
+			}
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_line_change_production_efficiency_factor = 0.05
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		EUYL_add_1_civilian = yes 
+	}
+}
+
+### Joint Military Exercises ###
+joint_focus = {
+	id = CEA_joint_military_exercises
+	icon = GFX_ARG_urban_militias
+	x = 4
+	y = 1
+	relative_position_id = CEA_the_defense_pact
+	prerequisite = {
+		focus = CEA_the_defense_pact
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_joint_military_exercises|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_max_command_power = 20 tooltip = max_command_power_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		army_experience = 30
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_max_command_power = 20 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		army_experience = 20
+	}
+}
+
+### Pefect Flexible Maneuverability
+joint_focus = {
+	id = CEA_perfect_flexible_maneuverability
+	icon = GFX_focus_generic_truck
+	x = -1
+	y = 1
+	relative_position_id = CEA_joint_military_exercises
+	prerequisite = {
+		focus = CEA_joint_military_exercises
+	}
+
+	cost = 7.2
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_perfect_flexible_maneuverability|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_speed_factor = 0.05 tooltip = army_speed_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_org_loss_when_moving = -0.05 tooltip = org_loss_when_moving_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_motorized_attack_factor = 0.03 tooltip = motorized_attack_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_tech_bonus = {
+			name = ARG_modernize_our_motorized
+			bonus = 0.5
+			uses = 2
+			category = motorized_equipment
+		}
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_speed_factor = 0.05 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_org_loss_when_moving = -0.05 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_motorized_attack_factor = 0.03 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_tech_bonus = {
+			name = ARG_modernize_our_motorized
+			bonus = 0.4
+			uses = 1
+			category = motorized_equipment
+		}
+	}
+}
+
+## Pursue the Tank Doctrine ##
+joint_focus = {
+	id = CEA_pursue_the_tank_doctrine
+	icon = GFX_focus_generic_tank_assault
+	x = 0
+	y = 1
+	relative_position_id = CEA_perfect_flexible_maneuverability
+	prerequisite = {
+		focus = CEA_perfect_flexible_maneuverability
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_pursue_the_tank_doctrine|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_armor_attack_factor = 0.1 tooltip = army_armor_attack_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_tech_bonus = {
+			name = CEA_pursue_the_tank_doctrine
+			bonus = 0.75
+			uses = 2
+			category = armor
+		}
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_armor_attack_factor = 0.1 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		add_tech_bonus = {
+			name = CEA_pursue_the_tank_doctrine
+			bonus = 0.5
+			uses = 2
+			category = armor
+		}
+	}
+}
+
+### Tactical Cooperation ###
+joint_focus = {
+	id = CEA_tactical_cooperation
+	icon = GFX_focus_generic_military_academy
+	x = 1
+	y = 1
+	relative_position_id = CEA_joint_military_exercises
+	prerequisite = {
+		focus = CEA_joint_military_exercises
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_tactical_cooperation|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_planning_speed = 0.05 tooltip = planning_speed_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_tech_bonus = {
+			name = CEA_pursue_the_tank_doctrine
+			bonus = 0.75
+			uses = 2
+			category = armor
+		}
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_planning_speed = 0.05 }
+		}
+	}
+}
+
+## Outplay our Opponents Tactically ###
+joint_focus = {
+	id = CEA_outplay_our_opponents_tactically
+	icon = GFX_EUYL_generic_tactics_icon
+	x = 0
+	y = 1
+	relative_position_id = CEA_tactical_cooperation
+	prerequisite = {
+		focus = CEA_tactical_cooperation
+	}
+
+	cost = 10 
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_outplay_our_opponents_tactically|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_attack_factor = 0.05 tooltip = army_core_attack_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_defence_factor = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_attack_factor = 0.05 tooltip = army_attack_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		army_experience = 10
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_attack_factor = 0.07 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_defence_factor = 0.07 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_attack_factor = 0.05 }
+		}
+	}
+}
+
+## Regional Conscription ###
+joint_focus = {
+	id = CEA_regional_conscription
+	icon = GFX_EUYL_generic_soldier_recruit_icon
+	x = 0
+	y = 3
+	relative_position_id = CEA_joint_military_exercises
+	prerequisite = {
+		focus = CEA_joint_military_exercises
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_regional_conscription|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_conscription = 0.01 tooltip = conscription_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_conscription_factor = 0.05 tooltip = conscription_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		add_manpower = 10000
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_conscription = 0.01 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_conscription_factor = 0.05 }
+		}
+	}
+}
+
+## Import Foreign Guns ##
+joint_focus = {
+	id = CEA_import_foreign_guns
+	icon = GFX_focus_ETH_freedom_at_gunpoint
+	x = -1
+	y = 1
+	relative_position_id = CEA_regional_conscription
+	prerequisite = {
+		focus = CEA_regional_conscription
+	}
+
+	cost = 6
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	completion_reward_joint_originator = {
+		random_list = {
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1250
+					producer = ITA
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1250
+					producer = SOV
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1250
+					producer = ENG
+				}
+			}
+			40 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1250
+					producer = USA
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1250
+					producer = GER
+				}
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		random_list = {
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 750
+					producer = ITA
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 750
+					producer = SOV
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 750
+					producer = ENG
+				}
+			}
+			40 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 750
+					producer = USA
+				}
+			}
+			20 = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 750
+					producer = GER
+				}
+			}
+		}
+	}
+}
+
+### A Military Economy ###
+joint_focus = {
+	id = CEA_a_military_economy
+	icon = GFX_BRA_generic_military
+	x = 4
+	y = 1
+	relative_position_id = CEA_joint_military_exercises
+	prerequisite = {
+		focus = CEA_joint_military_exercises
+	}
+
+	cost = 8
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_a_military_economy|"
+		EUYL_add_1_military = yes
+	}
+}
+
+## Invest in the Navy ##
+joint_focus = {
+	id = CEA_invest_in_the_navy
+	icon = GFX_goal_generic_construct_naval_dockyard
+	x = 1
+	y = 1
+	relative_position_id = CEA_a_military_economy
+	prerequisite = {
+		focus = CEA_a_military_economy
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		any_controlled_state = {
+			is_coastal = yes
+		}
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_invest_in_the_navy|"
+		EUYL_add_1_dockyard = yes
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_industry_production_speed_dockyard_factor = 0.05 tooltip = production_speed_dockyard_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_industry_production_speed_dockyard_factor = 0.05 }
+		}
+	}
+}
+
+## Allocate Fuel for our Armies ##
+joint_focus = {
+	id = CEA_allocate_fuel_for_our_armies
+	icon = GFX_focus_generic_stockpile_fuel
+	x = -1
+	y = 1
+	relative_position_id = CEA_a_military_economy
+	prerequisite = {
+		focus = CEA_a_military_economy
+	}
+	
+	cost = 8
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_allocate_fuel_for_our_armies|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_fuel_gain_factor = 0.05 tooltip = fuel_gain_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_supply_consumption_factor = -0.05 tooltip = supply_consumption_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_fuel_gain_factor = 0.05 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_supply_consumption_factor = -0.05 }
+		}
+	}
+}
+
+## Threats All Around ##
+joint_focus = {
+	id = CEA_threats_all_around
+	icon = GFX_CEA_threats_around_icon
+	x = 0
+	y = 2
+	relative_position_id = CEA_a_military_economy
+	prerequisite = {
+		focus = CEA_a_military_economy
+	}
+
+	cost = 10 
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		has_army_manpower = {
+			size > 19999
+		}
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_threats_all_around|"
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_defence_factor = 0.05 tooltip = army_core_defence_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_war_stability_factor = 0.05 tooltip = war_stability_factor_tt }
+		}
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_industry_tt
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_arms_factory_factor = 0.05
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+		}
+	}
+
+	completion_reward_joint_originator = {
+		EUYL_add_2_military = yes 
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_army_core_defence_factor = 0.05 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_war_stability_factor = 0.05 }
+			add_to_variable = {
+				global.CEA_DEFENSE_PACT_industry_production_speed_arms_factory_factor = 0.05
+			}
+		}
+	}
+
+	completion_reward_joint_member = {
+		EUYL_add_1_military = yes
+	}
+}
+
+### The Army of Central America ###
+joint_focus = {
+	id = CEA_the_army_of_central_america
+	icon = GFX_CEA_army_of_central_america_icon
+	x = -2
+	y = 1
+	relative_position_id = CEA_threats_all_around
+	prerequisite = {
+		focus = CEA_threats_all_around
+	}
+	prerequisite = {
+		focus = CEA_regional_conscription
+	}
+
+	cost = 10
+
+	text_icon = EUYL_CEA_focus_style
+
+	available = {
+		has_army_manpower = {
+			size > 34999
+		}
+		CEA_basic_available_trigger = yes 
+	}
+
+	ai_will_do = {
+		factor = 1
+	}
+
+	joint_trigger = {
+		CEA_basic_available_trigger = yes 
+	}
+
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP FOCUS_FILTER_WAR_SUPPORT
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|CEA_the_army_of_central_america|"
+		add_war_support = 0.05
+		effect_tooltip = {
+			custom_effect_tooltip = CEA_modify_defense_pact_army_tt
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_experience_gain_army_factor = 0.1 tooltip = experience_gain_army_factor_tt }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_land_doctrine_cost_factor = -0.1 tooltip = land_doctrine_cost_factor_tt }
+		}
+	}
+
+	completion_reward_joint_originator = {
+		army_experience = 40
+		add_command_power = 35
+		hidden_effect = {
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_experience_gain_army_factor = 0.1 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_war_stability_factor = 0.05 }
+			add_to_variable = { global.CEA_DEFENSE_PACT_army_land_doctrine_cost_factor = -0.1 }
+		}
+	}
+
+	completion_reward_joint_member = {
+		army_experience = 25
+		add_command_power = 15
+	}
+}

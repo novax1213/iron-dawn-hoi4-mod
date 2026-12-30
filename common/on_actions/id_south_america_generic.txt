@@ -1,0 +1,25 @@
+# Existing campaigns and scripted tree swaps after civil wars or confederation.
+on_actions = {
+    on_weekly = {
+        effect = {
+            if = {
+                limit = {
+                    NOT = { original_tag = BRA }
+                    NOT = { original_tag = ARG }
+                    NOT = { original_tag = VEN }
+                    OR = {
+                        has_focus_tree = bolivia_focus
+                        has_focus_tree = chile_focus
+                        has_focus_tree = colombia_focus
+                        has_focus_tree = ecuador_tree
+                        has_focus_tree = paraguay_focus
+                        has_focus_tree = peru_focus
+                        has_focus_tree = uruguay_focus
+                        has_focus_tree = PBC_focus_tree
+                    }
+                }
+                load_focus_tree = { tree = generic_focus keep_completed = yes }
+            }
+        }
+    }
+}

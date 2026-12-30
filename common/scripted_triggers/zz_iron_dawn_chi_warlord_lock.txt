@@ -1,0 +1,21 @@
+# Iron Dawn: China cannot carve up the Chinese warlords it holds as subjects; it has to integrate them.
+# Same for Germany and its Reichsbund members.
+# scope: state, ROOT: the player using the transfer tool
+iron_dawn_chi_warlord_locked = {
+	OR = {
+		AND = {
+			ROOT = { original_tag = CHI }
+			owner = {
+				is_chinese_warlord = yes
+				is_subject_of = ROOT
+			}
+		}
+		AND = {
+			ROOT = { original_tag = GER }
+			owner = {
+				has_autonomy_state = autonomy_ger_reichsbund
+				is_subject_of = ROOT
+			}
+		}
+	}
+}

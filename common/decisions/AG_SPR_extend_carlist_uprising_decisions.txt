@@ -1,0 +1,67 @@
+political_actions = {
+
+	IRON_DAWN_SPR_carlist_reinforcement_mission = {
+		icon = generic_ignite_civil_war
+
+		allowed = {
+			original_tag = SPR
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		priority = 10
+
+		fire_only_once = no
+
+		days_mission_timeout = 100
+
+		is_good = yes
+
+		cancel_if_not_visible = yes
+
+		activation = {
+			always = no
+		}
+
+		visible = {
+			has_active_mission = SPA_carlist_uprising_mission
+		}
+
+		timeout_effect = {
+			if = {
+				limit = {
+					has_active_mission = SPA_carlist_uprising_mission
+				}
+				add_days_mission_timeout = {
+					mission = SPA_carlist_uprising_mission
+					days = 30
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_SPR_extend_carlist_uprising = {
+		icon = generic_ignite_civil_war
+
+		allowed = {
+			original_tag = SPR
+		}
+
+		visible = {
+			has_active_mission = SPA_carlist_uprising_mission
+			NOT = { has_active_mission = IRON_DAWN_SPR_carlist_reinforcement_mission }
+		}
+
+		cost = 50
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_SPR_extend_carlist_uprising|"
+			activate_mission = IRON_DAWN_SPR_carlist_reinforcement_mission
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+}

@@ -1,0 +1,66 @@
+mountaineers_ITA = {
+	available_for = {
+		ITA
+	}
+	role = mountaineers
+	front_role_override = offence
+	upgrade_prio = {
+		base = 8
+		modifier = {
+			factor = 0
+			NOT = { has_tech = tech_mountaineers }
+		}
+	}
+	mountaineers_ITA_default = {
+		upgrade_prio = {
+			base = 1
+		}
+		target_template = {
+			support = {
+				artillery = 1
+				anti_tank = 1
+				medium_flame_tank = 1
+				anti_air = 1
+				engineer = 1
+				logistics_company = 1
+			}
+			regimental_support = {
+				fire_support = 5
+			}
+			regiments = {
+				mountaineers = 18
+			}
+		}
+	}
+}
+
+infantry_ITA = {
+	available_for = {
+		ITA
+	}
+	role = infantry
+	upgrade_prio = {
+		base = 200
+	}
+	infantry_default_ITA = {
+		upgrade_prio = {
+			factor = 22
+		}
+		target_template = {
+			support = {
+				engineer = 1
+				artillery = 1
+				anti_air = 1
+				rangers_support = 1
+				medium_flame_tank = 1
+			}
+			regiments = {
+				infantry = 10
+				anti_tank_brigade = 1
+			}
+			regimental_support = {
+				fire_support = 3
+			}
+		}
+	}
+}

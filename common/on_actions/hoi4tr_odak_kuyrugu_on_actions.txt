@@ -1,0 +1,67 @@
+# HOI4TR odak kuyrugu (v9, 12.12.2026). Ayrinti: common/scripted_effects/hoi4tr_odak_kuyrugu_effects.txt
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					iron_dawn_use_imported_focus_queue = yes
+				}
+				# Late player, country switch or newly supported tree.
+				if = {
+					limit = { NOT = { has_country_flag = iron_dawn_oq_panel_initialized } }
+					set_country_flag = iron_dawn_oq_panel_initialized
+					set_country_flag = hoi4tr_oq_open
+					hoi4tr_oq_relayout = yes
+					hoi4tr_oq_after_change = yes
+				}
+				hoi4tr_oq_daily = yes
+				# Iron Dawn: a focus started by the queue costs 1 political power a day
+				if = {
+					limit = {
+						check_variable = { hoi4tr_oq_cur > 0 }
+						meta_trigger = { text = { hoi4tr_oq_on_[ID] = yes } ID = "[?hoi4tr_oq_cur|0]" }
+					}
+					add_political_power = -1
+				}
+			}
+		}
+	}
+	# Agac pencereleri dirty = hoi4tr_oq_dirty ile yenilenir; degisken 0 kalirsa (yeni oyun, hic tiklanmamis kayit)
+	# arayuz hic degerlendirilmez ve "+" yerine bos sira metinleri gorunur (13.12 oyun ici). Baslangicta 1 yap.
+	# 14.12: on_startup kapsamsiz calisir (is_ai "provided: None" hatasi veriyordu, efekt hic islemiyordu); oyunculari tek tek gez
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				add_to_variable = { hoi4tr_oq_dirty = 1 }
+				# 14.12 kayma: dugme konumlari kayit yuklenince hemen hesaplansin (yoksa haftalik yenilemeye kadar sol ustte kalir)
+				if = {
+					limit = { iron_dawn_use_imported_focus_queue = yes }
+					# Open once. Keep the player's Ctrl+G choice on reload.
+					if = {
+						limit = { NOT = { has_country_flag = iron_dawn_oq_panel_initialized } }
+						set_country_flag = iron_dawn_oq_panel_initialized
+						set_country_flag = hoi4tr_oq_open
+					}
+					hoi4tr_oq_relayout = yes
+					if = {
+						limit = { has_country_flag = hoi4tr_oq_open }
+						hoi4tr_oq_after_change = yes
+					}
+				}
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = no
+					iron_dawn_use_imported_focus_queue = yes
+				}
+				hoi4tr_oq_weekly = yes
+			}
+		}
+	}
+}

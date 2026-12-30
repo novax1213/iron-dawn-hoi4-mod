@@ -1,0 +1,16 @@
+on_actions = {
+	# Iron Dawn: ultimatom reddedilince başlayan savaş hazırlığının günlük sayacı
+	# (common/scripted_effects/reborn_just_effects.txt). Sadece sayacı olan ülkelerde iş yapar.
+	on_daily = {
+		effect = { reborn_just_tick = yes }
+	}
+	# Önceki deneme sürümü oyunculara "savaş ilan edemez" kuralı koyuyordu: kayıtta kaldıysa temizle
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { has_country_flag = reborn_nodw }
+				reborn_nodw_cleanup = yes
+			}
+		}
+	}
+}

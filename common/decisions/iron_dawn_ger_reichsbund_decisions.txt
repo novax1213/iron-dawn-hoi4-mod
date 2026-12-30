@@ -1,0 +1,180 @@
+iron_dawn_ger_reichsbund_cat = {
+	# one member at a time: 120 days, then annexed with 45% compliance, army and navy, no commanders
+	iron_dawn_ger_reichsbund_integrate = {
+		icon = generic_merge_plant_materiel
+		target_array = subjects
+		target_trigger = {
+			FROM = {
+				exists = yes
+				is_subject_of = ROOT
+				has_autonomy_state = autonomy_ger_reichsbund
+			}
+		}
+		available = {
+			is_subject = no
+			FROM = { has_civil_war = no }
+			if = {
+				limit = { FROM = { original_tag = HUN } }
+				custom_trigger_tooltip = {
+					tooltip = iron_dawn_hun_first_tt
+					FROM = { has_country_flag = iron_dawn_hun_greater }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_ger_reichsbund_busy_tt
+				NOT = { has_country_flag = iron_dawn_reichsbund_integrating }
+			}
+		}
+		cost = 50
+		days_remove = 120
+		fire_only_once = no
+		cancel_trigger = {
+			OR = {
+				is_subject = yes
+				FROM = { NOT = { is_subject_of = ROOT } }
+			}
+		}
+		cancel_effect = { clr_country_flag = iron_dawn_reichsbund_integrating }
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_ger_reichsbund_integrate|[From.GetTag]"
+			set_country_flag = { flag = iron_dawn_reichsbund_integrating days = 121 value = 1 }
+		}
+		remove_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_ger_reichsbund_integrate_done|[From.GetTag]"
+			custom_effect_tooltip = iron_dawn_ger_reichsbund_integrate_tt
+			hidden_effect = {
+				clr_country_flag = iron_dawn_reichsbund_integrating
+				FROM = { iron_dawn_ger_reichsbund_absorb = yes }
+			}
+		}
+	}
+
+	# asks whoever holds state 45 to give it to Hungary; a refusal gives a war goal
+	iron_dawn_ger_demand_hun_45 = {
+		icon = generic_political_discourse
+		visible = {
+			HUN = {
+				exists = yes
+				NOT = { has_country_flag = iron_dawn_hun_greater }
+				OR = { is_subject_of = ROOT has_country_flag = iron_dawn_hun_wants_land }
+			}
+			45 = {
+				NOT = {
+					OR = {
+						is_controlled_by = ROOT
+						is_controlled_by = HUN
+						controller = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = { 45 = { controller = { has_war_with = ROOT } } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_ger_demand_hun_45|"
+			custom_effect_tooltip = iron_dawn_ger_demand_hun_tt
+			hidden_effect = { 45 = { controller = { country_event = { id = iron_dawn_ger_econ.8 } } } }
+		}
+	}
+
+	# asks whoever holds state 764 to give it to Hungary; a refusal gives a war goal
+	iron_dawn_ger_demand_hun_764 = {
+		icon = generic_political_discourse
+		visible = {
+			HUN = {
+				exists = yes
+				NOT = { has_country_flag = iron_dawn_hun_greater }
+				OR = { is_subject_of = ROOT has_country_flag = iron_dawn_hun_wants_land }
+			}
+			764 = {
+				NOT = {
+					OR = {
+						is_controlled_by = ROOT
+						is_controlled_by = HUN
+						controller = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+		available = {
+			is_subject = no
+			NOT = { 764 = { controller = { has_war_with = ROOT } } }
+		}
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 90
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_ger_demand_hun_764|"
+			custom_effect_tooltip = iron_dawn_ger_demand_hun_tt
+			hidden_effect = { 764 = { controller = { country_event = { id = iron_dawn_ger_econ.9 } } } }
+		}
+	}
+
+	# hands Delvidek (45) and West Banat (764) over
+	iron_dawn_ger_greater_hungary = {
+		icon = generic_political_discourse
+		visible = {
+			HUN = {
+				exists = yes
+				NOT = { has_country_flag = iron_dawn_hun_greater }
+				OR = { is_subject_of = ROOT has_country_flag = iron_dawn_hun_wants_land }
+			}
+		}
+		available = {
+			is_subject = no
+			HUN = { has_civil_war = no }
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_hun_45_tt
+				45 = {
+					OR = {
+						is_controlled_by = ROOT
+						is_controlled_by = HUN
+						controller = { is_subject_of = ROOT }
+					}
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_hun_764_tt
+				764 = {
+					OR = {
+						is_controlled_by = ROOT
+						is_controlled_by = HUN
+						controller = { is_subject_of = ROOT }
+					}
+				}
+			}
+		}
+		ai_will_do = { base = 100 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_ger_greater_hungary|"
+			custom_effect_tooltip = iron_dawn_ger_greater_hungary_tt
+			hidden_effect = {
+				HUN = {
+					if = { limit = { NOT = { owns_state = 45 } } transfer_state = 45 }
+					if = { limit = { NOT = { owns_state = 764 } } transfer_state = 764 }
+					add_state_core = 45
+					add_state_core = 764
+					clr_country_flag = iron_dawn_hun_wants_land
+					set_country_flag = iron_dawn_hun_greater
+					if = {
+						limit = { NOT = { has_government = communism } }
+						set_cosmetic_tag = HUN_GREATER
+					}
+				}
+				if = {
+					limit = { HUN = { is_subject = no } }
+					HUN = { set_country_flag = iron_dawn_reichsbund_member }
+					set_autonomy = { target = HUN autonomy_state = autonomy_ger_reichsbund freedom_level = 0.5 end_wars = no end_civil_wars = no }
+				}
+			}
+		}
+	}
+}

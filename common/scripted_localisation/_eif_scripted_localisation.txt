@@ -1,0 +1,983 @@
+defined_text = {
+	name = gdpvalue
+
+	text = {
+		trigger = {
+			check_variable = { THIS.GDP_position < 3 }
+		}
+		localization_key = gdp_super_power
+	}
+	text = {
+		trigger = {
+			check_variable = { THIS.GDP_position < 11 }
+			check_variable = { THIS.GDP_position > 3 }
+		}
+		localization_key = gdp_high
+	}
+
+	text = {
+		trigger = {
+			check_variable = { THIS.GDP_position < 21 }
+			check_variable = { THIS.GDP_position > 9 }
+		}
+		localization_key = gdp_medium
+	}
+
+	text = {
+		trigger = {
+			check_variable = { THIS.GDP_position < 51 }
+			check_variable = { THIS.GDP_position > 19 }
+		}
+		localization_key = gdp_low
+	}
+
+	text = {
+		trigger = {
+			check_variable = { THIS.GDP_position > 50 }
+		}
+		localization_key = gdp_poor
+	}
+
+	text = {
+		localization_key = gdp_non
+	}
+}
+
+defined_text = {
+	name = EF_press_how_days
+
+	text = {
+		trigger = {
+			check_variable = { ROOT.EF_press_variable < 1 }
+		}
+		localization_key = EF_press_how_days_70
+	}
+
+	text = {
+		localization_key = EF_press_how_days
+	}
+}
+
+defined_text = {
+	name = SOV_RESEARCH_DEBUFF
+	text = {
+		trigger = {
+			has_idea = SOV_duplicate_research_efforts
+		}
+		localization_key = SOV_RESEARCH_DEBUFF_NAME
+	}
+	text = {
+		localization_key = SOV_RESEARCH_DEBUFF_EMPTY
+	}
+}
+
+defined_text = {
+	name = GetArmeeBuff
+	text = {
+		trigger = {
+			has_completed_focus = UFRA_mobile_firepower #Focus grants bonuses
+		}
+		localization_key = UFRA_mobile_firepower_tt
+	}
+	text = {
+		localization_key = generic_null
+	}
+}
+
+defined_text = {
+	name = GetAirFrameCostBuff
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+			has_completed_focus = USA_fighter_procurement_board #Focus grants bonuses
+			has_completed_focus = USA_CAS #Focus grants bonuses
+		}
+		localization_key = USA_airframe_cost_modifier_full_tt #Total -10%
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+			has_completed_focus = USA_fighter_procurement_board #Focus grants bonuses
+		}
+		localization_key = USA_airframe_cost_modifier_tt #Total -5%
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+			has_completed_focus = USA_tactical_bomber_command #Focus grants bonuses
+			has_completed_focus = USA_CAS #Focus grants bonuses
+		}
+		localization_key = USA_medium_airframe_cost_modifier_full_tt #Total -10%
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+			has_completed_focus = USA_tactical_bomber_command #Focus grants bonuses
+		}
+		localization_key = USA_medium_airframe_cost_modifier_tt #Total -10%
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+			has_completed_focus = USA_heavy_bomber_fleet_expansion #Focus grants bonuses
+		}
+		localization_key = USA_large_airframe_cost_modifier_tt #-15%
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_us_army_airforce #Focus grants bonuses
+		}
+		localization_key = USA_airframe_cost_alt_tt #-5%
+	}
+	text = {
+		localization_key = generic_null
+	}
+}
+
+defined_text = {
+	name = GetNavyCostBuff
+	text = {
+		trigger = {
+			has_completed_focus = USA_escort_effort #Focus grants bonuses
+			has_completed_focus = USA_unrestricted_submarine_warfare #Focus grants bonuses
+		}
+		localization_key = USA_destroyer_submarine_buff_tt
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_escort_effort #Focus grants bonuses
+			has_completed_focus = USA_fleet_submarines #Focus grants bonuses
+		}
+		localization_key = USA_destroyer_submarine_cost_tt
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_unrestricted_submarine_warfare #Focus grants bonuses
+		}
+		localization_key = USA_submarine_buff_tt
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_fleet_submarines #Focus grants bonuses
+		}
+		localization_key = USA_fleet_submarine_cost_tt
+	}
+	text = {
+		trigger = {
+			has_completed_focus = USA_escort_effort #Focus grants bonuses
+		}
+		localization_key = USA_ship_hull_light_cost_tt
+	}
+	text = {
+		localization_key = generic_null
+	}
+}
+
+defined_text = {
+	name = GetHammerOfDemocracyName
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = USA_hammer_of_democracy_commie
+	}
+	text = {
+		localization_key = USA_hammer_of_democracy_democratic
+	}
+}
+
+defined_text = {
+	name = GetUSName
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_republic_america
+		}
+		localization_key = USA_republic_of_america_name
+	}
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_american_federal_republic
+		}
+		localization_key = USA_american_federal_republic_name
+	}
+	text = {
+		trigger = {
+			has_government = neutrality
+			has_cosmetic_tag = USA_CSA
+		}
+		localization_key = USA_american_junta_name
+	}
+	text = {
+		trigger = {
+			has_government = fascism
+			has_cosmetic_tag = USA_CSA
+		}
+		localization_key = USA_confederate_name
+	}
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = USA_united_communes_name
+	}
+	text = {
+		trigger = {
+			has_government = fascism
+		}
+		localization_key = USA_united_american_state_name
+	}
+	text = {
+		localization_key = USA_united_states_name
+	}
+}
+
+defined_text = {
+	name = GetUSShortName
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_republic_america
+		}
+		localization_key = USA_republic_of_america_short_name
+	}
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_american_federal_republic
+		}
+		localization_key = USA_american_federal_republic_short_name
+	}
+	text = {
+		trigger = {
+			has_government = neutrality
+			has_cosmetic_tag = USA_CSA
+		}
+		localization_key = USA_american_junta_short_name
+	}
+	text = {
+		trigger = {
+			has_government = fascism
+			has_cosmetic_tag = USA_CSA
+		}
+		localization_key = USA_confederate_short_name
+	}
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = USA_united_communes_short_name
+	}
+	text = {
+		trigger = {
+			has_government = fascism
+		}
+		localization_key = USA_united_american_state_short_name
+	}
+	text = {
+		localization_key = USA_united_states_short_name
+	}
+}
+
+defined_text = {
+	name = GetUSArmyShortName
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_republic_america
+		}
+		localization_key = USA_republic_of_america_short_name
+	}
+	text = {
+		trigger = {
+			has_cosmetic_tag = USA_american_federal_republic
+		}
+		localization_key = USA_american_federal_republic_short_name
+	}
+	text = {
+		trigger = {
+			has_government = neutrality
+			has_cosmetic_tag = USA_CSA
+		}
+		localization_key = USA_american_junta_short_name
+	}
+	text = {
+		localization_key = USA_united_states_short_name
+	}
+}
+
+defined_text = {
+	name = GetNatoArmyBuff
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission
+		}
+		localization_key = idea_desc|USA_nato_army_mission
+	}
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission_2
+		}
+		localization_key = idea_desc|USA_nato_army_mission_2
+	}
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission_3
+		}
+		localization_key = idea_desc|USA_nato_army_mission_3
+	}
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission_4
+		}
+		localization_key = idea_desc|USA_nato_army_mission_4
+	}
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission_5
+		}
+		localization_key = idea_desc|USA_nato_army_mission_5
+	}
+	text = {
+		trigger = {
+			has_idea = USA_nato_army_mission_6
+		}
+		localization_key = idea_desc|USA_nato_army_mission_6
+	}
+}
+
+defined_text = {
+	name = GetNatoOtherArmyBuff
+	text = {
+		trigger = {
+			has_idea = TUR_jammat_aid
+		}
+		localization_key = idea_desc|TUR_jammat_aid
+	}
+	text = {
+		trigger = {
+			has_idea = ITA_setaf_mission_ns
+		}
+		localization_key = idea_desc|ITA_setaf_mission_ns
+	}
+	text = {
+		trigger = {
+			has_idea = GER_nato_bundeswehr_ns
+		}
+		localization_key = idea_desc|GER_nato_bundeswehr_ns
+	}
+	text = {
+		localization_key = generic_null
+	}
+}
+
+defined_text = {
+	name = GetFactoryConversionDesc
+	text = {
+		trigger = {
+			has_defensive_war = yes
+			has_offensive_war = no
+		}
+		localization_key = emergency_factory_conversion_defensive_desc
+	}
+	text = {
+		localization_key = emergency_factory_conversion_offensive_desc
+	}
+}
+defined_text = { # state
+	name = ef_give_resource_rights
+
+	text = {
+		trigger = {
+			has_state_flag = marked_for_transfer
+		}
+		localization_key = "give_state_resource_marked_entry"
+	}
+	text = {
+		localization_key = "give_state_resource_entry"
+	}
+}
+
+defined_text = {
+	name = GetSovEconomyModifier
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = { modifier = SOV_second_five_year_plan_dynamic_modifier }
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier }
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier }
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier }
+				has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier }
+			}
+		}
+		localization_key = SOV_second_five_year_plan_dynamic_modifier
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_dynamic_modifier_alt }
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_civilian_dynamic_modifier_alt }
+				has_dynamic_modifier = { modifier = SOV_third_five_year_plan_military_dynamic_modifier_alt }
+				has_dynamic_modifier = { modifier = SOV_fourth_five_year_plan_dynamic_modifier_alt }
+			}
+		}
+		localization_key = SOV_third_five_year_plan_dynamic_modifier_alt
+	}
+}
+
+defined_text = {
+	name = Get_GEN_changable_democratic_neutrality
+
+	text = {
+		trigger = {
+			has_government = democratic
+		}
+		localization_key = GEN_democratic_path
+	}
+
+	text = {
+		localization_key = GEN_neutrality_path
+	}
+}
+
+defined_text = {
+	name = Get_GEN_changable_fascism_communism
+
+	text = {
+		trigger = {
+			OR = {
+				has_government = democratic
+				has_government = neutrality
+			}
+		}
+		localization_key = GEN_anti_liberal_focus
+	}
+
+	text = {
+		localization_key = GEN_continue_to_politics_focus
+	}
+}
+
+defined_text = {
+	name = Get_GEN_changable_neutrality_focus
+
+	text = {
+		trigger = {
+			any_character = { has_ideology = monarchism }
+		}
+		localization_key = GEN_the_eternal_monarch
+	}
+
+	text = {
+		localization_key = GEN_illusions_of_a_democratic_system
+	}
+}
+
+defined_text = {
+	name = Get_GEN_join_the_democratic_faction
+
+	text = {
+		trigger = {
+			has_completed_focus = GEN_seek_american_invesment
+			USA = { is_faction_leader = yes }
+		}
+		localization_key = GEN_join_the_nato_faction
+	}
+
+	text = {
+		trigger = {
+			OR = { has_completed_focus = GEN_seek_american_invesment has_completed_focus = GEN_seek_british_invesment }
+		}
+		localization_key = GEN_join_the_allies_faction
+	}
+
+	text = {
+		localization_key = GEN_join_the_31_faction
+	}
+}
+
+defined_text = {
+	name = Get_GEN_invesment_changable
+
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = GEN_communist_investment
+	}
+
+	text = {
+		trigger = {
+			capital_scope = {
+				OR = {
+					is_on_continent = asia
+					is_on_continent = ocencia
+				}
+			}
+			has_government = fascism
+		}
+		localization_key = GEN_japan_investment
+	}
+
+	text = {
+		trigger = {
+			capital_scope = {
+			}
+			has_government = fascism
+		}
+		localization_key = GEN_german_investment
+	}
+
+	text = {
+		localization_key = GEN_english_invesment
+	}
+}
+
+defined_text = {
+	name = Get_GEN_increse_invesment_changable
+
+	text = {
+		trigger = {
+			has_government = communism
+		}
+		localization_key = GEN_further_increase_sov
+	}
+
+	text = {
+		trigger = {
+			capital_scope = {
+				OR = {
+					is_on_continent = asia
+					is_on_continent = ocencia
+				}
+			}
+			has_government = fascism
+		}
+		localization_key = GEN_further_increase_jap
+	}
+
+	text = {
+		trigger = {
+			capital_scope = {
+			}
+			has_government = fascism
+		}
+		localization_key = GEN_further_increase_ger
+	}
+
+	text = {
+		localization_key = GEN_further_increase_eng
+	}
+}
+
+defined_text = { 
+	name = GetControlledTrigger
+	text = {
+		trigger = {
+			NOT = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		localization_key = ef_core_state_not_controlled_tt
+	}
+	text = {
+		localization_key = ef_core_state_controlled_tt
+	}
+}
+defined_text = { 
+	name = GetCoreTrigger
+	text = {
+		trigger = {
+			is_core_of = ROOT
+		}
+		localization_key = ef_core_state_already_core_tt
+	}
+	text = {
+		localization_key = ef_core_state_not_core_tt
+	}
+}
+defined_text = { 
+	name = GetCoreResTrigger
+	text = {
+		trigger = {
+			resistance > 15
+		}
+		localization_key = ef_core_res_high_tt
+	}
+	text = {
+		localization_key = ef_core_res_ok_tt
+	}
+}
+defined_text = { 
+	name = GetOnGoingRiots
+	text = {
+		trigger = {
+			has_dynamic_modifier = { modifier = ongoing_riots_eng }
+		}
+		localization_key = ef_core_state_ongoing_riots
+	}
+	text = {
+		trigger = {
+			is_core_of = ETH
+			is_controlled_by = ITA
+		}
+		localization_key = st_eth_state
+	}
+	text = {
+		trigger = {
+			is_core_of = KUR
+			is_controlled_by = TUR
+		}
+		localization_key = st_kurd_state
+	}
+}
+defined_text = { 
+	name = GetClaimTrigger
+	text = {
+		trigger = {
+			is_claimed_by = ROOT
+		}
+		localization_key = ef_core_state_already_claimed_tt
+	}
+	text = {
+		localization_key = ef_core_state_not_claimed_tt
+	}
+}
+defined_text = { 
+	name = GetNeighborTrigger
+	text = {
+		trigger = {
+			OR = {
+				is_controlled_by = ROOT
+				any_neighbor_state = { is_controlled_by = ROOT }
+			}
+		}
+		localization_key = ef_core_state_is_neighbor_of_ROOT_tt
+	}
+	text = {
+		localization_key = ef_core_state_is_not_neighbor_of_ROOT_tt
+	}
+
+}
+defined_text = { 
+	name = GetClaimConFlag
+	text = {
+		trigger = {
+			ROOT = { 
+				NOT = { 
+					has_country_flag = claiming_state
+				}
+			}
+		}
+		localization_key = ef_currently_not_claiming_any_state_max_1_per_month_tt
+	}
+	text = {
+		localization_key = ef_currently_claiming_any_state_max_1_per_month_tt
+	}
+
+}
+defined_text = { 
+	name = GetClaimIdeaTrigger
+	text = {
+		trigger = {
+			ROOT = { 
+				OR = { 
+					has_idea = ef_laws_war_historical
+					has_idea = ef_laws_war_ideological
+					has_idea = ef_laws_war_brinkmanship
+					has_idea = ef_laws_war_diplomacy
+				}
+			}
+		}
+		localization_key = has_any_idea_of_Justification_or_War_category_tt
+	}
+	text = {
+		localization_key = hasnt_any_idea_of_Justification_or_War_category_tt
+	}
+}
+defined_text = {
+	name = GetClaimRules
+	text = {
+		trigger = {
+			ROOT = { has_government = democratic }
+			NOT = { state_population > 250000 }
+		}
+		localization_key = ID_CLAIM_COST_DEMOCRATIC_1
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = democratic }
+			state_population > 250000
+			NOT = { state_population > 1000000 }
+		}
+		localization_key = ID_CLAIM_COST_DEMOCRATIC_2
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = democratic }
+			state_population > 1000000
+			NOT = { state_population > 5000000 }
+		}
+		localization_key = ID_CLAIM_COST_DEMOCRATIC_3
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = democratic }
+			state_population > 5000000
+			NOT = { state_population > 10000000 }
+		}
+		localization_key = ID_CLAIM_COST_DEMOCRATIC_4
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = democratic }
+			state_population > 10000000
+		}
+		localization_key = ID_CLAIM_COST_DEMOCRATIC_5
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = fascism }
+			NOT = { state_population > 250000 }
+		}
+		localization_key = ID_CLAIM_COST_FASCISM_1
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = fascism }
+			state_population > 250000
+			NOT = { state_population > 1000000 }
+		}
+		localization_key = ID_CLAIM_COST_FASCISM_2
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = fascism }
+			state_population > 1000000
+			NOT = { state_population > 5000000 }
+		}
+		localization_key = ID_CLAIM_COST_FASCISM_3
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = fascism }
+			state_population > 5000000
+			NOT = { state_population > 10000000 }
+		}
+		localization_key = ID_CLAIM_COST_FASCISM_4
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = fascism }
+			state_population > 10000000
+		}
+		localization_key = ID_CLAIM_COST_FASCISM_5
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = neutrality }
+			NOT = { state_population > 250000 }
+		}
+		localization_key = ID_CLAIM_COST_NEUTRALITY_1
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = neutrality }
+			state_population > 250000
+			NOT = { state_population > 1000000 }
+		}
+		localization_key = ID_CLAIM_COST_NEUTRALITY_2
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = neutrality }
+			state_population > 1000000
+			NOT = { state_population > 5000000 }
+		}
+		localization_key = ID_CLAIM_COST_NEUTRALITY_3
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = neutrality }
+			state_population > 5000000
+			NOT = { state_population > 10000000 }
+		}
+		localization_key = ID_CLAIM_COST_NEUTRALITY_4
+	}
+	text = {
+		trigger = {
+			ROOT = { has_government = neutrality }
+			state_population > 10000000
+		}
+		localization_key = ID_CLAIM_COST_NEUTRALITY_5
+	}
+	text = {
+		trigger = {
+			ROOT = { NOT = { OR = { has_government = democratic has_government = fascism has_government = neutrality } } }
+			NOT = { state_population > 250000 }
+		}
+		localization_key = ID_CLAIM_COST_OTHER_1
+	}
+	text = {
+		trigger = {
+			ROOT = { NOT = { OR = { has_government = democratic has_government = fascism has_government = neutrality } } }
+			state_population > 250000
+			NOT = { state_population > 1000000 }
+		}
+		localization_key = ID_CLAIM_COST_OTHER_2
+	}
+	text = {
+		trigger = {
+			ROOT = { NOT = { OR = { has_government = democratic has_government = fascism has_government = neutrality } } }
+			state_population > 1000000
+			NOT = { state_population > 5000000 }
+		}
+		localization_key = ID_CLAIM_COST_OTHER_3
+	}
+	text = {
+		trigger = {
+			ROOT = { NOT = { OR = { has_government = democratic has_government = fascism has_government = neutrality } } }
+			state_population > 5000000
+			NOT = { state_population > 10000000 }
+		}
+		localization_key = ID_CLAIM_COST_OTHER_4
+	}
+	text = {
+		trigger = {
+			ROOT = { NOT = { OR = { has_government = democratic has_government = fascism has_government = neutrality } } }
+			state_population > 10000000
+		}
+		localization_key = ID_CLAIM_COST_OTHER_5
+	}
+}
+defined_text = { 
+	name = GetCorePP
+	text = {
+		trigger = {
+			NOT = { state_population > 50000 }
+		}
+		localization_key = CREATE_CORE1_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 50000
+			NOT = { state_population > 100000 }
+		}
+		localization_key = CREATE_CORE2_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 100000
+			NOT = { state_population > 250000 }
+		}
+		localization_key = CREATE_CORE3_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 250000
+			NOT = { state_population > 500000 }
+		}
+		localization_key = CREATE_CORE4_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 500000
+			NOT = { state_population > 1000000 }
+		}
+		localization_key = CREATE_CORE5_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 1000000
+			NOT = { state_population > 5000000 }
+		}
+		localization_key = CREATE_CORE6_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 5000000
+			NOT = { state_population > 10000000 }
+		}
+		localization_key = CREATE_CORE7_TOOLTIP
+	}
+	text = {
+		trigger = {
+			state_population > 10000000
+			NOT = { state_population > 15000000 }
+		}
+		localization_key = CREATE_CORE8_TOOLTIP
+	}
+	text = {
+		localization_key = CREATE_CORE9_TOOLTIP
+	}
+}
+defined_text = { 
+	name = GetCoreComp
+	text = {
+		trigger = {
+			compliance < 50
+		}
+		localization_key = CREATE_CORE_COMP1_TT
+	}
+	text = {
+		trigger = {
+			compliance > 49
+			compliance < 65
+		}
+		localization_key = CREATE_CORE_COMP2_TT
+	}
+	text = {
+		localization_key = CREATE_CORE_COMP3_TT
+	}
+}
+defined_text = {
+	name = GetInvestControlTrigger
+	text = {
+		trigger = {
+			controller = {
+				OR = {
+					tag = ROOT
+					is_subject_of = ROOT
+				}
+			}
+		}
+		localization_key = EF_invest_industry_state_controlled_by_root_or_subject
+	}
+	text = {
+		localization_key = EF_invest_industry_state_not_controlled_by_root_or_subject
+	}
+}
+defined_text = { 
+	name = GetInvestmentPointTrigger
+	text = {
+		trigger = {
+			check_variable = { ROOT.invesment_points > 0}
+		}
+		localization_key = EF_has_invest_points
+	}
+	text = {
+		localization_key = EF_hasnt_invest_points
+	}
+}
+defined_text = { 
+	name = GetCivSlotTrigger
+	text = {
+		trigger = { 
+			free_building_slots = {
+				building = industrial_complex
+				size < 1
+				include_locked = no
+			}
+		}
+		localization_key = not_enough_slot_for_mil_invest
+	}
+}
+defined_text = { 
+	name = GetMilSlotTrigger
+	text = {
+		trigger = {
+			free_building_slots = {
+				building = arms_factory
+				size < 1
+				include_locked = no
+			}
+		}
+		localization_key = not_enough_slot_for_civ_invest
+	}
+}

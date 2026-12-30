@@ -1,0 +1,74 @@
+﻿l_russian:
+ BMCR_EMPTY_STR: ""
+
+ # Modifier names
+ BMCR_resource_modifier:       "£civ_factory $industrial_complex$ Вход"
+ BMCR_steel_shortage_modifier: "£civ_factory $industrial_complex$ Нехватка стали"
+ BMCR_chrom_shortage_modifier: "£civ_factory $industrial_complex$ Нехватка хрома"
+ BMCR_oil_shortage_modifier:   "£civ_factory $industrial_complex$ Нехватка нефти"
+
+ # Decision category
+ BMCR_resources_category:      "Ресурсы гражданских заводов"
+ BMCR_resources_category_desc: "$BMCR_desc_byline$$BMCR_desc_resources$$BMCR_desc_factories$$BMCR_desc_light_industry$[BMCR_technology_desc][BMCR_steel_shortage_desc][BMCR_chrom_shortage_desc][BMCR_oil_shortage_desc]"
+
+ BMCR_desc_byline: "По мере роста нашего гражданского промышленного потенциала потребуются доп. ресурсы для его работы на полную мощность."
+
+ BMCR_desc_resources: "\n\nМы нуждаемся в §Y[?BMCR_steel_usage]§! §4$PRODUCTION_MATERIALS_STEEL$§!, §Y[?BMCR_chrom_usage]§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! и §Y[?BMCR_oil_usage]§! §5$PRODUCTION_MATERIALS_OIL$§! для наших §Y[?num_of_civilian_factories] Фабрик§!."
+
+ BMCR_desc_factories: "\n\n§Y[?BMCR_light_industry]§! из наших фабрик предназначены для малоинтенсивной работы ($PRODUCTION_CONSUMER_GOODS$, $CONSTRUCTION_FACTORIES_PROJECTS_LABEL$, $CONSTRUCTION_FACTORIES_TRADE_LABEL$) и поэтому требуют меньше ресурсов."
+
+ BMCR_desc_light_industry: "\n\nСкидки на ресурсы для легкой промышленности: §G-50%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-30%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-20%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+
+ # Tech discount lines — explicit per-resource breakdowns
+ BMCR_desc_tech_1: "\n\nResearching §H$construction2$§! снижает входные требования: §G-5%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-3%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-2%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_2: "\n\nResearching §H$construction3$§! снижает входные требования: §G-10%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-6%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-4%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_3: "\n\nResearching §H$construction4$§! снижает входные требования: §G-15%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-9%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-6%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_4: "\n\nResearching §H$construction5$§! снижает входные требования: §G-20%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-12%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-8%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+
+ # Per-resource shortage lines
+ BMCR_desc_steel_shortage: "\n\n§tНехватка стали:§! Нехватка §R[?BMCR_steel_deficit|0-] $PRODUCTION_MATERIALS_STEEL$§!, уменьшает $industrial_complex$ скорость строительства и ремонта на §R[?BMCR_steel_shortage_penalty|§%.2+]."
+ BMCR_desc_chrom_shortage: "\n\n§tНехватка хрома:§! Нехватка §R[?BMCR_chrom_deficit|0-] $PRODUCTION_MATERIALS_CHROMIUM$§!. Нехватка сырья приводит к увеличению расходов на производство потребительских товаров на §R[?BMCR_chrom_shortage_penalty|§%.2+]."
+ BMCR_desc_oil_shortage:   "\n\n§tНехватка нефти:§! Нехватка §R[?BMCR_oil_deficit|0-] $PRODUCTION_MATERIALS_OIL$§!. Строительство замедлено на §R[?BMCR_oil_build_penalty|§%.2+]§!, полит. власть и стабильность падает еженедельно."
+
+ # ----------------------------------------------------------------
+ # Fuel Rationing category
+ # ----------------------------------------------------------------
+ BMCR_rationing_category:      "Нормирование топлива для гражданских нужд"
+ BMCR_rationing_category_desc: "Нормы распределения между потребностями гражданского населения и армией, формирует настроение внутри страны. Делайте правильный выбор.\n\n§YCurrent Stance:§! [BMCR_rationing_stance_label]"
+
+ # Stance labels
+ BMCR_stance_priority:    "§GПриоритет топлива для гражданских нужд§!"
+ BMCR_stance_surplus:     "§GИзлишки топлива для гражданских нужд§!"
+ BMCR_stance_standard:    "§YСтандартное распределение§!"
+ BMCR_stance_light:       "§tЛегкое нормирование§!"
+ BMCR_stance_moderate:    "§tУмеренное нормирование§!"
+ BMCR_stance_strict:      "§RСтрогое нормирование§!"
+ BMCR_stance_war_economy: "§RВоенная экономика§!"
+
+ # Decision names
+ BMCR_fuel_priority:      "Приоритет топлива для гражданских нужд"
+ BMCR_fuel_surplus:       "Излишки топлива для гражданских нужд"
+ BMCR_fuel_standard:      "Стандартное распределение"
+ BMCR_fuel_light_rationing:    "Легкое нормирование"
+ BMCR_fuel_moderate_rationing: "Умеренное нормирование"
+ BMCR_fuel_strict_rationing:   "Строгое нормирование"
+ BMCR_fuel_war_economy:        "Экономия военного времени"
+
+ # Decision descriptions
+ BMCR_fuel_priority_desc:      "В первую обеспечим гражданское население топливом. Граждане больше ездят на автомобилях, комфортно отапливают свои дома, а промышленность процветает. Моральный дух улучшается, строительство набирает обороты — но запасы быстро истощаются."
+ BMCR_fuel_surplus_desc:       "Выделите значительную долю топлива для гражданского использования. Люди это заметят и оценят. Это немного поднимет моральный дух и повысит производительность. Не допускайте полного истощения запасов топлива."
+ BMCR_fuel_standard_desc:      "Топливо распределяется в обычном порядке между гражданскими и промышленными потребностями. Никаких бонусов, никаких штрафов. Базовый уровень."
+ BMCR_fuel_light_rationing_desc:    "Гражданам придётся немного сократить расходы. Они будут недовольны, но справятся. Небольшой удар по моральному духу в обмен на расширение ваших резервов."
+ BMCR_fuel_moderate_rationing_desc: "Введены существенные ограничения по топливу для гражданских. Люди этим недовольны. Ожидайте политических последствий и падения поддержки, но ситуация с топливом стабилизируется."
+ BMCR_fuel_strict_rationing_desc:   "Гражданское топливо сокращено до минимума. Все, что можно перенаправить на военные нужды, будет перенаправлено. Люди несчастны, а политические издержки огромны."
+ BMCR_fuel_war_economy_desc:        "Гражданское население больше практически не получает топлива. Каждая капля идет на военные нужды. Стабильность рушится, политическая власть ослабевает, поддержка войны падает — но танки заправлены. Использовать только в самых критических обстоятельствах."
+
+ # Custom effect tooltips
+ BMCR_rationing_tt_priority:    "§YГражданский спрос на нефть:§! §G+50%§!\n§YПолитическая власть:§! §G+0.20/day§!\n§YСтабильность:§! §G+0.06%/week§!\n§YПоддержка войны:§! §G+0.04%/week§!\n§YСкорость строительства:§! §G+4%§!\n§YСтроительство гражданских заводов:§! §G+6%§!"
+ BMCR_rationing_tt_surplus:     "§YГражданский спрос на нефть:§! §G+25%§!\n§YПолитическая власть:§! §G+0.10/day§!\n§YСтабильность:§! §G+0.03%/week§!\n§YПоддержка войны:§! §G+0.02%/week§!\n§YСкорость строительства:§! §G+2%§!\n§YСтроительство гражданских заводов:§! §G+3%§!"
+ BMCR_rationing_tt_standard:    "§YГражданский спрос на нефть:§! baseline\n§YСтроительство гражданских заводов:§! §G+2%§!\n§YСтроительство военных заводов:§! §G+2%§!"
+ BMCR_rationing_tt_light:       "§YГражданский спрос на нефть:§! §t-15%§!\n§YПолитическая власть:§! §R-0.05/day§!\n§YСтабильность:§! §R-0.03%/week§!\n§YПоддержка войны:§! §R-0.02%/week§!\n§YВыпуск военных заводов:§! §G+3%§!\n§YПолучение топлива:§! §G+3%§!"
+ BMCR_rationing_tt_moderate:    "§YГражданский спрос на нефть:§! §t-30%§!\n§YПолитическая власть:§! §R-0.10/day§!\n§YСтабильность:§! §R-0.07%/week§!\n§YПоддержка войны:§! §R-0.05%/week§!\n§YВыпуск военных заводов:§! §G+5%§!\n§YПолучение топлива:§! §G+6%§!"
+ BMCR_rationing_tt_strict:      "§YГражданский спрос на нефть:§! §R-50%§!\n§YПолитическая власть:§! §R-0.20/day§!\n§YСтабильность:§! §R-0.15%/week§!\n§YПоддержка войны:§! §R-0.10%/week§!\n§YВыпуск военных заводов:§! §G+7%§!\n§YСтроительство военных заводов:§! §G+8%§!\n§YПолучение топлива:§! §G+10%§!"
+ BMCR_rationing_tt_war_economy: "§YГражданский спрос на нефть:§! §R-70%§!\n§YПолитическая власть:§! §R-0.35/day§!\n§YСтабильность:§! §R-0.25%/week§!\n§YПоддержка войны:§! §R-0.15%/week§!\n§YВыпуск военных заводов:§! §G+10%§!\n§YСтроительство военных заводов:§! §G+12%§!\n§YПолучение топлива:§! §G+15%§!"
+ BMCR_rationing_modifier: "Влияние текущей политики нормирования топлива"

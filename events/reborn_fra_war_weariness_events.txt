@@ -1,0 +1,27 @@
+add_namespace = reborn_fra_ww
+
+country_event = {
+	id = reborn_fra_ww.1
+	title = reborn_fra_ww.1.t
+	desc = reborn_fra_ww.1.d
+	picture = GFX_report_event_generic_rally
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_fra_ww.1.a
+		set_country_flag = reborn_fra_ww_open
+	}
+}
+
+# Bread and Wine for the Home Front has ended: -1 month of weariness
+country_event = {
+	id = reborn_fra_ww.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = reborn_fra_ww_home_active
+		subtract_from_variable = { reborn_fra_ww_weeks = 4 }
+		reborn_fra_ww_refresh = yes
+	}
+}

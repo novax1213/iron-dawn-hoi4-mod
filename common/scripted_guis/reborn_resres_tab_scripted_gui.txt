@@ -1,0 +1,286 @@
+# Iron Dawn: Resource Research. The tab button has one copy per game view (research_slots / facilities); the panel is its own window beside the Research window, because the game never tells a mod that its own tabs were clicked. Flag: reborn_resres_open_s.
+scripted_gui = {
+	reborn_resres_tab = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "reborn_resres_tab_window"
+		parent_window_name = research_slots
+		visible = { always = yes }
+		effects = {
+			reborn_resres_tab_button_click = { ROOT = { set_country_flag = reborn_resres_open_s } }
+			reborn_resres_tab_button_active_click = { ROOT = { clr_country_flag = reborn_resres_open_s } }
+		}
+		triggers = {
+			reborn_resres_tab_button_visible = { NOT = { ROOT = { has_country_flag = reborn_resres_open_s } } }
+			reborn_resres_tab_button_active_visible = { ROOT = { has_country_flag = reborn_resres_open_s } }
+		}
+	}
+	reborn_resres_panel_s = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "reborn_resres_panel_s_window"
+		visible = { has_country_flag = reborn_resres_open_s }
+		effects = {
+			reborn_resres_close_x_click = { ROOT = { clr_country_flag = reborn_resres_open_s } }
+			rr_synth_resources_mixed_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed } }
+			rr_synth_resources_mixed_2_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_2 } }
+			rr_synth_resources_mixed_3_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_3 } }
+			rr_synth_resources_mixed_4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_4 } }
+			rr_synth_resources_mixed_5_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_5 } }
+			rr_synth_resources_mixed_6_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_6 } }
+			rr_synth_resources_mixed_7_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_mixed_7 } }
+			rr_synth_resources_sa_1_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_1 } }
+			rr_synth_resources_sa_2_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_2 } }
+			rr_synth_resources_sa_3_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_3 } }
+			rr_synth_resources_sa_4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_4 } }
+			rr_synth_resources_sa_5_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_5 } }
+			rr_synth_resources_sa_6_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_sa_6 } }
+			rr_synth_resources_tc_1_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_1 } }
+			rr_synth_resources_tc_2_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_2 } }
+			rr_synth_resources_tc_3_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_3 } }
+			rr_synth_resources_tc_4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_4 } }
+			rr_synth_resources_tc_5_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_5 } }
+			rr_synth_resources_tc_6_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_resources_tc_6 } }
+			rr_fuel_silos_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_silos } }
+			rr_fuel_refining_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining } }
+			rr_fuel_refining2_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining2 } }
+			rr_fuel_refining3_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining3 } }
+			rr_fuel_refining4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining4 } }
+			rr_fuel_refining5_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining5 } }
+			rr_fuel_refining6_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_fuel_refining6 } }
+			rr_synth_oil_experiments_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_synth_oil_experiments } }
+			rr_oil_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_oil_processing } }
+			rr_improved_oil_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_improved_oil_processing } }
+			rr_advanced_oil_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_advanced_oil_processing } }
+			rr_modern_oil_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_modern_oil_processing } }
+			rr_oil_processing4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_oil_processing4 } }
+			rr_rubber_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_rubber_processing } }
+			rr_improved_rubber_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_improved_rubber_processing } }
+			rr_advanced_rubber_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_advanced_rubber_processing } }
+			rr_modern_rubber_processing_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_modern_rubber_processing } }
+			rr_rubber_plant4_btn_click = { ROOT = { add_political_power = -50 activate_decision = reborn_resres_rubber_plant4 } }
+		}
+		triggers = {
+			reborn_resres_full_text_visible = { ROOT = { NOT = { reborn_resres_slot_free = yes } } }
+			reborn_resres_free_text_visible = { ROOT = { reborn_resres_slot_free = yes } }
+			rr_mixed_done_visible = { ROOT = { has_tech = synth_resources_mixed_7 } }
+			rr_mixed_done_icon_visible = { ROOT = { has_tech = synth_resources_mixed_7 } }
+			rr_mixed_running_visible = { ROOT = { OR = { has_decision = reborn_resres_synth_resources_mixed has_decision = reborn_resres_synth_resources_mixed_2 has_decision = reborn_resres_synth_resources_mixed_3 has_decision = reborn_resres_synth_resources_mixed_4 has_decision = reborn_resres_synth_resources_mixed_5 has_decision = reborn_resres_synth_resources_mixed_6 has_decision = reborn_resres_synth_resources_mixed_7 } } }
+			rr_sa_done_visible = { ROOT = { has_tech = synth_resources_sa_6 } }
+			rr_sa_done_icon_visible = { ROOT = { has_tech = synth_resources_sa_6 } }
+			rr_sa_running_visible = { ROOT = { OR = { has_decision = reborn_resres_synth_resources_sa_1 has_decision = reborn_resres_synth_resources_sa_2 has_decision = reborn_resres_synth_resources_sa_3 has_decision = reborn_resres_synth_resources_sa_4 has_decision = reborn_resres_synth_resources_sa_5 has_decision = reborn_resres_synth_resources_sa_6 } } }
+			rr_tc_done_visible = { ROOT = { has_tech = synth_resources_tc_6 } }
+			rr_tc_done_icon_visible = { ROOT = { has_tech = synth_resources_tc_6 } }
+			rr_tc_running_visible = { ROOT = { OR = { has_decision = reborn_resres_synth_resources_tc_1 has_decision = reborn_resres_synth_resources_tc_2 has_decision = reborn_resres_synth_resources_tc_3 has_decision = reborn_resres_synth_resources_tc_4 has_decision = reborn_resres_synth_resources_tc_5 has_decision = reborn_resres_synth_resources_tc_6 } } }
+			rr_fuel_done_visible = { ROOT = { has_tech = fuel_refining6 } }
+			rr_fuel_done_icon_visible = { ROOT = { has_tech = fuel_refining6 } }
+			rr_fuel_running_visible = { ROOT = { OR = { has_decision = reborn_resres_fuel_silos has_decision = reborn_resres_fuel_refining has_decision = reborn_resres_fuel_refining2 has_decision = reborn_resres_fuel_refining3 has_decision = reborn_resres_fuel_refining4 has_decision = reborn_resres_fuel_refining5 has_decision = reborn_resres_fuel_refining6 } } }
+			rr_oil_done_visible = { ROOT = { has_tech = oil_processing4 } }
+			rr_oil_done_icon_visible = { ROOT = { has_tech = oil_processing4 } }
+			rr_oil_running_visible = { ROOT = { OR = { has_decision = reborn_resres_synth_oil_experiments has_decision = reborn_resres_oil_processing has_decision = reborn_resres_improved_oil_processing has_decision = reborn_resres_advanced_oil_processing has_decision = reborn_resres_modern_oil_processing has_decision = reborn_resres_oil_processing4 } } }
+			rr_rubber_done_visible = { ROOT = { has_tech = rubber_plant4 } }
+			rr_rubber_done_icon_visible = { ROOT = { has_tech = rubber_plant4 } }
+			rr_rubber_running_visible = { ROOT = { OR = { has_decision = reborn_resres_rubber_processing has_decision = reborn_resres_improved_rubber_processing has_decision = reborn_resres_advanced_rubber_processing has_decision = reborn_resres_modern_rubber_processing has_decision = reborn_resres_rubber_plant4 } } }
+			rr_synth_resources_mixed_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed } } }
+			rr_synth_resources_mixed_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed } } }
+			rr_synth_resources_mixed_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed } } }
+			rr_synth_resources_mixed_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed } NOT = { has_decision = reborn_resres_synth_resources_mixed } } }
+			rr_synth_resources_mixed_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes } }
+			rr_synth_resources_mixed_2_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_2 } has_tech = synth_resources_mixed } }
+			rr_synth_resources_mixed_2_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_2 } has_tech = synth_resources_mixed } }
+			rr_synth_resources_mixed_2_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_2 } has_tech = synth_resources_mixed } }
+			rr_synth_resources_mixed_2_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_2 } has_tech = synth_resources_mixed NOT = { has_decision = reborn_resres_synth_resources_mixed_2 } } }
+			rr_synth_resources_mixed_2_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed } }
+			rr_synth_resources_mixed_3_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_3 } has_tech = synth_resources_mixed_2 } }
+			rr_synth_resources_mixed_3_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_3 } has_tech = synth_resources_mixed_2 } }
+			rr_synth_resources_mixed_3_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_3 } has_tech = synth_resources_mixed_2 } }
+			rr_synth_resources_mixed_3_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_3 } has_tech = synth_resources_mixed_2 NOT = { has_decision = reborn_resres_synth_resources_mixed_3 } } }
+			rr_synth_resources_mixed_3_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed_2 } }
+			rr_synth_resources_mixed_4_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_4 } has_tech = synth_resources_mixed_3 } }
+			rr_synth_resources_mixed_4_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_4 } has_tech = synth_resources_mixed_3 } }
+			rr_synth_resources_mixed_4_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_4 } has_tech = synth_resources_mixed_3 } }
+			rr_synth_resources_mixed_4_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_4 } has_tech = synth_resources_mixed_3 NOT = { has_decision = reborn_resres_synth_resources_mixed_4 } } }
+			rr_synth_resources_mixed_4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed_3 } }
+			rr_synth_resources_mixed_5_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_5 } has_tech = synth_resources_mixed_4 } }
+			rr_synth_resources_mixed_5_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_5 } has_tech = synth_resources_mixed_4 } }
+			rr_synth_resources_mixed_5_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_5 } has_tech = synth_resources_mixed_4 } }
+			rr_synth_resources_mixed_5_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_5 } has_tech = synth_resources_mixed_4 NOT = { has_decision = reborn_resres_synth_resources_mixed_5 } } }
+			rr_synth_resources_mixed_5_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed_4 } }
+			rr_synth_resources_mixed_6_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_6 } has_tech = synth_resources_mixed_5 } }
+			rr_synth_resources_mixed_6_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_6 } has_tech = synth_resources_mixed_5 } }
+			rr_synth_resources_mixed_6_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_6 } has_tech = synth_resources_mixed_5 } }
+			rr_synth_resources_mixed_6_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_6 } has_tech = synth_resources_mixed_5 NOT = { has_decision = reborn_resres_synth_resources_mixed_6 } } }
+			rr_synth_resources_mixed_6_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed_5 } }
+			rr_synth_resources_mixed_7_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_7 } has_tech = synth_resources_mixed_6 } }
+			rr_synth_resources_mixed_7_name_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_7 } has_tech = synth_resources_mixed_6 } }
+			rr_synth_resources_mixed_7_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_7 } has_tech = synth_resources_mixed_6 } }
+			rr_synth_resources_mixed_7_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_mixed_7 } has_tech = synth_resources_mixed_6 NOT = { has_decision = reborn_resres_synth_resources_mixed_7 } } }
+			rr_synth_resources_mixed_7_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed_6 } }
+			rr_synth_resources_sa_1_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_1 } } }
+			rr_synth_resources_sa_1_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_1 } } }
+			rr_synth_resources_sa_1_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_1 } } }
+			rr_synth_resources_sa_1_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_1 } NOT = { has_decision = reborn_resres_synth_resources_sa_1 } } }
+			rr_synth_resources_sa_1_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed } }
+			rr_synth_resources_sa_2_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_2 } has_tech = synth_resources_sa_1 } }
+			rr_synth_resources_sa_2_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_2 } has_tech = synth_resources_sa_1 } }
+			rr_synth_resources_sa_2_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_2 } has_tech = synth_resources_sa_1 } }
+			rr_synth_resources_sa_2_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_2 } has_tech = synth_resources_sa_1 NOT = { has_decision = reborn_resres_synth_resources_sa_2 } } }
+			rr_synth_resources_sa_2_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_sa_1 } }
+			rr_synth_resources_sa_3_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_3 } has_tech = synth_resources_sa_2 } }
+			rr_synth_resources_sa_3_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_3 } has_tech = synth_resources_sa_2 } }
+			rr_synth_resources_sa_3_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_3 } has_tech = synth_resources_sa_2 } }
+			rr_synth_resources_sa_3_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_3 } has_tech = synth_resources_sa_2 NOT = { has_decision = reborn_resres_synth_resources_sa_3 } } }
+			rr_synth_resources_sa_3_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_sa_2 } }
+			rr_synth_resources_sa_4_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_4 } has_tech = synth_resources_sa_3 } }
+			rr_synth_resources_sa_4_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_4 } has_tech = synth_resources_sa_3 } }
+			rr_synth_resources_sa_4_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_4 } has_tech = synth_resources_sa_3 } }
+			rr_synth_resources_sa_4_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_4 } has_tech = synth_resources_sa_3 NOT = { has_decision = reborn_resres_synth_resources_sa_4 } } }
+			rr_synth_resources_sa_4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_sa_3 } }
+			rr_synth_resources_sa_5_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_5 } has_tech = synth_resources_sa_4 } }
+			rr_synth_resources_sa_5_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_5 } has_tech = synth_resources_sa_4 } }
+			rr_synth_resources_sa_5_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_5 } has_tech = synth_resources_sa_4 } }
+			rr_synth_resources_sa_5_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_5 } has_tech = synth_resources_sa_4 NOT = { has_decision = reborn_resres_synth_resources_sa_5 } } }
+			rr_synth_resources_sa_5_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_sa_4 } }
+			rr_synth_resources_sa_6_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_6 } has_tech = synth_resources_sa_5 } }
+			rr_synth_resources_sa_6_name_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_6 } has_tech = synth_resources_sa_5 } }
+			rr_synth_resources_sa_6_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_6 } has_tech = synth_resources_sa_5 } }
+			rr_synth_resources_sa_6_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_sa_6 } has_tech = synth_resources_sa_5 NOT = { has_decision = reborn_resres_synth_resources_sa_6 } } }
+			rr_synth_resources_sa_6_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_sa_5 } }
+			rr_synth_resources_tc_1_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_1 } } }
+			rr_synth_resources_tc_1_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_1 } } }
+			rr_synth_resources_tc_1_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_1 } } }
+			rr_synth_resources_tc_1_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_1 } NOT = { has_decision = reborn_resres_synth_resources_tc_1 } } }
+			rr_synth_resources_tc_1_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed } }
+			rr_synth_resources_tc_2_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_2 } has_tech = synth_resources_tc_1 } }
+			rr_synth_resources_tc_2_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_2 } has_tech = synth_resources_tc_1 } }
+			rr_synth_resources_tc_2_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_2 } has_tech = synth_resources_tc_1 } }
+			rr_synth_resources_tc_2_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_2 } has_tech = synth_resources_tc_1 NOT = { has_decision = reborn_resres_synth_resources_tc_2 } } }
+			rr_synth_resources_tc_2_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_tc_1 } }
+			rr_synth_resources_tc_3_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_3 } has_tech = synth_resources_tc_2 } }
+			rr_synth_resources_tc_3_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_3 } has_tech = synth_resources_tc_2 } }
+			rr_synth_resources_tc_3_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_3 } has_tech = synth_resources_tc_2 } }
+			rr_synth_resources_tc_3_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_3 } has_tech = synth_resources_tc_2 NOT = { has_decision = reborn_resres_synth_resources_tc_3 } } }
+			rr_synth_resources_tc_3_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_tc_2 } }
+			rr_synth_resources_tc_4_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_4 } has_tech = synth_resources_tc_3 } }
+			rr_synth_resources_tc_4_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_4 } has_tech = synth_resources_tc_3 } }
+			rr_synth_resources_tc_4_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_4 } has_tech = synth_resources_tc_3 } }
+			rr_synth_resources_tc_4_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_4 } has_tech = synth_resources_tc_3 NOT = { has_decision = reborn_resres_synth_resources_tc_4 } } }
+			rr_synth_resources_tc_4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_tc_3 } }
+			rr_synth_resources_tc_5_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_5 } has_tech = synth_resources_tc_4 } }
+			rr_synth_resources_tc_5_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_5 } has_tech = synth_resources_tc_4 } }
+			rr_synth_resources_tc_5_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_5 } has_tech = synth_resources_tc_4 } }
+			rr_synth_resources_tc_5_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_5 } has_tech = synth_resources_tc_4 NOT = { has_decision = reborn_resres_synth_resources_tc_5 } } }
+			rr_synth_resources_tc_5_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_tc_4 } }
+			rr_synth_resources_tc_6_icon_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_6 } has_tech = synth_resources_tc_5 } }
+			rr_synth_resources_tc_6_name_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_6 } has_tech = synth_resources_tc_5 } }
+			rr_synth_resources_tc_6_sub_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_6 } has_tech = synth_resources_tc_5 } }
+			rr_synth_resources_tc_6_btn_visible = { ROOT = { NOT = { has_tech = synth_resources_tc_6 } has_tech = synth_resources_tc_5 NOT = { has_decision = reborn_resres_synth_resources_tc_6 } } }
+			rr_synth_resources_tc_6_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_tc_5 } }
+			rr_fuel_silos_icon_visible = { ROOT = { NOT = { has_tech = fuel_silos } } }
+			rr_fuel_silos_name_visible = { ROOT = { NOT = { has_tech = fuel_silos } } }
+			rr_fuel_silos_sub_visible = { ROOT = { NOT = { has_tech = fuel_silos } } }
+			rr_fuel_silos_btn_visible = { ROOT = { NOT = { has_tech = fuel_silos } NOT = { has_decision = reborn_resres_fuel_silos } } }
+			rr_fuel_silos_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_resources_mixed } }
+			rr_fuel_refining_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining } has_tech = fuel_silos } }
+			rr_fuel_refining_name_visible = { ROOT = { NOT = { has_tech = fuel_refining } has_tech = fuel_silos } }
+			rr_fuel_refining_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining } has_tech = fuel_silos } }
+			rr_fuel_refining_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining } has_tech = fuel_silos NOT = { has_decision = reborn_resres_fuel_refining } } }
+			rr_fuel_refining_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_silos } }
+			rr_fuel_refining2_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining2 } has_tech = fuel_refining } }
+			rr_fuel_refining2_name_visible = { ROOT = { NOT = { has_tech = fuel_refining2 } has_tech = fuel_refining } }
+			rr_fuel_refining2_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining2 } has_tech = fuel_refining } }
+			rr_fuel_refining2_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining2 } has_tech = fuel_refining NOT = { has_decision = reborn_resres_fuel_refining2 } } }
+			rr_fuel_refining2_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_refining } }
+			rr_fuel_refining3_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining3 } has_tech = fuel_refining2 } }
+			rr_fuel_refining3_name_visible = { ROOT = { NOT = { has_tech = fuel_refining3 } has_tech = fuel_refining2 } }
+			rr_fuel_refining3_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining3 } has_tech = fuel_refining2 } }
+			rr_fuel_refining3_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining3 } has_tech = fuel_refining2 NOT = { has_decision = reborn_resres_fuel_refining3 } } }
+			rr_fuel_refining3_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_refining2 } }
+			rr_fuel_refining4_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining4 } has_tech = fuel_refining3 } }
+			rr_fuel_refining4_name_visible = { ROOT = { NOT = { has_tech = fuel_refining4 } has_tech = fuel_refining3 } }
+			rr_fuel_refining4_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining4 } has_tech = fuel_refining3 } }
+			rr_fuel_refining4_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining4 } has_tech = fuel_refining3 NOT = { has_decision = reborn_resres_fuel_refining4 } } }
+			rr_fuel_refining4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_refining3 } }
+			rr_fuel_refining5_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining5 } has_tech = fuel_refining4 } }
+			rr_fuel_refining5_name_visible = { ROOT = { NOT = { has_tech = fuel_refining5 } has_tech = fuel_refining4 } }
+			rr_fuel_refining5_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining5 } has_tech = fuel_refining4 } }
+			rr_fuel_refining5_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining5 } has_tech = fuel_refining4 NOT = { has_decision = reborn_resres_fuel_refining5 } } }
+			rr_fuel_refining5_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_refining4 } }
+			rr_fuel_refining6_icon_visible = { ROOT = { NOT = { has_tech = fuel_refining6 } has_tech = fuel_refining5 } }
+			rr_fuel_refining6_name_visible = { ROOT = { NOT = { has_tech = fuel_refining6 } has_tech = fuel_refining5 } }
+			rr_fuel_refining6_sub_visible = { ROOT = { NOT = { has_tech = fuel_refining6 } has_tech = fuel_refining5 } }
+			rr_fuel_refining6_btn_visible = { ROOT = { NOT = { has_tech = fuel_refining6 } has_tech = fuel_refining5 NOT = { has_decision = reborn_resres_fuel_refining6 } } }
+			rr_fuel_refining6_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_refining5 } }
+			rr_synth_oil_experiments_icon_visible = { ROOT = { NOT = { has_tech = synth_oil_experiments } } }
+			rr_synth_oil_experiments_name_visible = { ROOT = { NOT = { has_tech = synth_oil_experiments } } }
+			rr_synth_oil_experiments_sub_visible = { ROOT = { NOT = { has_tech = synth_oil_experiments } } }
+			rr_synth_oil_experiments_btn_visible = { ROOT = { NOT = { has_tech = synth_oil_experiments } NOT = { has_decision = reborn_resres_synth_oil_experiments } } }
+			rr_synth_oil_experiments_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = fuel_silos } }
+			rr_oil_processing_icon_visible = { ROOT = { NOT = { has_tech = oil_processing } has_tech = synth_oil_experiments } }
+			rr_oil_processing_name_visible = { ROOT = { NOT = { has_tech = oil_processing } has_tech = synth_oil_experiments } }
+			rr_oil_processing_sub_visible = { ROOT = { NOT = { has_tech = oil_processing } has_tech = synth_oil_experiments } }
+			rr_oil_processing_btn_visible = { ROOT = { NOT = { has_tech = oil_processing } has_tech = synth_oil_experiments NOT = { has_decision = reborn_resres_oil_processing } } }
+			rr_oil_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_oil_experiments } }
+			rr_improved_oil_processing_icon_visible = { ROOT = { NOT = { has_tech = improved_oil_processing } has_tech = oil_processing } }
+			rr_improved_oil_processing_name_visible = { ROOT = { NOT = { has_tech = improved_oil_processing } has_tech = oil_processing } }
+			rr_improved_oil_processing_sub_visible = { ROOT = { NOT = { has_tech = improved_oil_processing } has_tech = oil_processing } }
+			rr_improved_oil_processing_btn_visible = { ROOT = { NOT = { has_tech = improved_oil_processing } has_tech = oil_processing NOT = { has_decision = reborn_resres_improved_oil_processing } } }
+			rr_improved_oil_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = oil_processing } }
+			rr_advanced_oil_processing_icon_visible = { ROOT = { NOT = { has_tech = advanced_oil_processing } has_tech = improved_oil_processing } }
+			rr_advanced_oil_processing_name_visible = { ROOT = { NOT = { has_tech = advanced_oil_processing } has_tech = improved_oil_processing } }
+			rr_advanced_oil_processing_sub_visible = { ROOT = { NOT = { has_tech = advanced_oil_processing } has_tech = improved_oil_processing } }
+			rr_advanced_oil_processing_btn_visible = { ROOT = { NOT = { has_tech = advanced_oil_processing } has_tech = improved_oil_processing NOT = { has_decision = reborn_resres_advanced_oil_processing } } }
+			rr_advanced_oil_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = improved_oil_processing } }
+			rr_modern_oil_processing_icon_visible = { ROOT = { NOT = { has_tech = modern_oil_processing } has_tech = advanced_oil_processing } }
+			rr_modern_oil_processing_name_visible = { ROOT = { NOT = { has_tech = modern_oil_processing } has_tech = advanced_oil_processing } }
+			rr_modern_oil_processing_sub_visible = { ROOT = { NOT = { has_tech = modern_oil_processing } has_tech = advanced_oil_processing } }
+			rr_modern_oil_processing_btn_visible = { ROOT = { NOT = { has_tech = modern_oil_processing } has_tech = advanced_oil_processing NOT = { has_decision = reborn_resres_modern_oil_processing } } }
+			rr_modern_oil_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = advanced_oil_processing } }
+			rr_oil_processing4_icon_visible = { ROOT = { NOT = { has_tech = oil_processing4 } has_tech = modern_oil_processing } }
+			rr_oil_processing4_name_visible = { ROOT = { NOT = { has_tech = oil_processing4 } has_tech = modern_oil_processing } }
+			rr_oil_processing4_sub_visible = { ROOT = { NOT = { has_tech = oil_processing4 } has_tech = modern_oil_processing } }
+			rr_oil_processing4_btn_visible = { ROOT = { NOT = { has_tech = oil_processing4 } has_tech = modern_oil_processing NOT = { has_decision = reborn_resres_oil_processing4 } } }
+			rr_oil_processing4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = modern_oil_processing } }
+			rr_rubber_processing_icon_visible = { ROOT = { NOT = { has_tech = rubber_processing } } }
+			rr_rubber_processing_name_visible = { ROOT = { NOT = { has_tech = rubber_processing } } }
+			rr_rubber_processing_sub_visible = { ROOT = { NOT = { has_tech = rubber_processing } } }
+			rr_rubber_processing_btn_visible = { ROOT = { NOT = { has_tech = rubber_processing } NOT = { has_decision = reborn_resres_rubber_processing } } }
+			rr_rubber_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = synth_oil_experiments } }
+			rr_improved_rubber_processing_icon_visible = { ROOT = { NOT = { has_tech = improved_rubber_processing } has_tech = rubber_processing } }
+			rr_improved_rubber_processing_name_visible = { ROOT = { NOT = { has_tech = improved_rubber_processing } has_tech = rubber_processing } }
+			rr_improved_rubber_processing_sub_visible = { ROOT = { NOT = { has_tech = improved_rubber_processing } has_tech = rubber_processing } }
+			rr_improved_rubber_processing_btn_visible = { ROOT = { NOT = { has_tech = improved_rubber_processing } has_tech = rubber_processing NOT = { has_decision = reborn_resres_improved_rubber_processing } } }
+			rr_improved_rubber_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = rubber_processing } }
+			rr_advanced_rubber_processing_icon_visible = { ROOT = { NOT = { has_tech = advanced_rubber_processing } has_tech = improved_rubber_processing } }
+			rr_advanced_rubber_processing_name_visible = { ROOT = { NOT = { has_tech = advanced_rubber_processing } has_tech = improved_rubber_processing } }
+			rr_advanced_rubber_processing_sub_visible = { ROOT = { NOT = { has_tech = advanced_rubber_processing } has_tech = improved_rubber_processing } }
+			rr_advanced_rubber_processing_btn_visible = { ROOT = { NOT = { has_tech = advanced_rubber_processing } has_tech = improved_rubber_processing NOT = { has_decision = reborn_resres_advanced_rubber_processing } } }
+			rr_advanced_rubber_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = improved_rubber_processing } }
+			rr_modern_rubber_processing_icon_visible = { ROOT = { NOT = { has_tech = modern_rubber_processing } has_tech = advanced_rubber_processing } }
+			rr_modern_rubber_processing_name_visible = { ROOT = { NOT = { has_tech = modern_rubber_processing } has_tech = advanced_rubber_processing } }
+			rr_modern_rubber_processing_sub_visible = { ROOT = { NOT = { has_tech = modern_rubber_processing } has_tech = advanced_rubber_processing } }
+			rr_modern_rubber_processing_btn_visible = { ROOT = { NOT = { has_tech = modern_rubber_processing } has_tech = advanced_rubber_processing NOT = { has_decision = reborn_resres_modern_rubber_processing } } }
+			rr_modern_rubber_processing_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = advanced_rubber_processing } }
+			rr_rubber_plant4_icon_visible = { ROOT = { NOT = { has_tech = rubber_plant4 } has_tech = modern_rubber_processing } }
+			rr_rubber_plant4_name_visible = { ROOT = { NOT = { has_tech = rubber_plant4 } has_tech = modern_rubber_processing } }
+			rr_rubber_plant4_sub_visible = { ROOT = { NOT = { has_tech = rubber_plant4 } has_tech = modern_rubber_processing } }
+			rr_rubber_plant4_btn_visible = { ROOT = { NOT = { has_tech = rubber_plant4 } has_tech = modern_rubber_processing NOT = { has_decision = reborn_resres_rubber_plant4 } } }
+			rr_rubber_plant4_btn_click_enabled = { ROOT = { has_political_power > 49.99 reborn_resres_slot_free = yes has_tech = modern_rubber_processing } }
+		}
+	}
+	reborn_resres_tab_f = {
+		ai_enabled = { always = no }
+		context_type = player_context
+		window_name = "reborn_resres_tab_f_window"
+		parent_window_name = facilities
+		visible = { always = yes }
+		effects = {
+			reborn_resres_tab_button_click = { ROOT = { set_country_flag = reborn_resres_open_s } }
+			reborn_resres_tab_button_active_click = { ROOT = { clr_country_flag = reborn_resres_open_s } }
+		}
+		triggers = {
+			reborn_resres_tab_button_visible = { NOT = { ROOT = { has_country_flag = reborn_resres_open_s } } }
+			reborn_resres_tab_button_active_visible = { ROOT = { has_country_flag = reborn_resres_open_s } }
+		}
+	}
+}

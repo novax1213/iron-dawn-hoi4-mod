@@ -1,0 +1,716 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "reborn_im_launcher_window"
+		position = { x = 1048 y = 0 }	# Iron Dawn: in the top bar, next to Straits & Canals
+		size = { width = 34 height = 36 }
+		orientation = upper_left
+
+		buttonType = {
+			name = "reborn_im_open_button"
+			position = { x = 0 y = 3 }
+			spriteType = "GFX_iron_dawn_btn_im"
+			pdx_tooltip = "REBORN_IM_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_im_window"
+		position = { x = -410 y = -307 }
+		size = { width = 820 height = 614 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_frame_tile"
+		}
+
+		iconType = {
+			name = "reborn_im_banner"
+			spriteType = "GFX_reborn_im_archive_banner"
+			position = { x = 14 y = 14 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_im_title"
+			position = { x = 32 y = 178 }
+			font = "hoi_36header"
+			text = "REBORN_IM_TITLE"
+			maxWidth = 660
+			maxHeight = 40
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_im_subtitle"
+			position = { x = 38 y = 218 }
+			font = "hoi_16mbs"
+			text = "REBORN_IM_SUBTITLE"
+			maxWidth = 680
+			maxHeight = 22
+			format = left
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reborn_im_close_button"
+			position = { x = -49 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_im_info"
+			position = { x = 26 y = 252 }
+			font = "hoi_16mbs"
+			text = "REBORN_IM_INFO"
+			maxWidth = 766
+			maxHeight = 36
+			format = left
+			multiline = yes
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "reborn_im_row_ALB"
+			position = { x = 14 y = 293 }
+			size = { width = 390 height = 148 }
+
+			iconType = {
+				name = "reborn_im_rowbg_ALB"
+				spriteType = "GFX_reborn_im_archive_alb"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_name_ALB"
+				position = { x = 132 y = 10 }
+				font = "hoi_18mbs"
+				text = "REBORN_IM_NAME_ALB"
+				maxWidth = 249
+				maxHeight = 22
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_status_ALB"
+				position = { x = 132 y = 34 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_STATUS_ALB"
+				maxWidth = 249
+				maxHeight = 21
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_prog_ALB"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_PROG_ALB"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_invest_ALB"
+				position = { x = 8 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_INVEST"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_INVEST_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_court_ALB"
+				position = { x = 133 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COURT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COURT_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_subject_ALB"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_SUBJECT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_SUBJECT_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_inv_ALB"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 8 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_inv_ALB"
+				position = { x = 8 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_INV_ALB"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_comply_ALB"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COMPLY"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COMPLY_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_com_ALB"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 258 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_com_ALB"
+				position = { x = 258 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_COM_ALB"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_compt_ALB"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_COMPT_ALB"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "reborn_im_bar_crt_ALB"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 133 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_crt_ALB"
+				position = { x = 133 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_CRT_ALB"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "reborn_im_row_GRE"
+			position = { x = 416 y = 293 }
+			size = { width = 390 height = 148 }
+
+			iconType = {
+				name = "reborn_im_rowbg_GRE"
+				spriteType = "GFX_reborn_im_archive_gre"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_name_GRE"
+				position = { x = 132 y = 10 }
+				font = "hoi_18mbs"
+				text = "REBORN_IM_NAME_GRE"
+				maxWidth = 249
+				maxHeight = 22
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_status_GRE"
+				position = { x = 132 y = 34 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_STATUS_GRE"
+				maxWidth = 249
+				maxHeight = 21
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_prog_GRE"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_PROG_GRE"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_invest_GRE"
+				position = { x = 8 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_INVEST"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_INVEST_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_court_GRE"
+				position = { x = 133 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COURT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COURT_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_subject_GRE"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_SUBJECT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_SUBJECT_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_inv_GRE"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 8 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_inv_GRE"
+				position = { x = 8 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_INV_GRE"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_comply_GRE"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COMPLY"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COMPLY_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_com_GRE"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 258 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_com_GRE"
+				position = { x = 258 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_COM_GRE"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_compt_GRE"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_COMPT_GRE"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "reborn_im_bar_crt_GRE"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 133 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_crt_GRE"
+				position = { x = 133 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_CRT_GRE"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "reborn_im_row_YUG"
+			position = { x = 14 y = 451 }
+			size = { width = 390 height = 148 }
+
+			iconType = {
+				name = "reborn_im_rowbg_YUG"
+				spriteType = "GFX_reborn_im_archive_yug"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_name_YUG"
+				position = { x = 132 y = 10 }
+				font = "hoi_18mbs"
+				text = "REBORN_IM_NAME_YUG"
+				maxWidth = 249
+				maxHeight = 22
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_status_YUG"
+				position = { x = 132 y = 34 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_STATUS_YUG"
+				maxWidth = 249
+				maxHeight = 21
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_prog_YUG"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_PROG_YUG"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_invest_YUG"
+				position = { x = 8 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_INVEST"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_INVEST_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_court_YUG"
+				position = { x = 133 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COURT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COURT_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_subject_YUG"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_SUBJECT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_SUBJECT_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_inv_YUG"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 8 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_inv_YUG"
+				position = { x = 8 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_INV_YUG"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_comply_YUG"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COMPLY"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COMPLY_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_com_YUG"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 258 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_com_YUG"
+				position = { x = 258 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_COM_YUG"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_compt_YUG"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_COMPT_YUG"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "reborn_im_bar_crt_YUG"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 133 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_crt_YUG"
+				position = { x = 133 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_CRT_YUG"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "reborn_im_row_BUL"
+			position = { x = 416 y = 451 }
+			size = { width = 390 height = 148 }
+
+			iconType = {
+				name = "reborn_im_rowbg_BUL"
+				spriteType = "GFX_reborn_im_archive_bul"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_name_BUL"
+				position = { x = 132 y = 10 }
+				font = "hoi_18mbs"
+				text = "REBORN_IM_NAME_BUL"
+				maxWidth = 249
+				maxHeight = 22
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_status_BUL"
+				position = { x = 132 y = 34 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_STATUS_BUL"
+				maxWidth = 249
+				maxHeight = 21
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_prog_BUL"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_PROG_BUL"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_invest_BUL"
+				position = { x = 8 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_INVEST"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_INVEST_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_court_BUL"
+				position = { x = 133 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COURT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COURT_TT"
+				clicksound = click_default
+			}
+
+			buttonType = {
+				name = "reborn_im_subject_BUL"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_SUBJECT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_SUBJECT_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_inv_BUL"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 8 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_inv_BUL"
+				position = { x = 8 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_INV_BUL"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "reborn_im_comply_BUL"
+				position = { x = 258 y = 94 }
+				spriteType = "GFX_reborn_cn_ww_btn"
+				buttonText = "REBORN_IM_COMPLY"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "REBORN_IM_COMPLY_TT"
+				clicksound = click_default
+			}
+
+			iconType = {
+				name = "reborn_im_bar_com_BUL"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 258 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_com_BUL"
+				position = { x = 258 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_COM_BUL"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_compt_BUL"
+				position = { x = 132 y = 58 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_COMPT_BUL"
+				maxWidth = 249
+				maxHeight = 20
+				format = left
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "reborn_im_bar_crt_BUL"
+				spriteType = "GFX_reborn_cooldown_bar"
+				position = { x = 133 y = 129 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "reborn_im_days_crt_BUL"
+				position = { x = 133 y = 128 }
+				font = "hoi_16mbs"
+				text = "REBORN_IM_DAYS_CRT_BUL"
+				maxWidth = 123
+				maxHeight = 18
+				format = centre
+				multiline = no
+				alwaystransparent = yes
+			}
+		}
+	}
+}

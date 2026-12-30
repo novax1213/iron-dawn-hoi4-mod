@@ -1,0 +1,268 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_rationing_decisions.txt
+# ================================================================
+# Seven civilian fuel allocation stances.
+# AI behaviour: stays on Standard unless fuel hits 0,
+# then switches to Moderate Rationing. Returns to Standard
+# when fuel > 0.
+# ================================================================
+
+BMCR_rationing_category = {
+
+    # --------------------------------------------------------
+    # STANCE 3 — Civilian Fuel Priority
+    # --------------------------------------------------------
+    BMCR_fuel_priority = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_consumer_goods
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = 3 } }
+        }
+
+        cost = 200
+
+        ai_will_do = { factor = 0 }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_priority|"
+            custom_effect_tooltip = BMCR_rationing_tt_priority
+            set_variable = { var = BMCR_rationing_stance         value = 3      }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 1.50   }
+            set_variable = { var = BMCR_rationing_pp_gain        value = 0.20   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = 0.0006 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = 0.0004 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0.04   }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.00 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.06 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.00 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE 2 — Civilian Fuel Surplus
+    # --------------------------------------------------------
+    BMCR_fuel_surplus = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_factory
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = 2 } }
+        }
+
+        cost = 100
+
+        ai_will_do = { factor = 0 }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_surplus|"
+            custom_effect_tooltip = BMCR_rationing_tt_surplus
+            set_variable = { var = BMCR_rationing_stance         value = 2      }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 1.25   }
+            set_variable = { var = BMCR_rationing_pp_gain        value = 0.10   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = 0.0003 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = 0.0002 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0.02   }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.00 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.03 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.00 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE 1 — Standard Allocation (default)
+    # --------------------------------------------------------
+    BMCR_fuel_standard = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_merge_plant_materiel
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = 1 } }
+        }
+
+        cost = 50
+
+        ai_will_do = {
+            factor = 0
+            modifier = {
+                # Return to Standard when fuel recovers above 0
+                factor = 1000
+                is_ai = yes
+                NOT = { check_variable = { BMCR_rationing_stance = 1 } }
+                fuel_ratio > 0
+            }
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_standard|"
+            custom_effect_tooltip = BMCR_rationing_tt_standard
+            set_variable = { var = BMCR_rationing_stance         value = 1    }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 1.0  }
+            set_variable = { var = BMCR_rationing_pp_gain        value = 0.15    }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = 0.005    }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = 0.0005    }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0.03    }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.05 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.05 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.05 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.05 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE 0 — Light Rationing
+    # --------------------------------------------------------
+    BMCR_fuel_light_rationing = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_ger_military_buildup
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = 0 } }
+        }
+
+        cost = 75
+
+        ai_will_do = { factor = 0 }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_light_rationing|"
+            custom_effect_tooltip = BMCR_rationing_tt_light
+            set_variable = { var = BMCR_rationing_stance         value = 0       }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 0.85    }
+            set_variable = { var = BMCR_rationing_pp_gain        value = -0.05   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = -0.0003 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = -0.0002 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0       }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.03 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.03 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE -1 — Moderate Rationing
+    # --------------------------------------------------------
+    BMCR_fuel_moderate_rationing = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_motorized
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = -1 } }
+        }
+
+        cost = 100
+
+        ai_will_do = {
+            factor = 0
+            modifier = {
+                # Switch to Moderate when fuel hits exactly 0
+                factor = 1000
+                is_ai = yes
+                NOT = { check_variable = { BMCR_rationing_stance = -1 } }
+                fuel_ratio < 0.01
+            }
+        }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_moderate_rationing|"
+            custom_effect_tooltip = BMCR_rationing_tt_moderate
+            set_variable = { var = BMCR_rationing_stance         value = -1      }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 0.70    }
+            set_variable = { var = BMCR_rationing_pp_gain        value = -0.10   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = -0.0007 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = -0.0005 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0       }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.05 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.06 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE -2 — Strict Rationing
+    # --------------------------------------------------------
+    BMCR_fuel_strict_rationing = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_tank
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = -2 } }
+        }
+
+        cost = 150
+
+        ai_will_do = { factor = 0 }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_strict_rationing|"
+            custom_effect_tooltip = BMCR_rationing_tt_strict
+            set_variable = { var = BMCR_rationing_stance         value = -2      }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 0.50    }
+            set_variable = { var = BMCR_rationing_pp_gain        value = -0.20   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = -0.0015 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = -0.0010 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0       }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.07 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.08 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.10 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+
+    # --------------------------------------------------------
+    # STANCE -3 — War Economy
+    # --------------------------------------------------------
+    BMCR_fuel_war_economy = {
+		allowed = { original_tag = GER }
+        icon = GFX_decision_generic_confiscation
+
+        visible = { tag = GER }
+
+        available = {
+            NOT = { check_variable = { BMCR_rationing_stance = -3 } }
+        }
+
+        cost = 200
+
+        ai_will_do = { factor = 0 }
+
+        complete_effect = { log = "IDW|D|[Root.GetTag]|BMCR_fuel_war_economy|"
+            custom_effect_tooltip = BMCR_rationing_tt_war_economy
+            set_variable = { var = BMCR_rationing_stance         value = -3      }
+            set_variable = { var = BMCR_oil_rationing_mult       value = 0.30    }
+            set_variable = { var = BMCR_rationing_pp_gain        value = -0.35   }
+            set_variable = { var = BMCR_rationing_stab_weekly    value = -0.0025 }
+            set_variable = { var = BMCR_rationing_ws_weekly      value = -0.0015 }
+            set_variable = { var = BMCR_rationing_build_speed    value = 0       }
+            set_variable = { var = BMCR_rationing_factory_output  value = 0.10 }
+            set_variable = { var = BMCR_rationing_civ_build       value = 0.00 }
+            set_variable = { var = BMCR_rationing_mil_build       value = 0.12 }
+            set_variable = { var = BMCR_rationing_fuel_gain       value = 0.15 }
+            set_country_flag = BMCR_rationing_active
+            BMCR_se_update_all = yes
+        }
+    }
+}

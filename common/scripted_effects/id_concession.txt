@@ -1,0 +1,307 @@
+idc_price = {
+
+ set_variable = { idc_min = 1 }
+ if = { limit = { check_variable = { idc_qty > 8 } } add_to_variable = { idc_min = 1 } }
+ if = { limit = { check_variable = { idc_qty > 16 } } add_to_variable = { idc_min = 1 } }
+ if = { limit = { check_variable = { idc_qty > 24 } } add_to_variable = { idc_min = 1 } }
+ if = { limit = { check_variable = { idc_qty > 32 } } add_to_variable = { idc_min = 1 } }
+
+ if = { limit = { var:idc_target = { is_major = yes } } add_to_variable = { idc_min = 1 } }
+ if = { limit = { check_variable = { idc_years > 9 } } add_to_variable = { idc_min = 1 } }
+ clamp_variable = { var = idc_min min = 1 max = 5 }
+}
+idc_submit = {
+ idc_find = yes
+ clr_country_flag = idc_open
+ set_country_flag = idc_pending
+ set_variable = { idc_partner = idc_target }
+ var:idc_target = {
+  clr_country_flag = idc_open
+  set_country_flag = idc_pending
+  set_country_flag = idc_incoming
+  set_variable = { idc_partner = PREV }
+  set_variable = { idc_fee = PREV.idc_fee }
+  set_variable = { idc_qty = PREV.idc_qty }
+  set_variable = { idc_years = PREV.idc_years }
+  set_variable = { idc_kind = PREV.idc_kind }
+  set_variable = { idc_min = PREV.idc_min }
+  if = {
+   limit = { is_ai = yes }
+   if = { limit = { NOT = { check_variable = { idc_fee < idc_min } } } idc_accept = yes }
+   else = { idc_decline = yes }
+  }
+  else = { idc_read_domestic = yes set_variable = { idc_reply = 30 } }
+ }
+}
+# Contracts live on the buyer as parallel arrays: idc_c_to / kind / qty / fee / days / years.
+# Totals (idc_in_*, idc_out_*, idc_fac) feed one dynamic modifier on both sides.
+idc_find = {
+ set_variable = { idc_has = 0 }
+ set_variable = { idc_idx = -1 }
+ set_variable = { idc_old_fee = 0 }
+ set_variable = { idc_old_kind = 0 }
+ set_variable = { idc_old_qty = 0 }
+ set_variable = { idc_old_days = 0 }
+ for_each_loop = {
+  array = idc_c_to
+  value = idc_v
+  index = idc_n
+  if = {
+   limit = { check_variable = { idc_v = idc_target } }
+   set_variable = { idc_has = 1 }
+   set_variable = { idc_idx = idc_n }
+   set_variable = { idc_old_fee = idc_c_fee^idc_n }
+   set_variable = { idc_old_kind = idc_c_kind^idc_n }
+   set_variable = { idc_old_qty = idc_c_qty^idc_n }
+   set_variable = { idc_old_days = idc_c_days^idc_n }
+  }
+ }
+}
+idc_add_in = {
+ if = { limit = { check_variable = { idc_t_kind = 1 } } add_to_variable = { idc_in_oil = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 2 } } add_to_variable = { idc_in_steel = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 3 } } add_to_variable = { idc_in_aluminium = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 4 } } add_to_variable = { idc_in_rubber = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 5 } } add_to_variable = { idc_in_tungsten = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 6 } } add_to_variable = { idc_in_chromium = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 7 } } add_to_variable = { idc_in_coal = idc_t_qty } }
+ add_to_variable = { idc_fac = idc_t_fee }
+}
+idc_add_out = {
+ if = { limit = { check_variable = { idc_t_kind = 1 } } add_to_variable = { idc_out_oil = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 2 } } add_to_variable = { idc_out_steel = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 3 } } add_to_variable = { idc_out_aluminium = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 4 } } add_to_variable = { idc_out_rubber = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 5 } } add_to_variable = { idc_out_tungsten = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 6 } } add_to_variable = { idc_out_chromium = idc_t_qty } }
+ if = { limit = { check_variable = { idc_t_kind = 7 } } add_to_variable = { idc_out_coal = idc_t_qty } }
+ subtract_from_variable = { idc_fac = idc_t_fee }
+}
+idc_refresh = {
+ if = {
+  limit = { has_dynamic_modifier = { modifier = idc_net } }
+  force_update_dynamic_modifier = yes
+ }
+ else = { add_dynamic_modifier = { modifier = idc_net } }
+ set_temp_variable = { idc_sum = 0 }
+ add_to_temp_variable = { idc_sum = idc_in_oil }
+ add_to_temp_variable = { idc_sum = idc_out_oil }
+ add_to_temp_variable = { idc_sum = idc_in_steel }
+ add_to_temp_variable = { idc_sum = idc_out_steel }
+ add_to_temp_variable = { idc_sum = idc_in_aluminium }
+ add_to_temp_variable = { idc_sum = idc_out_aluminium }
+ add_to_temp_variable = { idc_sum = idc_in_rubber }
+ add_to_temp_variable = { idc_sum = idc_out_rubber }
+ add_to_temp_variable = { idc_sum = idc_in_tungsten }
+ add_to_temp_variable = { idc_sum = idc_out_tungsten }
+ add_to_temp_variable = { idc_sum = idc_in_chromium }
+ add_to_temp_variable = { idc_sum = idc_out_chromium }
+ add_to_temp_variable = { idc_sum = idc_in_coal }
+ add_to_temp_variable = { idc_sum = idc_out_coal }
+ if = {
+  limit = { check_variable = { idc_sum = 0 } check_variable = { idc_fac = 0 } }
+  remove_dynamic_modifier = { modifier = idc_net }
+ }
+}
+# buyer scope; idc_i = contract index
+idc_remove_contract = {
+ set_temp_variable = { idc_t_kind = idc_c_kind^idc_i }
+ set_temp_variable = { idc_t_qty = idc_c_qty^idc_i }
+ set_temp_variable = { idc_t_fee = idc_c_fee^idc_i }
+ multiply_temp_variable = { idc_t_qty = -1 }
+ multiply_temp_variable = { idc_t_fee = -1 }
+ set_temp_variable = { idc_s = idc_c_to^idc_i }
+ idc_add_in = yes
+ var:idc_s = { idc_add_out = yes idc_refresh = yes }
+ remove_from_array = { array = idc_c_to index = idc_i }
+ remove_from_array = { array = idc_c_kind index = idc_i }
+ remove_from_array = { array = idc_c_qty index = idc_i }
+ remove_from_array = { array = idc_c_fee index = idc_i }
+ remove_from_array = { array = idc_c_days index = idc_i }
+ remove_from_array = { array = idc_c_years index = idc_i }
+ idc_refresh = yes
+ if = { limit = { check_variable = { idc_c_to^num < 1 } } clr_country_flag = idc_active }
+}
+# buyer scope: signs the terms in the editor, replacing an older contract with the same supplier
+idc_start_contract = {
+ idc_find = yes
+ if = {
+  limit = { check_variable = { idc_has = 1 } }
+  set_temp_variable = { idc_i = idc_idx }
+  idc_remove_contract = yes
+ }
+ set_temp_variable = { idc_days_new = idc_years }
+ multiply_temp_variable = { idc_days_new = 365 }
+ add_to_array = { array = idc_c_to value = idc_target }
+ add_to_array = { array = idc_c_kind value = idc_kind }
+ add_to_array = { array = idc_c_qty value = idc_qty }
+ add_to_array = { array = idc_c_fee value = idc_fee }
+ add_to_array = { array = idc_c_days value = idc_days_new }
+ add_to_array = { array = idc_c_years value = idc_years }
+ set_country_flag = idc_active
+ set_temp_variable = { idc_t_kind = idc_kind }
+ set_temp_variable = { idc_t_qty = idc_qty }
+ set_temp_variable = { idc_t_fee = idc_fee }
+ idc_add_in = yes
+ var:idc_target = { idc_add_out = yes idc_refresh = yes }
+ idc_refresh = yes
+}
+idc_end_all = {
+ while_loop_effect = {
+  limit = { check_variable = { idc_c_to^num > 0 } }
+  set_temp_variable = { idc_i = 0 }
+  idc_remove_contract = yes
+ }
+}
+# saves made with the old one-contract system
+idc_migrate = {
+ set_temp_variable = { idc_t_kind = 0 }
+ set_temp_variable = { idc_t_qty = 0 }
+ if = { limit = { check_variable = { idc_units_oil > 0 } } set_temp_variable = { idc_t_kind = 1 } set_temp_variable = { idc_t_qty = idc_units_oil } }
+ if = { limit = { check_variable = { idc_units_steel > 0 } } set_temp_variable = { idc_t_kind = 2 } set_temp_variable = { idc_t_qty = idc_units_steel } }
+ if = { limit = { check_variable = { idc_units_aluminium > 0 } } set_temp_variable = { idc_t_kind = 3 } set_temp_variable = { idc_t_qty = idc_units_aluminium } }
+ if = { limit = { check_variable = { idc_units_rubber > 0 } } set_temp_variable = { idc_t_kind = 4 } set_temp_variable = { idc_t_qty = idc_units_rubber } }
+ if = { limit = { check_variable = { idc_units_tungsten > 0 } } set_temp_variable = { idc_t_kind = 5 } set_temp_variable = { idc_t_qty = idc_units_tungsten } }
+ if = { limit = { check_variable = { idc_units_chromium > 0 } } set_temp_variable = { idc_t_kind = 6 } set_temp_variable = { idc_t_qty = idc_units_chromium } }
+ if = { limit = { check_variable = { idc_units_coal > 0 } } set_temp_variable = { idc_t_kind = 7 } set_temp_variable = { idc_t_qty = idc_units_coal } }
+ if = {
+  limit = { check_variable = { idc_t_kind > 0 } has_variable = idc_partner }
+  set_temp_variable = { idc_t_fee = idc_committed }
+  add_to_array = { array = idc_c_to value = idc_partner }
+  add_to_array = { array = idc_c_kind value = idc_t_kind }
+  add_to_array = { array = idc_c_qty value = idc_t_qty }
+  add_to_array = { array = idc_c_fee value = idc_t_fee }
+  add_to_array = { array = idc_c_days value = idc_days }
+  add_to_array = { array = idc_c_years value = idc_years }
+  idc_add_in = yes
+  var:idc_partner = {
+   if = { limit = { has_dynamic_modifier = { modifier = idc_export } } remove_dynamic_modifier = { modifier = idc_export } }
+   clr_country_flag = idc_active
+   idc_add_out = yes
+   idc_refresh = yes
+  }
+  idc_refresh = yes
+ }
+ remove_dynamic_modifier = { modifier = idc_import }
+}
+# Acceptance runs in the exporting country.
+idc_accept = {
+ var:idc_partner = {
+  # re-read what is free now, without silently changing the offered amount
+  set_temp_variable = { idc_keep = idc_qty }
+  idc_find = yes
+  idc_read_exporter = yes
+  set_variable = { idc_qty = idc_keep }
+  idc_price = yes
+ }
+ if = {
+  limit = { idc_waiting = yes var:idc_partner = { idc_terms_valid = yes } }
+  clr_country_flag = idc_pending clr_country_flag = idc_incoming clear_variable = idc_reply
+  var:idc_partner = {
+   clr_country_flag = idc_pending
+   idc_start_contract = yes
+   country_event = { id = id_concession.2 }
+  }
+ }
+ else = { idc_decline = yes }
+}
+idc_decline = {
+ if = {
+  limit = { idc_waiting = yes }
+  var:idc_partner = {
+   clr_country_flag = idc_pending clr_country_flag = idc_incoming clear_variable = idc_reply
+   country_event = { id = id_concession.3 }
+  }
+ }
+ clr_country_flag = idc_pending clr_country_flag = idc_incoming clear_variable = idc_reply
+}
+
+# Free production = produced minus what is already promised to others (plus this contract's own share)
+idc_read_exporter = {
+ var:idc_target = {
+  set_temp_variable = { idc_av = resource_produced@oil }
+  subtract_from_temp_variable = { idc_av = idc_out_oil }
+  set_variable = { PREV.idc_exporter_output_oil = idc_av }
+  set_temp_variable = { idc_av = resource_produced@steel }
+  subtract_from_temp_variable = { idc_av = idc_out_steel }
+  set_variable = { PREV.idc_exporter_output_steel = idc_av }
+  set_temp_variable = { idc_av = resource_produced@aluminium }
+  subtract_from_temp_variable = { idc_av = idc_out_aluminium }
+  set_variable = { PREV.idc_exporter_output_aluminium = idc_av }
+  set_temp_variable = { idc_av = resource_produced@rubber }
+  subtract_from_temp_variable = { idc_av = idc_out_rubber }
+  set_variable = { PREV.idc_exporter_output_rubber = idc_av }
+  set_temp_variable = { idc_av = resource_produced@tungsten }
+  subtract_from_temp_variable = { idc_av = idc_out_tungsten }
+  set_variable = { PREV.idc_exporter_output_tungsten = idc_av }
+  set_temp_variable = { idc_av = resource_produced@chromium }
+  subtract_from_temp_variable = { idc_av = idc_out_chromium }
+  set_variable = { PREV.idc_exporter_output_chromium = idc_av }
+  set_temp_variable = { idc_av = resource_produced@coal }
+  subtract_from_temp_variable = { idc_av = idc_out_coal }
+  set_variable = { PREV.idc_exporter_output_coal = idc_av }
+ }
+ if = { limit = { check_variable = { idc_old_kind = 1 } } add_to_variable = { idc_exporter_output_oil = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 2 } } add_to_variable = { idc_exporter_output_steel = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 3 } } add_to_variable = { idc_exporter_output_aluminium = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 4 } } add_to_variable = { idc_exporter_output_rubber = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 5 } } add_to_variable = { idc_exporter_output_tungsten = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 6 } } add_to_variable = { idc_exporter_output_chromium = idc_old_qty } }
+ if = { limit = { check_variable = { idc_old_kind = 7 } } add_to_variable = { idc_exporter_output_coal = idc_old_qty } }
+ clamp_variable = { var = idc_exporter_output_oil min = 0 }
+ clamp_variable = { var = idc_exporter_output_steel min = 0 }
+ clamp_variable = { var = idc_exporter_output_aluminium min = 0 }
+ clamp_variable = { var = idc_exporter_output_rubber min = 0 }
+ clamp_variable = { var = idc_exporter_output_tungsten min = 0 }
+ clamp_variable = { var = idc_exporter_output_chromium min = 0 }
+ clamp_variable = { var = idc_exporter_output_coal min = 0 }
+ idc_update_qty_limit = yes
+}
+idc_read_domestic = {
+ set_variable = { idc_supplier_output_oil = resource_produced@oil }
+ set_variable = { idc_supplier_output_steel = resource_produced@steel }
+ set_variable = { idc_supplier_output_aluminium = resource_produced@aluminium }
+ set_variable = { idc_supplier_output_rubber = resource_produced@rubber }
+ set_variable = { idc_supplier_output_tungsten = resource_produced@tungsten }
+ set_variable = { idc_supplier_output_chromium = resource_produced@chromium }
+ set_variable = { idc_supplier_output_coal = resource_produced@coal }
+}
+
+# Refresh the cap when selecting a resource, adjusting the quantity, or reading production.
+idc_update_qty_limit = {
+ set_variable = { idc_qty_limit = 0 }
+ if = {
+  limit = { check_variable = { idc_kind = 1 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_oil }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 2 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_steel }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 3 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_aluminium }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 4 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_rubber }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 5 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_tungsten }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 6 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_chromium }
+ }
+ if = {
+  limit = { check_variable = { idc_kind = 7 } }
+  set_variable = { idc_qty_limit = idc_exporter_output_coal }
+ }
+ clamp_variable = { var = idc_qty min = 1 }
+ if = {
+  limit = { check_variable = { idc_qty_limit > 0 } check_variable = { idc_qty > idc_qty_limit } }
+  set_variable = { idc_qty = idc_qty_limit }
+ }
+ idc_price = yes
+}

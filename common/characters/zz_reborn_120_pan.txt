@@ -1,0 +1,45 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/pan.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	PAN_aniceto_andino={
+		name="Aniceto Andino"
+		portraits={
+			civilian={
+				large=GFX_portrait_Aniceto_Andino
+			}
+		}
+		country_leader={
+			ideology=despotism
+			traits={ eager_collaborator retired_officer }
+			expire="1942.1.1.12"
+			id=-1
+		}
+	}
+	PAN_omar_torrijos={
+		advisor={
+			
+			
+			slot = high_command
+			idea_token = PAN_omar_torrijos
+			ledger = army
+				allowed = {
+					original_tag = pan
+				}
+				traits = {
+					army_armored_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name="Omar Torrijos"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_south_america_1"
+			}
+		}
+	}
+}

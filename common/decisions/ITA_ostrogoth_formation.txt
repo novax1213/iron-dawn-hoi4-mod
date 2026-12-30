@@ -1,0 +1,147 @@
+formable_nations_mod_category = {
+
+	ITA_form_ostrogothic_kingdom = {
+
+		icon = ITA_ostrogoth
+
+		allowed = {
+			original_tag = ITA
+		}
+
+		available = {
+			custom_trigger_tooltip = { tooltip = IRON_DAWN_already_formed_a_nation_tt NOT = { has_country_flag = IRON_DAWN_formed_a_nation } }
+			NOT = { has_global_flag = ITA_ostrogoth_formed_flag }
+			NOT = { has_country_flag = ITA_has_formed_formable }
+			VAT = { exists = yes }
+			152 = { is_owned_and_controlled_by = ROOT }
+			153 = { is_owned_and_controlled_by = ROOT }
+			848 = { is_owned_and_controlled_by = ROOT }
+			151 = { is_owned_and_controlled_by = ROOT }
+			846 = { is_owned_and_controlled_by = ROOT }
+			102 = { is_owned_and_controlled_by = ROOT }
+			853 = { is_owned_and_controlled_by = ROOT }
+			109 = { is_owned_and_controlled_by = ROOT }
+			103 = { is_owned_and_controlled_by = ROOT }
+			1092 = { is_owned_and_controlled_by = ROOT }
+			104 = { is_owned_and_controlled_by = ROOT }
+			847 = { is_owned_and_controlled_by = ROOT }
+			735 = { is_owned_and_controlled_by = ROOT }
+			804 = { is_owned_and_controlled_by = ROOT }
+			163 = { is_owned_and_controlled_by = ROOT }
+			852 = { is_owned_and_controlled_by = ROOT }
+			736 = { is_owned_and_controlled_by = ROOT }
+			851 = { is_owned_and_controlled_by = ROOT }
+			976 = { is_owned_and_controlled_by = ROOT }
+
+			2 = { is_owned_and_controlled_by = ROOT }
+			39 = { is_owned_and_controlled_by = ROOT }
+			115 = { is_owned_and_controlled_by = ROOT }
+			117 = { is_owned_and_controlled_by = ROOT }
+			156 = { is_owned_and_controlled_by = ROOT }
+			157 = { is_owned_and_controlled_by = ROOT }
+			158 = { is_owned_and_controlled_by = ROOT }
+			159 = { is_owned_and_controlled_by = ROOT }
+			160 = { is_owned_and_controlled_by = ROOT }
+			161 = { is_owned_and_controlled_by = ROOT }
+			162 = { is_owned_and_controlled_by = ROOT }
+			849 = { is_owned_and_controlled_by = ROOT }
+			850 = { is_owned_and_controlled_by = ROOT }
+		}
+
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+			
+			original_tag = ITA
+			NOT = { has_country_flag = ITA_has_formed_formable }
+		}
+
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 152
+				state = 153
+				state = 848
+				state = 151
+				state = 846
+				state = 102
+				state = 853
+				state = 109
+				state = 103
+				state = 1141
+				state = 1092
+				state = 104
+				state = 847
+				state = 735
+				state = 804
+				state = 163
+				state = 852
+				state = 736
+				state = 851
+				state = 976
+				state = 2
+				state = 39
+				state = 115
+				state = 117
+				state = 156
+				state = 157
+				state = 158
+				state = 159
+				state = 160
+				state = 161
+				state = 162
+				state = 849
+				state = 850
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ITA_form_ostrogothic_kingdom|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_cosmetic_tag = ITA_ostrogoth
+			set_country_flag = ITA_has_formed_formable
+
+			152 = { add_core_of = ROOT }
+			153 = { add_core_of = ROOT }
+			848 = { add_core_of = ROOT }
+			151 = { add_core_of = ROOT }
+			846 = { add_core_of = ROOT }
+			102 = { add_core_of = ROOT }
+			853 = { add_core_of = ROOT }
+			109 = { add_core_of = ROOT }
+			103 = { add_core_of = ROOT }
+			1092 = { add_core_of = ROOT }
+			104 = { add_core_of = ROOT }
+			847 = { add_core_of = ROOT }
+			735 = { add_core_of = ROOT }
+			804 = { add_core_of = ROOT }
+			163 = { add_core_of = ROOT }
+			852 = { add_core_of = ROOT }
+			736 = { add_core_of = ROOT }
+			851 = { add_core_of = ROOT }
+			976 = { add_core_of = ROOT }
+			2 = { add_core_of = ROOT }
+			39 = { add_core_of = ROOT }
+			115 = { add_core_of = ROOT }
+			117 = { add_core_of = ROOT }
+			156 = { add_core_of = ROOT }
+			157 = { add_core_of = ROOT }
+			158 = { add_core_of = ROOT }
+			159 = { add_core_of = ROOT }
+			160 = { add_core_of = ROOT }
+			161 = { add_core_of = ROOT }
+			162 = { add_core_of = ROOT }
+			849 = { add_core_of = ROOT }
+			850 = { add_core_of = ROOT }
+
+			hidden_effect = {
+				set_global_flag = ITA_ostrogoth_formed_flag
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		
+			modifier = { factor = 0 original_tag = ITA is_ai = yes }
+		}
+	}
+}

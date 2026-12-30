@@ -1,0 +1,25 @@
+# Iron Dawn: switch the Vanguard Turkiye flag and color with the ruling ideology.
+# It only touches Turkey's own tags (Vanguard, Misak-i Milli, plain communist or fascist), so the Ottoman and Turkic paths keep their own names.
+on_actions = {
+	on_weekly_TUR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = TUR
+					has_country_flag = reborn_vanguard_turkiye_formed
+					has_civil_war = no
+					OR = {
+						has_cosmetic_tag = TUR_VANGUARD
+						has_cosmetic_tag = TUR_VANGUARD_DEM
+						has_cosmetic_tag = TUR_VANGUARD_RED
+						has_cosmetic_tag = TUR_VANGUARD_FAS
+						has_cosmetic_tag = TUR_MISAK_MILLI
+						has_cosmetic_tag = TUR_communism
+						has_cosmetic_tag = TUR_fascism
+					}
+				}
+				reborn_vanguard_turkiye_set_tag = yes
+			}
+		}
+	}
+}

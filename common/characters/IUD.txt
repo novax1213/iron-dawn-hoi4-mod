@@ -1,0 +1,64 @@
+characters = {
+	IUD_giovanni_messe = {
+		name = ITA_giovanni_messe
+		portraits = {
+			army = {
+				small = GFX_idea_giovanni_messe
+				large = GFX_portrait_ITA_giovanni_messe
+			}
+		}
+		country_leader = {
+			ideology = centrism
+			traits = {
+				yidali_governor_general_trait
+			}
+			expire = "1949.1.1.12"
+			id = -1
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = {
+				yidali_governor_general_trait
+			}
+			expire = "1949.1.1.12"
+			id = -1
+		}
+		advisor = {
+			cost = 150
+			slot = theorist
+			idea_token = giovanni_messe
+			ledger = army
+			allowed = {
+				ITA_is_italian_tag = yes
+			}
+			available = {
+				NOT = {
+					has_government = communism
+				}
+			}
+			traits = {
+				mobile_warfare_expert
+			}
+		}
+		corps_commander = {
+			traits = {
+				armor_officer
+				war_hero
+			}
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 4
+			legacy_id = 0
+		}
+	}
+	IUD_mamby_sidibe = {
+		name = IUD_mamby_sidibe
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MLI_mamby_sidibe
+			}
+		}
+	}
+}

@@ -1,0 +1,80 @@
+# Iron Dawn: historical Egyptian companies
+EGY_ho_railway_works_organization = {
+	include = generic_train_organization
+	icon = GFX_idea_generic_build_infrastructure
+	allowed = {
+		original_tag = EGY
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+
+	initial_trait = {
+		name = EGY_ho_railway_works_trait
+		limit_to_equipment_type = { train_equipment }
+		equipment_bonus = { reliability = 0.05 }
+		production_bonus = { production_capacity_factor = 0.05 }
+		organization_modifier = { military_industrial_organization_research_bonus = 0.05 }
+	}
+}
+
+EGY_ho_ford_egypt_organization = {
+	include = generic_motorized_mechanized_organization
+	icon = GFX_idea_generic_motorized_equipment_manufacturer_3
+	allowed = {
+		original_tag = EGY
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+
+	initial_trait = {
+		name = EGY_ho_ford_egypt_trait
+		limit_to_equipment_type = { motorized_equipment }
+		equipment_bonus = { reliability = 0.05 }
+		production_bonus = { production_capacity_factor = 0.05 }
+		organization_modifier = { military_industrial_organization_research_bonus = 0.05 }
+	}
+}
+
+EGY_ho_khedivial_mail_organization = {
+	include = generic_escort_ship_organization
+	icon = GFX_idea_generic_naval_manufacturer_1
+	allowed = {
+		original_tag = EGY
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+}
+
+EGY_ho_misr_airwork_organization = {
+	include = generic_light_aircraft_organization
+	icon = GFX_idea_generic_air_manufacturer_1
+	allowed = {
+		original_tag = EGY
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+}
+
+EGY_ho_misr_spinning_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = {
+		original_tag = EGY
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+
+	initial_trait = {
+		name = EGY_ho_misr_spinning_trait
+		limit_to_equipment_type = { support_equipment }
+		equipment_bonus = { reliability = 0.05 }
+		production_bonus = { production_capacity_factor = 0.05 }
+		organization_modifier = { military_industrial_organization_research_bonus = 0.05 }
+	}
+}
+

@@ -1,0 +1,109 @@
+characters = {
+	
+
+
+	MNT_kristo_popovic = {
+		name = MNT_kristo_popovic
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_MNT_kristo_popovic
+			}
+			army = {
+				large = "gfx/leaders/reborn_cmd/MNT_kristo_popovic.dds"
+				small = "gfx/leaders/reborn_cmd/MNT_kristo_popovic_small.dds"
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+			traits = { }
+			expire = "1947.1.1.1"
+			id = -1
+		}
+
+		corps_commander = { 
+			traits = { old_guard harsh_leader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 0
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+		}
+	}
+
+
+	MNT_blazo_jovanovic = {
+		name = MNT_blazo_jovanovic
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_MNT_blazo_jovanovic
+			}
+			army = {
+				large = "gfx/leaders/reborn_cmd/MNT_blazo_jovanovic.dds"
+				small = "gfx/leaders/reborn_cmd/MNT_blazo_jovanovic_small.dds"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			traits = { }
+			expire = "1953.3.1"
+			desc="MNT_blazo_jovanovic_desc"
+			id = -1
+		}
+
+		corps_commander = { 
+			traits = { harsh_leader }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = 0
+			visible = {
+				has_government = communism
+			}
+		}
+	}
+
+
+	MNT_blazo_dukanovic = {
+		name = MNT_blazo_dukanovic
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MNT_blazo_dukanovic
+			}
+			army = {
+				large = "gfx/leaders/reborn_cmd/MNT_blazo_dukanovic.dds"
+				small = "gfx/leaders/reborn_cmd/MNT_blazo_dukanovic_small.dds"
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { }
+			expire = "1943.1.1.1"
+			id = -1
+		}
+
+		corps_commander = { 
+			traits = { }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+		}
+	}
+
+
+}

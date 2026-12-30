@@ -1,0 +1,80 @@
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = {
+					has_completed_focus = GER_die_ruhrlade
+					NOT = { has_country_flag = GER_die_ruhrlade_disabled_flag }
+				}
+				if = {
+					limit = {
+						has_country_flag = GER_lower_council_increase_flag
+					}
+					add_to_variable = { GER_council_influence_var = 0.01 }
+				}
+				else = {
+					add_to_variable = { GER_council_influence_var = 0.02 }
+				}
+				clamp_variable = {
+					var = GER_council_influence_var
+					min = 0
+					max = 1
+				}
+			}
+		}
+		# effect = { #Below unused after Götterdämmerung
+		# 	if = {
+		# 		limit = {
+		# 			NOT = { is_ai = yes }
+		# 			NOT = {
+		# 				has_global_flag = his_only
+		# 			}
+		# 			is_power_balance_in_range = {
+		# 				id = GER_ss_wehrmacht_conflict_bop
+		# 				range > GER_wehrmacht_high_control_range
+		# 			}
+		# 		}
+		# 		add_to_variable = {
+		# 			var = ss_anger
+		# 			value = 0.5
+		# 			tooltip = add_1_to_wh_anger
+		# 		}
+		# 		add_to_variable = { var = ss_wehrmacht_anger_check value = 1 }
+		# 		if = {
+		# 			limit = {
+		# 				check_variable = { var = ss_wehrmacht_anger_check value = 10 compare = greater_than_or_equals }
+		# 			}
+		# 			SS_resolve_effects_wehrmacht = yes
+		# 			set_variable = { var = ss_wehrmacht_anger_check value = 0 }
+		# 		}
+		# 	}
+		# }
+		# effect = {
+		# 	if = {
+		# 		limit = {
+		# 			NOT = { is_ai = yes }
+		# 			NOT = {
+		# 				has_global_flag = his_only
+		# 			}
+		# 			is_power_balance_in_range = {
+		# 				id = GER_ss_wehrmacht_conflict_bop
+		# 				range < GER_ss_high_control_range
+		# 			}
+		# 		}
+		# 		add_to_variable = {
+		# 			var = wehrmacht_anger
+		# 			value = 0.5
+		# 			tooltip = add_1_to_wh_anger
+		# 		}
+		# 		add_to_variable = { var = ss_wehrmacht_anger_check value = 1 }
+		# 		if = {
+		# 			limit = {
+		# 				check_variable = { var = ss_wehrmacht_anger_check value = 10 compare = greater_than_or_equals }
+		# 			}
+		# 			SS_resolve_effects_wehrmacht = yes
+		# 			set_variable = { var = ss_wehrmacht_anger_check value = 0 }
+		# 		}
+		# 	}
+		# }
+	}
+}

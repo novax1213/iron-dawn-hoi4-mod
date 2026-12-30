@@ -1,0 +1,26 @@
+# Iron Dawn: Boğazlar
+# Montrö Sözleşmesi odağı bitmeden Boğaz kimseye kapatılamaz.
+# (Odak bypass edilirse global bayrak konmuyor, o yüzden odağın kendisine de bakılır.)
+reborn_st_montreux_done = {
+	OR = {
+		has_global_flag = EF_TUR_the_montreux_convention
+		TUR = { has_completed_focus = TUR_the_montreux_convention }
+	}
+}
+
+# Dünya savaşı başladı: iki büyük güç birbiriyle savaşta.
+# Bu durumda Boğaz Montrö şartı olmadan herkese kapatılabilir ve kimse savaş amacı kazanmaz.
+reborn_st_world_war = {
+	any_country = {
+		is_major = yes
+		any_enemy_country = { is_major = yes }
+	}
+}
+
+# Close butonu: Montrö bitti ya da dünya savaşı başladı
+reborn_st_can_close = {
+	OR = {
+		reborn_st_montreux_done = yes
+		reborn_st_world_war = yes
+	}
+}

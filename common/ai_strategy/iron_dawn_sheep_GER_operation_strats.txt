@@ -1,0 +1,250 @@
+
+GER_collaboration_government_on_POL = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		POL = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = POL
+			value < 3
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 300000
+		operation_target = POL
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 290000
+		mission_target = POL
+	}
+}
+
+GER_collaboration_government_on_FRA = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		FRA = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = FRA
+			value < 3
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 300000
+		operation_target = FRA
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 290000
+		mission_target = FRA
+	}
+}
+
+GER_collaboration_government_on_BEL = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		BEL = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = BEL
+			value < 1
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 250000
+		operation_target = BEL
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 245000
+		mission_target = BEL
+	}
+}
+
+GER_collaboration_government_on_HOL = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		HOL = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = HOL
+			value < 1
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 250000
+		operation_target = HOL
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 245000
+		mission_target = HOL
+	}
+}
+
+GER_collaboration_government_on_DEN = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		DEN = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = DEN
+			value < 1
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 250000
+		operation_target = DEN
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 245000
+		mission_target = DEN
+	}
+}
+
+# After France falls Germany mass-spies on the Soviet Union: 3 collaboration governments and army infiltration (army intel)
+GER_collaboration_government_on_SOV = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		FRA = { has_capitulated = yes }
+		SOV = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+		num_finished_operations = {
+			operation = operation_collaboration_government
+			target = SOV
+			value < 3
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_collaboration_government
+		value = 150000
+		operation_target = SOV
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 140000
+		mission_target = SOV
+	}
+}
+
+GER_infiltrate_army_on_SOV = {
+	allowed = {
+		tag = GER
+	}
+
+	enable = {
+		tag = GER
+		FRA = { has_capitulated = yes }
+		SOV = {
+			exists = yes
+			has_capitulated = no
+			NOT = { is_in_faction_with = GER }
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = operative_operation
+		operation = operation_infiltrate_armed_forces_army
+		value = 160000
+		operation_target = SOV
+	}
+
+	ai_strategy = {
+		type = operative_mission
+		mission = build_intel_network
+		value = 145000
+		mission_target = SOV
+	}
+}

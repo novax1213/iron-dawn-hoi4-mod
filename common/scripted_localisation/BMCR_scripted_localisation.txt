@@ -1,0 +1,95 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_scripted_localisation.txt
+# ================================================================
+
+# Steel shortage line
+defined_text = {
+    name = BMCR_steel_shortage_desc
+    text = {
+        trigger = {
+            has_variable   = BMCR_steel_shortage_penalty
+            check_variable = { BMCR_steel_shortage_penalty < 0 }
+        }
+        localization_key = "BMCR_desc_steel_shortage"
+    }
+    text = { localization_key = "BMCR_EMPTY_STR" }
+}
+
+# Chromium shortage line
+defined_text = {
+    name = BMCR_chrom_shortage_desc
+    text = {
+        trigger = {
+            has_variable   = BMCR_chrom_shortage_penalty
+            check_variable = { BMCR_chrom_shortage_penalty > 0 }
+        }
+        localization_key = "BMCR_desc_chrom_shortage"
+    }
+    text = { localization_key = "BMCR_EMPTY_STR" }
+}
+
+# Oil shortage line
+defined_text = {
+    name = BMCR_oil_shortage_desc
+    text = {
+        trigger = {
+            has_variable   = BMCR_oil_build_penalty
+            check_variable = { BMCR_oil_build_penalty < 0 }
+        }
+        localization_key = "BMCR_desc_oil_shortage"
+    }
+    text = { localization_key = "BMCR_EMPTY_STR" }
+}
+
+# Tech discount line
+defined_text = {
+    name = BMCR_technology_desc
+    text = {
+        trigger = { has_tech = construction5 }
+        localization_key = "BMCR_desc_tech_4"
+    }
+    text = {
+        trigger = { has_tech = construction4 }
+        localization_key = "BMCR_desc_tech_3"
+    }
+    text = {
+        trigger = { has_tech = construction3 }
+        localization_key = "BMCR_desc_tech_2"
+    }
+    text = {
+        trigger = { has_tech = construction2 }
+        localization_key = "BMCR_desc_tech_1"
+    }
+    text = { localization_key = "BMCR_EMPTY_STR" }
+}
+
+# Rationing stance label for category description
+defined_text = {
+    name = BMCR_rationing_stance_label
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = 3  } }
+        localization_key = "BMCR_stance_priority"
+    }
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = 2  } }
+        localization_key = "BMCR_stance_surplus"
+    }
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = 0  } }
+        localization_key = "BMCR_stance_light"
+    }
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = -1 } }
+        localization_key = "BMCR_stance_moderate"
+    }
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = -2 } }
+        localization_key = "BMCR_stance_strict"
+    }
+    text = {
+        trigger = { check_variable = { BMCR_rationing_stance = -3 } }
+        localization_key = "BMCR_stance_war_economy"
+    }
+    text = { localization_key = "BMCR_stance_standard" }
+}

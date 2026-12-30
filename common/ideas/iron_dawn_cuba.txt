@@ -1,0 +1,269 @@
+ideas = {
+	country = {
+		CUB_id_the_tourism_industry = {
+			picture = CUB_id_the_tourism_industry
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 10
+			}
+		}
+		CUB_id_american_reliance = {
+			picture = CUB_id_american_reliance
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.05
+				production_speed_buildings_factor = 0.02
+				research_speed_factor = 0.02
+			}
+		}
+		CUB_id_segregated_nation = {
+			picture = CUB_id_segregated_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.1
+				conscription_factor = -0.15
+			}
+		}
+		CUB_id_healed_economy = {
+			picture = CUB_id_healed_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				stability_factor = 0.15
+				political_power_gain = 0.03
+				research_speed_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		CUB_id_foreign_design_adoption = {
+			picture = CUB_id_foreign_design_adoption
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.1
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		CUB_id_recovering_economy = {
+			picture = CUB_id_recovering_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			on_remove = { add_ideas = CUB_id_healed_economy }
+		}
+		CUB_id_damaged_economy = {
+			picture = CUB_id_damaged_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = -0.1
+				stability_factor = -0.1
+				political_power_gain = -0.05
+				research_speed_factor = -0.05
+				consumer_goods_factor = 0.25
+			}
+		}
+		CUB_id_militaristic_batista = {
+			picture = CUB_id_militaristic_batista
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.15
+			}
+		}
+		CUB_id_leftaligned_batista = {
+			picture = CUB_id_leftaligned_batista
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.15
+				political_power_gain = -0.15
+			}
+		}
+		CUB_id_bipartisan_government_efforts = {
+			picture = CUB_id_bipartisan_government_efforts
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.3
+			}
+		}
+		CUB_id_promises_to_the_people = {
+			picture = CUB_id_promises_to_the_people
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+			}
+		}
+		CUB_id_demilitarization = {
+			picture = CUB_id_demilitarization
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			cancel = { has_war = yes }
+			modifier = {
+				consumer_goods_factor = -0.05
+				war_support_factor = -0.25
+			}
+		}
+		CUB_id_temporary_government_closure = {
+			picture = CUB_id_temporary_government_closure
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.1
+				stability_weekly = -0.01
+			}
+		}
+		CUB_id_refugee_arrivals = {
+			picture = CUB_id_refugee_arrivals
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				weekly_manpower = 3
+			}
+		}
+		CUB_id_caribbean_economic_union = {
+			picture = CUB_id_caribbean_economic_union
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.03
+				research_speed_factor = 0.05
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		CUB_id_backtrack_from_radicalism = {
+			picture = CUB_id_backtrack_from_radicalism
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_weekly = 0.01
+				war_support_weekly = 0.01
+				political_power_gain = 0.3
+			}
+		}
+		CUB_id_social_welfare = {
+			picture = CUB_id_social_welfare
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.1
+				production_speed_buildings_factor = 0.1
+				stability_factor = 0.03
+			}
+		}
+		CUB_id_1940_convention = {
+			picture = CUB_id_1940_convention
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+			}
+		}
+		CUB_id_the_cuban_new_deal = {
+			picture = CUB_id_the_cuban_new_deal
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.1
+				research_speed_factor = 0.1
+				consumer_goods_factor = -0.1
+			}
+		}
+		CUB_id_havana_state_radio = {
+			picture = CUB_id_havana_state_radio
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				war_support_factor = 0.03
+				research_speed_factor = 0.05
+				political_power_gain = 0.1
+			}
+		}
+		CUB_id_americuba_defense_charter = {
+			picture = CUB_id_americuba_defense_charter
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				surrender_limit = 0.15
+			}
+		}
+		CUB_id_protective_tariffs = {
+			picture = CUB_id_protective_tariffs
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				production_speed_buildings_factor = 0.05
+			}
+		}
+		CUB_id_expansion_of_military_service = {
+			picture = CUB_id_expansion_of_military_service
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.02
+			}
+		}
+		CUB_id_enlarged_weapon_production = {
+			picture = CUB_id_enlarged_weapon_production
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+			}
+		}
+		CUB_id_expansion_of_air_travel = {
+			picture = CUB_id_expansion_of_air_travel
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				air_training_xp_gain_factor = 0.15
+				production_speed_buildings_factor = 0.15
+			}
+		}
+		CUB_id_foreign_sleeper_cells = {
+			picture = CUB_id_foreign_sleeper_cells
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industry_repair_factor = -0.1
+				surrender_limit = -0.2
+			}
+		}
+	}
+}

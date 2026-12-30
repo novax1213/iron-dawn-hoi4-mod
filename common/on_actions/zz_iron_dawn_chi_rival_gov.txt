@@ -1,0 +1,93 @@
+# Iron Dawn: a Japanese puppet government in China (RNG) weakens CHI, more with every victory point China loses
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = { country_exists = RNG RNG = { is_subject_of = JAP } NOT = { is_subject_of = JAP } }
+				if = {
+					limit = { surrender_progress > 0.60 }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_rival_gov_5 } }
+						iron_dawn_chi_rival_gov_clear = yes
+						add_ideas = iron_dawn_chi_rival_gov_5
+					}
+				}
+				else_if = {
+					limit = { surrender_progress > 0.45 }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_rival_gov_4 } }
+						iron_dawn_chi_rival_gov_clear = yes
+						add_ideas = iron_dawn_chi_rival_gov_4
+					}
+				}
+				else_if = {
+					limit = { surrender_progress > 0.30 }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_rival_gov_3 } }
+						iron_dawn_chi_rival_gov_clear = yes
+						add_ideas = iron_dawn_chi_rival_gov_3
+					}
+				}
+				else_if = {
+					limit = { surrender_progress > 0.15 }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_rival_gov_2 } }
+						iron_dawn_chi_rival_gov_clear = yes
+						add_ideas = iron_dawn_chi_rival_gov_2
+					}
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_rival_gov_1 } }
+						iron_dawn_chi_rival_gov_clear = yes
+						add_ideas = iron_dawn_chi_rival_gov_1
+					}
+				}
+				# attack bonus against the puppet, by the number of states it controls
+				if = {
+					limit = { RNG = { num_of_controlled_states > 30 } }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_retake_5 } }
+						iron_dawn_chi_retake_clear = yes
+						add_ideas = iron_dawn_chi_retake_5
+					}
+				}
+				else_if = {
+					limit = { RNG = { num_of_controlled_states > 20 } }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_retake_4 } }
+						iron_dawn_chi_retake_clear = yes
+						add_ideas = iron_dawn_chi_retake_4
+					}
+				}
+				else_if = {
+					limit = { RNG = { num_of_controlled_states > 12 } }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_retake_3 } }
+						iron_dawn_chi_retake_clear = yes
+						add_ideas = iron_dawn_chi_retake_3
+					}
+				}
+				else_if = {
+					limit = { RNG = { num_of_controlled_states > 5 } }
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_retake_2 } }
+						iron_dawn_chi_retake_clear = yes
+						add_ideas = iron_dawn_chi_retake_2
+					}
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_idea = iron_dawn_chi_retake_1 } }
+						iron_dawn_chi_retake_clear = yes
+						add_ideas = iron_dawn_chi_retake_1
+					}
+				}
+			}
+			else = {
+				iron_dawn_chi_rival_gov_clear = yes
+				iron_dawn_chi_retake_clear = yes
+			}
+		}
+	}
+}

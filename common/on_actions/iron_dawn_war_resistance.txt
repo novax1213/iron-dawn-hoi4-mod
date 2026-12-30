@@ -1,0 +1,25 @@
+# Iron Dawn: every country carries the wartime resistance modifier (it is only active while at war)
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				if = {
+					limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_war_resistance } } }
+					add_dynamic_modifier = { modifier = iron_dawn_war_resistance }
+				}
+			}
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_war_resistance } } }
+				add_dynamic_modifier = { modifier = iron_dawn_war_resistance }
+			}
+			if = {
+				limit = { has_war = yes }
+				iron_dawn_war_resistance_kin_check = yes
+			}
+		}
+	}
+}

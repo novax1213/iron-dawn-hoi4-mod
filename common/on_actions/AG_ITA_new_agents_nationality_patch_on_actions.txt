@@ -1,0 +1,30 @@
+on_actions = {
+	on_daily_ITA = {
+		effect = {
+			if = {
+				limit = {
+					tag = ITA
+					NOT = { has_country_flag = IRON_DAWN_ITA_new_agents_nationality_patch_flag }
+				}
+				set_country_flag = IRON_DAWN_ITA_new_agents_nationality_patch_flag
+
+				every_operative = {
+					limit = {
+						has_trait = operative_speaks_german
+					}
+					add_nationality = FRA
+					add_nationality = GER
+					add_nationality = SPR
+				}
+
+				every_operative = {
+					limit = {
+						has_trait = operative_speaks_french
+						NOT = { has_trait = operative_speaks_german }
+					}
+					add_nationality = FRA
+				}
+			}
+		}
+	}
+}

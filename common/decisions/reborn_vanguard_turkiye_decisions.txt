@@ -1,0 +1,155 @@
+# Iron Dawn: Vanguard Turkiye, Turkey as the protector of the Levant, Mesopotamia, Iran and Afghanistan, in the Form New Nation category
+formable_nations_mod_category = {
+
+	reborn_vanguard_turkiye_form = {
+		icon = reborn_vanguard_turkiye
+		allowed = { original_tag = TUR }
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = { state = 554 state = 677 state = 680 state = 799 state = 1082 state = 1083 state = 553 state = 455 state = 454 state = 291 state = 675 state = 676 state = 1010 state = 1011 state = 1103 state = 266 state = 410 state = 411 state = 412 state = 413 state = 414 state = 416 state = 417 state = 418 state = 419 state = 420 state = 421 state = 1000 state = 1001 state = 1002 state = 1003 state = 1004 state = 267 state = 415 state = 1005 state = 1006 state = 1007 state = 1008 state = 1009 }
+		}
+
+		visible = {
+			NOT = { has_global_flag = reborn_vanguard_turkiye_formed }
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_syria_tt
+				554 = { controls_or_subject_of = yes }
+				677 = { controls_or_subject_of = yes }
+				680 = { controls_or_subject_of = yes }
+				799 = { controls_or_subject_of = yes }
+				1082 = { controls_or_subject_of = yes }
+				1083 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_lebanon_tt
+				553 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_jordan_tt
+				455 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_palestine_tt
+				454 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_iraq_tt
+				291 = { controls_or_subject_of = yes }
+				675 = { controls_or_subject_of = yes }
+				676 = { controls_or_subject_of = yes }
+				1010 = { controls_or_subject_of = yes }
+				1011 = { controls_or_subject_of = yes }
+				1103 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_iran_tt
+				266 = { controls_or_subject_of = yes }
+				410 = { controls_or_subject_of = yes }
+				411 = { controls_or_subject_of = yes }
+				412 = { controls_or_subject_of = yes }
+				413 = { controls_or_subject_of = yes }
+				414 = { controls_or_subject_of = yes }
+				416 = { controls_or_subject_of = yes }
+				417 = { controls_or_subject_of = yes }
+				418 = { controls_or_subject_of = yes }
+				419 = { controls_or_subject_of = yes }
+				420 = { controls_or_subject_of = yes }
+				421 = { controls_or_subject_of = yes }
+				1000 = { controls_or_subject_of = yes }
+				1001 = { controls_or_subject_of = yes }
+				1002 = { controls_or_subject_of = yes }
+				1003 = { controls_or_subject_of = yes }
+				1004 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_vanguard_turkiye_afghanistan_tt
+				267 = { controls_or_subject_of = yes }
+				415 = { controls_or_subject_of = yes }
+				1005 = { controls_or_subject_of = yes }
+				1006 = { controls_or_subject_of = yes }
+				1007 = { controls_or_subject_of = yes }
+				1008 = { controls_or_subject_of = yes }
+				1009 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = { tooltip = is_puppet_tt OR = { is_subject = no has_global_flag = puppets_allowed } }
+		}
+
+		priority = 10
+		fire_only_once = yes
+		cost = 0
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|reborn_vanguard_turkiye_form|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_country_flag = reborn_vanguard_turkiye_formed
+			set_global_flag = reborn_vanguard_turkiye_formed
+			reborn_vanguard_turkiye_set_tag = yes
+			add_ideas = reborn_vanguard_turkiye
+			custom_effect_tooltip = reborn_vanguard_turkiye_puppets_tt
+			hidden_effect = { reborn_vanguard_turkiye_absorb_puppets = yes }
+			custom_effect_tooltip = reborn_vanguard_turkiye_cores_tt
+			675 = {
+				if = {
+					limit = { is_owned_by = ROOT }
+					hidden_effect = {
+						add_extra_state_shared_building_slots = 3
+						add_building_construction = { type = infrastructure level = 3 instant_build = yes }
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+				}
+			}
+			hidden_effect = {
+				sound_effect = complete_focus
+				554 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				677 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				680 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				799 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1082 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1083 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				553 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				455 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				454 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				291 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				675 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				676 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1010 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1011 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1103 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				266 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				410 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				411 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				412 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				413 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				414 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				416 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				417 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				418 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				419 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				420 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				421 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1000 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1001 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1002 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1003 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1004 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				267 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				415 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1005 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1006 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1007 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1008 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1009 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+			}
+			news_event = { id = reborn_vanguard.1 hours = 6 }
+		}
+	}
+}

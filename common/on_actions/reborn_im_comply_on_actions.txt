@@ -1,0 +1,66 @@
+on_actions = {
+	on_weekly_ITA = {
+		effect = {
+			if = {
+				limit = { has_global_flag = reborn_im_bonus_ALB }
+				set_temp_variable = { reborn_im_new_comp = reborn_im_comp_ALB }
+				every_controlled_state = {
+					limit = {
+						is_core_of = ALB
+						is_owned_by = ROOT
+						NOT = { has_state_flag = reborn_im_comply_done }
+					}
+					set_state_flag = reborn_im_comply_done
+					if = { limit = { check_variable = { compliance < reborn_im_new_comp } } set_compliance = reborn_im_new_comp }	# never lowers what a collaboration government gave
+					set_resistance = 0
+					add_dynamic_modifier = { modifier = reborn_im_pacified }
+				}
+			}
+			if = {
+				limit = { has_global_flag = reborn_im_bonus_YUG }
+				set_temp_variable = { reborn_im_new_comp = reborn_im_comp_YUG }
+				every_controlled_state = {
+					limit = {
+						is_core_of = YUG
+						is_owned_by = ROOT
+						NOT = { has_state_flag = reborn_im_comply_done }
+					}
+					set_state_flag = reborn_im_comply_done
+					if = { limit = { check_variable = { compliance < reborn_im_new_comp } } set_compliance = reborn_im_new_comp }	# never lowers what a collaboration government gave
+					set_resistance = 0
+					add_dynamic_modifier = { modifier = reborn_im_pacified }
+				}
+			}
+			if = {
+				limit = { has_global_flag = reborn_im_bonus_BUL }
+				set_temp_variable = { reborn_im_new_comp = reborn_im_comp_BUL }
+				every_controlled_state = {
+					limit = {
+						is_core_of = BUL
+						is_owned_by = ROOT
+						NOT = { has_state_flag = reborn_im_comply_done }
+					}
+					set_state_flag = reborn_im_comply_done
+					if = { limit = { check_variable = { compliance < reborn_im_new_comp } } set_compliance = reborn_im_new_comp }	# never lowers what a collaboration government gave
+					set_resistance = 0
+					add_dynamic_modifier = { modifier = reborn_im_pacified }
+				}
+			}
+			if = {
+				limit = { has_global_flag = reborn_im_bonus_GRE }
+				set_temp_variable = { reborn_im_new_comp = reborn_im_comp_GRE }
+				every_controlled_state = {
+					limit = {
+						is_core_of = GRE
+						is_controlled_by = ROOT
+						NOT = { has_state_flag = reborn_im_comply_done }
+					}
+					set_state_flag = reborn_im_comply_done
+					if = { limit = { check_variable = { compliance < reborn_im_new_comp } } set_compliance = reborn_im_new_comp }	# never lowers what a collaboration government gave
+					set_resistance = 0
+					add_dynamic_modifier = { modifier = reborn_im_pacified }
+				}
+			}
+		}
+	}
+}

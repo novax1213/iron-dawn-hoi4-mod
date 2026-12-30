@@ -1,0 +1,270 @@
+guiTypes = {
+	# Iron Dawn: Barış görüşmesi penceresi
+	# Açma butonu EiF'in "diğer diplomatik eylemler" panelinde: interface/insults_expanded_hoi4.gui
+	# Dokular: interface/reborn_peace.gfx (gfx/interface/reborn_peace/)
+	containerWindowType = {
+		name = "reborn_peace_window"
+		position = { x = -350 y = -225 }
+		size = { width = 700 height = 500 }
+		orientation = center
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_rp_window_bg"
+		}
+
+		# ---- Sekmeler: kılıç = talepler, güvercin = barış
+
+
+
+
+
+		# ---- TALEPLER sekmesi
+
+		iconType = {
+			name = "reborn_peace_d_corner_l"
+			spriteType = "GFX_rp_corner_war_l"
+			position = { x = 10 y = 8 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_peace_d_corner_r"
+			spriteType = "GFX_rp_corner_war_r"
+			position = { x = 572 y = 8 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_peace_d_header"
+			spriteType = "GFX_rp_header"
+			position = { x = 138 y = 22 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_peace_d_title"
+			position = { x = 138 y = 32 }
+			font = "hoi_30header"
+			text = "REBORN_PEACE_TITLE"
+			maxWidth = 425
+			maxHeight = 32
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_peace_d_progress"
+			position = { x = 25 y = 88 }
+			font = "hoi_18mbs"
+			text = "REBORN_PEACE_PROGRESS"
+			maxWidth = 650
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_peace_d_panel_l"
+			spriteType = "GFX_rp_panel_left"
+			position = { x = 25 y = 125 }
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_peace_d_panel_r"
+			spriteType = "GFX_rp_panel_right"
+			position = { x = 362 y = 125 }
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_conquer"
+			position = { x = 71 y = 145 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_PEACE_DEM_CONQUER"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_CONQUER_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_conquer_sel"
+			position = { x = 71 y = 145 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_PEACE_DEM_CONQUER"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_CONQUER_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_subjugate"
+			position = { x = 71 y = 180 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_PEACE_DEM_SUBJUGATE"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_SUBJUGATE_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_subjugate_sel"
+			position = { x = 71 y = 180 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_PEACE_DEM_SUBJUGATE"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_SUBJUGATE_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_resources"
+			position = { x = 71 y = 215 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_PEACE_DEM_RESOURCES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_RESOURCES_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_resources_sel"
+			position = { x = 71 y = 215 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_PEACE_DEM_RESOURCES"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_RESOURCES_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_reparations"
+			position = { x = 71 y = 250 }
+			spriteType = "GFX_rp_button"
+			buttonText = "REBORN_PEACE_DEM_REPARATIONS"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_REPARATIONS_TT"
+			clicksound = click_action
+		}
+
+		buttonType = {
+			name = "reborn_peace_dem_reparations_sel"
+			position = { x = 71 y = 250 }
+			spriteType = "GFX_rp_button_sel"
+			buttonText = "REBORN_PEACE_DEM_REPARATIONS"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_DEM_REPARATIONS_TT"
+			clicksound = click_action
+		}
+
+		instantTextBoxType = {
+			name = "reborn_peace_d_summary"
+			position = { x = 382 y = 145 }
+			font = "Main_14_black"
+			text = "REBORN_PEACE_DEM_SUMMARY"
+			maxWidth = 272
+			maxHeight = 188
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reborn_peace_d_exit"
+			position = { x = 112 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_PEACE_EXIT"
+			buttonFont = "hoi_18mbs"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+		}
+
+		instantTextBoxType = {
+			name = "reborn_peace_d_pending"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_PEACE_PENDING"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "reborn_peace_d_nowar"
+			position = { x = 250 y = 458 }
+			font = "hoi_18mbs"
+			text = "REBORN_PEACE_NOWAR"
+			maxWidth = 200
+			maxHeight = 25
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "reborn_peace_d_send"
+			position = { x = 450 y = 452 }
+			spriteType = "GFX_rp_button_small"
+			buttonText = "REBORN_PEACE_SEND"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "REBORN_PEACE_SEND_TT"
+			clicksound = click_default
+		}
+
+        iconType = { name = "id_peace_panel" position = { x = 0 y = 0 } spriteType = "GFX_id_peace_panel" alwaystransparent = yes }
+        instantTextboxType = { name = "id_peace_heading" position = { x = 30 y = 25 } font = "hoi_24header" text = "ID_PT_HEADING" maxWidth = 470 maxHeight = 30 format = left fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "id_peace_partner" position = { x = 69 y = 67 } font = "hoi_16mbs" text = "ID_PT_PARTNER" maxWidth = 410 maxHeight = 24 format = left fixedsize = yes alwaystransparent = yes }
+        iconType = { name = "id_peace_flag" position = { x = 30 y = 62 } spriteType = "GFX_shield_small" alwaystransparent = yes }
+        buttonType = { name = "reborn_peace_opt1" position = { x = 18 y = 122 } spriteType = "GFX_id_peace_card" pdx_tooltip = "REBORN_PEACE_OPT1_TT" clicksound = click_default }
+        buttonType = { name = "reborn_peace_opt1_sel" position = { x = 18 y = 122 } spriteType = "GFX_id_peace_chosen" pdx_tooltip = "REBORN_PEACE_OPT1_TT" clicksound = click_default }
+        iconType = { name = "reborn_peace_card1_icon" position = { x = 29 y = 157 } spriteType = "GFX_id_peace_icon1" alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card1_title" position = { x = 104 y = 145 } font = "hoi_18mbs" text = "ID_PT_TITLE1" maxWidth = 226 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card1_desc" position = { x = 104 y = 180 } font = "hoi_16mbs" text = "ID_PT_DESC1" maxWidth = 228 maxHeight = 48 format = left fixedsize = yes alwaystransparent = yes }
+        buttonType = { name = "reborn_peace_opt2" position = { x = 358 y = 122 } spriteType = "GFX_id_peace_card" pdx_tooltip = "REBORN_PEACE_OPT2_TT" clicksound = click_default }
+        buttonType = { name = "reborn_peace_opt2_sel" position = { x = 358 y = 122 } spriteType = "GFX_id_peace_chosen" pdx_tooltip = "REBORN_PEACE_OPT2_TT" clicksound = click_default }
+        iconType = { name = "reborn_peace_card2_icon" position = { x = 369 y = 157 } spriteType = "GFX_id_peace_icon2" alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card2_title" position = { x = 444 y = 145 } font = "hoi_18mbs" text = "ID_PT_TITLE2" maxWidth = 226 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card2_desc" position = { x = 444 y = 180 } font = "hoi_16mbs" text = "ID_PT_DESC2" maxWidth = 228 maxHeight = 48 format = left fixedsize = yes alwaystransparent = yes }
+        buttonType = { name = "reborn_peace_opt3" position = { x = 18 y = 265 } spriteType = "GFX_id_peace_card" pdx_tooltip = "REBORN_PEACE_OPT3_TT" clicksound = click_default }
+        buttonType = { name = "reborn_peace_opt3_sel" position = { x = 18 y = 265 } spriteType = "GFX_id_peace_chosen" pdx_tooltip = "REBORN_PEACE_OPT3_TT" clicksound = click_default }
+        iconType = { name = "reborn_peace_card3_icon" position = { x = 29 y = 300 } spriteType = "GFX_id_peace_icon3" alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card3_title" position = { x = 104 y = 288 } font = "hoi_18mbs" text = "ID_PT_TITLE3" maxWidth = 226 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card3_desc" position = { x = 104 y = 323 } font = "hoi_16mbs" text = "ID_PT_DESC3" maxWidth = 228 maxHeight = 48 format = left fixedsize = yes alwaystransparent = yes }
+        buttonType = { name = "reborn_peace_opt4" position = { x = 358 y = 265 } spriteType = "GFX_id_peace_card" pdx_tooltip = "REBORN_PEACE_OPT4_TT" clicksound = click_default }
+        buttonType = { name = "reborn_peace_opt4_sel" position = { x = 358 y = 265 } spriteType = "GFX_id_peace_chosen" pdx_tooltip = "REBORN_PEACE_OPT4_TT" clicksound = click_default }
+        iconType = { name = "reborn_peace_card4_icon" position = { x = 369 y = 300 } spriteType = "GFX_id_peace_icon4" alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card4_title" position = { x = 444 y = 288 } font = "hoi_18mbs" text = "ID_PT_TITLE4" maxWidth = 226 maxHeight = 28 format = left fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_card4_desc" position = { x = 444 y = 323 } font = "hoi_16mbs" text = "ID_PT_DESC4" maxWidth = 228 maxHeight = 48 format = left fixedsize = yes alwaystransparent = yes }
+        buttonType = { name = "reborn_peace_p_exit" position = { x = 32 y = 438 } spriteType = "GFX_id_peace_cancel" buttonText = "ID_PT_CANCEL" buttonFont = "hoi_16mbs" shortcut = "ESCAPE" clicksound = click_default }
+        buttonType = { name = "reborn_peace_p_send" position = { x = 504 y = 438 } spriteType = "GFX_id_peace_send" buttonText = "ID_PT_SEND" buttonFont = "hoi_16mbs" pdx_tooltip = "REBORN_PEACE_SEND_TT" clicksound = click_default }
+        instantTextboxType = { name = "reborn_peace_p_nowar" position = { x = 172 y = 445 } font = "hoi_16mbs" text = "ID_PT_NOWAR" maxWidth = 323 maxHeight = 25 format = centre fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_peace_p_pending" position = { x = 172 y = 445 } font = "hoi_16mbs" text = "ID_PT_PENDING" maxWidth = 323 maxHeight = 25 format = centre fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "id_peace_unselected" position = { x = 172 y = 445 } font = "hoi_16mbs" text = "ID_PT_SELECT" maxWidth = 323 maxHeight = 25 format = centre fixedsize = yes alwaystransparent = yes }
+	}
+    containerWindowType = {
+        name = "idpt_inbox"
+        position = { x = -270 y = -174 }
+        orientation = center
+        size = { width = 540 height = 348 }
+        moveable = yes
+        background = { name = "Background" quadTextureSprite = "GFX_idpt_inbox" }
+        iconType = { name = "idpt_flag" position = { x = 31 y = 62 } spriteType = "GFX_shield_small" alwaystransparent = yes }
+        instantTextboxType = { name = "idpt_head" position = { x = 30 y = 22 } text = "IDPT_HEAD" font = "hoi_24header" maxWidth = 478 maxHeight = 30 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "idpt_country" position = { x = 80 y = 66 } text = "IDPT_COUNTRY" font = "hoi_16mbs" maxWidth = 425 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "idpt_title" position = { x = 125 y = 145 } text = "IDPT_TITLE" font = "hoi_18mbs" maxWidth = 365 maxHeight = 27 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "idpt_detail" position = { x = 125 y = 181 } text = "IDPT_DETAIL" font = "hoi_16mbs" maxWidth = 369 maxHeight = 53 fixedsize = yes alwaystransparent = yes }
+        iconType = { name = "idpt_pic1" position = { x = 34 y = 156 } spriteType = "GFX_id_peace_icon1" alwaystransparent = yes }
+        iconType = { name = "idpt_pic2" position = { x = 34 y = 156 } spriteType = "GFX_id_peace_icon2" alwaystransparent = yes }
+        iconType = { name = "idpt_pic3" position = { x = 34 y = 156 } spriteType = "GFX_id_peace_icon3" alwaystransparent = yes }
+        iconType = { name = "idpt_pic4" position = { x = 34 y = 156 } spriteType = "GFX_id_peace_icon4" alwaystransparent = yes }
+        buttonType = { name = "idpt_decline" position = { x = 32 y = 286 } spriteType = "GFX_id_peace_cancel" buttonText = "IDPT_DECLINE" buttonFont = "hoi_16mbs" clicksound = click_default }
+        buttonType = { name = "idpt_accept" position = { x = 344 y = 286 } spriteType = "GFX_id_peace_send" buttonText = "IDPT_ACCEPT" buttonFont = "hoi_16mbs" clicksound = click_default }
+    }
+}

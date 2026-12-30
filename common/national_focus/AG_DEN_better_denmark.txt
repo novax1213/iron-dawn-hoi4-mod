@@ -1,0 +1,8365 @@
+﻿focus_tree = {
+	id = denmark_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 100
+			tag = DEN
+		}
+	}
+	
+	default = no
+	
+	continuous_focus_position = { x = 50 y = 1700 }
+
+	focus = {
+		id = den_danske_politiske_verden
+		icon = GFX_focus_generic_self_management
+		x = 35
+		y = 2
+		allow_branch = {
+			NOT = {
+				has_global_flag = pagan_yes
+			}
+		}
+		cost = 8.6
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|den_danske_politiske_verden|"
+			add_political_power = 100
+		}
+		ai_will_do = {
+			factor = 40
+		}
+	}
+focus = {
+		id = politik_fasc
+		icon = GFX_focus_DEN_denmark_first
+		x = 9
+		y = 2
+		available = {
+			is_subject = no
+		}
+		relative_position_id = den_danske_politiske_verden
+		cost = 10
+		prerequisite = { focus = den_danske_politiske_verden }
+		mutually_exclusive = { 
+			focus = socialdemokrat
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|politik_fasc|"
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.2
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+focus = {
+		id = socialdemokrat
+		icon = GFX_focus_hol_war_on_pacifism
+		x = -9
+		y = 2
+		relative_position_id = den_danske_politiske_verden
+		available = {
+			is_subject = no
+		}	
+		cost = 10
+		prerequisite = { focus = den_danske_politiske_verden }
+		mutually_exclusive = { 
+			focus = politik_fasc
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|socialdemokrat|"
+			add_popularity = {
+				ideology = communism
+				popularity = 0.2
+			}
+		}
+		ai_will_do = {
+			factor = 160
+		}
+	}
+focus = {
+	id = fokuser_fascisme
+	icon = GFX_focus_DEN_dk_for_dk
+	x = 4
+	y = 1
+	relative_position_id = politik_fasc
+	available = {
+		is_subject = no
+	}	
+	cost = 10
+	prerequisite = { focus = politik_fasc }
+	mutually_exclusive = {
+		focus = restore_monarch
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|fokuser_fascisme|"
+			add_timed_idea = {
+				idea = fascist_denmark
+				days = 365
+			}
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.2
+			}
+		}
+}
+focus = {
+	id = vores_land
+	icon = GFX_focus_DEN_change_for_danes
+	x = 0
+	y = 1
+	relative_position_id = fokuser_fascisme
+	available = {
+		fascism > 0.5
+	}
+	cost = 7.2
+	prerequisite = { focus = fokuser_fascisme }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|vores_land|"
+		country_event = { days = 2 id = bd_denmark.16 }
+	}
+}
+focus = {
+	id = udvid_politik
+	icon = GFX_focus_DEN_end_neutrality_fasc
+	x = 9
+	y = 1
+	relative_position_id = vores_land
+	
+	available = {
+		is_subject = no
+	}
+	cost = 5
+	prerequisite = { focus = vores_land }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|udvid_politik|"
+		add_stability = -0.1
+	}
+}
+focus = {
+	id = allier_tyskland
+	icon = GFX_focus_chi_mission_to_germany
+	x = 3
+	y = 1
+	relative_position_id = udvid_politik
+	
+	available = {
+		is_subject = no
+		GER = { has_government = fascism }
+	}
+	bypass = { NOT = { GER = { has_government = fascism } } }
+	mutually_exclusive = { 
+		focus = dansk_alliance
+	}	
+	cost = 10
+	prerequisite = { focus = udvid_politik }
+	
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|allier_tyskland|"
+		GER = { add_to_faction = DEN }
+	}
+	ai_will_do = {
+	}
+}
+	focus = {
+		id = dansk_alliance
+		icon = GFX_focus_generic_scandinavian_alliance
+		x = -3
+		y = 1
+		relative_position_id = udvid_politik
+		
+		available = {
+			is_subject = no
+		}
+		mutually_exclusive = { 
+			focus = allier_tyskland
+		}
+		cost = 10
+		prerequisite = { focus = udvid_politik }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|dansk_alliance|"
+			set_rule = { can_create_factions = yes }
+			create_faction = "Copenhagen Pact"
+		}
+	}
+	focus = {
+		id = slesvigholsten
+		icon = GFX_focus_DEN_claim_schleswig
+		x = 6
+		y = 1
+		relative_position_id = allier_tyskland
+		
+		available = {
+			is_subject = no
+			is_in_faction_with = GER
+		}
+		bypass = {
+			NOT = {
+				is_in_faction_with = GER
+			}
+		}
+		cost = 10
+		prerequisite = { focus = allier_tyskland }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|slesvigholsten|"
+			GER = {
+				country_event = bd_denmark.1
+			}
+		}
+	}
+	focus = {
+		id = slesvigholsten2
+		icon = GFX_goal_generic_demand_territory
+		x = 0
+		y = 1
+		relative_position_id = slesvigholsten
+		
+		available = {
+			is_subject = no
+			controls_state = 909
+		}
+		cost = 7.2
+		prerequisite = { focus = slesvigholsten }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|slesvigholsten2|"
+			add_state_core = 909
+			909 = {
+				set_state_name = "Sydslesvig"
+			}
+		}
+	}
+		focus = {
+		id = slesvigholsten3
+		icon = GFX_focus_generic_industry_1
+		x = 2
+		y = 1
+		relative_position_id = slesvigholsten2
+		
+		available = {
+			is_subject = no
+			controls_state = 909
+		}
+		cost = 10
+		prerequisite = { focus = slesvigholsten2 }
+	
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|slesvigholsten3|"
+			909 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+		
+			}
+
+		}
+		}
+	}
+		focus = {
+		id = slesvigholsten4
+		icon = GFX_focus_generic_manpower
+		x = 0
+		y = 1
+		relative_position_id = slesvigholsten2
+		
+		available = {
+			is_subject = no
+			controls_state = 909
+		}
+		cost = 5
+		prerequisite = { focus = slesvigholsten2 }
+	
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|slesvigholsten4|"
+			909 = {
+				add_manpower = -100000
+			}
+			911 = {
+				add_manpower = 50000
+			}
+			99 = {
+				add_manpower = 50000
+			}
+
+		}
+	}
+focus = {
+	id = slesvigholsten5
+	icon = GFX_goal_generic_construct_infrastructure
+	x = -2
+	y = 1
+	relative_position_id = slesvigholsten2
+	available = {
+		is_subject = no
+		controls_state = 909
+	}
+	cost = 10
+	prerequisite = { focus = slesvigholsten2 }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|slesvigholsten5|"
+		909 = {
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+			}
+		}
+		build_railway = {
+			level = 2
+			build_only_on_allied = yes
+			controller_priority = {
+			base = 1
+				modifier = {
+					tag = DEN
+					add = 2
+				}
+			}
+			fallback = yes
+			path = { 3325 11251 11366 }
+			start_state = 911
+			target_state = 909
+		}
+	}
+}
+focus = {
+	id = IRON_DAWN_DEN_south_slesvig_integrated
+	icon = GFX_goal_generic_national_unity
+	x = 0
+	y = 2
+	relative_position_id = slesvigholsten2
+	available = {
+		is_subject = no
+		controls_state = 909
+	}
+	cost = 5
+	prerequisite = { focus = slesvigholsten3 }
+	prerequisite = { focus = slesvigholsten4 }
+	prerequisite = { focus = slesvigholsten5 }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	search_filters = { FOCUS_FILTER_MANPOWER }
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|IRON_DAWN_DEN_south_slesvig_integrated|"
+		add_ideas = IRON_DAWN_DEN_south_slesvig_integrated
+	}
+}
+focus = {
+	id = gather_warsupport
+	icon = GFX_goal_generic_more_territorial_claims
+	x = 0
+	y = 1
+	relative_position_id = vores_land
+	
+	available = {
+		is_subject = no
+	}
+	cost = 10
+	prerequisite = { focus = vores_land }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|gather_warsupport|"
+		add_war_support = 0.10
+	}
+}
+focus = {
+		id = DEN_technological_advancements
+		icon = GFX_goal_generic_production
+		x = 3
+		y = 1
+		relative_position_id = vores_land
+		cost = 5
+		prerequisite = { focus = vores_land }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_technological_advancements|"
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+		}
+}
+focus = {
+	id = dansk_milita
+	icon = GFX_focus_generic_manpower
+	x = 0
+	y = 1
+	relative_position_id = gather_warsupport
+	available = {
+		is_subject = no
+	}
+	cost = 5
+	prerequisite = { focus = gather_warsupport }
+	prerequisite = { focus = DEN_technological_advancements }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|dansk_milita|"
+		add_ideas = { dansk_militar }
+	}
+}
+focus = {
+	id = infl_nor
+	icon = GFX_goal_generic_propaganda
+	x = -1
+	y = 2
+	relative_position_id = dansk_alliance
+	
+	available = {
+		is_subject = no
+	}
+	cost = 10
+	prerequisite = { focus = dansk_alliance }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|infl_nor|"
+		NOR = {
+			add_ideas = { fascist_influence } 
+		}
+	}
+}
+focus = {
+	id = infl_swe
+	icon = GFX_goal_generic_propaganda
+	x = 0
+	y = 1
+	relative_position_id = dansk_alliance
+	
+	available = {
+		is_subject = no
+	}
+	cost = 10
+	prerequisite = { focus = dansk_alliance }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|infl_swe|"
+		SWE = {
+			add_ideas = { fascist_influence } 
+		}
+	}
+}
+focus = {
+	id = infl_fin
+	icon = GFX_goal_generic_propaganda
+	x = 1	
+	y = 2
+	relative_position_id = dansk_alliance
+	
+	available = {
+		is_subject = no
+	}
+	cost = 10
+	prerequisite = { focus = dansk_alliance }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|infl_fin|"
+		FIN = {
+			add_ideas = { fascist_influence } 
+		}
+	}
+}
+focus = {
+	id = build_ind
+	icon = GFX_goal_generic_construct_civilian
+	x = 12
+	y = 2
+	cost = 10
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_ind|"
+		99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+		}
+		911 = {
+			add_extra_state_shared_building_slots = 1
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+		
+			}
+		}
+	}
+}
+focus = {
+	id = build_green
+	icon = GFX_focus_DEN_greenland_investment
+	x = 7
+	y = 1
+	relative_position_id = build_ind
+	available = {
+		owns_state = 101
+	}
+	cost = 10
+	prerequisite = { focus = build_ind }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_green|"
+		unlock_decision_tooltip = develop_greenland
+		101 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+		}
+		completion_reward = {
+		101 = {
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+		}
+		}
+		}
+}
+focus = {
+	id = build_green1
+	icon = GFX_focus_DEN_greenland_naval
+	x = 2
+	y = 1
+	relative_position_id = build_green
+	available = {
+		owns_state = 101
+	}
+	cost = 10
+	prerequisite = { focus = build_green}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_green1|"
+		101 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 12512
+				}
+			}
+	}
+}
+focus = {
+	id = build_ice
+	icon = GFX_focus_DEN_iceland_investment
+	x = 0
+	y = 1
+	relative_position_id = build_green
+	available = {
+		owns_state = 100
+	}
+	cost = 10
+	prerequisite = { focus = build_green }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_ice|"
+	unlock_decision_tooltip = develop_ice
+		100 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+	}
+	completion_reward = {
+	100 = {
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+		}
+		}
+		}
+}
+focus = {
+	id = build_ice1
+	icon = GFX_focus_DEN_iceland_naval
+	x = 2
+	y = 1
+	relative_position_id = build_ice
+	available = {
+		owns_state = 100
+	}
+	cost = 10
+	prerequisite = { focus = build_ice }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_ice1|"
+		
+		100 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 12674
+				}
+			}
+	}
+}
+focus = {
+	id = build_faro
+	icon = GFX_focus_DEN_faroe_investment
+	x = 0
+	y = 1
+	relative_position_id = build_ice
+	available = {
+		owns_state = 337
+	}
+	cost = 10
+	prerequisite = { focus = build_ice }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_faro|"
+	unlock_decision_tooltip = develop_faroe
+		337 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+	}
+	completion_reward = {
+	337 = {
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes
+		}
+		}
+		}
+}
+focus = {
+	id = greenland_airbase
+	icon = GFX_goal_generic_build_airforce
+	x = 0
+	y = 1
+	relative_position_id = build_faro
+	available = {
+		owns_state = 101
+	}
+	cost = 10
+	prerequisite = { focus = build_faro }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|greenland_airbase|"
+		101 = {
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+		}
+	}
+}
+focus = {
+	id = build_faro1
+	icon = GFX_focus_DEN_faroe_naval
+	x = 2
+	y = 1
+	relative_position_id = build_faro
+		available = {
+		owns_state = 337
+	}
+	cost = 10
+	prerequisite = { focus = build_faro }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_faro1|"
+		337 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 13003
+				}
+			}
+	}
+}
+focus = {
+	id = build_oga
+	icon = GFX_goal_generic_consumer_goods
+	x = 3
+	y = 1
+	relative_position_id = build_ind
+	cost = 8.7
+	prerequisite = { focus = build_ind }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_oga|"
+		add_tech_bonus = {
+			bonus = 1.5
+			uses = 2
+			category = industry
+		}
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = electronics
+		}
+
+    }
+}
+focus = {
+	id = build_infr
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 0
+	y = 1
+	relative_position_id = build_oga
+	cost = 10
+	prerequisite = { focus = build_oga }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_infr|"
+		37 = {
+			if = {
+				limit = { is_controlled_by = ROOT }
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+        }
+
+    }
+}
+	}
+}
+focus = {
+	id = build_infr1
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 2	
+	y = 1
+	relative_position_id = build_infr
+	cost = 10
+	prerequisite = { focus = build_infr }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_infr1|"
+		99 = {
+			if = {
+				limit = { is_controlled_by = ROOT }
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+        }
+
+    }
+}
+	}
+}
+focus = {
+	id = build_infr2
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 0	
+	y = 1
+	relative_position_id = build_infr
+	cost = 10
+	prerequisite = { focus = build_infr }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_infr2|"
+		99 = {
+			if = {
+				limit = { is_controlled_by = ROOT }
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+        }
+
+    }
+}
+	}
+}
+focus = {
+	id = build_infr3
+	icon = GFX_goal_generic_construct_infrastructure
+	x = -2	
+	y = 1
+	relative_position_id = build_infr
+	cost = 10
+	prerequisite = { focus = build_infr }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_infr3|"
+		912 = {
+			if = {
+				limit = { is_controlled_by = ROOT }
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+        }
+
+    }
+}
+	}
+}
+focus = {
+	id = den_roede_feber
+	icon = GFX_focus_generic_soviet_politics
+	x = -3
+	y = 1
+	relative_position_id = socialdemokrat
+	available = {
+		is_subject = no
+	}	
+	cost = 10
+	prerequisite = { focus = socialdemokrat }
+	mutually_exclusive = { focus = individual_freedoms }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|den_roede_feber|"
+	add_timed_idea = {
+				idea = commun_denmark
+				days = 365
+			}
+		add_stability = -0.2
+		add_popularity = {
+			ideology = communism
+			popularity = 0.2
+		}
+	}
+}
+focus = {
+		id = establishment_of_the_new_state
+		icon = GFX_focus_prc_agrarian_socialism
+		x = 0
+		y = 1
+		relative_position_id = den_roede_feber
+		
+		available = {
+			is_subject = no
+			Communism > 0.5
+		}
+		cost = 7.2
+		prerequisite = { focus = den_roede_feber }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|establishment_of_the_new_state|"
+			country_event = { days = 2 id = bd_denmark.15 }
+		}
+}
+focus = {
+		id = build_up_the_capital
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = establishment_of_the_new_state
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = establishment_of_the_new_state }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_up_the_capital|"
+			37 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+focus = {
+		id = continue_the_revolution
+		icon = GFX_goal_support_fourth_int
+		x = 0
+		y = 1
+		relative_position_id = build_up_the_capital
+			
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = build_up_the_capital }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|continue_the_revolution|"
+			add_political_power = 100
+			country_event = { hours = 6 id = bd_denmark.26 }
+			}
+}
+focus = {
+		id = the_peoples_army
+		icon = GFX_focus_generic_little_entente
+		x = -1
+		y = 1
+		relative_position_id = continue_the_revolution
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = continue_the_revolution }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_peoples_army|"
+			remove_ideas = { army_bad } 
+		}
+}
+focus = {
+		id = the_spirit_of_revolution
+		icon = GFX_focus_BUL_condemn_macedonian_organizations
+		x = 0
+		y = 1
+		relative_position_id = the_peoples_army
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = the_peoples_army }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_spirit_of_revolution|"
+			add_war_support = 0.2
+			add_ideas = { dansk_militar }
+			}
+}
+focus = {
+		id = nationalize_the_industry
+		icon = GFX_goal_generic_soviet_construction
+		x = 1
+		y = 1
+		relative_position_id = continue_the_revolution
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = continue_the_revolution }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|nationalize_the_industry|"
+			add_ideas = { cummunist_industry }
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		
+
+}
+}
+focus = {
+		id = stabilize_nation
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = dansk_milita
+		
+		available = {
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = dansk_milita }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|stabilize_nation|"
+			add_ideas = { cummunist_industry }
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}	
+}
+}
+focus = {
+		id = DEN_preparations_for_industry
+		icon = GFX_goal_generic_construction2
+		x = 0
+		y = 1
+		relative_position_id = DEN_technological_advancements
+		cost = 7.2
+		prerequisite = { focus = DEN_technological_advancements }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_preparations_for_industry|"
+			add_tech_bonus = {
+				bonus = 0.5
+				uses = 2
+				category = industry
+			}
+			911 = {
+				add_extra_state_shared_building_slots = 1
+			}	
+			912 = {
+				add_extra_state_shared_building_slots = 1
+			}	
+		}
+}
+focus = {
+		id = DEN_petition_for_larger_industry
+		icon = GFX_focus_generic_treaty
+		x = 0
+		y = 2
+		relative_position_id = DEN_preparations_for_industry
+		cost = 5
+		prerequisite = { focus = DEN_preparations_for_industry focus = stabilize_nation }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_petition_for_larger_industry|"
+			add_political_power = 50
+			unlock_decision_tooltip = petition_industry
+		}
+}
+focus = {
+		id = better_ind
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 2
+		relative_position_id = stabilize_nation
+		
+		available = {
+			is_subject = no
+			has_country_flag = petitionedden
+		}
+		cost = 10
+		prerequisite = { focus = stabilize_nation }
+		prerequisite = { focus = DEN_petition_for_larger_industry }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|better_ind|"
+			if = {
+				limit = {
+					has_idea = cummunist_industry
+				}
+				swap_ideas = {
+					remove_idea = cummunist_industry
+					add_idea = cummunist_industry2
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = cummunist_industry
+						has_idea = cummunist_industry3
+					}
+				}
+				effect_tooltip = {
+					swap_ideas = {
+						remove_idea = cummunist_industry
+						add_idea = cummunist_industry2
+					}
+				}
+			}
+		
+
+}
+}
+focus = {
+		id = extra_research_slot1
+		icon = GFX_focus_research
+		x = 0
+		y = 1
+		relative_position_id = better_ind
+		
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = better_ind }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|extra_research_slot1|"
+			add_research_slot = 1
+		}
+}
+focus = {
+		id = fasc_army
+		icon = GFX_focus_generic_little_entente
+		x = -2
+		y = 1
+		relative_position_id = better_ind
+		
+		available = {
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = better_ind }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fasc_army|"
+			remove_ideas = army_bad
+		}
+}
+focus = {
+		id = fasc_army2
+		icon = GFX_focus_DEN_elite_army
+		x = 0
+		y = 1
+		relative_position_id = fasc_army
+		
+		available = {
+			is_subject = no
+		}
+		cost = 15
+		prerequisite = { focus = fasc_army }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fasc_army2|"
+			if = {
+				limit = {
+					has_idea = dansk_militar
+				}
+				swap_ideas = {
+					remove_idea = dansk_militar
+					add_idea = dansk_militar2
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = dansk_militar
+					}
+				}
+				effect_tooltip = {
+					swap_ideas = {
+						remove_idea = dansk_militar
+						add_idea = dansk_militar2
+					}
+				}
+			}
+		}
+}
+focus = {
+		id = amongus
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = allier_tyskland
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = allier_tyskland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|amongus|"
+			add_state_claim = 138
+		}
+}
+focus = {
+		id = expand_the_civilian_industry
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = nationalize_the_industry
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = nationalize_the_industry }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|expand_the_civilian_industry|"
+			912 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		
+
+}
+}
+focus = {
+		id = king_go_bye_bye
+		icon = GFX_goal_tfv_sever_ties_with_uk
+		x = -1
+		y = 1
+		relative_position_id = expand_the_civilian_industry
+		
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = expand_the_civilian_industry }
+		prerequisite = { focus = the_spirit_of_revolution }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|king_go_bye_bye|"
+			country_event = bd_denmark.3
+			remove_ideas = king
+		}
+}
+focus = {
+		id = power_to_the_soviets
+		icon = GFX_focus_por_workers_of_iberia
+		x = 0
+		y = 1
+		relative_position_id = king_go_bye_bye
+		cost = 10
+		prerequisite = { focus = king_go_bye_bye }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|power_to_the_soviets|"
+			add_political_power = 50
+			add_stability = 0.1
+		}
+}
+focus = {
+		id = military_industry_commie1
+		icon = GFX_goal_generic_soviet_construction
+		x = 0
+		y = 1
+		relative_position_id = power_to_the_soviets
+		
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = power_to_the_soviets }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|military_industry_commie1|"
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+			911 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+}
+}
+focus = {
+		id = spread_the_revolution_north
+		icon = GFX_focus_generic_attack_norway
+		x = -1
+		y = 1
+		relative_position_id = military_industry_commie1
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = military_industry_commie1 }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|spread_the_revolution_north|"
+			create_wargoal = {
+				type = annex_everything
+				target = NOR
+		}
+}
+}
+focus = {
+		id = unify_scandinavia
+		icon = GFX_focus_generic_attack_sweden
+		x = 0
+		y = 1
+		relative_position_id = spread_the_revolution_north
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = spread_the_revolution_north }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|unify_scandinavia|"
+			create_wargoal = {
+				type = annex_everything
+				target = SWE
+		}
+}
+}
+focus = {
+		id = scandinavian_unification
+		icon = GFX_focus_DEN_flag_kalmar
+		x = 0
+		y = 1
+		relative_position_id = unify_scandinavia
+		
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = reborn_scandinavia_focus_required_tt
+				142 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				110 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				143 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				144 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				666 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				38 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				141 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				138 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				139 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				140 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				124 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+			}
+		}
+		cost = 5
+		prerequisite = { focus = unify_scandinavia }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|scandinavian_unification|"
+			custom_effect_tooltip = reborn_scandinavia_puppets_join_tt
+			hidden_effect = { REBORN_scandinavia_absorb_puppets = yes }
+			add_political_power = 200
+			add_state_core = 110
+			add_state_core = 143
+			add_state_core = 142
+			add_state_core = 144
+			add_state_core = 666
+			add_state_core = 38
+			add_state_core = 141
+			add_state_core = 139
+			add_state_core = 140
+			add_state_core = 138
+			add_state_core = 124
+			set_cosmetic_tag = SCA_UNIFIED
+		}
+}
+focus = {
+		id = further_economic_development
+		icon = GFX_goal_generic_consumer_goods
+		x = 1
+		y = 1
+		relative_position_id = military_industry_commie1
+		
+		available = {
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = military_industry_commie1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|further_economic_development|"
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+		}
+}
+}
+focus = {
+		id = heavy_industry_dev
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = further_economic_development
+		
+		available = {
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = further_economic_development }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|heavy_industry_dev|"
+		912 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+			37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+		}
+}
+}
+focus = {
+		id = permanent_revolution
+		icon = GFX_focus_generic_join_comintern
+		x = 0
+		y = 1
+		relative_position_id = heavy_industry_dev
+		
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = heavy_industry_dev }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|permanent_revolution|"
+			add_ideas = { perm_rev }
+}
+}
+focus = {
+		id = oppose_stalin
+		icon = GFX_focus_fra_loyalty_trotzky
+		x = 0
+		y = 1
+		relative_position_id = permanent_revolution
+		
+		available = {
+			NOT = {
+				is_in_faction_with = SOV
+			}
+		}
+
+		cost = 10
+		prerequisite = { focus = permanent_revolution }
+		prerequisite = { focus = scandinavian_unification }
+		mutually_exclusive = { focus = join_the_tern }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|oppose_stalin|"
+		SOV = {
+		add_opinion_modifier = { target = DEN modifier = large_decrease }
+		}
+		if = {
+			limit = { NOT = { has_government = communism } }
+			set_politics = { ruling_party = communism elections_allowed = no }
+		}
+		add_country_leader_role = {
+			character = DEN_leon_trotsky
+			promote_leader = yes
+			country_leader = {
+				ideology = leninism
+				expire = "1965.1.1.1"
+				traits = { DEN_kommunist }
+			}
+		}
+		}
+}
+focus = {
+		id = join_the_tern
+		icon = GFX_focus_generic_soviet_politics
+		x = -2
+		y = 1
+		relative_position_id = permanent_revolution
+		
+		available = {
+			is_in_faction = no
+		}
+		
+		bypass = {
+			is_in_faction_with = SOV
+		}
+
+		cost = 10
+		prerequisite = { focus = permanent_revolution }
+		prerequisite = { focus = scandinavian_unification }
+		mutually_exclusive = { focus = oppose_stalin }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|join_the_tern|"
+			SOV = { add_to_faction = DEN }
+		}
+}
+focus = {
+		id = liberate_finland
+		icon = GFX_focus_generic_attack_finland
+		x = -1
+		y = 1
+		relative_position_id = oppose_stalin
+		cost = 10
+		prerequisite = { focus = oppose_stalin focus = join_the_tern }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|liberate_finland|"
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = FIN
+		}
+}
+}
+focus = {
+		id = expand_the_universities
+		icon = GFX_focus_generic_military_academy
+		x = 0
+		y = 3
+		relative_position_id = liberate_finland
+		cost = 10
+		prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|expand_the_universities|"
+			add_ideas = { improved_res }
+		}
+}
+focus = {
+		id = extra_research_slot2
+		icon = GFX_focus_generic_socialist_science
+		x = 2
+		y = 1
+		relative_position_id = further_economic_development
+		cost = 10
+		prerequisite = { focus = further_economic_development }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|extra_research_slot2|"
+		add_research_slot = 1
+		}
+}
+focus = {
+		id = destroy_the_dictator
+		icon = GFX_focus_attack_soviet
+		x = 2
+		y = 2
+		relative_position_id = liberate_finland
+		available = { NOT = { is_in_faction_with = SOV } }
+		
+		cost = 10
+		prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|destroy_the_dictator|"
+		create_wargoal = {
+			type = annex_everything
+			target = SOV
+		}
+}
+}
+focus = {
+		id = liberate_the_danes_in_sleswig
+		icon = GFX_focus_attack_germany
+		x = -2
+		y = 2
+		relative_position_id = liberate_finland
+		
+		available = {
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|liberate_the_danes_in_sleswig|"
+		create_wargoal = {
+			type = annex_everything
+			target = GER
+		}
+}
+}
+focus = {
+		id = eliminate_the_imperialists
+		icon = GFX_focus_attack_britain
+		x = 4
+		y = 1
+		relative_position_id = liberate_finland
+		
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|eliminate_the_imperialists|"
+		create_wargoal = {
+			type = annex_everything
+			target = ENG
+		}
+		}
+}
+focus = {
+		id = crush_the_dream
+		icon = GFX_focus_eng_crush_the_dream
+		x = -4
+		y = 1
+		relative_position_id = liberate_finland
+		
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|crush_the_dream|"
+		create_wargoal = {
+			type = puppet_wargoal_focus
+			target = USA
+		}	
+		}
+}
+focus = {
+		id = restore_monarch
+		icon = GFX_focus_rom_royal_dictatorship
+		x = -4
+		y = 1
+		relative_position_id = politik_fasc
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = politik_fasc }
+		mutually_exclusive = {
+			focus = fokuser_fascisme
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|restore_monarch|"
+			add_timed_idea = { 
+				days = 365
+				idea = neutral_denmark
+			}
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.2
+			}
+		}
+}
+focus = {
+		id = return_king
+		icon = GFX_focus_DEN_return_king
+		x = 0
+		y = 1
+		relative_position_id = restore_monarch
+		available = {
+			neutrality > 0.4
+		}
+		cost = 7.2
+		prerequisite = { focus = restore_monarch }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|return_king|"
+			country_event = { days = 2 id = bd_denmark.14 }
+			hidden_effect = {
+			remove_ideas = king
+			}
+		}
+}
+focus = {
+		id = cement_king
+		icon = GFX_goal_tfv_strengthen_commonwealth_ties
+		x = 0
+		y = 1
+		relative_position_id = return_king
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = return_king }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|cement_king|"
+			add_stability = 0.1
+			add_war_support = 0.05
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.1
+			}
+		}
+}
+focus = {
+		id = reestablish_army
+		icon = GFX_goal_generic_military_sphere
+		x = 5
+		y = 1
+		relative_position_id = cement_king
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = cement_king }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reestablish_army|"
+			remove_ideas = {
+				army_bad
+			}
+		}
+}
+focus = {
+		id = kings_army
+		icon = GFX_focus_generic_little_entente
+		x = 0
+		y = 1
+		relative_position_id = reestablish_army
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = reestablish_army }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kings_army|"
+			add_ideas = {
+				dansk_militar
+			}
+		}
+}
+focus = {
+		id = reclaim_skane
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 0
+		y = 1
+		relative_position_id = cement_king
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = cement_king }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reclaim_skane|"
+			add_war_support = 0.05
+			add_state_claim = 138
+		}
+}
+focus = {
+		id = demand_skane
+		icon = GFX_focus_DEN_demand_skane
+		x = -3
+		y = 1
+		relative_position_id = reclaim_skane
+		available = {
+			is_subject = no
+			SWE = {
+				owns_state = 138
+			}
+		}
+		cost = 10
+		prerequisite = { focus = reclaim_skane }
+		mutually_exclusive = {
+			focus = pursue_swe
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|demand_skane|"
+			SWE = {
+				country_event = { days = 1 id = bd_denmark.4 }
+			}
+		}
+}
+focus = {
+		id = pursue_swe
+		icon = GFX_goal_generic_major_war
+		x = 3
+		y = 1
+		relative_position_id = reclaim_skane
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = reclaim_skane }
+		mutually_exclusive = {
+			focus = demand_skane
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|pursue_swe|"
+			add_war_support = 0.10
+			create_wargoal = {
+				type = annex_everything
+				target = SWE
+			}
+		}
+}
+focus = {
+		id = reintegrate_skane
+		icon = GFX_focus_generic_industry_1
+		x = 6
+		y = 1
+		relative_position_id = demand_skane
+		available = {
+			owns_state = 138
+		}
+		cost = 10
+		prerequisite = { focus = pursue_swe focus = demand_skane }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reintegrate_skane|"
+			add_stability = 0.05
+			add_war_support = 0.05
+			add_state_core = 138
+		}
+}
+focus = {
+		id = stabilize_den
+		icon = GFX_goal_generic_construct_civilian
+		x = -6
+		y = 1
+		relative_position_id = pursue_swe
+		available = {	
+			is_subject = no
+			has_war = no
+		}
+		cost = 10
+		prerequisite = { focus = pursue_swe focus = demand_skane }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|stabilize_den|"
+			add_ideas = { cummunist_industry }
+		}
+}
+focus = {
+		id = stabilize_den2
+		icon = GFX_goal_generic_construction
+		x = 0
+		y = 1
+		relative_position_id = stabilize_den
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = stabilize_den }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|stabilize_den2|"
+			if = {
+				limit = {
+					has_idea = cummunist_industry
+				}
+				swap_ideas = {
+					remove_idea = cummunist_industry
+					add_idea = cummunist_industry2
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = cummunist_industry
+						has_idea = cummunist_industry3
+					}
+				}
+				effect_tooltip = {
+					swap_ideas = {
+						remove_idea = cummunist_industry
+						add_idea = cummunist_industry2
+					}
+				}
+			}
+		}
+}
+focus = {
+		id = kings_army2
+		icon = GFX_focus_DEN_elite_army
+		x = 0
+		y = 1
+		relative_position_id = kings_army
+		available = {	
+			is_subject = no
+		}
+		cost = 12.9
+		prerequisite = { focus = kings_army }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kings_army2|"
+			if = {
+				limit = {
+					has_idea = dansk_militar
+				}
+				swap_ideas = {
+					remove_idea = dansk_militar
+					add_idea = dansk_militar2
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_idea = dansk_militar
+					}
+				}
+				effect_tooltip = {
+					swap_ideas = {
+						remove_idea = dansk_militar
+						add_idea = dansk_militar2
+					}
+				}
+			}
+		}
+}
+focus = {
+		id = other_amb
+		icon = GFX_focus_generic_monarchy_2
+		x = -3
+		y = 1
+		relative_position_id = pursue_swe
+		available = {
+			is_subject = no
+			has_war = no
+		}
+		
+		cost = 5.8
+		prerequisite = { focus = pursue_swe focus = demand_skane }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|other_amb|"
+			add_political_power = 150
+		}
+}
+focus = {
+		id = demand_norway
+		icon = GFX_goal_demand_sudetenland
+		x = -1
+		y = 1
+		relative_position_id = other_amb
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = other_amb }
+		mutually_exclusive = {
+			focus = attack_nor
+		}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|demand_norway|"
+			NOR = { country_event = { days = 2 id = bd_denmark.7 } }
+		}
+}
+focus = {
+		id = attack_nor
+		icon = GFX_focus_generic_attack_norway
+		x = 1
+		y = 1
+		relative_position_id = other_amb
+		available = {	
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = other_amb }
+		mutually_exclusive = {
+			focus = demand_norway
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|attack_nor|"
+			add_war_support = 0.10
+			create_wargoal = {
+				type = annex_everything
+				target = NOR
+			}
+		}
+}
+focus = {
+		id = reform_den_nor
+		icon = GFX_focus_DEN_flag_den
+		x = 1
+		y = 1
+		relative_position_id = demand_norway
+		available = {	
+			is_subject = no
+			has_war = no
+			owns_state = 142
+			owns_state = 110
+			owns_state = 143
+			owns_state = 144
+		}
+		cost = 10
+		prerequisite = { focus = demand_norway focus = attack_nor }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reform_den_nor|"
+			every_state = {
+				limit = { is_core_of = NOR }
+				add_core_of = ROOT
+			}
+			set_cosmetic_tag = DEN_DENN
+			hidden_effect = {
+				news_event = { hours = 6 id = iron_dawn_den_news.9 }
+				country_event = { days = 2 id = bd_denmark.10 }
+			}
+		}
+}
+focus = {
+		id = claims_on_sweden
+		icon = GFX_focus_DEN_claim_south_sweden
+		x = 0
+		y = 1
+		relative_position_id = reform_den_nor
+		available = {	
+			country_exists = SWE
+		}
+		
+		bypass = {
+			OR = {
+			has_war_with = SWE
+			NOT = {
+				country_exists = SWE
+			}
+			}
+		}
+		
+		cost = 10
+		prerequisite = { focus = reform_den_nor }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|claims_on_sweden|"
+			add_state_claim = 139
+			add_state_claim = 140
+			add_state_claim = 141
+			add_state_claim = 124
+			news_event = { hours = 6 id = iron_dawn_den_news.17 }
+		}
+}
+focus = {
+		id = build_in_norway
+		icon = GFX_goal_generic_construction
+		x = -1
+		y = 1
+		relative_position_id = claims_on_sweden
+		available = {	
+			owns_state = 142
+			owns_state = 110
+			owns_state = 143
+			owns_state = 144
+		}
+		cost = 10
+		prerequisite = { focus = claims_on_sweden }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_in_norway|"
+			add_resource = {
+				type = chromium
+				amount = 4
+				state = 142
+			}
+			143 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+				}
+			}
+			110 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+				}
+			}
+		}
+}
+focus = {
+		id = norwegian_oil
+		icon = GFX_goal_generic_oil_refinery
+		x = 1
+		y = 1
+		relative_position_id = claims_on_sweden
+		available = {	
+			owns_state = 142
+			owns_state = 110
+			owns_state = 143
+			owns_state = 144
+		}
+		cost = 10
+		prerequisite = { focus = claims_on_sweden }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|norwegian_oil|"
+			add_resource = {
+				type = oil
+				amount = 20
+				state = 144
+			}
+			144 = {
+			add_extra_state_shared_building_slots = 5
+			add_building_construction = {
+				type = synthetic_refinery
+				level = 3
+				instant_build = yes
+				}
+			}
+		}
+}
+focus = {
+		id = strike_swe
+		icon = GFX_focus_generic_attack_sweden
+		x = 1
+		y = 1
+		relative_position_id = build_in_norway
+		available = {	
+			country_exists = SWE
+		}
+		
+		bypass = {
+			OR = {
+				has_war_with = SWE
+				NOT = {
+					country_exists = SWE
+				}
+			}
+		}
+		
+		cost = 8.6
+		prerequisite = { focus = build_in_norway focus = norwegian_oil }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|strike_swe|"
+		add_ideas = IRON_DAWN_DEN_strike_sweden
+		custom_effect_tooltip = DEN_strike_swe
+		hidden_effect = {
+			if = {
+				limit = {
+					country_exists = SWE
+					NOT = {
+						SWE = { is_subject_of = DEN }
+					}
+				}
+				create_wargoal = {
+					type = annex_everything
+					target = SWE
+				}
+			}
+			else_if = {
+				limit = {
+					SWE = { is_subject_of = DEN }
+				}
+				annex_country = {
+					target = SWE
+					transfer_troops = yes
+				}
+			}
+		}
+		}
+}
+focus = {
+		id = industrial_upgrades0
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = stabilize_den2
+		
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = stabilize_den2 }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|industrial_upgrades0|"
+			random_owned_state = {
+				prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+			random_owned_state = {
+			prioritize = { 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+}
+}
+focus = {
+		id = industrial_upgrades4
+		icon = GFX_focus_generic_industry_3
+		x = -1
+		y = 2
+		relative_position_id = stabilize_den2
+		
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = stabilize_den2 }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|industrial_upgrades4|"
+			random_owned_state = {
+			prioritize = { 912 911 138 140 141 143 144 110 38 666 124 58 909 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+				}
+			random_owned_state = {
+			prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+				}
+}
+}
+focus = {
+		id = industrial_upgrades2
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 1
+		y = 2
+		relative_position_id = stabilize_den2
+		
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = stabilize_den2 }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|industrial_upgrades2|"
+			random_owned_state = {
+				prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes}
+				}
+			random_owned_state = {
+			prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			IRON_DAWN_focus_infra_room_1 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 1
+				instant_build = yes}
+				}
+}
+}
+focus = {
+		id = reform_kalmar
+		icon = GFX_focus_DEN_flag_kalmar
+		x = 0
+		y = 1
+		relative_position_id = strike_swe
+		
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_scandinavia_focus_required_tt
+				142 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				110 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				143 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				144 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				666 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				38 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				141 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				138 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				139 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				140 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+				124 = { owner = { OR = { tag = ROOT is_subject_of = ROOT } } }
+			}
+		}
+		cost = 12.9
+		prerequisite = { focus = strike_swe}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reform_kalmar|"
+			custom_effect_tooltip = reborn_scandinavia_puppets_join_tt
+			hidden_effect = { REBORN_scandinavia_absorb_puppets = yes }
+			add_political_power = 200
+			custom_effect_tooltip = h_d_l3
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = SWE
+							is_core_of = NOR
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+			set_cosmetic_tag = SCA_UNIFIED
+		}
+}
+focus = {
+		id = demand_fin
+		icon = GFX_focus_DEN_claim_finland
+		x = -2
+		y = 1
+		relative_position_id = reform_kalmar
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = reform_kalmar }
+		mutually_exclusive = {
+			focus = strike_fin
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|demand_fin|"
+			FIN = { country_event = { days = 2 id = bd_denmark.11 } }
+		}
+}
+focus = {
+		id = strike_fin
+		icon = GFX_focus_generic_attack_finland
+		x = 2
+		y = 1
+		relative_position_id = reform_kalmar
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = reform_kalmar }
+		mutually_exclusive = {
+			focus = demand_fin
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|strike_fin|"
+			create_wargoal = {
+				type = annex_everything
+				target = FIN
+			}
+		}
+}
+focus = {
+		id = core_fin
+		icon = GFX_focus_generic_industry_1
+		x = -2
+		y = 1
+		relative_position_id = strike_fin
+		available = {	
+			owns_state = 150
+			owns_state = 111
+			owns_state = 149
+			owns_state = 145
+			owns_state = 148
+		}
+		cost = 8.6
+		prerequisite = { focus = demand_fin focus = strike_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|core_fin|"
+			custom_effect_tooltip = "h_d_l"
+			hidden_effect = {
+			add_state_core = 150
+			add_state_core = 149
+			add_state_core = 148
+			add_state_core = 145
+			if = {
+				limit = {
+					146 = { is_owned_by = DEN }
+				}   
+				add_state_core = 146
+			}
+			if = {
+				limit = {
+					147 = { is_owned_by = DEN }
+				}   
+				add_state_core = 147
+			}
+			
+			if = {
+				limit = {
+					722 = { is_owned_by = DEN }
+				}   
+				add_state_core = 722
+			}
+			
+		}
+		}
+}
+focus = {
+		id = attack_sov
+		icon = GFX_goal_generic_war_with_comintern
+		x = 1
+		y = 1
+		relative_position_id = strike_fin
+		available = {
+			date > 1940.6.1
+		}
+		
+		bypass = {
+			has_war_with = SOV
+		}
+		
+		cost = 10
+		prerequisite = { focus = demand_fin focus = strike_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|attack_sov|"
+			create_wargoal = {
+				type = annex_everything
+				target = SOV
+			}
+		}
+}
+focus = {
+		id = southern_claims
+		icon = GFX_focus_DEN_claim_schleswig
+		x = -5
+		y = 1
+		relative_position_id = strike_fin
+		available = {
+			country_exists = GER
+			NOT = {
+				controls_state = 58
+			}
+		}
+		
+		bypass = {
+			controls_state = 58
+		}
+		
+		cost = 7.2
+		prerequisite = { focus = demand_fin focus = strike_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|southern_claims|"
+			add_state_claim = 58
+		}
+}
+focus = {
+		id = southern_claims1
+		icon = GFX_focus_attack_germany
+		x = 0
+		y = 1
+		relative_position_id = southern_claims
+		available = {
+			country_exists = GER
+		}
+		
+		bypass = {
+			OR = {
+			owns_state = 58
+			has_war_with = GER
+			}
+		}
+		
+		cost = 10
+		prerequisite = { focus = southern_claims }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|southern_claims1|"
+			create_wargoal = {
+				type = annex_everything
+				target = GER
+			}
+		}
+}
+focus = {
+		id = southern_claims2
+		icon = GFX_focus_generic_industry_3
+		x = 0
+		y = 1
+		relative_position_id = southern_claims1
+		available = {
+			is_subject = no
+			owns_state = 58
+		}
+		cost = 7.2
+		prerequisite = { focus = southern_claims1 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|southern_claims2|"
+			add_state_core = 58
+			58 = {
+				set_state_name = "Slesvig-Holsten"
+			}
+		}
+}
+focus = {
+		id = claims_former_fin
+		icon = GFX_focus_DEN_demand_fin
+		x = 0
+		y = 1
+		relative_position_id = core_fin
+		available = {
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = core_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|claims_former_fin|"
+			if = {
+				limit = {
+					NOT = {
+					146 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 146
+			}
+			if = {
+				limit = {
+					NOT = {
+					147 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 147
+			}
+			if = {
+				limit = {
+					NOT = {
+					215 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 215
+			}
+			if = {
+				limit = {
+					NOT = {
+					216 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 216
+			}
+			if = {
+				limit = {
+					NOT = {
+					213 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 213
+			}
+			if = {
+				limit = {
+					NOT = {
+					722 = { is_owned_by = DEN }
+					}
+				}   
+				add_state_claim = 722
+			}
+		}
+}
+focus = {
+		id = core_former_fin
+		icon = GFX_focus_generic_industry_3
+		x = 3
+		y = 1
+		relative_position_id = claims_former_fin
+		available = {	
+			if = {
+				limit = {
+					146 = { is_owned_by = DEN }
+				}   
+				controls_state = 146
+			}
+			if = {
+				limit = {
+					147 = { is_owned_by = DEN }
+				}   
+				controls_state = 147
+			}
+			
+			if = {
+				limit = {
+					722 = { is_owned_by = DEN }
+				}   
+				controls_state = 722
+			}
+			if = {
+				limit = {
+					215 = { is_owned_by = DEN }
+				}   
+				controls_state = 215
+			}
+			if = {
+				limit = {
+					216 = { is_owned_by = DEN }
+				}   
+				controls_state = 216
+			}
+			if = {
+				limit = {
+					213 = { is_owned_by = DEN }
+				}   
+				controls_state = 213
+			}	
+		}
+		cost = 5
+		prerequisite = { focus = attack_sov }
+		prerequisite = { focus = claims_former_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|core_former_fin|"
+			custom_effect_tooltip = h_d_l2
+		hidden_effect = {
+			add_state_core = 150
+			add_state_core = 149
+			add_state_core = 148
+			add_state_core = 145
+			if = {
+				limit = {
+					146 = { is_owned_by = DEN }
+				}   
+				add_state_core = 146
+			}
+			if = {
+				limit = {
+					147 = { is_owned_by = DEN }
+				}   
+				add_state_core = 147
+			}
+			if = {
+				limit = {
+					722 = { is_owned_by = DEN }
+				}   
+				add_state_core = 722
+			}
+			if = {
+				limit = {
+					215 = { is_owned_by = DEN }
+				}   
+				add_state_core = 215
+			}
+			if = {
+				limit = {
+					216 = { is_owned_by = DEN }
+				}   
+				add_state_core = 216
+			}
+			if = {
+				limit = {
+					213 = { is_owned_by = DEN }
+				}   
+				add_state_core = 213
+			}
+			}
+		}
+}
+focus = {
+		id = expand
+		icon = GFX_focus_generic_monarchy_1
+		x = -3
+		y = 1
+		relative_position_id = core_former_fin
+		available = {	
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = southern_claims2 }
+		prerequisite = { focus = core_former_fin }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|expand|"
+			add_ideas = { expand_den }
+			set_rule = { can_create_factions = yes }
+		}
+}
+focus = {
+		id = individual_freedoms
+		icon = GFX_focus_DEN_generic_support_democracy
+		x = 3
+		y = 1
+		relative_position_id = socialdemokrat
+		available = {	
+				is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = socialdemokrat }
+		mutually_exclusive = { focus = den_roede_feber }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|individual_freedoms|"
+			add_political_power = 150
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.2
+			}
+		}
+}
+focus = {
+		id = stable_demo
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 1
+		relative_position_id = individual_freedoms
+		available = {	
+				is_subject = no
+			}
+		cost = 10
+		prerequisite = { focus = individual_freedoms }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|stable_demo|"
+			add_ideas = { political_gain }
+		}
+	ai_will_do = {
+		factor = 320
+	}
+}
+focus = {
+		id = rember_1864
+		icon = GFX_goal_generic_military_sphere
+		x = -2
+		y = 1
+		relative_position_id = stable_demo
+		available = {	
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = stable_demo }
+		mutually_exclusive = { focus = break_oneutrality }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|rember_1864|"
+			add_ideas = { irember_1 }
+		}
+	ai_will_do = {
+		factor = 160
+	}
+}
+focus = {
+		id = break_oneutrality
+		icon = GFX_focus_generic_manpower
+		x = 2
+		y = 1
+		relative_position_id = stable_demo
+		available = {	
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = stable_demo }
+		mutually_exclusive = { focus = rember_1864 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|break_oneutrality|"
+		country_event = { days = 1 id = bd_denmark.17 }
+		add_stability = -0.1
+		ENG = {
+			add_opinion_modifier = {
+				target = DEN
+				modifier = large_increase
+			}
+		}
+		FRA = {
+			add_opinion_modifier = {
+				target = DEN
+				modifier = large_increase
+			}
+		}
+		USA = {
+			add_opinion_modifier = {
+				target = DEN
+				modifier = large_increase
+			}
+		}
+		
+		}
+	ai_will_do = {
+		factor = 20
+	}
+}
+focus = {
+		id = join_allies
+		icon = GFX_focus_chi_british_cooperation
+		x = 2
+		y = 1
+		relative_position_id = break_oneutrality
+		mutually_exclusive = { focus = northern_lights }
+		available = {	
+			NOT = {
+				is_in_faction = yes
+			}
+		}
+		bypass = {
+			if = {
+				ENG = { has_government = democratic }
+				is_in_faction_with = ENG
+			}	
+		}
+		cost = 10
+		prerequisite = { focus = break_oneutrality }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|join_allies|"
+			ENG = { add_to_faction = DEN }
+		}
+	ai_will_do = {
+		factor = 10
+	}
+}
+focus = {
+		id = the_volunteers
+		icon = GFX_focus_generic_commonwealth_build_infantry
+		x = 0
+		y = 1
+		relative_position_id = join_allies
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = join_allies }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_volunteers|"
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = { danish_vol }
+		}
+}
+focus = {
+		id = our_brokenmil2
+		icon = GFX_focus_generic_little_entente
+		x = 0
+		y = 1
+		relative_position_id = the_volunteers
+		cost = 7.2
+		prerequisite = { focus = the_volunteers }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|our_brokenmil2|"
+			remove_ideas = { army_bad }
+		}
+}
+focus = {
+		id = northern_lights
+		icon = GFX_focus_generic_scandinavian_alliance
+		x = 0
+		y = 1
+		relative_position_id = break_oneutrality
+		mutually_exclusive = { focus = join_allies }
+		available = {	
+			NOT = { is_in_faction = yes }
+		}
+		
+		bypass = {
+			AND = {
+				is_faction_leader = yes
+				is_in_faction_with = FIN
+				is_in_faction_with = SWE
+				is_in_faction_with = NOR
+			}
+		}
+		
+		cost = 8.6
+		prerequisite = { focus = break_oneutrality }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|northern_lights|"
+			set_rule = { can_create_factions = yes }
+			create_faction = "Northern Lights"
+		}
+}
+focus = {
+		id = northern_lights1
+		icon = GFX_focus_DEN_invite_nor
+		x = 0
+		y = 1
+		relative_position_id = northern_lights
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = northern_lights }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|northern_lights1|"
+			DEN = {
+				add_to_faction = NOR
+			}
+		}
+}
+focus = {
+		id = northern_lights2
+		icon = GFX_focus_DEN_invite_swe
+		x = 0
+		y = 1
+		relative_position_id = northern_lights1
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = northern_lights1 }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|northern_lights2|"
+			DEN = {
+				add_to_faction = SWE
+			}
+		}
+}
+focus = {
+		id = northern_lights3
+		icon = GFX_focus_DEN_infl_fin
+		x = 0
+		y = 1
+		relative_position_id = northern_lights2
+		available = {	
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = northern_lights2 }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|northern_lights3|"
+			diplomatic_relation = {
+				country = FIN
+				relation = guarantee
+				active = yes
+			}
+			FIN = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = huge_increase
+				}
+					
+				add_popularity = { ideology = democratic popularity = 0.2 }
+				add_ideas = { democratic_influence }
+				diplomatic_relation = {
+						country = DEN
+						relation = guarantee
+						active = yes
+					}
+			}
+			
+			
+		}
+}
+focus = {
+		id = northern_lights4
+		icon = GFX_focus_invite_finland
+		x = 0
+		y = 1
+		relative_position_id = northern_lights3
+		available = {	
+			is_subject = no
+			FIN = {
+				democratic > 0.4
+			}
+		}
+		cost = 10
+		prerequisite = { focus = northern_lights3 }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|northern_lights4|"
+			DEN = {
+				add_to_faction = FIN
+			}
+		}
+}
+focus = {
+		id = our_brokenmil
+		icon = GFX_focus_generic_little_entente
+		x = -2
+		y = 1
+		relative_position_id = northern_lights
+		available = {	
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = northern_lights }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|our_brokenmil|"
+			remove_ideas = { army_bad }
+		}
+}
+focus = {
+		id = defence_of_demo
+		icon = GFX_goal_generic_defence
+		x = 0
+		y = 1
+		relative_position_id = our_brokenmil
+		available = {	
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = our_brokenmil }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|defence_of_demo|"
+			add_ideas = { defence_off_democracy }
+		}
+}
+focus = {
+		id = promote_sci_acd
+		icon = GFX_focus_research
+		x = 0
+		y = 1
+		relative_position_id = rember_1864
+		available = {	
+			is_subject = no
+		}
+		cost = 7.2
+		prerequisite = { focus = rember_1864 }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|promote_sci_acd|"
+			add_research_slot = 1
+		}
+}
+focus = {
+		id = promote_sci_king
+		icon = GFX_focus_research
+		x = 0
+		y = 2
+		relative_position_id = industrial_upgrades0
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = industrial_upgrades4 }
+		prerequisite = { focus = industrial_upgrades2 }
+		prerequisite = { focus = industrial_upgrades0 }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|promote_sci_king|"
+			add_research_slot = 1
+		}
+}
+focus = {
+		id = continue_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = promote_sci_acd
+		available = {	
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = promote_sci_acd }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|continue_industry|"
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+}
+focus = {
+		id = forsvar
+		icon = GFX_focus_generic_little_entente
+		x = 0
+		y = 1
+		relative_position_id = continue_industry
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = continue_industry }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|forsvar|"
+			remove_ideas = { army_bad }
+			
+		}
+}
+focus = {
+		id = welfarestate
+		icon = GFX_goal_generic_construction
+		x = 0
+		y = 1
+		relative_position_id = forsvar
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = forsvar }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|welfarestate|"
+			add_ideas = { cummunist_industry }
+			
+		}
+}
+focus = {
+		id = danish_volunteers
+		icon = GFX_focus_generic_manpower
+		x = 0
+		y = 1
+		relative_position_id = forsvar
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = forsvar }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|danish_volunteers|"
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = { danish_vol }
+		}
+}
+focus = {
+		id = appeal_allies
+		icon = GFX_focus_chi_british_cooperation
+		x = -2
+		y = 1
+		relative_position_id = danish_volunteers
+		available = {	
+			is_subject = no
+			has_war_with = GER
+		}
+		cost = 10
+		prerequisite = { focus = danish_volunteers }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|appeal_allies|"
+			ENG = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+			FRA = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+		}
+}
+focus = {
+		id = danish_volunteers1
+		icon = GFX_focus_generic_manpower
+		x = 2
+		y = 1
+		relative_position_id = kings_army
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = kings_army }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|danish_volunteers1|"
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = { danish_vol }
+		}
+}
+focus = {
+		id = hold_the_line
+		icon = GFX_goal_generic_fortify_city
+		x = 0
+		y = 1
+		relative_position_id = danish_volunteers
+		available = {	
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = danish_volunteers }
+		mutually_exclusive = {
+			focus = submit_ger
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|hold_the_line|"
+			add_ideas = { dansk_militar2 }
+			add_ideas = { fortb }
+		}
+	ai_will_do = {
+		factor = 50
+	}
+}
+focus = {
+		id = DEN_emergency_factories
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = hold_the_line
+		available = {	
+			is_subject = no
+		}
+		cost = 5
+		prerequisite = { focus = hold_the_line }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_emergency_factories|"
+			random_owned_state = {
+				prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+				add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+		}
+	ai_will_do = {
+		factor = 50
+	}
+}
+focus = {
+		id = submit_ger
+		icon = GFX_focus_chi_mission_to_germany
+		x = 2
+		y = 1
+		relative_position_id = danish_volunteers
+		available = {	
+			is_subject = no
+			has_war_with = GER
+			date > 1940.4.1
+
+		}
+		cost = 0
+		prerequisite = { focus = danish_volunteers }
+		mutually_exclusive = {
+			focus = hold_the_line
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|submit_ger|"
+			custom_effect_tooltip = "denpup"
+			hidden_effect = {
+				GER = {
+					puppet = DEN
+				}
+				add_popularity = {
+					ideology = democratic
+					popularity = 0.75
+				}
+				country_event = {
+					hours = 3
+					id = bd_denmark.27
+				}
+			}
+		}
+	ai_will_do = {
+		factor = 1
+	}
+}
+focus = {
+		id = send_aid
+		icon = GFX_focus_generic_strike_at_democracy1
+		x = 0
+		y = 1
+		relative_position_id = submit_ger
+		available = {	
+			is_puppet_of = GER
+		}
+		cost = 10
+		prerequisite = { focus = submit_ger }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|send_aid|"
+			#custom_effect_tooltip = no_effect_DEN
+			add_timed_idea = {
+				idea = DEN_aid_germany
+				days = 180
+			}
+		}
+}
+focus = {
+		id = DEN_bolster_resistance
+		icon = GFX_focus_DEN_dk_for_dk
+		x = -1
+		y = 1
+		relative_position_id = send_aid
+		available = {	
+			is_puppet_of = GER
+		}
+		cost = 10
+		prerequisite = { focus = send_aid }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_bolster_resistance|"
+			#custom_effect_tooltip = no_effect_DEN
+			add_timed_idea = {
+				idea = DEN_resist_and_bite
+				days = 180
+			}
+		}
+}
+focus = {
+		id = DEN_form_frikorps
+		icon = GFX_focus_DEN_denmark_first
+		x = 1
+		y = 1
+		relative_position_id = send_aid
+		available = {	
+			is_puppet_of = GER
+		}
+		cost = 10
+		prerequisite = { focus = send_aid }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_form_frikorps|"
+		hidden_effect = { load_oob = DEN_nytem }
+			if = {
+				limit = { has_full_control_of_state = 37 }
+				37 = {
+					create_unit = {
+						division = "name = \"Frikorps Danmark\" division_template = \"Frikorps Danmark Division\" start_experience_factor = 1.0"
+						owner = DEN
+						prioritize_location = 6287
+					}
+				}
+			}	
+		}
+}
+focus = {
+		id = DEN_cooperate_with_germany
+		icon = GFX_focus_DEN_cooperate_germany
+		x = 0
+		y = 1
+		relative_position_id = DEN_form_frikorps
+		available = {	
+			is_puppet_of = GER
+		}
+		cost = 10
+		prerequisite = { focus = DEN_form_frikorps }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_cooperate_with_germany|"
+			add_stability = -0.1
+			GER = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = small_increase
+				}
+			}
+		}
+}
+focus = {
+		id = build_civ
+		icon = GFX_focus_DEN_farmer_aid
+		x = -3
+		y = 1
+		relative_position_id = build_ind
+		cost = 10
+		prerequisite = { focus = build_ind }
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_civ|"
+			random_owned_state = {
+				prioritize = { 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+				add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+				}
+		add_tech_bonus = {
+			bonus = 1
+			uses = 1
+			category = industry
+		}
+		add_ideas = {
+			DEN_sub_farm
+		}	
+}
+}
+focus = {
+		id = build_civ1
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 1
+		relative_position_id = build_civ
+		cost = 10
+		prerequisite = { focus = build_civ }
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_civ1|"
+			random_owned_state = {
+				prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+				add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+				}
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 2
+			category = electronics
+		}
+			
+}
+}
+focus = {
+		id = build_civ2
+		icon = GFX_focus_generic_industry_3
+		x = 0
+		y = 1
+		relative_position_id = build_civ1
+		cost = 10
+		prerequisite = { focus = build_civ1 }
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_civ2|"
+			37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes}
+				}
+		add_tech_bonus = {
+			bonus = 0.5
+			uses = 2
+			category = concentrated_industry_category 
+			category = dispersed_industry_category 
+		}
+			
+}
+}
+focus = {
+		id = build_mil1
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = build_ind
+		cost = 10
+		prerequisite = { focus = build_ind }
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_mil1|"
+			random_owned_state = {
+				prioritize = { 99 911 138 140 141 143 144 666 124 58 909 }
+				add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+			
+}
+}
+	focus = {
+	id = build_mil
+	icon = GFX_goal_generic_construct_mil_factory
+	x = 0	
+	y = 3
+	relative_position_id = build_mil1	
+	cost = 10
+	prerequisite = { 
+		focus = build_infr1
+		focus = build_infr2
+		focus = build_infr3
+	}
+	prerequisite = {
+		focus = build_mil1
+	}
+	prerequisite = {
+		focus = build_civ2
+	}
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_mil|"
+		random_owned_state = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = arms_factory
+			level = 2
+			instant_build = yes
+		}
+	}
+
+    }
+}
+focus = {
+		id = build_fast
+		icon = GFX_goal_generic_construction2
+		x = 0
+		y = 1
+		relative_position_id = build_mil
+		cost = 10
+		prerequisite = { focus = build_mil}
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_fast|"
+			add_ideas = { goodind }
+			
+}
+}
+focus = {
+		id = aviation_effortd
+		icon = GFX_focus_DEN_flyvevaabnet
+		x = 72
+		y = 2
+		cost = 10
+		available_if_capitulated = yes
+		complete_tooltip = {
+			air_experience = 25
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+							
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|aviation_effortd|"
+			air_experience = 25
+
+			if = {
+				limit = {
+					capital_scope = {
+						NOT = {
+							free_building_slots = {
+								building = air_base
+								size > 1
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					capital_scope = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+				capital_scope = {
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+	focus = {
+		id = fighter_focusd
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = aviation_effortd }
+		mutually_exclusive = { focus = bomber_focusd }
+		x = -1
+		y = 1
+		relative_position_id = aviation_effortd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fighter_focusd|"
+			add_tech_bonus = {
+				name = fighter_bonus
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+				category = cat_heavy_fighter
+			}
+		}
+	}
+	focus = {
+		id = fighter_focusd2
+		icon = GFX_goal_generic_air_fighter2
+		prerequisite = { focus = fighter_focusd }
+		x = -1
+		y = 1
+		relative_position_id = fighter_focusd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fighter_focusd2|"
+			add_tech_bonus = {
+				name = fighter_bonus
+				bonus = 1.0
+				uses = 2
+				category = light_fighter
+			}
+		}
+	}
+	focus = {
+		id = fighter_focusd3
+		icon = GFX_goal_generic_air_fighter
+		prerequisite = { focus = fighter_focusd }
+		x = -3
+		y = 1
+		relative_position_id = fighter_focusd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fighter_focusd3|"
+			add_tech_bonus = {
+				name = fighter_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_heavy_fighter
+			}
+		}
+	}
+	focus = {
+		id = bomber_focusd
+		icon = GFX_goal_generic_air_bomber
+		prerequisite = { focus = aviation_effortd }
+		mutually_exclusive = { focus = fighter_focusd }
+		x = 1
+		y = 1
+		relative_position_id = aviation_effortd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|bomber_focusd|"
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_strategic_bomber
+				category = tactical_bomber
+			}
+		}
+	}
+	focus = {
+		id = bomber_focusd2
+		icon = GFX_goal_poland_goal
+		prerequisite = { focus = bomber_focusd }
+		x = 1
+		y = 1
+		relative_position_id = bomber_focusd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|bomber_focusd2|"
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = tactical_bomber
+			}
+		}
+	}
+	focus = {
+		id = bomber_focusd3
+		icon = GFX_goal_generic_air_naval_bomber
+		prerequisite = { focus = bomber_focusd }
+		x = 3
+		y = 1
+		relative_position_id = bomber_focusd
+		cost = 10
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|bomber_focusd3|"
+			add_tech_bonus = {
+				name = bomber_bonus
+				bonus = 1.0
+				uses = 2
+				category = cat_strategic_bomber
+			}
+		}
+	}
+	focus = {
+		id = build_plane_facs1
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = fighter_focusd3 }
+		prerequisite = { focus = fighter_focusd2 }
+		x = 1
+		y = 1
+		relative_position_id = fighter_focusd3
+		cost = 11.5
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_plane_facs1|"
+			random_owned_state = {
+				prioritize = { 38 37 138 58 909 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = build_plane_facs2
+		icon = GFX_goal_generic_construction
+		prerequisite = { focus = bomber_focusd3 }
+		prerequisite = { focus = bomber_focusd2 }
+		x = 1
+		y = 1
+		relative_position_id = bomber_focusd2
+		cost = 11.5
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_plane_facs2|"
+			random_owned_state = {
+				prioritize = { 38 912 37 138 58 909 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = aviation_effortd_2
+		icon = GFX_goal_generic_air_doctrine
+		prerequisite = { focus = bomber_focusd focus = fighter_focusd }
+		x = -1
+		y = 1
+		relative_position_id = bomber_focusd
+		cost = 10
+		search_filters = {   FOCUS_FILTER_RESEARCH }
+		available_if_capitulated = yes
+		complete_tooltip = {
+			air_experience = 25
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+				add_doctrine_cost_reduction = {
+				name =  air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|aviation_effortd_2|"
+			air_experience = 25
+			if = {
+				limit = {
+					capital_scope = {
+						OR = {
+							NOT = { is_controlled_by = ROOT }
+							NOT = {
+								free_building_slots = {
+									building = air_base
+									size > 1
+								}
+							}
+						}
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					capital_scope = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = air_base
+							size > 1
+						}
+					}
+				}
+				capital_scope = {
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}				
+				}
+			}
+			add_doctrine_cost_reduction = {
+				name =  air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+		}
+	}
+	focus = {
+		id = CAS_effortd
+		icon = GFX_goal_generic_CAS
+		prerequisite = { focus = aviation_effortd_2 }
+		x = 0
+		y = 1
+		relative_position_id = aviation_effortd_2
+		cost = 10
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CAS_effortd|"
+			add_tech_bonus = {
+				name = CAS_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = cas_bomber
+			}
+		}
+	}
+	focus = {
+		id = fast_plane
+		icon = GFX_goal_continuous_air_production
+		prerequisite = { focus = CAS_effortd }
+		x = 0
+		y = 1
+		relative_position_id = CAS_effortd
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fast_plane|"
+			add_ideas = { danskraf }
+		}
+	}
+	focus = {
+		id = naval_effortd
+		icon = GFX_focus_DEN_soevaernet
+		x = 55
+		y = 2
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_INDUSTRY }
+		
+		available_if_capitulated = yes
+
+
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_tooltip = {
+			navy_experience = 25
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+			add_tech_bonus = {
+				name = ships_bonus
+				bonus = 1.0
+				uses = 2
+				category = naval_equipment
+			}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|naval_effortd|"
+			navy_experience = 25
+			add_tech_bonus = {
+				name = ships_bonus
+				bonus = 1.0
+				uses = 2
+				category = naval_equipment
+			}
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							dockyard > 0
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+					any_owned_state = {
+						is_coastal = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+				random_state = {
+					limit = {
+						controller = { tag = ROOT }
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+						
+		}
+	}
+	focus = {
+		id = flexible_navyd
+		icon = GFX_goal_generic_build_navy
+		prerequisite = { focus = naval_effortd }
+		mutually_exclusive = { focus = large_navyd }
+		x = -1
+		y = 1
+		relative_position_id = naval_effortd
+		cost = 10
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		available_if_capitulated = yes
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|flexible_navyd|"
+			add_tech_bonus = {
+					name = DEN_flexynav
+					bonus = 1.0
+					uses = 2
+					category = ship_modules_tech
+				}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+		}
+	}
+	focus = {
+		id = large_navyd
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		prerequisite = { focus = naval_effortd }
+		mutually_exclusive = { focus = flexible_navyd }
+		x = 1
+		y = 1
+		relative_position_id = naval_effortd
+		cost = 10
+		
+		search_filters = {   FOCUS_FILTER_RESEARCH }
+
+		available_if_capitulated = yes
+
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|large_navyd|"
+		add_tech_bonus = {
+					name = DEN_navylarge
+					bonus = 1.0
+					uses = 1
+					category = bc_tech	
+				}
+			random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+		}
+	}
+	focus = {
+		id = submarine_effortd
+		icon = GFX_goal_generic_navy_submarine
+		prerequisite = { focus = flexible_navyd focus = large_navyd }
+		x = 0
+		y = 1
+		relative_position_id = flexible_navyd
+		cost = 10
+		
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		
+		available_if_capitulated = yes
+
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|submarine_effortd|"
+			add_tech_bonus = {
+				name = ss_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = ss_tech
+			}
+		}
+	}
+	focus = {
+		id = cruiser_effortd
+		icon = GFX_goal_generic_navy_cruiser
+		prerequisite = { focus = large_navyd focus = flexible_navyd }
+		x = 0
+		y = 1
+		relative_position_id = large_navyd
+		cost = 10
+		
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+
+		available_if_capitulated = yes
+
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|cruiser_effortd|"
+			add_tech_bonus = {
+				name = cr_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = cl_tech
+				category = ca_tech
+			}
+		}
+	}
+	focus = {
+		id = destroyer_effortd
+		icon = GFX_goal_generic_wolf_pack
+		prerequisite = { focus = submarine_effortd }
+		x = 0
+		y = 1
+		relative_position_id = submarine_effortd
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		
+		available_if_capitulated = yes
+
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|destroyer_effortd|"
+			add_tech_bonus = {
+				name = dd_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = dd_tech
+			}
+		}
+	}
+	focus = {
+		id = capital_ships_effortd
+		icon = GFX_goal_generic_navy_battleship
+		prerequisite = { focus = cruiser_effortd }
+		x = 0
+		y = 1
+		relative_position_id = cruiser_effortd
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_RESEARCH }
+		
+		available_if_capitulated = yes
+
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				all_owned_state = {
+					OR = {
+						is_coastal = no
+						dockyard < 1
+					}
+				}
+			}
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|capital_ships_effortd|"
+			navy_experience = 25
+			add_tech_bonus = {
+				name = capital_ships_bonus
+				bonus = 1.0
+				ahead_reduction = 2
+				uses = 1
+				category = bc_tech
+				category = bb_tech
+				category = cv_tech
+			}
+		}
+	}
+	focus = {
+		id = more_yards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 2
+		y = 1
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = large_navyd }
+		available_if_capitulated = yes
+		relative_position_id = large_navyd
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|more_yards|"
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							dockyard > 0
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+					any_owned_state = {
+						is_coastal = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+				random_owned_controlled_state = {
+					limit = {
+						dockyard > 0
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}		
+		}
+	}
+	focus = {
+		id = more_yards2
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = -2
+		y = 1
+		cost = 10
+
+		search_filters = {  FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = flexible_navyd }
+		available_if_capitulated = yes
+		relative_position_id = flexible_navyd
+		available = {
+			any_state = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+		}
+
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|more_yards2|"
+			if = {
+				limit = {
+					NOT = {
+						any_owned_state = {
+							dockyard > 0
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+					}
+					any_owned_state = {
+						is_coastal = yes
+					}
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_coastal = yes
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+				random_state = {
+					limit = {
+						controller = { tag = ROOT }
+						free_building_slots = {
+							building = dockyard
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+						
+		}
+	}
+focus = {
+		id = army_reform
+		icon = GFX_focus_DEN_haeren
+		x = 63
+		y = 2
+		#relative_position_id = liberate_finland
+		available = { OR = { NOT = { has_idea = army_bad } has_war = yes } }
+		cost = 10
+		#prerequisite = { focus = liberate_finland }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|army_reform|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			add_command_power = 5
+			army_experience = 50
+		}
+}
+focus = {
+		id = red_guard
+		icon = GFX_goal_generic_consumer_goods
+		x = 0
+		y = 1
+		relative_position_id = army_reform
+		cost = 14.4
+		prerequisite = { focus = army_reform }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|red_guard|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+		 add_ideas = { anti_mussolini_reforms }
+		}
+
+}
+focus = {
+		id = scandinavian_tank_core
+		icon = GFX_focus_generic_license_production
+		x = -2
+		y = 1
+		relative_position_id = red_guard
+		cost = 5
+		prerequisite = { focus = red_guard }
+		mutually_exclusive = { 
+			focus = landthing
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|scandinavian_tank_core|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+		add_tech_bonus = {
+			bonus = 1.5
+			uses = 1
+			category = cat_light_armor
+		}
+}
+}
+focus = {
+		id = landthing
+		icon = GFX_goal_generic_small_arms
+		x = 2
+		y = 1
+		relative_position_id = red_guard
+		cost = 5
+		prerequisite = { focus = red_guard }
+		mutually_exclusive = { 
+			focus = scandinavian_tank_core
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|landthing|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+		add_tech_bonus = {
+			bonus = 1.0
+			uses = 1
+			category = artillery
+		}
+		add_tech_bonus = {
+				name = DEN_infan
+				ahead_reduction = 1
+				uses = 2
+				category = artillery
+				category = infantry_weapons 
+			}
+		
+}
+}
+focus = {
+		id = DEN_officersskole
+		icon = GFX_focus_generic_military_academy
+		x = 0
+		y = 2
+		relative_position_id = red_guard
+		available = { is_subject = no }
+		cost = 10
+		prerequisite = { focus = scandinavian_tank_core focus = landthing }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_officersskole|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			add_command_power = 25
+			army_experience = 25
+			every_army_leader = {
+				gain_xp = 75
+			}
+			if = {
+				limit = { has_character = DEN_christian_peder_kryssing }
+				DEN_christian_peder_kryssing = {
+					add_attack = 1
+					gain_xp = 200
+				}
+			}
+			if = {
+				limit = { has_character = DEN_ebbe_gortz }
+				DEN_ebbe_gortz = {
+					add_unit_leader_trait = brilliant_strategist
+				}
+			}
+		}
+}
+focus = {
+		id = more_guns
+		icon = GFX_goal_generic_army_artillery2
+		x = 0
+		y = 1
+		relative_position_id = landthing
+		cost = 10
+		prerequisite = { focus = landthing }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|more_guns|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms
+                    add_idea = anti_mussolini_reforms2
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms
+                        has_idea = anti_mussolini_reforms3
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms
+                        add_idea = anti_mussolini_reforms2
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = more_guns2
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 0
+		y = 1
+		relative_position_id = more_guns
+		cost = 10
+		prerequisite = { focus = more_guns }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|more_guns2|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			add_ideas = improved_prod
+		}
+}
+focus = {
+		id = build_civ_fasc
+		icon = GFX_focus_generic_industry_3
+		x = 2
+		y = 1
+		relative_position_id = better_ind
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = better_ind }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_civ_fasc|"
+			random_owned_state = {
+			prioritize = { 37 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		random_owned_state = {
+			prioritize = { 912 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		}
+}
+focus = {
+		id = build_mil_fasc1
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = build_civ_fasc
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = build_civ_fasc }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|build_mil_fasc1|"
+			random_owned_state = {
+			prioritize = { 99 99 911 38 912 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+		
+			}
+			}
+			random_owned_state = {
+			prioritize = { 99 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+		
+			}
+		}
+		}
+}
+focus = {
+		id = death_up
+		icon = GFX_goal_generic_army_artillery
+		x = 0
+		y = 1
+		relative_position_id = more_guns2
+		cost = 10
+		prerequisite = { focus = more_guns2 }
+		mutually_exclusive = { focus = better_guns }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|death_up|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms2
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms2
+                    add_idea = anti_mussolini_reforms6
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms2
+                        has_idea = anti_mussolini_reforms3
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms2
+                        add_idea = anti_mussolini_reforms6
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = better_guns
+		icon = GFX_goal_generic_military_sphere
+		x = 2
+		y = 1
+		relative_position_id = more_guns2
+		cost = 10
+		prerequisite = { focus = more_guns2 }
+		mutually_exclusive = { focus = death_up }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|better_guns|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms6
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms6
+                    add_idea = anti_mussolini_reforms7
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms6
+                        has_idea = anti_mussolini_reforms3
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms6
+                        add_idea = anti_mussolini_reforms7
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = more_tonks
+		icon = GFX_focus_generic_tank_production
+		x = 0
+		y = 1
+		relative_position_id = scandinavian_tank_core
+		cost = 10
+		prerequisite = { focus = scandinavian_tank_core }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|more_tonks|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms
+                    add_idea = anti_mussolini_reforms2
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms
+                        has_idea = anti_mussolini_reforms3
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms
+                        add_idea = anti_mussolini_reforms2
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = tonk_master
+		icon = GFX_focus_generic_combined_arms
+		x = 0
+		y = 1
+		relative_position_id = more_tonks
+		cost = 10
+		prerequisite = { focus = more_tonks }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|tonk_master|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms2
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms2
+                    add_idea = anti_mussolini_reforms3
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms2
+                        has_idea = anti_mussolini_reforms4
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms2
+                        add_idea = anti_mussolini_reforms3
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = faster_faster_faster
+		icon = GFX_goal_continuous_armor_production
+		x = 0
+		y = 1
+		relative_position_id = tonk_master
+		cost = 10
+		prerequisite = { focus = tonk_master }
+		mutually_exclusive = { focus = heavy_tonks }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|faster_faster_faster|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms3
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms3
+                    add_idea = anti_mussolini_reforms4
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms3
+                        has_idea = anti_mussolini_reforms5
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms3
+                        add_idea = anti_mussolini_reforms4
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = heavy_tonks
+		icon = GFX_goal_generic_army_tanks
+		x = -2
+		y = 1
+		relative_position_id = tonk_master
+		cost = 10
+		prerequisite = { focus = tonk_master }
+		mutually_exclusive = { focus = faster_faster_faster }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|heavy_tonks|"
+			IRON_DAWN_DEN_mountain_troops_up = yes
+			if = {
+                limit = {
+                    has_idea = anti_mussolini_reforms3
+                }
+                swap_ideas = {
+                    remove_idea = anti_mussolini_reforms3
+                    add_idea = anti_mussolini_reforms5
+                }
+            }
+            if = {
+                limit = {
+                    NOT = {
+                        has_idea = anti_mussolini_reforms3
+                        has_idea = anti_mussolini_reforms4
+                    }
+                }
+                effect_tooltip = {
+                    swap_ideas = {
+                        remove_idea = anti_mussolini_reforms3
+                        add_idea = anti_mussolini_reforms5
+                    }
+                }
+            }
+		}
+}
+focus = {
+		id = fasc_army3
+		icon = GFX_focus_generic_manpower
+		x = 0
+		y = 1
+		relative_position_id = fasc_army2
+		available = {
+			is_subject = no
+		}
+		cost = 8.6
+		prerequisite = { focus = fasc_army2 }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fasc_army3|"
+			set_rule = { can_send_volunteers = yes }
+			add_ideas = danish_vol
+		}
+}
+focus = {
+		id = fasc_demand_skane
+		icon = GFX_focus_DEN_demand_skane
+		x = 0
+		y = 1
+		relative_position_id = amongus
+		available = {
+			is_subject = no
+			SWE = {
+				owns_state = 138
+			}
+		}
+		cost = 8.6
+		prerequisite = { focus = amongus }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fasc_demand_skane|"
+		SWE = {
+			country_event = bd_denmark.4
+		}
+		}
+}
+focus = {
+		id = dansk_alliance2
+		icon = GFX_focus_DEN_invite_nor
+		x = 0
+		y = 2
+		relative_position_id = infl_nor 
+		cost = 10
+		prerequisite = { focus = infl_nor }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|dansk_alliance2|"
+			custom_effect_tooltip = "h_d_l4"
+			hidden_effect = {
+			DEN = {
+				add_to_faction = NOR
+			}
+			}
+		}
+}
+focus = {
+		id = dansk_alliance3
+		icon = GFX_focus_DEN_invite_swe
+		x = 0
+		y = 2
+		relative_position_id = infl_swe
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = infl_swe }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|dansk_alliance3|"
+			custom_effect_tooltip = "h_d_l5"
+			hidden_effect = {
+			DEN = {
+				add_to_faction = SWE
+			}
+			}
+		}
+}
+focus = {
+		id = dansk_alliance4
+		icon = GFX_focus_invite_finland
+		x = 0
+		y = 2
+		relative_position_id = infl_fin
+		cost = 10
+		prerequisite = { focus = infl_fin }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|dansk_alliance4|"
+			custom_effect_tooltip = "h_d_l6"
+			hidden_effect = {
+			DEN = {
+				add_to_faction = FIN
+			}
+			}
+		}
+}
+focus = {
+		id = DEN_skane_yards_fasc
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = -2
+		y = 1
+		relative_position_id = fasc_demand_skane
+		available = {
+			owns_state = 138
+		}
+		cost = 5
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		prerequisite = { focus = fasc_demand_skane }
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_skane_yards_fasc|"
+			if = {
+				limit = {
+					138 = {
+							controller = { tag = ROOT }
+							free_building_slots = {
+								building = dockyard
+								size > 1
+								include_locked = yes
+							}
+						}
+				}
+				138 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = dockyard
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+}
+focus = {
+		id = wargoal_swe
+		icon = GFX_focus_generic_attack_sweden
+		x = 0
+		y = 1
+		relative_position_id = fasc_demand_skane
+		available = {
+			is_subject = no
+			country_exists = SWE
+		}
+		bypass = {
+		OR = {
+			has_war_with = SWE
+			NOT = {
+				country_exists = SWE
+			}
+			SWE = {
+				is_subject_of = DEN
+			}
+		}
+		}
+		
+		cost = 10
+		prerequisite = { focus = fasc_demand_skane }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|wargoal_swe|"
+			create_wargoal = {
+				type = annex_everything
+				target = SWE
+			}
+		}
+}
+focus = {
+	id = DEN_skane_railways_fasc
+	icon = GFX_focus_generic_railroad
+	x = 2
+	y = 1
+	relative_position_id = fasc_demand_skane
+	available = {
+		is_subject = no
+		OR = {
+		controls_state = 138
+		SWE = {
+			is_subject_of = DEN
+		}
+		}
+	}
+	cost = 5.8
+	prerequisite = { focus = fasc_demand_skane }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_skane_railways_fasc|"
+		build_railway = {
+			level = 2
+			build_only_on_allied = yes
+			controller_priority = {
+			base = 1
+				modifier = {
+					tag = DEN
+					add = 2
+				}
+			}
+			fallback = yes
+			path = { 6287 6345 9300 11160 }
+			start_state = 37
+			target_state = 138
+		}
+			build_railway = {
+			level = 2
+			build_only_on_allied = yes
+			controller_priority = {
+			base = 1
+				modifier = {
+					tag = DEN
+					add = 2
+				}
+			}
+			fallback = yes
+			path = { 147 9138 6195 3070 6093 156 3148 49 }
+			start_state = 919
+			target_state = 38
+		}
+	}
+}
+focus = {
+		id = wargoal_swe1
+		icon = GFX_focus_generic_self_management
+		x = 2
+		y = 1
+		relative_position_id = wargoal_swe
+		available = {
+			is_subject = no
+			OR = {
+				owns_state = 138
+				SWE = {
+						is_puppet_of = DEN
+				}
+			}
+		}
+		
+		cost = 10
+		prerequisite = { focus = DEN_skane_railways_fasc }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|wargoal_swe1|"
+			custom_effect_tooltip = swecorefasc
+			138 = {
+				add_manpower = -25000
+			}
+			139 = {
+				add_manpower = 25000
+			}
+			hidden_effect = {
+				add_state_core = 138
+				transfer_state = 138
+			}
+		}
+}
+focus = {
+		id = wargoal_nor
+		icon = GFX_focus_generic_attack_norway
+		x = 0
+		y = 1
+		relative_position_id = wargoal_swe
+		available = {
+			country_exists = NOR
+		}
+		cost = 10
+		prerequisite = { focus = wargoal_swe }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|wargoal_nor|"
+			create_wargoal = {
+				type = annex_everything
+				target = NOR
+			}
+		}
+}
+focus = {
+		id = integrate_nor
+		icon = GFX_goal_generic_national_unity
+		x = -2
+		y = 1
+		relative_position_id = wargoal_nor
+		available = {
+			owns_state = 110
+			owns_state = 142
+			owns_state = 143
+			owns_state = 144
+			
+		}
+		cost = 10
+		prerequisite = { focus = wargoal_nor }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|integrate_nor|"
+			add_state_core = 110 
+			add_state_core = 142
+			add_state_core = 143
+			add_state_core = 144
+		}
+}
+focus = {
+		id = wargoal_finl
+		icon = GFX_focus_generic_attack_finland
+		x = 0
+		y = 1
+		relative_position_id = wargoal_nor
+		available = {
+			country_exists = FIN
+		}
+		cost = 10
+		prerequisite = { focus = wargoal_nor }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|wargoal_finl|"
+			create_wargoal = {
+				type = annex_everything
+				target = FIN
+			}
+		}
+}
+focus = {
+		id = totalen_krig
+		icon = GFX_goal_generic_major_war
+		x = -4
+		y = 1
+		relative_position_id = allier_tyskland
+
+		available = {
+			is_subject = no
+			has_war = yes
+		}
+		bypass = {
+		has_idea = tot_economic_mobilisation
+		}
+		
+		cost = 10
+		prerequisite = { focus = allier_tyskland focus = dansk_alliance }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|totalen_krig|"
+			add_ideas = tot_economic_mobilisation
+		}
+}
+focus = {
+		id = anti_sov
+		icon = GFX_goal_generic_forceful_treaty
+		x = -1
+		y = 1
+		relative_position_id = dansk_alliance4
+		cost = 5
+		prerequisite = { focus = dansk_alliance4 }
+		prerequisite = { focus = dansk_alliance3 }
+		prerequisite = { focus = dansk_alliance2 }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|anti_sov|"
+			SOV = {
+				add_opinion_modifier = { target = DEN modifier = large_decrease }
+			}
+			GER = {
+				add_opinion_modifier = { target = DEN modifier = large_decrease }
+			}
+			USA = {
+				add_opinion_modifier = { target = DEN modifier = large_decrease }
+			}
+			ENG = {
+				add_opinion_modifier = { target = DEN modifier = large_decrease }
+			}
+		}
+}
+focus = {
+		id = wargoal_ger
+		icon = GFX_focus_attack_germany
+		x = 1
+		y = 1
+		relative_position_id = anti_sov
+		available = {
+			is_subject = no
+		}
+		cost = 10
+		prerequisite = { focus = anti_sov }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|wargoal_ger|"
+			create_wargoal = {
+				type = annex_everything
+				target = GER
+			}
+		}
+}
+focus = {
+		id = defend_est
+		icon = GFX_focus_ger_great_red_menace
+		x = -1
+		y = 1
+		relative_position_id = anti_sov
+		cost = 10
+		prerequisite = { focus = anti_sov }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|defend_est|"
+			diplomatic_relation = {
+				country = EST
+				relation = guarantee
+				active = yes
+			}
+			EST = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+			diplomatic_relation = {
+				country = LAT
+				relation = guarantee
+				active = yes
+			}
+			LAT = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+		}
+}
+focus = {
+		id = take_uk
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = -3
+		y = 1
+		relative_position_id = anti_sov
+		cost = 10
+		prerequisite = { focus = anti_sov }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_uk|"
+			navy_experience = 25
+			99 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+			}
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+		}
+}
+focus = {
+		id = stop_usa
+		icon = GFX_focus_DEN_stop_usa
+		x = 3
+		y = 1
+		relative_position_id = anti_sov
+		cost = 10
+		prerequisite = { focus = anti_sov }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|stop_usa|"
+			create_wargoal = {
+				type = annex_everything
+				target = USA
+			}
+		}
+}
+focus = {
+		id = fight_sov
+		icon = GFX_focus_attack_soviet
+		x = 0
+		y = 1
+		relative_position_id = defend_est
+		cost = 10
+		prerequisite = { focus = defend_est }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_sov|"
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = SOV
+			}
+		}
+}
+focus = {
+		id = fight_uk
+		icon = GFX_focus_attack_britain
+		x = 0
+		y = 1
+		relative_position_id = take_uk
+		cost = 10
+		prerequisite = { focus = take_uk }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_uk|"
+			create_wargoal = {
+				type = puppet_wargoal_focus
+				target = ENG
+			}
+		}
+}
+focus = {
+		id = take_uk1
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 2
+		y = 1
+		relative_position_id = wargoal_nor
+		cost = 10
+		prerequisite = { focus = wargoal_nor }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_uk1|"
+			navy_experience = 10
+			911 = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+			}
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+		}
+}
+focus = {
+		id = DEN_fascist_coastal_forts
+		icon = GFX_focus_generic_coastal_fort
+		x = 2
+		y = 1
+		relative_position_id = integrate_nor
+		cost = 10
+		prerequisite = { focus = take_uk1 focus = wargoal_finl }
+		prerequisite = { focus = integrate_nor }
+		available = {
+			OR = {
+				has_full_control_of_state = 142
+				has_full_control_of_state = 99
+				has_full_control_of_state = 99
+				has_full_control_of_state = 912
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_fascist_coastal_forts|"
+			if = {
+				limit = { has_full_control_of_state = 912 }
+				912 = {
+					add_building_construction = { type = coastal_bunker province = 332 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 99 }
+				99 = {
+					add_building_construction = { type = coastal_bunker province = 3206 level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 399 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 99 }
+				99 = {
+					add_building_construction = { type = coastal_bunker province = 316 level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 6235 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 142 }
+				142 = {
+					add_building_construction = {
+						type = coastal_bunker
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			
+		}
+}
+focus = {
+		id = fight_uk1
+		icon = GFX_focus_attack_britain
+		x = -2
+		y = 1
+		relative_position_id = DEN_fascist_coastal_forts
+		cost = 7.2
+		available = {
+			is_subject = no
+		}
+		prerequisite = { focus = DEN_fascist_coastal_forts }
+		bypass = { OR = { has_war_with = ENG ENG = { is_subject_of = DEN } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_uk1|"
+			create_wargoal = {
+				type = annex_everything
+				target = ENG
+			}
+		}
+}
+focus = {
+		id = DEN_ties_to_baltics
+		icon = GFX_focus_generic_spread_fascism
+		x = 2
+		y = 1
+		relative_position_id = DEN_fascist_coastal_forts
+		cost = 10
+		available = {
+			is_subject = no
+			OR = { country_exists = EST country_exists = LAT }
+		}
+		prerequisite = { focus = DEN_fascist_coastal_forts }
+		bypass = { OR = { AND = { has_war_with = EST has_war_with = LAT } NOT = { country_exists = EST country_exists = LAT } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_ties_to_baltics|"
+		if = {
+			limit = { country_exists = EST }
+			diplomatic_relation = {
+				country = EST
+				relation = guarantee
+				active = yes
+			}
+			EST = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+		}
+		if = {
+			limit = { country_exists = LAT }
+			diplomatic_relation = {
+				country = LAT
+				relation = guarantee
+				active = yes
+			}
+			LAT = {
+				add_opinion_modifier = { target = DEN modifier = large_increase }
+			}
+		}
+		}
+}
+focus = {
+		id = DEN_influence_baltics_EST
+		icon = GFX_focus_generic_fascist_propaganda
+		x = 1
+		y = 1
+		relative_position_id = DEN_ties_to_baltics
+		cost = 5
+		available = {
+			is_subject = no
+			NOT = { has_war_with = EST }
+		}
+		prerequisite = { focus = DEN_ties_to_baltics }
+		bypass = { OR = { EST = { has_government = fascism } NOT = { country_exists = EST } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_influence_baltics_EST|"
+			EST = {
+				add_ideas = { fascist_influence } 
+			}
+		}
+}
+focus = {
+		id = DEN_influence_baltics_LAT
+		icon = GFX_focus_generic_fascist_propaganda
+		x = -1
+		y = 1
+		relative_position_id = DEN_ties_to_baltics
+		cost = 5
+		available = {
+			is_subject = no
+			NOT = { has_war_with = LAT }
+		}
+		prerequisite = { focus = DEN_ties_to_baltics }
+		bypass = { OR = { LAT = { has_government = fascism } NOT = { country_exists = LAT } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_influence_baltics_LAT|"
+			LAT = {
+				add_ideas = { fascist_influence } 
+			}
+		}
+}
+focus = {
+	id = DEN_pacify_england
+	icon = GFX_focus_generic_self_management
+	x = -1
+	y = 1
+	relative_position_id = fight_uk1
+	cost = 10
+	available = {
+		is_subject = no
+		AND = { controls_state = 130 controls_state = 129 controls_state = 125 controls_state = 126 controls_state = 132 controls_state = 338 controls_state = 127 controls_state = 123 controls_state = 131 }
+	}
+	prerequisite = { focus = fight_uk1 }
+	mutually_exclusive = { focus = DEN_recruit_occupied }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_pacify_england|"
+		add_ideas = DEN_dumb_res
+		130 = { add_compliance = 5 }
+		129 = { add_compliance = 5 }
+		125 = { add_compliance = 5 }
+		126 = { add_compliance = 5 }
+		132 = { add_compliance = 5 }
+		338 = { add_compliance = 5 }
+		127 = { add_compliance = 5 }
+		123 = { add_compliance = 5 }
+		131 = { add_compliance = 5 }
+	}
+}
+focus = {
+	id = DEN_recruit_occupied
+	icon = GFX_focus_generic_fascist_troops
+	x = 1
+	y = 1
+	relative_position_id = fight_uk1
+	cost = 10
+	available = {
+		is_subject = no
+	}
+	mutually_exclusive = { focus = DEN_pacify_england }
+	prerequisite = { focus = fight_uk1 }
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_recruit_occupied|"
+		add_ideas = DEN_non_core_man
+	}
+}
+focus = {
+		id = DEN_core_east_ENG
+		icon = GFX_focus_generic_treaty
+		x = 1
+		y = 1
+		relative_position_id = DEN_pacify_england
+		cost = 13
+		available = {
+			is_subject = no
+			AND = { controls_state = 130 controls_state = 129 controls_state = 125 }
+		}
+		prerequisite = { focus = DEN_pacify_england focus = DEN_recruit_occupied }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_core_east_ENG|"
+			add_state_core = 130
+			add_state_core = 129
+			add_state_core = 125
+		}
+}
+focus = {
+		id = DEN_demand_subjugation
+		icon = GFX_goal_generic_demand_territory
+		x = 1
+		y = 1
+		relative_position_id = DEN_influence_baltics_LAT
+		cost = 10
+		available = {
+			is_subject = no
+			NOT = { has_war_with = LAT }
+			NOT = { has_war_with = EST }
+		}
+		prerequisite = { focus = DEN_influence_baltics_LAT }
+		prerequisite = { focus = DEN_influence_baltics_EST }
+		bypass = { OR = { AND = { LAT = { is_subject_of = DEN } EST = { is_subject_of = DEN } } AND = { NOT = { country_exists = LAT country_exists = EST } } } }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_demand_subjugation|"
+			if = {
+				limit = {country_exists = LAT}
+				LAT = {
+					country_event = bd_denmark.29
+				}
+			}
+			if = {
+				limit = {country_exists = EST}
+				EST = {
+					country_event = bd_denmark.30
+				}
+			}
+		}
+}
+focus = {
+		id = DEN_imperial_amb_fasc
+		icon = GFX_goal_generic_position_armies
+		x = 2
+		y = 1
+		relative_position_id = DEN_core_east_ENG
+		cost = 10
+		available = {
+			is_subject = no
+		}
+		prerequisite = { focus = DEN_core_east_ENG }
+		prerequisite = { focus = DEN_demand_subjugation }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_imperial_amb_fasc|"
+			add_ideas = expand_den
+		}
+}
+focus = {
+		id = DEN_befriend_japan
+		icon = GFX_focus_DEN_collaboration_with_the_japanese
+		x = 3
+		y = 1
+		relative_position_id = allier_tyskland
+		cost = 10
+		available = {
+			is_subject = no
+			country_exists = JAP
+			OR = {
+				JAP = { has_government = fascism }
+				JAP = { has_government = neutrality }
+			}
+			NOT = {
+				has_war_with = JAP
+			}
+		}
+		prerequisite = { focus = allier_tyskland }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_befriend_japan|"
+				diplomatic_relation = {
+					country = JAP
+					relation = non_aggression_pact
+					active = yes
+				}
+				JAP = {
+					add_opinion_modifier = { target = DEN modifier = large_increase }
+				}
+		}
+}
+focus = {
+		id = the_wolves
+		icon = GFX_focus_DEN_wolves_awaken
+		x = 35
+		y = 2
+		allow_branch = {
+				has_global_flag = pagan_yes
+		}
+		cost = 8.6
+	
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_wolves|"
+			add_political_power = 100
+			add_popularity = {
+				ideology = paganism
+				popularity = 0.25
+			}
+		hidden_effect = {
+			country_event = bd_denmark.24
+		}
+		}
+		
+		ai_will_do = {
+			factor = 40
+		}
+}
+focus = {
+		id = remain_christ
+		icon = GFX_focus_DEN_remain_christ
+		x = -7
+		y = 1
+		relative_position_id = the_wolves
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = the_wolves}
+		mutually_exclusive = { focus = reawaken_true_gods }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|remain_christ|"
+		add_stability = 0.1
+			add_popularity = {
+				ideology = paganism
+				popularity = 0.17
+			}
+			set_politics = {
+				ruling_party = paganism
+				elections_allowed = no
+			}
+		}
+}
+focus = {
+		id = reawaken_true_gods
+		icon = GFX_focus_DEN_reawaken_gods
+		x = 7
+		y = 1
+		relative_position_id = the_wolves
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = the_wolves}
+		mutually_exclusive = { focus = remain_christ }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|reawaken_true_gods|"
+			add_popularity = {
+				ideology = paganism
+				popularity = 0.17
+			}
+			set_politics = {
+				ruling_party = paganism
+				elections_allowed = no
+			}
+		}
+}
+focus = {
+		id = old_norse
+		icon = GFX_focus_DEN_old_norse1
+		x = -4
+		y = 1
+		relative_position_id = reawaken_true_gods
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = reawaken_true_gods}
+		mutually_exclusive = { focus = keep_danish }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|old_norse|"
+			add_stability = -0.05
+			country_event = bd_denmark.21
+		}
+}
+focus = {
+		id = old_norse2
+		icon = GFX_focus_DEN_old_norse2
+		x = 0
+		y = 1
+		relative_position_id = old_norse
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = old_norse}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|old_norse2|"
+			country_event = bd_denmark.22
+		}
+}
+focus = {
+		id = remove_latin_alph
+		icon = GFX_focus_DEN_remove_latin
+		x = -2
+		y = 1
+		relative_position_id = old_norse
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = old_norse}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|remove_latin_alph|"
+			add_ideas = limited_exports
+			
+		}
+}
+focus = {
+		id = colonies_lang
+		icon = GFX_focus_DEN_remove_latin
+		x = 0
+		y = 1
+		relative_position_id = old_norse2
+
+		available = {
+		}
+		
+		cost = 7.2
+		prerequisite = { focus = old_norse2}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|colonies_lang|"
+			100 = {
+				add_manpower = 7500
+			}
+			337 = {
+				add_manpower = 3000
+			}
+			
+		}
+}
+focus = {
+		id = remove_christian_idols
+		icon = GFX_focus_DEN_remchr
+		x = 2
+		y = 1
+		relative_position_id = old_norse
+
+		available = {
+		}
+		
+		cost = 8.7
+		prerequisite = { focus = old_norse}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|remove_christian_idols|"
+			add_stability = -0.1
+			912 = {
+				add_manpower = -10000
+			}
+			99 = {
+				add_manpower = -12500
+			}
+			99 = {
+				add_manpower = -9500
+			}
+			911 = {
+				add_manpower = -7500
+			}
+			37 = {
+				add_manpower = -11000
+			}
+		}
+}
+focus = {
+		id = repurpose_churches
+		icon = GFX_focus_DEN_remchr
+		x = 0
+		y = 1
+		relative_position_id = remove_christian_idols
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = remove_christian_idols}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|repurpose_churches|"
+			add_stability = 0.05
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		add_ideas = goodind
+		}
+}
+focus = {
+		id = old_norse_schools
+		icon = GFX_focus_DEN_old_norse1
+		x = 0
+		y = 1
+		relative_position_id = remove_latin_alph
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = remove_latin_alph}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|old_norse_schools|"
+			add_ideas = paganism_growth
+			add_stability = 0.1
+		}
+}
+focus = {
+		id = a_sea_faring_nation
+		icon = GFX_focus_DEN_soevaernet
+		x = 0
+		y = 1
+		relative_position_id = repurpose_churches
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = repurpose_churches }
+		prerequisite = { focus = colonies_lang }
+		prerequisite = { focus = old_norse_schools }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|a_sea_faring_nation|"
+		add_ideas = viking_naval_invasions
+			99 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+			99 = {
+			add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+}
+focus = {
+		id = for_odin_we_fight
+		icon = GFX_focus_DEN_wolves_awaken
+		x = -2
+		y = 1
+		relative_position_id = repurpose_churches
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = repurpose_churches }
+		prerequisite = { focus = colonies_lang }
+		prerequisite = { focus = old_norse_schools }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|for_odin_we_fight|"
+			add_stability = 0.05
+			add_popularity = {
+			ideology = paganism
+			popularity = 0.1
+			}
+			add_war_support = 0.1
+		}
+}
+focus = {
+		id = encourage_children
+		icon = GFX_focus_generic_manpower
+		x = -4
+		y = 1
+		relative_position_id = repurpose_churches
+
+		available = {
+		}
+		
+		cost = 8.7
+		prerequisite = { focus = colonies_lang }
+		prerequisite = { focus = old_norse_schools }
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|encourage_children|"
+			add_ideas = manpower_more
+		}
+}
+focus = {
+		id = keep_danish
+		icon = GFX_focus_DEN_keep_danish
+		x = 4
+		y = 1
+		relative_position_id = reawaken_true_gods
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = reawaken_true_gods}
+		mutually_exclusive = { focus = old_norse }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|keep_danish|"
+			add_stability = 0.05
+		}
+}
+focus = {
+		id = deal_with_colonies
+		icon = GFX_focus_generic_self_management
+		x = -2
+		y = 1
+		relative_position_id = keep_danish
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = keep_danish}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|deal_with_colonies|"
+			337 = {
+				add_manpower = -4000
+			}
+			100 = {
+				add_manpower = -7000
+			}
+			101 = {
+				add_manpower = -2000
+			}
+		}
+}
+focus = {
+		id = the_power_of_media
+		icon = GFX_goal_generic_propaganda
+		x = 0
+		y = 1
+		relative_position_id = keep_danish
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = keep_danish}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_power_of_media|"
+			add_ideas = paganism_growth
+		}
+}
+focus = {
+		id = teach_truth
+		icon = GFX_focus_DEN_old_norse2
+		x = 0
+		y = 1
+		relative_position_id = the_power_of_media
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = the_power_of_media}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|teach_truth|"
+			add_stability = 0.05
+		}
+}
+focus = {
+		id = a_hammer_for_all
+		icon = GFX_focus_DEN_reawaken_gods
+		x = 0
+		y = 1
+		relative_position_id = deal_with_colonies
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = deal_with_colonies}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|a_hammer_for_all|"
+			add_ideas = manpower_more
+		}
+}
+focus = {
+		id = rekindle_norse_sentiment
+		icon = GFX_focus_DEN_keep_danish
+		x = 2
+		y = 1
+		relative_position_id = keep_danish
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = keep_danish}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|rekindle_norse_sentiment|"
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		}
+		}
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		}
+}
+focus = {
+		id = people_of_the_sea
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 0
+		y = 1
+		relative_position_id = rekindle_norse_sentiment
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = rekindle_norse_sentiment}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|people_of_the_sea|"
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		}
+}
+focus = {
+		id = spread_outwards
+		icon = GFX_goal_generic_territory_or_war
+		x = -2
+		y = 1
+		relative_position_id = people_of_the_sea
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = people_of_the_sea }
+		prerequisite = {focus = a_hammer_for_all }
+		prerequisite = {focus = teach_truth}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|spread_outwards|"
+			add_stability = 0.05
+			add_popularity = {
+			ideology = paganism
+			popularity = 0.07
+			}
+			add_war_support = 0.1
+		}
+}
+focus = {
+		id = fight_heresy
+		icon = GFX_focus_DEN_fight_heresy
+		x = 0
+		y = 1
+		relative_position_id = remain_christ
+
+		available = {
+		}
+		
+		cost = 7.2
+		prerequisite = { focus = remain_christ}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_heresy|"
+			add_popularity = {
+				ideology = paganism
+				popularity = 0.05
+			}
+		}
+}
+focus = {
+		id = the_witches_no
+		icon = GFX_focus_DEN_fight_heresy
+		x = -1
+		y = 1
+		relative_position_id = fight_heresy
+
+		available = {
+		}
+		
+		cost = 8.6
+		prerequisite = { focus = fight_heresy}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|the_witches_no|"
+			99 = {
+				add_manpower = -1500
+			}
+			99 = {
+				add_manpower = -2500
+			}
+			37= {
+				add_manpower = -5000
+			}
+		}
+}
+focus = {
+		id = christ_propergander
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 1
+		relative_position_id = fight_heresy
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = fight_heresy}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|christ_propergander|"
+		
+			add_ideas = christosprop
+			add_stability = 0.05
+		}
+}
+focus = {
+		id = spread_christ
+		icon = GFX_focus_DEN_remain_christ
+		x = 3
+		y = 1
+		relative_position_id = fight_heresy
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = fight_heresy}
+		
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|spread_christ|"
+			add_ideas = paganism_growth
+		}
+}
+focus = {
+		id = bells_of_inq_ring
+		icon = GFX_focus_DEN_fight_heresy
+		x = -1
+		y = 1
+		relative_position_id = the_witches_no
+
+		available = {
+		}
+		
+		cost = 7.2
+		prerequisite = { focus = the_witches_no}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|bells_of_inq_ring|"
+			add_popularity = {
+				ideology = paganism
+				popularity = 0.05
+			}
+			add_stability = 0.05
+		}
+}
+focus = {
+		id = end_church_seperation
+		icon = GFX_focus_DEN_remain_christ
+		x = 1
+		y = 1
+		relative_position_id = the_witches_no
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = the_witches_no}
+		prerequisite = { focus = christ_propergander}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|end_church_seperation|"
+			add_stability = -0.15
+			add_popularity = {
+				ideology = paganism
+				popularity = -0.10
+			}
+		}
+}
+focus = {
+		id = educate_the_youth
+		icon = GFX_focus_generic_education
+		x = 3
+		y = 1
+		relative_position_id = the_witches_no
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = christ_propergander}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|educate_the_youth|"
+			add_ideas = christos
+			add_research_slot = 1
+		}
+}
+focus = {
+		id = improve_education
+		icon = GFX_focus_research
+		x = 2
+		y = 1
+		relative_position_id = repurpose_churches
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = repurpose_churches focus = a_hammer_for_all}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|improve_education|"
+			add_ideas = christos
+			add_research_slot = 1
+		}
+}
+focus = {
+		id = onwards_with_christ
+		icon = GFX_focus_DEN_remain_christ
+		x = -2
+		y = 1
+		relative_position_id = educate_the_youth
+
+		available = {
+		}
+		
+		cost = 8.7
+		prerequisite = { focus = educate_the_youth focus = bells_of_inq_ring}
+		prerequisite = {focus = end_church_seperation }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|onwards_with_christ|"
+			add_war_support = 0.10
+			add_stability = 0.05
+		}
+}
+focus = {
+		id = a_sword_in_every_hand
+		icon = GFX_goal_generic_army_doctrines
+		x = 1
+		y = 1
+		relative_position_id = onwards_with_christ
+
+		available = {
+			is_subject = no
+			owns_state = 99
+			owns_state = 99
+			owns_state = 37
+		}
+		
+		cost = 10
+		prerequisite = { focus = onwards_with_christ }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|a_sword_in_every_hand|"
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+		}
+		}
+			99 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		37 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+		
+			}
+
+		}
+		}
+}
+focus = {
+		id = a_holy_crusade
+		icon = GFX_focus_HUN_wherever_the_cross_points
+		x = -1
+		y = 1
+		relative_position_id = onwards_with_christ
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = onwards_with_christ }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|a_holy_crusade|"
+			add_war_support = 0.05
+			remove_ideas = army_bad
+		}
+}
+focus = {
+		id = demand_return_of_skaane
+		icon = GFX_focus_DEN_demand_skane
+		x = 0
+		y = 1
+		relative_position_id = a_holy_crusade
+		available = {
+		}
+		cost = 8.6
+		prerequisite = { focus = a_holy_crusade }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|demand_return_of_skaane|"
+		add_state_claim = 138
+			SWE = {
+				country_event = bd_denmark.23
+			}
+		}
+}
+focus = {
+		id = integrate_skaane
+		icon = GFX_focus_DEN_demand_skane
+		x = -2
+		y = 1
+		relative_position_id = demand_return_of_skaane
+		available = {
+			owns_state = 138
+		}
+		cost = 10
+		prerequisite = { focus = demand_return_of_skaane }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|integrate_skaane|"
+			add_state_core = 138
+		}
+}
+focus = {
+		id = war_with_norway
+		icon = GFX_focus_generic_attack_norway
+		x = 0
+		y = 1
+		relative_position_id = demand_return_of_skaane
+		available = {
+		}
+		cost = 7.2
+		prerequisite = { focus = demand_return_of_skaane }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|war_with_norway|"
+			add_state_claim = 142
+			add_state_claim = 110
+			create_wargoal = {
+				type = take_claimed_state
+				target = NOR
+				generator = { 110 142 }
+			}
+		}
+}
+focus = {
+		id = war_with_sweden
+		icon = GFX_focus_generic_attack_sweden
+		x = 0
+		y = 1
+		relative_position_id = war_with_norway
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = war_with_norway }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|war_with_sweden|"
+			
+			add_state_claim = 140
+			add_state_claim = 139
+			create_wargoal = {
+				type = take_claimed_state
+				target = SWE
+				generator = { 139 140 }
+			}
+		}
+}
+focus = {
+		id = take_baltics
+		icon = GFX_goal_generic_territory_or_war
+		x = 0
+		y = 1
+		relative_position_id = war_with_sweden
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = war_with_sweden }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_baltics|"
+			create_wargoal = {
+				type = annex_everything
+				target = LIT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = LAT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = EST
+			}
+		}
+}
+focus = {
+		id = war_with_finland
+		icon = GFX_focus_generic_attack_finland
+		x = -2
+		y = 1
+		relative_position_id = war_with_sweden
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = war_with_sweden }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|war_with_finland|"
+			create_wargoal = {
+				type = annex_everything
+				target = FIN
+			}
+		}
+}
+focus = {
+		id = fight_germania
+		icon = GFX_focus_attack_germany
+		x = 2
+		y = 1
+		relative_position_id = war_with_sweden
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = war_with_sweden }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_germania|"
+			create_wargoal = {
+				type = annex_everything
+				target = GER
+			}
+		}
+}
+focus = {
+		id = take_holy_lands
+		icon = GFX_focus_AFG_savior_of_the_holy_lands
+		x = 0
+		y = 1
+		relative_position_id = take_baltics
+
+		available = {
+		}
+		
+		cost = 10
+		prerequisite = { focus = take_baltics}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_holy_lands|"
+			add_state_claim = 455
+			add_state_claim = 454
+			add_state_claim = 453
+			if = {
+				limit = {
+					455 = { OWNER = { tag = ENG } }
+					454 = { OWNER = { tag = ENG } }
+					453 = { OWNER = { tag = ENG } }
+				}
+				455 = { 
+					OWNER = { 
+						ROOT = { 
+							create_wargoal = { 
+								type = take_state
+								target = PREV
+								expire = 0
+								generator = {
+									455
+								}
+							}
+						} 
+					} 
+				}
+				hidden_effect = {
+					454 = { 
+						OWNER = { 
+							ROOT = { 
+								create_wargoal = { 
+									type = take_state
+									target = PREV
+									expire = 0
+									generator = {
+										454
+									}
+								}
+							} 
+						} 
+					}
+					453 = { 
+						OWNER = { 
+							ROOT = { 
+								create_wargoal = { 
+									type = take_state
+									target = PREV
+									expire = 0
+									generator = {
+										453
+									}
+								}
+							} 
+						} 
+					}
+				}
+			}
+			else = {
+				455 = { 
+					OWNER = { 
+						ROOT = { 
+							create_wargoal = { 
+								type = take_state
+								target = PREV
+								expire = 0
+								generator = {
+									455
+								}
+							}
+						} 
+					} 
+				}
+				454 = { 
+					OWNER = { 
+						ROOT = { 
+							create_wargoal = { 
+								type = take_state
+								target = PREV
+								expire = 0
+								generator = {
+									454
+								}
+							}
+						} 
+					} 
+				}
+				453 = { 
+					OWNER = { 
+						ROOT = { 
+							create_wargoal = { 
+								type = take_state
+								target = PREV
+								expire = 0
+								generator = {
+									453
+								}
+							}
+						} 
+					} 
+				}
+			}
+		}
+}
+focus = {
+		id = vikings_reborn
+		icon = GFX_focus_DEN_wolves_awaken
+		x = 4
+		y = 1
+		relative_position_id = for_odin_we_fight
+		available = {
+		}
+		cost = 10
+		prerequisite = { focus = for_odin_we_fight focus = spread_outwards }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|vikings_reborn|"
+			add_war_support = 0.05
+			remove_ideas = army_bad
+		}
+}
+focus = {
+		id = demand_skaane
+		icon = GFX_focus_DEN_demand_skane
+		x = 0
+		y = 1
+		relative_position_id = vikings_reborn
+		available = {
+		}
+		cost = 8.6
+		prerequisite = { focus = vikings_reborn }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|demand_skaane|"
+		add_state_claim = 138
+			SWE = {
+				country_event = bd_denmark.23
+			}
+		}
+}
+focus = {
+		id = integration_of_skaane
+		icon = GFX_focus_DEN_claim_south_sweden
+		x = -2
+		y = 1
+		relative_position_id = demand_skaane
+		available = {
+		owns_state = 138
+		}
+		cost = 10
+		prerequisite = { focus = demand_skaane }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|integration_of_skaane|"
+			add_state_core = 138
+		}
+}
+focus = {
+		id = take_norge
+		icon = GFX_focus_generic_attack_norway
+		x = 0
+		y = 1
+		relative_position_id = demand_skaane
+		available = {
+		}
+		cost = 7.2
+		prerequisite = { focus = demand_skaane }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_norge|"
+			add_state_claim = 142
+			add_state_claim = 110
+			create_wargoal = {
+				type = take_claimed_state
+				target = NOR
+				generator = { 110 142 }
+			}
+		}
+}
+focus = {
+		id = take_sverige
+		icon = GFX_focus_generic_attack_sweden
+		x = 0
+		y = 1
+		relative_position_id = take_norge
+		cost = 10
+		prerequisite = { focus = take_norge }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_sverige|"
+			
+			add_state_claim = 140
+			add_state_claim = 139
+			create_wargoal = {
+				type = take_claimed_state
+				target = SWE
+				generator = { 139 140 }
+			}
+		}
+}
+focus = {
+		id = take_the_former_baltics
+		icon = GFX_goal_generic_more_territorial_claims
+		x = 0
+		y = 1
+		relative_position_id = take_sverige
+		cost = 10
+		prerequisite = { focus = take_sverige }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_the_former_baltics|"
+			create_wargoal = {
+				type = annex_everything
+				target = LIT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = LAT
+			}
+			create_wargoal = {
+				type = annex_everything
+				target = EST
+			}
+		}
+}
+focus = {
+		id = war_with_the_finns
+		icon = GFX_focus_generic_attack_finland
+		x = -2
+		y = 1
+		relative_position_id = take_sverige
+		cost = 10
+		prerequisite = { focus = take_sverige }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|war_with_the_finns|"
+			create_wargoal = {
+				type = annex_everything
+				target = FIN
+			}
+		}
+}
+focus = {
+		id = fight_tyskland
+		icon = GFX_focus_attack_germany
+		x = 2
+		y = 1
+		relative_position_id = take_sverige
+		cost = 10
+		prerequisite = { focus = take_sverige }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|fight_tyskland|"
+			create_wargoal = {
+				type = annex_everything
+				target = GER
+			}
+		}
+}
+focus = {
+		id = take_the_danelaw
+		icon = GFX_focus_attack_britain
+		x = 0
+		y = 1
+		relative_position_id = take_the_former_baltics
+		cost = 10
+		prerequisite = { focus = take_the_former_baltics}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|take_the_danelaw|"
+			create_wargoal = {
+				type = annex_everything
+				target = ENG
+			}
+		}
+}
+focus = {
+		id = an_heir_to_throne
+		icon = GFX_focus_generic_monarchy_1
+		x = -2
+		y = 1
+		relative_position_id = return_king
+		available = {	
+			is_subject = no
+			date > 1940.4.16
+		}
+		cost = 5
+		prerequisite = { focus = return_king }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		completion_reward = { log = "IDW|F|[Root.GetTag]|an_heir_to_throne|"
+			country_event = bd_denmark.25
+		}
+}
+focus = {
+		id = diplomatisk_relation
+		icon = GFX_goal_tripartite_pact
+		x = -7
+		y = 1
+		relative_position_id = build_ind
+		cost = 10
+		prerequisite = { focus = build_ind }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|diplomatisk_relation|"
+			add_political_power = 75
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+		ai_will_do = {
+			factor = 40
+		}
+	}
+	focus = {
+		id = diplo_ger
+		icon = GFX_focus_chi_mission_to_germany
+		x = 2
+		y = 1
+		relative_position_id = diplomatisk_relation
+		available = {
+			NOT = {
+				has_war_with = GER
+			}
+			OR = {
+				has_government = GER
+				has_government = neutrality
+				has_government = paganism
+			}
+			
+		}
+		cost = 10
+		prerequisite = { focus = diplomatisk_relation }
+		mutually_exclusive = { focus = diplo_eng focus = diplo_sov }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|diplo_ger|"
+			GER = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = large_increase
+				}
+			}
+			ENG = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = small_decrease
+				}
+			}
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = diplo_eng
+		icon = GFX_focus_chi_british_cooperation
+		x = 0
+		y = 1
+		relative_position_id = diplomatisk_relation
+		available = {
+			NOT = {
+				has_war_with = ENG
+			}
+			OR = {
+				has_government = ENG
+				has_government = neutrality
+			}
+		}
+		cost = 10
+		prerequisite = { focus = diplomatisk_relation }
+		mutually_exclusive = { focus = diplo_ger focus = diplo_sov }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|diplo_eng|"
+			ENG = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = large_increase
+				}
+			}
+			GER = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = small_decrease
+				}
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = diplo_sov
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		x = -2
+		y = 1
+		relative_position_id = diplomatisk_relation
+		available = {
+			NOT = {
+				has_war_with = ENG
+			}
+			OR = {
+				has_government = SOV
+			}
+		}
+		cost = 10
+		prerequisite = { focus = diplomatisk_relation }
+		mutually_exclusive = { focus = diplo_eng focus = diplo_ger }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|diplo_sov|"
+			SOV = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = large_increase
+				}
+			}
+			GER = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = small_decrease
+				}
+			}
+			diplomatic_relation = {
+				country = SOV
+				relation = guarantee
+				active = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+	focus = {
+		id = researchbonus_sov
+		icon = GFX_goal_generic_soviet_construction
+		x = 0
+		y = 1
+		relative_position_id = diplo_sov
+		available = {
+			NOT = {
+				has_war_with = SOV
+			}
+			OR = {
+				has_government = SOV
+			}
+		}
+		cost = 10
+		prerequisite = { focus = diplo_sov }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|researchbonus_sov|"
+			random_owned_state = {
+				prioritize = { 912 99 99 911 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				prioritize = { 99 }
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = DEN_soviet_industry
+		icon = GFX_focus_DEN_greenland_oil
+		x = 0
+		y = 1
+		relative_position_id = researchbonus_sov
+		available = {
+			NOT = {
+				has_war_with = SOV
+			}
+			OR = {
+				has_government = SOV
+			}
+		}
+		cost = 10
+		prerequisite = { focus = researchbonus_sov }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_soviet_industry|"
+			add_resource = {
+				type = oil
+				amount = 4
+				state = 101
+			}
+			add_resource = {
+				type = steel
+				amount = 3
+				state = 101
+			}
+		}
+	}
+	focus = {
+		id = researchbonus_eng
+		icon = GFX_focus_generic_multi_role_aircraft
+		x = 0
+		y = 1
+		relative_position_id = diplo_eng
+		available = {
+			NOT = {
+				has_war_with = ENG
+			}
+			OR = {
+				has_government = ENG
+				has_government = neutrality
+			}
+		}
+		cost = 10
+		prerequisite = { focus = diplo_eng }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|researchbonus_eng|"
+			air_experience = 25
+			add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = air_doctrine
+			}
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+						add_tech_bonus = {
+							bonus = 1
+							uses = 2
+							category = naval_air
+						}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_dlc = "By Blood Alone"
+					}
+				}
+						add_tech_bonus = {
+							bonus = 1
+							uses = 2
+							category = naval_bomber
+						}
+			}
+		}
+	}
+	focus = {
+		id = DEN_british_ships
+		icon = GFX_focus_DEN_british_ship_investors
+		x = 0
+		y = 1
+		relative_position_id = researchbonus_eng
+		available = {
+			NOT = {
+				has_war_with = ENG
+			}
+			OR = {
+				has_government = ENG
+				has_government = neutrality
+			}
+		}
+		cost = 10
+		prerequisite = { focus = researchbonus_eng }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_british_ships|"
+			navy_experience = 25
+			add_doctrine_cost_reduction = {
+				name = naval_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = naval_doctrine
+			}
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = naval_equipment
+			}
+			random_owned_state = {
+				prioritize = { 912 99 99 911 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = researchbonus_ger
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 1
+		relative_position_id = diplo_ger
+		available = {
+			NOT = {
+				has_war_with = GER
+			}
+			OR = {
+				has_government = GER
+				has_government = neutrality
+				has_government = paganism
+			}
+		}
+		cost = 10
+		prerequisite = { focus = diplo_ger }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|researchbonus_ger|"
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			add_tech_bonus = {
+				bonus = 1
+				uses = 2
+				category = armor
+			}
+		}
+	}
+	focus = {
+		id = DEN_german_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = researchbonus_ger
+		available = {
+			NOT = {
+				has_war_with = GER
+			}
+			OR = {
+				has_government = GER
+				has_government = neutrality
+				has_government = paganism
+			}
+		}
+		cost = 10
+		prerequisite = { focus = researchbonus_ger }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_german_industry|"
+			GER = {
+				add_opinion_modifier = {
+					target = DEN
+					modifier = medium_increase
+				}
+			}
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = industry
+			}
+			random_owned_state = {
+				prioritize = { 912 99 99 911 138 140 141 143 144 110 38 666 124 58 909 }
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes}
+				}
+		}
+	}
+	focus = {
+		id = researchbonus_diplodone
+		icon = GFX_goal_generic_scientific_exchange
+		x = 4
+		y = 2
+		relative_position_id = DEN_british_ships
+		cost = 10
+		prerequisite = { focus = DEN_british_ships focus = DEN_german_industry focus = DEN_soviet_industry }
+		prerequisite = { focus = build_fast }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|researchbonus_diplodone|"
+			add_research_slot = 1
+		}
+	}
+focus = {
+		id = skane_yards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = {  FOCUS_FILTER_INDUSTRY }
+		prerequisite = { focus = reintegrate_skane }
+		available_if_capitulated = yes
+		relative_position_id = reintegrate_skane
+		available = {
+			owns_state = 138
+		}
+		complete_tooltip = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = dockyard
+				level = 2
+				instant_build = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|skane_yards|"
+			if = {
+				limit = {
+					138 = {
+							controller = { tag = ROOT }
+							free_building_slots = {
+								building = dockyard
+								size > 2
+								include_locked = yes
+							}
+						}
+				}
+				138 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = dockyard
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+}
+focus = {
+	id = DEN_skane_railways_mona
+	icon = GFX_focus_generic_railroad
+	x = 1
+	y = 2
+	relative_position_id = reintegrate_skane
+	available = {
+		is_subject = no
+		controls_state = 138
+	}
+	cost = 5
+	prerequisite = { focus = reintegrate_skane }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	
+	completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_skane_railways_mona|"
+		build_railway = {
+			level = 2
+			build_only_on_allied = yes
+			controller_priority = {
+			base = 1
+				modifier = {
+					tag = DEN
+					add = 2
+				}
+			}
+			fallback = yes
+			path = { 6287 6345 9300 11160 }
+			start_state = 37
+			target_state = 138
+		}
+	}
+}
+focus = {
+	id = DEN_skane_roads_mona
+	icon = GFX_focus_generic_improve_roads
+	x = -1
+	y = 2
+	relative_position_id = reintegrate_skane
+	available = {
+		is_subject = no
+		controls_state = 138
+		138 = {
+			free_building_slots = {
+				building = infrastructure
+				size > 1
+			}
+		}
+	}
+	bypass = {
+		138 = {
+			free_building_slots = {
+				building = infrastructure
+				size < 1
+			}
+		}
+	}
+
+	cost = 5
+	prerequisite = { focus = reintegrate_skane }
+
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_skane_roads_mona|"
+		if = {
+			limit = {
+				138 = {
+					free_building_slots = {
+						building = infrastructure
+						size > 1
+					}
+				}
+			}
+			138 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+				}
+			}
+		}
+	}
+}
+focus = {
+	id = build_nbase
+	icon = GFX_goal_generic_amphibious_assault
+	x = 1
+	y = 1
+	relative_position_id = destroyer_effortd
+	cost = 10
+	prerequisite = { focus = destroyer_effortd focus = capital_ships_effortd}
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|build_nbase|"
+		99 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					province = 6364
+				}
+			}
+	}
+}
+focus = {
+	id = swe_units
+	icon = GFX_focus_generic_manpower
+	x = -2
+	y = 1
+	relative_position_id = wargoal_swe
+	cost = 7.2
+	prerequisite = { focus = wargoal_swe }
+	available = {
+		has_war_with = SWE
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|swe_units|"
+		if = {
+			limit = { has_full_control_of_state = 37 }
+			37 = {
+				create_unit = {
+					division = "name = \"1. Frivillige Division\" division_template = \"Binær Division\" start_experience_factor = 1.0"
+					owner = DEN
+					prioritize_location = 6287
+				}
+			}
+		}	
+		if = {
+			limit = { has_full_control_of_state = 37 }
+			37 = {
+				create_unit = {
+					division = "name = \"2. Frivillige Division\" division_template = \"Binær Division\" start_experience_factor = 1.0"
+					owner = DEN
+					prioritize_location = 6287
+				}
+			}
+		}	
+	}
+}
+focus = {
+	id = ger_den_units
+	icon = GFX_focus_DEN_elite_army
+	x = -2
+	y = 1
+	relative_position_id = forsvar
+	cost = 2.9
+	prerequisite = { focus = forsvar }
+	available = {
+		has_war_with = GER
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	available_if_capitulated = no
+	completion_reward = { log = "IDW|F|[Root.GetTag]|ger_den_units|"
+		if = {
+			limit = { has_full_control_of_state = 37 }
+			37 = {
+				create_unit = {
+					division = "name = \"1. Frivillige Division 'København'\" division_template = \"Binær Division\" start_experience_factor = 1.0"
+					owner = DEN
+					prioritize_location = 6287
+				}
+			}
+		}	
+		if = {
+			limit = { has_full_control_of_state = 99 }
+			99 = {
+				create_unit = {
+					division = "name = \"2. Frivillige Division 'Esbjerg'\" division_template = \"Binær Division\" start_experience_factor = 1.0"
+					owner = DEN
+					prioritize_location = 399
+				}
+			}
+		}	
+		if = {
+			limit = { has_full_control_of_state = 912 }
+			912 = {
+				create_unit = {
+					division = "name = \"3. Frivillige Division 'Sønderborg'\" division_template = \"Binær Division\" start_experience_factor = 1.0"
+					owner = DEN
+					prioritize_location = 11251
+				}
+			}
+		}
+	}
+}
+focus = {
+		id = DEN_monarchist_coastal_forts
+		icon = GFX_focus_generic_coastal_fort
+		x = -2
+		y = 1
+		relative_position_id = stabilize_den2
+		cost = 10
+		prerequisite = { focus = stabilize_den2 }
+		available = {
+			OR = {
+				has_full_control_of_state = 99
+				has_full_control_of_state = 99
+				has_full_control_of_state = 912
+				has_full_control_of_state = 100
+				has_full_control_of_state = 101
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_monarchist_coastal_forts|"
+			if = {
+				limit = { has_full_control_of_state = 912 }
+				912 = {
+					add_building_construction = { type = coastal_bunker province = 332 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 99 }
+				99 = {
+					add_building_construction = { type = coastal_bunker province = 3206 level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 399 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 99 }
+				99 = {
+					add_building_construction = { type = coastal_bunker province = 316 level = 2 instant_build = yes }
+					add_building_construction = { type = coastal_bunker province = 6235 level = 2 instant_build = yes }
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 100 }
+				100 = {
+					add_building_construction = {
+						type = coastal_bunker
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = { has_full_control_of_state = 101 }
+				101 = {
+					add_building_construction = {
+						type = coastal_bunker
+						province = {
+							all_provinces = yes
+							limit_to_naval_base = yes
+						}
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			
+		}
+}
+focus = {
+		id = DEN_monarchist_forts
+		icon = GFX_goal_generic_construct_military
+		x = 0
+		y = 2
+		relative_position_id = DEN_monarchist_coastal_forts
+		cost = 10
+		prerequisite = { focus = DEN_monarchist_coastal_forts }
+		prerequisite = { focus = industrial_upgrades4 }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_monarchist_forts|"
+		custom_effect_tooltip = DEN_border_forts
+		hidden_effect = {
+			if = {
+				limit = { is_subject = no }
+				every_controlled_state = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+		}
+		}
+}
+focus = {
+		id = DEN_fascist_forts
+		icon = GFX_goal_generic_construct_military
+		x = -2
+		y = 1
+		relative_position_id = allier_tyskland
+		cost = 10
+		prerequisite = { focus = allier_tyskland focus = dansk_alliance }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_fascist_forts|"
+		custom_effect_tooltip = DEN_border_forts
+		hidden_effect = {
+			if = {
+				limit = { is_subject = no }
+				every_controlled_state = {
+					add_building_construction = {
+						type = bunker
+						level = 3
+						instant_build = yes
+						province = {
+							all_provinces = yes
+							limit_to_border = yes
+						}
+					}
+				}
+			}
+		}
+		}
+}
+focus = {
+		id = DEN_learn_from_swenor
+		icon = GFX_focus_research2
+		x = 3
+		y = 1
+		relative_position_id = reform_den_nor
+		cost = 5
+		prerequisite = { focus = DEN_skane_roads_mona focus = DEN_skane_railways_mona }
+		prerequisite = { focus = reform_den_nor }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_learn_from_swenor|"
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = electronics
+			}
+			add_tech_bonus = {
+				bonus = 1
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+}
+focus = {
+		id = DEN_recruit_norwegians
+		icon = GFX_focus_generic_military_mission
+		x = 0
+		y = 1
+		relative_position_id = DEN_learn_from_swenor
+		cost = 10
+		prerequisite = { focus = DEN_learn_from_swenor }
+		available = {
+			is_subject = no
+			OR = {
+				NOT = {
+					country_exists = NOR
+				}
+				NOR = { is_subject_of = DEN }
+			}
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|DEN_recruit_norwegians|"
+			every_possible_country = {
+				limit = { has_character = NOR_elias_corneliussen }
+				random_character = {
+					limit = { is_character = NOR_elias_corneliussen }
+					set_nationality = DEN
+				}
+			}
+			every_possible_country = {
+				limit = { has_character = NOR_carl_gustav_fleischer }
+				random_character = {
+					limit = { is_character = NOR_carl_gustav_fleischer }
+					set_nationality = DEN
+				}
+			}
+		}
+}
+}

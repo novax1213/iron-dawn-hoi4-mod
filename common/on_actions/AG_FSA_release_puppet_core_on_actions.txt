@@ -1,0 +1,15 @@
+on_actions = {
+	on_release_as_puppet = { #ROOT = nation being released, FROM = overlord
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = FSA }
+				}
+				658 = { add_core_of = FROM }
+				659 = { add_core_of = FROM }
+				765 = { add_core_of = FROM }
+				1014 = { add_core_of = FROM }
+			}
+		}
+	}
+}

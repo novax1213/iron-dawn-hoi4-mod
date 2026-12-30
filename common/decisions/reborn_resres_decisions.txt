@@ -1,0 +1,972 @@
+# Iron Dawn: two extra research slots that can only research the Resources tab.
+# Each decision is one research; at most 2 run at once (scripted trigger reborn_resres_slot_free).
+# Also started from the third tab of the research window (scripted gui reborn_resres_tab).
+reborn_resres_category = {
+	reborn_resres_synth_resources_mixed = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.25 }	# Iron Dawn: tier 1 research costs 0.25 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed } }
+				set_technology = { synth_resources_mixed = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_2 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_2 }
+			has_tech = synth_resources_mixed
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.5 }	# Iron Dawn: tier 2 research costs 0.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_2 } }
+				set_technology = { synth_resources_mixed_2 = 1 popup = yes }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_3 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_3 }
+			has_tech = synth_resources_mixed_2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.75 }	# Iron Dawn: tier 3 research costs 0.75 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_3 } }
+				if = { limit = { NOT = { is_researching_technology = synth_resources_mixed_3 } } set_technology = { synth_resources_mixed_3 = 1 popup = yes } }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_4 }
+			has_tech = synth_resources_mixed_3
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_4 } }
+				set_technology = { synth_resources_mixed_4 = 1 popup = yes }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_5 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_5 }
+			has_tech = synth_resources_mixed_4
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_5 } }
+				if = { limit = { NOT = { is_researching_technology = synth_resources_mixed_5 } } set_technology = { synth_resources_mixed_5 = 1 popup = yes } }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_6 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_6 }
+			has_tech = synth_resources_mixed_5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_6 } }
+				set_technology = { synth_resources_mixed_6 = 1 popup = yes }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_mixed_7 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_mixed_7 }
+			has_tech = synth_resources_mixed_6
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_mixed_7 } }
+				if = { limit = { NOT = { is_researching_technology = synth_resources_mixed_7 } } set_technology = { synth_resources_mixed_7 = 1 popup = yes } }
+				iron_dawn_sync_resbld = yes
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_1 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_1 }
+			has_tech = synth_resources_mixed
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.5 }	# Iron Dawn: tier 2 research costs 0.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_1 } }
+				set_technology = { synth_resources_sa_1 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_2 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_2 }
+			has_tech = synth_resources_sa_1
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.75 }	# Iron Dawn: tier 3 research costs 0.75 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_2 } }
+				set_technology = { synth_resources_sa_2 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_3 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_3 }
+			has_tech = synth_resources_sa_2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_3 } }
+				set_technology = { synth_resources_sa_3 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_4 }
+			has_tech = synth_resources_sa_3
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_4 } }
+				set_technology = { synth_resources_sa_4 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_5 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_5 }
+			has_tech = synth_resources_sa_4
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_5 } }
+				set_technology = { synth_resources_sa_5 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_sa_6 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_sa_6 }
+			has_tech = synth_resources_sa_5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_sa_6 } }
+				set_technology = { synth_resources_sa_6 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_1 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_1 }
+			has_tech = synth_resources_mixed
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.5 }	# Iron Dawn: tier 2 research costs 0.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_1 } }
+				set_technology = { synth_resources_tc_1 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_2 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_2 }
+			has_tech = synth_resources_tc_1
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.75 }	# Iron Dawn: tier 3 research costs 0.75 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_2 } }
+				set_technology = { synth_resources_tc_2 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_3 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_3 }
+			has_tech = synth_resources_tc_2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_3 } }
+				set_technology = { synth_resources_tc_3 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_4 }
+			has_tech = synth_resources_tc_3
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_4 } }
+				set_technology = { synth_resources_tc_4 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_5 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_5 }
+			has_tech = synth_resources_tc_4
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_5 } }
+				set_technology = { synth_resources_tc_5 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_resources_tc_6 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_resources_tc_6 }
+			has_tech = synth_resources_tc_5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 200
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_resources_tc_6 } }
+				set_technology = { synth_resources_tc_6 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_silos = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_silos }
+			has_tech = synth_resources_mixed
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.5 }	# Iron Dawn: tier 2 research costs 0.5 PP a day while it runs
+		days_remove = 100
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_silos } }
+				set_technology = { fuel_silos = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining }
+			has_tech = fuel_silos
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.75 }	# Iron Dawn: tier 3 research costs 0.75 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining } } set_technology = { fuel_refining = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining2 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining2 }
+			has_tech = fuel_refining
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining2 } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining2 } } set_technology = { fuel_refining2 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining3 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining3 }
+			has_tech = fuel_refining2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining3 } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining3 } } set_technology = { fuel_refining3 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining4 }
+			has_tech = fuel_refining3
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining4 } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining4 } } set_technology = { fuel_refining4 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining5 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining5 }
+			has_tech = fuel_refining4
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining5 } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining5 } } set_technology = { fuel_refining5 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_fuel_refining6 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = fuel_refining6 }
+			has_tech = fuel_refining5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 8 research costs 2 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = fuel_refining6 } }
+				if = { limit = { NOT = { is_researching_technology = fuel_refining6 } } set_technology = { fuel_refining6 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_synth_oil_experiments = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = synth_oil_experiments }
+			has_tech = fuel_silos
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -0.75 }	# Iron Dawn: tier 3 research costs 0.75 PP a day while it runs
+		days_remove = 300
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = synth_oil_experiments } }
+				set_technology = { synth_oil_experiments = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_oil_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = oil_processing }
+			has_tech = synth_oil_experiments
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = oil_processing } }
+				if = { limit = { NOT = { is_researching_technology = oil_processing } } set_technology = { oil_processing = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_improved_oil_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = improved_oil_processing }
+			has_tech = oil_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = improved_oil_processing } }
+				if = { limit = { NOT = { is_researching_technology = improved_oil_processing } } set_technology = { improved_oil_processing = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_advanced_oil_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = advanced_oil_processing }
+			has_tech = improved_oil_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = advanced_oil_processing } }
+				if = { limit = { NOT = { is_researching_technology = advanced_oil_processing } } set_technology = { advanced_oil_processing = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_modern_oil_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = modern_oil_processing }
+			has_tech = advanced_oil_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = modern_oil_processing } }
+				if = { limit = { NOT = { is_researching_technology = modern_oil_processing } } set_technology = { modern_oil_processing = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_oil_processing4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = oil_processing4 }
+			has_tech = modern_oil_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 8 research costs 2 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = oil_processing4 } }
+				if = { limit = { NOT = { is_researching_technology = oil_processing4 } } set_technology = { oil_processing4 = 1 popup = yes } }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_rubber_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = rubber_processing }
+			has_tech = synth_oil_experiments
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1 }	# Iron Dawn: tier 4 research costs 1 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = rubber_processing } }
+				set_technology = { rubber_processing = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_improved_rubber_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = improved_rubber_processing }
+			has_tech = rubber_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.25 }	# Iron Dawn: tier 5 research costs 1.25 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = improved_rubber_processing } }
+				set_technology = { improved_rubber_processing = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_advanced_rubber_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = advanced_rubber_processing }
+			has_tech = improved_rubber_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 6 research costs 1.5 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = advanced_rubber_processing } }
+				set_technology = { advanced_rubber_processing = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_modern_rubber_processing = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = modern_rubber_processing }
+			has_tech = advanced_rubber_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 7 research costs 1.75 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = modern_rubber_processing } }
+				set_technology = { modern_rubber_processing = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+	reborn_resres_rubber_plant4 = {
+		icon = generic_industry
+		allowed = { always = yes }
+		visible = {
+			NOT = { has_tech = rubber_plant4 }
+			has_tech = modern_rubber_processing
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_resres_slot_full_tt
+				reborn_resres_slot_free = yes
+			}
+		}
+		cost = 50
+		modifier = { political_power_gain = -1.5 }	# Iron Dawn: tier 8 research costs 2 PP a day while it runs
+		days_remove = 150
+		remove_effect = {
+			if = {
+				limit = { NOT = { has_tech = rubber_plant4 } }
+				set_technology = { rubber_plant4 = 1 popup = yes }
+			}
+		}
+		ai_will_do = {
+			base = 5
+		}
+	}
+}

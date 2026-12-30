@@ -1,0 +1,2808 @@
+###########################
+# Central American Events
+###########################
+
+add_namespace = cea
+add_namespace = hon 
+
+# USA demands a cut from our profits
+country_event = {
+	id = cea.1
+	title = cea.1.t
+	desc = cea.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	option = { ## We cant do anything
+		name = cea.1.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0.5
+				OR = {
+					has_government = fascism
+					has_government = communism
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_idea = CEA_profit_cuts
+			}
+			modify_timed_idea = {
+				idea = CEA_profit_cuts
+				days = 35
+			}
+		}
+		else = {
+			add_timed_idea = {
+				idea = CEA_profit_cuts
+				days = 50
+			}
+		}
+	}
+
+	option = { ## Go to Hell
+		name = cea.1.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 2
+				OR = {
+					has_government = fascism
+					has_government = communism
+				}
+			}
+		}
+		add_political_power = 50
+
+		custom_effect_tooltip = CEA_USA_may_respond_harshly_tt
+
+		hidden_effect = {
+			USA = {
+				country_event = {
+					id = cea.2
+					hours = 16
+					random_hours = 8
+				}
+			}
+		}
+	}
+}
+
+## [FROM.GetNameDef] has refused to pay the USA their share of the profits.
+country_event = {
+	id = cea.2
+	title = cea.2.t
+	desc = cea.2.d
+	picture = GFX_report_event_poland_rejects
+
+	is_triggered_only = yes
+
+	option = { ## Alright then, no more money for you
+		name = cea.2.a
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 0.5
+				FROM = {
+					num_of_factories > 19
+				}
+			}
+		}
+		FROM = {
+			set_country_flag = CEA_cant_ask_for_financing_flag
+			country_event = {
+				id = cea.3 ## USA has prevented us from asking for financing
+				hours = 16
+				random_hours = 8
+			}
+		}
+	}
+
+	option = { ## Eh, whatever
+		name = cea.2.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 100
+				OR = {
+					is_subject = yes
+					has_capitulated = yes
+				}
+			}
+		}
+		add_political_power = -25
+	}
+
+	option = { ## Mess around and find out
+		name = cea.2.c
+		ai_chance = {
+			base = 2
+			modifier = {
+				factor = 0
+				OR = {
+					is_subject = yes
+					has_capitulated = yes
+				}
+			}
+			modifier = {
+				factor = 10
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+					has_government = communism
+				}
+			}
+		}
+		add_ai_strategy = {
+			type = prepare_for_war
+			id = FROM
+			value = 70
+		}
+		create_wargoal = {
+			target = FROM
+			type = puppet_wargoal_focus
+		}
+
+		hidden_effect = {
+			FROM = {
+				country_event = {
+					id = cea.4 ## USA invasion imminent
+					hours = 8
+					random_hours = 8
+				}
+			}
+		}
+	}
+}
+
+## [FROM.GetName] has prevented us from asking for financing.
+country_event = {
+	id = cea.3
+	title = cea.3.t
+	desc = cea.3.d
+
+	is_triggered_only = yes
+
+	option = { ## Maybe we shouldn't have done that...
+		name = cea.3.b
+	}
+}
+
+## Invasion from the [FROM.GetName] seems Imminent...
+country_event = {
+	id = cea.4
+	title = cea.4.t
+	desc = cea.4.d
+
+	is_triggered_only = yes
+
+	option = { ## We won't go down without a fight!
+		name = cea.4.a
+		add_war_support = 0.05
+	}
+}
+
+## The future of our economy (Guatemala)
+country_event = {
+	id = cea.5
+	title = cea.5.t
+	desc = cea.5.d
+	picture = GFX_report_event_tur_industry
+
+	is_triggered_only = yes
+
+	option = { ## Promote Urbanization
+		name = cea.5.a
+
+		set_country_flag = CEA_promoted_urbanization_flag
+
+		every_core_state = {
+			limit = {
+				is_fully_controlled_by = ROOT
+			}
+			add_dynamic_modifier = {
+				modifier = CEA_urbanization_efforts
+				days = 720
+			}
+		}
+	}
+
+	option = { ## Hand out Rural Subsidies
+		name = cea.5.b
+
+		set_country_flag = CEA_rural_subsidies_flag
+
+		every_core_state = {
+			limit = {
+				is_fully_controlled_by = ROOT
+			}
+			add_dynamic_modifier = {
+				modifier = CEA_rural_subsidies
+				days = 720
+			}
+		}
+	}
+}
+
+## Mal de Panama has Hit our Plantations ##
+country_event = {
+	id = cea.6
+	title = cea.6.t
+	desc = cea.6.d
+	picture = GFX_CEA_mal_de_panama_event
+
+	is_triggered_only = yes 
+
+	option = {
+		name = cea.6.a
+		add_timed_idea = {
+			idea = CEA_mal_de_panama
+			days = 365
+		}
+		set_country_flag = CEA_mal_de_panama_flag
+	}
+}
+
+## The Future of the Canal ##
+country_event = {
+	id = cea.7
+	title = cea.7.t 
+	desc = cea.7.d 
+	picture = GFX_PAN_future_of_canal_event_pic
+
+	is_triggered_only = yes 
+
+	option = { ## We need to approach the situation diplomatically
+		name = cea.7.a 
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 50
+				OR = {
+					has_government = democratic
+					has_government = neutrality 
+					has_stability > 0.6
+				}
+			}
+		}
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = sided_with_the_americans
+			}
+		}
+		# unlock_decision_tooltip = PAN_increase_labor_force_on_the_canal
+		# unlock_decision_tooltip = PAN_offer_aid_in_the_completion_of_the_madden_dam
+	}
+
+	option = { ## Only with the Military can this situation be resolved
+		name = cea.7.b 
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 50
+				OR = {
+					has_government = fascism
+					has_government = communism
+					has_war_support > 0.6
+				}
+			}
+		}
+		USA = {
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = ARG_against_us
+			}
+		}
+		add_command_power = 10
+		# unlock_decision_tooltip = PAN_bolster_our_defences_near_the_canal_in_FROM
+		# unlock_decision_tooltip = PAN_light_up_the_fire_of_nationalism
+	}
+}
+
+## Panama is Demanding we hand over Control of the CanaL
+country_event = {
+	id = cea.8
+	title = cea.8.t 
+	desc = cea.8.d 
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes 
+
+	## Their claim is valid ##
+	option = {
+		name = cea.8.a 
+		ai_chance = {
+			base = 2
+			# modifier = {
+			# 	factor = 0
+			# 	FROM = {
+			# 		is_power_balance_in_range = {
+			# 			id = PAN_control_over_canal_bop
+			# 			range = PAN_total_american_control_over_canal
+			# 		}
+			# 	}
+			# }
+			modifier = {
+				factor = 20
+				strength_ratio = {
+					tag = FROM
+					ratio < 1
+				}
+			}
+			modifier = {
+				factor = 5
+				has_opinion = {
+					target = FROM 
+					value > 49
+				}
+			}
+			modifier = {
+				factor = 2
+				num_of_factories > 9
+			}
+			# modifier = {
+			# 	factor = 3
+			# 	FROM = {
+			# 		power_balance_value = {
+			# 			id = PAN_control_over_canal_bop
+			# 			value > 0.45
+			# 		}
+			# 	}
+			# }
+		}
+		FROM = { 
+			transfer_state = 685 
+			country_event = {
+				id = peru.16
+				hours = 8
+			}
+		}
+	}
+
+	## Are they... being serious? Of couse NOT
+	option = {
+		name = cea.8.b 
+		ai_chance = {
+			base = 10
+			# modifier = {
+			# 	factor = 0
+			# 	FROM = {
+			# 		is_power_balance_in_range = {
+			# 			id = PAN_control_over_canal_bop
+			# 			range = PAN_total_panamanian_control_over_canal
+			# 		}
+			# 	}
+			# }
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = FROM
+					ratio > 2
+				}
+			}
+			# modifier = {
+			# 	factor = 3
+			# 	FROM = {
+			# 		power_balance_value = {
+			# 			id = PAN_control_over_canal_bop
+			# 			value < -0.05
+			# 		}
+			# 	}
+			# }
+		}
+		FROM = {
+			country_event = {
+				id = peru.17
+				hours = 8
+			}
+		}
+	}
+}
+
+## We have failed our Objectives
+country_event = {
+	id = cea.9
+	title = cea.9.t 
+	desc = cea.9.d 
+	picture = GFX_report_event_generic_destroyed_vehicles
+
+	is_triggered_only = yes 
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					original_tag = PAN
+				}
+				white_peace = event_target:PANAMA_CANAL_CONTROLLER_GLOBAL
+			}
+		}
+	}
+
+	option = {
+		name = cea.9.a 
+		add_stability = -0.05
+		add_war_support = -0.1
+		if = {
+			limit = {
+				original_tag = PAN 
+			}
+			effect_tooltip = {
+				white_peace = event_target:PANAMA_CANAL_CONTROLLER_GLOBAL
+			}
+		}
+		else = {
+			effect_tooltip = {
+				white_peace = PAN
+			}
+		}
+		hidden_effect = {
+			clear_global_event_target = PANAMA_CANAL_CONTROLLER_GLOBAL
+		}
+	}
+}
+
+## We have Succeeded with our Objectives 
+country_event = {
+	id = cea.10
+	title = cea.10.t 
+	desc = cea.10.d 
+	picture = GFX_report_event_france_victory_syria
+
+	is_triggered_only = yes 
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					original_tag = PAN 
+				}
+				transfer_state = 685
+				white_peace = event_target:PANAMA_CANAL_CONTROLLER_GLOBAL 
+			}
+		}
+	}
+
+	option = {
+		name = cea.10.a 
+		if = {
+			limit = {
+				original_tag = PAN 
+			}
+			add_stability = 0.05
+			add_war_support = 0.1
+			effect_tooltip = {
+				transfer_state = 685
+				white_peace = event_target:PANAMA_CANAL_CONTROLLER_GLOBAL 
+			}
+		}
+		else = {
+			add_war_support = 0.03
+			effect_tooltip = {
+				white_peace = PAN
+				PAN = {
+					transfer_state = 685
+				}
+			}
+		}
+		hidden_effect = {
+			clear_global_event_target = PANAMA_CANAL_CONTROLLER_GLOBAL
+		}
+	}
+}
+
+## Panama is reqesting Control over the Canal
+country_event = {
+	id = cea.11
+	title = cea.11.t 
+	desc = cea.11.d 
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes 
+
+	## They can have it ##
+	option = {
+		name = cea.11.a 
+		ai_chance = {
+			base = 2
+			# modifier = {
+			# 	factor = 0
+			# 	FROM = {
+			# 		is_power_balance_in_range = {
+			# 			id = PAN_control_over_canal_bop
+			# 			range = PAN_total_american_control_over_canal
+			# 		}
+			# 	}
+			# }
+			modifier = {
+				factor = 10
+				strength_ratio = {
+					tag = FROM
+					ratio < 1
+				}
+			}
+			modifier = {
+				factor = 10
+				has_opinion = {
+					target = FROM 
+					value > 49
+				}
+			}
+			modifier = {
+				factor = 2
+				num_of_factories > 9
+			}
+			# modifier = {
+			# 	factor = 3
+			# 	FROM = {
+			# 		power_balance_value = {
+			# 			id = PAN_control_over_canal_bop
+			# 			value > 0.45
+			# 		}
+			# 	}
+			# }
+		}
+		FROM = { 
+			transfer_state = 685 
+			country_event = {
+				id = peru.16
+				hours = 8
+			}
+		}
+	}
+
+	## They can have it, but it will come at a cost
+	option = {
+		name = cea.11.b
+		ai_chance = {
+			base = 4
+			# modifier = {
+			# 	factor = 0
+			# 	FROM = { ## the US will give it to them for free if the player worked hard for this
+			# 		is_power_balance_in_range = {
+			# 			id = PAN_control_over_canal_bop
+			# 			range = PAN_total_panamanian_control_over_canal
+			# 		}
+			# 	}
+			# }
+			modifier = {
+				factor = 10
+				strength_ratio = {
+					tag = FROM
+					ratio < 1
+				}
+			}
+			modifier = {
+				factor = 15
+				has_opinion = {
+					target = FROM 
+					value > 49
+				}
+			}
+			modifier = {
+				factor = 3
+				num_of_factories > 9
+			}
+			# modifier = {
+			# 	factor = 5
+			# 	FROM = {
+			# 		power_balance_value = {
+			# 			id = PAN_control_over_canal_bop
+			# 			value > 0.25
+			# 		}
+			# 	}
+			# }
+		}
+		FROM = { ## FROM = PAN
+            transfer_state = 685
+            country_event = {
+                id = venezuela.25 
+                hours = 4
+                random_hours = 16
+            }
+            add_ideas = VEN_panama_canal_compensation_ven
+        }
+        add_ideas = VEN_panama_canal_compensation_usa
+	}
+
+	## Are they... being serious? Of couse NOT
+	option = {
+		name = cea.8.c 
+		ai_chance = {
+			base = 10
+			# modifier = {
+			# 	factor = 0
+			# 	FROM = {
+			# 		is_power_balance_in_range = {
+			# 			id = PAN_control_over_canal_bop
+			# 			range = PAN_total_panamanian_control_over_canal
+			# 		}
+			# 	}
+			# }
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = FROM
+					ratio > 2
+				}
+			}
+			# modifier = {
+			# 	factor = 3
+			# 	FROM = {
+			# 		power_balance_value = {
+			# 			id = PAN_control_over_canal_bop
+			# 			value < -0.05
+			# 		}
+			# 	}
+			# }
+		}
+		FROM = {
+			country_event = {
+				id = peru.17
+				hours = 8
+			}
+		}
+	}
+}
+
+## FROM Invites us to the Central American Defense Pact ##
+country_event = {
+	id = cea.12
+	title = cea.12.t 
+	desc = cea.12.d 
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes 
+
+	option = { ## Together we are stronger
+		name = cea.12.a 
+		ai_chance = {
+			base = 15
+			modifier = {
+				factor = 3
+				FROM = {
+					has_government = ROOT 
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM 
+					value > 24
+				}
+			}
+			modifier = {
+				factor = 2
+				threat > 0.1
+			}
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = FROM
+					ratio < 1
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					num_of_factories > 9
+				}
+			}
+		}
+		custom_effect_tooltip = CEA_joins_central_american_defense_pact_tt
+		hidden_effect = {
+			event_target:CENTRAL_AMERICAN_FACTION_CREATOR = {
+				add_to_faction = ROOT
+				country_event = {
+					id = cea.13
+					hours = 2
+					random_hours = 4
+				}
+			}
+
+			## Setting Up Ai stuff
+
+			add_ideas = CEA_the_central_american_defense_pact_idea
+		}
+	}
+
+	option = { ## We can't join
+		name = cea.12.b 
+		ai_chance = {
+			base = 3
+			modifier = {
+				factor = 2
+				threat < 0.1
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					NOT = {
+						has_government = ROOT
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				strength_ratio = {
+					tag = FROM
+					ratio > 1
+				}
+			}
+			modifier = { ## temporary for part 1 of central america
+				factor = 0
+				OR = {
+					original_tag = PAN 
+					original_tag = HON
+				}
+			}
+		}
+		event_target:CENTRAL_AMERICAN_FACTION_CREATOR = {
+			country_event = {
+				id = cea.14
+				hours = 12
+				random_hours = 12
+			}
+		}
+	}
+}
+
+## FROM has accepted to join the pact
+country_event = {
+	id = cea.13
+	title = cea.13.t 
+	desc = cea.13.d 
+
+	is_triggered_only = yes 
+
+	immediate = {
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_global_flag = CEA_defense_pact_event_triggered_flag
+					}
+				}
+				news_event = {
+					id = cea.15
+					days = 1
+				}
+				set_global_flag = CEA_defense_pact_event_triggered_flag
+			}
+		}
+	}
+
+	option = {
+		name = cea.13.a 
+		effect_tooltip = {
+			add_to_faction = FROM
+		}
+		hidden_effect = {
+			add_ai_strategy = {
+				type = alliance
+				id = FROM
+				value = 1000
+			}
+			add_ai_strategy = {
+				type = support
+				id = FROM
+				value = 1000
+			}
+		}
+	}
+}
+
+## FROM has rejected the offer to join 
+country_event = {
+	id = cea.14
+	title = cea.14.t 
+	desc = cea.14.d 
+
+	is_triggered_only = yes 
+
+	option = { ## if thats their choice, then so be it
+		name = cea.14.a 
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = cea.14.b 
+		ai_chance = {
+			base = 2
+		}
+		trigger = {
+			OR = {
+				has_government = communism
+				has_government = fascism
+			}
+		}
+		create_wargoal = {
+			type = annex_everything
+			target = FROM 
+		}
+	}
+}
+
+### The Formation of the Central American Defense Pact | NEWS EVENT
+news_event = {
+	id = cea.15
+	title = cea.15.t 
+	desc = cea.15.d 
+	picture = GFX_CEA_formation_defense_pact_pic
+
+	major = yes 
+	is_triggered_only = yes 
+
+	option = {
+		name = cea.15.a 
+		trigger = {
+			CEA_is_central_american = yes 
+		}
+	}
+
+	option = {
+		name = cea.15.b 
+		trigger = {
+			NOT = {
+				CEA_is_central_american = yes
+			}
+		}
+	}
+}
+
+## CEA dictator is notified that invading country (FROM) is trying to expand their influence 
+country_event = {
+	id = cea.16
+	title = cea.16.t 
+	desc = cea.16.d 
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes 
+
+	## We can't allow it 
+	option = {
+		name = cea.16.a 
+		ai_chance = {
+			base = 3
+			modifier = {
+				factor = 5
+				FROM = {
+					strength_ratio = { ## FROM is significantly stronger
+						tag = ROOT 
+						ratio > 2
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				FROM = {
+					strength_ratio = { ## FROM is stronger
+						tag = ROOT 
+						ratio > 1.5
+					}
+				}
+			}
+			modifier = {
+				factor = 10 ## FROM has already been denonced before 
+				has_country_flag = CEA_denouncee_flag
+				FROM = {
+					has_country_flag = CEA_denounced_flag
+				}
+			}
+			modifier = {
+				factor = 0
+				FROM = { 
+					original_tag = HON 
+					has_completed_focus = HON_deepen_our_alliance_with_guatemala
+				}
+				original_tag = GUA
+			}
+		}
+		add_war_support = 0.03
+		create_wargoal = {
+			target = FROM 
+			type = annex_everything
+		}
+		add_ai_strategy = {
+			type = declare_war
+			id = FROM
+			value = 150
+		}
+		FROM = {
+			country_event = { ## FROM prepares for an offensive against us
+				id = cea.18 
+				hours = 8
+				random_hours = 24
+			}
+		}
+	}
+
+	## Denounce FROM 
+	option = {
+		name = cea.16.b 
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 2
+				FROM = {
+					original_tag = ELS ## I just feel bad lol, imagine gangbanging El Salvador :pray: :sob:
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					AND = {
+						strength_ratio = { ## FROM is roughly the same strength
+							tag = ROOT 
+							ratio < 1.3 
+						}
+						strength_ratio = {
+							tag = ROOT 
+							ratio > 0.7 
+						}
+					}
+				}
+			}
+		}
+		add_political_power = 20
+		set_country_flag = CEA_denouncee_flag
+		FROM = {
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = CEA_denounced_flag
+					}
+				}
+				set_country_flag = CEA_denounced_flag
+			}
+			country_event = {
+				id = cea.17 ## FROM denounced our expansion
+				hours = 16
+				random_hours = 32
+			}
+		}
+	}
+
+	## Let them go
+	option = {
+		name = cea.16.c 
+		ai_chance = {
+			base = 3
+			modifier = {
+				factor = 2
+				FROM = {
+					strength_ratio = { ## FROM is weaker
+						tag = ROOT 
+						ratio < 0.6
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM 
+					value > 49
+				}
+			}
+		}
+	}
+}
+
+## FROM has denounced us 
+country_event = {
+	id = cea.17 
+	title = cea.17.t 
+	desc = cea.17.d 
+
+	is_triggered_only = yes 
+
+	option = {
+		name = cea.17.a 
+	}
+}
+
+## FROM prepares an offensive against us 
+country_event = {
+	id = cea.18 
+	title = cea.18.t 
+	desc = cea.18.d 
+	picture = GFX_report_event_generic_army
+
+	is_triggered_only = yes 
+
+	option = {
+		name = cea.18.a 
+	}
+}
+
+## (NEWS EVENT) [BLZ.GetName] breaks free from British Rule
+news_event = {
+	id = cea.19
+	title = cea.19.t 
+	desc = cea.19.d 
+	picture = GFX_CEA_BLZ_independence_img
+
+	is_triggered_only = yes 
+
+	major = yes 
+
+	option = {
+		name = cea.19.a 
+		trigger = {
+			original_tag = BLZ 
+		}
+	}
+
+	option = {
+		name = cea.19.b 
+		trigger = {
+			original_tag = ENG 
+		}
+	}
+
+	option = {
+		name = "Ok" 
+		trigger = {
+			NOT = {
+				original_tag = BLZ 
+				original_tag = ENG
+			}
+		}
+	}
+}
+
+## [FROM.GetName] Invites us to Re-unite Central America 
+country_event = {
+	id = cea.20
+	title = cea.20.t 
+	desc = cea.20.d 
+	picture = GFX_CEA_central_america_pic
+
+	is_triggered_only = yes 
+
+	option = { ## Sure
+		name = cea.20.a 
+		ai_chance = {
+			base = 20
+            modifier = {
+                factor = 4
+                strength_ratio = {
+                    tag = FROM 
+                    ratio < 1
+                }
+            }
+            modifier = {
+                factor = 0
+                strength_ratio = {
+                    tag = FROM 
+                    ratio > 1
+                }
+            }
+            modifier = {
+                factor = 2
+                has_opinion = {
+                    target = FROM
+                    value > 79
+                }
+            }
+            modifier = {
+                factor = 3
+                FROM = {
+                    num_of_factories > 49
+                }
+            }
+            modifier = {
+                factor = 2
+                num_of_factories < 19
+            }
+            modifier = {
+                factor = 2
+                has_army_manpower = {
+                    size < 99999
+                }
+            }
+            modifier = {
+                factor = 3
+                OR = {
+                    is_in_faction_with = FROM 
+                    has_government = FROM
+                }
+            }
+		}
+		custom_effect_tooltip = GAME_OVER_TT
+        FROM = {
+            annex_country = {
+                target = ROOT
+                transfer_troops = yes 
+            }
+            country_event = peru.16
+        }
+	}
+
+	option = { ## nah
+		name = venezuela.49.b 
+		ai_chance = {
+            base = 5 ##erm mati did you just copy paste a par- YES I DID ITS MY OWN CODE I DO WHATEVER I WANT
+            modifier = {
+                factor = 3
+                FROM = {
+                    has_war = yes 
+                }
+            }
+            modifier = {
+                factor = 2
+                NOT = {
+                    has_government = FROM
+                }
+            }
+            modifier = {
+                factor = 0.5
+                has_war = yes
+            }
+            modifier = {
+                factor = 2
+                has_army_manpower = {
+                    size > 199999
+                }
+            }
+            modifier = {
+                factor = 0.5
+                FROM = {
+                    has_army_manpower = {
+                        size > 149999
+                    }
+                }
+            }
+            modifier = {
+                factor = 2
+                num_of_factories > 49
+            }
+            modifier = {
+                factor = 2
+                FROM = {
+                    CEA_is_central_american = yes
+                }
+            }
+        }
+        FROM = {
+            country_event = {
+                id = peru.17 
+                hours = 4 
+                random_hours = 4
+            }
+        }
+	}
+}
+
+## [FROM.GetName] has Given us an Industrial Incentive 
+country_event = {
+	id = cea.21
+	title = cea.21.t 
+	desc = cea.21.d 
+
+	is_triggered_only = yes 
+
+	option = {
+		name = cea.21.a 
+	}
+}
+
+## NEWS | American Intervention in Central America 
+news_event = {
+	id = cea.22 
+	title = cea.22.t 
+	desc = cea.22.d 
+	picture = GFX_CEA_american_intervention_in_central_america_pic
+
+	major = yes 
+
+	fire_only_once = yes 
+
+	trigger = {
+		USA = {
+			exists = yes 
+			any_other_country = {
+				OR = {
+					original_tag = HON 
+					original_tag = GUA 
+					original_tag = PAN 
+					original_tag = NIC 
+					original_tag = ELS 
+					original_tag = COS 
+				}
+				has_defensive_war_with = PREV
+			}
+		}
+	}
+
+	option = {
+		name = cea.22.a 
+		trigger = {
+			original_tag = USA 
+		}
+	}
+
+	option = {
+		name = cea.22.b 
+		trigger = {
+			CEA_is_central_american = yes 
+		}
+	}
+
+	option = {
+		name = cea.22.c 
+		trigger = {
+			NOT = {
+				original_tag = USA 
+				CEA_is_central_american = yes
+			}
+		}
+	}
+}
+
+############# HONDURAS #############
+### The Re-Election of Tiburicio by the Constituent Assembly ###
+country_event = {
+	id = hon.1 
+	title = hon.1.t 
+	desc = hon.1.d 
+	picture = GFX_HON_tiburicio_reelected_pic
+
+	is_triggered_only = yes 
+
+	option = { ## Tiburicio Lives on!
+		name = hon.1.a 
+		ai_chance = {
+			base = 6
+			modifier = {
+				factor = 0
+				OR = {
+					has_game_rule = {
+						rule = HON_ai_behavior 
+						option = HON_COMMUNISM
+					}
+					has_game_rule = {
+						rule = HON_ai_behavior 
+						option = HON_MONARCHISM
+					}
+					has_game_rule = {
+						rule = HON_ai_behavior 
+						option = HON_DEMOCRATIC
+					}
+				}
+			}
+		}
+		add_stability = -0.02
+		add_political_power = 20
+
+		custom_effect_tooltip = HON_protests_will_now_become_active_tt
+		set_country_flag = HON_active_protests_flag
+		set_country_flag = HON_went_with_tiburicio_flag
+
+		custom_effect_tooltip = HON_unlocks_pro_tiburicio_decisions_tt
+
+		hidden_effect = {
+			country_event = { ## negative event over the small liberal revolts
+				id = hon.4 
+				days = 4
+				random_days = 7
+				random_hours = 8
+			}
+		}
+	}
+
+	option = { ## Denounce the re-election!
+		name = hon.1.b 
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				factor = 0
+				has_game_rule = {
+					rule = HON_ai_behavior 
+					option = HON_FASCISM
+				}
+			}
+		}
+		set_country_flag = HON_went_against_tiburicio_flag
+		add_stability = 0.02
+		add_political_power = -25
+
+		custom_effect_tooltip = HON_unlocks_anti_tiburicio_decisions_tt
+
+		hidden_effect = {
+			country_event = {
+				id = hon.5 
+				days = 7
+				random_days = 14
+				random_hours = 12
+			}
+		}
+	}
+}
+
+## People take up the Streets to Protest Against Tiburicio
+country_event = {
+	id = hon.2 
+	title = hon.2.t
+	desc = hon.2.d 
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes
+
+	trigger = {
+		has_country_leader = {
+			character = HON_tiburcio_carías_andino
+			ruling_only = yes 
+		}
+		any_controlled_state = {
+			NOT = {
+				has_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+		}
+	}
+
+	option = {
+		name = hon.2.a 
+		random_owned_controlled_state = {
+			limit = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = BRA_protests
+					}
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = BRA_protests
+				days = 110
+			}
+		}
+		random_list = {
+			75 = {
+				HON_remove_5_control_over_nation = yes 
+			}
+			20 = {
+				HON_remove_10_control_over_nation = yes 
+			}
+		}
+	}
+}
+
+## Tiburicio Cracks Down on his Opposition
+country_event = {
+	id = hon.3 
+	title = hon.3.t 
+	desc = hon.3.d 
+	picture = GFX_HON_tiburicio_crackdown_pic
+
+	is_triggered_only = yes 
+
+	trigger = {
+		has_country_leader = {
+			character = HON_tiburcio_carías_andino
+			ruling_only = yes 
+		}
+	}
+
+	option = {
+		name = hon.3.a 
+		random_owned_controlled_state = {
+			add_manpower = -5000
+		}
+		if = {
+			limit = {
+				has_active_mission = HON_looming_revolt_against_tiburicio
+			}
+			add_days_mission_timeout = {
+				mission = HON_looming_revolt_against_tiburicio
+				days = -15
+			}
+		}
+		random_list = {
+			80 = {
+				HON_add_5_control_over_nation = yes 
+			}
+			20 = {
+				HON_add_10_control_over_nation = yes
+			}
+		}
+	}
+}
+
+## Partido Liberal Commences plans to revolt against us
+country_event = {
+	id = hon.4
+	title = hon.4.t 
+	desc = hon.4.d 
+	picture = GFX_HON_liberal_revolt_pic
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.4.a 
+		activate_mission = HON_looming_revolt_against_tiburicio
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		HON_remove_5_control_over_nation = yes
+		random_owned_controlled_state = {
+			limit = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = BRA_protests
+					}
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = BRA_protests
+				days = 110
+			}
+		}
+	}
+}
+
+## Partido Liberal has commenced plans to revolt against Tiburicio
+country_event = {
+	id = hon.5
+	title = hon.5.t 
+	desc = hon.5.d 
+	picture = GFX_HON_liberal_revolt_pic
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.5.a 
+		activate_mission = HON_looming_revolt_against_tiburicio
+
+		custom_effect_tooltip = HON_communists_will_begin_re_organizing_themselves_next_70_days_tt
+
+		hidden_effect = {
+			country_event = {
+				id = hon.7
+				days = 70
+				random_days = 24
+				hours = 8
+				random_hours = 8
+			}
+		}
+	}
+}
+
+## Liberals launch their revolution 
+country_event = {
+		trigger = { always = no } # Iron Dawn: old focus tree is gone
+	id = hon.6
+	title = hon.6.t 
+	desc = hon.6.d 
+	picture = GFX_HON_liberal_revolt_launched_pic
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.6.a 
+		effect_tooltip = {
+			
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Milicias"
+					}
+				}
+				division_template = { 
+					name = "Milicias" 
+					division_names_group = SPAN_INF_02 
+					template_counter = 3
+					is_locked = yes 
+					regiments = { 
+						infantry = { x = 0 y = 0 }  
+						infantry = { x = 0 y = 1 } 
+						infantry = { x = 0 y = 2 } 
+					}
+				}
+			}
+			if = {
+				limit = { ##civil war is against player
+					has_country_flag = HON_went_with_tiburicio_flag
+				}
+				hidden_effect = {
+					clr_country_flag = HON_active_protests_flag ## to remove protests, a civil war is the epiphany of that lol
+                    every_controlled_state = {
+                        limit = {
+                            has_dynamic_modifier = {
+                                modifier = BRA_protests
+                            }
+                        }
+                        remove_dynamic_modifier = {
+                            modifier = BRA_protests
+                        }
+                    }
+                }
+				
+				add_ideas = HON_the_third_honduran_civil_war
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_ideas = EUYL_chaos_civil_war_help
+				}
+				every_controlled_state = {
+					create_unit = {
+                        division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+                        owner = ROOT
+                        count = 2
+                    }
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+                        division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+                        owner = ROOT
+                        count = 2
+                    }
+				}
+				random_other_country = {
+					limit = {
+						original_tag = HON 
+						has_government = democratic
+					}
+					add_ideas = HON_the_third_honduran_civil_war
+					HON_manuel_calix_herrera = {
+                        add_corps_commander_role = {
+                            skill = 2
+                            attack_skill = 1
+                            defense_skill = 2
+                            planning_skill = 2
+                            logistics_skill = 2
+                        }
+                    }
+					## TODO: add load_focus_tree to load the thingy mabob
+					every_controlled_state = {
+						create_unit = {
+							division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+							owner = PREV
+							count = 3
+						}
+					}
+				}
+			}
+			else = { ## Player controls nation
+				set_temp_variable = {
+					HON_control_over_nation_var_temp = HON_control_over_nation_var
+				}
+				
+				add_ideas = HON_the_third_honduran_civil_war
+				remove_ideas = CEA_league_of_central_american_dictators
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_ideas = EUYL_chaos_civil_war_help
+				}
+				if = {
+					limit = {
+						has_completed_focus = HON_organize_the_resistance_groups
+					}
+					promote_character = HON_vicente_mejia_colindres
+				}
+				else = {
+					promote_character = HON_collective_liberal_resistance
+				}
+				every_controlled_state = {
+					create_unit = {
+                        division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+                        owner = ROOT
+                        count = 2
+                    }
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+                        division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+                        owner = ROOT
+                        count = 2
+                    }
+				}
+				if = {
+					limit = {
+						has_completed_focus = HON_gain_control_of_the_armed_forces
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Brigada de Infanteria\" division_template = \"Brigada de Infanteria\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+							owner = ROOT
+							count = 2
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_completed_focus = HON_royal_exiles
+					}
+					add_ideas = HON_royal_exiles_civ_war
+				}
+				if = {
+					limit = {
+						check_variable = {
+							HON_control_over_nation_var < 30
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+							owner = ROOT
+						}
+					}
+				}
+				if = {
+					limit = {
+						has_country_flag = HON_smuggle_equipment_flag
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 500
+					}
+				}
+				if = {
+					limit = {
+						has_completed_focus = HON_utilize_communist_guerilla_tactics
+					}
+					add_ideas = HON_guerilla_tactics
+				}
+				clear_variable = HON_control_over_nation_var ## no point in keeping track of this var after this point
+				if = {
+					limit = {
+						has_country_flag = HON_active_protests_flag
+					}
+					clr_country_flag = HON_active_protests_flag ## this is just in case
+				}
+				random_other_country = {
+					limit = {
+						original_tag = HON 
+						NOT = { has_government = democratic }
+					}
+					add_ideas = HON_the_third_honduran_civil_war
+					HON_tiburcio_carías_andino = {
+                        add_corps_commander_role = {
+                            skill = 2
+                            attack_skill = 1
+                            defense_skill = 2
+                            planning_skill = 2
+                            logistics_skill = 2
+                        }
+                    }
+					## TODO: add load_focus_tree to load the thingy mabob
+					every_controlled_state = {
+						create_unit = {
+							division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+							owner = PREV
+							count = 3
+						}
+					}
+					if = {
+						limit = {
+							check_variable = {
+								HON_control_over_nation_var_temp > 59
+							}
+						}
+						every_controlled_state = {
+							create_unit = {
+								division = "name = \"Milicias Hondureñas\" division_template = \"Milicias\" start_experience_factor = 0.02 start_equipment_factor = 0.9" 
+								owner = PREV
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+## The Question Over the Communists ## (choose whether to include them in the group rebelling against Tiburicio)
+country_event = {
+	id = hon.7 
+	title = hon.7.t 
+	desc = hon.7.d 
+	picture = GFX_HON_question_over_communists_pic
+
+	is_triggered_only = yes 
+
+	trigger = {
+		has_active_mission = HON_looming_revolt_against_tiburicio
+	}
+
+	option = { ## They would be a valuable asset to our cause
+		name = hon.7.a 
+		ai_chance = {
+			base = 10
+		}
+		add_stability = -0.02
+		add_popularity = {
+			ideology = communism
+			popularity = 0.03
+		}
+
+		custom_effect_tooltip = HON_capable_of_using_communist_guerilla_tactics_tt
+		custom_effect_tooltip = HON_communist_path_unlocked_tt
+
+		set_country_flag = HON_supproted_communists_flag
+
+		HON_remove_5_control_over_nation = yes 
+	}
+
+	option = { ## We don't need them 
+		name = hon.7.b 
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 0
+				has_game_rule = {
+					rule = HON_ai_behavior 
+					option = HON_COMMUNISM
+				}
+			}
+		}
+		add_stability = 0.03
+		add_popularity = {
+			ideology = communism
+			popularity = -0.02
+		}
+	}
+}
+
+## Conclusion of the Civil War
+country_event = {
+    id = hon.8
+    title = venezuela.22.t 
+    desc = venezuela.22.d 
+    picture = GFX_report_event_france_victory_syria
+
+    is_triggered_only = yes 
+
+    option = {
+        name = venezuela.22.a 
+        add_stability = 0.05
+        add_war_support = 0.05
+        add_political_power = 25
+        
+		add_timed_idea = {
+			idea = CEA_post_civil_war_hardships
+			days = 365
+		}
+
+		hidden_effect = {
+			add_popularity = {
+				ideology = democratic
+				popularity = -0.25
+			}
+		}
+    }
+}
+
+## The question of Tiburicio Carias Andino
+country_event = {
+	id = hon.9
+	title = hon.9.t 
+	desc = hon.9.d 
+	picture = GFX_HON_tiburicio_reelected_pic
+
+	is_triggered_only = yes 
+
+	trigger = {
+		has_character = HON_tiburcio_carías_andino
+	}
+
+	option = { ## Publicly hang him 
+		name = hon.9.a 
+		add_political_power = 75
+		add_stability = -0.03
+
+		custom_effect_tooltip = HON_tiburicio_will_be_murdered_tt
+
+		hidden_effect = {
+			retire_character = HON_tiburcio_carías_andino
+		}
+	}
+
+	option = { ## Let him rot in prison
+		name = hon.9.b 
+		add_political_power = -25
+		add_stability = 0.02
+
+		retire_character = HON_tiburcio_carías_andino
+	}
+}
+
+## Salvador Cisnero Rebels Against the Government (Historical: October 1940)
+country_event = {
+	id = hon.10 
+	title = hon.10.t 
+	desc = hon.10.d 
+	picture = GFX_report_event_lithuania_army
+
+	fire_only_once = yes 
+
+	trigger = {
+		exists = yes
+		original_tag = HON
+		has_country_leader = { ## This will prevent any other path from having these issues 
+			character = HON_tiburcio_carías_andino
+			ruling_only = yes 
+		}
+		NOT = {
+			has_active_mission = HON_looming_coup
+			has_active_mission = HON_looming_revolt_against_tiburicio
+			has_idea = CEA_post_civil_war_hardships
+		}
+		has_civil_war = no 
+		OR = {
+			date > 1940.8.8
+			check_variable = {
+				HON_control_over_nation_var > 98 ## Fascism will lead to this faster, logically
+			}
+		}
+	}
+
+	option = {
+		name = hon.10.a 
+		custom_effect_tooltip = HON_cisnero_will_occupy_states_across_the_country_tt
+
+		HON_remove_15_control_over_nation = yes
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = HON_active_protests_flag
+				}
+			}
+			custom_effect_tooltip = HON_protests_will_now_become_active_tt
+			set_country_flag = HON_active_protests_flag
+		}
+
+		hidden_effect = {
+			set_country_flag = HON_cisnero_trigger_flag
+			every_controlled_state = {
+				limit = {
+					has_state_flag = honduras_starting_state
+				}
+				add_dynamic_modifier = {
+					modifier = HON_state_occupied_by_salvador_cisnero
+				}
+			}
+			activate_mission = HON_looming_coup
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = HON_player_failed_to_stop_civil_war_flag
+					}
+					NOT = {
+						has_completed_focus = HON_silence_the_partido_liberal ## This focus straight up prevents ts :wilted_rose: my ahh gotten soft, i never used to be this laxed with civil wars
+					}
+				}
+				if = {
+					limit = {
+						has_government = fascism 
+					}
+					country_event = { ## Liberals join Crisneros
+						id = hon.12
+						days = 10
+						random_days = 12
+					}
+				}
+				else = {
+					country_event = { ## Liberals Begin one final Revolt attempt (Historical: November 1943)
+						id = hon.14
+						days = 800
+						random_days = 365
+					}
+				}
+			}
+		}
+	}
+}
+
+## Generic Honduras Civil war Start event (Our Nation Erupts in Flames)
+country_event = {
+	id = hon.11
+	title = hon.11.t 
+	desc = hon.11.d 
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.11.a
+	}
+}
+
+## Liberals Join Crisneros Coup Attempt
+country_event = {
+	id = hon.12
+	title = hon.12.t
+	desc = hon.12.d
+	picture = GFX_report_event_riot_police_poland
+
+	is_triggered_only = yes 
+
+	trigger = { 
+		has_active_mission = HON_looming_coup
+	}
+
+	option = {
+		name = hon.12.a 
+
+		HON_remove_5_control_over_nation = yes 
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_days_mission_timeout = {
+			mission = HON_looming_coup
+			days = -100
+		}
+	}
+}
+
+## The Question of Crisneros ##
+country_event = {
+	id = hon.13
+	title = hon.13.t 
+	desc = hon.13.d
+
+	is_triggered_only = yes 
+
+	option = { ## Straight to the Firing Squad
+		name = hon.13.a 
+		add_war_support = 0.05
+		add_stability = -0.03
+		add_political_power = 25
+
+		custom_effect_tooltip = HON_crisneros_will_be_murdered_tt
+
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = HON_salvador_cisneros
+				}
+				retire_character = HON_salvador_cisneros
+			}
+		}
+	}
+
+	option = { ## Lifetime Imprisonment
+		name = hon.13.b 
+
+		add_political_power = 15
+
+		custom_effect_tooltip = HON_crisneros_will_be_imprisoned_for_life_tt
+
+		hidden_effect = {
+			if = {
+				limit = {
+					has_character = HON_salvador_cisneros
+				}
+				retire_character = HON_salvador_cisneros
+			}
+		}
+	}
+
+	option = { ## Bring him back to the ranks
+		name = hon.13.c 
+
+		add_war_support = -0.05
+		add_stability = -0.05
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		HON_salvador_cisneros = {
+			set_nationality = ROOT
+		}
+	}
+}
+
+## Liberals Attempt One more Time to Overthrow our Government ##
+country_event = {
+	id = hon.14
+	title = hon.14.t 
+	desc = hon.14.d 
+	picture = GFX_report_event_generic_riot
+
+	is_triggered_only = yes 
+
+	trigger = {
+		exists = yes 
+		has_country_leader = {
+			character = HON_tiburcio_carías_andino
+			ruling_only = yes 
+		}
+		has_civil_war = no
+		NOT = { 
+			has_active_mission = HON_looming_coup
+		} 
+	}
+
+	option = {
+		name = hon.14.a 
+		custom_effect_tooltip = HON_liberals_will_provoke_protests_all_over_the_country_tt
+
+		HON_remove_15_control_over_nation = yes
+
+		if = {
+			limit = {
+				NOT = {
+					has_country_flag = HON_active_protests_flag
+				}
+			}
+			custom_effect_tooltip = HON_protests_will_now_become_active_tt
+			set_country_flag = HON_active_protests_flag
+		}
+
+		add_popularity = {
+			ideology = democratic
+			popularity = 0.1
+		}
+
+		hidden_effect = {
+			set_country_flag = HON_second_liberal_trigger_flag
+			every_controlled_state = {
+				limit = {
+					OR = {
+						has_state_flag = honduras_starting_state
+						AND = {
+							any_neighbor_state = { has_state_flag = honduras_starting_state }
+							is_core_of = ROOT
+						}
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = BRA_protests
+						}
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+			activate_mission = HON_looming_coup
+		}
+	}
+}
+
+## The [GetYear] General Elections (its the 1948 one)
+country_event = {
+	id = hon.15
+	title = hon.15.t 
+	desc = hon.15.d 
+	picture = GFX_HON_1948_elections_icon
+
+	is_triggered_only = yes 
+
+	option = { ##Juan Manuel Galvez
+		name = "Juan Manuel Galvez"
+		trigger = {
+			has_completed_focus = HON_allow_for_free_elections
+		}
+		ai_chance = {
+			base = 10
+		}
+
+		remove_ideas = CEA_league_of_central_american_dictators
+
+		add_country_leader_role = {
+			character = HON_juan_galvez_duron
+			promote_leader = yes
+			country_leader = {
+				ideology = despotism
+				expire = "1965.1.1.1"
+				traits = { VEN_firm_believer_in_authoritarian_rule }
+			}
+		}
+	}
+
+	option = { ## José Ángel Zúñiga Huete
+		name = "José Ángel Zúñiga Huete"
+		ai_chance = {
+			base = 2
+			modifier = {
+				factor = 0 
+				is_historical_focus_on = yes
+			}
+		}
+
+		remove_ideas = CEA_league_of_central_american_dictators
+
+		if = {
+			limit = {
+				NOT = {
+					has_government = democratic
+				}
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.2
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes 
+				election_frequency = 48
+			}
+		}
+
+		add_country_leader_role = {
+			character = HON_jose_zuniga_huete
+			promote_leader = yes
+			country_leader = {
+				ideology = liberalism
+				expire = "1965.1.1.1"
+				traits = { URG_reformist_socialist }
+			}
+		}
+	}
+
+	option = {
+		name = "Vicente Mejía Colindres"
+		trigger = {
+			has_completed_focus = HON_hold_general_elections
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 2
+				has_government = democratic
+			}
+		}
+	}
+}
+
+## [FROM.GetName] is Demanding we hand Over [BLZ.GetName]
+country_event = {
+	id = hon.16
+	title = hon.16.t 
+	desc = hon.16.d 
+	picture = GFX_CEA_BLZ_annex_img
+
+	is_triggered_only = yes 
+
+	option = { ## Take it, we don't need them anyways
+		name = hon.16.a 
+		ai_chance = {
+			base = 4
+			modifier = {
+				factor = 4
+				has_opinion = {
+					target = FROM 
+					value > 69
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					OR = {
+						has_army_manpower = {
+							size > 24999
+						}
+						num_of_factories > 14
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				has_war = yes 
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					BLZ = { exists = yes }
+				}
+				annex_country = {
+					target = BLZ 
+					transfer_troops = yes
+				}
+			}
+			else = {
+				transfer_state = 311
+			}
+			311 = {
+				add_compliance = 25
+			}
+			country_event = {
+				id = peru.16
+				hours = 6
+			}
+		}
+	}
+
+	option = { ## No, piss off
+		name = hon.16.b 
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 2
+				FROM = {
+					has_war = yes 
+				}
+			}
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM 
+					value < -10
+				}
+			}
+		}
+		FROM = {
+			country_event = {
+				id = peru.17 
+				hours = 6
+			}
+		}
+	}
+}
+
+## [FROM.GetName] is Diplomatically Asking for [BLZ.GetName]
+country_event = {
+	id = hon.17
+	title = hon.17.t 
+	desc = hon.17.d 
+	picture = GFX_CEA_BLZ_annex_img
+
+	is_triggered_only = yes 
+
+	option = { ## Sure, anything for our ally
+		name = hon.17.a 
+		ai_chance = {
+			base = 5
+			modifier = {
+				factor = 4
+				has_opinion = {
+					target = FROM 
+					value > 69
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					OR = {
+						has_army_manpower = {
+							size > 24999
+						}
+						num_of_factories > 14
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				has_war = yes 
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					BLZ = { exists = yes }
+				}
+				annex_country = {
+					target = BLZ 
+					transfer_troops = yes
+				}
+			}
+			else = {
+				transfer_state = 311
+			}
+			311 = {
+				add_compliance = 25
+			}
+			country_event = {
+				id = peru.16
+				hours = 6
+			}
+		}
+	}
+
+	option = { ## Fine, but we expect a payment
+		name = hon.17.b 
+		ai_chance = {
+			base = 8
+			modifier = {
+				factor = 4
+				has_opinion = {
+					target = FROM 
+					value > 69
+				}
+			}
+			modifier = {
+				factor = 3
+				FROM = {
+					OR = {
+						has_army_manpower = {
+							size > 24999
+						}
+						num_of_factories > 14
+					}
+				}
+			}
+			modifier = {
+				factor = 2
+				has_war = yes 
+			}
+		}
+		FROM = {
+			if = {
+				limit = {
+					BLZ = { exists = yes }
+				}
+				annex_country = {
+					target = BLZ 
+					transfer_troops = yes
+				}
+			}
+			else = {
+				transfer_state = 311
+			}
+			random_owned_controlled_state = {
+				limit = {
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			311 = {
+				add_compliance = 25
+			}
+			country_event = {
+				id = hon.170
+				hours = 6
+			}
+		}
+		EUYL_add_1_civilian = yes
+	}
+
+	option = { ## No
+		name = hon.17.c
+		ai_chance = {
+			base = 10
+		}
+		FROM = {
+			country_event = {
+				id = peru.17 
+				hours = 6
+			}
+		}
+	}
+}
+
+## [FROM.GetName] Hands Over [BLZ.GetName] but with a Price
+country_event = {
+	id = hon.170
+	title = hon.170.t 
+	desc = hon.170.d 
+
+	is_triggered_only = yes 
+
+	option = {
+		name = "OK"
+		effect_tooltip = {
+			random_owned_controlled_state = {
+				limit = {
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+			FROM = { EUYL_add_1_civilian = yes }
+		}
+	}
+}
+
+## [FROM.GetName] would like to Establish a Free Trade Agreement with Us 
+country_event = {
+	id = hon.18
+	title = hon.18.t 
+	desc = hon.18.d 
+	picture = GFX_report_event_peru_invest
+
+	is_triggered_only = yes 
+
+	option = { ## sure, we can both benefit from this
+		name = hon.18.a 
+		ai_chance = {
+			base = 50
+			modifier = {
+				factor = 2
+				has_opinion = {
+					target = FROM
+					value > 75
+				}
+			}
+		}
+
+		ROOT = {
+			add_opinion_modifier = { target = PRU modifier = PRU_free_trade_opi }		
+			add_opinion_modifier = { target = PRU modifier = PRU_free_trade_opinion }		
+		}	
+		FROM = {
+			add_opinion_modifier = { target = ROOT modifier = PRU_free_trade_opi }		
+			add_opinion_modifier = { target = ROOT modifier = PRU_free_trade_opinion }		
+		}
+		
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		add_ideas = CEA_free_trade_agreement
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		FROM = {
+			country_event = hon.19
+		}
+	}
+
+	option = {
+		name = hon.18.b 
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 5
+				has_opinion = { ## brotha at least TRY to use political enticing to get yo shi
+					target = FROM
+					value < 11
+				}
+			}
+		}
+
+		FROM = {
+			country_event = hon.20 
+		}
+	}
+}
+
+## [FROM.GetName] has agreed to our Free Trade Agreement 
+country_event = {
+	id = hon.19
+	title = hon.19.t 
+	desc = hon.19.d 
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.19.a
+
+		custom_effect_tooltip = HON_profits_from_the_free_trade_agreement_ns_intro_tt
+		add_to_variable = {
+			HON_profits_consumer_goods_factor_var = -0.03
+			tooltip = consumer_goods_factor_tt
+		}
+		add_to_variable = {
+			HON_profits_production_speed_industrial_complex_factor_var = 0.02
+			tooltip = production_speed_industrial_complex_factor_tt
+		}
+		add_to_variable = {
+			HON_profits_production_speed_dockyard_factor_var = 0.01
+			tooltip = production_speed_dockyard_factor_tt
+		}
+		add_to_variable = {
+			HON_profits_global_building_slots_factor_var = 0.01
+			tooltip = global_building_slots_factor_tt
+		}
+		add_to_variable = {
+			HON_profits_production_speed_arms_factory_factor_var = 0.01
+			tooltip = production_speed_arms_factory_factor_tt
+		}
+		add_to_variable = {
+			HON_profits_industrial_capacity_factory_var = 0.01
+			tooltip = industrial_capacity_factory_tt
+		}
+		add_to_variable = {
+			HON_profits_local_resources_factor_var = 0.01
+			tooltip = local_resources_factor_tt
+		}
+	}
+}
+
+## [FROM.GetName] has Denied our Free Trade Agreement
+country_event = {
+	id = hon.20
+	title = hon.20.t
+	desc = hon.20.d 
+
+	is_triggered_only = yes 
+
+	option = {
+		name = hon.20.a 
+	}
+}
+
+##### EASTER EGG #1: SAM ZEMURRAY PATH ##### 
+## Sam Zemurray Offers to Administrate the national Infrastructure
+country_event = {
+	id = hon.21
+	title = hon.21.t 
+	desc = hon.21.d 
+	picture = GFX_HON_sam_zemurray_img
+
+	fire_only_once = yes 
+
+	trigger = {
+		original_tag = HON 
+		NOT = { has_government = communism }
+		has_idea = free_trade
+		has_idea = HON_sam_zemurray_idea
+		312 = { has_dynamic_modifier = { modifier = CEA_state_owned_by_sam_zemurray } }
+		1087 = { has_dynamic_modifier = { modifier = CEA_state_owned_by_sam_zemurray } }
+		1088 = { has_dynamic_modifier = { modifier = CEA_state_owned_by_sam_zemurray } }
+		NOT = {
+			has_global_flag = HON_sam_zemurray_easter_egg_flag
+		}
+		has_civil_war = no
+		NOT = { 
+			has_active_mission = HON_looming_coup 
+			has_active_mission = HON_looming_revolt_against_tiburicio
+		}
+	}
+
+	option = { ## Sure, why not? (leads to second part of easter egg)
+		name = hon.21.a 
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes 
+			}
+		}
+		add_stability = -0.01
+		add_political_power = -10
+		every_core_state = {
+			limit = { is_controlled_by = ROOT }
+			add_extra_state_shared_building_slots = 1
+		}
+
+		custom_effect_tooltip = EUYL_this_will_lead_to_something_unexpected_tt
+
+		hidden_effect = {
+			country_event = {
+				id = hon.22 ## Coup against current leader
+				days = 14
+				random_days = 14
+			}
+		}
+	}
+
+	option = { ## Nah, not interested
+		name = hon.21.b 
+		ai_chance = {
+			base = 2
+		}
+	}
+}
+
+## Sam Launches a Coup Against [ROOT.GetLeader]
+country_event = {
+	id = hon.22
+	title = hon.22.t 
+	desc = hon.22.d
+	picture = GFX_HON_sam_zemurray_img
+
+	is_triggered_only = yes 
+
+	option = { ## We don't have a choice
+		name = hon.22.a 
+		set_global_flag = HON_sam_zemurray_easter_egg_flag
+
+		hidden_effect = { drop_cosmetic_tag = yes }
+
+		if = {
+			limit = {
+				NOT = { has_government = democratic }
+			}
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = no
+			}
+		}
+
+		add_country_leader_role = {
+			character = HON_sam_zemurray
+			promote_leader = yes
+			country_leader = {
+				ideology = anarchist_capitalism
+				traits = { ECU_low_public_support HON_elite_businessman }
+				expire = "1965.3.1.1"
+			}
+		}
+
+		custom_effect_tooltip = CHL_skip_one_line_tt
+
+		custom_effect_tooltip = ECU_focus_tree_changed_tt
+
+		hidden_effect = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.5
+			}
+
+			if = {
+				limit = {
+					has_idea = CEA_league_of_central_american_dictators
+				}
+				remove_ideas = CEA_league_of_central_american_dictators
+			}
+
+			if = {
+				limit = {
+					tag = event_target:CENTRAL_AMERICAN_FACTION_CREATOR
+				}
+				CEA_basic_dismantle_faction = yes 
+			}
+			if = {
+				limit = {
+					is_faction_leader = yes 
+				}
+				dismantle_faction = yes
+			}
+			if = {
+				limit = {
+					is_in_faction = yes 
+				}
+				leave_faction = yes
+			}
+
+			mark_focus_tree_layout_dirty = yes
+
+			news_event = {
+				id = hon.23 
+				days = 2
+			}
+		}
+	}
+}
+
+## NEWS EVENT: Banana Administration Takes Control of Honduras 
+news_event = {
+	id = hon.23
+	title = hon.23.t 
+	desc = hon.23.d 
+	picture = GFX_ECU_banana_company_take_over_pic
+
+	is_triggered_only = yes 
+
+	major = yes 
+
+	option = {
+		name = ecu.23.a 
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	option = {
+		name = ecu.23.b 
+		trigger = {
+			NOT = {
+				original_tag = HON
+			}
+		}
+	}
+}
+
+### HIDDEN EVENT FOR EASTER EGG ####
+country_event = {
+	id = hon.240 
+
+	fire_only_once = yes 
+
+	hidden = yes 
+
+	trigger = {
+		original_tag = HON 
+		has_civil_war = yes 
+		has_country_leader = {
+			character = HON_collective_liberal_resistance
+			ruling_only = yes 
+		}
+		ARG = {
+			has_opinion = {
+				target = ROOT
+				value > 79
+			}
+		}
+		TUR = {
+			has_opinion = {
+				target = ROOT
+				value > 79
+			}
+		}
+		has_idea = free_trade
+	}
+
+	immediate = {
+		set_global_flag = HON_daniel_flag
+	}
+}
+
+## Shall we promote a king? 
+country_event = {
+	id = hon.24 
+	title = peru.42.t 
+	desc = peru.42.d 
+	picture = GFX_PRU_elect_king
+
+	is_triggered_only = yes 
+
+	option = { ## Of course
+		name = peru.42.a 
+		ai_chance = {
+			base = 20
+		}
+		add_country_leader_role = {
+            character = HON_carlos_pio_habsburgo_borbon
+            promote_leader = yes
+            country_leader = {
+                ideology = despotism
+                expire = "1965.1.1.1"
+				desc = "POLITICS_CARLOS_PIO_DESC"
+				traits = {
+					BRA_heir_of_the_throne
+				}
+            }
+        }
+	}
+
+	option = { ## A Hodnuran shall be in charge!
+		name = peru.42.b
+		ai_chance = {
+			base = 16
+		}
+		add_war_support = 0.01
+	}
+	
+	option = { ## An Unknown man steps up
+		name = hon.24.c 
+		trigger = {
+			has_global_flag = HON_daniel_flag
+		}
+		promote_character = HON_danielle_di_stable
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+## NEWS EVENT: The Viceroyalty of New Spain is Declared 
+news_event = {
+	id = hon.25
+	title = hon.25.t 
+	desc = hon.25.d 
+	picture = GFX_news_event_ANZAC_day
+
+	is_triggered_only = yes 
+
+	major = yes 
+
+	option = {
+		name = hon.25.a
+		trigger = {
+			original_tag = HON
+		}
+	}
+
+	option = {
+		name = hon.25.b
+		trigger = {
+			NOT = {
+				original_tag = HON
+			}
+		}
+	}
+}

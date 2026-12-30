@@ -1,0 +1,421 @@
+# ============================================================================
+# Division Template Manager - core functions
+# Template ids: 1-99 ordered built-ins, 101-150 validated companion entries.
+# Design ids:   201-299 read-only equipment designs (Tanks/Planes/Ships tabs).
+# Metadata in globals by id: derived dtm_cost, category, stage, entry order.
+# The metadata arrays are shared by both id spaces, so the list, filter, row
+# frame and selection code below is written once for every browse tab.
+# ============================================================================
+
+# Rebuilds all static metadata; idempotent, called on every window open so new
+# user slots appear without on_actions.
+DTM_init_database = {
+	clear_array = global.dtm_builtin_ids
+	clear_array = global.dtm_user_slot_ids
+	clear_array = global.dtm_cost
+	resize_array = { array = global.dtm_cost size = 301 value = 0 }
+	clear_array = global.dtm_cat
+	resize_array = { array = global.dtm_cat size = 301 value = 0 }
+	clear_array = global.dtm_stage
+	resize_array = { array = global.dtm_stage size = 301 value = 0 }
+	clear_array = global.dtm_slot
+	resize_array = { array = global.dtm_slot size = 301 value = 0 }
+	# per-template emblem (GFX_div_templ_<n>_large id; -1 = Default, so entries
+	# that never set an icon show the auto/category icon rather than the star)
+	clear_array = global.dtm_icon
+	resize_array = { array = global.dtm_icon size = 301 value = -1 }
+	# Optional stable line-unit icon used when a record's emblem is Default.
+	clear_array = global.dtm_default_icon
+	resize_array = { array = global.dtm_default_icon size = 301 value = -1 }
+	# user template display metadata (one-line entries; 0 = unset -> fallback)
+	clear_array = global.dtm_uname_a
+	resize_array = { array = global.dtm_uname_a size = 301 value = 0 }
+	clear_array = global.dtm_uname_b
+	resize_array = { array = global.dtm_uname_b size = 301 value = 0 }
+	clear_array = global.dtm_udesc
+	resize_array = { array = global.dtm_udesc size = 301 value = 0 }
+	# Design discriminators. Both arrays span the whole id space and keep their
+	# neutral defaults on template ids, so DTM_list_try_push can read them for
+	# every row without branching on the tab.
+	clear_array = global.dtm_dsg_kind
+	resize_array = { array = global.dtm_dsg_kind size = 301 value = 0 }
+	clear_array = global.dtm_dsg_emblem
+	resize_array = { array = global.dtm_dsg_emblem size = 301 value = -1 }
+	# Row icon: the design's vanilla role sprite, plus the frame it sits on
+	# (ship roles are eight frames of one strip). -1 leaves template rows on the
+	# transparent sprite, and frame 1 is valid for every single-frame sprite.
+	clear_array = global.dtm_dsg_role
+	resize_array = { array = global.dtm_dsg_role size = 301 value = -1 }
+	clear_array = global.dtm_dsg_roleframe
+	resize_array = { array = global.dtm_dsg_roleframe size = 301 value = 1 }
+	# Whether each upgrade stepper block has a level to show for this design.
+	clear_array = global.dtm_dsg_upg1
+	resize_array = { array = global.dtm_dsg_upg1 size = 301 value = 0 }
+	clear_array = global.dtm_dsg_upg2
+	resize_array = { array = global.dtm_dsg_upg2 size = 301 value = 0 }
+	clear_array = global.dtm_dsg_upg1lvl
+	resize_array = { array = global.dtm_dsg_upg1lvl size = 301 value = 0 }
+	clear_array = global.dtm_dsg_upg2lvl
+	resize_array = { array = global.dtm_dsg_upg2lvl size = 301 value = 0 }
+	# Which designs this campaign has already applied. Unlike every other array
+	# here this one is player state, not derived data, so it is sized once and
+	# never cleared - re-opening the window must not forget what was created.
+	if = {
+		limit = { NOT = { check_variable = { global.dtm_dsg_made^num > 0 } } }
+		resize_array = { array = global.dtm_dsg_made size = 301 value = 0 }
+	}
+	DTM_register_builtin_templates = yes
+	DTM_designs_init_tables = yes
+	DTM_register_designs = yes
+	# Unit IDs and stats are generated from the canonical catalogue. This MUST run
+	# before DTM_init_user_registry: importing the companion paste validates each
+	# entry against global.dtm_line_max_id / dtm_support_max_id / dtm_regimental_max_id,
+	# which are set here. On the first open of a fresh campaign these globals are
+	# still 0, so validating before this ran rejected every valid user template.
+	DTM_catalog_init_tables = yes
+	DTM_init_user_registry = yes
+}
+
+# Registration uses plain add_to_array/set_variable lines: HOI4 cannot parse
+# user-pasted strings as template data.
+
+# Tab/filter selected-state frames. dtm_ui_frames: 0-5 tabs (dtm_tab 1-6),
+# 6-11 cat filters (All,1-5), 12-15 stage filters (All,1-3).
+# Frame 1 = normal, 2 = selected. All three groups use the same offset trick, so
+# adding a tab only widens the array and shifts the two filter offsets.
+DTM_update_ui_frames = {
+	clear_array = dtm_ui_frames
+	resize_array = { array = dtm_ui_frames size = 16 value = 1 }
+	# dtm_tab is normalised to 1-6 before the window opens; the guard keeps a
+	# stray 0 from writing index -1.
+	if = {
+		limit = { check_variable = { dtm_tab > 0 } }
+		set_temp_variable = { dtm_fi = dtm_tab }
+		subtract_from_temp_variable = { dtm_fi = 1 }
+		set_variable = { dtm_ui_frames^dtm_fi = 2 }
+	}
+	set_temp_variable = { dtm_fi = dtm_filter_cat }
+	add_to_temp_variable = { dtm_fi = 6 }
+	set_variable = { dtm_ui_frames^dtm_fi = 2 }
+	set_temp_variable = { dtm_fi = dtm_filter_stage }
+	add_to_temp_variable = { dtm_fi = 12 }
+	set_variable = { dtm_ui_frames^dtm_fi = 2 }
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Updates the selected-state frames of the template list rows.
+DTM_update_row_frames = {
+	clear_array = dtm_row_frames
+	for_each_loop = {
+		array = dtm_list
+		if = {
+			limit = { check_variable = { v = dtm_sel_id } }
+			add_to_array = { dtm_row_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_row_frames = 1 }
+		}
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+DTM_apply_filter = {
+	DTM_build_list = yes
+	DTM_update_ui_frames = yes
+}
+
+# Shared row predicate and push for every browse tab. The caller sets
+# dtm_row_id to the candidate id and dtm_filter_kind to 0 (template tabs) or
+# 1-3 (design tabs). Every per-row array is filled from the shared metadata
+# globals, which keep neutral defaults outside their own id space, so no branch
+# on the tab is needed here.
+DTM_list_try_push = {
+	set_temp_variable = { dtm_pass = 1 }
+	if = {
+		limit = {
+			check_variable = { dtm_filter_kind > 0 }
+			NOT = { check_variable = { global.dtm_dsg_kind^dtm_row_id = dtm_filter_kind } }
+		}
+		set_temp_variable = { dtm_pass = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { dtm_filter_cat > 0 }
+			NOT = { check_variable = { global.dtm_cat^dtm_row_id = dtm_filter_cat } }
+		}
+		set_temp_variable = { dtm_pass = 0 }
+	}
+	if = {
+		limit = {
+			check_variable = { dtm_filter_stage > 0 }
+			NOT = { check_variable = { global.dtm_stage^dtm_row_id = dtm_filter_stage } }
+		}
+		set_temp_variable = { dtm_pass = 0 }
+	}
+	if = {
+		limit = { check_variable = { dtm_pass = 1 } }
+		add_to_array = { dtm_list = dtm_row_id }
+		add_to_array = { dtm_rowna = global.dtm_uname_a^dtm_row_id }
+		add_to_array = { dtm_rownb = global.dtm_uname_b^dtm_row_id }
+		add_to_array = { dtm_rowicon = global.dtm_icon^dtm_row_id }
+		add_to_array = { dtm_rowcat = global.dtm_cat^dtm_row_id }
+		add_to_array = { dtm_rowstage = global.dtm_stage^dtm_row_id }
+		add_to_array = { dtm_rowcost = global.dtm_cost^dtm_row_id }
+		add_to_array = { dtm_rowkind = global.dtm_dsg_kind^dtm_row_id }
+		add_to_array = { dtm_rowrole = global.dtm_dsg_role^dtm_row_id }
+		add_to_array = { dtm_rowroleframe = global.dtm_dsg_roleframe^dtm_row_id }
+	}
+}
+
+# Rebuilds the visible list (dtm_list) from the current tab + filters.
+#   dtm_tab: 1 = built-in, 2 = user slots, 4-6 = tank/plane/ship designs.
+#   Every browse tab uses the same cat/stage filters and the same row push;
+#   only the id array being walked differs.
+#   dtm_filter_cat / dtm_filter_stage: 0 = show all
+# The five Type chips are one set of buttons reused by every browse tab, so the
+# same dtm_filter_cat means "Heavy" on Tanks and "Capital" on Ships. Carrying it
+# across a tab switch would silently filter the new tab by something the player
+# never picked, so the filter is cleared whenever the vocabulary changes.
+# Vocabulary 0 is the land categories shared by Library and My Templates; 1-3
+# are the per-kind design categories. Stage is universal and always persists.
+DTM_sync_filter_vocab = {
+	set_temp_variable = { dtm_vocab = 0 }
+	if = {
+		limit = { check_variable = { dtm_tab > 3 } }
+		set_temp_variable = { dtm_vocab = dtm_tab }
+		subtract_from_temp_variable = { dtm_vocab = 3 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { dtm_filter_vocab = dtm_vocab } } }
+		set_variable = { dtm_filter_vocab = dtm_vocab }
+		set_variable = { dtm_filter_cat = 0 }
+	}
+}
+
+DTM_build_list = {
+	DTM_sync_filter_vocab = yes
+	clear_array = dtm_list
+	# per-row name word indices, kept aligned with dtm_list (0 = no custom name)
+	clear_array = dtm_rowna
+	clear_array = dtm_rownb
+	# per-row emblem/category/stage/cost, kept aligned with dtm_list (row icon +
+	# meta; the category renders the row icon when the emblem is Default = -1)
+	clear_array = dtm_rowicon
+	clear_array = dtm_rowcat
+	clear_array = dtm_rowstage
+	clear_array = dtm_rowcost
+	# per-row design discriminator: 0 = template row, 1-3 = design kind. The
+	# template row icon is suppressed on design rows, which show a role icon.
+	clear_array = dtm_rowkind
+	# per-row role icon sprite + frame (-1 / 1 on template rows)
+	clear_array = dtm_rowrole
+	clear_array = dtm_rowroleframe
+	set_temp_variable = { dtm_filter_kind = 0 }
+	if = {
+		limit = { check_variable = { dtm_tab > 3 } }
+		set_temp_variable = { dtm_filter_kind = dtm_tab }
+		subtract_from_temp_variable = { dtm_filter_kind = 3 }
+		for_each_loop = {
+			array = global.dtm_dsg_ids
+			set_temp_variable = { dtm_row_id = v }
+			DTM_list_try_push = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dtm_tab = 2 } }
+		for_each_loop = {
+			array = global.dtm_user_slot_ids
+			set_temp_variable = { dtm_row_id = v }
+			DTM_list_try_push = yes
+		}
+	}
+	else = {
+		for_each_loop = {
+			array = global.dtm_builtin_ids
+			set_temp_variable = { dtm_row_id = v }
+			DTM_list_try_push = yes
+		}
+	}
+	# Keep the current selection when it still passes the filters. Otherwise,
+	# select the first result so the detail pane is useful immediately.
+	set_temp_variable = { dtm_sel_visible = 0 }
+	for_each_loop = {
+		array = dtm_list
+		if = {
+			limit = { check_variable = { v = dtm_sel_id } }
+			set_temp_variable = { dtm_sel_visible = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { dtm_sel_visible = 0 } }
+		set_variable = { dtm_sel_id = 0 }
+		if = {
+			limit = { check_variable = { dtm_list^num > 0 } }
+			set_variable = { dtm_sel_id = dtm_list^0 }
+		}
+	}
+	if = {
+		limit = { check_variable = { dtm_list^num > 0 } }
+		set_variable = { dtm_msg = 9 }
+	}
+	else = {
+		set_variable = { dtm_msg = 10 }
+	}
+	# result counter shown at the right end of the filter bar
+	set_variable = { dtm_list_count = dtm_list^num }
+	DTM_detail_load = yes
+	DTM_update_row_frames = yes
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Fills the detail-panel preview (dtm_det_cell 25 row-major cells + dtm_det_sup
+# 5 support slots + dtm_det_reg 5 regimental slots, -1 = empty) and base stats
+# for the selected template.
+# Every source is materialized into the same validated 25/5/5 record.
+# Design ids (above 200) have no 25/5/5 record at all, so they take the
+# read-only design loader instead; only one of the two detail windows is ever
+# visible, so the other one's arrays do not need clearing here.
+DTM_detail_load = {
+	# Which pane to fill is a property of the tab, not of what happens to be
+	# selected. Testing the selected id instead meant that with nothing selected
+	# - an empty filter result, or a tab opened fresh - the design tabs fell
+	# through to the template path, which clears the template arrays and never
+	# touches the design ones. The header read as empty while the module grid
+	# still showed the design selected before the filter changed.
+	if = {
+		limit = { check_variable = { dtm_tab > 3 } }
+		DTM_dsg_detail_load = yes
+	}
+	else = {
+		DTM_detail_load_template = yes
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+DTM_detail_load_template = {
+	DTM_clear_tech_errors = yes
+	set_variable = { dtm_det_icon = -1 }
+	clear_array = dtm_det_cell
+	resize_array = { array = dtm_det_cell size = 25 value = -1 }
+	clear_array = dtm_det_sup
+	resize_array = { array = dtm_det_sup size = 5 value = -1 }
+	clear_array = dtm_det_reg
+	resize_array = { array = dtm_det_reg size = 5 value = -1 }
+	if = {
+		limit = { check_variable = { dtm_sel_id > 0 } }
+		set_temp_variable = { dtm_load_id = dtm_sel_id }
+		DTM_materialize_record = yes
+		if = {
+			limit = { check_variable = { dtm_rec_valid = 1 } }
+			DTM_record_to_detail = yes
+			# Same as the design tabs: what you cannot build yet is marked on
+			# selection, not only once Add to Country refuses.
+			DTM_detail_tech_preview = yes
+		}
+		else = {
+			set_variable = { dtm_msg = 12 }
+		}
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Loads the template selected in the detail panel (dtm_sel_id).
+# The canonical validator and exact derived XP check run before creation.
+DTM_load_selected = {
+	if = {
+		limit = { check_variable = { dtm_sel_id > 0 } }
+		set_temp_variable = { dtm_load_id = dtm_sel_id }
+		DTM_materialize_record = yes
+		if = {
+			limit = { check_variable = { dtm_rec_valid = 1 } }
+			DTM_create_record = yes
+		}
+		else = {
+			set_variable = { dtm_msg = 12 }
+		}
+		add_to_variable = { dtm_dirty = 1 }
+	}
+}
+
+# Loads the canonical record into the Designer and switches to that tab.
+DTM_edit_selected = {
+	if = {
+		limit = { check_variable = { dtm_sel_id > 0 } }
+		DTM_exp_init = yes
+		set_temp_variable = { dtm_load_id = dtm_sel_id }
+		DTM_materialize_record = yes
+		if = {
+			limit = { check_variable = { dtm_rec_valid = 1 } }
+			DTM_record_to_designer = yes
+			if = {
+				limit = { check_variable = { dtm_sel_id > 100 } }
+				set_variable = { dtm_exp_name_a = dtm_rec_name_a }
+				set_variable = { dtm_exp_name_b = dtm_rec_name_b }
+				set_variable = { dtm_exp_desc = dtm_rec_description }
+			}
+			else = {
+				set_variable = { dtm_exp_name_a = 0 }
+				set_variable = { dtm_exp_name_b = 1 }
+				set_variable = { dtm_exp_desc = 0 }
+			}
+			set_variable = { dtm_exp_export_cat = dtm_rec_category }
+			set_variable = { dtm_exp_export_stage = dtm_rec_stage }
+			set_variable = { dtm_exp_icon = dtm_rec_icon }
+			DTM_exp_update_export_settings = yes
+			DTM_exp_recalc = yes
+			set_variable = { dtm_exp_source_open = 0 }
+			set_variable = { dtm_exp_form_open = 0 }
+			set_variable = { dtm_tab = 3 }
+			DTM_update_ui_frames = yes
+			set_variable = { dtm_msg = 11 }
+		}
+		else = {
+			set_variable = { dtm_msg = 12 }
+		}
+		add_to_variable = { dtm_dirty = 1 }
+	}
+}
+
+# Canonical creation gate used by Library, My Templates, and Designer.
+# The caller always supplies dtm_bypass_tech as a one-shot temp variable.
+DTM_create_record = {
+	DTM_validate_record = yes
+	DTM_validate_technology = yes
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } check_variable = { dtm_tech_ok = 1 } }
+		set_temp_variable = { dtm_name_ok = 0 }
+		if = {
+			limit = { check_variable = { dtm_load_id > 0 } check_variable = { dtm_load_id < 100 } }
+			DTM_builtin_name_available = yes
+			if = { limit = { check_variable = { dtm_name_ok = 0 } } set_variable = { dtm_msg = 2 } }
+		}
+		else = {
+			DTM_ub_pick_name = yes
+			if = { limit = { check_variable = { dtm_ub_name > 0 } } set_temp_variable = { dtm_name_ok = 1 } }
+			else = { set_variable = { dtm_msg = 17 } }
+		}
+		if = {
+			limit = { check_variable = { dtm_name_ok = 1 } }
+			if = {
+				limit = { NOT = { has_army_experience < dtm_rec_cost } }
+				if = {
+					limit = { check_variable = { dtm_load_id > 0 } check_variable = { dtm_load_id < 100 } }
+					DTM_create_builtin = yes
+				}
+				else = {
+					DTM_record_to_builder = yes
+					set_temp_variable = { dtm_ub_cost = dtm_rec_cost }
+					DTM_user_build = yes
+				}
+			}
+			else = { set_variable = { dtm_msg = 3 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } check_variable = { dtm_tech_ok = 0 } }
+		set_variable = { dtm_msg = 18 }
+	}
+	else = { set_variable = { dtm_msg = 12 } }
+	set_temp_variable = { dtm_bypass_tech = 0 }
+	add_to_variable = { dtm_dirty = 1 }
+}

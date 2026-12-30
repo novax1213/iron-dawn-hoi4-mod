@@ -1,0 +1,265 @@
+defined_text = { # Country
+    name = GetKingConstiturionNewName
+    text = {
+        trigger = {
+            ROM = {
+                has_completed_focus = ROM_a_true_republic
+                has_government = democratic
+            }
+            original_tag = ROM
+        }
+        localization_key = ROM_new_republic_focus_name
+    }
+    text = {
+        trigger = {
+            ROM = {
+                has_completed_focus = ROM_kings_plans
+                has_government = democratic
+            }
+            original_tag = ROM
+        }
+        localization_key = ROM_new_king_focus_name
+    }
+    text = {
+        localization_key = ROM_original_focus_name
+    }
+}
+
+defined_text = { # Country
+    name = GetMechanicPoliticalMoodKing
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_influence_mechanic_percent
+                value = 10
+                compare = less_than
+            }
+        }
+        localization_key = monarchist_influence_none
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_influence_mechanic_percent
+                value = 10
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_carol_influence_mechanic_percent value = 30 compare = less_than }
+        }
+        localization_key = monarchist_influence_low
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_influence_mechanic_percent
+                value = 30
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_carol_influence_mechanic_percent value = 50 compare = less_than }
+        }
+        localization_key = monarchist_influence_medium
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_influence_mechanic_percent
+                value = 50
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_carol_influence_mechanic_percent value = 70 compare = less_than }
+        }
+        localization_key = monarchist_influence_high
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_influence_mechanic_percent
+                value = 70
+                compare = greater_than_or_equals
+            }
+        }
+        localization_key = monarchist_influence_dictator
+    }
+    text = {
+        localization_key = monarchist_influence_none
+    }
+}
+
+
+defined_text = { # Country
+    name = GetMechanicPoliticalMoodCamarilla
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_camarilla_influence_mechanic_percent
+                value = 10
+                compare = less_than
+            }
+        }
+        localization_key = monarchist_influence_none
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_camarilla_influence_mechanic_percent
+                value = 10
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 40 compare = less_than }
+        }
+        localization_key = monarchist_influence_low
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_camarilla_influence_mechanic_percent
+                value = 40
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 60 compare = less_than }
+        }
+        localization_key = monarchist_influence_medium
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_camarilla_influence_mechanic_percent
+                value = 60
+                compare = greater_than_or_equals
+            }
+        }
+        localization_key = monarchist_influence_high
+    }
+    text = {
+        localization_key = monarchist_influence_none
+    }
+}
+
+defined_text = { # Country
+    name = GetMechanicPoliticalMoodLupescu
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_lupescu_influence_mechanic_percent
+                value = 10
+                compare = less_than
+            }
+        }
+        localization_key = monarchist_influence_none
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_lupescu_influence_mechanic_percent
+                value = 10
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 40 compare = less_than }
+        }
+        localization_key = monarchist_influence_low
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_lupescu_influence_mechanic_percent
+                value = 40
+                compare = greater_than_or_equals
+            }
+            check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 60 compare = less_than }
+        }
+        localization_key = monarchist_influence_medium
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_lupescu_influence_mechanic_percent
+                value = 60
+                compare = greater_than_or_equals
+            }
+        }
+        localization_key = monarchist_influence_high
+    }
+    text = {
+        localization_key = monarchist_influence_none
+    }
+}
+
+defined_text = {
+    name = GetCarolPopularityMechanic
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_popularity_percent
+                value = 33
+                compare = less_than
+            }
+        }
+        localization_key = carol_popularity_mechanic_low
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_popularity_percent
+                value = 33
+                compare = greater_than_or_equals
+            }
+            check_variable = {
+                var = ROM_carol_popularity_percent
+                value = 67
+                compare = less_than
+            }
+        }
+        localization_key = carol_popularity_mechanic_medium
+    }
+    text = {
+        trigger = {
+            original_tag = ROM
+            check_variable = {
+                var = ROM_carol_popularity_percent
+                value = 67
+                compare = greater_than_or_equals
+            }
+        }
+        localization_key = carol_popularity_mechanic_high
+    }
+    text = {
+        localization_key = carol_popularity_mechanic_none
+    }
+}
+
+defined_text = {
+    name = GetCamarillaInfluenceModifiers
+    text = {
+        trigger = { has_idea = ROM_camarilla_contract_network }
+        localization_key = ROM_camarilla_active_modifiers
+    }
+    text = {
+        localization_key = ROM_influence_no_passive_modifiers
+    }
+}
+
+defined_text = {
+    name = GetLupescuInfluenceModifiers
+    text = {
+        trigger = { has_idea = ROM_lupescu_network }
+        localization_key = ROM_lupescu_active_modifiers
+    }
+    text = {
+        localization_key = ROM_influence_no_passive_modifiers
+    }
+}

@@ -1,0 +1,24 @@
+# Iron Dawn: Ottoman vassals get Ottoman-era names and flags while Turkey is on the Ottoman path
+on_actions = {
+	on_weekly_TUR = {
+		effect = {
+			if = {
+				limit = { has_completed_focus = TUR_pivot_to_the_past }
+				every_subject_country = {
+					limit = {
+						TUR_ott_vassal_has_design = yes
+						NOT = { has_country_flag = TUR_ott_vassal_flag }
+					}
+					TUR_ott_vassal_apply = yes
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = TUR_ott_vassal_flag
+					NOT = { is_subject_of = ROOT }
+				}
+				TUR_ott_vassal_drop = yes
+			}
+		}
+	}
+}

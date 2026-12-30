@@ -1,0 +1,157 @@
+AST_st_production = { 
+	allowed = {
+		original_tag = AST
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = infantry_equipment
+		value = 4
+	}
+
+}
+AST_st_production = { 
+	allowed = {
+		original_tag = AST
+	}
+	enable = {
+		num_of_military_factories > 4
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = train_equipment
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 1
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = anti_air_equipment
+		value = 2
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = support_equipment
+		value = 3
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = anti_tank_equipment
+		value = 4
+	}
+}
+AST_build_civillian_factories = {
+	allowed = {
+		OR = { 
+			original_tag = AST
+			original_tag = NZL
+		}
+	}
+	enable = {
+		date < 1938.2.15
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 517
+		value = 5000
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 518
+		value = 5000
+	}
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 50
+	}
+	ai_strategy = {
+		type = building_target
+		id = fuel_silo
+		value = -150
+	}
+	ai_strategy = {
+		type = building_target
+		id = rail_way
+		value = -150
+	}
+}
+AST_build_military_factories = {
+	allowed = {
+		OR = { 
+			original_tag = AST
+			original_tag = NZL
+		}
+	}
+	enable = {
+		date > 1938.2.15
+	}
+	abort = {
+		date > 1942.1.1
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 517
+		value = 2000
+	}
+	ai_strategy = {
+		type = factory_build_score_factor
+		target = 518
+		value = 1900
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 70
+	}
+}
+AST_and_NZL_st_tech = { 
+	allowed = {
+		OR = { 
+			original_tag = AST
+			original_tag = NZL
+		}
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research_tech
+		id = concentrated_industry
+		value = 7000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = concentrated_industry
+		value = 7000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = interwar_antitank
+		value = 7000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 7000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = tech_support2
+		value = 7000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_support2
+		value = 7000
+	}
+}

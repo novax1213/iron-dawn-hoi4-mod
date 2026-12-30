@@ -1,0 +1,148 @@
+# Iron Dawn: Barış görüşmesi (savaştaki iki ülke birbirine barış teklifi / talep gönderir)
+# Açma butonu: EiF'in "diğer diplomatik eylemler" panelinde (_eif_letter_scripted_guis.txt), sadece savaştaysak tıklanır.
+# Seçim değişkenleri (oyuncu ülkesinde):
+#   reborn_peace_target  : görüşülen ülke
+#   reborn_peace_tab     : 0 = barış (güvercin), 1 = talepler (kılıç)
+#   reborn_peace_choice  : 1 beyaz barış, 2 ateşkes, 3 şartlı teslim, 4 tam teslim
+#   reborn_peace_d_*     : seçili talepler (bayrak)
+# Gönderilince seçim "reborn_peace_s_*" olarak dondurulur (reborn_peace_send); karşı taraf bu kopyaya cevap verir.
+scripted_gui = {
+	reborn_peace_screen = {
+		context_type = player_context
+		window_name = "reborn_peace_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			has_country_flag = reborn_peace_open
+			has_variable = reborn_peace_target
+		}
+
+        properties = { id_peace_flag = { image = "[?reborn_peace_target.GetFlag]" } }
+
+		effects = {
+
+
+			reborn_peace_opt1_click = { set_variable = { reborn_peace_choice = 1 } }
+			reborn_peace_opt1_sel_click = { set_variable = { reborn_peace_choice = 0 } }
+			reborn_peace_opt2_click = { set_variable = { reborn_peace_choice = 2 } }
+			reborn_peace_opt2_sel_click = { set_variable = { reborn_peace_choice = 0 } }
+			reborn_peace_opt3_click = { set_variable = { reborn_peace_choice = 3 } }
+			reborn_peace_opt3_sel_click = { set_variable = { reborn_peace_choice = 0 } }
+			reborn_peace_opt4_click = { set_variable = { reborn_peace_choice = 4 } }
+			reborn_peace_opt4_sel_click = { set_variable = { reborn_peace_choice = 0 } }
+			# Toprak almak ile kaynak hakkı aynı eyaletler için, ikisi birlikte seçilemez
+			reborn_peace_dem_conquer_click = {
+				set_country_flag = reborn_peace_d_conquer
+				clr_country_flag = reborn_peace_d_resources
+			}
+			reborn_peace_dem_resources_click = {
+				set_country_flag = reborn_peace_d_resources
+				clr_country_flag = reborn_peace_d_conquer
+			}
+			reborn_peace_dem_subjugate_click = { set_country_flag = reborn_peace_d_subjugate }
+			reborn_peace_dem_reparations_click = { set_country_flag = reborn_peace_d_reparations }
+			reborn_peace_dem_conquer_sel_click = { clr_country_flag = reborn_peace_d_conquer }
+			reborn_peace_dem_subjugate_sel_click = { clr_country_flag = reborn_peace_d_subjugate }
+			reborn_peace_dem_resources_sel_click = { clr_country_flag = reborn_peace_d_resources }
+			reborn_peace_dem_reparations_sel_click = { clr_country_flag = reborn_peace_d_reparations }
+			reborn_peace_d_exit_click = { clr_country_flag = reborn_peace_open }
+			reborn_peace_p_exit_click = { clr_country_flag = reborn_peace_open }
+			reborn_peace_d_send_click = { reborn_peace_send = yes }
+			reborn_peace_p_send_click = { reborn_peace_send = yes }
+		}
+
+		triggers = {
+
+
+
+
+			reborn_peace_d_corner_l_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_corner_r_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_header_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_title_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_progress_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_panel_l_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_panel_r_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_dem_conquer_visible = { check_variable = { reborn_peace_tab = 1 } NOT = { has_country_flag = reborn_peace_d_conquer } }
+			reborn_peace_dem_conquer_sel_visible = { check_variable = { reborn_peace_tab = 1 } has_country_flag = reborn_peace_d_conquer }
+			reborn_peace_dem_subjugate_visible = { check_variable = { reborn_peace_tab = 1 } NOT = { has_country_flag = reborn_peace_d_subjugate } }
+			reborn_peace_dem_subjugate_sel_visible = { check_variable = { reborn_peace_tab = 1 } has_country_flag = reborn_peace_d_subjugate }
+			reborn_peace_dem_resources_visible = { check_variable = { reborn_peace_tab = 1 } NOT = { has_country_flag = reborn_peace_d_resources } }
+			reborn_peace_dem_resources_sel_visible = { check_variable = { reborn_peace_tab = 1 } has_country_flag = reborn_peace_d_resources }
+			reborn_peace_dem_reparations_visible = { check_variable = { reborn_peace_tab = 1 } NOT = { has_country_flag = reborn_peace_d_reparations } }
+			reborn_peace_dem_reparations_sel_visible = { check_variable = { reborn_peace_tab = 1 } has_country_flag = reborn_peace_d_reparations }
+			reborn_peace_d_summary_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_exit_visible = { check_variable = { reborn_peace_tab = 1 } }
+			reborn_peace_d_pending_visible = { check_variable = { reborn_peace_tab = 1 } has_country_flag = reborn_peace_pending var:reborn_peace_target = { has_war_with = ROOT } }
+			reborn_peace_d_nowar_visible = { check_variable = { reborn_peace_tab = 1 } var:reborn_peace_target = { NOT = { has_war_with = ROOT } } }
+			reborn_peace_d_send_visible = { check_variable = { reborn_peace_tab = 1 } }
+
+
+            id_peace_panel_visible = { check_variable = { reborn_peace_tab = 0 } }
+            id_peace_heading_visible = { check_variable = { reborn_peace_tab = 0 } }
+            id_peace_partner_visible = { check_variable = { reborn_peace_tab = 0 } }
+            id_peace_flag_visible = { check_variable = { reborn_peace_tab = 0 } }
+            reborn_peace_card1_icon_visible = { check_variable = { reborn_peace_tab = 0 } }
+            reborn_peace_card1_title_visible = { check_variable = { reborn_peace_tab = 0 } }
+            reborn_peace_card1_desc_visible = { check_variable = { reborn_peace_tab = 0 } }
+            id_peace_unselected_visible = { check_variable = { reborn_peace_tab = 0 } NOT = { check_variable = { reborn_peace_choice > 0 } } NOT = { has_country_flag = reborn_peace_pending } var:reborn_peace_target = { has_war_with = ROOT } }
+			reborn_peace_p_exit_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_opt1_visible = { check_variable = { reborn_peace_tab = 0 } NOT = { check_variable = { reborn_peace_choice = 1 } } }
+			reborn_peace_opt1_sel_visible = { check_variable = { reborn_peace_tab = 0 } check_variable = { reborn_peace_choice = 1 } }
+			reborn_peace_p_nowar_visible = { check_variable = { reborn_peace_tab = 0 } var:reborn_peace_target = { NOT = { has_war_with = ROOT } } }
+			reborn_peace_p_send_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_p_pending_visible = { check_variable = { reborn_peace_tab = 0 } has_country_flag = reborn_peace_pending var:reborn_peace_target = { has_war_with = ROOT } }
+			reborn_peace_opt3_visible = { check_variable = { reborn_peace_tab = 0 } NOT = { check_variable = { reborn_peace_choice = 3 } } }
+			reborn_peace_opt3_sel_visible = { check_variable = { reborn_peace_tab = 0 } check_variable = { reborn_peace_choice = 3 } }
+			reborn_peace_card3_title_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card3_desc_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card3_icon_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_opt2_visible = { check_variable = { reborn_peace_tab = 0 } NOT = { check_variable = { reborn_peace_choice = 2 } } }
+			reborn_peace_opt2_sel_visible = { check_variable = { reborn_peace_tab = 0 } check_variable = { reborn_peace_choice = 2 } }
+			reborn_peace_card2_title_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card2_desc_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card2_icon_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_opt4_visible = { check_variable = { reborn_peace_tab = 0 } NOT = { check_variable = { reborn_peace_choice = 4 } } }
+			reborn_peace_opt4_sel_visible = { check_variable = { reborn_peace_tab = 0 } check_variable = { reborn_peace_choice = 4 } }
+			reborn_peace_card4_title_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card4_desc_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_card4_icon_visible = { check_variable = { reborn_peace_tab = 0 } }
+			reborn_peace_p_send_click_enabled = {
+				NOT = { has_country_flag = reborn_peace_pending }
+				var:reborn_peace_target = {
+                    has_war_with = ROOT
+                    OR = { is_ai = yes NOT = { idpt_offer_valid = yes } }
+                }
+                check_variable = { reborn_peace_choice > 0 }
+			}
+			reborn_peace_d_send_click_enabled = {
+				NOT = { has_country_flag = reborn_peace_pending }
+				var:reborn_peace_target = { has_war_with = ROOT }
+				OR = {
+					has_country_flag = reborn_peace_d_conquer
+					has_country_flag = reborn_peace_d_subjugate
+					has_country_flag = reborn_peace_d_resources
+					has_country_flag = reborn_peace_d_reparations
+				}
+			}
+		}
+	}
+
+    idpt_inbox_gui = {
+        context_type = player_context
+        window_name = "idpt_inbox"
+        ai_enabled = { always = no }
+        visible = { is_ai = no idpt_offer_valid = yes }
+        properties = { idpt_flag = { image = "[?idpt_offer_from.GetFlag]" } }
+        effects = {
+            idpt_accept_click = { idpt_reply_accept = yes }
+            idpt_decline_click = { idpt_reply_decline = yes }
+        }
+        triggers = {
+            idpt_pic1_visible = { var:idpt_offer_from = { check_variable = { reborn_peace_s_choice = 1 } } }
+            idpt_pic2_visible = { var:idpt_offer_from = { check_variable = { reborn_peace_s_choice = 2 } } }
+            idpt_pic3_visible = { var:idpt_offer_from = { check_variable = { reborn_peace_s_choice = 3 } } }
+            idpt_pic4_visible = { var:idpt_offer_from = { check_variable = { reborn_peace_s_choice = 4 } } }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            if = {
+                limit = { country_exists = TUR }
+                TUR = { iron_dawn_tur_sync_radical_laws = yes }
+            }
+        }
+    }
+    on_daily_TUR = {
+        effect = {
+            if = {
+                limit = { tag = TUR }
+                iron_dawn_tur_sync_radical_laws = yes
+            }
+        }
+    }
+}

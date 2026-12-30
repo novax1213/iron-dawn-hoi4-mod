@@ -1,0 +1,94 @@
+# Iron Dawn: Diplomasi ekranının Actions listesinde vanilla "Justify War goal" satırının üstüne
+# çizilen "Ultimatum" satırı. Tıklanınca ultimatom penceresi açılır (reborn_ult_open).
+# Ultimatom reddedilince başlayan savaş hazırlığı bitince (sağ üstteki geri sayım) savaş hedefi verilir ve oyuncu
+# bir üstteki kendi "Declare war" satırımızla savaş ilan eder (common/scripted_guis/reborn_dwar_scripted_gui.txt).
+#
+# Satır, listenin kaydırılan kutusunun (diplomatic_actions) içine eklenir, böylece liste kaydırılınca
+# onunla birlikte kayar. Justify'ın sırası görünen EiF eylemlerine göre 1, 2 ya da 3 olur; her sıra için
+# ayrı bir pencere var ve sadece doğru olanı görünür.
+# Koşullar: common/scripted_triggers/reborn_ult_triggers.txt
+# Pencereler: interface/reborn_ultrow.gui
+scripted_gui = {
+	# Önünde EiF satırı yok: Declare war 0. satır, Justify 1. satır
+	reborn_ultrow_0 = {
+		context_type = selected_country_context
+		window_name = "reborn_ultrow_window_0"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			NOT = { reborn_ultrow_trade = yes }
+			NOT = { reborn_ultrow_recall = yes }
+		}
+
+		effects = {
+			reborn_ultrow_btn_click = { reborn_ult_open = yes }
+			reborn_ultrow_btn_off_click = { reborn_ult_open = yes }
+		}
+
+		triggers = {
+			reborn_ultrow_btn_visible = { reborn_war_can_declare = yes }
+			reborn_ultrow_btn_off_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_ultrow_btn_off_click_enabled = { always = no }
+		}
+	}
+
+	# Önünde bir EiF satırı var (Trade Deal / Cancel Trade Deal ya da Recall Volunteers): Justify 2. satır
+	reborn_ultrow_1 = {
+		context_type = selected_country_context
+		window_name = "reborn_ultrow_window_1"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			OR = {
+				AND = {
+					reborn_ultrow_trade = yes
+					NOT = { reborn_ultrow_recall = yes }
+				}
+				AND = {
+					reborn_ultrow_recall = yes
+					NOT = { reborn_ultrow_trade = yes }
+				}
+			}
+		}
+
+		effects = {
+			reborn_ultrow_btn_click = { reborn_ult_open = yes }
+			reborn_ultrow_btn_off_click = { reborn_ult_open = yes }
+		}
+
+		triggers = {
+			reborn_ultrow_btn_visible = { reborn_war_can_declare = yes }
+			reborn_ultrow_btn_off_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_ultrow_btn_off_click_enabled = { always = no }
+		}
+	}
+
+	# Önünde iki EiF satırı var (ticaret satırı ve Recall Volunteers): Justify 3. satır
+	reborn_ultrow_2 = {
+		context_type = selected_country_context
+		window_name = "reborn_ultrow_window_2"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			reborn_ultrow_trade = yes
+			reborn_ultrow_recall = yes
+		}
+
+		effects = {
+			reborn_ultrow_btn_click = { reborn_ult_open = yes }
+			reborn_ultrow_btn_off_click = { reborn_ult_open = yes }
+		}
+
+		triggers = {
+			reborn_ultrow_btn_visible = { reborn_war_can_declare = yes }
+			reborn_ultrow_btn_off_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_ultrow_btn_off_click_enabled = { always = no }
+		}
+	}
+}

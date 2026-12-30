@@ -1,0 +1,111 @@
+IRON_DAWN_ITA_ethiopia_first = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = ETH
+		date < 1937.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = garrison value = -9999 }
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = { is_on_continent = europe }
+		value = -500
+	}
+	ai_strategy = { type = front_unit_request tag = ETH value = 50 }
+}
+
+IRON_DAWN_ITA_plan_vs_ethiopia_first = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = ETH
+		date < 1936.2.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = ETH
+		ratio = 0.0
+		priority = 700
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+IRON_DAWN_ITA_garrison_after_africa_vs_players = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = ENG
+		surrender_progress < 0.2
+		448 = { NOT = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } } }
+		451 = { NOT = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } } }
+		OR = {
+			ENG = { is_ai = no }
+			USA = { is_ai = no }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = garrison value = 60 }
+}
+
+IRON_DAWN_ITA_garrison_after_africa_vs_ai = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_war_with = ENG
+		surrender_progress < 0.2
+		448 = { NOT = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } } }
+		451 = { NOT = { controller = { OR = { tag = ITA is_in_faction_with = ITA } } } }
+		ENG = { is_ai = yes }
+		USA = { is_ai = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = garrison value = 20 }
+}
+
+IRON_DAWN_ITA_no_troops_on_friendly_borders = {
+	allowed = { original_tag = ITA }
+	enable = {
+		NOT = { has_war_with = GER }
+		NOT = { has_war_with = AUS }
+		NOT = { has_war_with = SWI }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request tag = GER value = -100 }
+	ai_strategy = { type = front_unit_request tag = AUS value = -100 }
+	ai_strategy = { type = front_unit_request tag = SWI value = -100 }
+	ai_strategy = { type = front_unit_request tag = HUN value = -100 }
+}
+
+IRON_DAWN_ITA_prepare_vs_france = {
+	allowed = { original_tag = ITA }
+	enable = {
+		country_exists = FRA
+		NOT = { has_war_with = FRA }
+		FRA = { has_capitulated = no }
+		OR = {
+			has_wargoal_against = FRA
+			FRA = { has_war_with = GER }
+			any_other_country = {
+				is_in_faction_with = ROOT
+				has_war_with = FRA
+			}
+			threat > 0.6
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = prepare_for_war id = FRA value = 200 }
+	ai_strategy = { type = front_unit_request tag = FRA value = 60 }
+}
+
+IRON_DAWN_ITA_prepare_vs_yugoslavia = {
+	allowed = { original_tag = ITA }
+	enable = {
+		country_exists = YUG
+		NOT = { has_war_with = YUG }
+		NOT = { YUG = { is_subject_of = ITA } }
+		has_wargoal_against = YUG
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = prepare_for_war id = YUG value = 200 }
+}

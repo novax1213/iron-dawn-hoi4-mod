@@ -1,0 +1,14 @@
+# Iron Dawn: the Tibet campaign spirit ends once Tibet is gone (annexed by event or by war).
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = {
+					has_idea = IRON_DAWN_CHI_tibet_campaign_idea
+					NOT = { country_exists = TIB }
+				}
+				remove_ideas = IRON_DAWN_CHI_tibet_campaign_idea
+			}
+		}
+	}
+}

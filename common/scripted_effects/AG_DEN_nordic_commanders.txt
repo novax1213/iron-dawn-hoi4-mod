@@ -1,0 +1,161 @@
+# Run by the country that forms Scandinavia. Only its Nordic puppets join: commanders, army, navy, air force and stockpile.
+# Nordic countries that were annexed earlier give nothing.
+REBORN_scandinavia_absorb_puppets = {
+	if = {
+		limit = {
+			NOT = { tag = SWE }
+			SWE = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		SWE = {
+			every_unit_leader = {
+				include_invisible = yes
+				limit = {
+					is_country_leader = no
+				}
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = SWE
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = NOR }
+			NOR = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		NOR = {
+			every_unit_leader = {
+				include_invisible = yes
+				limit = {
+					is_country_leader = no
+				}
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = NOR
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = DEN }
+			DEN = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		DEN = {
+			every_unit_leader = {
+				include_invisible = yes
+				limit = {
+					is_country_leader = no
+				}
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = DEN
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = FIN }
+			FIN = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		FIN = {
+			every_unit_leader = {
+				include_invisible = yes
+				limit = {
+					is_country_leader = no
+				}
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		if = {
+			limit = { has_character = FIN_carl_mannerheim }
+			remove_country_leader_role = {
+				character = FIN_carl_mannerheim
+				ideology = oligarchism
+			}
+		}
+		annex_country = {
+			target = FIN
+			transfer_troops = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { tag = ICE }
+			ICE = {
+				exists = yes
+				is_subject_of = ROOT
+			}
+		}
+		ICE = {
+			every_unit_leader = {
+				include_invisible = yes
+				limit = {
+					is_country_leader = no
+				}
+				set_nationality = ROOT
+			}
+			transfer_units_fraction = {
+				target = ROOT
+				size = 1
+				stockpile_ratio = 1
+				army_ratio = 1
+				navy_ratio = 1
+				air_ratio = 1
+			}
+		}
+		annex_country = {
+			target = ICE
+			transfer_troops = yes
+		}
+	}
+}

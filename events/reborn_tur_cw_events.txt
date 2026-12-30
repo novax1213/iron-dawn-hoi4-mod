@@ -1,0 +1,204 @@
+add_namespace = reborn_tur_cw
+
+# One new state per day, while the Turkish civil war is ongoing.
+country_event = {
+	id = reborn_tur_cw.40
+	hidden = yes
+	is_triggered_only = yes
+	trigger = {
+		has_global_flag = TUR_cw3_offensives_active
+		has_country_flag = TUR_cw3_player
+		has_civil_war = yes
+	}
+	immediate = {
+		random_state = {
+			limit = {
+				NOT = { has_state_flag = TUR_cw3_offensive_seen }
+				OR = {
+					state = 49
+					state = 1145
+					state = 339
+					state = 340
+					state = 1146
+					state = 341
+					state = 342
+					state = 343
+					state = 1147
+					state = 344
+					state = 345
+					state = 346
+					state = 1148
+					state = 347
+					state = 348
+					state = 349
+					state = 353
+					state = 354
+					state = 1149
+					state = 355
+					state = 356
+					state = 1150
+					state = 797
+					state = 798
+					state = 799
+					state = 800
+					state = 1089
+					state = 1090
+					state = 1091
+				}
+				owner = {
+					OR = {
+						tag = ROOT
+						AND = {
+							has_country_flag = TUR_cw3_kem
+							check_variable = { TUR_cw3_democratic_offensives_applied < 7 }
+						}
+					}
+				}
+			}
+			set_state_flag = TUR_cw3_offensive_seen
+			set_state_flag = TUR_cw3_unplanned_offensive
+			add_dynamic_modifier = { modifier = unplanned_offensive }
+			owner = {
+				if = {
+					limit = { has_country_flag = TUR_cw3_kem }
+					add_to_variable = { TUR_cw3_democratic_offensives_applied = 1 }
+				}
+			}
+			ROOT = { country_event = { id = reborn_tur_cw.40 days = 1 } }
+		}
+	}
+}
+
+# the civil war breaks out
+country_event = {
+	id = reborn_tur_cw.1
+	title = reborn_tur_cw.1.t
+	desc = reborn_tur_cw.1.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.1.a
+	}
+}
+
+# the Kemalist junta is beaten
+country_event = {
+	id = reborn_tur_cw.10
+	title = reborn_tur_cw.10.t
+	desc = reborn_tur_cw.10.d
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.10.a
+		add_political_power = 100
+		add_stability = 0.05
+		add_war_support = 0.05
+	}
+}
+
+# the Kurdish front is quiet
+country_event = {
+	id = reborn_tur_cw.11
+	title = reborn_tur_cw.11.t
+	desc = reborn_tur_cw.11.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.11.a
+		add_political_power = 75
+		add_stability = 0.03
+	}
+}
+
+# both enemies are gone
+country_event = {
+	id = reborn_tur_cw.12
+	title = reborn_tur_cw.12.t
+	desc = reborn_tur_cw.12.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.12.a
+		remove_ideas = TUR_cw3_revolution_ns
+		add_ideas = TUR_cw3_red_republic_ns
+		add_stability = 0.1
+		add_war_support = 0.1
+	}
+}
+
+# a Soviet shipment has arrived
+country_event = {
+	id = reborn_tur_cw.20
+	title = reborn_tur_cw.20.t
+	desc = reborn_tur_cw.20.d
+	picture = GFX_report_event_soviet_tanks
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.20.a
+	}
+}
+
+# Baghdad decides whether to cede the Kurdish claims it still owns and controls.
+country_event = {
+	id = reborn_tur_cw.30
+	title = reborn_tur_cw.30.t
+	desc = reborn_tur_cw.30.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_tur_cw.30.a
+		trigger = {
+			country_exists = KUR
+			NOT = { has_war_with = FROM }
+			NOT = { has_war_with = KUR }
+			any_owned_state = {
+				is_controlled_by = ROOT
+				TUR_baghdad_kurdish_state = yes
+			}
+		}
+		ai_chance = { base = 100 }
+		every_owned_state = {
+			limit = {
+				is_controlled_by = ROOT
+				TUR_baghdad_kurdish_state = yes
+			}
+			display_individual_scopes = yes
+			transfer_state_to = KUR
+		}
+		FROM = { country_event = { id = reborn_tur_cw.31 } }
+	}
+	option = {
+		name = reborn_tur_cw.30.b
+		ai_chance = { base = 0 }
+		FROM = { country_event = { id = reborn_tur_cw.32 } }
+	}
+}
+
+country_event = {
+	id = reborn_tur_cw.31
+	title = reborn_tur_cw.31.t
+	desc = reborn_tur_cw.31.d
+	is_triggered_only = yes
+	option = { name = reborn_tur_cw.31.a }
+}
+
+country_event = {
+	id = reborn_tur_cw.32
+	title = reborn_tur_cw.32.t
+	desc = reborn_tur_cw.32.d
+	is_triggered_only = yes
+	option = { name = reborn_tur_cw.32.a }
+}
+
+# Administrative cooperation leaves the protectorate autonomous.
+country_event = {
+	id = reborn_tur_cw.33
+	title = reborn_tur_cw.33.t
+	desc = reborn_tur_cw.33.d
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_cw.33.a
+		add_stability = 0.02
+	}
+}

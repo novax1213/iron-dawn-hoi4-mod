@@ -1,0 +1,162 @@
+# LSM meta: Germany - light tanks for the recon companies, fighters over CAS, and less guns/support equipment from 1941
+
+LSM_GER_light_tanks_for_recon = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1938.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = light_tank_chassis
+		value = 3
+	}
+}
+
+LSM_GER_fighters_over_cas = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1939.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = -70
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = cas
+		value = -30
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 40
+	}
+}
+
+LSM_GER_1941_equipment_brake = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = -50
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = -50
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = infantry_equipment
+		value = -5
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = support_equipment
+		value = -5
+	}
+}
+
+# LSM meta: the German navy is convoys first, destroyers second
+LSM_GER_convoys_over_destroyers = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1938.6.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 40
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = -30
+	}
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = convoy
+		value = 4
+	}
+}
+
+# LSM meta: Germany stays out of Africa
+LSM_GER_avoid_africa = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_ai = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = area_priority
+		id = africa
+		value = -300
+	}
+	ai_strategy = {
+		type = area_priority
+		id = north_africa
+		value = -300
+	}
+	ai_strategy = {
+		type = area_priority
+		id = suez
+		value = -300
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = africa
+		value = -300
+	}
+	ai_strategy = {
+		type = front_unit_request
+		area = north_africa
+		value = -300
+	}
+	ai_strategy = {
+		type = invasion_unit_request
+		area = north_africa
+		value = -300
+	}
+}
+
+# LSM meta: one month before the declaration the German army lines up on the Soviet border
+LSM_GER_soviet_staging = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_ai = yes
+		date > 1941.5.21
+		NOT = { has_war_with = SOV }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 400
+	}
+}

@@ -1,0 +1,1244 @@
+characters = {
+	EGY_aziz_ezzat = { 
+		name="Aziz Ezzat"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_aziz_ezzat.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_aziz_ezzat_small.dds"
+			}
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_aziz_ezzat.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_aziz_ezzat_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = aziz_ezzat
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				smooth_talking_charmer
+			}
+		}
+		field_marshal={
+			traits = { EGY_aristocrat old_guard cavalry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 3
+		}
+	}
+	EGY_abbas_ii = {
+		name="Abbas II"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_photos/ccl_Abbas_Hilmi_II.dds"
+			}
+		}
+	}
+	EGY_victor_tait = {
+		name="Victor Tait"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_victor_tait_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = EGY_victor_tait
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_victor_taits_legacy
+				NOT = {
+					has_war_with = CAN
+				}
+			}
+			traits = {
+				air_chief_reform_2
+			}
+		}
+	}
+	EGY_abdel_hakim_amer = {
+		name="Abdel Hakim Amer"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_abdel_hakim_amer.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_abdel_hakim_amer_small.dds"
+			}
+		}
+		corps_commander={
+			traits = { trait_reckless }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id=6987
+		}
+	}
+	EGY_ahmed_hussayn = {
+		name="Ahmed Hussayn"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_ahmed_hussayn.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_ahmed_hussayn_small.dds"
+			}
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_ahmed_hussayn.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_ahmed_hussayn_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_ahmed_hussayn
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_government = fascism
+			}
+			traits = {
+				sharp_tongued_lawyer
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal={
+			traits = { politically_connected infantry_officer harsh_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id=6988
+			visible = {
+				has_government = fascism
+			}
+		}
+	}
+	EGY_abbud_pasha = {
+		name="Abbud Pasha"
+		portraits={
+			civilian={
+				small = "gfx/leaders/reborn_cmd/EGY_ahmed_abboud_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_abbud_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				captain_of_industry
+			}
+		}
+	}
+	EGY_abd_al_rahman_al_mahdi ={
+		name="Abd al-Rahman al-Mahdi"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_abd_al_rahman_al_mahdi.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_abd_al_rahman_al_mahdi_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_abd_al_rahman_al_mahdi
+			allowed = {
+				original_tag = EGY
+			}
+			visible = {
+				NOT = {
+					country_exists = SUD
+				}
+			}
+			available = {
+				NOT = {
+					country_exists = SUD
+				}
+				any_owned_state = {
+					is_core_of = SUD
+					is_core_of = EGY
+				}
+			}
+			traits = {
+				EGY_sudanese_nationalist_figure
+			}
+		}
+		country_leader={
+			ideology = theocracy
+			traits = { religious_figure }
+			expire="1965.1.1"
+			id=-1
+		}
+	}
+	EGY_wilhelm_fahrmbacher = {
+		name="Wilhelm Fahrmbacher"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_wilhelm_fahrmbacher_small.dds"
+				large="gfx/leaders/reborn_cmd/EGY_p_wilhelm_fahrmbacher.dds"
+			}
+		}
+		advisor={
+			slot = high_command
+			idea_token = wilhelm_fahrmbacher
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				NOT = {
+					has_war_with = GER
+				}
+				has_country_flag = EGY_GER_sent_advisors
+			}
+			on_add = {
+				ISR = {
+					add_opinion_modifier = { target = EGY modifier = recruited_german_officers }
+				}
+			}
+			on_remove = {
+				ISR = {
+					remove_opinion_modifier = { target = EGY modifier = recruited_german_officers }
+				}
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 2.000
+			}
+		}
+	}
+	EGY_zakaria_mohieddin = {
+		name="Zakaria Mohieddin"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_zakaria_mohieddin_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_zakaria_mohieddin
+			allowed = {
+				original_tag = EGY
+				has_dlc = "La Resistance"
+			}
+			available = {
+				has_intelligence_agency = yes
+			}
+			traits = {
+				head_of_intelligence
+			}
+		}
+	}
+	EGY_salama_moussa = {
+		name="Salama Moussa"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_salama_moussa_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_salama_moussa
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				always = no
+				NOT  = {
+					has_autonomy_state  = autonomy_supervised_state
+				}
+			}
+			traits = {
+				communist_revolutionary
+			}
+		}
+	}
+	EGY_talaat_harb = {
+		name="Talaat Harb"
+		portraits={
+			civilian={
+				small = "gfx/leaders/reborn_cmd/EGY_talaat_harb_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_talaat_harb
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_banque_misr
+			}
+			traits = {
+				financial_expert
+			}
+		}
+	}
+	EGY_mahmoud_hamza_pasha = {
+		name="Mahmoud Hamza Pasha"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_mahmoud_hamza_pasha.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_mahmoud_hamza_pasha_small.dds"
+			}
+		}
+		advisor={
+			slot = navy_chief
+			idea_token = EGY_mahmoud_hamza_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				navy_chief_decisive_battle_1
+			}
+			cost = 50
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		navy_leader = {
+			traits = { gentlemanly }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 2
+			legacy_id = -1
+		}
+	}
+	EGY_gamal_abdel_nasser = {
+		name="Gamal Abdel Nasser"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_gamal_abdel_nasser.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_gamal_abdel_nasser_small.dds"
+			}
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_gamal_abdel_nasser.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_gamal_abdel_nasser_small.dds"
+			}
+		}
+		corps_commander={
+			traits = { career_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 6985
+		}
+	}
+	EGY_ismail_sidky = {
+		name="Ismail Sidky"
+		portraits={
+			civilian={
+				small = "gfx/leaders/reborn_cmd/EGY_ismail_sidky_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_ismail_sidky
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+
+			}
+			traits = {
+				silent_workhorse
+			}
+		}
+	}
+	EGY_mohammed_ali_tewfik = {
+		name="Mohammed Ali Tewfik"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_mohammed_ali_tewfik_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_mohammed_ali_tewfik
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_restore_the_1930_constitution
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				staunch_monarchist
+			}
+		}
+	}
+	EGY_mustafa_al_nahhas = {
+		name="Mustafa El-Nahhas"
+		portraits={
+			civilian={
+				large = "gfx/leaders/reborn_cmd/EGY_mostafa_el_nahas.dds"
+			}
+		}
+		country_leader ={
+			ideology=liberalism
+			expire="1965.1.1"
+			traits = {
+				liberal_grandee
+				r56_trait_opposed_to_fascism
+			}
+			id=-1
+		}
+	}
+	EGY_hussein_sirri_amer = { 
+		name="Hussein Sirri Amer"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_hussein_sirri_amer.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_hussein_sirri_amer_small.dds"
+			}
+		}
+		field_marshal={
+			traits = { EGY_aristocrat infantry_officer }
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id=6993
+		}
+	}
+	EGY_doria_shafik = {
+		name="Doria Shafik"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_doria_shafik_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_doria_shafik
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_government = democratic
+				has_completed_focus = EGY_support_womens_suffrage
+			}
+			traits = {
+				womens_figurehead
+			}
+		}
+	}
+	EGY_george_alexander_weir = {
+		name="George Alexander Weir"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_george_alexander_weir.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_george_alexander_weir_small.dds"
+			}
+		}
+	}
+	EGY_hussein_refki = { 
+		name="Hussein Refki"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_hussein_refki.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_hussein_refki_small.dds"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = EGY_hussein_refki
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal={
+			traits = { EGY_aristocrat old_guard meticulous skilled_staffer }
+			skill = 4
+			attack_skill = 2
+			defense_skill = 5
+			planning_skill = 2
+			logistics_skill = 4
+			legacy_id=6980
+		}
+	}
+	EGY_abdel_moneim_amin = { 
+		name="Abdel Moneim Amin"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_abdel_moneim_amin_small.dds"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = EGY_abdel_moneim_amin
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_chief_old_guard
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	EGY_hussein_sirri_pasha = { 
+		name="Hussein Sirri Pasha"
+		portraits={
+			civilian={
+				small = "gfx/leaders/reborn_cmd/EGY_hussein_sirri_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_hussein_sirri_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				quartermaster_general
+			}
+		}
+	}
+	EGY_mohamed_ahmed_sadek = {
+		name="Mohamed Ahmed Sadek"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_mohamed_ahmed_sadek.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_mohamed_ahmed_sadek_small.dds"
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer career_officer }
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = 6986
+		}
+	}
+	EGY_taha_hussein = {
+		name=EGY_taha_hussein
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_taha_hussein_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_taha_hussein
+			allowed = { original_tag = EGY }
+			available = { has_completed_focus = EGY_mansoura_agreement }
+			traits = { EGY_pharaonist }
+		}
+	}
+	EGY_ibrahim_abboud = { 
+		name="Ibrahim Abboud"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_ibrahim_abboud.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_ibrahim_abboud_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = army_chief
+			idea_token = EGY_ibrahim_abboud
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			visible = {
+				SUD = {
+					exists = no
+				}
+				
+				
+				
+				
+				
+				
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { unpopular harsh_leader cavalry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+			legacy_id = 6989
+			visible = {
+				SUD = {
+					exists = no
+				}
+				
+				
+				
+				
+				
+				
+			}
+		}
+	}
+	EGY_abdul_munim_riad = {
+		name="Abdul Munim Riad"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_abdul_munim_riad.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_abdul_munim_riad_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = high_command
+			idea_token = EGY_abdul_munim_riad
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_artillery_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { artillerist organizer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 6983
+		}
+	}
+	EGY_mohamed_naguib = {
+		name="Mohamed Naguib"
+		portraits={
+			army={
+				large = "gfx/leaders/reborn_cmd/EGY_mohamed_naguib.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_mohamed_naguib_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = EGY_mohamed_naguib
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				military_theorist
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { war_hero politically_connected armor_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = 6982
+		}
+	}
+	EGY_abdel_latif_boghdadi = {
+		name="Abdel Latif Boghdadi"
+		portraits={
+			army={
+				small = "gfx/leaders/reborn_cmd/EGY_abdel_latif_boghdadi_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = high_command
+			idea_token = EGY_abdel_latif_boghdadi
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				air_air_superiority_2
+			}
+		}
+	}
+	EGY_youssef_ramadan = {
+		name="Youssef Ramadan"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_youssef_ramadan_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = EGY_youssef_ramadan
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				naval_theorist
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	EGY_gamal_salem = {
+		name="Gamal Salem"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_gamal_salem_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = air_chief
+			idea_token = EGY_gamal_salem
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+		}
+	}
+	EGY_sameera_moussa = {
+		name = EGY_sameera_moussa
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/EGY_p_sameera_moussa.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_sameera_moussa_small.dds"
+			}
+		}
+
+		scientist = {
+			traits = { scientist_trait_nuclear_power_expert }
+			skills = {
+				specialization_nuclear = 1
+			}
+			visible = {
+				owner = {
+					has_completed_focus = EGY_study_nuclear_power
+				}
+			}
+		}
+	}
+	EGY_muhammad_anwar_sadat = {
+		name="Muhammad Anwar Sadat"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_muhammad_anwar_sadat.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_muhammad_anwar_sadat_small.dds"
+			}
+		}
+		corps_commander={
+			traits = { career_officer brilliant_strategist }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+	EGY_farida = {
+		name="Farida"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_farida.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_farida_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_farida
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_country_flag = EGY_royal_marriage_has_happened
+				OR = {
+					has_country_leader = {
+						character = EGY_farouk_i
+						ruling_only = yes
+					}
+					has_idea = EGY_farouk_i_idea
+				}
+			}
+			traits = {
+				queen_consort
+			}
+		}
+	}
+	EGY_hassan_al_banna = {
+		name="Hassan Al-Banna"
+		portraits={
+			civilian={
+				large = "gfx/leaders/reborn_cmd/EGY_hassan_al_banna.dds"
+			}
+		}
+		country_leader ={
+			ideology=islamism	
+			expire="1965.1.1"
+			traits = {
+				indomitable_perseverance
+				r56_trait_opposed_to_communism
+			}
+			id=-1
+		}
+	}
+	EGY_stewart_symes = {
+		name="Stewart Symes"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_stewart_symes.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_stewart_symes_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_stewart_symes
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				is_subject_of = ENG
+				NOT = {
+					has_country_leader = {
+						character = EGY_stewart_symes
+						ruling_only = yes
+					}
+				}
+			}
+			traits = {
+				imperial_land_owner
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		field_marshal = {
+			traits = { politically_connected infantry_officer caring_leader }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = 6991
+			visible = {
+				has_completed_focus = EGY_storm_abdeen_palace
+				has_country_leader = {
+					character = EGY_stewart_symes
+					ruling_only = yes
+				}
+			}
+		}
+	}
+	EGY_ahmed_ali_al_mwawi = {
+		name="Ahmed Ali al-Mwawi"
+		portraits={
+			army={
+				large = "gfx/leaders/reborn_cmd/EGY_p_ahmed_ali_al_mwawi.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_p_ahmed_ali_al_mwawi_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = high_command
+			idea_token = EGY_ahmed_ali_al_mwawi
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_logistics_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer trait_cautious }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 3
+			legacy_id = 6992
+		}
+	}
+	EGY_robert_gordon_finlayson = {
+		name="Robert Gordon-Finlayson"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_robert_gordon_finlayson.dds"
+				small= "gfx/leaders/reborn_cmd/EGY_p_robert_gordon_finlayson_small.dds"
+			}
+		}
+	}
+	EGY_sayyid_qutb = {
+		name="Sayyid Qutb"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_sayyid_qutb_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_sayyid_qutb
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_revolt_against_the_opressors
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				fierce_propagandist
+			}
+		}
+	}
+	EGY_muhammad_mahmoud_pasha = {
+		name="Muhammad Mahmoud Pasha"
+		portraits={
+			civilian={
+				small="gfx/leaders/reborn_cmd/EGY_p_muhammad_mahmoud_pasha_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_muhammad_mahmoud_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_mansoura_agreement
+				NOT = {
+					has_autonomy_state = autonomy_supervised_state
+				}
+			}
+			traits = {
+				democratic_reformer
+			}
+		}
+	}
+	EGY_ahmad_maher_pasha = {
+		name="Ahmad Maher Pasha"
+		portraits={
+			civilian={
+				small = "gfx/leaders/reborn_cmd/EGY_ahmad_maher_small.dds"
+			}
+		}
+		advisor={
+			cost = 150
+			slot = political_advisor
+			idea_token = EGY_ahmad_maher_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				NOT = {
+					has_government = fascism
+				}
+			}
+			traits = {
+				anti_fascist_appeaser
+			}
+		}
+	}
+	EGY_hosni_al_arabi = {
+		name="Hosni al-Arabi"
+		portraits={
+			civilian={
+				
+				large="gfx/leaders/reborn_cmd/EGY_p_hosni_al_arabi.dds"
+			}
+		}
+		country_leader ={
+			ideology=marxism
+			expire="1965.1.1"
+			traits = {
+
+			}
+			id=-1
+		}
+	}
+	EGY_ahmed_hassanein = { 
+		name="Ahmed Hassanein"
+		portraits={
+			army={
+				small = "gfx/leaders/reborn_cmd/EGY_ahmed_hassanein_small.dds"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = EGY_ahmed_hassanein
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_chief_maneuver_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	EGY_farouk_i = {
+		name="Farouk I"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_farouk_i.dds"
+			}
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_farouk_i.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_farouk_i_small.dds"
+			}
+		}
+		
+		
+		
+		
+		
+		
+		
+	}
+	EGY_ahmad_smail_ali = { 
+		name="Ahmad Ismail Ali"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_ahmad_smail_ali.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_ahmad_smail_ali_small.dds"
+			}
+		}
+		advisor={
+			slot = army_chief
+			idea_token = EGY_ahmad_smail_ali
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_chief_offensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer inflexible_strategist }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 2
+
+			legacy_id = 6994
+
+		}
+	}
+	EGY_ahmed_bek_badr = { 
+		name="Ahmed Bek Badr"
+		portraits={
+			army={
+				large = "gfx/leaders/reborn_cmd/EGY_p_ahmed_bek_badr.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_p_ahmed_bek_badr_small.dds"
+			}
+		}
+		navy_leader = {
+			traits = { }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			maneuvering_skill = 1
+			coordination_skill = 2
+			legacy_id = -1
+		}
+	}
+	EGY_hassan_ibrahim = {
+		name="Hassan Ibrahim"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_hassan_ibrahim_small.dds"
+			}
+		}
+		advisor={
+			cost = 50
+			slot = high_command
+			idea_token = EGY_hassan_ibrahim
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				air_close_air_support_1
+			}
+		}
+	}
+	EGY_mehmet_kaplan = {
+		name="Mehmet Kaplan"
+		portraits={
+			army={
+				small="gfx/leaders/reborn_cmd/EGY_p_mehmet_kaplan_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = EGY_mehmet_kaplan
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			available = {
+				has_completed_focus = EGY_revive_the_eyalet
+			}
+			traits = {
+				grand_battle_plan_expert
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	EGY_fuad_i = {
+		name="Fuad I"
+		portraits={
+			civilian={
+				large="gfx/leaders/reborn_cmd/EGY_p_fuad_i.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_fuad_i_small.dds"
+			}
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_fuad_i.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_fuad_i_small.dds"
+			}
+		}
+		country_leader ={
+			ideology = monarchism
+			expire="1965.1.1"
+			traits = {
+				
+			}
+			id=-1
+		}
+		field_marshal={
+			traits = { politically_connected EGY_aristocrat war_hero media_personality }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 2
+			visible = {
+				has_country_leader = {
+					character = EGY_fuad_i
+					ruling_only = yes
+				}
+			}
+		}
+	}
+	EGY_aly_maher_pasha = {
+		name="Aly Maher Pasha"
+		portraits={
+			civilian={
+				large = "gfx/leaders/reborn_cmd/EGY_aly_maher.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_aly_maher_small.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = EGY_aly_maher_pasha
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				POL_Foreign_Trade_Advocate
+			}
+		}
+	}
+	EGY_hussein_el_shafei = {
+		name="Hussein el-Shafei"
+		portraits={
+			army={
+				large="gfx/leaders/reborn_cmd/EGY_p_hussein_el_shafei.dds"
+				small="gfx/leaders/reborn_cmd/EGY_p_hussein_el_shafei_small.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = high_command
+			idea_token = EGY_hussein_el_shafei
+			ledger = army
+			allowed = {
+				original_tag = EGY
+			}
+			traits = {
+				army_cavalry_2
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+		corps_commander={
+			traits = { cavalry_officer trait_reckless media_personality }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 1
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = 6990
+		}
+	}
+}

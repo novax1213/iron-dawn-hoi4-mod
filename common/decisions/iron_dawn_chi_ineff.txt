@@ -1,0 +1,47 @@
+# Iron Dawn: paid way to lift CHI_inefficient_economy (-35% efficiency growth at the start), next to the focuses
+iron_dawn_chi_ineff = {
+	iron_dawn_chi_ineff_managers = {
+		icon = generic_factory
+		cost = 50
+		available = {	# one wait shared by both measures
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_chi_ineff_wait_tt
+				NOT = { has_country_flag = iron_dawn_chi_ineff_wait }
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_chi_ineff_managers|"
+			custom_effect_tooltip = CHI_modify_inefficient_economy_tt
+			add_to_variable = { CHI_inefficient_economy_factory_efficiency_gain_factor = 0.03 tooltip = production_factory_efficiency_gain_factor_tt }
+			custom_effect_tooltip = iron_dawn_chi_ineff_end_tt
+			hidden_effect = { set_country_flag = { flag = iron_dawn_chi_ineff_wait value = 1 days = 30 } iron_dawn_chi_ineff_finish = yes }
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 has_political_power < 150 }
+		}
+	}
+	iron_dawn_chi_ineff_officers = {
+		icon = generic_factory
+		custom_cost_trigger = {
+			command_power > 24.99
+		}
+		custom_cost_text = decision_cost_CP_25
+		available = {	# one wait shared by both measures
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_chi_ineff_wait_tt
+				NOT = { has_country_flag = iron_dawn_chi_ineff_wait }
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_chi_ineff_officers|"
+			add_command_power = -25
+			custom_effect_tooltip = CHI_modify_inefficient_economy_tt
+			add_to_variable = { CHI_inefficient_economy_factory_efficiency_gain_factor = 0.05 tooltip = production_factory_efficiency_gain_factor_tt }
+			custom_effect_tooltip = iron_dawn_chi_ineff_end_tt
+			hidden_effect = { set_country_flag = { flag = iron_dawn_chi_ineff_wait value = 1 days = 30 } iron_dawn_chi_ineff_finish = yes }
+		}
+		ai_will_do = {
+			base = 5
+			modifier = { factor = 0 command_power < 50 }
+		}
+	}
+}

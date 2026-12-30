@@ -1,0 +1,2722 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = chile_focus
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	continuous_focus_position = { x = 100 y = 2050 }
+	default = no
+	shortcut = {
+		name = CHL_the_chilean_economy_shortcut
+		target = CHL_aftermath_of_the_great_depression
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = CHL_anarchism_shortcut
+		target = CHL_support_the_radicals
+		scroll_wheel_factor = 1.3
+	}
+	shortcut = {
+		name = CHL_the_pcch_returns_shortcut
+		target = CHL_return_to_the_pcch
+		scroll_wheel_factor = 1.3
+	}
+	shortcut = {
+		name = CHL_el_frente_popular_shortcut
+		target = CHL_victory_for_the_fp
+		scroll_wheel_factor = 1
+	}
+	shortcut = {
+		name = CHL_liberty_and_freedom_shortcut
+		target = CHL_4_more_years_of_democracy
+		scroll_wheel_factor = 1
+	}
+	shortcut = {
+		name = CHL_the_nacistas_shortcut
+		target = CHL_side_with_the_nacistas
+		scroll_wheel_factor = 1.15
+	}
+	shortcut = {
+		name = CHL_fuerzas_armadas_shortcut
+		target = CHL_fuerzas_armadas
+		scroll_wheel_factor = 1.1
+	}
+	focus = {
+		id = CHL_the_second_war_of_the_pacific
+		icon = GFX_second_war_of_pacific_chile_side
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_try_to_gain_foreign_support
+		icon = GFX_goal_generic_dangerous_deal
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_draw_up_war_plans
+		icon = GFX_goal_generic_position_armies
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_launch_war_plan_rojo
+		icon = GFX_focus_PRU_attack
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_launch_war_plan_verde
+		icon = GFX_focus_BOL_attack
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_aftermath_of_the_great_depression
+		icon = GFX_goal_generic_construction
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_communist_path 
+		icon = GFX_CHL_alternative
+		mutually_exclusive = { focus = CHL_democracy_path }
+		x = 22
+		y = 0
+		offset = {
+			x = -3
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = CHL_support_the_radicals
+					has_completed_focus = CHL_return_to_the_pcch
+					has_completed_focus = CHL_continue_with_the_fp
+				}
+			}
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = CHL_democracy_path
+				}
+			}
+		}
+		ai_will_do = {
+			base = 250
+			modifier = {
+				has_civil_war = yes
+				any_other_country = {
+					original_tag = CHL
+					has_government = communism
+					has_civil_war = yes
+				}
+				factor = 0
+			}
+			modifier = {
+				factor = 325
+				is_historical_focus_on = yes
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_communist_path|"
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = CHL_FP_formed
+					}
+				}
+				country_event = chile.46
+			}
+			custom_effect_tooltip = CHL_communists_friendly_tt
+			custom_effect_tooltip = CHL_communists_dissolve_into_frente_tt
+			custom_effect_tooltip = CHL_nacista_hostile_tt
+			custom_effect_tooltip = CHL_government_hostile_tt
+			add_political_power = 25
+			add_timed_idea = {
+				idea = communist_influence
+				days = 180
+			}
+			hidden_effect = {
+				set_country_flag = CHL_communists_friendly
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = CHL_offer_cooperation_with_the_social_classes
+		icon = GFX_focus_mex_privatisation
+		x = 0
+		y = 1
+		relative_position_id = CHL_communist_path
+		prerequisite = { focus = CHL_communist_path }
+		cost = 5
+		ai_will_do = {
+			base = 50
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_offer_cooperation_with_the_social_classes|"
+			add_political_power = 50
+			custom_effect_tooltip = CHL_increase_communist_by_1_good
+			custom_effect_tooltip = CHL_replace_balance_with_cooperate_tt
+			effect_tooltip = {
+				remove_ideas = CHL_highly_divided_social_classes_idea
+			}
+			if = {
+				limit = { has_idea = CHL_remnants_of_the_great_depression }
+				modify_timed_idea = {
+					idea = CHL_remnants_of_the_great_depression
+					days = -65
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { CHL_communists_power = 1 }
+				set_variable = { CHL_lower_class_opinion = -1 }
+				set_variable = { CHL_middle_class_opinion = 0 }
+				set_variable = { CHL_upper_class_opinion = 1 }
+				remove_ideas = {
+					CHL_highly_divided_social_classes_idea
+					CHL_highly_divided_social_classes_idea_2
+					CHL_highly_divided_social_classes_idea_3
+					CHL_highly_divided_social_classes_idea_4
+					CHL_highly_divided_social_classes_idea_5
+					CHL_highly_divided_social_classes_idea_6
+					CHL_highly_divided_social_classes_idea_7
+					CHL_highly_divided_social_classes_idea_8
+					CHL_highly_divided_social_classes_idea_9
+					CHL_highly_divided_social_classes_idea_10
+					CHL_highly_divided_social_classes_idea_11
+					CHL_highly_divided_social_classes_idea_12
+					CHL_highly_divided_social_classes_idea_13
+					CHL_highly_divided_social_classes_idea_14
+					CHL_highly_divided_social_classes_idea_15
+				}
+				add_ideas = {
+					CHL_hostile_lower_class
+					CHL_friendly_upper_class
+				}
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+	}
+	focus = {
+		id = CHL_strengthen_the_workers
+		prerequisite = { focus = CHL_offer_cooperation_with_the_social_classes }
+		icon = GFX_r56_goal_generic_workers_support
+		x = 1
+		y = 2
+		ai_will_do = {
+			base = 25
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_strengthen_the_workers|"
+			add_ideas = CHL_workers_strengthened
+			custom_effect_tooltip = CHL_increase_communist_by_1_good
+			hidden_effect = {
+				add_to_variable = { CHL_communists_power = 1 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+		relative_position_id = CHL_communist_path
+		cost = 6
+		search_filters = {FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = CHL_legalize_labor_unions
+		prerequisite = { focus = CHL_offer_cooperation_with_the_social_classes }
+		icon = GFX_focus_laborunion
+		x = -1
+		y = 1
+		ai_will_do = {
+			base = 25
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_legalize_labor_unions|"
+			add_ideas = CHL_labor_unions_legalized_idea
+			custom_effect_tooltip = CHL_increase_communist_by_1_good
+			hidden_effect = {
+				add_to_variable = { CHL_communists_power = 1 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+		relative_position_id = CHL_offer_cooperation_with_the_social_classes
+		cost = 6
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
+	}
+	focus = {
+		id = CHL_continue_with_the_fp
+		icon = GFX_CHL_cooperate_commie
+		x = 5
+		y = 1
+		relative_position_id = CHL_strengthen_the_workers
+		prerequisite = { focus = CHL_strengthen_the_workers }
+		prerequisite = { focus = CHL_legalize_labor_unions }
+		mutually_exclusive = { focus = CHL_return_to_the_pcch }
+		mutually_exclusive = { focus = CHL_support_the_radicals }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_return_to_the_pcch
+						has_completed_focus = CHL_support_the_radicals
+						has_completed_focus = CHL_democracy_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = -6
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_continue_with_the_fp
+			}
+		}
+		cost = 3
+		ai_will_do = {
+			base = 10
+			modifier = {
+				has_civil_war = yes
+				any_other_country = {
+					original_tag = CHL
+					has_government = communism
+					has_civil_war = yes
+				}
+				factor = 0
+			}
+		}
+		available = {
+			NOT = {
+				has_government = communism
+			}
+		}
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_continue_with_the_fp|"
+			add_stability = 0.01
+			add_popularity = { ideology = communism popularity = 0.01 }
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_timed_idea = {
+					idea = communist_influence
+					days = 365
+				}
+			}
+			hidden_effect = {
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+					}
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_speed_up_elections
+		icon = GFX_focus_r56_goal_generic_election_chaos
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_spread_word_of_communism
+		icon = GFX_CHL_spread_radical
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_return_to_the_pcch
+		icon = GFX_goal_support_communism
+		x = -1
+		y = 1
+		relative_position_id = CHL_strengthen_the_workers
+		prerequisite = { focus = CHL_strengthen_the_workers }
+		prerequisite = { focus = CHL_legalize_labor_unions }
+		mutually_exclusive = { focus = CHL_continue_with_the_fp }
+		mutually_exclusive = { focus = CHL_support_the_radicals }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_support_the_radicals
+						has_completed_focus = CHL_continue_with_the_fp
+						has_completed_focus = CHL_democracy_path
+					}
+				}
+			}
+		}
+		cost = 3
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+			modifier = {
+				has_civil_war = yes
+				any_other_country = {
+					original_tag = CHL
+					has_government = communism
+					has_civil_war = yes
+				}
+				factor = 0
+			}
+		}
+		available = {
+			NOT = {
+				has_government = communism
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_return_to_the_pcch|"
+			add_popularity = { ideology = communism popularity = -0.01 }
+			set_party_name = {
+				ideology = communism
+				long_name = CHL_communism_party_long
+				name = CHL_communism_party
+			}
+			retire_ideology_leader = communism
+			create_country_leader = {
+				name = "Carlos Contreras Labarca"
+				desc = "POLITICS_CARLOS_CONTRERAS_LABARCA_DESC"
+				picture = "gfx/leaders/CHL/labarca.dds"
+				expire = "1965.1.1"
+				ideology = marxism
+				traits = {
+				}
+			}
+			hidden_effect = {
+				clr_country_flag = CHL_FP_player
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+					}
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_support_the_radicals
+		icon = GFX_CHL_support_radicalism
+		x = -4
+		y = 1
+		relative_position_id = CHL_legalize_labor_unions
+		prerequisite = { focus = CHL_legalize_labor_unions }
+		prerequisite = { focus = CHL_strengthen_the_workers }
+		mutually_exclusive = { focus = CHL_return_to_the_pcch }
+		mutually_exclusive = { focus = CHL_continue_with_the_fp }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_return_to_the_pcch
+						has_completed_focus = CHL_continue_with_the_fp
+						has_completed_focus = CHL_democracy_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = 5
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_support_the_radicals
+			}
+		}
+		cost = 3
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		available = {
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_support_the_radicals|"
+			add_political_power = 20
+			custom_effect_tooltip = CHL_pathcivilwar
+			custom_effect_tooltip = CHL_communists_hostile_tt
+			clr_country_flag = CHL_communists_friendly
+			add_stability = -0.03
+			hidden_effect = {
+				clr_country_flag = CHL_FP_player
+				if = {
+					limit = {
+						has_game_rule = {
+							rule = obsolete_focus_branches_visibility
+							option = HIDE
+						}
+					}
+					mark_focus_tree_layout_dirty = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_create_the_pan_american_highway
+		icon = GFX_CHL_pan_american
+		x = 3
+		y = 1
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			has_war = no
+		}
+		offset = {
+			x = -6
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_continue_with_the_fp
+			}
+		}
+		relative_position_id = CHL_return_to_the_pcch
+		prerequisite = {
+			focus = CHL_return_to_the_pcch
+			focus = CHL_continue_with_the_fp
+		}
+		cost = 10
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_create_the_pan_american_highway|"
+			custom_effect_tooltip = CHL_pan_highway_tooltip
+			add_ideas = CHL_the_pan_american_highway_complete
+			add_popularity = { ideology = communism popularity = 0.025 }
+			if = {
+				limit = {
+					has_idea = CHL_CORFO
+				}
+				add_stability = 0.05
+			}
+			hidden_effect = {
+				every_country = {
+					limit = {
+						capital_scope = {
+							is_on_continent = south_america
+						}
+						NOT = {
+							has_war_with = CHL
+						}
+					}
+					every_controlled_state = {
+						limit = {
+							is_coastal = yes
+							is_core_of = PREV
+						}
+						IRON_DAWN_focus_infra_room_1 = yes
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+					}
+				}
+				every_other_country = {
+					limit = {
+						OR = {
+							capital_scope = { is_on_continent = south_america }
+							capital_scope = { is_on_continent = north_america }
+						}
+					}
+					add_opinion_modifier = { target = CHL modifier = pan_american_highway }
+					ROOT = { add_opinion_modifier = { target = PREV modifier = pan_american_highway } }
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_use_excess_money_to_afford_tax_cuts
+		icon = GFX_focus_mex_privatisation
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_prepare_to_act_against_coup
+		icon = GFX_CHL_instigate_thge_seguro_obrero_massacre
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_begin_preperations_for_uprising
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		relative_position_id = CHL_return_to_the_pcch
+		prerequisite = { focus = CHL_return_to_the_pcch }
+		cost = 4
+		ai_will_do = {
+			base = 3
+		}
+		available = {
+			has_civil_war = no
+			279 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_begin_preperations_for_uprising|"
+			activate_mission_tooltip = CHL_the_revolution
+			add_political_power = 25
+			279 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				division_template = {
+					name = "Militares"
+					division_names_group = SPAN_INF_02
+					is_locked = yes
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_befriend_middle_class
+		icon = GFX_CHL_befriend_laborer
+		x = 1
+		y = 1
+		relative_position_id = CHL_begin_preperations_for_uprising
+		prerequisite = { focus = CHL_begin_preperations_for_uprising }
+		prerequisite = { focus = CHL_create_the_pan_american_highway }
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_revolution
+			custom_trigger_tooltip = {
+				tooltip = CHL_middle_class_friendly
+				check_variable = { CHL_middle_class_opinion = 1 }
+			}
+		}
+		bypass = {
+			has_government = communism
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_befriend_middle_class|"
+			custom_effect_tooltip = CHL_middle_class_no_longer_ask_welfare_tt
+			add_popularity = { ideology = communism popularity = 0.01 }
+			add_days_mission_timeout = {
+				mission = CHL_the_revolution
+				days = 15
+			}
+		}
+	}
+	focus = {
+		id = CHL_de_stabilize_the_government
+		icon = GFX_CHL_destabilize_government
+		x = -1
+		y = 1
+		relative_position_id = CHL_begin_preperations_for_uprising
+		prerequisite = { focus = CHL_begin_preperations_for_uprising}
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_revolution
+		}
+		bypass = {
+			has_government = communism
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_de_stabilize_the_government|"
+			custom_effect_tooltip = CHL_government_starts_with_stability_debuff_tt
+			add_popularity = { ideology = communism popularity = 0.01 }
+			add_days_mission_timeout = {
+				mission = CHL_the_revolution
+				days = 15
+			}
+		}
+	}
+	focus = {
+		id = CHL_offer_work_to_the_poor
+		icon = GFX_goal_generic_production
+		x = -1
+		y = 1
+		relative_position_id = CHL_de_stabilize_the_government
+		prerequisite = { focus = CHL_de_stabilize_the_government }
+		cost = 3
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHL_gave_welfare_to_lower_class_tt
+				has_country_flag = CHL_gave_welfare_to_lower
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_offer_work_to_the_poor|"
+			EUYL_add_1_civilian = yes
+		}
+	}
+	focus = {
+		id = CHL_promise_the_poor_rights
+		icon = GFX_ARG_help_the_poor
+		x = -1
+		y = 2
+		relative_position_id = CHL_de_stabilize_the_government
+		prerequisite = { focus = CHL_offer_work_to_the_poor }
+		cost = 10
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHL_lower_class_not_against_government
+				NOT = {
+					check_variable = { CHL_lower_class_opinion = -1 } 
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = CHL_not_intervening_in_any_social_class
+				NOT = {
+					OR = {
+						has_country_flag = CHL_gave_tax_cuts_to_upper
+						has_country_flag = CHL_gave_welfare_to_lower
+						has_country_flag = CHL_gave_welfare_to_middle
+					}
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_promise_the_poor_rights|"
+			custom_effect_tooltip = CHL_lower_class_becomes_friendly_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							check_variable = { CHL_lower_class_opinion = 1 }
+						}
+					}
+					set_variable = { CHL_lower_class_opinion = 1 } 
+					add_ideas = CHL_friendly_lower_class
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_arm_up_the_people
+		icon = GFX_focus_secret_rearmament
+		x = -1
+		y = 1
+		relative_position_id = CHL_befriend_middle_class
+		prerequisite = { focus = CHL_befriend_middle_class }
+		prerequisite = { focus = CHL_de_stabilize_the_government }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_revolution
+		}
+		bypass = {
+			has_government = communism
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_arm_up_the_people|"
+			custom_effect_tooltip = CHL_start_with_extra_militia_tt
+			add_popularity = { ideology = communism popularity = 0.01 }
+			add_days_mission_timeout = {
+				mission = CHL_the_revolution
+				days = 30
+			}
+		}
+	}
+	focus = {
+		id = CHL_win_over_loyalty_of_some_generals
+		icon = GFX_focus_generic_military_academy
+		x = 0
+		y = 1
+		relative_position_id = CHL_arm_up_the_people
+		prerequisite = { focus = CHL_arm_up_the_people }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_revolution
+		}
+		bypass = {
+			has_government = communism
+			has_civil_war = yes
+		}
+		search_filters = { }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_win_over_loyalty_of_some_generals|"
+			random_army_leader = {
+				limit = {
+					NOT = {
+						OR = {
+							has_trait = trait_CHL_fascist_sympathies
+							has_trait = trait_CHL_communist_sympathies
+							has_trait = trait_CHL_loyalists
+						}
+					}
+				}
+				add_unit_leader_trait = trait_CHL_communist_sympathies
+			}
+			random_army_leader = {
+				limit = {
+					NOT = {
+						OR = {
+							has_trait = trait_CHL_fascist_sympathies
+							has_trait = trait_CHL_communist_sympathies
+							has_trait = trait_CHL_loyalists
+						}
+					}
+				}
+				add_unit_leader_trait = trait_CHL_communist_sympathies
+			}
+			add_popularity = { ideology = communism popularity = 0.01 }
+			add_days_mission_timeout = {
+				mission = CHL_the_revolution
+				days = 45
+			}
+		}
+	}
+	focus = {
+		id = CHL_march_over_the_national_congress
+		icon = GFX_CHL_great_march
+		x = 0
+		y = 2
+		relative_position_id = CHL_arm_up_the_people
+		prerequisite = { focus = CHL_win_over_loyalty_of_some_generals}
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_revolution
+			communism > 0.15
+			all_owned_state = {
+				NOT = {
+					has_dynamic_modifier = { modifier = CHL_organized_nacista_rebellion }
+				}
+			}
+		}
+		bypass = {
+			has_government = communism
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_march_over_the_national_congress|"
+			custom_effect_tooltip = CHL_civil_war_start_tt
+			hidden_effect = {
+				add_days_mission_timeout = {
+					mission = CHL_the_revolution
+					days = -180
+				}
+				set_variable = { CHL_lower_class_opinion = 1 } 
+			}
+		}
+	}
+	focus = {
+		id = CHL_mobilize_all_our_reserves
+		icon = GFX_CHL_mobilize_desperately_reserves
+		x = 0
+		y = 1
+		relative_position_id = CHL_march_over_the_national_congress
+		prerequisite = { focus = CHL_march_over_the_national_congress }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_march_over_the_national_congress
+			has_country_flag = CHL_revolution_has_started
+			has_civil_war = no
+		}
+		select_effect = {
+			add_ai_strategy = {
+				type = naval_invasion_focus
+				value = 150
+			}
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_mobilize_all_our_reserves|"
+			add_manpower = 27500
+			division_template = {
+				name = "Reserves"
+				division_names_group = SPAN_INF_02
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 0 y = 3 }
+				}
+				support = {
+					artillery = { x = 0 y = 0 }
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Reserves\" division_template = \"Reserves\" start_experience_factor = 0.05 start_equipment_factor = 1.0"
+					owner = ROOT
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Reserves\" division_template = \"Reserves\" start_experience_factor = 0.05 start_equipment_factor = 1.0"
+					owner = ROOT
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Reserves\" division_template = \"Reserves\" start_experience_factor = 0.05 start_equipment_factor = 1.0"
+					owner = ROOT
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_focus_on_arms_production
+		icon = GFX_goal_generic_construct_mil_factory
+		x = -1
+		y = 1
+		relative_position_id = CHL_mobilize_all_our_reserves
+		prerequisite = { focus = CHL_mobilize_all_our_reserves }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_march_over_the_national_congress
+			has_country_flag = CHL_revolution_has_started
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_focus_on_arms_production|"
+			add_ideas = war_economy
+		}
+	}
+	focus = {
+		id = CHL_boost_soldier_morale
+		icon = GFX_focus_generic_manpower
+		x = 1
+		y = 1
+		relative_position_id = CHL_mobilize_all_our_reserves
+		prerequisite = { focus = CHL_mobilize_all_our_reserves }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_march_over_the_national_congress
+			has_country_flag = CHL_revolution_has_started
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_boost_soldier_morale|"
+			add_manpower = 6500
+			add_ideas = CHL_boosted_soldier_morale
+		}
+	}
+	focus = {
+		id = CHL_establish_the_regime
+		icon = GFX_focus_CHL_the_future_of_Chile
+		x = -1
+		y = 1
+		relative_position_id = CHL_boost_soldier_morale
+		prerequisite = { focus = CHL_boost_soldier_morale }
+		prerequisite = { focus = CHL_focus_on_arms_production }
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_establish_the_regime|"
+			add_political_power = 75
+			add_stability = 0.05
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = CHL_a_new_idea
+		icon = GFX_CHL_new_idea
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_our_own_fate
+		icon = GFX_focus_spr_masters_of_our_own_fate
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_establish_the_anarchist_council
+		icon = GFX_CHL_anarchist_council
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_democracy_path
+		mutually_exclusive = { focus = CHL_communist_path }
+		icon = GFX_CHL_by_right
+		ai_will_do = {
+			base = 250
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 3
+			}
+		}
+		offset = {
+			x = -18
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_democracy_path
+			}
+		}
+		offset = {
+			x = -6
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = CHL_crush_the_nacistas
+					has_completed_focus = CHL_side_with_the_nacistas
+				}
+			}
+		}
+		offset = {
+			x = -4
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				OR = {
+					has_completed_focus = CHL_crush_the_communists
+					has_completed_focus = CHL_cooperate_with_el_frente
+				}
+			}
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					has_completed_focus = CHL_communist_path
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_democracy_path|"
+			add_political_power = 75
+			add_timed_idea = {
+				idea = democratic_influence
+				days = 90
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+		x = 48
+		y = 0
+		cost = 4
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = CHL_expand_the_welfare_plans
+		icon = GFX_focus_mex_privatisation
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_speed_elections
+		icon = GFX_focus_r56_goal_generic_election_chaos
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_spread_the_word_of_communism
+		icon = GFX_CHL_spread_radical
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_central_bank
+		prerequisite = { focus = CHL_democracy_path }
+		icon = GFX_focus_CHL_strengthen_the_central_bank
+		x = 1
+		y = 1
+		ai_will_do = {
+			base = 200
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_central_bank|"
+			custom_effect_tooltip = EUYL_available_as_industrial_concern_tt
+			show_ideas_tooltip = CHL_central_bank_company
+			add_political_power = 40
+		}
+		relative_position_id = CHL_democracy_path
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+	}
+	focus = {
+		id = CHL_revenue_tax
+		prerequisite = { focus = CHL_democracy_path }
+		icon = GFX_focus_CHL_endorse_the_constitution
+		x = -1
+		y = 1
+		ai_will_do = {
+			base = 200
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_revenue_tax|"
+			add_stability = -0.05
+			add_ideas = CHL_tax_revenue
+		}
+		relative_position_id = CHL_democracy_path
+		cost = 5
+		search_filters = {FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL FOCUS_FILTER_POLITICAL}
+	}
+	focus = {
+		id = CHL_side_with_the_nacistas
+		icon = GFX_CHL_side_with_nacistas
+		x = 6
+		y = 1
+		relative_position_id = CHL_central_bank
+		prerequisite = { focus = CHL_central_bank }
+		prerequisite = { focus = CHL_revenue_tax }
+		mutually_exclusive = { focus = CHL_crush_the_nacistas }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_crush_the_nacistas
+						has_completed_focus = CHL_communist_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = -7
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_side_with_the_nacistas
+			}
+		}
+		cost = 5
+		ai_will_do = {
+			base = 250
+			modifier = {
+				is_historical_focus_on = yes
+				factor = 0
+			}
+			modifier = {
+				has_civil_war = yes
+				any_other_country = {
+					original_tag = CHL
+					has_government = fascism
+					has_civil_war = yes
+				}
+				factor = 0
+			}
+		}
+		available = {
+			is_subject = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_side_with_the_nacistas|"
+			custom_effect_tooltip = CHL_nacista_friendly_tt
+			custom_effect_tooltip = CHL_communists_hostile_tt
+			custom_effect_tooltip = CHL_government_hostile_tt
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = CHL_increase_nacista_by_2_good
+			remove_ideas = democratic_influence
+			hidden_effect = {
+				set_country_flag = CHL_nacista_friendly
+				add_to_variable = { CHL_nacista_power = 2 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+				set_variable = { CHL_fascist_drift = CHL_nacista_power }
+				set_variable = { CHL_communist_drift = CHL_communists_power }
+				divide_variable = { CHL_fascist_drift = 450 }
+				divide_variable = { CHL_communist_drift = 450 }
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = CHL_take_over_various_government_positions
+		icon = GFX_focus_generic_self_management
+		x = 0
+		y = 1
+		relative_position_id = CHL_side_with_the_nacistas
+		prerequisite = { focus = CHL_side_with_the_nacistas }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHL_nacista_more_than_10_tt
+				check_variable = { CHL_nacista_power > 10 }
+			}
+			279 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_take_over_various_government_positions|"
+			add_stability = -0.02
+			add_popularity = { ideology = fascism popularity = 0.02 }
+			custom_effect_tooltip = CHL_increase_nacista_by_1_good
+			279 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			hidden_effect = {
+				add_to_variable = { CHL_nacista_power = 1 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+				set_variable = { CHL_fascist_drift = CHL_nacista_power }
+				set_variable = { CHL_communist_drift = CHL_communists_power }
+				divide_variable = { CHL_fascist_drift = 450 }
+				divide_variable = { CHL_communist_drift = 450 }
+			}
+		}
+	}
+	focus = {
+		id = CHL_supress_the_communists
+		icon = GFX_goal_generic_forceful_treaty
+		x = -4
+		y = 2
+		relative_position_id = CHL_take_over_various_government_positions
+		prerequisite = {
+			focus = CHL_take_over_various_government_positions
+			focus = CHL_crush_the_communists
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_side_with_the_nacistas
+			}
+		}
+		offset = {
+			x = 5
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_crush_the_nacistas
+			}
+		}
+		offset = {
+			x = -3
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_democracy_path
+				has_completed_focus = CHL_crush_the_nacistas
+				has_completed_focus = CHL_crush_the_communists
+			}
+		}
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_supress_the_communists|"
+			custom_effect_tooltip = CHL_add_10_days_communism_tt
+			hidden_effect = {
+				add_to_variable = { CHL_communist_influence_days = 10 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+				set_variable = { CHL_fascist_drift = CHL_nacista_power }
+				set_variable = { CHL_communist_drift = CHL_communists_power }
+				divide_variable = { CHL_fascist_drift = 450 }
+				divide_variable = { CHL_communist_drift = 450 }
+			}
+		}
+	}
+	focus = {
+		id = CHL_disband_communist_generals
+		icon = GFX_goal_generic_demand_territory
+		x = 1
+		y = 1
+		relative_position_id = CHL_supress_the_communists
+		prerequisite = { focus = CHL_supress_the_communists }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_disband_communist_generals|"
+			custom_effect_tooltip = CHL_2_communist_generals_stop_tt
+			custom_effect_tooltip = CHL_decrease_comunista_by_1
+			custom_effect_tooltip = CHL_random_state_rebel_c_tt
+			hidden_effect = {
+				remove_unit_leader = 31111
+				remove_unit_leader = 32124
+				if = {
+					limit = {
+						check_variable = { CHL_communists_power > 0 }
+					}
+					subtract_from_variable = { CHL_communists_power = 1 }
+					set_temp_variable = { CHL_temp_power = 100 }
+					set_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+					add_to_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+					subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+					set_variable = { CHL_control_over_nation = CHL_temp_power }
+					set_variable = { CHL_fascist_drift = CHL_nacista_power }
+					set_variable = { CHL_communist_drift = CHL_communists_power }
+					divide_variable = { CHL_fascist_drift = 450 }
+					divide_variable = { CHL_communist_drift = 450 }
+				}
+				random_owned_controlled_state = {
+					limit = {
+						is_demilitarized_zone = no
+						is_core_of = ROOT
+					}
+					set_demilitarized_zone = yes
+					add_dynamic_modifier = { modifier = CHL_organized_communist_rebellion }
+					hidden_effect = {
+						add_to_array = {
+							array = CHL_organized_communist_rebellion_states
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_take_over_via_diplomacy
+		icon = GFX_goal_generic_dangerous_deal
+		x = 5
+		y = 1
+		relative_position_id = CHL_take_over_various_government_positions
+		prerequisite = { focus = CHL_take_over_various_government_positions }
+		mutually_exclusive = { focus = CHL_take_over_via_blood }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_take_over_via_diplomacy|"
+			add_political_power = 40
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CHL_jorge_gonzales_von_marées_ideas
+		}
+	}
+	focus = {
+		id = CHL_form_the_apl
+		icon = GFX_focus_CHL_the_popular_freedom_alliance
+		x = 0
+		y = 1
+		relative_position_id = CHL_take_over_via_diplomacy
+		prerequisite = { focus = CHL_take_over_via_diplomacy }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_country_flag = CHL_election_preperations
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_form_the_apl|"
+			country_event = chile.47
+			custom_effect_tooltip = CHL_coup_and_counter_coup_start_tt
+		}
+	}
+	focus = {
+		id = CHL_continue_with_the_coup
+		icon = GFX_focus_eng_special_air_service
+		x = -2
+		y = 1
+		relative_position_id = CHL_form_the_apl
+		prerequisite = { focus = CHL_form_the_apl }
+		mutually_exclusive = { focus = CHL_win_via_elections }
+		cost = 8
+		ai_will_do = {
+			base = 15
+		}
+		available = {
+			has_country_flag = CHL_nacista_coup_player
+		}
+		bypass = {
+			NOT = {
+				has_country_flag = CHL_nacista_coup_player
+			}
+			has_country_flag = CHL_nacista_coup_executed
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_continue_with_the_coup|"
+			unlock_decision_tooltip = CHL_delay_the_governments_anti_coup_efforts
+		}
+	}
+	focus = {
+		id = CHL_win_via_elections
+		icon = GFX_focus_generic_treaty
+		x = 2
+		y = 1
+		relative_position_id = CHL_form_the_apl
+		prerequisite = { focus = CHL_form_the_apl }
+		mutually_exclusive = { focus = CHL_continue_with_the_coup }
+		cost = 8
+		ai_will_do = {
+			base = 15
+		}
+		available = {
+			has_active_mission = CHL_the_1938_elections
+		}
+		bypass = {
+			has_completed_focus = CHL_win_via_elections
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_win_via_elections|"
+			custom_effect_tooltip = CHL_coup_canceled_tt
+			add_political_power = 20
+		}
+	}
+	focus = {
+		id = CHL_win_support_in_the_provinces
+		icon = GFX_goal_generic_improve_relations
+		x = 0
+		y = 1
+		relative_position_id = CHL_win_via_elections
+		prerequisite = { focus = CHL_win_via_elections }
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_1938_elections
+		}
+		bypass = {
+			has_completed_focus = CHL_win_via_elections
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_win_support_in_the_provinces|"
+			custom_effect_tooltip = CHL_unlock_win_support_decisions_tt
+		}
+	}
+	focus = {
+		id = CHL_speak_out_against_the_government
+		icon = GFX_goal_generic_propaganda
+		x = -2
+		y = 1
+		relative_position_id = CHL_win_via_elections
+		prerequisite = {
+			focus = CHL_continue_with_the_coup
+			focus = CHL_win_via_elections
+		}
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			NOT = {
+				has_government = fascism
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_speak_out_against_the_government|"
+			add_stability = -0.01
+			add_political_power = 50
+			custom_effect_tooltip = CHL_increase_nacista_by_2_good
+			add_popularity = { ideology = fascism popularity = 0.01 }
+			hidden_effect = {
+				add_to_variable = { CHL_nacista_power = 2 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+	}
+	focus = {
+		id = CHL_garner_mass_support
+		icon = GFX_CHL_gather_nationwide_support
+		x = 0
+		y = 1
+		relative_position_id = CHL_continue_with_the_coup
+		prerequisite = { focus = CHL_continue_with_the_coup }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_country_flag = CHL_nacista_coup_player
+		}
+		bypass = {
+			NOT = {
+				has_country_flag = CHL_nacista_coup_player
+			}
+			has_country_flag = CHL_nacista_coup_executed
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_garner_mass_support|"
+			custom_effect_tooltip = CHL_unlock_garner_support_decisions_tt
+			hidden_effect = {
+				set_variable = { CHL_number_of_states_garnered = 0 }
+			}
+		}
+	}
+	focus = {
+		id = CHL_weaken_the_central_government
+		icon = GFX_CHL_destabilize_government
+		x = 0
+		y = 1
+		relative_position_id = CHL_garner_mass_support
+		prerequisite = { focus = CHL_garner_mass_support }
+		prerequisite = { focus = CHL_speak_out_against_the_government }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_country_flag = CHL_nacista_coup_player
+		}
+		bypass = {
+			NOT = {
+				has_country_flag = CHL_nacista_coup_player
+			}
+			has_country_flag = CHL_nacista_coup_executed
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_weaken_the_central_government|"
+			custom_effect_tooltip = CHL_government_stop_supression_tt
+			set_country_flag = CHL_government_stopped
+		}
+	}
+	focus = {
+		id = CHL_crush_the_press
+		prerequisite = { focus = CHL_weaken_the_central_government }
+		icon = GFX_goal_generic_forceful_treaty
+		x = 0
+		y = 1
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_crush_the_press|"
+			add_political_power = 35
+			add_stability = 0.05
+		}
+		available = {
+			has_country_flag = CHL_nacista_coup_player
+		}
+		bypass = {
+			NOT = {
+				has_country_flag = CHL_nacista_coup_player
+			}
+			has_country_flag = CHL_nacista_coup_executed
+		}
+		relative_position_id = CHL_weaken_the_central_government
+		cost = 10
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY}
+	}
+	focus = {
+		id = CHL_march_on_the_seguro_obrero
+		icon = GFX_CHL_march_seguro_obrero
+		x = 0
+		y = 1
+		relative_position_id = CHL_crush_the_press
+		prerequisite = { focus = CHL_crush_the_press }
+		cost = 9
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_country_flag = CHL_nacista_coup_player
+			has_active_mission = CHL_government_preparing_to_act_against_the_coup
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = CHL_support_in_at_least_6_provinces_tt
+					check_variable = { CHL_number_of_states_garnered > 5 }
+				}
+				fascism > 0.45
+			}
+		}
+		bypass = {
+			NOT = {
+				has_country_flag = CHL_nacista_coup_player
+			}
+			has_country_flag = CHL_nacista_coup_executed
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_march_on_the_seguro_obrero|"
+			add_war_support = 0.05
+			custom_effect_tooltip = CHL_government_counter_coup_shattered_tt
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			effect_tooltip = {
+				set_politics = {
+					ruling_party = fascism
+				}
+			}
+			hidden_effect = {
+				add_days_mission_timeout = {
+					mission = CHL_possible_coup_attempt_player
+					days = -300
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_speed_election_process
+		icon = GFX_focus_r56_goal_generic_election_chaos
+		x = 0
+		y = 1
+		relative_position_id = CHL_win_support_in_the_provinces
+		prerequisite = { focus = CHL_win_support_in_the_provinces }
+		prerequisite = { focus = CHL_speak_out_against_the_government }
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_1938_elections
+		}
+		bypass = {
+			has_completed_focus = CHL_win_via_elections
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_speed_election_process|"
+			custom_effect_tooltip = CHL_unlock_speed_up_decision_tt
+		}
+	}
+	focus = {
+		id = CHL_win_the_1937_parliamentary_elections
+		icon = GFX_focus_generic_self_management
+		x = 0
+		y = 1
+		relative_position_id = CHL_speed_election_process
+		prerequisite = { focus = CHL_speed_election_process }
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_1938_elections
+		}
+		bypass = {
+			has_completed_focus = CHL_win_via_elections
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_win_the_1937_parliamentary_elections|"
+			random_list = {
+				50 = {
+					custom_effect_tooltip = CHL_parliamentary_elections_won_tt
+					add_popularity = { ideology = fascism popularity = 0.03}
+					add_stability = 0.01
+				}
+				50 = {
+					custom_effect_tooltip = CHL_lost_parliamentary_elections_tt
+					add_stability = -0.01
+					add_political_power = 35
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_use_nationalism_to_win_votes
+		icon = GFX_PRU_exiled_fascists
+		x = 0
+		y = 1
+		relative_position_id = CHL_win_the_1937_parliamentary_elections
+		prerequisite = { focus = CHL_win_the_1937_parliamentary_elections }
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_1938_elections
+		}
+		bypass = {
+			has_completed_focus = CHL_win_via_elections
+			has_government = fascism
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_use_nationalism_to_win_votes|"
+			add_war_support = 0.03
+			add_popularity = { ideology = fascism popularity = 0.03 }
+		}
+	}
+	focus = {
+		id = CHL_take_over_via_blood
+		icon = GFX_CHL_bloodshed
+		x = -2
+		y = 1
+		relative_position_id = CHL_take_over_various_government_positions
+		prerequisite = { focus = CHL_take_over_various_government_positions }
+		mutually_exclusive = { focus = CHL_take_over_via_diplomacy }
+		offset = {
+			x = -2
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_side_with_the_nacistas
+			}
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			has_civil_war = no
+		}
+		select_effect = {
+			add_ai_strategy = {
+				type = naval_invasion_focus
+				value = 100
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_take_over_via_blood|"
+			custom_effect_tooltip = CHL_starts_uprising_mission_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = CHL_carlos_ibáñez_del_campo_idea
+			hidden_effect = {
+				division_template = {
+					name = "Militares"
+					division_names_group = SPAN_INF_02
+					is_locked = yes
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_gather_support
+		icon = GFX_CHL_gather_nationwide_support
+		x = 0
+		y = 1
+		relative_position_id = CHL_take_over_via_blood
+		prerequisite = { focus = CHL_take_over_via_blood }
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_uprising
+		}
+		bypass = {
+			has_completed_focus = CHL_take_over_via_blood
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_gather_support|"
+			custom_effect_tooltip = CHL_unlock_uprising_decisions_tt
+			custom_effect_tooltip = CHL_increase_nacista_by_2_good
+			add_popularity = { ideology = fascism popularity = 0.03 }
+			add_days_mission_timeout = {
+				mission = CHL_the_uprising
+				days = 10
+			}
+			hidden_effect = {
+				add_to_variable = { CHL_nacista_power = 2 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+	}
+	focus = {
+		id = CHL_convince_neutral_generals
+		icon = GFX_focus_generic_military_mission
+		x = 1
+		y = 1
+		relative_position_id = CHL_gather_support
+		prerequisite = { focus = CHL_gather_support }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = CHL_the_uprising
+		}
+		bypass = {
+			has_completed_focus = CHL_take_over_via_blood
+			has_civil_war = yes
+		}
+		search_filters = { }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_convince_neutral_generals|"
+			random_army_leader = {
+				limit = {
+					NOT = {
+						OR = {
+							has_trait = trait_CHL_fascist_sympathies
+							has_trait = trait_CHL_communist_sympathies
+							has_trait = trait_CHL_loyalists
+						}
+					}
+				}
+				add_unit_leader_trait = trait_CHL_fascist_sympathies
+			}
+			random_army_leader = {
+				limit = {
+					NOT = {
+						OR = {
+							has_trait = trait_CHL_fascist_sympathies
+							has_trait = trait_CHL_communist_sympathies
+							has_trait = trait_CHL_loyalists
+						}
+					}
+				}
+				add_unit_leader_trait = trait_CHL_fascist_sympathies
+			}
+			custom_effect_tooltip = CHL_increase_nacista_by_1_good
+			add_days_mission_timeout = {
+				mission = CHL_the_uprising
+				days = 25
+			}
+			hidden_effect = {
+				add_to_variable = { CHL_nacista_power = 1 }
+				set_temp_variable = { CHL_temp_power = 100 }
+				set_temp_variable = { CHL_power_subtraction = CHL_communists_power }
+				add_to_temp_variable = { CHL_power_subtraction = CHL_nacista_power }
+				subtract_from_temp_variable = { CHL_temp_power = CHL_power_subtraction }
+				set_variable = { CHL_control_over_nation = CHL_temp_power }
+			}
+		}
+	}
+	focus = {
+		id = CHL_secure_santiago
+		icon = GFX_goal_generic_position_armies
+		x = -1
+		y = 1
+		relative_position_id = CHL_convince_neutral_generals
+		prerequisite = { focus = CHL_convince_neutral_generals }
+		prerequisite = { focus = CHL_disband_communist_generals }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHL_nacista_power_over_15
+				check_variable = { CHL_nacista_power > 15 }
+			}
+			has_active_mission = CHL_the_uprising
+		}
+		bypass = {
+			has_completed_focus = CHL_take_over_via_blood
+			has_civil_war = yes
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_secure_santiago|"
+			custom_effect_tooltip = CHL_start_with_santiago_tt
+			add_popularity = { ideology = fascism popularity = 0.02}
+			add_days_mission_timeout = {
+				mission = CHL_the_uprising
+				days = 45
+			}
+		}
+	}
+	focus = {
+		id = CHL_assasinate_arturo
+		icon = GFX_CHL_assasinate_allesandri
+		x = 0
+		y = 1
+		relative_position_id = CHL_secure_santiago
+		prerequisite = { focus = CHL_secure_santiago }
+		cost = 10
+		ai_will_do = {
+			base = 15
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = CHL_democrats_control_below_70
+				check_variable = { CHL_control_over_nation < 75 }
+			}
+			fascism > 0.2
+			all_owned_state = {
+				NOT = {
+					has_dynamic_modifier = { modifier = CHL_organized_communist_rebellion }
+				}
+			}
+		}
+		bypass = {
+			has_completed_focus = CHL_take_over_via_blood
+			has_civil_war = yes
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_assasinate_arturo|"
+			add_stability = -0.05
+			kill_country_leader = yes
+			custom_effect_tooltip = CHL_democrats_thrown_into_near_anarchy_tt
+			effect_tooltip = {
+				add_ideas = CHL_state_of_near_anarchy
+			}
+			country_event = { id = chile.44 hours = 3 }
+		}
+	}
+	focus = {
+		id = CHL_seize_the_national_highways
+		icon = GFX_goal_generic_construct_infrastructure
+		x = -1
+		y = 1
+		relative_position_id = CHL_assasinate_arturo
+		prerequisite = { focus = CHL_assasinate_arturo }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_assasinate_arturo
+			has_country_flag = CHL_nacista_coup_executed
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_seize_the_national_highways|"
+			add_ideas = CHL_seized_transportation
+		}
+	}
+	focus = {
+		id = CHL_switch_to_a_military_economy
+		icon = GFX_CHL_military_economy
+		x = 1
+		y = 1
+		relative_position_id = CHL_assasinate_arturo
+		prerequisite = { focus = CHL_assasinate_arturo }
+		cost = 8
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_assasinate_arturo
+			has_country_flag = CHL_nacista_coup_executed
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_switch_to_a_military_economy|"
+			add_ideas = war_economy
+		}
+	}
+	focus = {
+		id = CHL_infliltrate_the_enemy
+		icon = GFX_goal_generic_small_arms
+		x = 3
+		y = 1
+		relative_position_id = CHL_assasinate_arturo
+		prerequisite = { focus = CHL_assasinate_arturo }
+		cost = 5
+		ai_will_do = {
+			base = 15
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_assasinate_arturo
+			has_country_flag = CHL_nacista_coup_executed
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_infliltrate_the_enemy|"
+			custom_effect_tooltip = CHL_unlocks_infiltrate_decisions_tt
+		}
+	}
+	focus = {
+		id = CHL_mobilize_militias
+		icon = GFX_ARG_quantity
+		x = 0
+		y = 1
+		relative_position_id = CHL_switch_to_a_military_economy
+		prerequisite = {
+			focus = CHL_switch_to_a_military_economy
+			focus = CHL_infliltrate_the_enemy
+			focus = CHL_seize_the_national_highways
+		}
+		cost = 9
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = yes
+		}
+		bypass = {
+			has_completed_focus = CHL_assasinate_arturo
+			has_civil_war = no
+		}
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_mobilize_militias|"
+			add_manpower = 7500
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Militares\" division_template = \"Militares\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+					owner = ROOT
+				}
+			}
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Militares\" division_template = \"Militares\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+					owner = ROOT
+				}
+			}
+		}
+	}
+	focus = {
+		id = CHL_victory_for_nacismo
+		icon = GFX_CHL_nacismo_triumpthant
+		x = -1
+		y = 1
+		relative_position_id = CHL_march_on_the_seguro_obrero
+		prerequisite = {
+			focus = CHL_march_on_the_seguro_obrero
+			focus = CHL_mobilize_militias
+			focus = CHL_use_nationalism_to_win_votes
+		}
+		offset = {
+			x = -2
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_side_with_the_nacistas
+			}
+		}
+		cost = 5
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_civil_war = no
+			has_government = fascism
+		}
+		select_effect = {
+			add_ideas = EUYL_expansionist_path
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_victory_for_nacismo|"
+			add_stability = 0.1
+			add_war_support = 0.05
+			add_political_power = 35
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_research_slot = 1
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			unlock_decision_category_tooltip = CHL_nacista_management
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = CHL_people_will_get_mad_tt
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			953 = { add_claim_by = ROOT }
+			954 = { add_claim_by = ROOT }
+			955 = { add_claim_by = ROOT }
+			512 = { add_claim_by = ROOT }
+			947 = { add_claim_by = ROOT }
+		}
+	}
+	focus = {
+		id = CHL_begin_mass_mobilization
+		icon = GFX_CHL_nacista_army
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_world_oyster
+		icon = GFX_focus_r56_goal_GER_european_reich
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_reach_for_cochranes_thalassocracy
+		icon = GFX_CHL_cochranes_empire
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_pushing_west
+		icon = GFX_ARG_attack_new_zealand
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_a_setting_sun
+		icon = GFX_CHL_a_setting_sun_icon
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_crush_the_nacistas
+		icon = GFX_CHL_crush_the_nacistas
+		x = -4
+		y = 1
+		relative_position_id = CHL_revenue_tax
+		prerequisite = { focus = CHL_central_bank }
+		prerequisite = { focus = CHL_revenue_tax }
+		mutually_exclusive = { focus = CHL_side_with_the_nacistas }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_side_with_the_nacistas
+						has_completed_focus = CHL_communist_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = 5
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_crush_the_nacistas
+			}
+		}
+		cost = 3
+		ai_will_do = {
+			base = 250
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_crush_the_nacistas|"
+			custom_effect_tooltip = CHL_nacista_hostile_tt
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = CHL_make_an_effort_to_stabilize_the_nation
+		icon = GFX_CHL_maintain_stability_in_the_nation
+		x = 0
+		y = 1
+		relative_position_id = CHL_crush_the_nacistas
+		prerequisite = { focus = CHL_crush_the_nacistas }
+		cost = 4
+		ai_will_do = {
+			base = 25
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_make_an_effort_to_stabilize_the_nation|"
+			add_stability = 0.05
+		}
+	}
+	focus = {
+		id = CHL_cooperate_with_el_frente
+		icon = GFX_CHL_cooperate_commie
+		x = -3
+		y = 1
+		relative_position_id = CHL_make_an_effort_to_stabilize_the_nation
+		prerequisite = { focus = CHL_make_an_effort_to_stabilize_the_nation }
+		mutually_exclusive = { focus = CHL_crush_the_communists }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_side_with_the_nacistas
+						has_completed_focus = CHL_crush_the_communists
+						has_completed_focus = CHL_communist_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = 3
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_cooperate_with_el_frente
+			}
+		}
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				has_civil_war = yes
+				any_other_country = {
+					original_tag = CHL
+					has_government = communism
+					has_civil_war = yes
+				}
+				factor = 0
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_cooperate_with_el_frente|"
+			custom_effect_tooltip = CHL_communists_friendly_tt
+			custom_effect_tooltip = CHL_communists_dissolve_into_frente_tt
+			custom_effect_tooltip = CHL_government_hostile_tt
+			hidden_effect = {
+				set_country_flag = CHL_communists_friendly
+			}
+			if = {
+				limit = {
+					is_ai = yes
+				}
+				add_timed_idea = {
+					idea = communist_influence
+					days = 365
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = CHL_victory_for_the_fp
+		icon = GFX_CHL_victory_fp
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_approach_the_soviets
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_cave_to_the_rich
+		icon = GFX_ARG_go_to_the_rich
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_modernize_the_slum_road_network
+		icon = GFX_goal_generic_construct_civilian
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_soviet_arms_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_purchase_soviet_tanks
+		icon = GFX_CHL_purchase_soviet_taks
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_join_the_comintern
+		icon = GFX_focus_generic_join_comintern
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_abandon_the_compromise
+		icon = GFX_CHL_break_compromise
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_bolster_chilean_nationalism
+		icon = GFX_CHL_nationalism
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_reignite_ties_with_the_british
+		icon = GFX_focus_chi_british_cooperation
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_ask_the_british_for_loans
+		icon = GFX_CHL_british_loans
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_use_the_loans_to_help_the_workers
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_armed_neutrality
+		icon = GFX_goal_generic_military_sphere
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_the_global_defense_pact
+		icon = GFX_goal_generic_alliance
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_befriend_the_middle_class
+		icon = GFX_CHL_befriend_laborer
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_crush_the_communists
+		icon = GFX_CHL_crush_communists
+		x = 3
+		y = 1
+		relative_position_id = CHL_make_an_effort_to_stabilize_the_nation
+		prerequisite = { focus = CHL_make_an_effort_to_stabilize_the_nation }
+		mutually_exclusive = { focus = CHL_cooperate_with_el_frente }
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = CHL_side_with_the_nacistas
+						has_completed_focus = CHL_cooperate_with_el_frente
+						has_completed_focus = CHL_communist_path
+					}
+				}
+			}
+		}
+		offset = {
+			x = -3
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = CHL_crush_the_communists
+			}
+		}
+		cost = 2
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|CHL_crush_the_communists|"
+			add_political_power = 25
+			custom_effect_tooltip = CHL_communists_hostile_tt
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = CHL_spread_our_democratic_deals
+		icon = GFX_goal_support_democracy
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_freer_market
+		icon = GFX_focus_r56_goal_generic_stock_exchange
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_bastion_democracy
+		icon = GFX_CHL_maintain_democracy_at_cost
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_speed_up_the_elections
+		icon = GFX_focus_r56_goal_generic_election_chaos
+		x = 18
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_prepare_to_act_against_the_coup
+		icon = GFX_CHL_instigate_thge_seguro_obrero_massacre
+		x = 20
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_4_more_years_of_democracy
+		icon = GFX_CHL_by_right
+		x = 22
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_join_allies
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 24
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_invite_british_architects
+		icon = GFX_CHL_invite_british_architects
+		x = 26
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_purchase_british_ships_focus
+		icon = GFX_british_navy
+		x = 28
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_study_and_purchase_british_guns
+		icon = GFX_BOL_purchase_british_armaments
+		x = 30
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_the_march_to_buenos_aires
+		icon = GFX_focus_ARG_march_to_la_casa_rosada
+		x = 32
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_open_up_ivestments_in_south_america
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 34
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_exploit_the_patagonian_oil
+		icon = GFX_goal_generic_oil_refinery
+		x = 36
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_integrate_the_patagonia
+		icon = GFX_focus_generic_support_the_left_right
+		x = 38
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_fuerzas_armadas
+		icon = GFX_focus_CHL_development_inwards
+		x = 40
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_ejercito_de_chile
+		icon = GFX_CHL_ejericto_chileno
+		x = 42
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_purchase_foreign_planes
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 44
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = CHL_a_modern_air_force
+		icon = GFX_CHL_modern_air
+		x = 46
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

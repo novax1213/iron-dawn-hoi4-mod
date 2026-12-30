@@ -1,0 +1,81 @@
+guiTypes = {
+containerWindowType = {
+	name = "iron_dawn_rq_toggle_window"
+	position = { x = -181 y = 47 }
+	orientation = UPPER_RIGHT
+	size = { width = 165 height = 34 }
+buttonType = { name = "iron_dawn_rq_toggle" position = { x = 0 y = 0 } quadTextureSprite = "GFX_button_148x34" buttonText = "IRON_DAWN_RQ_TOGGLE" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_TOGGLE_TT" clicksound = click_default }
+}
+containerWindowType = {
+	name = "iron_dawn_rq_panel"
+	position = { x = -470 y = 85 }
+	orientation = UPPER_RIGHT
+	size = { width = 450 height = 660 }
+	moveable = yes
+	clipping = no
+	background = { name = "Background" quadTextureSprite = "GFX_tiled_window_2b_border" }
+instantTextboxType = { name = "iron_dawn_rq_title" position = { x = 22 y = 12 } text = "IRON_DAWN_RQ_TITLE" font = "hoi_24header" maxWidth = 370 maxHeight = 21 fixedsize = yes }
+buttonType = { name = "iron_dawn_rq_close" position = { x = 409 y = 12 } quadTextureSprite = "GFX_closebutton" pdx_tooltip = "CLOSE" clicksound = click_default }
+instantTextboxType = { name = "iron_dawn_rq_help" position = { x = 22 y = 46 } text = "IRON_DAWN_RQ_HELP" font = "hoi_16mbs" maxWidth = 410 maxHeight = 21 fixedsize = yes }
+instantTextboxType = { name = "iron_dawn_rq_queue_heading" position = { x = 22 y = 76 } text = "IRON_DAWN_RQ_PRIORITY" font = "hoi_18mbs" maxWidth = 250 maxHeight = 21 fixedsize = yes }
+buttonType = { name = "iron_dawn_rq_clear" position = { x = 304 y = 68 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_CLEAR" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_CLEAR_TT" clicksound = click_default }
+containerWindowType = {
+	name = "iron_dawn_rq_queue_list_box"
+	position = { x = 18 y = 107 }
+	size = { width = 414 height = 236 }
+	verticalScrollbar = "right_vertical_slider"
+	scroll_wheel_factor = 42
+	clipping = yes
+	background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+	gridboxType = {
+		name = "iron_dawn_rq_queue_list"
+		position = { x = 2 y = 2 }
+		size = { width = 396 height = 100%% }
+		slotsize = { width = 396 height = 48 }
+		max_slots_horizontal = 1
+		format = "UPPER_LEFT"
+	}
+}
+instantTextboxType = { name = "iron_dawn_rq_empty" position = { x = 31 y = 120 } text = "IRON_DAWN_RQ_EMPTY" font = "hoi_16mbs" maxWidth = 385 maxHeight = 21 fixedsize = yes }
+instantTextboxType = { name = "iron_dawn_rq_browse" position = { x = 22 y = 359 } text = "IRON_DAWN_RQ_BROWSE" font = "hoi_18mbs" maxWidth = 365 maxHeight = 21 fixedsize = yes }
+buttonType = { name = "iron_dawn_rq_group_1" position = { x = 22 y = 386 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_1" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_1" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_2" position = { x = 156 y = 386 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_2" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_2" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_3" position = { x = 290 y = 386 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_3" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_3" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_4" position = { x = 22 y = 420 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_4" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_4" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_5" position = { x = 156 y = 420 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_5" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_5" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_6" position = { x = 290 y = 420 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_6" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_6" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_7" position = { x = 22 y = 454 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_7" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_7" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_group_8" position = { x = 156 y = 454 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_GROUP_8" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_GROUP_8" clicksound = click_default }
+containerWindowType = {
+	name = "iron_dawn_rq_catalogue_list_box"
+	position = { x = 18 y = 491 }
+	size = { width = 414 height = 150 }
+	verticalScrollbar = "right_vertical_slider"
+	scroll_wheel_factor = 42
+	clipping = yes
+	background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+	gridboxType = {
+		name = "iron_dawn_rq_catalogue_list"
+		position = { x = 2 y = 2 }
+		size = { width = 396 height = 100%% }
+		slotsize = { width = 396 height = 44 }
+		max_slots_horizontal = 1
+		format = "UPPER_LEFT"
+	}
+}
+instantTextboxType = { name = "iron_dawn_rq_empty_catalogue" position = { x = 31 y = 497 } text = "IRON_DAWN_RQ_EMPTY_CATALOGUE" font = "hoi_16mbs" maxWidth = 380 maxHeight = 21 fixedsize = yes }
+}
+containerWindowType = { name = "iron_dawn_rq_queue_item" size = { width = 396 height = 48 }
+instantTextboxType = { name = "iron_dawn_rq_number" position = { x = 8 y = 7 } text = "IRON_DAWN_RQ_NUMBER" font = "hoi_18mbs" maxWidth = 34 maxHeight = 21 fixedsize = yes }
+instantTextboxType = { name = "iron_dawn_rq_name" position = { x = 43 y = 3 } text = "IRON_DAWN_RQ_TECH_NAME" font = "hoi_18mbs" maxWidth = 265 maxHeight = 21 fixedsize = yes }
+instantTextboxType = { name = "iron_dawn_rq_status" position = { x = 43 y = 23 } text = "IRON_DAWN_RQ_STATUS" font = "hoi_16mbs" maxWidth = 265 maxHeight = 21 fixedsize = yes }
+buttonType = { name = "iron_dawn_rq_up" position = { x = 309 y = 2 } quadTextureSprite = "GFX_arrow_up_small" pdx_tooltip = "IRON_DAWN_RQ_UP" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_down" position = { x = 309 y = 23 } quadTextureSprite = "GFX_arrow_down_small" pdx_tooltip = "IRON_DAWN_RQ_DOWN" clicksound = click_default }
+buttonType = { name = "iron_dawn_rq_remove" position = { x = 351 y = 7 } quadTextureSprite = "GFX_NV_btn_delete" pdx_tooltip = "IRON_DAWN_RQ_REMOVE" clicksound = click_default }
+}
+containerWindowType = { name = "iron_dawn_rq_catalogue_item" size = { width = 396 height = 44 }
+instantTextboxType = { name = "iron_dawn_rq_catalogue_name" position = { x = 10 y = 2 } text = "IRON_DAWN_RQ_TECH_NAME" font = "hoi_16mbs" maxWidth = 275 maxHeight = 21 fixedsize = yes }
+instantTextboxType = { name = "iron_dawn_rq_catalogue_status" position = { x = 10 y = 20 } text = "IRON_DAWN_RQ_STATUS" font = "hoi_16mbs" maxWidth = 265 maxHeight = 21 fixedsize = yes }
+buttonType = { name = "iron_dawn_rq_add" position = { x = 284 y = 5 } quadTextureSprite = "GFX_button_123x34" buttonText = "IRON_DAWN_RQ_ADD" buttonFont = "hoi_16mbs" pdx_tooltip = "IRON_DAWN_RQ_ADD_TT" clicksound = click_default }
+}
+}

@@ -1,0 +1,93 @@
+# The player picks the warlord; unlocked by CHI_put_an_end_to_PRC
+CHI_border_clashes = {
+	iron_dawn_border_war_decision = {
+		icon = border_war
+		allowed = { original_tag = CHI }
+		target_root_trigger = { has_completed_focus = CHI_put_an_end_to_PRC }
+		target_array = global.ef_chi_countries
+		target_trigger = {
+			FROM = {
+				exists = yes
+				NOT = { tag = ROOT }
+				is_subject = no
+				any_neighbor_country = { tag = ROOT }
+			}
+		}
+		visible = { NOT = { has_war_with = FROM } }
+		available = {
+			has_war = no
+			is_subject = no
+			FROM = { has_war = no has_border_war = no }
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_border_war_troops_tt
+				FROM = {
+					any_owned_state = {
+						is_controlled_by = FROM
+						impassable = no
+						any_neighbor_state = {
+							is_fully_controlled_by = ROOT
+							has_border_war = no
+							has_ROOT_at_least_1_div_in_current_state_scope = yes
+						}
+					}
+				}
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = {
+				is_owned_and_controlled_by = FROM
+				impassable = no
+				any_neighbor_state = { is_fully_controlled_by = ROOT }
+			}
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 60
+		ai_will_do = { factor = 10 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_border_war_decision|[From.GetName]"
+			custom_effect_tooltip = iron_dawn_border_war_result_tt
+			hidden_effect = {
+				if = { limit = { is_in_faction_with = FROM } remove_from_faction = FROM }
+				FROM = {
+					set_country_flag = iron_dawn_chi_faction_joined
+					random_owned_controlled_state = {
+						limit = {
+							impassable = no
+							any_neighbor_state = {
+								is_fully_controlled_by = ROOT
+								has_border_war = no
+								has_ROOT_at_least_1_div_in_current_state_scope = yes
+							}
+						}
+						save_event_target_as = iron_dawn_border_defender
+						random_neighbor_state = {
+							limit = {
+								is_fully_controlled_by = ROOT
+								has_border_war = no
+								has_ROOT_at_least_1_div_in_current_state_scope = yes
+							}
+							save_event_target_as = iron_dawn_border_attacker
+						}
+					}
+				}
+				start_border_war = {
+					change_state_after_war = no
+					combat_width = 120
+					minimum_duration_in_days = 14
+					attacker = {
+						state = event_target:iron_dawn_border_attacker
+						num_provinces = 4
+						on_win = iron_dawn_prc_border.1
+						on_lose = iron_dawn_prc_border.2
+						on_cancel = iron_dawn_prc_border.3
+					}
+					defender = {
+						state = event_target:iron_dawn_border_defender
+						num_provinces = 4
+					}
+				}
+			}
+		}
+	}
+}

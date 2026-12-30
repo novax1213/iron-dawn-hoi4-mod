@@ -1,0 +1,14 @@
+IRON_DAWN_HOL_colonial_unrest = {
+	icon = GFX_modifiers_GER_socialist_movement
+	enable = { always = yes }
+
+	remove_trigger = {
+		ROOT = {
+			NOT = {
+				controller = { original_tag = HOL }
+			}
+		}
+	}
+
+	recruitable_population_factor = -0.9 # Askere alinabilir nufus -%90
+}

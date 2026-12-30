@@ -1,0 +1,129 @@
+add_namespace = TUR_purchase
+
+country_event = {
+	id = TUR_purchase.1
+	title = TUR_purchase.1.t
+	desc = TUR_purchase.1.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_purchase.1.a
+		ai_chance = {
+			base = 100
+		}
+		49 = {
+			remove_building = {
+				type = industrial_complex
+				level = 3
+			}
+		}
+		183 = {
+			transfer_state_to = TUR
+			add_core_of = TUR
+		}
+		1142 = {
+			transfer_state_to = TUR
+			add_core_of = TUR
+		}
+		126 = {
+			add_building_construction = {
+				type = industrial_complex
+				level = 3
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 3
+		}
+		TUR = {
+			country_event = { id = TUR_purchase.3 days = 0 }
+		}
+	}
+	option = {
+		name = TUR_purchase.1.b
+		ai_chance = {
+			base = 0
+		}
+		TUR = {
+			hidden_effect = {
+				clr_country_flag = TUR_cyprus_purchase_sent
+			}
+			country_event = { id = TUR_purchase.4 days = 0 }
+		}
+	}
+}
+
+country_event = {
+	id = TUR_purchase.2
+	title = TUR_purchase.2.t
+	desc = TUR_purchase.2.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_purchase.2.a
+		ai_chance = {
+			base = 100
+		}
+		49 = {
+			remove_building = {
+				type = industrial_complex
+				level = 1
+			}
+		}
+		164 = {
+			transfer_state_to = TUR
+			add_core_of = TUR
+		}
+		2 = {
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+			add_extra_state_shared_building_slots = 1
+		}
+		TUR = {
+			country_event = { id = TUR_purchase.3 days = 0 }
+		}
+	}
+	option = {
+		name = TUR_purchase.2.b
+		ai_chance = {
+			base = 0
+		}
+		TUR = {
+			hidden_effect = {
+				clr_country_flag = TUR_dodecanese_purchase_sent
+			}
+			country_event = { id = TUR_purchase.4 days = 0 }
+		}
+	}
+}
+
+country_event = {
+	id = TUR_purchase.3
+	title = TUR_purchase.3.t
+	desc = TUR_purchase.3.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_purchase.3.a
+	}
+}
+
+country_event = {
+	id = TUR_purchase.4
+	title = TUR_purchase.4.t
+	desc = TUR_purchase.4.d
+	picture = GFX_news_event_generic_sign_treaty
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_purchase.4.a
+	}
+}

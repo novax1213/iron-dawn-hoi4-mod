@@ -1,0 +1,458 @@
+defined_text = {
+	name = healthbar
+
+	text = {
+		trigger = {
+			check_variable = { 0 < ataturk_health }
+			check_variable = { 0 > ataturk_health }
+		}
+		localization_key = TUR_health_bar_text
+	}
+}
+
+defined_text = {
+	name = ataturk_economy_bar
+
+	text = {
+		trigger = {
+			OR = {
+				has_idea = soviet_1
+				has_idea = soviet_2
+				has_idea = soviet_3
+			}
+		}
+		localization_key = TUR_Eastern_economy
+	}
+
+	text = {
+		trigger = {
+			OR = {
+				has_idea = american_1
+				has_idea = american_2
+				has_idea = american_3
+			}
+		}
+		localization_key = TUR_Western_economy
+	}
+
+	text = {
+		trigger = {
+			has_idea = neutrality_influence_idea
+		}
+		localization_key = TUR_Neutral_economy
+	}
+}
+
+defined_text = {
+	name = country_gdp_level
+
+	text = {
+		trigger = {
+			check_variable = { GDP_position < 3 }
+		}
+		localization_key = gdp_super_power
+	}
+	text = {
+		trigger = {
+			check_variable = { GDP_position < 11 }
+			check_variable = { GDP_position > 3 }
+		}
+		localization_key = gdp_high
+	}
+
+	text = {
+		trigger = {
+			check_variable = { GDP_position < 21 }
+			check_variable = { GDP_position > 9 }
+		}
+		localization_key = gdp_medium
+	}
+
+	text = {
+		trigger = {
+			check_variable = { GDP_position < 51 }
+			check_variable = { GDP_position > 19 }
+		}
+		localization_key = gdp_low
+	}
+
+	text = {
+		trigger = {
+			check_variable = { GDP_position > 50 }
+		}
+		localization_key = gdp_poor
+	}
+}
+
+defined_text = {
+	name = Get_TUR_ataturk_event_title
+	text = {
+		trigger = {
+			original_tag = AFG
+		}
+		localization_key = bftb_turkey.1938.t_AFG
+	}
+	text = {
+		trigger = {
+			original_tag = AST
+		}
+		localization_key = bftb_turkey.1938.t_AST
+	}
+	text = {
+		trigger = {
+			original_tag = FRA
+		}
+		localization_key = bftb_turkey.1938.t_FRA
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			has_completed_focus = GER_fuhrer_legacy
+		}
+		localization_key = bftb_turkey.1938.t_GER
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			NOT = { has_completed_focus = GER_fuhrer_legacy }
+		}
+		localization_key = bftb_turkey.1938.t_GER_alt
+	}
+	text = {
+		trigger = {
+			original_tag = HUN
+		}
+		localization_key = bftb_turkey.1938.t_HUN
+	}
+	text = {
+		trigger = {
+			original_tag = IRE
+		}
+		localization_key = bftb_turkey.1938.t_IRE
+	}
+	text = {
+		trigger = {
+			original_tag = LIT
+		}
+		localization_key = bftb_turkey.1938.t_LIT
+	}
+	text = {
+		trigger = {
+			original_tag = NZL
+		}
+		localization_key = bftb_turkey.1938.t_NZL
+	}
+	text = {
+		trigger = {
+			original_tag = POL
+		}
+		localization_key = bftb_turkey.1938.t_POL
+	}
+	text = {
+		trigger = {
+			original_tag = USA
+		}
+		localization_key = bftb_turkey.1938.t_USA
+	}
+	text = {
+		localization_key = bftb_turkey.1938.t_default
+	}
+}
+
+defined_text = {
+	name = Get_TUR_ataturk_event_desc
+	text = {
+		trigger = {
+			original_tag = AFG
+		}
+		localization_key = bftb_turkey.1938.desc_AFG
+	}
+	text = {
+		trigger = {
+			original_tag = AST
+		}
+		localization_key = bftb_turkey.1938.desc_AST
+	}
+	text = {
+		trigger = {
+			original_tag = BEL
+		}
+		localization_key = bftb_turkey.1938.desc_BEL
+	}
+	text = {
+		trigger = {
+			original_tag = BUL
+		}
+		localization_key = bftb_turkey.1938.desc_BUL
+	}
+	text = {
+		trigger = {
+			original_tag = ENG
+		}
+		localization_key = bftb_turkey.1938.desc_ENG
+	}
+	text = {
+		trigger = {
+			original_tag = FRA
+		}
+		localization_key = bftb_turkey.1938.desc_FRA
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			has_completed_focus = GER_fuhrer_legacy
+		}
+		localization_key = bftb_turkey.1938.desc_GER
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			NOT = { has_completed_focus = GER_fuhrer_legacy }
+		}
+		localization_key = bftb_turkey.1938.desc_GER_alt
+	}
+	text = {
+		trigger = {
+			original_tag = GRE
+		}
+		localization_key = bftb_turkey.1938.desc_GRE
+	}
+	text = {
+		trigger = {
+			original_tag = HUN
+		}
+		localization_key = bftb_turkey.1938.desc_HUN
+	}
+	text = {
+		trigger = {
+			original_tag = IRE
+		}
+		localization_key = bftb_turkey.1938.desc_IRE
+	}
+	text = {
+		trigger = {
+			original_tag = ITA
+		}
+		localization_key = bftb_turkey.1938.desc_ITA
+	}
+	text = {
+		trigger = {
+			original_tag = LIT
+		}
+		localization_key = bftb_turkey.1938.desc_LIT
+	}
+	text = {
+		trigger = {
+			original_tag = NZL
+		}
+		localization_key = bftb_turkey.1938.desc_NZL
+	}
+	text = {
+		trigger = {
+			original_tag = PER
+		}
+		localization_key = bftb_turkey.1938.desc_PER
+	}
+	text = {
+		trigger = {
+			original_tag = POL
+		}
+		localization_key = bftb_turkey.1938.desc_POL
+	}
+	text = {
+		trigger = {
+			original_tag = RAJ
+		}
+		localization_key = bftb_turkey.1938.desc_RAJ
+	}
+	text = {
+		trigger = {
+			original_tag = ROM
+		}
+		localization_key = bftb_turkey.1938.desc_ROM
+	}
+	text = {
+		trigger = {
+			original_tag = SOV
+			has_completed_focus = SOV_the_centre
+		}
+		localization_key = bftb_turkey.1938.desc_SOV
+	}
+	text = {
+		trigger = {
+			original_tag = SOV
+			NOT = { has_completed_focus = SOV_the_centre }
+		}
+		localization_key = bftb_turkey.1938.desc_SOV_alt
+	}
+	text = {
+		trigger = {
+			original_tag = SWI
+		}
+		localization_key = bftb_turkey.1938.desc_SWI
+	}
+	text = {
+		trigger = {
+			original_tag = USA
+		}
+		localization_key = bftb_turkey.1938.desc_USA
+	}
+	text = {
+		trigger = {
+			original_tag = YUG
+		}
+		localization_key = bftb_turkey.1938.desc_YUG
+	}
+	text = {
+		localization_key = bftb_turkey.1938.desc_default
+	}
+}
+
+defined_text = {
+	name = Get_TUR_ataturk_event_option_a
+	text = {
+		trigger = {
+			original_tag = AFG
+		}
+		localization_key = bftb_turkey.1938.a_AFG
+	}
+	text = {
+		trigger = {
+			original_tag = AST
+		}
+		localization_key = bftb_turkey.1938.a_AST
+	}
+	text = {
+		trigger = {
+			original_tag = BEL
+		}
+		localization_key = bftb_turkey.1938.a_BEL
+	}
+	text = {
+		trigger = {
+			original_tag = BUL
+		}
+		localization_key = bftb_turkey.1938.a_BUL
+	}
+	text = {
+		trigger = {
+			original_tag = ENG
+		}
+		localization_key = bftb_turkey.1938.a_ENG
+	}
+	text = {
+		trigger = {
+			original_tag = FRA
+		}
+		localization_key = bftb_turkey.1938.a_FRA
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			has_completed_focus = GER_fuhrer_legacy
+		}
+		localization_key = bftb_turkey.1938.a_GER
+	}
+	text = {
+		trigger = {
+			original_tag = GER
+			NOT = { has_completed_focus = GER_fuhrer_legacy }
+		}
+		localization_key = bftb_turkey.1938.a_GER_alt
+	}
+	text = {
+		trigger = {
+			original_tag = GRE
+		}
+		localization_key = bftb_turkey.1938.a_GRE
+	}
+	text = {
+		trigger = {
+			original_tag = HUN
+		}
+		localization_key = bftb_turkey.1938.a_HUN
+	}
+	text = {
+		trigger = {
+			original_tag = IRE
+		}
+		localization_key = bftb_turkey.1938.a_IRE
+	}
+	text = {
+		trigger = {
+			original_tag = ITA
+		}
+		localization_key = bftb_turkey.1938.a_ITA
+	}
+	text = {
+		trigger = {
+			original_tag = LIT
+		}
+		localization_key = bftb_turkey.1938.a_LIT
+	}
+	text = {
+		trigger = {
+			original_tag = NZL
+		}
+		localization_key = bftb_turkey.1938.a_NZL
+	}
+	text = {
+		trigger = {
+			original_tag = PER
+		}
+		localization_key = bftb_turkey.1938.a_PER
+	}
+	text = {
+		trigger = {
+			original_tag = POL
+		}
+		localization_key = bftb_turkey.1938.a_POL
+	}
+	text = {
+		trigger = {
+			original_tag = RAJ
+		}
+		localization_key = bftb_turkey.1938.a_RAJ
+	}
+	text = {
+		trigger = {
+			original_tag = ROM
+		}
+		localization_key = bftb_turkey.1938.a_ROM
+	}
+	text = {
+		trigger = {
+			original_tag = SOV
+			has_completed_focus = SOV_the_centre
+		}
+		localization_key = bftb_turkey.1938.a_SOV
+	}
+	text = {
+		trigger = {
+			original_tag = SOV
+			NOT = { has_completed_focus = SOV_the_centre }
+		}
+		localization_key = bftb_turkey.1938.a_SOV_alt
+	}
+	text = {
+		trigger = {
+			original_tag = SWI
+		}
+		localization_key = bftb_turkey.1938.a_SWI
+	}
+	text = {
+		trigger = {
+			original_tag = USA
+		}
+		localization_key = bftb_turkey.1938.a_USA
+	}
+	text = {
+		trigger = {
+			original_tag = YUG
+		}
+		localization_key = bftb_turkey.1938.a_YUG
+	}
+	text = {
+		localization_key = bftb_turkey.1938.a_default
+	}
+}

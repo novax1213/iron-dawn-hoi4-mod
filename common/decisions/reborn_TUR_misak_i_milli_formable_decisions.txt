@@ -1,0 +1,177 @@
+# Iron Dawn: Misak-i Milli formable. Sits in the Form New Nation category (EiF formable_nations_mod_category), free.
+formable_nations_mod_category = {
+
+	TUR_reborn_complete_misak_i_milli = {
+		icon = TUR_misak_i_milli
+		allowed = { original_tag = TUR }
+		on_map_mode = decision_view_only	# haritada buton çıkmasın, sadece karar listesinde
+
+		highlight_states = {
+			highlight_state_targets = { state = 350 state = 352 state = 49 state = 1145 state = 797 state = 339 state = 340 state = 1146 state = 341 state = 342 state = 343 state = 1147 state = 344 state = 345 state = 346 state = 1148 state = 347 state = 348 state = 349 state = 353 state = 354 state = 1149 state = 355 state = 356 state = 1150 state = 798 state = 800 state = 1089 state = 1090 state = 1091 state = 799 state = 676 state = 1103 state = 677 state = 680 state = 106 state = 731 state = 1094 state = 1097 state = 184 state = 212 state = 1096 state = 164 state = 182 state = 187 state = 183 state = 1142 state = 1085 }
+		}
+
+		visible = {
+			NOT = { has_country_flag = TUR_reborn_misak_i_milli_formed }
+		}
+
+		available = {
+			# Turkey's own lands and Hatay
+			350 = { is_owned_and_controlled_by = ROOT }
+			352 = { is_owned_and_controlled_by = ROOT }
+			49 = { is_owned_and_controlled_by = ROOT }
+			1145 = { is_owned_and_controlled_by = ROOT }
+			797 = { is_owned_and_controlled_by = ROOT }
+			339 = { is_owned_and_controlled_by = ROOT }
+			340 = { is_owned_and_controlled_by = ROOT }
+			1146 = { is_owned_and_controlled_by = ROOT }
+			341 = { is_owned_and_controlled_by = ROOT }
+			342 = { is_owned_and_controlled_by = ROOT }
+			343 = { is_owned_and_controlled_by = ROOT }
+			1147 = { is_owned_and_controlled_by = ROOT }
+			344 = { is_owned_and_controlled_by = ROOT }
+			345 = { is_owned_and_controlled_by = ROOT }
+			346 = { is_owned_and_controlled_by = ROOT }
+			1148 = { is_owned_and_controlled_by = ROOT }
+			347 = { is_owned_and_controlled_by = ROOT }
+			348 = { is_owned_and_controlled_by = ROOT }
+			349 = { is_owned_and_controlled_by = ROOT }
+			353 = { is_owned_and_controlled_by = ROOT }
+			354 = { is_owned_and_controlled_by = ROOT }
+			1149 = { is_owned_and_controlled_by = ROOT }
+			355 = { is_owned_and_controlled_by = ROOT }
+			356 = { is_owned_and_controlled_by = ROOT }
+			1150 = { is_owned_and_controlled_by = ROOT }
+			798 = { is_owned_and_controlled_by = ROOT }
+			800 = { is_owned_and_controlled_by = ROOT }
+			1089 = { is_owned_and_controlled_by = ROOT }
+			1090 = { is_owned_and_controlled_by = ROOT }
+			1091 = { is_owned_and_controlled_by = ROOT }
+			799 = { is_owned_and_controlled_by = ROOT }
+			# the Misak-i Milli regions
+			676 = { is_owned_and_controlled_by = ROOT }
+			1103 = { is_owned_and_controlled_by = ROOT }
+			677 = { is_owned_and_controlled_by = ROOT }
+			680 = { is_owned_and_controlled_by = ROOT }
+			106 = { is_owned_and_controlled_by = ROOT }
+			731 = { is_owned_and_controlled_by = ROOT }
+			1094 = { is_owned_and_controlled_by = ROOT }
+			1097 = { is_owned_and_controlled_by = ROOT }
+			184 = { is_owned_and_controlled_by = ROOT }
+			212 = { is_owned_and_controlled_by = ROOT }
+			1096 = { is_owned_and_controlled_by = ROOT }
+			164 = { is_owned_and_controlled_by = ROOT }
+			182 = { is_owned_and_controlled_by = ROOT }
+			187 = { is_owned_and_controlled_by = ROOT }
+			183 = { is_owned_and_controlled_by = ROOT }
+			1142 = { is_owned_and_controlled_by = ROOT }
+			1085 = { is_owned_and_controlled_by = ROOT }
+		}
+
+		priority = 10	# Hide Formable Nations'in üstünde dursun (öncelikli kararlar listenin başına çıkar)
+		fire_only_once = yes
+		cost = 0
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_reborn_complete_misak_i_milli|"
+			set_country_flag = TUR_reborn_misak_i_milli_formed
+			hidden_effect = {
+				676 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1103 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				677 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				680 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				106 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				731 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1094 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1097 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				184 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				212 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1096 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				164 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				182 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				187 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				183 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1142 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1085 = { if = { limit = { NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+			}
+			custom_effect_tooltip = TUR_reborn_misak_i_milli_cores_tt
+			set_cosmetic_tag = TUR_MISAK_MILLI
+			add_ideas = TUR_reborn_misak_i_milli_fulfilled
+		}
+	}
+}
+
+# Iron Dawn: once the Misak-i Milli is formed, Village Institutes can also be built in the Misak regions.
+# Same cost and effects as EiF's TUR_develop_village_institutes_FROM (which only targets the 1936 lands).
+TUR_village_institutes_category = {
+
+	TUR_reborn_develop_village_institutes_misak_FROM = {
+		icon = generic_research
+
+		state_target = yes
+		targets = { 676 1103 677 680 106 731 1094 1097 184 212 1096 164 182 187 183 1085 }
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		visible = {
+			has_country_flag = TUR_reborn_misak_i_milli_formed
+		}
+
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+				NOT = { has_state_flag = TUR_developed_village_institutes_flag }
+			}
+		}
+
+		ai_will_do = {
+			factor = 100
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 45
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		remove_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				set_state_flag = TUR_developed_village_institutes_flag
+
+				if = {
+					limit = {
+						OR = {
+							has_dynamic_modifier = { modifier = islamist_opposition }
+							has_dynamic_modifier = { modifier = islamist_sedition }
+							has_dynamic_modifier = { modifier = islamist_insurgency }
+						}
+					}
+
+					custom_effect_tooltip = generic_skip_one_line_tt
+
+					save_global_event_target_as = TUR_fundamentalist_state
+					TUR_downgrade_fundamentalist_defiance_effect = yes
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			custom_effect_tooltip = TUR_modify_ataturks_vision_tt
+			add_to_variable = {
+				TUR_ataturks_vision_research_speed_factor = 0.01
+				tooltip = research_speed_factor_tt
+			}
+		}
+	}
+}

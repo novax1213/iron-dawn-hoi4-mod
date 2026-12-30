@@ -1,0 +1,29 @@
+add_namespace = reborn_lendlease
+
+# Congress warns
+country_event = {
+	id = reborn_lendlease.1
+	title = reborn_lendlease.1.t
+	desc = reborn_lendlease.1.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	option = { name = reborn_lendlease.1.a }
+}
+
+# Congress revolts
+country_event = {
+	id = reborn_lendlease.2
+	title = reborn_lendlease.2.t
+	desc = reborn_lendlease.2.d
+	picture = GFX_report_event_usa_election_generic
+	is_triggered_only = yes
+	option = {
+		name = reborn_lendlease.2.a
+		add_stability = -0.1
+		add_political_power = -150
+		set_country_flag = { flag = reborn_ll_blocked days = 180 value = 1 }
+		set_variable = { reborn_ll_anger = 50 }
+		clr_country_flag = reborn_ll_warned
+		add_to_variable = { reborn_ll_dirty = 1 }
+	}
+}

@@ -1,0 +1,513 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = paraguay_focus
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	continuous_focus_position = {
+		x = 100 y = 1550
+	}
+	default = no
+	shortcut = {
+		name = PAR_paraguayan_economy_shortcut
+		target = PAR_subsidize_the_industry
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = PAR_freedom_above_all_shortcut
+		target = PAR_fight_for_our_freedom
+		scroll_wheel_factor = 1.3
+	}
+	shortcut = {
+		name = PAR_support_the_revolution_shortcut
+		target = PAR_support_the_revolution
+		scroll_wheel_factor = 1.2
+	}
+	shortcut = {
+		name = PAR_the_armed_forces_shortcut
+		target = PAR_restructure_the_armed_forces
+		scroll_wheel_factor = 1.35
+	}
+	focus = {
+		id = PAR_laissez_faire
+		icon = GFX_col_focus_ingenieria
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_subsidize_the_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_electrical_grid
+		icon = GFX_PAR_power_grids
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_fight_for_our_freedom
+		icon = GFX_PAR_fight_freedom
+		x = 18
+		y = 0
+		mutually_exclusive = {
+			focus = PAR_support_the_revolution
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_global_flag = PAR_chose_native_path_flag
+				}
+				NOT = { has_global_flag = PAR_chose_native_path_flag }
+			}
+		}
+		cost = 1
+		ai_will_do = { 
+			factor = 5
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes 
+			}
+		}
+		available = {
+			has_active_mission = PAR_the_february_revolution
+			exists = yes 
+			has_civil_war = no 
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PAR_fight_for_our_freedom|"
+			add_political_power = 50
+			PAR_move_10_leader = yes
+			add_days_mission_timeout = {
+				mission = PAR_the_february_revolution
+				days = 25
+			}
+			custom_effect_tooltip = PAR_unlock_revolution_decisions_tt
+		}
+	}
+	focus = {
+		id = PAR_limit_francos_power
+		icon = GFX_PAR_limit_franco
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_restructure_the_country
+		icon = GFX_PAR_paraguay_flag_2
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_open_our_foreign_policy
+		icon = GFX_ARG_open_our_borders
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_expand_on_native_rights
+		icon = GFX_PAR_native_rights
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_take_up_arms
+		icon = GFX_goal_generic_small_arms
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_convince_the_experienced_soldiers
+		icon = GFX_BOL_side_with_the_military
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_seize_national_stockpiles
+		icon = GFX_focus_ETH_freedom_at_gunpoint
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_seize_local_factories
+		icon = GFX_col_focus_propiedad_social
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_native_solidarity
+		icon = GFX_PAR_native_solidarity_icon
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_the_call_from_our_brothers
+		icon = GFX_focus_r56_goal_generic_uprising
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_native_conscription
+		icon = GFX_ARG_quantity
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_our_brothers_in_arms
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_united_under_one_banner
+		icon = GFX_PAR_united_under_one_banner_icon
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_our_expansion_begins
+		icon = GFX_PAR_demand_lands
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_support_the_revolution
+		icon = GFX_PAR_franco_focus_icon
+		x = 30
+		y = 0
+		mutually_exclusive = {
+			focus = PAR_fight_for_our_freedom
+		}
+		allow_branch = {
+			if = {
+				limit = {
+					has_global_flag = PAR_chose_native_path_flag
+				}
+				NOT = { has_global_flag = PAR_chose_native_path_flag }
+			}
+		}
+		ai_will_do = { factor = 5 }
+		cost = 2
+		available = {
+			has_active_mission = PAR_the_february_revolution
+			exists = yes 
+			has_civil_war = no 
+		}
+		bypass = {
+			OR = {
+				has_government = neutrality
+				has_country_flag = PAR_february_revolution_happened
+			}
+		}
+		bypass_effect = {
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			hidden_effect = {
+				country_event = { 
+					id = paraguay.12
+					days = 115
+					random_days = 45
+				}
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_BALANCE_OF_POWER FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|PAR_support_the_revolution|"
+			add_political_power = 25
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+			}
+			add_days_mission_timeout = {
+				mission = PAR_the_february_revolution
+				days = -7
+			}
+			hidden_effect = {
+				country_event = { 
+					id = paraguay.12
+					days = 115
+					random_days = 45
+				}
+			}
+		}
+	}
+	focus = {
+		id = PAR_go_with_franco
+		icon = GFX_PAR_support_franco
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_focus_on_national_matters
+		icon = GFX_PAR_paraguay_flag_2
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_establish_the_committee_of_civilian_mobilization
+		icon = GFX_focus_generic_limited_social_mobilization
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_commence_the_armament_project
+		icon = GFX_PAR_armament_icon
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_economic_reactivaiton
+		icon = GFX_ARG_develop_paraguay
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_create_new_ministries
+		icon = GFX_focus_generic_self_management
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_go_against_franco
+		icon = GFX_PAR_against_franco
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_go_against_right_wing
+		icon = GFX_focus_SWE_refuge_for_revolutionaries
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_promote_barthe
+		icon = GFX_PAR_obdulio_icon
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_support_right_wing
+		icon = GFX_focus_ITA_generic_fascist_workers
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_promote_morinigo
+		icon = GFX_PAR_higinio
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_deport_the_fascists
+		icon = GFX_focus_SWE_undermine_fascism
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_empower_the_fascists
+		icon = GFX_focus_generic_fascist_troops
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_seize_equipment_reserves
+		icon = GFX_BRA_generic_military
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_la_patria_ante_todo
+		icon = GFX_PAR_patria_ante_todo
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_looking_outwards
+		icon = GFX_goal_generic_forceful_treaty
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_the_legacy_of_selano_lopez
+		icon = GFX_PAR_solano_lopez_focus
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_unrestricted_conscription
+		icon = GFX_PAR_training_exercises_icon
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_demand_rightful_territory
+		icon = GFX_PAR_demand_lands
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_our_war_of_vengeance
+		icon = GFX_PAR_war_of_vengeance_icon
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_build_up_in_our_conquered_provinces
+		icon = GFX_goal_generic_construction2
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_form_greater_paraguay
+		icon = GFX_PAR_form_greater_paraguay_icon
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_everyone_shall_pay
+		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
+		x = 18
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_demand_our_enemies_to_surrender
+		icon = GFX_goal_generic_demand_territory
+		x = 20
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_restructure_the_armed_forces
+		icon = GFX_PAR_armed_forces_icon
+		x = 22
+		y = 1
+		cost = 10
+		available = { always = no }
+	}	
+	focus = {
+		id = PAR_the_paraguayan_army
+		icon = GFX_PAR_ejercito_paraguayo_icon
+		x = 24
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_utilize_our_indigenous_knowledge
+		icon = GFX_focus_FIN_utilize_the_sami
+		x = 26
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_new_training_regiments
+		icon = GFX_PAR_training_exercises_icon
+		x = 28
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_un_ejercito_moderno
+		icon = GFX_PAR_ejercito_moderno
+		x = 30
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = PAR_the_paraguayan_airforce
+		icon = GFX_PAR_fuerza_aerea_icon
+		x = 32
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

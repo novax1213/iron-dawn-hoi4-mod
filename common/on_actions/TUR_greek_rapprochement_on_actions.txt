@@ -1,0 +1,13 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { TUR = { exists = yes } }
+				TUR = {
+					set_variable = { var = turkish_greek_rapprochement value = 0 }
+					set_variable = { var = greek_unification_support value = 0 }
+				}
+			}
+		}
+	}
+}

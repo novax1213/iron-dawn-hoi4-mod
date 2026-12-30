@@ -1,0 +1,628 @@
+add_namespace = reborn_tur_rsa
+
+
+country_event = {
+	id = reborn_tur_rsa.1
+	title = reborn_tur_rsa.1.t
+	desc = reborn_tur_rsa.1.d
+	picture = GFX_report_event_communist_party_leadership
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.1.a
+		ai_chance = { base = 100 }
+		FROM = {
+			set_country_flag = TUR_rsa_aid_moscow
+			country_event = { id = reborn_tur_rsa.2 days = 1 }
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.1.b
+		ai_chance = { base = 0 }
+		FROM = { country_event = { id = reborn_tur_rsa.3 days = 1 } }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.2
+	title = reborn_tur_rsa.2.t
+	desc = reborn_tur_rsa.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.2.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.3
+	title = reborn_tur_rsa.3.t
+	desc = reborn_tur_rsa.3.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.3.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.11
+	title = reborn_tur_rsa.11.t
+	desc = reborn_tur_rsa.11.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.11.a
+		ai_chance = { base = 100 }
+		if = {
+			limit = {
+				is_in_faction = no
+				is_subject = no
+			}
+			FROM = {
+				if = {
+					limit = { is_in_faction = no }
+					create_faction_from_template = {
+						template = faction_template_generic
+						name = TUR_rsa_faction_name
+					}
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = ROOT
+				}
+				else_if = {
+					limit = { is_in_faction = yes }
+					every_other_country = {
+						limit = {
+							is_faction_leader = yes
+							is_in_faction_with = PREV
+						}
+						add_to_faction = ROOT
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.11.b
+		ai_chance = { base = 0 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.21
+	title = reborn_tur_rsa.21.t
+	desc = reborn_tur_rsa.21.d
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.21.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.31
+	title = reborn_tur_rsa.31.t
+	desc = reborn_tur_rsa.31.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.31.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.41
+	title = reborn_tur_rsa.41.t
+	desc = reborn_tur_rsa.41.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.41.a
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				country_exists = PER
+				event_target:TUR_rsa_rebels_PER = { exists = yes }
+			}
+			add_to_war = {
+				targeted_alliance = event_target:TUR_rsa_rebels_PER
+				enemy = PER
+				hostility_reason = asked_to_join
+				single_target_only = yes
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.41.b
+		ai_chance = { base = 60 }
+		if = {
+			limit = { event_target:TUR_rsa_rebels_PER = { exists = yes } }
+			send_equipment_fraction = {
+				target = event_target:TUR_rsa_rebels_PER
+				value = 0.1
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.41.c
+		ai_chance = { base = 10 }
+		add_political_power = 25
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.51
+	title = reborn_tur_rsa.51.t
+	desc = reborn_tur_rsa.51.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.51.a
+		add_political_power = 100
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.61
+	title = reborn_tur_rsa.61.t
+	desc = reborn_tur_rsa.61.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.61.a
+		add_stability = -0.02
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.71
+	title = reborn_tur_rsa.71.t
+	desc = reborn_tur_rsa.71.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.71.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.81
+	title = reborn_tur_rsa.81.t
+	desc = reborn_tur_rsa.81.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.81.a
+		add_political_power = 50
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.12
+	title = reborn_tur_rsa.12.t
+	desc = reborn_tur_rsa.12.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.12.a
+		ai_chance = { base = 100 }
+		if = {
+			limit = {
+				is_in_faction = no
+				is_subject = no
+			}
+			FROM = {
+				if = {
+					limit = { is_in_faction = no }
+					create_faction_from_template = {
+						template = faction_template_generic
+						name = TUR_rsa_faction_name
+					}
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = ROOT
+				}
+				else_if = {
+					limit = { is_in_faction = yes }
+					every_other_country = {
+						limit = {
+							is_faction_leader = yes
+							is_in_faction_with = PREV
+						}
+						add_to_faction = ROOT
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.12.b
+		ai_chance = { base = 0 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.22
+	title = reborn_tur_rsa.22.t
+	desc = reborn_tur_rsa.22.d
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.22.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.32
+	title = reborn_tur_rsa.32.t
+	desc = reborn_tur_rsa.32.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.32.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.42
+	title = reborn_tur_rsa.42.t
+	desc = reborn_tur_rsa.42.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.42.a
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				country_exists = IRQ
+				event_target:TUR_rsa_rebels_IRQ = { exists = yes }
+			}
+			add_to_war = {
+				targeted_alliance = event_target:TUR_rsa_rebels_IRQ
+				enemy = IRQ
+				hostility_reason = asked_to_join
+				single_target_only = yes
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.42.b
+		ai_chance = { base = 60 }
+		if = {
+			limit = { event_target:TUR_rsa_rebels_IRQ = { exists = yes } }
+			send_equipment_fraction = {
+				target = event_target:TUR_rsa_rebels_IRQ
+				value = 0.1
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.42.c
+		ai_chance = { base = 10 }
+		add_political_power = 25
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.52
+	title = reborn_tur_rsa.52.t
+	desc = reborn_tur_rsa.52.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.52.a
+		add_political_power = 100
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.62
+	title = reborn_tur_rsa.62.t
+	desc = reborn_tur_rsa.62.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.62.a
+		add_stability = -0.02
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.72
+	title = reborn_tur_rsa.72.t
+	desc = reborn_tur_rsa.72.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.72.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.82
+	title = reborn_tur_rsa.82.t
+	desc = reborn_tur_rsa.82.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.82.a
+		add_political_power = 50
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.13
+	title = reborn_tur_rsa.13.t
+	desc = reborn_tur_rsa.13.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.13.a
+		ai_chance = { base = 100 }
+		if = {
+			limit = {
+				is_in_faction = no
+				is_subject = no
+			}
+			FROM = {
+				if = {
+					limit = { is_in_faction = no }
+					create_faction_from_template = {
+						template = faction_template_generic
+						name = TUR_rsa_faction_name
+					}
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = ROOT
+				}
+				else_if = {
+					limit = { is_in_faction = yes }
+					every_other_country = {
+						limit = {
+							is_faction_leader = yes
+							is_in_faction_with = PREV
+						}
+						add_to_faction = ROOT
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.13.b
+		ai_chance = { base = 0 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.23
+	title = reborn_tur_rsa.23.t
+	desc = reborn_tur_rsa.23.d
+	picture = GFX_report_event_communists_cheer
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.23.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.33
+	title = reborn_tur_rsa.33.t
+	desc = reborn_tur_rsa.33.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.33.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.43
+	title = reborn_tur_rsa.43.t
+	desc = reborn_tur_rsa.43.d
+	picture = GFX_report_event_generic_communist_militia
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.43.a
+		ai_chance = { base = 30 }
+		if = {
+			limit = {
+				country_exists = AFG
+				event_target:TUR_rsa_rebels_AFG = { exists = yes }
+			}
+			add_to_war = {
+				targeted_alliance = event_target:TUR_rsa_rebels_AFG
+				enemy = AFG
+				hostility_reason = asked_to_join
+				single_target_only = yes
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.43.b
+		ai_chance = { base = 60 }
+		if = {
+			limit = { event_target:TUR_rsa_rebels_AFG = { exists = yes } }
+			send_equipment_fraction = {
+				target = event_target:TUR_rsa_rebels_AFG
+				value = 0.1
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.43.c
+		ai_chance = { base = 10 }
+		add_political_power = 25
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.53
+	title = reborn_tur_rsa.53.t
+	desc = reborn_tur_rsa.53.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.53.a
+		add_political_power = 100
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.63
+	title = reborn_tur_rsa.63.t
+	desc = reborn_tur_rsa.63.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.63.a
+		add_stability = -0.02
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.73
+	title = reborn_tur_rsa.73.t
+	desc = reborn_tur_rsa.73.d
+	picture = GFX_report_event_generic_handshake
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.73.a
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.83
+	title = reborn_tur_rsa.83.t
+	desc = reborn_tur_rsa.83.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.83.a
+		add_political_power = 50
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.44
+	title = reborn_tur_rsa.44.t
+	desc = reborn_tur_rsa.44.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.44.a
+		trigger = { has_manpower > 25000 }
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = TUR_rsa_volunteers_tt
+		add_manpower = -25000
+		hidden_effect = {
+			if = {
+				limit = { event_target:TUR_rsa_rebels_PER = { exists = yes } }
+				event_target:TUR_rsa_rebels_PER = { TUR_rsa_volunteers = yes }
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.44.b
+		ai_chance = { base = 50 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.45
+	title = reborn_tur_rsa.45.t
+	desc = reborn_tur_rsa.45.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.45.a
+		trigger = { has_manpower > 25000 }
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = TUR_rsa_volunteers_tt
+		add_manpower = -25000
+		hidden_effect = {
+			if = {
+				limit = { event_target:TUR_rsa_rebels_IRQ = { exists = yes } }
+				event_target:TUR_rsa_rebels_IRQ = { TUR_rsa_volunteers = yes }
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.45.b
+		ai_chance = { base = 50 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.46
+	title = reborn_tur_rsa.46.t
+	desc = reborn_tur_rsa.46.d
+	picture = GFX_report_event_generic_military_parade
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_rsa.46.a
+		trigger = { has_manpower > 25000 }
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = TUR_rsa_volunteers_tt
+		add_manpower = -25000
+		hidden_effect = {
+			if = {
+				limit = { event_target:TUR_rsa_rebels_AFG = { exists = yes } }
+				event_target:TUR_rsa_rebels_AFG = { TUR_rsa_volunteers = yes }
+			}
+		}
+	}
+	option = {
+		name = reborn_tur_rsa.46.b
+		ai_chance = { base = 50 }
+	}
+}
+
+
+country_event = {
+	id = reborn_tur_rsa.90
+	title = reborn_tur_rsa.90.t
+	desc = reborn_tur_rsa.90.d
+	picture = GFX_report_event_generic_communist_congress
+	is_triggered_only = yes
+	immediate = {
+		TUR_rsa_start_PER = yes
+		TUR_rsa_start_IRQ = yes
+		TUR_rsa_start_AFG = yes
+	}
+	option = {
+		name = reborn_tur_rsa.90.a
+	}
+}

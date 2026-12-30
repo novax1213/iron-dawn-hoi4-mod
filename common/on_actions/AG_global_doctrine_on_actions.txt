@@ -1,0 +1,50 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			# Land mastery starts when its subdoctrine is selected.
+			if = {
+				limit = { has_subdoctrine_in_track = infantry }
+				add_mastery = {
+					track = infantry
+					amount = 7
+				}
+			}
+			if = {
+				limit = { has_subdoctrine_in_track = combat_support }
+				add_mastery = {
+					track = combat_support
+					amount = 7
+				}
+			}
+			if = {
+				limit = { has_subdoctrine_in_track = armor }
+				add_mastery = {
+					track = armor
+					amount = 7
+				}
+			}
+			if = {
+				limit = { has_subdoctrine_in_track = operations }
+				add_mastery = {
+					track = operations
+					amount = 7
+				}
+			}
+			# Special forces mastery starts when its subdoctrine is selected.
+			if = {
+				limit = { has_subdoctrine_in_track = special_forces_first }
+				add_mastery = {
+					track = special_forces_first
+					amount = 1.75
+				}
+			}
+			if = {
+				limit = { has_subdoctrine_in_track = special_forces_second }
+				add_mastery = {
+					track = special_forces_second
+					amount = 1.75
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,45 @@
+#####-----> HON: Historical AI Behavior <><> <><> <><> <><> <><>
+
+HON_historical_plan = {
+	name = "Honduras Hisorical Plan"
+	desc = "Historical behavior for Honduras."
+	allowed = {
+		original_tag = HON
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = HON_ai_behavior 
+					option = DEFAULT
+				}
+			}
+			has_country_flag = HON_AI_HISTORICAL
+			has_game_rule = {
+				rule = ECU_ai_behavior 
+				option = HISTORICAL
+			}
+		}
+	}
+	
+	focus_factors = {
+		HON_no_more_re_elections = 0
+		CEA_force_out_the_banana_companies = 0
+		HON_the_totalitarian_regime = 0
+		HON_ascend_the_vice_president = 0
+		HON_demand_guatemalas_subjegation = 0
+		HON_honduras_above_all = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+#####-----> End of File <><> <><> <><> <><> <><>

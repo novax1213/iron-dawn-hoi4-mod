@@ -1,0 +1,538 @@
+add_namespace = batista_assassinated
+add_namespace = batista_wins_the_1940_election
+add_namespace = cuba_invites_us_to_a_defensive_treaty
+add_namespace = cuba_invites_us_to_a_regional_trade_offer
+add_namespace = cuba_offers_to_join_our_cause
+add_namespace = cuba_pleads_for_caribbean_self_rule
+add_namespace = cuba_proposes_a_central_american_operation
+add_namespace = cuba_proposes_military_operation_in_mexico
+add_namespace = cuba_requests_to_join_the_axis
+add_namespace = cuba_wants_to_buy_belize
+add_namespace = cuba_wants_to_buy_jamaica
+add_namespace = cuba_wants_to_buy_puerto_rico
+add_namespace = cuba_wants_to_buy_the_bahamas
+add_namespace = cuban_dominican_pact
+add_namespace = cuban_el_salvador_pact
+add_namespace = cuban_venezuelan_pact
+add_namespace = dealing_with_mr_batista
+add_namespace = election_of_1936
+add_namespace = iron_dawn_cuba
+add_namespace = political_turmoil_in_cuba
+add_namespace = popular_revolution_in_cuba
+add_namespace = proposal_from_germany
+add_namespace = ribbentrop_proposes_a_familiar_idea
+add_namespace = wartime_transfer_of_british_colonies
+
+country_event = {
+	id = batista_assassinated.1
+	title = batista_assassinated.1.t
+	desc = batista_assassinated.1.d
+	picture = GFX_id_cuba_message_from_paraguay
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = batista_assassinated.1.a
+		ai_chance = { factor = 1 }
+		complete_national_focus = CUB_ultranationalist_takeover
+	}
+}
+
+country_event = {
+	id = batista_wins_the_1940_election.1
+	title = batista_wins_the_1940_election.1.t
+	desc = batista_wins_the_1940_election.1.d
+	picture = GFX_id_cuba_batista_wins_the_1940_election
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = batista_wins_the_1940_election.1.a
+		ai_chance = { factor = 1 }
+		complete_national_focus = CUB_the_batista_regime
+	}
+}
+
+country_event = {
+	id = cuba_invites_us_to_a_defensive_treaty.1
+	title = cuba_invites_us_to_a_defensive_treaty.1.t
+	desc = cuba_invites_us_to_a_defensive_treaty.1.d
+	picture = GFX_id_cuba_cuba_invites_us_to_a_defensive_treaty
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_invites_us_to_a_defensive_treaty.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { is_in_faction = no CUB = { is_faction_leader = yes } } CUB = { add_to_faction = ROOT } }
+	}
+	option = {
+		name = cuba_invites_us_to_a_defensive_treaty.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuba_invites_us_to_a_regional_trade_offer.1
+	title = cuba_invites_us_to_a_regional_trade_offer.1.t
+	desc = cuba_invites_us_to_a_regional_trade_offer.1.d
+	picture = GFX_id_cuba_cuba_invites_us_to_a_regional_trade_offer
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_invites_us_to_a_regional_trade_offer.1.a
+		ai_chance = { factor = 1 }
+		add_ideas = CUB_id_caribbean_economic_union
+	}
+	option = {
+		name = cuba_invites_us_to_a_regional_trade_offer.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuba_offers_to_join_our_cause.1
+	title = cuba_offers_to_join_our_cause.1.t
+	desc = cuba_offers_to_join_our_cause.1.d
+	picture = GFX_id_cuba_cuba_offers_to_join_our_cause
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_offers_to_join_our_cause.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { is_faction_leader = yes CUB = { is_in_faction = no } } add_to_faction = CUB } CUB = { if = { limit = { GER = { exists = yes } NOT = { is_in_faction_with = GER } NOT = { has_war_with = GER } } declare_war_on = { target = GER type = annex_everything } } }
+	}
+	option = {
+		name = cuba_offers_to_join_our_cause.1.b
+		ai_chance = { factor = 1 }
+		CUB = { country_event = { id = cuba_offers_to_join_our_cause.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = cuba_offers_to_join_our_cause.2
+	title = cuba_offers_to_join_our_cause.2.t
+	desc = cuba_offers_to_join_our_cause.2.d
+	picture = GFX_id_cuba_america_declines_our_offer
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_offers_to_join_our_cause.2.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuba_pleads_for_caribbean_self_rule.1
+	title = cuba_pleads_for_caribbean_self_rule.1.t
+	desc = cuba_pleads_for_caribbean_self_rule.1.d
+	picture = GFX_id_cuba_cuba_pleads_for_caribbean_selfrule
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_pleads_for_caribbean_self_rule.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 311 } 311 = { add_core_of = BLZ } release = BLZ } if = { limit = { owns_state = 690 owns_state = 693 } 690 = { add_core_of = BAH } 693 = { add_core_of = BAH } release = BAH } if = { limit = { owns_state = 689 } 689 = { add_core_of = JAM } release = JAM } add_stability = 0.1
+	}
+	option = {
+		name = cuba_pleads_for_caribbean_self_rule.1.b
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = cuba_proposes_a_central_american_operation.1
+	title = cuba_proposes_a_central_american_operation.1.t
+	desc = cuba_proposes_a_central_american_operation.1.d
+	picture = GFX_id_cuba_cuba_proposes_a_central_american_operation
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_proposes_a_central_american_operation.1.a
+		ai_chance = { factor = 0 }
+		if = { limit = { GUA = { exists = yes } NOT = { is_in_faction_with = GUA } NOT = { has_war_with = GUA } } declare_war_on = { target = GUA type = annex_everything } } if = { limit = { HON = { exists = yes } NOT = { is_in_faction_with = HON } NOT = { has_war_with = HON } } declare_war_on = { target = HON type = annex_everything } } if = { limit = { ELS = { exists = yes } NOT = { is_in_faction_with = ELS } NOT = { has_war_with = ELS } } declare_war_on = { target = ELS type = annex_everything } } if = { limit = { NIC = { exists = yes } NOT = { is_in_faction_with = NIC } NOT = { has_war_with = NIC } } declare_war_on = { target = NIC type = annex_everything } } if = { limit = { COS = { exists = yes } NOT = { is_in_faction_with = COS } NOT = { has_war_with = COS } } declare_war_on = { target = COS type = annex_everything } } if = { limit = { PAN = { exists = yes } NOT = { is_in_faction_with = PAN } NOT = { has_war_with = PAN } } declare_war_on = { target = PAN type = annex_everything } } CUB = { if = { limit = { GUA = { exists = yes } NOT = { is_in_faction_with = GUA } NOT = { has_war_with = GUA } } declare_war_on = { target = GUA type = annex_everything } } if = { limit = { HON = { exists = yes } NOT = { is_in_faction_with = HON } NOT = { has_war_with = HON } } declare_war_on = { target = HON type = annex_everything } } if = { limit = { ELS = { exists = yes } NOT = { is_in_faction_with = ELS } NOT = { has_war_with = ELS } } declare_war_on = { target = ELS type = annex_everything } } if = { limit = { NIC = { exists = yes } NOT = { is_in_faction_with = NIC } NOT = { has_war_with = NIC } } declare_war_on = { target = NIC type = annex_everything } } if = { limit = { COS = { exists = yes } NOT = { is_in_faction_with = COS } NOT = { has_war_with = COS } } declare_war_on = { target = COS type = annex_everything } } if = { limit = { PAN = { exists = yes } NOT = { is_in_faction_with = PAN } NOT = { has_war_with = PAN } } declare_war_on = { target = PAN type = annex_everything } } }
+	}
+	option = {
+		name = cuba_proposes_a_central_american_operation.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuba_proposes_military_operation_in_mexico.1
+	title = cuba_proposes_military_operation_in_mexico.1.t
+	desc = cuba_proposes_military_operation_in_mexico.1.d
+	picture = GFX_id_cuba_cuba_proposes_military_operation_in_mexico
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_proposes_military_operation_in_mexico.1.a
+		ai_chance = { factor = 0 }
+		if = { limit = { MEX = { exists = yes } NOT = { is_in_faction_with = MEX } NOT = { has_war_with = MEX } } declare_war_on = { target = MEX type = annex_everything } } CUB = { if = { limit = { MEX = { exists = yes } NOT = { is_in_faction_with = MEX } NOT = { has_war_with = MEX } } declare_war_on = { target = MEX type = annex_everything } } }
+	}
+	option = {
+		name = cuba_proposes_military_operation_in_mexico.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuba_requests_to_join_the_axis.1
+	title = cuba_requests_to_join_the_axis.1.t
+	desc = cuba_requests_to_join_the_axis.1.d
+	picture = GFX_id_cuba_cuba_requests_to_join_the_axis
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_requests_to_join_the_axis.1.a
+		ai_chance = { factor = 125 }
+		if = { limit = { is_faction_leader = yes CUB = { is_in_faction = no } } add_to_faction = CUB }
+	}
+	option = {
+		name = cuba_requests_to_join_the_axis.1.b
+		ai_chance = { factor = 1 }
+		CUB = { if = { limit = { is_in_faction = no } set_rule = { can_create_factions = yes } create_faction_from_template = { template = faction_template_generic name = CUB_antibolshevik_treaty } } }
+	}
+}
+
+country_event = {
+	id = cuba_wants_to_buy_belize.1
+	title = cuba_wants_to_buy_belize.1.t
+	desc = cuba_wants_to_buy_belize.1.d
+	picture = GFX_id_cuba_cuba_wants_to_buy_belize
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_wants_to_buy_belize.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 311 } CUB = { transfer_state = 311 } }
+	}
+	option = {
+		name = cuba_wants_to_buy_belize.1.b
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = cuba_wants_to_buy_jamaica.1
+	title = cuba_wants_to_buy_jamaica.1.t
+	desc = cuba_wants_to_buy_jamaica.1.d
+	picture = GFX_id_cuba_cuba_wants_to_buy_jamaica
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_wants_to_buy_jamaica.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 689 } CUB = { transfer_state = 689 } }
+	}
+	option = {
+		name = cuba_wants_to_buy_jamaica.1.b
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = cuba_wants_to_buy_puerto_rico.1
+	title = cuba_wants_to_buy_puerto_rico.1.t
+	desc = cuba_wants_to_buy_puerto_rico.1.d
+	picture = GFX_id_cuba_cuba_wants_to_buy_puerto_rico
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_wants_to_buy_puerto_rico.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 686 } CUB = { transfer_state = 686 } }
+	}
+	option = {
+		name = cuba_wants_to_buy_puerto_rico.1.b
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = cuba_wants_to_buy_the_bahamas.1
+	title = cuba_wants_to_buy_the_bahamas.1.t
+	desc = cuba_wants_to_buy_the_bahamas.1.d
+	picture = GFX_id_cuba_cuba_wants_to_buy_the_bahamas
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuba_wants_to_buy_the_bahamas.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 690 } CUB = { transfer_state = 690 } } if = { limit = { owns_state = 693 } CUB = { transfer_state = 693 } }
+	}
+	option = {
+		name = cuba_wants_to_buy_the_bahamas.1.b
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = cuban_dominican_pact.1
+	title = cuban_dominican_pact.1.t
+	desc = cuban_dominican_pact.1.d
+	picture = GFX_id_cuba_cubandominicanpact
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuban_dominican_pact.1.a
+		ai_chance = { factor = 1 }
+		give_guarantee = CUB CUB = { give_guarantee = DOM }
+	}
+	option = {
+		name = cuban_dominican_pact.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuban_el_salvador_pact.1
+	title = cuban_el_salvador_pact.1.t
+	desc = cuban_el_salvador_pact.1.d
+	picture = GFX_id_cuba_cubanelsalvadorpact
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuban_el_salvador_pact.1.a
+		ai_chance = { factor = 1 }
+		give_guarantee = CUB CUB = { give_guarantee = ELS }
+	}
+	option = {
+		name = cuban_el_salvador_pact.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = cuban_venezuelan_pact.1
+	title = cuban_venezuelan_pact.1.t
+	desc = cuban_venezuelan_pact.1.d
+	picture = GFX_id_cuba_cubanvenezuelanpact
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = cuban_venezuelan_pact.1.a
+		ai_chance = { factor = 1 }
+		give_guarantee = CUB CUB = { give_guarantee = VEN }
+	}
+	option = {
+		name = cuban_venezuelan_pact.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = dealing_with_mr_batista.1
+	title = dealing_with_mr_batista.1.t
+	desc = dealing_with_mr_batista.1.d
+	picture = GFX_id_cuba_dealing_with_mr_batista
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = dealing_with_mr_batista.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { has_idea = CUB_id_leftaligned_batista } remove_ideas = CUB_id_leftaligned_batista }
+	}
+}
+
+country_event = {
+	id = election_of_1936.1
+	title = election_of_1936.1.t
+	desc = election_of_1936.1.d
+	picture = GFX_id_cuba_results_of_the_election
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = election_of_1936.1.a
+		ai_chance = { factor = 10 }
+		complete_national_focus = CUB_liberal_victory
+	}
+	option = {
+		name = election_of_1936.1.b
+		ai_chance = { factor = 3 }
+		complete_national_focus = CUB_national_conservative_victory
+	}
+	option = {
+		name = election_of_1936.1.c
+		ai_chance = { factor = 0 }
+		country_event = { id = election_of_1936.2 days = 1 }
+	}
+}
+
+country_event = {
+	id = election_of_1936.2
+	title = election_of_1936.2.t
+	desc = election_of_1936.2.d
+	picture = GFX_id_cuba_uncertain_winner
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = election_of_1936.2.a
+		ai_chance = { factor = 1 }
+		complete_national_focus = CUB_establish_an_electoral_commission
+	}
+}
+
+news_event = {
+	id = political_turmoil_in_cuba.1
+	title = political_turmoil_in_cuba.1.t
+	desc = political_turmoil_in_cuba.1.d
+	picture = GFX_id_cuba_political_turmoil_in_cuba
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 10
+	option = {
+		name = political_turmoil_in_cuba.1.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+news_event = {
+	id = popular_revolution_in_cuba.1
+	title = popular_revolution_in_cuba.1.t
+	desc = popular_revolution_in_cuba.1.d
+	picture = GFX_id_cuba_popular_revolution_in_cuba
+	is_triggered_only = yes
+	major = yes
+	timeout_days = 10
+	option = {
+		name = popular_revolution_in_cuba.1.a
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = proposal_from_germany.1
+	title = proposal_from_germany.1.t
+	desc = proposal_from_germany.1.d
+	picture = GFX_id_cuba_proposal_from_germany
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = proposal_from_germany.1.a
+		ai_chance = { factor = 0 }
+		if = { limit = { is_in_faction = no GER = { is_faction_leader = yes } } GER = { add_to_faction = ROOT } } GER = { if = { limit = { USA = { exists = yes } NOT = { is_in_faction_with = USA } NOT = { has_war_with = USA } } declare_war_on = { target = USA type = annex_everything } } } if = { limit = { USA = { exists = yes } NOT = { is_in_faction_with = USA } NOT = { has_war_with = USA } } declare_war_on = { target = USA type = annex_everything } }
+	}
+	option = {
+		name = proposal_from_germany.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = ribbentrop_proposes_a_familiar_idea.1
+	title = ribbentrop_proposes_a_familiar_idea.1.t
+	desc = ribbentrop_proposes_a_familiar_idea.1.d
+	picture = GFX_id_cuba_ribbentrop_proposes_a_familiar_idea
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = ribbentrop_proposes_a_familiar_idea.1.a
+		ai_chance = { factor = 0 }
+		MEX = { country_event = { id = proposal_from_germany.1 days = 1 } }
+	}
+	option = {
+		name = ribbentrop_proposes_a_familiar_idea.1.b
+		ai_chance = { factor = 1 }
+	}
+}
+
+
+country_event = {
+	id = wartime_transfer_of_british_colonies.1
+	title = wartime_transfer_of_british_colonies.1.t
+	desc = wartime_transfer_of_british_colonies.1.d
+	picture = GFX_id_cuba_wartime_transfer_of_british_colonies
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = wartime_transfer_of_british_colonies.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { owns_state = 689 } CUB = { transfer_state = 689 } } if = { limit = { owns_state = 690 } CUB = { transfer_state = 690 } } if = { limit = { owns_state = 693 } CUB = { transfer_state = 693 } }
+	}
+	option = {
+		name = wartime_transfer_of_british_colonies.1.b
+		ai_chance = { factor = 3 }
+		CUB = { country_event = { id = wartime_transfer_of_british_colonies.2 days = 1 } }
+	}
+}
+
+country_event = {
+	id = wartime_transfer_of_british_colonies.2
+	title = wartime_transfer_of_british_colonies.2.t
+	desc = wartime_transfer_of_british_colonies.2.d
+	picture = GFX_id_cuba_britain_rejects
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = wartime_transfer_of_british_colonies.2.a
+		ai_chance = { factor = 1 }
+		add_state_claim = 689 add_state_claim = 690 add_state_claim = 693
+	}
+}
+
+# a country is asked to join the Hispanosphere (the original puppeted it without asking)
+country_event = {
+	id = iron_dawn_cuba.1
+	title = iron_dawn_cuba.1.t
+	desc = iron_dawn_cuba.1.d
+	picture = GFX_id_cuba_cuba_requests_to_join_the_axis
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = iron_dawn_cuba.1.a
+		ai_chance = { factor = 1 }
+		if = { limit = { is_subject = no } CUB = { puppet = ROOT set_autonomy = { target = ROOT autonomy_state = autonomy_cuba_protectorate freedom_level = 0.5 } } }
+	}
+	option = {
+		name = iron_dawn_cuba.1.b
+		ai_chance = { factor = 0 }
+		CUB = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_cuba.2
+	title = iron_dawn_cuba.2.t
+	desc = iron_dawn_cuba.2.d
+	picture = GFX_id_cuba_cuba_requests_to_join_the_axis
+	is_triggered_only = yes
+	timeout_days = 10
+	option = {
+		name = iron_dawn_cuba.2.a
+		ai_chance = { factor = 1 }
+		if = { limit = { is_faction_leader = yes CUB = { is_in_faction = no } } add_to_faction = CUB }
+	}
+	option = {
+		name = iron_dawn_cuba.2.b
+		ai_chance = { factor = 0 }
+	}
+}
+
+# Haiti and the Dominican Republic: one option only, so nobody can refuse
+country_event = {
+	id = iron_dawn_cuba.3
+	title = iron_dawn_cuba.3.t
+	desc = iron_dawn_cuba.3.d
+	picture = GFX_id_cuba_ultimatum_from_cuba
+	is_triggered_only = yes
+	timeout_days = 3
+	option = {
+		name = iron_dawn_cuba.3.a
+		if = { limit = { is_subject = no } CUB = { puppet = ROOT set_autonomy = { target = ROOT autonomy_state = autonomy_cuba_protectorate freedom_level = 0.5 } } }
+	}
+}
+
+# the day after an annexation: 60% compliance once more, in case the occupation data was not ready
+country_event = {
+	id = iron_dawn_cuba.90
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		every_state = {
+			limit = { has_state_flag = iron_dawn_cuba_integrate_state }
+			clr_state_flag = iron_dawn_cuba_integrate_state
+			if = {
+				limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } compliance < 60 }
+				set_compliance = 60
+			}
+		}
+	}
+}

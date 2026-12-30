@@ -1,0 +1,27 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				iron_dawn_rq_refresh = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no NOT = { check_variable = { iron_dawn_rq_dirty > 0 } } }
+				iron_dawn_rq_refresh = yes
+			}
+			if = {
+				limit = { is_ai = no check_variable = { iron_dawn_rq_queue^num > 0 } }
+				iron_dawn_rq_prune = yes
+			}
+			if = {
+				limit = { is_ai = no has_country_flag = iron_dawn_rq_open }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+		}
+	}
+}

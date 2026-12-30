@@ -1,0 +1,23 @@
+# Iron Dawn: Akers Mekaniske Verksted for the Scandinavian founder after it is integrated
+reborn_SCA_akers_organization = {
+	include = generic_escort_ship_organization
+	icon = GFX_idea_NOR_akers_mekaniske_verksted
+	allowed = { OR = { original_tag = DEN original_tag = SWE original_tag = FIN } }
+	visible = { owner = { has_country_flag = reborn_sca_akers_integrated } }
+	available = { FROM = { has_country_flag = reborn_sca_akers_integrated } }
+
+	equipment_type = {
+		screen_ship
+		convoy_1
+	}
+
+	initial_trait = {
+		name = NOR_mio_initial_trait_convoy_and_escort_fleet
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+		production_bonus = {
+			production_capacity_factor = 0.07
+		}
+	}
+}

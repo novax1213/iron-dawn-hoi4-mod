@@ -1,0 +1,318 @@
+# Iron Dawn: The Anatolian Revolution - the three-way civil war of the Turkish communist path (The Red Dawn)
+# TUR_cw3_start runs in TUR scope (the Red Republic, the player): Kemalist junta in the west, Kurdish republic in the east.
+
+TUR_cw3_start = {
+	set_country_flag = TUR_cw3_player
+	set_variable = { TUR_sovaid_active = 0 }
+	set_country_flag = { flag = TUR_cw3_grace days = 25 }
+	add_ideas = TUR_cw3_revolution_ns
+	# the six eastern states leave first and become the Kurdish republic
+	TUR_cw3_kurdish_states = yes
+	# the Kurds become our protectorate (no annexation through diplomacy) and fight the junta at our side
+	if = {
+		limit = { country_exists = KUR }
+		KUR = { set_country_flag = TUR_cw3_kur }
+		puppet = KUR
+		set_autonomy = { target = KUR autonomy_state = autonomy_tur_kur_protectorate freedom_level = 0.9 }
+		set_country_flag = TUR_cw3_kur_down
+	}
+	# the Kemalist junta rises in the west; the engine splits army, fleet, air force and stockpile
+	start_civil_war = {
+		ruling_party = communism
+		ideology = democratic
+		size = 0.45
+		army_ratio = 0.62
+		navy_ratio = 0.62
+		air_ratio = 0.55
+		capital = 797
+		states = { 797 341 1089 340 339 1090 342 343 347 1146 1147 }
+		set_country_flag = TUR_cw3_kem
+		TUR_cw3_kemalists = yes
+	}
+	# safety net: if the flag did not reach the rebels, find them by their government
+	if = {
+		limit = {
+			NOT = { any_country = { has_country_flag = TUR_cw3_kem } }
+		}
+		random_country = {
+			limit = {
+				original_tag = TUR
+				NOT = { tag = TUR }
+				has_government = democratic
+			}
+			set_country_flag = TUR_cw3_kem
+			TUR_cw3_kemalists = yes
+		}
+	}
+	if = {
+		limit = { KUR = { is_subject_of = ROOT } }
+		KUR = { TUR_cw3_kurdistan = yes }
+		TUR_cw3_kurdish_detachments = yes
+	}
+	TUR_cw3_comrades = yes
+	TUR_cw3_start_offensives = yes
+	country_event = { id = reborn_tur_cw.1 days = 1 }
+}
+
+# TUR scope: every other communist country sends one division; the Soviet Union sends five through the game's volunteer system
+TUR_cw3_comrades = {
+	if = {
+		limit = { NOT = { has_template = "Comrade Volunteer Division" } }
+		division_template = {
+			name = "Comrade Volunteer Division"
+			is_locked = yes
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				artillery_brigade = { x = 2 y = 0 }
+			}
+			support = { }
+		}
+	}
+	every_other_country = {
+		limit = {
+			has_government = communism
+			NOT = { has_war_with = ROOT }
+			NOT = { original_tag = TUR }
+		}
+		ROOT = {
+			49 = {
+				create_unit = {
+					division = "name = \"Comrade Volunteers\" division_template = \"Comrade Volunteer Division\" start_experience_factor = 0.4 start_equipment_factor = 1"
+					owner = ROOT
+					count = 1
+				}
+			}
+		}
+	}
+	if = {
+		limit = { country_exists = SOV SOV = { has_government = communism NOT = { has_war_with = ROOT } } }
+		SOV = {
+			add_ideas = SOV_cw3_volunteers_ns
+			add_ai_strategy = { type = send_volunteers_desire id = "TUR" value = 1000 }
+		}
+	}
+}
+
+# TUR scope: the Kurdish east
+TUR_cw3_kurdish_states = {
+	800 = { transfer_state_to = KUR }
+	352 = { transfer_state_to = KUR }
+	350 = { transfer_state_to = KUR }
+	353 = { transfer_state_to = KUR }
+}
+
+# scope: the Kemalist junta (rebel country)
+TUR_cw3_kemalists = {
+	set_cosmetic_tag = TUR_cw3_junta
+	add_ideas = TUR_cw3_kemalist_ns
+	set_politics = {
+		ruling_party = democratic
+		elections_allowed = no
+		last_election = "1936.1.1"
+		election_frequency = 48
+	}
+	add_country_leader_role = {
+		character = TUR_adnan_menderes
+		country_leader = {
+			expire = "1965.1.1"
+			ideology = conservatism
+			traits = { man_of_the_nation }
+			desc = "TUR_adnan_menderes_desc"
+		}
+		promote_leader = yes
+	}
+	if = {
+		limit = { is_in_faction = yes }
+		leave_faction = yes
+	}
+	# the junta is stronger: extra guard divisions and a hard push on the Red Republic
+	division_template = {
+		name = "Kemalist Guard Division"
+		is_locked = yes
+		priority = 1
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 2 y = 0 }
+			infantry = { x = 2 y = 1 }
+			artillery_brigade = { x = 3 y = 0 }
+		}
+		support = { }
+	}
+	save_event_target_as = iron_dawn_kemalist_junta
+	random_owned_controlled_state = {
+		limit = { is_fully_controlled_by = event_target:iron_dawn_kemalist_junta }
+		create_unit = {
+			division = "name = \"Kemalist Guard\" division_template = \"Kemalist Guard Division\" start_experience_factor = 0.5 start_equipment_factor = 1"
+			owner = event_target:iron_dawn_kemalist_junta
+			count = 6
+		}
+	}
+	add_ai_strategy = { type = conquer id = "TUR" value = 400 }
+	add_ai_strategy = { type = invade id = "TUR" value = 400 }
+	if = {
+		limit = { country_exists = KUR }
+		declare_war_on = {
+			target = KUR
+			type = annex_everything
+		}
+	}
+}
+
+# KUR scope. Use this separate from the mobilization effect when loading a save.
+TUR_cw3_kurdish_protectorate_identity = {
+	set_cosmetic_tag = KUR_TUR_red_protectorate
+	if = {
+		limit = {
+			NOT = { has_country_flag = TUR_cw3_kur_leadership_set }
+			has_character = KUR_ishan_nuri
+		}
+		set_country_flag = TUR_cw3_kur_leadership_set
+		add_country_leader_role = {
+			character = KUR_ishan_nuri
+			country_leader = {
+				ideology = conservatism
+				expire = "1965.1.1"
+				traits = { }
+			}
+			promote_leader = yes
+		}
+	}
+}
+
+# Available to both civil-war sides and the protectorate.
+TUR_cw3_kurdish_detachment_template = {
+	if = {
+		limit = { NOT = { has_template = "Kurdish Volunteer Detachment" } }
+		division_template = {
+			name = "Kurdish Volunteer Detachment"
+			is_locked = yes
+			priority = 1
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+		}
+	}
+}
+
+# TUR scope. Some local forces cross to Menderes while the protectorate remains loyal.
+TUR_cw3_kurdish_detachments = {
+	TUR_cw3_kurdish_detachment_template = yes
+	capital_scope = {
+		create_unit = {
+			division = "name = \"Kurdish Loyalist Volunteers\" division_template = \"Kurdish Volunteer Detachment\" start_experience_factor = 0.25 start_equipment_factor = 0.8"
+			owner = ROOT
+			count = 1
+		}
+	}
+	random_other_country = {
+		limit = {
+			original_tag = TUR
+			has_country_flag = TUR_cw3_kem
+			has_war_with = ROOT
+		}
+		TUR_cw3_kurdish_detachment_template = yes
+		capital_scope = {
+			create_unit = {
+				division = "name = \"Kurdish Republican Volunteers\" division_template = \"Kurdish Volunteer Detachment\" start_experience_factor = 0.25 start_equipment_factor = 0.8"
+				owner = PREV
+				count = 3
+			}
+		}
+	}
+}
+
+# scope: KUR (the Kurdish protectorate)
+TUR_cw3_kurdistan = {
+	set_country_flag = TUR_cw3_kur
+	set_politics = {
+		ruling_party = democratic
+		elections_allowed = no
+		last_election = "1936.1.1"
+		election_frequency = 48
+	}
+	add_ideas = TUR_cw3_kurdish_ns
+	TUR_cw3_kurdish_protectorate_identity = yes
+	KUR_load_iron_dawn_protectorate_focus_tree = yes
+	TUR_cw3_kurdish_detachment_template = yes
+	capital_scope = {
+		create_unit = {
+			division = "name = \"Protectorate Home Guard\" division_template = \"Kurdish Volunteer Detachment\" start_experience_factor = 0.35 start_equipment_factor = 0.8"
+			owner = KUR
+			count = 3
+		}
+	}
+	add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 6000 }
+	add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 150 }
+	add_equipment_to_stockpile = { type = support_equipment_1 amount = 300 }
+	350 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = arms_factory
+			level = 1
+			instant_build = yes
+		}
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+	344 = {
+		add_extra_state_shared_building_slots = 1
+		add_building_construction = {
+			type = industrial_complex
+			level = 1
+			instant_build = yes
+		}
+	}
+}
+
+# TUR scope, once a day while the civil war runs: who is still fighting us?
+TUR_cw3_daily = {
+	if = {
+		limit = {
+			NOT = { has_country_flag = TUR_cw3_kem_down }
+			NOT = {
+				any_country = {
+					has_country_flag = TUR_cw3_kem
+					has_war_with = TUR
+				}
+			}
+		}
+		set_country_flag = TUR_cw3_kem_down
+		country_event = { id = reborn_tur_cw.10 days = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_country_flag = TUR_cw3_kur_down }
+			NOT = { has_war_with = KUR }
+		}
+		set_country_flag = TUR_cw3_kur_down
+		country_event = { id = reborn_tur_cw.11 days = 1 }
+	}
+	if = {
+		limit = {
+			has_country_flag = TUR_cw3_kem_down
+			has_country_flag = TUR_cw3_kur_down
+		}
+		set_country_flag = TUR_cw3_won
+		mark_focus_tree_layout_dirty = yes
+		country_event = { id = reborn_tur_cw.12 days = 3 }
+	}
+}

@@ -1,0 +1,87 @@
+# Iron Dawn: Mare Nostrum cooldown bars (scope: ITA)
+reborn_im_bars = {
+	if = {	# test cheat: console "event hile.2"
+		limit = { has_country_flag = reborn_im_hile }
+		clr_country_flag = reborn_im_cd_inv_ALB
+		clr_country_flag = reborn_im_cd_crt_ALB
+		set_variable = { reborn_im_d_inv_ALB = 0 }
+		set_variable = { reborn_im_d_crt_ALB = 0 }
+		set_variable = { reborn_im_d_com_ALB = 0 }
+		clr_country_flag = reborn_im_cd_inv_GRE
+		clr_country_flag = reborn_im_cd_crt_GRE
+		set_variable = { reborn_im_d_inv_GRE = 0 }
+		set_variable = { reborn_im_d_crt_GRE = 0 }
+		set_variable = { reborn_im_d_com_GRE = 0 }
+		clr_country_flag = reborn_im_cd_inv_YUG
+		clr_country_flag = reborn_im_cd_crt_YUG
+		set_variable = { reborn_im_d_inv_YUG = 0 }
+		set_variable = { reborn_im_d_crt_YUG = 0 }
+		set_variable = { reborn_im_d_com_YUG = 0 }
+		clr_country_flag = reborn_im_cd_inv_BUL
+		clr_country_flag = reborn_im_cd_crt_BUL
+		set_variable = { reborn_im_d_inv_BUL = 0 }
+		set_variable = { reborn_im_d_crt_BUL = 0 }
+		set_variable = { reborn_im_d_com_BUL = 0 }
+	}
+	set_variable = { reborn_im_f_inv_ALB = reborn_im_d_inv_ALB }
+	multiply_variable = { reborn_im_f_inv_ALB = 0.6667 }
+	round_variable = reborn_im_f_inv_ALB
+	add_to_variable = { reborn_im_f_inv_ALB = 1 }
+	clamp_variable = { var = reborn_im_f_inv_ALB min = 1 max = 21 }
+	set_variable = { reborn_im_f_crt_ALB = reborn_im_d_crt_ALB }
+	multiply_variable = { reborn_im_f_crt_ALB = 0.4444 }
+	round_variable = reborn_im_f_crt_ALB
+	add_to_variable = { reborn_im_f_crt_ALB = 1 }
+	clamp_variable = { var = reborn_im_f_crt_ALB min = 1 max = 21 }
+	set_variable = { reborn_im_f_inv_GRE = reborn_im_d_inv_GRE }
+	multiply_variable = { reborn_im_f_inv_GRE = 0.6667 }
+	round_variable = reborn_im_f_inv_GRE
+	add_to_variable = { reborn_im_f_inv_GRE = 1 }
+	clamp_variable = { var = reborn_im_f_inv_GRE min = 1 max = 21 }
+	set_variable = { reborn_im_f_crt_GRE = reborn_im_d_crt_GRE }
+	multiply_variable = { reborn_im_f_crt_GRE = 0.4444 }
+	round_variable = reborn_im_f_crt_GRE
+	add_to_variable = { reborn_im_f_crt_GRE = 1 }
+	clamp_variable = { var = reborn_im_f_crt_GRE min = 1 max = 21 }
+	set_variable = { reborn_im_f_inv_YUG = reborn_im_d_inv_YUG }
+	multiply_variable = { reborn_im_f_inv_YUG = 0.6667 }
+	round_variable = reborn_im_f_inv_YUG
+	add_to_variable = { reborn_im_f_inv_YUG = 1 }
+	clamp_variable = { var = reborn_im_f_inv_YUG min = 1 max = 21 }
+	set_variable = { reborn_im_f_crt_YUG = reborn_im_d_crt_YUG }
+	multiply_variable = { reborn_im_f_crt_YUG = 0.4444 }
+	round_variable = reborn_im_f_crt_YUG
+	add_to_variable = { reborn_im_f_crt_YUG = 1 }
+	clamp_variable = { var = reborn_im_f_crt_YUG min = 1 max = 21 }
+	set_variable = { reborn_im_f_inv_BUL = reborn_im_d_inv_BUL }
+	multiply_variable = { reborn_im_f_inv_BUL = 0.6667 }
+	round_variable = reborn_im_f_inv_BUL
+	add_to_variable = { reborn_im_f_inv_BUL = 1 }
+	clamp_variable = { var = reborn_im_f_inv_BUL min = 1 max = 21 }
+	set_variable = { reborn_im_f_crt_BUL = reborn_im_d_crt_BUL }
+	multiply_variable = { reborn_im_f_crt_BUL = 0.4444 }
+	round_variable = reborn_im_f_crt_BUL
+	add_to_variable = { reborn_im_f_crt_BUL = 1 }
+	clamp_variable = { var = reborn_im_f_crt_BUL min = 1 max = 21 }
+	set_variable = { reborn_im_f_com_ALB = reborn_im_d_com_ALB }
+	multiply_variable = { reborn_im_f_com_ALB = 1.4286 }
+	round_variable = reborn_im_f_com_ALB
+	add_to_variable = { reborn_im_f_com_ALB = 1 }
+	clamp_variable = { var = reborn_im_f_com_ALB min = 1 max = 21 }
+	set_variable = { reborn_im_f_com_GRE = reborn_im_d_com_GRE }
+	multiply_variable = { reborn_im_f_com_GRE = 1.4286 }
+	round_variable = reborn_im_f_com_GRE
+	add_to_variable = { reborn_im_f_com_GRE = 1 }
+	clamp_variable = { var = reborn_im_f_com_GRE min = 1 max = 21 }
+	set_variable = { reborn_im_f_com_YUG = reborn_im_d_com_YUG }
+	multiply_variable = { reborn_im_f_com_YUG = 1.4286 }
+	round_variable = reborn_im_f_com_YUG
+	add_to_variable = { reborn_im_f_com_YUG = 1 }
+	clamp_variable = { var = reborn_im_f_com_YUG min = 1 max = 21 }
+	set_variable = { reborn_im_f_com_BUL = reborn_im_d_com_BUL }
+	multiply_variable = { reborn_im_f_com_BUL = 1.4286 }
+	round_variable = reborn_im_f_com_BUL
+	add_to_variable = { reborn_im_f_com_BUL = 1 }
+	clamp_variable = { var = reborn_im_f_com_BUL min = 1 max = 21 }
+	add_to_variable = { reborn_im_dirty = 1 }
+}

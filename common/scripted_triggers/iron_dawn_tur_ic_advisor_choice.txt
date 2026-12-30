@@ -1,0 +1,88 @@
+TUR_ic_government_choice_active = {
+	has_country_flag = ataturk_enabled
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_completed_focus = TUR_pivot_to_the_past }
+	NOT = { has_completed_focus = TUR_establish_the_oguz_empire }
+}
+
+TUR_ic_can_pick_inonu = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_inonu
+		has_completed_focus = TUR_atk_ic_peker
+		focus_progress = { focus = TUR_atk_ic_inonu progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_peker progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_cakmak = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_cakmak
+		has_completed_focus = TUR_atk_ic_ozalp
+		focus_progress = { focus = TUR_atk_ic_cakmak progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_ozalp progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_bayar = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_bayar
+		has_completed_focus = TUR_atk_ic_saracoglu
+		focus_progress = { focus = TUR_atk_ic_bayar progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_saracoglu progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_saracoglu = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_saracoglu
+		has_completed_focus = TUR_atk_ic_bayar
+		focus_progress = { focus = TUR_atk_ic_saracoglu progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_bayar progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_peker = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_peker
+		has_completed_focus = TUR_atk_ic_inonu
+		focus_progress = { focus = TUR_atk_ic_peker progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_inonu progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_ozalp = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_ozalp
+		has_completed_focus = TUR_atk_ic_cakmak
+		focus_progress = { focus = TUR_atk_ic_ozalp progress > 0 }
+		focus_progress = { focus = TUR_atk_ic_cakmak progress > 0 }
+	}
+}
+
+TUR_ic_can_pick_okyar = {
+	has_completed_focus = TUR_atk_cankaya_table
+	NOT = { has_country_flag = TUR_ic_pending }
+	NOT = { has_country_flag = TUR_ic_government_link_in_progress }
+	NOR = {
+		has_completed_focus = TUR_atk_ic_okyar
+		focus_progress = { focus = TUR_atk_ic_okyar progress > 0 }
+	}
+}

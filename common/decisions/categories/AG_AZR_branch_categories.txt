@@ -1,0 +1,62 @@
+form_qajar_union_cat = {
+
+	picture = GFX_decision_cat_generic_persian_empire
+
+	icon = generic_form_nation
+
+	allowed = {
+		OR = {
+			original_tag = AZR
+		}
+	}
+		visible = {
+		OR = {
+		has_country_flag = safavid_in_power_flag
+		has_country_flag = qajar_in_power_flag
+		}
+	}
+}
+
+azr_form_tcu_category = {
+
+	icon = generic_form_nation
+
+	picture = GFX_decision_cat_picture_form_transcaucasian_republic
+
+	allowed = {
+		OR = {
+			original_tag = AZR
+			original_tag = ABK
+			original_tag = GEO
+			original_tag = ARM
+			original_tag = DAG
+		}
+	}
+		visible = {
+		has_country_flag = azr_transcaucasia_flag
+	}
+}
+
+azr_middle_east_cat = {
+
+	icon = generic_form_nation
+
+	picture = GFX_decision_cat_generic_arabia
+
+	allowed = {
+			original_tag = AZR
+	}
+		visible = {
+		has_country_flag = azr_middle_eastern_flag
+	}
+}
+
+foreign_policy_decisions = {
+	priority = 100
+	icon = GFX_decision_category_generic_crisis
+
+	allowed = { always = no }
+
+	visible = {
+	}
+}

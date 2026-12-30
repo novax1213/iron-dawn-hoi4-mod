@@ -1,0 +1,27 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { controls_state = 797 }
+				reborn_st_take_over = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_st_holder }
+			# a country at war with the holder loses its passage right
+			every_country = {
+				limit = {
+					has_country_flag = reborn_st_permit
+					has_war_with = ROOT
+				}
+				reborn_st_set_default = yes
+			}
+			reborn_st_scan = yes
+			reborn_st_fill_list = yes
+			}
+		}
+	}
+}

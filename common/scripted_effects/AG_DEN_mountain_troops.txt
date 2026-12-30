@@ -1,0 +1,13 @@
+IRON_DAWN_DEN_mountain_troops_up = {
+	custom_effect_tooltip = IRON_DAWN_DEN_mountain_troops_tt
+	hidden_effect = {
+		add_to_variable = { DEN_mtn_attack = 0.008 }
+		add_to_variable = { DEN_mtn_defence = 0.008 }
+		add_to_variable = { DEN_mtn_org = 0.004 }
+		add_to_variable = { DEN_mtn_speed = 0.004 }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = IRON_DAWN_DEN_mountain_troops } } }
+			add_dynamic_modifier = { modifier = IRON_DAWN_DEN_mountain_troops }
+		}
+	}
+}

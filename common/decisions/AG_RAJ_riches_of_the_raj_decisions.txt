@@ -1,0 +1,273 @@
+IRON_DAWN_RAJ_riches_of_the_raj_category = {
+	IRON_DAWN_RAJ_exploit_raj_resources_decision = {
+		icon = generic_construction
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					AND = {
+						is_owned_by = ROOT
+						is_fully_controlled_by = ROOT
+						is_in_array = {
+							array = ROOT.owned_states_at_game_start
+							value = THIS
+						}
+						OR = {
+							has_resources_amount = { resource = oil amount > 0 }
+							has_resources_amount = { resource = steel amount > 19 }
+							has_resources_amount = { resource = tungsten amount > 19 }
+							has_resources_amount = { resource = chromium amount > 19 }
+							has_resources_amount = { resource = aluminium amount > 19 }
+							has_resources_amount = { resource = rubber amount > 19 }
+							has_resources_amount = { resource = coal amount > 19 }
+						}
+					}
+					AND = {
+						is_fully_controlled_by = BRM
+						owner = {
+							OR = {
+								is_subject_of = ROOT
+								is_ally_with = ROOT
+							}
+						}
+					}
+				}
+			}
+		}
+
+		allowed = {
+			original_tag = RAJ
+		}
+
+		visible = {
+			has_completed_focus = RAJ_the_riches_of_the_raj
+		}
+
+		available = {
+			hidden_trigger = {
+				always = yes
+			}
+		}
+
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 30
+		days_remove = 180
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_exploit_raj_resources_decision|"
+			custom_effect_tooltip = generic_states_affected_no_prev_line_tt
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_in_array = {
+						array = ROOT.owned_states_at_game_start
+						value = THIS
+					}
+					OR = {
+						has_resources_amount = { resource = oil amount > 0 }
+						has_resources_amount = { resource = steel amount > 19 }
+						has_resources_amount = { resource = tungsten amount > 19 }
+						has_resources_amount = { resource = chromium amount > 19 }
+						has_resources_amount = { resource = aluminium amount > 19 }
+						has_resources_amount = { resource = rubber amount > 19 }
+						has_resources_amount = { resource = coal amount > 19 }
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_resources_amount = { resource = oil amount > 0 } }
+						add_resource = { type = oil amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = steel amount > 19 } }
+						add_resource = { type = steel amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = tungsten amount > 19 } }
+						add_resource = { type = tungsten amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = chromium amount > 19 } }
+						add_resource = { type = chromium amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = aluminium amount > 19 } }
+						add_resource = { type = aluminium amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = rubber amount > 19 } }
+						add_resource = { type = rubber amount = 2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = coal amount > 19 } }
+						add_resource = { type = coal amount = 2 }
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					BRM = {
+						exists = yes
+						OR = {
+							is_subject_of = ROOT
+							is_ally_with = ROOT
+						}
+					}
+				}
+				custom_effect_tooltip = RAJ_GOE_exploit_raj_resources_burma_tt
+				BRM = {
+					every_owned_state = {
+						limit = {
+							is_fully_controlled_by = BRM
+							OR = {
+								has_resources_amount = { resource = oil amount > 0 }
+								has_resources_amount = { resource = steel amount > 19 }
+								has_resources_amount = { resource = tungsten amount > 19 }
+								has_resources_amount = { resource = chromium amount > 19 }
+								has_resources_amount = { resource = aluminium amount > 19 }
+								has_resources_amount = { resource = rubber amount > 19 }
+								has_resources_amount = { resource = coal amount > 19 }
+							}
+						}
+						hidden_effect = {
+							if = {
+								limit = { has_resources_amount = { resource = oil amount > 0 } }
+								add_resource = { type = oil amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = steel amount > 19 } }
+								add_resource = { type = steel amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = tungsten amount > 19 } }
+								add_resource = { type = tungsten amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = chromium amount > 19 } }
+								add_resource = { type = chromium amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = aluminium amount > 19 } }
+								add_resource = { type = aluminium amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = rubber amount > 19 } }
+								add_resource = { type = rubber amount = 2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = coal amount > 19 } }
+								add_resource = { type = coal amount = 2 }
+							}
+						}
+					}
+				}
+			}
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = RAJ_GOE_exploit_raj_resources_remove_tt
+			every_owned_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_in_array = {
+						array = ROOT.owned_states_at_game_start
+						value = THIS
+					}
+				}
+				hidden_effect = {
+					if = {
+						limit = { has_resources_amount = { resource = oil amount > 0 } }
+						add_resource = { type = oil amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = steel amount > 0 } }
+						add_resource = { type = steel amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = tungsten amount > 0 } }
+						add_resource = { type = tungsten amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = chromium amount > 0 } }
+						add_resource = { type = chromium amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = aluminium amount > 0 } }
+						add_resource = { type = aluminium amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = rubber amount > 0 } }
+						add_resource = { type = rubber amount = -2 }
+					}
+					if = {
+						limit = { has_resources_amount = { resource = coal amount > 0 } }
+						add_resource = { type = coal amount = -2 }
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					BRM = {
+						exists = yes
+						OR = {
+							is_subject_of = ROOT
+							is_ally_with = ROOT
+						}
+					}
+				}
+				BRM = {
+					every_owned_state = {
+						limit = {
+							is_fully_controlled_by = BRM
+							OR = {
+								has_resources_amount = { resource = oil amount > 0 }
+								has_resources_amount = { resource = steel amount > 19 }
+								has_resources_amount = { resource = tungsten amount > 19 }
+								has_resources_amount = { resource = chromium amount > 19 }
+								has_resources_amount = { resource = aluminium amount > 19 }
+								has_resources_amount = { resource = rubber amount > 19 }
+								has_resources_amount = { resource = coal amount > 19 }
+							}
+						}
+						hidden_effect = {
+							if = {
+								limit = { has_resources_amount = { resource = oil amount > 0 } }
+								add_resource = { type = oil amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = steel amount > 19 } }
+								add_resource = { type = steel amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = tungsten amount > 19 } }
+								add_resource = { type = tungsten amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = chromium amount > 19 } }
+								add_resource = { type = chromium amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = aluminium amount > 19 } }
+								add_resource = { type = aluminium amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = rubber amount > 19 } }
+								add_resource = { type = rubber amount = -2 }
+							}
+							if = {
+								limit = { has_resources_amount = { resource = coal amount > 19 } }
+								add_resource = { type = coal amount = -2 }
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,952 @@
+# Meta: Germany rushes the basic heavy tank chassis, anti-tank 2 (heavy cannon 2, ~3-4 months before the war with France),
+# armor/engine upgrades, and converts its heavy tank production to the newest variant as soon as it exists.
+LSM_GER_heavy_tank_meta = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_heavy_tank_chassis
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank1
+		value = 5000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = armor_tech_1
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = armor_tech_2
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = engine_tech_1
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = engine_tech_2
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = heavy_tank_chassis_1
+		value = 100
+	}
+
+	# Special projects: super heavy howitzer (needs gw_artillery), flame tank and military engineering vehicles (need tech_engineers)
+	ai_strategy = {
+		type = research_weight_factor
+		id = gw_artillery
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_engineers
+		value = 3000
+	}
+
+	# Tank division template: mechanized infantry, light tank recon, logistics company, basic light tank destroyers
+	ai_strategy = {
+		type = research_weight_factor
+		id = mechanised_infantry
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_recon
+		value = 2000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_logistics_company
+		value = 2000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 2000
+	}
+}
+
+# Faction intelligence: Germany spends its faction initiative on the spymaster and the head of operations
+# (Heydrich / Canaris), not on faction programs, the faction commander or doctrine sharing.
+LSM_GER_faction_spies = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = become_spymaster
+		value = 10000
+	}
+
+	ai_strategy = {
+		type = become_head_of_operations
+		value = 10000
+	}
+
+	ai_strategy = {
+		type = become_head_of_crypto
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = become_head_of_counter_intel
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = program
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = unlock_faction_commander
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = spent_faction_initiative_priority
+		id = unlock_doctrine_sharing
+		value = -1000
+	}
+}
+
+# Anti-tank research is pushed from the start: heavy tanks with the heavy cannon are mass produced early,
+# the AI does not wait for a conversion.
+LSM_GER_antitank_meta = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = light_tank_chassis_2
+		value = 100
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank4
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank5
+		value = 3000
+	}
+}
+
+# Radio techs early (tank radio 2 = improved_radio), no field hospitals
+LSM_GER_radio_no_hospital = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = radio
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_radio
+		value = 4000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_radio
+		value = 2000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital
+		value = -100
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital2
+		value = -100
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital3
+		value = -100
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = tech_field_hospital4
+		value = -100
+	}
+}
+
+# Economy: far more military factories, fewer civilian ones, and factories on heavy tanks as soon as the chassis exists
+LSM_GER_military_economy = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 150
+	}
+
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 400
+	}
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = -20
+	}
+}
+
+LSM_GER_heavy_tank_factories = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		has_tech = basic_heavy_tank_chassis
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 15
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_destroyer_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_artillery_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_aa_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = 10
+	}
+}
+
+# Improved light tank chassis for the light tank recon company
+LSM_GER_light_tank_meta = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_light_tank_chassis
+		value = 3000
+	}
+}
+
+LSM_GER_heavy_tank_factories_1939 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { has_tech = basic_heavy_tank_chassis date > 1939.1.1 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 10
+	}
+}
+
+LSM_GER_heavy_tank_factories_mills_1 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { has_tech = basic_heavy_tank_chassis num_of_military_factories > 120 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 5
+	}
+}
+
+LSM_GER_heavy_tank_factories_mills_2 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { has_tech = basic_heavy_tank_chassis num_of_military_factories > 200 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 5
+	}
+}
+
+LSM_GER_heavy_tank_factories_mills_3 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { has_tech = basic_heavy_tank_chassis num_of_military_factories > 300 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 5
+	}
+}
+
+LSM_GER_heavy_tank_factories_mills_4 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { has_tech = basic_heavy_tank_chassis num_of_military_factories > 380 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 5
+	}
+}
+
+LSM_GER_fighter_research = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter2
+		value = 3000
+	}
+}
+
+LSM_GER_fighters_base = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_tech = fighter2
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 25
+	}
+}
+
+LSM_GER_fighters_mills_1 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		AND = { has_tech = fighter2 num_of_military_factories > 200 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 25
+	}
+}
+
+LSM_GER_fighters_mills_2 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		AND = { has_tech = fighter2 num_of_military_factories > 300 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 27
+	}
+}
+
+LSM_GER_less_infantry_equipment = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = -40
+	}
+}
+
+LSM_GER_air_research_1938 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1938.8.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter2
+		value = 8000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter3
+		value = 4000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = basic_small_airframe
+		value = 4000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_small_airframe
+		value = 4000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = engines_2
+		value = 3000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = fighter1
+		value = 4000
+	}
+}
+
+LSM_GER_radio3_1940 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1940.5.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = radio
+		value = 8000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = improved_radio
+		value = 8000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = advanced_radio
+		value = 8000
+	}
+}
+
+LSM_GER_no_market_buying = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_market_spend_factories
+		value = -100
+	}
+
+	ai_strategy = {
+		type = equipment_market_trade_desire
+		id = SWE
+		value = 1000
+	}
+}
+
+LSM_GER_synthetics_pre1939 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date < 1939.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = -100
+	}
+}
+
+LSM_GER_synthetics_base = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1938.12.31
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = -30
+	}
+}
+
+LSM_GER_synthetics_1 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		AND = { date > 1938.12.31 num_of_military_factories > 100 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = 3
+	}
+}
+
+LSM_GER_synthetics_2 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		AND = { date > 1938.12.31 num_of_military_factories > 200 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = 3
+	}
+}
+
+LSM_GER_synthetics_3 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		AND = { date > 1938.12.31 num_of_military_factories > 300 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = synthetic_refinery
+		value = 4
+	}
+}
+
+LSM_GER_guns_base = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 10
+	}
+}
+
+LSM_GER_guns_250 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		num_of_military_factories > 250
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 10
+	}
+}
+
+LSM_GER_guns_300 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		num_of_military_factories > 300
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = infantry
+		value = 5
+	}
+}
+
+LSM_GER_no_railway_guns = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = railway_gun
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = railway_gun
+		value = -100000
+	}
+
+	ai_strategy = {
+		type = railway_gun_divisions_ratio
+		value = -1000
+	}
+}
+
+LSM_GER_decisions_pp = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date < 1938.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = pp_spend_amount
+		id = decision
+		value = 9999
+	}
+}
+
+LSM_GER_antitank_rush = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank1
+		value = 20000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 20000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = interwar_antitank
+		value = 20000
+	}
+
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 40000
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank3
+		value = 40000
+	}
+}
+
+LSM_GER_more_heavy_tanks = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		date > 1937.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 40
+	}
+}
+
+LSM_GER_more_heavy_tanks_1940 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		AND = { date > 1940.1.1 has_tech = basic_heavy_tank_chassis }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 10
+	}
+}
+
+LSM_GER_less_support = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		always = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = support
+		value = -70
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = support_equipment
+		value = -1000
+	}
+}
+
+LSM_GER_air_after_poland = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		POL = { has_capitulated = yes }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = fighter
+		value = 50
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 100
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -30
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = -20
+	}
+}
+
+# LSM meta: deploy heavy tanks aggressively - whenever Germany has a heavy tank stockpile, demand many more divisions and armor
+LSM_GER_deploy_heavies = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { has_country_flag = LSM_player_infantry_build }
+		date > 1938.1.1
+		has_equipment = { heavy_tank_chassis > 29 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 250
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 300
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 50
+	}
+
+	ai_strategy = {
+		type = role_ratio
+		id = garrison
+		value = -100
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_destroyer_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_artillery_chassis
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = medium_tank_aa_chassis
+		value = -1000
+	}
+}

@@ -1,0 +1,124 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+pe_settle = {
+	pe_calc_gdp = yes
+	if = {
+		limit = { check_variable = { pe_gdp > 0 } }
+		set_temp_variable = { pe_t_x = global.pe_last_ym }
+		subtract_from_temp_variable = { pe_t_x = pe_last_rec }
+		if = {
+			limit = { check_variable = { pe_t_x > 1 } }
+			clear_array = pe_mg
+			clear_array = pe_mp
+		}
+		set_temp_variable = { pe_t_new = 0 }
+		if = {
+			limit = { check_variable = { pe_t_x > 0 } }
+			set_temp_variable = { pe_t_new = 1 }
+		}
+		set_variable = { pe_last_rec = global.pe_last_ym }
+		set_variable = { pe_rec_day = global.pe_last_day }
+		set_temp_variable = { pe_t_g = pe_gdp }
+		set_temp_variable = { pe_t_p = pe_gdp_pc }
+		set_temp_variable = { pe_t_year = global.pe_last_year }
+		pe_record = yes
+		pe_record_five = yes
+	}
+}
+pe_record_five = {
+	set_temp_variable = { pe_t_x = global.pe_slot }
+	subtract_from_temp_variable = { pe_t_x = pe_rec_slot }
+	if = {
+		limit = { check_variable = { pe_t_x > 1 } }
+		clear_array = pe_dg
+		clear_array = pe_dp
+	}
+	if = {
+		limit = { check_variable = { pe_t_x > 0 } }
+		add_to_array = { pe_dg = pe_t_g }
+		add_to_array = { pe_dp = pe_t_p }
+	}
+	else = {
+		set_temp_variable = { pe_t_k = pe_dg^num }
+		subtract_from_temp_variable = { pe_t_k = 1 }
+		set_variable = { pe_dg^pe_t_k = pe_t_g }
+		set_variable = { pe_dp^pe_t_k = pe_t_p }
+	}
+	if = {
+		limit = { check_variable = { pe_dg^num > global.pe_c_fives } }
+		remove_from_array = { array = pe_dg index = 0 }
+		remove_from_array = { array = pe_dp index = 0 }
+	}
+	set_variable = { pe_rec_slot = global.pe_slot }
+}
+pe_record = {
+	if = {
+		limit = { check_variable = { pe_t_new = 1 } }
+		add_to_array = { pe_mg = pe_t_g }
+		add_to_array = { pe_mp = pe_t_p }
+		if = {
+			limit = { check_variable = { pe_mg^num > global.pe_c_months } }
+			remove_from_array = { array = pe_mg index = 0 }
+			remove_from_array = { array = pe_mp index = 0 }
+		}
+	}
+	set_temp_variable = { pe_t_k = pe_yy^num }
+	subtract_from_temp_variable = { pe_t_k = 1 }
+	set_temp_variable = { pe_t_old = 0 }
+	if = {
+		limit = { check_variable = { pe_t_k > -1 } }
+		set_temp_variable = { pe_t_old = pe_yy^pe_t_k }
+	}
+	if = {
+		limit = { check_variable = { pe_t_old = pe_t_year } }
+		if = {
+			limit = { check_variable = { pe_t_g > pe_ygh^pe_t_k } }
+			set_variable = { pe_ygh^pe_t_k = pe_t_g }
+		}
+		if = {
+			limit = { check_variable = { pe_t_g < pe_ygl^pe_t_k } }
+			set_variable = { pe_ygl^pe_t_k = pe_t_g }
+		}
+		set_variable = { pe_ygc^pe_t_k = pe_t_g }
+		if = {
+			limit = { check_variable = { pe_t_p > pe_yph^pe_t_k } }
+			set_variable = { pe_yph^pe_t_k = pe_t_p }
+		}
+		if = {
+			limit = { check_variable = { pe_t_p < pe_ypl^pe_t_k } }
+			set_variable = { pe_ypl^pe_t_k = pe_t_p }
+		}
+		set_variable = { pe_ypc^pe_t_k = pe_t_p }
+	}
+	else = {
+		add_to_array = { pe_yy = pe_t_year }
+		add_to_array = { pe_ygo = pe_t_g }
+		add_to_array = { pe_ygh = pe_t_g }
+		add_to_array = { pe_ygl = pe_t_g }
+		add_to_array = { pe_ygc = pe_t_g }
+		add_to_array = { pe_ypo = pe_t_p }
+		add_to_array = { pe_yph = pe_t_p }
+		add_to_array = { pe_ypl = pe_t_p }
+		add_to_array = { pe_ypc = pe_t_p }
+	}
+	set_variable = { pe_growth = 0 }
+	set_variable = { pe_growth_ok = 0 }
+	if = {
+		limit = { check_variable = { pe_mg^num > 12 } }
+		set_temp_variable = { pe_t_k = pe_mg^num }
+		subtract_from_temp_variable = { pe_t_k = 13 }
+		set_temp_variable = { pe_t_old = pe_mg^pe_t_k }
+		add_to_temp_variable = { pe_t_k = 1 }
+		set_temp_variable = { pe_t_x = pe_mg^pe_t_k }
+		subtract_from_temp_variable = { pe_t_x = pe_t_old }
+		multiply_temp_variable = { pe_t_x = global.pe_step }
+		divide_temp_variable = { pe_t_x = global.pe_c_parts }
+		add_to_temp_variable = { pe_t_old = pe_t_x }
+		if = {
+			limit = { check_variable = { pe_t_old > 0 } }
+			set_variable = { pe_growth = pe_t_g }
+			divide_variable = { pe_growth = pe_t_old }
+			subtract_from_variable = { pe_growth = 1 }
+			set_variable = { pe_growth_ok = 1 }
+		}
+	}
+}

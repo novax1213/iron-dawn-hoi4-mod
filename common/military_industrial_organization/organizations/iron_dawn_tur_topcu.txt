@@ -1,0 +1,19 @@
+# Iron Dawn: an artillery company for every Turkish government, available from the start
+TUR_topcu_organization = {
+	include = generic_artillery_organization
+	icon = GFX_idea_generic_artillery_manufacturer_1
+	allowed = {
+		original_tag = TUR
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { always = yes }
+	available = { always = yes }
+
+	initial_trait = {
+		name = TUR_mio_initial_trait_topcu
+		limit_to_equipment_type = { artillery_equipment }
+		equipment_bonus = { reliability = 0.05 }
+		production_bonus = { production_capacity_factor = 0.05 }
+		organization_modifier = { military_industrial_organization_research_bonus = 0.05 }
+	}
+}

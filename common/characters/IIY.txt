@@ -1,0 +1,562 @@
+characters = {
+	###巴尔博
+	IIY_italo_balbo = {
+		name = IIY_italo_balbo
+		portraits = {
+			army = {
+				small = GFX_portrait_ITA_italo_balbo_small
+				large = GFX_reborn_photo_IIY_italo_balbo
+			}
+			civilian = {
+				large = GFX_reborn_photo_IIY_italo_balbo
+			}
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = {
+				aviation_hero
+				yidali_libiya_zongdu
+			}
+			expire = "1940.1.1.1"
+		}
+		country_leader = {
+			ideology = despotism
+			traits = {
+				aviation_hero
+				yidali_libiya_zongdu
+			}
+			expire = "1940.1.1.1"
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = italo_balbo
+			allowed = {
+			}
+			available = {
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1
+			}
+		}
+		field_marshal = {
+			traits = {
+				career_officer
+				politically_connected
+				trait_reckless
+				media_personality
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+			visible = {
+			}
+		}
+	}
+	###陆军将领
+	IIY_Pietro_Maletti = {
+		name = IIY_Pietro_Maletti
+		portraits = {
+			army = {
+				large = GFX_portrait_IIY_Pietro_Maletti
+				small = GFX_portrait_IIY_Pietro_Maletti_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IIY_Pietro_Maletti
+			ledger = army
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				army_CombinedArms_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		corps_commander = {
+			traits = {
+				career_officer
+				cavalry_officer
+				combined_arms_expert
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+		}
+	}
+	IIY_Valentino_Babini = {
+		name = IIY_Valentino_Babini
+		portraits = {
+			army = {
+				large = GFX_portrait_IIY_Valentino_Babini
+				small = GFX_portrait_IIY_Valentino_Babini_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IIY_Valentino_Babini
+			ledger = army
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				army_armored_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		corps_commander = {
+			traits = {
+				career_officer
+				armor_officer
+			}
+			skill = 1
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = 0
+		}
+	}
+	IIY_Luigi_Sibelle = {
+		name = IIY_Luigi_Sibelle
+		portraits = {
+			army = {
+				large = GFX_portrait_IIY_Luigi_Sibelle
+				small = GFX_portrait_IIY_Luigi_Sibelle_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IIY_Luigi_Sibelle
+			ledger = army
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				army_infantry_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		corps_commander = {
+			traits = {
+				career_officer
+				infantry_officer
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+		}
+	}
+	IIY_Armando_Pescatori = {
+		name = IIY_Armando_Pescatori
+		portraits = {
+			army = {
+				large = GFX_portrait_IIY_Armando_Pescatori
+				small = GFX_portrait_IIY_Armando_Pescatori_small
+			}
+		}
+		corps_commander = {
+			traits = {
+				career_officer
+				irregulars_officer
+				ascari_officer
+				desert_fox
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+			legacy_id = 0
+		}
+		advisor = {
+			slot = army_chief
+			traits = {
+				army_chief_maneuver_2
+			}
+			allowed = {
+				tag = IIY
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+	}
+	###海军顾问
+	IIY_Carlo_Minoli = {
+		name = IIY_Carlo_Minoli
+		portraits = {
+			army = {
+				large = GFX_Portrait_Italy_Generic_navy_2
+				small = GFX_Portrait_Italy_Generic_navy_2_small
+			}
+		}
+
+		advisor = {
+			slot = navy_chief
+			idea_token = IIY_Carlo_Minoli
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		navy_leader = {
+			traits = { 
+				seawolf 
+				blockade_runner 
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = 0
+		}
+	}
+
+	###总司令
+	IIY_Antonio_Toscano = {
+		name = IIY_Antonio_Toscano
+		portraits = {
+			army = {
+				large = GFX_Portrait_Italy_Generic_navy_1
+				small = GFX_Portrait_Italy_Generic_navy_1_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IIY_Antonio_Toscano
+			ledger = navy
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				navy_anti_submarine_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		navy_leader = {
+			traits = { 
+				fleet_protector 
+				destroyer_leader 
+			}
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = 0
+		}
+	}
+	IIY_Riccardo_Bonatti = {
+		name = IIY_Riccardo_Bonatti
+		portraits = {
+			army = {
+				small = GFX_idea_generic_air_europe_3
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = IIY_Riccardo_Bonatti
+			ledger = air
+			allowed = {
+				tag = IIY
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+	}
+
+	###顾问
+	IIY_Pio_Gardenghi = {
+		name = IIY_Pio_Gardenghi
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Pio_Gardenghi
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_Libia_zhubian
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	IIY_Claudio_Brunelli = {
+		name = IIY_Claudio_Brunelli
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Claudio_Brunelli
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_zhiminkaiju_ju
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	IIY_Alberto_Marelli = {
+		name = IIY_Alberto_Marelli
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_6
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Alberto_Marelli
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_shengji_xingzhengzhang
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	IIY_Giuseppe_De_Luca = {
+		name = IIY_Giuseppe_De_Luca
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_1
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Giuseppe_De_Luca
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_junshilingdi_zhihuiguan
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	IIY_Ferdinando_Rossi = {
+		name = IIY_Ferdinando_Rossi
+		portraits = {
+			army = {
+				small = GFX_idea_generic_head_of_intelligence_southamerican_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Ferdinando_Rossi
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_baoweifating_tingzhang
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	IIY_Carlo_Matteotti = {
+		name = IIY_Carlo_Matteotti
+		portraits = {
+			army = {
+				small = GFX_idea_generic_fascist_demagogue_commonwealth_2d
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IIY_Carlo_Matteotti
+			allowed = {
+				tag = IIY
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				IIY_jingzhongying_zongjian
+			}
+			ai_will_do = {
+				base = 0
+			}
+		}
+	}
+	###AOI
+	###顾问
+	AOI_Francesco_Caroselli = {
+		name = AOI_Francesco_Caroselli
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = AOI_Francesco_Caroselli
+			allowed = {
+				tag = AOI
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				AOI_yiminju_juzhang
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+	AOI_Ruggero_Santini_advisor = {
+		name = AOI_Ruggero_Santini_advisor
+		portraits = {
+			army = { large = GFX_reborn_photo_AOI_Ruggero_Santini_advisor
+				small = GFX_reborn_idea_AOI_Ruggero_Santini_advisor
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = AOI_Ruggero_Santini_advisor
+			allowed = {
+				tag = AOI
+			}
+			visible = {
+				OR = {
+					has_government = fascism
+					has_government = neutrality
+				}
+			}
+			traits = {
+				AOI_zhiminju_caizhengbuzhang
+			}
+			ai_will_do = {
+				base = 0.300
+			}
+		}
+	}
+
+	###总司令
+	AOI_Ernesto_Ravagna = {
+		name = AOI_Ernesto_Ravagna
+		portraits = {
+			army = {
+				large = GFX_Portrait_Italy_Generic_navy_3
+				small = GFX_Portrait_Italy_Generic_navy_3_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = AOI_Ernesto_Ravagna
+			ledger = navy
+			allowed = {
+				tag = AOI
+			}
+			traits = {
+				navy_anti_submarine_2
+			}
+			cost = 100
+			ai_will_do = {
+				base = 1.000
+			}
+		}
+		navy_leader = {
+			traits = { blockade_runner }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			maneuvering_skill = 1
+			coordination_skill = 1
+			legacy_id = -1
+		}
+	}
+
+}

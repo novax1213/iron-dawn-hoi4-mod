@@ -1,0 +1,123 @@
+TUR_historical_plan = {
+	name = "Turkey Historical Plan"
+	desc = "Turkey will pursue neutrality for as long as possible, and then join the Allies."
+
+	allowed = {
+		original_tag = TUR
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = TUR_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = TUR_AI_RANDOM_NEUTRALITY_HISTORICAL
+			has_game_rule = {
+				rule = TUR_ai_behavior
+				option = HISTORICAL
+			}
+		}
+	}
+	abort = {
+		OR = {
+			has_war_with = GER
+			has_war_with = ITA
+			has_war_with = FRA
+			has_war_with = ENG
+			has_war_with = SOV
+			has_war_with = GRE
+			has_government = communism
+			has_government = democratic
+			has_government = fascism
+		}
+	}
+
+	ai_national_focuses = {
+		# Do this when possible -- If missing GOE, this should just be ignored and skipped
+		SSB_expand_turkeys_military_infrastructure
+		SSB_expand_turkish_chromium_deposits
+
+		#1936
+		TUR_the_montreux_convention
+		TUR_continue_the_policy_of_etatism
+		TUR_continue_the_sumerbank_industrialization_scheme
+		TUR_ratify_the_six_arrows
+		TUR_the_sanayiciler
+		TUR_turkish_state_railways
+		TUR_cooperate_with_the_debt_council
+		TUR_utilize_foreign_capital
+		TUR_peace_at_home
+		#1937
+		TUR_turkish_kemalist_infrastructure_investments
+		TUR_millet_mektebi_focus
+		TUR_the_second_five_year_plan
+		TUR_the_guardians_of_kemalism
+		TUR_assess_our_future
+		TUR_treaty_of_saadabad #will just bypass if you have GOE, no need to remove
+		SSB_the_saadabad_pact
+		SSB_economic_cooperation
+		SSB_expand_road_and_rail_connections
+		TUR_learning_from_the_great_war
+		TUR_modernising_the_army
+		SSB_integration_of_our_infrastructure
+		#1938
+		TUR_hava_okulu
+		TUR_expand_the_air_bases
+		TUR_expand_the_golcuk_naval_base
+		TUR_relocate_from_yildiz_palace
+		TUR_the_path_of_the_wolf
+		TUR_mechanising_our_army
+		TUR_the_kirikkale_tank
+		SSB_mah_protect_us
+		TUR_accelerate_native_fighter_designs
+		#1939
+		TUR_patrol_the_seas
+		TUR_turkish_air_defense_platforms
+		TUR_superiority_of_arms
+		TUR_variant_turkish_tax_focus
+		TUR_turk_ulusu
+		TUR_abuse_the_office_of_soil_products
+		TUR_reconfigure_our_foreign_policy
+		#1940
+		TUR_peace_in_the_world
+		#1941
+		TUR_construct_the_cakmak_line
+		TUR_the_pontic_redoubt
+		#1942
+		#1943
+		#1944
+		TUR_fortified_defensive_bases
+		TUR_turk_silahli_kuvvetleri
+		#1945
+	}
+
+	research = {
+
+	}
+
+	ideas = {
+		TUR_hilmi_uran = 15
+		TUR_ismet_inonu = 10
+		TUR_sukru_saracoglu_prime_minister = 7
+		TUR_fevzi_cakmak = 5
+	}
+
+	# Focuses never to take
+	focus_factors = {
+		# If you plan to stay NEUTRAL, DON'T JOIN OR CREATE ANY FACTIONS!!! (they abort this plan if they find themselves at war so in that case it won't matter, and thus be fine)
+		TUR_continue_to_prioritise_balkan_integrity = 0
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

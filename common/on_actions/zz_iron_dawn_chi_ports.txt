@@ -1,0 +1,39 @@
+# Iron Dawn: China is weakened until it holds Hong Kong, Macau and Kouang-Tcheou-Wan
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = { owns_state = 326 owns_state = 729 owns_state = 728 }
+				if = { limit = { has_idea = iron_dawn_chi_lost_ports } remove_ideas = iron_dawn_chi_lost_ports }
+				# the reward only counts if the ports were won before the war with Japan
+				if = {
+					limit = { NOT = { has_war_with = JAP } NOT = { has_country_flag = iron_dawn_chi_ports_won } }
+					set_country_flag = iron_dawn_chi_ports_won
+				326 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					add_building_construction = { type = naval_base level = 2 province = 10062 instant_build = yes }
+				}
+				729 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					add_building_construction = { type = naval_base level = 2 province = 4189 instant_build = yes }
+				}
+				728 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = dockyard level = 1 instant_build = yes }
+					add_building_construction = { type = naval_base level = 2 province = 11981 instant_build = yes }
+				}
+				}
+				if = {
+					limit = { has_country_flag = iron_dawn_chi_ports_won NOT = { has_idea = iron_dawn_chi_open_ports } }
+					add_ideas = iron_dawn_chi_open_ports
+				}
+			}
+			else = {
+				if = { limit = { has_idea = iron_dawn_chi_open_ports } remove_ideas = iron_dawn_chi_open_ports }
+				if = { limit = { NOT = { has_idea = iron_dawn_chi_lost_ports } } add_ideas = iron_dawn_chi_lost_ports }
+			}
+		}
+	}
+}

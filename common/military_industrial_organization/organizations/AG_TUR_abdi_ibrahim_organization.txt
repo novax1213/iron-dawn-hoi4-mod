@@ -1,0 +1,59 @@
+# Iron Dawn: Abdi Ibrahim (Istanbul, 1912) - Turkish pharmaceutical company as a support equipment organization
+TUR_abdi_ibrahim_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_tur_abdi_ibrahim
+	allowed = {
+		original_tag = TUR
+	}
+
+	add_trait = {
+		token = TUR_mio_trait_abdi_ibrahim_field_pharmacy
+		name = TUR_mio_trait_abdi_ibrahim_field_pharmacy
+		icon = GFX_generic_mio_trait_icon_reliability
+		special_trait_background = yes
+
+		position = { x=1 y=2 }
+		relative_position_id = generic_mio_trait_research_program
+
+		any_parent = { generic_mio_trait_research_program generic_mio_trait_efficient_scale_up }
+
+		limit_to_equipment_type = { support_equipment }
+
+		equipment_bonus = {
+			reliability = 0.05
+		}
+		production_bonus = {
+			production_efficiency_cap_factor = 0.03
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+
+	add_trait = {
+		token = TUR_mio_trait_abdi_ibrahim_army_medical_contracts
+		name = TUR_mio_trait_abdi_ibrahim_army_medical_contracts
+		icon = GFX_generic_mio_department_icon_support_production
+		special_trait_background = yes
+
+		position = { x=0 y=1 }
+		relative_position_id = TUR_mio_trait_abdi_ibrahim_field_pharmacy
+
+		all_parents = { TUR_mio_trait_abdi_ibrahim_field_pharmacy }
+
+		limit_to_equipment_type = { support_equipment }
+
+		production_bonus = {
+			production_capacity_factor = 0.05
+			production_resource_need_factor = -0.05
+		}
+		organization_modifier = {
+			military_industrial_organization_research_bonus = 0.05
+		}
+
+		ai_will_do = {
+			base = 2
+		}
+	}
+}

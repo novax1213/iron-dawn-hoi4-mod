@@ -1,0 +1,24 @@
+# Iron Dawn: vanilla on_actions (03_wtt, 17_ttbe) give GER_barbarossa_ai, but EiF's GER.txt drops it. Restored from vanilla 1.20.
+ideas = {
+	country = {
+		GER_barbarossa_ai = {
+			name = GER_barbarossa
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				has_government = fascism
+			}
+			removal_cost = -1
+			picture = generic_acquire_tanks
+			modifier = {
+				supply_consumption_factor = -0.15
+			}
+			targeted_modifier = {
+				tag = SOV
+				attack_bonus_against = 0.10
+				breakthrough_bonus_against = 0.15
+			}
+		}
+	}
+}

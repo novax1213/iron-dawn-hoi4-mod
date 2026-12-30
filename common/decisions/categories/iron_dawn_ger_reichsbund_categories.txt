@@ -1,0 +1,11 @@
+iron_dawn_ger_reichsbund_cat = {
+	icon = GFX_decision_category_generic_political_actions
+	priority = 85
+	allowed = { original_tag = GER }
+	visible = {
+		OR = {
+			any_subject_country = { has_autonomy_state = autonomy_ger_reichsbund }
+			HUN = { exists = yes is_subject = no has_country_flag = iron_dawn_hun_wants_land }
+		}
+	}
+}

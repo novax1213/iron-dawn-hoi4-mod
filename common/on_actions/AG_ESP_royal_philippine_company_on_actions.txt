@@ -1,0 +1,25 @@
+on_actions = {
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SPR
+					NOT = { has_country_flag = IRON_DAWN_ESP_philippine_company_pending }
+					NOT = { has_country_flag = IRON_DAWN_ESP_royal_philippine_company_founded }
+					OR = {
+						AND = {
+							owns_state = 623
+							owns_state = 628
+						}
+						any_other_country = {
+							original_tag = PHI
+							is_subject_of = ROOT
+						}
+					}
+				}
+				set_country_flag = IRON_DAWN_ESP_philippine_company_pending
+				country_event = { id = IRON_DAWN_ESP_royal_philippine_company.1 days = 30 }
+			}
+		}
+	}
+}

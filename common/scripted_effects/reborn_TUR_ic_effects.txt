@@ -1,0 +1,1858 @@
+# Iron Dawn: the Çankaya Table (Atatürk's inner circle)
+TUR_ic_apply_new_advisor_traits = {
+	if = { limit = { check_variable = { TUR_ic_new = 1 } } TUR_ic_restore_inonu_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 2 } } TUR_ic_restore_cakmak_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 3 } } TUR_ic_restore_bayar_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 4 } } TUR_ic_restore_saracoglu_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 5 } } TUR_ic_restore_peker_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 6 } } TUR_ic_restore_ozalp_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_new = 7 } } TUR_ic_restore_okyar_advisor_bonus = yes }
+}
+
+TUR_ic_remove_old_advisor_traits = {
+	if = { limit = { check_variable = { TUR_ic_old = 1 } } TUR_ic_clear_inonu_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 2 } } TUR_ic_clear_cakmak_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 3 } } TUR_ic_clear_bayar_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 4 } } TUR_ic_clear_saracoglu_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 5 } } TUR_ic_clear_peker_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 6 } } TUR_ic_clear_ozalp_advisor_bonus = yes }
+	else_if = { limit = { check_variable = { TUR_ic_old = 7 } } TUR_ic_clear_okyar_advisor_bonus = yes }
+}
+
+TUR_ic_clear_inonu_advisor_bonus = {
+	remove_ideas = TUR_ic_inonu
+	remove_ideas = TUR_ic_inonu_2
+	remove_ideas = TUR_ic_inonu_3
+	remove_ideas = TUR_ic_inonu_4
+	if = {
+		limit = { has_character = TUR_ismet_inonu }
+		if = {
+			limit = { TUR_ismet_inonu = { has_trait = iron_dawn_TUR_ic_inonu } }
+			remove_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu }
+		}
+		if = {
+			limit = { TUR_ismet_inonu = { has_trait = iron_dawn_TUR_ic_inonu_2 } }
+			remove_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_2 }
+		}
+		if = {
+			limit = { TUR_ismet_inonu = { has_trait = iron_dawn_TUR_ic_inonu_3 } }
+			remove_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_3 }
+		}
+		if = {
+			limit = { TUR_ismet_inonu = { has_trait = iron_dawn_TUR_ic_inonu_4 } }
+			remove_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_4 }
+		}
+	}
+}
+
+TUR_ic_restore_inonu_advisor_bonus = {
+	TUR_ic_clear_inonu_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_ismet_inonu }
+		if = { limit = { has_completed_focus = TUR_atk_ic_inonu_4 } add_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_inonu_3 } add_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_inonu_2 } add_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu_2 } }
+		else = { add_trait = { character = TUR_ismet_inonu slot = political_advisor trait = iron_dawn_TUR_ic_inonu } }
+	}
+}
+
+TUR_ic_clear_cakmak_advisor_bonus = {
+	remove_ideas = TUR_ic_cakmak
+	remove_ideas = TUR_ic_cakmak_2
+	remove_ideas = TUR_ic_cakmak_3
+	remove_ideas = TUR_ic_cakmak_4
+	if = {
+		limit = { has_character = TUR_fevzi_cakmak }
+		if = {
+			limit = { TUR_fevzi_cakmak = { has_trait = iron_dawn_TUR_ic_cakmak } }
+			remove_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak }
+		}
+		if = {
+			limit = { TUR_fevzi_cakmak = { has_trait = iron_dawn_TUR_ic_cakmak_2 } }
+			remove_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_2 }
+		}
+		if = {
+			limit = { TUR_fevzi_cakmak = { has_trait = iron_dawn_TUR_ic_cakmak_3 } }
+			remove_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_3 }
+		}
+		if = {
+			limit = { TUR_fevzi_cakmak = { has_trait = iron_dawn_TUR_ic_cakmak_4 } }
+			remove_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_4 }
+		}
+	}
+}
+
+TUR_ic_restore_cakmak_advisor_bonus = {
+	TUR_ic_clear_cakmak_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_fevzi_cakmak }
+		if = { limit = { has_completed_focus = TUR_atk_ic_cakmak_4 } add_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_cakmak_3 } add_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_cakmak_2 } add_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak_2 } }
+		else = { add_trait = { character = TUR_fevzi_cakmak slot = political_advisor trait = iron_dawn_TUR_ic_cakmak } }
+	}
+}
+
+TUR_ic_clear_bayar_advisor_bonus = {
+	remove_ideas = TUR_ic_bayar
+	remove_ideas = TUR_ic_bayar_2
+	remove_ideas = TUR_ic_bayar_3
+	remove_ideas = TUR_ic_bayar_4
+	if = {
+		limit = { has_character = TUR_celal_bayar }
+		if = {
+			limit = { TUR_celal_bayar = { has_trait = iron_dawn_TUR_ic_bayar } }
+			remove_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar }
+		}
+		if = {
+			limit = { TUR_celal_bayar = { has_trait = iron_dawn_TUR_ic_bayar_2 } }
+			remove_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_2 }
+		}
+		if = {
+			limit = { TUR_celal_bayar = { has_trait = iron_dawn_TUR_ic_bayar_3 } }
+			remove_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_3 }
+		}
+		if = {
+			limit = { TUR_celal_bayar = { has_trait = iron_dawn_TUR_ic_bayar_4 } }
+			remove_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_4 }
+		}
+	}
+}
+
+TUR_ic_restore_bayar_advisor_bonus = {
+	TUR_ic_clear_bayar_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_celal_bayar }
+		if = { limit = { has_completed_focus = TUR_atk_ic_bayar_4 } add_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_bayar_3 } add_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_bayar_2 } add_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar_2 } }
+		else = { add_trait = { character = TUR_celal_bayar slot = political_advisor trait = iron_dawn_TUR_ic_bayar } }
+	}
+}
+
+TUR_ic_clear_saracoglu_advisor_bonus = {
+	remove_ideas = TUR_ic_saracoglu
+	remove_ideas = TUR_ic_saracoglu_2
+	remove_ideas = TUR_ic_saracoglu_3
+	remove_ideas = TUR_ic_saracoglu_4
+	if = {
+		limit = { has_character = TUR_sukru_saracoglu }
+		if = {
+			limit = { TUR_sukru_saracoglu = { has_trait = iron_dawn_TUR_ic_saracoglu } }
+			remove_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu }
+		}
+		if = {
+			limit = { TUR_sukru_saracoglu = { has_trait = iron_dawn_TUR_ic_saracoglu_2 } }
+			remove_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_2 }
+		}
+		if = {
+			limit = { TUR_sukru_saracoglu = { has_trait = iron_dawn_TUR_ic_saracoglu_3 } }
+			remove_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_3 }
+		}
+		if = {
+			limit = { TUR_sukru_saracoglu = { has_trait = iron_dawn_TUR_ic_saracoglu_4 } }
+			remove_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_4 }
+		}
+	}
+}
+
+TUR_ic_restore_saracoglu_advisor_bonus = {
+	TUR_ic_clear_saracoglu_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_sukru_saracoglu }
+		if = { limit = { has_completed_focus = TUR_atk_ic_saracoglu_4 } add_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_saracoglu_3 } add_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_saracoglu_2 } add_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu_2 } }
+		else = { add_trait = { character = TUR_sukru_saracoglu slot = political_advisor trait = iron_dawn_TUR_ic_saracoglu } }
+	}
+}
+
+TUR_ic_clear_peker_advisor_bonus = {
+	remove_ideas = TUR_ic_peker
+	remove_ideas = TUR_ic_peker_2
+	remove_ideas = TUR_ic_peker_3
+	remove_ideas = TUR_ic_peker_4
+	if = {
+		limit = { has_character = TUR_mehmet_recep_peker }
+		if = {
+			limit = { TUR_mehmet_recep_peker = { has_trait = iron_dawn_TUR_ic_peker } }
+			remove_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker }
+		}
+		if = {
+			limit = { TUR_mehmet_recep_peker = { has_trait = iron_dawn_TUR_ic_peker_2 } }
+			remove_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_2 }
+		}
+		if = {
+			limit = { TUR_mehmet_recep_peker = { has_trait = iron_dawn_TUR_ic_peker_3 } }
+			remove_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_3 }
+		}
+		if = {
+			limit = { TUR_mehmet_recep_peker = { has_trait = iron_dawn_TUR_ic_peker_4 } }
+			remove_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_4 }
+		}
+	}
+}
+
+TUR_ic_restore_peker_advisor_bonus = {
+	TUR_ic_clear_peker_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_mehmet_recep_peker }
+		if = { limit = { has_completed_focus = TUR_atk_ic_peker_4 } add_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_peker_3 } add_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_peker_2 } add_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker_2 } }
+		else = { add_trait = { character = TUR_mehmet_recep_peker slot = political_advisor trait = iron_dawn_TUR_ic_peker } }
+	}
+}
+
+TUR_ic_clear_ozalp_advisor_bonus = {
+	remove_ideas = TUR_ic_ozalp
+	remove_ideas = TUR_ic_ozalp_2
+	remove_ideas = TUR_ic_ozalp_3
+	remove_ideas = TUR_ic_ozalp_4
+	if = {
+		limit = { has_character = TUR_kazim_ozalp }
+		if = {
+			limit = { TUR_kazim_ozalp = { has_trait = iron_dawn_TUR_ic_ozalp } }
+			remove_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp }
+		}
+		if = {
+			limit = { TUR_kazim_ozalp = { has_trait = iron_dawn_TUR_ic_ozalp_2 } }
+			remove_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_2 }
+		}
+		if = {
+			limit = { TUR_kazim_ozalp = { has_trait = iron_dawn_TUR_ic_ozalp_3 } }
+			remove_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_3 }
+		}
+		if = {
+			limit = { TUR_kazim_ozalp = { has_trait = iron_dawn_TUR_ic_ozalp_4 } }
+			remove_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_4 }
+		}
+	}
+}
+
+TUR_ic_restore_ozalp_advisor_bonus = {
+	TUR_ic_clear_ozalp_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_kazim_ozalp }
+		if = { limit = { has_completed_focus = TUR_atk_ic_ozalp_4 } add_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_ozalp_3 } add_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_ozalp_2 } add_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp_2 } }
+		else = { add_trait = { character = TUR_kazim_ozalp slot = political_advisor trait = iron_dawn_TUR_ic_ozalp } }
+	}
+}
+
+TUR_ic_clear_okyar_advisor_bonus = {
+	remove_ideas = TUR_ic_okyar
+	remove_ideas = TUR_ic_okyar_2
+	remove_ideas = TUR_ic_okyar_3
+	remove_ideas = TUR_ic_okyar_4
+	if = {
+		limit = { has_character = TUR_fethi_okyar }
+		if = {
+			limit = { TUR_fethi_okyar = { has_trait = iron_dawn_TUR_ic_okyar } }
+			remove_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar }
+		}
+		if = {
+			limit = { TUR_fethi_okyar = { has_trait = iron_dawn_TUR_ic_okyar_2 } }
+			remove_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_2 }
+		}
+		if = {
+			limit = { TUR_fethi_okyar = { has_trait = iron_dawn_TUR_ic_okyar_3 } }
+			remove_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_3 }
+		}
+		if = {
+			limit = { TUR_fethi_okyar = { has_trait = iron_dawn_TUR_ic_okyar_4 } }
+			remove_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_4 }
+		}
+	}
+}
+
+TUR_ic_restore_okyar_advisor_bonus = {
+	TUR_ic_clear_okyar_advisor_bonus = yes
+	if = {
+		limit = { has_character = TUR_fethi_okyar }
+		if = { limit = { has_completed_focus = TUR_atk_ic_okyar_4 } add_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_4 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_okyar_3 } add_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_3 } }
+		else_if = { limit = { has_completed_focus = TUR_atk_ic_okyar_2 } add_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar_2 } }
+		else = { add_trait = { character = TUR_fethi_okyar slot = political_advisor trait = iron_dawn_TUR_ic_okyar } }
+	}
+}
+
+# Migrate saved bonuses without replaying focuses or hiring another advisor.
+TUR_ic_migrate_advisor_traits = {
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+			}
+		}
+		TUR_ic_restore_inonu_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_inonu_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+		}
+		TUR_ic_restore_cakmak_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_cakmak_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+			}
+		}
+		TUR_ic_restore_bayar_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_bayar_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+		}
+		TUR_ic_restore_saracoglu_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_saracoglu_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+		}
+		TUR_ic_restore_peker_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_peker_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+			}
+		}
+		TUR_ic_restore_ozalp_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_ozalp_advisor_bonus = yes }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 7 }
+				check_variable = { TUR_ic_slot_2 = 7 }
+				check_variable = { TUR_ic_slot_3 = 7 }
+				check_variable = { TUR_ic_slot_4 = 7 }
+			}
+		}
+		TUR_ic_restore_okyar_advisor_bonus = yes
+	}
+	else = { TUR_ic_clear_okyar_advisor_bonus = yes }
+	set_country_flag = TUR_ic_native_advisor_traits_migrated
+}
+
+TUR_ic_initialize_seats = {
+	if = {
+		limit = { NOT = { has_variable = TUR_ic_slot_1 } }
+		set_variable = { TUR_ic_slot_1 = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_ic_slot_2 } }
+		set_variable = { TUR_ic_slot_2 = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_ic_slot_3 } }
+		set_variable = { TUR_ic_slot_3 = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = TUR_ic_slot_4 } }
+		set_variable = { TUR_ic_slot_4 = 0 }
+	}
+}
+
+TUR_ic_remove_replaced_government_advisor = {
+	if = {
+		limit = { check_variable = { TUR_ic_old = 1 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_inonu }
+				has_character = TUR_ismet_inonu
+				TUR_ismet_inonu = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_ismet_inonu
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_ismet_inonu }
+			remove_ideas = TUR_ismet_inonu
+		}
+		clr_country_flag = TUR_ic_manually_appointed_inonu
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 2 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_cakmak }
+				has_character = TUR_fevzi_cakmak
+				TUR_fevzi_cakmak = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_fevzi_cakmak
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_fevzi_cakmak_prime_minister }
+			remove_ideas = TUR_fevzi_cakmak_prime_minister
+		}
+		clr_country_flag = TUR_ic_manually_appointed_cakmak
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 3 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_bayar }
+				has_character = TUR_celal_bayar
+				TUR_celal_bayar = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_celal_bayar
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_celal_bayar }
+			remove_ideas = TUR_celal_bayar
+		}
+		clr_country_flag = TUR_ic_manually_appointed_bayar
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 4 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_saracoglu }
+				has_character = TUR_sukru_saracoglu
+				TUR_sukru_saracoglu = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_sukru_saracoglu
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_sukru_saracoglu }
+			remove_ideas = TUR_sukru_saracoglu
+		}
+		clr_country_flag = TUR_ic_manually_appointed_saracoglu
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 5 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_peker }
+				has_character = TUR_mehmet_recep_peker
+				TUR_mehmet_recep_peker = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_mehmet_recep_peker
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_recep_peker }
+			remove_ideas = TUR_recep_peker
+		}
+		clr_country_flag = TUR_ic_manually_appointed_peker
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 6 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_ozalp }
+				has_character = TUR_kazim_ozalp
+				TUR_kazim_ozalp = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_kazim_ozalp
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_kazim_ozalp }
+			remove_ideas = TUR_kazim_ozalp
+		}
+		clr_country_flag = TUR_ic_manually_appointed_ozalp
+	}
+	if = {
+		limit = { check_variable = { TUR_ic_old = 7 } }
+		if = {
+			limit = {
+				NOT = { has_country_flag = TUR_ic_manually_appointed_okyar }
+				has_character = TUR_fethi_okyar
+				TUR_fethi_okyar = { has_advisor_role = political_advisor }
+			}
+			set_can_be_fired_in_advisor_role = {
+				character = TUR_fethi_okyar
+				slot = political_advisor
+				value = yes
+			}
+		}
+		if = {
+			limit = { has_idea = TUR_fethi_okyar }
+			remove_ideas = TUR_fethi_okyar
+		}
+		clr_country_flag = TUR_ic_manually_appointed_okyar
+	}
+}
+
+TUR_ic_ascend = {
+	TUR_ic_initialize_seats = yes
+	if = {
+		limit = { check_variable = { TUR_ic_slot_1 = 0 } }
+		set_variable = { TUR_ic_slot_1 = TUR_ic_new }
+		TUR_ic_apply_new_advisor_traits = yes
+		TUR_ic_update_auto_focuses = yes
+	}
+	else_if = {
+		limit = { check_variable = { TUR_ic_slot_2 = 0 } }
+		set_variable = { TUR_ic_slot_2 = TUR_ic_new }
+		TUR_ic_apply_new_advisor_traits = yes
+		TUR_ic_update_auto_focuses = yes
+	}
+	else_if = {
+		limit = { check_variable = { TUR_ic_slot_3 = 0 } }
+		set_variable = { TUR_ic_slot_3 = TUR_ic_new }
+		TUR_ic_apply_new_advisor_traits = yes
+		TUR_ic_update_auto_focuses = yes
+	}
+	else_if = {
+		limit = { check_variable = { TUR_ic_slot_4 = 0 } }
+		set_variable = { TUR_ic_slot_4 = TUR_ic_new }
+		TUR_ic_apply_new_advisor_traits = yes
+		TUR_ic_update_auto_focuses = yes
+	}
+	else = {
+		set_country_flag = TUR_ic_pending
+		country_event = { id = reborn_tur_ic.1 }
+	}
+	if = {
+		limit = { NOT = { has_country_flag = TUR_ic_government_manual_appointment } }
+		TUR_ic_link_government_advisor = yes
+	}
+}
+TUR_ic_replace_slot_1 = {
+	set_variable = { TUR_ic_old = TUR_ic_slot_1 }
+	TUR_ic_remove_old_advisor_traits = yes
+	TUR_ic_remove_replaced_government_advisor = yes
+	set_variable = { TUR_ic_slot_1 = TUR_ic_new }
+	TUR_ic_apply_new_advisor_traits = yes
+	clr_country_flag = TUR_ic_pending
+	TUR_ic_update_auto_focuses = yes
+	TUR_ic_link_government_advisor = yes
+}
+TUR_ic_replace_slot_2 = {
+	set_variable = { TUR_ic_old = TUR_ic_slot_2 }
+	TUR_ic_remove_old_advisor_traits = yes
+	TUR_ic_remove_replaced_government_advisor = yes
+	set_variable = { TUR_ic_slot_2 = TUR_ic_new }
+	TUR_ic_apply_new_advisor_traits = yes
+	clr_country_flag = TUR_ic_pending
+	TUR_ic_update_auto_focuses = yes
+	TUR_ic_link_government_advisor = yes
+}
+TUR_ic_replace_slot_3 = {
+	set_variable = { TUR_ic_old = TUR_ic_slot_3 }
+	TUR_ic_remove_old_advisor_traits = yes
+	TUR_ic_remove_replaced_government_advisor = yes
+	set_variable = { TUR_ic_slot_3 = TUR_ic_new }
+	TUR_ic_apply_new_advisor_traits = yes
+	clr_country_flag = TUR_ic_pending
+	TUR_ic_update_auto_focuses = yes
+	TUR_ic_link_government_advisor = yes
+}
+TUR_ic_replace_slot_4 = {
+	set_variable = { TUR_ic_old = TUR_ic_slot_4 }
+	TUR_ic_remove_old_advisor_traits = yes
+	TUR_ic_remove_replaced_government_advisor = yes
+	set_variable = { TUR_ic_slot_4 = TUR_ic_new }
+	TUR_ic_apply_new_advisor_traits = yes
+	clr_country_flag = TUR_ic_pending
+	TUR_ic_update_auto_focuses = yes
+	TUR_ic_link_government_advisor = yes
+}
+# Let an eligible focus already in progress keep its timer. Start new work only
+# when there was no active focus, so the advisors advance one focus at a time.
+TUR_ic_update_auto_focuses = {
+	set_temp_variable = { TUR_ic_auto_focus_taken = 0 }
+	set_temp_variable = { TUR_ic_allow_new_auto_focus = 0 }
+	TUR_ic_scan_auto_focuses = yes
+	if = {
+		limit = { check_variable = { TUR_ic_auto_focus_taken = 0 } }
+		set_temp_variable = { TUR_ic_allow_new_auto_focus = 1 }
+		TUR_ic_scan_auto_focuses = yes
+	}
+}
+
+TUR_ic_scan_auto_focuses = {
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+			}
+			has_completed_focus = TUR_atk_ic_inonu
+			NOT = { has_completed_focus = TUR_atk_ic_inonu_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_inonu_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_inonu_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_inonu_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_inonu_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_inonu_2
+				use_side_message = yes
+				originator_name = TUR_ismet_inonu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_inonu_2_work } }
+			set_country_flag = TUR_atk_ic_inonu_2_work
+			activate_shine_on_focus = TUR_atk_ic_inonu_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_inonu_2_work }
+		clr_country_flag = TUR_atk_ic_inonu_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_inonu_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+			}
+			has_completed_focus = TUR_atk_ic_inonu_2
+			NOT = { has_completed_focus = TUR_atk_ic_inonu_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_inonu_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_inonu_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_inonu_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_inonu_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_inonu_3
+				use_side_message = yes
+				originator_name = TUR_ismet_inonu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_inonu_3_work } }
+			set_country_flag = TUR_atk_ic_inonu_3_work
+			activate_shine_on_focus = TUR_atk_ic_inonu_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_inonu_3_work }
+		clr_country_flag = TUR_atk_ic_inonu_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_inonu_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+			}
+			has_completed_focus = TUR_atk_ic_inonu_3
+			NOT = { has_completed_focus = TUR_atk_ic_inonu_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_inonu_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_inonu_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_inonu_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_inonu_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_inonu_4
+				use_side_message = yes
+				originator_name = TUR_ismet_inonu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_inonu_4_work } }
+			set_country_flag = TUR_atk_ic_inonu_4_work
+			activate_shine_on_focus = TUR_atk_ic_inonu_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_inonu_4_work }
+		clr_country_flag = TUR_atk_ic_inonu_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_inonu_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+			has_completed_focus = TUR_atk_ic_cakmak
+			NOT = { has_completed_focus = TUR_atk_ic_cakmak_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_cakmak_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_cakmak_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_cakmak_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_cakmak_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_cakmak_2
+				use_side_message = yes
+				originator_name = TUR_fevzi_cakmak
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_cakmak_2_work } }
+			set_country_flag = TUR_atk_ic_cakmak_2_work
+			activate_shine_on_focus = TUR_atk_ic_cakmak_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_cakmak_2_work }
+		clr_country_flag = TUR_atk_ic_cakmak_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_cakmak_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+			has_completed_focus = TUR_atk_ic_cakmak_2
+			NOT = { has_completed_focus = TUR_atk_ic_cakmak_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_cakmak_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_cakmak_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_cakmak_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_cakmak_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_cakmak_3
+				use_side_message = yes
+				originator_name = TUR_fevzi_cakmak
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_cakmak_3_work } }
+			set_country_flag = TUR_atk_ic_cakmak_3_work
+			activate_shine_on_focus = TUR_atk_ic_cakmak_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_cakmak_3_work }
+		clr_country_flag = TUR_atk_ic_cakmak_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_cakmak_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+			has_completed_focus = TUR_atk_ic_cakmak_3
+			NOT = { has_completed_focus = TUR_atk_ic_cakmak_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_cakmak_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_cakmak_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_cakmak_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_cakmak_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_cakmak_4
+				use_side_message = yes
+				originator_name = TUR_fevzi_cakmak
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_cakmak_4_work } }
+			set_country_flag = TUR_atk_ic_cakmak_4_work
+			activate_shine_on_focus = TUR_atk_ic_cakmak_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_cakmak_4_work }
+		clr_country_flag = TUR_atk_ic_cakmak_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_cakmak_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+			}
+			has_completed_focus = TUR_atk_ic_bayar
+			NOT = { has_completed_focus = TUR_atk_ic_bayar_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_bayar_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_bayar_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_bayar_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_bayar_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_bayar_2
+				use_side_message = yes
+				originator_name = TUR_celal_bayar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_bayar_2_work } }
+			set_country_flag = TUR_atk_ic_bayar_2_work
+			activate_shine_on_focus = TUR_atk_ic_bayar_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_bayar_2_work }
+		clr_country_flag = TUR_atk_ic_bayar_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_bayar_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+			}
+			has_completed_focus = TUR_atk_ic_bayar_2
+			NOT = { has_completed_focus = TUR_atk_ic_bayar_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_bayar_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_bayar_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_bayar_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_bayar_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_bayar_3
+				use_side_message = yes
+				originator_name = TUR_celal_bayar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_bayar_3_work } }
+			set_country_flag = TUR_atk_ic_bayar_3_work
+			activate_shine_on_focus = TUR_atk_ic_bayar_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_bayar_3_work }
+		clr_country_flag = TUR_atk_ic_bayar_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_bayar_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+			}
+			has_completed_focus = TUR_atk_ic_bayar_3
+			NOT = { has_completed_focus = TUR_atk_ic_bayar_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_bayar_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_bayar_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_bayar_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_bayar_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_bayar_4
+				use_side_message = yes
+				originator_name = TUR_celal_bayar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_bayar_4_work } }
+			set_country_flag = TUR_atk_ic_bayar_4_work
+			activate_shine_on_focus = TUR_atk_ic_bayar_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_bayar_4_work }
+		clr_country_flag = TUR_atk_ic_bayar_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_bayar_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+			has_completed_focus = TUR_atk_ic_saracoglu
+			NOT = { has_completed_focus = TUR_atk_ic_saracoglu_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_saracoglu_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_saracoglu_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_saracoglu_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_saracoglu_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_saracoglu_2
+				use_side_message = yes
+				originator_name = TUR_sukru_saracoglu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_saracoglu_2_work } }
+			set_country_flag = TUR_atk_ic_saracoglu_2_work
+			activate_shine_on_focus = TUR_atk_ic_saracoglu_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_saracoglu_2_work }
+		clr_country_flag = TUR_atk_ic_saracoglu_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_saracoglu_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+			has_completed_focus = TUR_atk_ic_saracoglu_2
+			NOT = { has_completed_focus = TUR_atk_ic_saracoglu_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_saracoglu_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_saracoglu_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_saracoglu_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_saracoglu_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_saracoglu_3
+				use_side_message = yes
+				originator_name = TUR_sukru_saracoglu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_saracoglu_3_work } }
+			set_country_flag = TUR_atk_ic_saracoglu_3_work
+			activate_shine_on_focus = TUR_atk_ic_saracoglu_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_saracoglu_3_work }
+		clr_country_flag = TUR_atk_ic_saracoglu_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_saracoglu_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+			has_completed_focus = TUR_atk_ic_saracoglu_3
+			NOT = { has_completed_focus = TUR_atk_ic_saracoglu_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_saracoglu_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_saracoglu_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_saracoglu_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_saracoglu_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_saracoglu_4
+				use_side_message = yes
+				originator_name = TUR_sukru_saracoglu
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_saracoglu_4_work } }
+			set_country_flag = TUR_atk_ic_saracoglu_4_work
+			activate_shine_on_focus = TUR_atk_ic_saracoglu_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_saracoglu_4_work }
+		clr_country_flag = TUR_atk_ic_saracoglu_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_saracoglu_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+			has_completed_focus = TUR_atk_ic_peker
+			NOT = { has_completed_focus = TUR_atk_ic_peker_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_peker_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_peker_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_peker_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_peker_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_peker_2
+				use_side_message = yes
+				originator_name = TUR_mehmet_recep_peker
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_peker_2_work } }
+			set_country_flag = TUR_atk_ic_peker_2_work
+			activate_shine_on_focus = TUR_atk_ic_peker_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_peker_2_work }
+		clr_country_flag = TUR_atk_ic_peker_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_peker_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+			has_completed_focus = TUR_atk_ic_peker_2
+			NOT = { has_completed_focus = TUR_atk_ic_peker_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_peker_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_peker_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_peker_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_peker_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_peker_3
+				use_side_message = yes
+				originator_name = TUR_mehmet_recep_peker
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_peker_3_work } }
+			set_country_flag = TUR_atk_ic_peker_3_work
+			activate_shine_on_focus = TUR_atk_ic_peker_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_peker_3_work }
+		clr_country_flag = TUR_atk_ic_peker_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_peker_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+			has_completed_focus = TUR_atk_ic_peker_3
+			NOT = { has_completed_focus = TUR_atk_ic_peker_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_peker_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_peker_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_peker_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_peker_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_peker_4
+				use_side_message = yes
+				originator_name = TUR_mehmet_recep_peker
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_peker_4_work } }
+			set_country_flag = TUR_atk_ic_peker_4_work
+			activate_shine_on_focus = TUR_atk_ic_peker_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_peker_4_work }
+		clr_country_flag = TUR_atk_ic_peker_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_peker_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+			}
+			has_completed_focus = TUR_atk_ic_ozalp
+			NOT = { has_completed_focus = TUR_atk_ic_ozalp_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_ozalp_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_ozalp_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_ozalp_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_ozalp_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_ozalp_2
+				use_side_message = yes
+				originator_name = TUR_kazim_ozalp
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_ozalp_2_work } }
+			set_country_flag = TUR_atk_ic_ozalp_2_work
+			activate_shine_on_focus = TUR_atk_ic_ozalp_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_ozalp_2_work }
+		clr_country_flag = TUR_atk_ic_ozalp_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_ozalp_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+			}
+			has_completed_focus = TUR_atk_ic_ozalp_2
+			NOT = { has_completed_focus = TUR_atk_ic_ozalp_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_ozalp_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_ozalp_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_ozalp_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_ozalp_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_ozalp_3
+				use_side_message = yes
+				originator_name = TUR_kazim_ozalp
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_ozalp_3_work } }
+			set_country_flag = TUR_atk_ic_ozalp_3_work
+			activate_shine_on_focus = TUR_atk_ic_ozalp_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_ozalp_3_work }
+		clr_country_flag = TUR_atk_ic_ozalp_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_ozalp_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+			}
+			has_completed_focus = TUR_atk_ic_ozalp_3
+			NOT = { has_completed_focus = TUR_atk_ic_ozalp_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_ozalp_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_ozalp_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_ozalp_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_ozalp_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_ozalp_4
+				use_side_message = yes
+				originator_name = TUR_kazim_ozalp
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_ozalp_4_work } }
+			set_country_flag = TUR_atk_ic_ozalp_4_work
+			activate_shine_on_focus = TUR_atk_ic_ozalp_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_ozalp_4_work }
+		clr_country_flag = TUR_atk_ic_ozalp_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_ozalp_4
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 7 }
+				check_variable = { TUR_ic_slot_2 = 7 }
+				check_variable = { TUR_ic_slot_3 = 7 }
+				check_variable = { TUR_ic_slot_4 = 7 }
+			}
+			has_completed_focus = TUR_atk_ic_okyar
+			NOT = { has_completed_focus = TUR_atk_ic_okyar_2 }
+			OR = {
+				has_country_flag = TUR_atk_ic_okyar_2_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_okyar_2_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_okyar_2_work
+			deactivate_shine_on_focus = TUR_atk_ic_okyar_2
+			complete_national_focus = {
+				focus = TUR_atk_ic_okyar_2
+				use_side_message = yes
+				originator_name = TUR_fethi_okyar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_okyar_2_work } }
+			set_country_flag = TUR_atk_ic_okyar_2_work
+			activate_shine_on_focus = TUR_atk_ic_okyar_2
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_okyar_2_work }
+		clr_country_flag = TUR_atk_ic_okyar_2_work
+		deactivate_shine_on_focus = TUR_atk_ic_okyar_2
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 7 }
+				check_variable = { TUR_ic_slot_2 = 7 }
+				check_variable = { TUR_ic_slot_3 = 7 }
+				check_variable = { TUR_ic_slot_4 = 7 }
+			}
+			has_completed_focus = TUR_atk_ic_okyar_2
+			NOT = { has_completed_focus = TUR_atk_ic_okyar_3 }
+			OR = {
+				has_country_flag = TUR_atk_ic_okyar_3_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_okyar_3_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_okyar_3_work
+			deactivate_shine_on_focus = TUR_atk_ic_okyar_3
+			complete_national_focus = {
+				focus = TUR_atk_ic_okyar_3
+				use_side_message = yes
+				originator_name = TUR_fethi_okyar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_okyar_3_work } }
+			set_country_flag = TUR_atk_ic_okyar_3_work
+			activate_shine_on_focus = TUR_atk_ic_okyar_3
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_okyar_3_work }
+		clr_country_flag = TUR_atk_ic_okyar_3_work
+		deactivate_shine_on_focus = TUR_atk_ic_okyar_3
+	}
+
+	if = {
+		limit = {
+			check_variable = { TUR_ic_auto_focus_taken = 0 }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 7 }
+				check_variable = { TUR_ic_slot_2 = 7 }
+				check_variable = { TUR_ic_slot_3 = 7 }
+				check_variable = { TUR_ic_slot_4 = 7 }
+			}
+			has_completed_focus = TUR_atk_ic_okyar_3
+			NOT = { has_completed_focus = TUR_atk_ic_okyar_4 }
+			OR = {
+				has_country_flag = TUR_atk_ic_okyar_4_work
+				check_variable = { TUR_ic_allow_new_auto_focus = 1 }
+			}
+		}
+		set_temp_variable = { TUR_ic_auto_focus_taken = 1 }
+		if = {
+			limit = { has_country_flag = { flag = TUR_atk_ic_okyar_4_work days > 29 } }
+			clr_country_flag = TUR_atk_ic_okyar_4_work
+			deactivate_shine_on_focus = TUR_atk_ic_okyar_4
+			complete_national_focus = {
+				focus = TUR_atk_ic_okyar_4
+				use_side_message = yes
+				originator_name = TUR_fethi_okyar
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = TUR_atk_ic_okyar_4_work } }
+			set_country_flag = TUR_atk_ic_okyar_4_work
+			activate_shine_on_focus = TUR_atk_ic_okyar_4
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = TUR_atk_ic_okyar_4_work }
+		clr_country_flag = TUR_atk_ic_okyar_4_work
+		deactivate_shine_on_focus = TUR_atk_ic_okyar_4
+	}
+}
+
+TUR_ic_link_government_advisor = {
+	if = {
+		limit = { TUR_ic_government_choice_active = yes }
+		set_country_flag = TUR_ic_government_link_in_progress
+		if = {
+			limit = {
+				has_character = TUR_ismet_inonu
+				TUR_ismet_inonu = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_inonu }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 1 }
+					check_variable = { TUR_ic_slot_2 = 1 }
+					check_variable = { TUR_ic_slot_3 = 1 }
+					check_variable = { TUR_ic_slot_4 = 1 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_ismet_inonu } }
+				add_ideas = TUR_ismet_inonu
+			}
+			if = {
+				limit = {
+					has_idea = TUR_ismet_inonu
+					TUR_ismet_inonu = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_ismet_inonu
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_fevzi_cakmak
+				TUR_fevzi_cakmak = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_cakmak }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 2 }
+					check_variable = { TUR_ic_slot_2 = 2 }
+					check_variable = { TUR_ic_slot_3 = 2 }
+					check_variable = { TUR_ic_slot_4 = 2 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_fevzi_cakmak_prime_minister } }
+				add_ideas = TUR_fevzi_cakmak_prime_minister
+			}
+			if = {
+				limit = {
+					has_idea = TUR_fevzi_cakmak_prime_minister
+					TUR_fevzi_cakmak = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_fevzi_cakmak
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_celal_bayar
+				TUR_celal_bayar = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_bayar }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 3 }
+					check_variable = { TUR_ic_slot_2 = 3 }
+					check_variable = { TUR_ic_slot_3 = 3 }
+					check_variable = { TUR_ic_slot_4 = 3 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_celal_bayar } }
+				add_ideas = TUR_celal_bayar
+			}
+			if = {
+				limit = {
+					has_idea = TUR_celal_bayar
+					TUR_celal_bayar = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_celal_bayar
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_sukru_saracoglu
+				TUR_sukru_saracoglu = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_saracoglu }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 4 }
+					check_variable = { TUR_ic_slot_2 = 4 }
+					check_variable = { TUR_ic_slot_3 = 4 }
+					check_variable = { TUR_ic_slot_4 = 4 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_sukru_saracoglu } }
+				add_ideas = TUR_sukru_saracoglu
+			}
+			if = {
+				limit = {
+					has_idea = TUR_sukru_saracoglu
+					TUR_sukru_saracoglu = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_sukru_saracoglu
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_mehmet_recep_peker
+				TUR_mehmet_recep_peker = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_peker }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 5 }
+					check_variable = { TUR_ic_slot_2 = 5 }
+					check_variable = { TUR_ic_slot_3 = 5 }
+					check_variable = { TUR_ic_slot_4 = 5 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_recep_peker } }
+				add_ideas = TUR_recep_peker
+			}
+			if = {
+				limit = {
+					has_idea = TUR_recep_peker
+					TUR_mehmet_recep_peker = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_mehmet_recep_peker
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_kazim_ozalp
+				TUR_kazim_ozalp = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_ozalp }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 6 }
+					check_variable = { TUR_ic_slot_2 = 6 }
+					check_variable = { TUR_ic_slot_3 = 6 }
+					check_variable = { TUR_ic_slot_4 = 6 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_kazim_ozalp } }
+				add_ideas = TUR_kazim_ozalp
+			}
+			if = {
+				limit = {
+					has_idea = TUR_kazim_ozalp
+					TUR_kazim_ozalp = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_kazim_ozalp
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		if = {
+			limit = {
+				has_character = TUR_fethi_okyar
+				TUR_fethi_okyar = { has_advisor_role = political_advisor }
+				NOT = { has_country_flag = TUR_ic_manually_appointed_okyar }
+				OR = {
+					check_variable = { TUR_ic_slot_1 = 7 }
+					check_variable = { TUR_ic_slot_2 = 7 }
+					check_variable = { TUR_ic_slot_3 = 7 }
+					check_variable = { TUR_ic_slot_4 = 7 }
+				}
+			}
+			if = {
+				limit = { NOT = { has_idea = TUR_fethi_okyar } }
+				add_ideas = TUR_fethi_okyar
+			}
+			if = {
+				limit = {
+					has_idea = TUR_fethi_okyar
+					TUR_fethi_okyar = { advisor_can_be_fired = { slot = political_advisor } }
+				}
+				set_can_be_fired_in_advisor_role = {
+					character = TUR_fethi_okyar
+					slot = political_advisor
+					value = no
+				}
+			}
+		}
+		clr_country_flag = TUR_ic_government_link_in_progress
+	}
+}
+
+
+# Restore seats for completed appointments missing from older saves.
+TUR_ic_recover_government_seats = {
+	TUR_ic_initialize_seats = yes
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_inonu
+			has_character = TUR_ismet_inonu
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+		}
+		set_variable = { TUR_ic_new = 1 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_cakmak
+			has_character = TUR_fevzi_cakmak
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+			}
+		}
+		set_variable = { TUR_ic_new = 2 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_bayar
+			has_character = TUR_celal_bayar
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+		}
+		set_variable = { TUR_ic_new = 3 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_saracoglu
+			has_character = TUR_sukru_saracoglu
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+				check_variable = { TUR_ic_slot_1 = 3 }
+				check_variable = { TUR_ic_slot_2 = 3 }
+				check_variable = { TUR_ic_slot_3 = 3 }
+				check_variable = { TUR_ic_slot_4 = 3 }
+			}
+		}
+		set_variable = { TUR_ic_new = 4 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_peker
+			has_character = TUR_mehmet_recep_peker
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+				check_variable = { TUR_ic_slot_1 = 1 }
+				check_variable = { TUR_ic_slot_2 = 1 }
+				check_variable = { TUR_ic_slot_3 = 1 }
+				check_variable = { TUR_ic_slot_4 = 1 }
+			}
+		}
+		set_variable = { TUR_ic_new = 5 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_ozalp
+			has_character = TUR_kazim_ozalp
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 6 }
+				check_variable = { TUR_ic_slot_2 = 6 }
+				check_variable = { TUR_ic_slot_3 = 6 }
+				check_variable = { TUR_ic_slot_4 = 6 }
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+		}
+		set_variable = { TUR_ic_new = 6 }
+		TUR_ic_ascend = yes
+	}
+	if = {
+		limit = {
+			has_completed_focus = TUR_atk_ic_okyar
+			has_character = TUR_fethi_okyar
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 0 }
+				check_variable = { TUR_ic_slot_2 = 0 }
+				check_variable = { TUR_ic_slot_3 = 0 }
+				check_variable = { TUR_ic_slot_4 = 0 }
+			}
+			NOR = {
+				check_variable = { TUR_ic_slot_1 = 7 }
+				check_variable = { TUR_ic_slot_2 = 7 }
+				check_variable = { TUR_ic_slot_3 = 7 }
+				check_variable = { TUR_ic_slot_4 = 7 }
+			}
+		}
+		set_variable = { TUR_ic_new = 7 }
+		TUR_ic_ascend = yes
+	}
+}
+
+TUR_ic_refresh_three_advisor_upgrades = {
+	if = {
+		limit = {
+			has_idea = TUR_fevzi_cakmak_prime_minister
+			has_character = TUR_fevzi_cakmak
+			TUR_fevzi_cakmak = { has_advisor_role = political_advisor }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 2 }
+				check_variable = { TUR_ic_slot_2 = 2 }
+				check_variable = { TUR_ic_slot_3 = 2 }
+				check_variable = { TUR_ic_slot_4 = 2 }
+			}
+		}
+		TUR_ic_restore_cakmak_advisor_bonus = yes
+	}
+	if = {
+		limit = {
+			has_idea = TUR_sukru_saracoglu
+			has_character = TUR_sukru_saracoglu
+			TUR_sukru_saracoglu = { has_advisor_role = political_advisor }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 4 }
+				check_variable = { TUR_ic_slot_2 = 4 }
+				check_variable = { TUR_ic_slot_3 = 4 }
+				check_variable = { TUR_ic_slot_4 = 4 }
+			}
+		}
+		TUR_ic_restore_saracoglu_advisor_bonus = yes
+	}
+	if = {
+		limit = {
+			has_idea = TUR_recep_peker
+			has_character = TUR_mehmet_recep_peker
+			TUR_mehmet_recep_peker = { has_advisor_role = political_advisor }
+			OR = {
+				check_variable = { TUR_ic_slot_1 = 5 }
+				check_variable = { TUR_ic_slot_2 = 5 }
+				check_variable = { TUR_ic_slot_3 = 5 }
+				check_variable = { TUR_ic_slot_4 = 5 }
+			}
+		}
+		TUR_ic_restore_peker_advisor_bonus = yes
+	}
+}

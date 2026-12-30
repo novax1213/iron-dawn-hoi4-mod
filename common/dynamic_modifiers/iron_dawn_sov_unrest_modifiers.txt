@@ -1,0 +1,17 @@
+# Iron Dawn: German subversion and offensive modifiers.
+iron_dawn_sov_sabotage = {
+	enable = { has_country_flag = iron_dawn_gersab }
+	land_reinforce_rate = -0.10
+	production_factory_efficiency_gain_factor = -0.10
+}
+iron_dawn_ger_offensive = {
+	enable = {
+		OR = {
+			has_country_flag = iron_dawn_ger_off_blau
+			has_country_flag = iron_dawn_ger_off_typhoon
+		}
+	}
+	army_attack_factor = 0.08
+	army_speed_factor = 0.05
+	land_reinforce_rate = 0.05
+}

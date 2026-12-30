@@ -1,0 +1,28 @@
+formable_nations_mod_category = {
+	icon = generic_formable_nations
+	visible = {
+		has_country_flag = EF_can_see_prospect_decs
+		NOT = { has_country_flag = TUR_reborn_misak_i_milli_formed }	# Iron Dawn: Misak-i Milli kurulunca kategori gizlenir
+	}
+}
+
+eif_formable_nations_greater_arabia_category = {
+
+	icon = generic_formable_nations
+
+	picture = GFX_decision_cat_generic_arabia
+
+	visible = {
+		OR = {
+			AND = {
+				NOT = { has_global_flag = EIF_greater_arabia_claimed }
+		          	OR = {
+					has_cosmetic_tag = FORM_MAG
+					has_cosmetic_tag = FORM_GEG
+					has_cosmetic_tag = FORM_ARA
+				}
+			}
+		}
+		NOT = { has_global_flag = EIF_greater_arabia_claimed }
+	}
+}

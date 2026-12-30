@@ -1,0 +1,29 @@
+# Iron Dawn: Complex Sourcing technologies (tiers I-VI = synth_resources_mixed_2 .. _7) give +10% construction speed each
+# for steel mills, aluminum mills, tungsten factories and chromium factories, for NON-MAJOR countries only.
+# The bonus used to be written on the techs, so major countries got it too. It is now a dynamic modifier driven by a country variable.
+iron_dawn_sync_resbld = {
+	if = {
+		limit = { has_tech = synth_resources_mixed_2 }
+		set_variable = { iron_dawn_resbld_bonus = 0 }
+		if = {
+			limit = { is_major = no }
+			if = { limit = { has_tech = synth_resources_mixed_2 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+			if = { limit = { has_tech = synth_resources_mixed_3 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+			if = { limit = { has_tech = synth_resources_mixed_4 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+			if = { limit = { has_tech = synth_resources_mixed_5 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+			if = { limit = { has_tech = synth_resources_mixed_6 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+			if = { limit = { has_tech = synth_resources_mixed_7 } add_to_variable = { iron_dawn_resbld_bonus = 0.10 } }
+		}
+		if = {
+			limit = { check_variable = { iron_dawn_resbld_bonus > 0 } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_minor_resbld } } }
+				add_dynamic_modifier = { modifier = iron_dawn_minor_resbld }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = iron_dawn_minor_resbld } }
+			remove_dynamic_modifier = { modifier = iron_dawn_minor_resbld }
+		}
+	}
+}

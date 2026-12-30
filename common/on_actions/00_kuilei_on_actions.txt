@@ -1,0 +1,230 @@
+on_actions = {
+	on_unit_leader_promote_from_ranks_green = {
+		# This uses the UNIT LEADER sub scope of a character, FROM == country
+		effect = {
+			IF = {
+				limit = {
+					OWNER = {
+						has_completed_focus = lujun_expand_the_officer_corps
+					}
+				}
+				if = {
+					limit = {
+						is_army_leader = yes
+					}
+					add_defense = 1
+					add_attack = 1
+				}
+			}
+		}
+	}
+	on_startup = {
+		effect = {
+			ITA = {
+				hidden_effect = {
+					add_dynamic_modifier = {
+						modifier = yidali_rodolfo_graziani_modifier
+					}
+				}
+				set_variable = {
+					ITA_max_alfred_rosenberg_upgrades = 21
+				}
+				set_variable = {
+					ITA_count_down_alfred_rosenberg_upgrades = ITA_max_alfred_rosenberg_upgrades
+				}
+				set_variable = {
+					ITA_total_reichskommissariats = 0
+				}
+				set_variable = {
+					ITA_zhimindi_consumer_goods_factor = 0
+				}
+				set_variable = {
+					ITA_zhimindi_production_speed_arms_factory_factor = 0
+				}
+				set_variable = {
+					ITA_zhimindi_industrial_capacity_factory = 0
+				}
+				set_variable = {
+					ITA_huibao_political_power_factor = 0.05
+				}
+				set_variable = {
+					ITA_huibao_resource_trade_cost_bonus_per_factory = 0
+				}
+				set_variable = {
+					ITA_huibao_production_lack_of_resource_penalty_factor = 0
+				}
+				set_variable = {
+					ITA_huibao_industrial_capacity_factory = 0
+				}
+				set_variable = {
+					ITA_huibao_industrial_capacity_dockyard = 0
+				}
+				set_variable = {
+					ITA_huibao_autonomy_manpower_share = 0
+				}
+				set_variable = {
+					ITA_huibao_consumer_goods_factor = 0
+				}
+				set_variable = {
+					ITA_huibao_supply_consumption_factor = 0
+				}
+			}
+			IIY = {
+				ITA_mofanzhimindi_bianliang_effect = yes
+				ITA_lianhegongye_bianliang_effect = yes
+				add_offsite_building = {
+					type = industrial_complex
+					level = 4
+				}
+				add_offsite_building = {
+					type = arms_factory
+					level = 3
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 5000
+					producer = ITA
+				}
+				add_equipment_to_stockpile = {
+					type = support_equipment
+					amount = 1000
+					producer = ITA
+				}
+				add_equipment_to_stockpile = {
+					type = artillery_equipment
+					amount = 1000
+					producer = ITA
+				}
+				add_equipment_to_stockpile = {
+					type = motorized_equipment
+					amount = 200
+					producer = ITA
+				}
+			}
+			AOI = {
+				ITA_mofanzhimindi_bianliang_effect = yes
+				ITA_lianhegongye_bianliang_effect = yes
+			}
+		}
+	}
+	on_liberate = {
+		# ROOT is the nation being liberated, FROM is the leader of the liberators.
+		effect = {
+			#If a Reichskommissariat is liberated through a peace conference, make Alfred Rosenberg suck a bit
+			IF = {
+				limit = {
+					ROOT = {
+						has_country_flag = ITA_reichskommissariats_puppet_flag
+					}
+					ITA = {
+						has_dynamic_modifier = {
+							modifier = yidali_rodolfo_graziani_modifier
+						}
+					}
+				}
+				ITA = {
+					ita_worsen_rosenbergs_trait_effect = yes
+				}
+				ROOT = {
+					clr_country_flag = ITA_reichskommissariats_puppet_flag
+				}
+			}
+		}
+	}
+	on_capitulation_immediate = {
+		# ROOT is the nation being liberated, FROM is the leader of the liberators.
+		effect = {
+			#If a Reichskommissariat is liberated through a peace conference, make Alfred Rosenberg suck a bit
+			IF = {
+				limit = {
+					ROOT = {
+						has_country_flag = ITA_reichskommissariats_puppet_flag
+					}
+					ITA = {
+						has_dynamic_modifier = {
+							modifier = yidali_rodolfo_graziani_modifier
+						}
+					}
+				}
+				ITA = {
+					ita_worsen_rosenbergs_trait_effect = yes
+				}
+				ROOT = {
+					clr_country_flag = ITA_reichskommissariats_puppet_flag
+				}
+			}
+		}
+	}
+	on_subject_free = {
+		# ROOT is the nation being liberated, FROM is the leader of the liberators.
+		effect = {
+			#If a Reichskommissariat is liberated through a peace conference, make Alfred Rosenberg suck a bit
+			IF = {
+				limit = {
+					ROOT = {
+						has_country_flag = ITA_reichskommissariats_puppet_flag
+					}
+					ITA = {
+						has_dynamic_modifier = {
+							modifier = yidali_rodolfo_graziani_modifier
+						}
+					}
+				}
+				ITA = {
+					ita_worsen_rosenbergs_trait_effect = yes
+				}
+				ROOT = {
+					clr_country_flag = ITA_reichskommissariats_puppet_flag
+				}
+			}
+		}
+	}
+	on_annex = {
+		# ROOT is the nation being liberated, FROM is the leader of the liberators.
+		effect = {
+			#If a Reichskommissariat is liberated through a peace conference, make Alfred Rosenberg suck a bit
+			IF = {
+				limit = {
+					ROOT = {
+						has_country_flag = ITA_reichskommissariats_puppet_flag
+					}
+					ITA = {
+						has_dynamic_modifier = {
+							modifier = yidali_rodolfo_graziani_modifier
+						}
+					}
+				}
+				ITA = {
+					ita_worsen_rosenbergs_trait_effect = yes
+				}
+				ROOT = {
+					clr_country_flag = ITA_reichskommissariats_puppet_flag
+				}
+			}
+		}
+	}
+	on_subject_annexed = {
+		# ROOT is the nation being liberated, FROM is the leader of the liberators.
+		effect = {
+			#If a Reichskommissariat is liberated through a peace conference, make Alfred Rosenberg suck a bit
+			IF = {
+				limit = {
+					ROOT = {
+						has_country_flag = ITA_reichskommissariats_puppet_flag
+					}
+					ITA = {
+						has_dynamic_modifier = {
+							modifier = yidali_rodolfo_graziani_modifier
+						}
+					}
+				}
+				ITA = {
+					ita_worsen_rosenbergs_trait_effect = yes
+				}
+				ROOT = {
+					clr_country_flag = ITA_reichskommissariats_puppet_flag
+				}
+			}
+		}
+	}
+}

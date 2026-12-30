@@ -1,0 +1,65 @@
+# Iron Dawn: Chinese National Spirit. Scope CHI (Republic of China).
+# Every penalty = full penalty x warlords left / most warlords seen this game, over the 15 nations of the
+# China Unification screen. Players see the idea, first in the list; the dynamic modifier without icon holds the penalties.
+iron_dawn_china_spirit_check = {
+	if = {
+		limit = { NOT = { has_country_flag = iron_dawn_china_unified } }
+		set_variable = { iron_dawn_chi_wl_now = 0 }
+		if = { limit = { country_exists = GXC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = YUN } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = SHX } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = XSM } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = SIK } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = GDC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = SIC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = XIC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = SND } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = HBC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = NXM } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = GSM } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = KHM } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = KUM } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = { limit = { country_exists = PRC } add_to_variable = { iron_dawn_chi_wl_now = 1 } }
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = iron_dawn_chi_wl_most }
+					check_variable = { iron_dawn_chi_wl_now > iron_dawn_chi_wl_most }
+				}
+			}
+			set_variable = { iron_dawn_chi_wl_most = iron_dawn_chi_wl_now }
+		}
+		if = {
+			limit = { check_variable = { iron_dawn_chi_wl_now < 1 } }
+			set_country_flag = iron_dawn_china_unified
+			if = {
+				limit = { has_idea = iron_dawn_chinese_national_spirit }
+				remove_ideas = iron_dawn_chinese_national_spirit
+			}
+			if = {
+				limit = { has_dynamic_modifier = { modifier = iron_dawn_chi_divided } }
+				remove_dynamic_modifier = { modifier = iron_dawn_chi_divided }
+			}
+		}
+		else = {
+			set_temp_variable = { id_chi_share = iron_dawn_chi_wl_now }
+			divide_temp_variable = { id_chi_share = iron_dawn_chi_wl_most }
+			set_variable = { iron_dawn_chi_div_army_attack_factor = -0.30 }
+			multiply_variable = { iron_dawn_chi_div_army_attack_factor = id_chi_share }
+			set_variable = { iron_dawn_chi_div_army_defence_factor = -0.10 }
+			multiply_variable = { iron_dawn_chi_div_army_defence_factor = id_chi_share }
+			set_variable = { iron_dawn_chi_div_army_org_factor = -0.10 }
+			multiply_variable = { iron_dawn_chi_div_army_org_factor = id_chi_share }
+			set_variable = { iron_dawn_chi_div_planning_speed = -0.25 }
+			multiply_variable = { iron_dawn_chi_div_planning_speed = id_chi_share }
+			set_variable = { iron_dawn_chi_div_industrial_capacity_factory = -0.15 }
+			multiply_variable = { iron_dawn_chi_div_industrial_capacity_factory = id_chi_share }
+			set_variable = { iron_dawn_chi_div_experience_gain_army_factor = -0.30 }
+			multiply_variable = { iron_dawn_chi_div_experience_gain_army_factor = id_chi_share }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_chi_divided } } }
+				add_dynamic_modifier = { modifier = iron_dawn_chi_divided }
+			}
+		}
+	}
+}

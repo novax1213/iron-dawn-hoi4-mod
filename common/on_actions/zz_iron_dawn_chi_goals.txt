@@ -1,0 +1,43 @@
+# Iron Dawn: China starts with four weaknesses, each one turns into a bonus for good once its goal is met
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = { NOT = { has_idea = iron_dawn_chi_arsenals_good } }
+				if = {
+					limit = { num_of_military_factories > 19 }
+					remove_ideas = iron_dawn_chi_arsenals_bad
+					add_ideas = iron_dawn_chi_arsenals_good
+				}
+				else_if = { limit = { NOT = { has_idea = iron_dawn_chi_arsenals_bad } } add_ideas = iron_dawn_chi_arsenals_bad }
+			}
+			if = {
+				limit = { NOT = { has_idea = iron_dawn_chi_railways_good } }
+				if = {
+					limit = { 607 = { infrastructure > 3 } 1036 = { infrastructure > 3 } 602 = { infrastructure > 3 } }
+					remove_ideas = iron_dawn_chi_railways_bad
+					add_ideas = iron_dawn_chi_railways_good
+				}
+				else_if = { limit = { NOT = { has_idea = iron_dawn_chi_railways_bad } } add_ideas = iron_dawn_chi_railways_bad }
+			}
+			if = {
+				limit = { NOT = { has_idea = iron_dawn_chi_opium_good } }
+				if = {
+					limit = { check_variable = { iron_dawn_opium_steps > 2 } }
+					remove_ideas = iron_dawn_chi_opium_bad
+					add_ideas = iron_dawn_chi_opium_good
+				}
+				else_if = { limit = { NOT = { has_idea = iron_dawn_chi_opium_bad } } add_ideas = iron_dawn_chi_opium_bad }
+			}
+			if = {
+				limit = { NOT = { has_idea = iron_dawn_chi_sky_good } }
+				if = {
+					limit = { has_equipment = { anti_air_equipment > 499 } }
+					remove_ideas = iron_dawn_chi_sky_bad
+					add_ideas = iron_dawn_chi_sky_good
+				}
+				else_if = { limit = { NOT = { has_idea = iron_dawn_chi_sky_bad } } add_ideas = iron_dawn_chi_sky_bad }
+			}
+		}
+	}
+}

@@ -1,0 +1,805 @@
+FPM_phoney_war_scan = { #don't go to war with scandinavia early
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_war_with = FRA
+		FRA = { has_capitulated = no }	
+	}
+	abort = {
+		date > 1940.4.9
+	}
+
+	ai_strategy = {
+		type = declare_war
+		id = "DEN"
+		value = -50000
+	}
+	ai_strategy = {
+		type = declare_war
+		id = "NOR"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "DEN"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "NOR"
+		value = -50000
+	}
+}
+
+FPM_phoney_war = { #don't go to war with benelux early
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+		is_historical_focus_on = yes
+	}
+	abort = {
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = {
+						rule = UNPREDICTABLEGERMANY
+						option = SPRING40
+					}
+					has_global_flag = ATTACKSPRING40
+				}
+			}
+			date > 1940.5.9
+		}
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = {
+						rule = UNPREDICTABLEGERMANY
+						option = WINTER40
+					}
+					has_global_flag = ATTACKWINTER40
+				}
+			}
+			date > 1940.1.16
+		}
+		if = {
+			limit = {
+				OR = {
+					has_game_rule = {
+						rule = UNPREDICTABLEGERMANY
+						option = FALL39
+					}
+					has_global_flag = ATTACKFALL39
+				}
+			}
+			date > 1939.11.11
+		}
+	}
+
+	abort = {
+		date > 1940.6.1
+	}
+
+	ai_strategy = {
+		type = declare_war
+		id = "HOL"
+		value = -50000
+	}
+
+	ai_strategy = {
+		type = declare_war
+		id = "BEL"
+		value = -50000
+	}
+
+	ai_strategy = {
+		type = declare_war
+		id = "LUX"
+		value = -50000
+	}
+
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "HOL"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "BEL"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "LUX"
+		value = -50000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "HOL"			
+		value = -200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "BEL"			
+		value = -200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "LUX"			
+		value = -200
+	}
+}
+
+FPM_phoney_war_ita = { #don't ally germans until france falls
+	allowed = {
+		OR = {
+			original_tag = ITA
+			original_tag = ROM
+			original_tag = HUN
+			original_tag = BUL
+		}
+	}
+	enable = {
+		has_government = fascism
+		GER = {
+			has_war_with = FRA
+		}
+		FRA = { has_capitulated = no }
+		is_historical_focus_on = yes
+	}
+	abort = {
+		FRA = {
+			surrender_progress > 0.95
+		}
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "ITA"
+		target = join_allies
+		value = -9999
+	}
+	ai_strategy = {
+		type = alliance
+		id = "GER"
+		value = -9999
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "GER"
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SLO"
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "AOI"
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "ROM"
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "HUN"
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "ROM"
+		value = -1000
+		target = join_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "HUN"
+		value = -1000
+		target = join_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "SLO"
+		value = -1000
+		target = join_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "GER"
+		value = -1000
+		target = join_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "GER"
+		value = -1000
+		target = call_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "SLO"
+		value = -1000
+		target = call_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "ROM"
+		value = -1000
+		target = call_allies
+	}
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "HUN"
+		value = -1000
+		target = call_allies
+	}
+}
+
+FPM_indochina_occupation = { #don't join china war
+	allowed = {
+		original_tag = VIN
+	}
+	enable = {
+		is_in_faction_with = JAP
+		is_historical_focus_on = yes
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = diplo_action_acceptance
+		id = "JAP"
+		target = join_allies
+		value = -9999
+	}
+	ai_strategy = {
+		type = alliance
+		id = "JAP"
+		value = 9999
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = CHI
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = CHI
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = PRC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = PRC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = GXC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = GXC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = SHX
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = SHX
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = XSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = XSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = YUN
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = YUN
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = SIK
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = SIK
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = GDC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = GDC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = SND
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = SND
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = HBC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = HBC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = XIC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = XIC
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = GSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = GSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = NXM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = NXM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = GSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = GSM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "JAP"
+		value = 1000
+		target_country = KHM
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = "SIA"
+		value = 1000
+		target_country = KHM
+	}
+}
+
+FPM_phoney_war_ger = { #don't ally italians until you invade france
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_government = fascism
+		GER = {
+			has_war_with = FRA
+		}
+		FRA = { has_capitulated = no }
+		is_historical_focus_on = yes
+	}
+	abort = {
+		FRA = {
+			surrender_progress > 0.95
+		}
+	}
+	ai_strategy = {
+		type = alliance
+		id = "ITA"
+		value = -9999
+	}
+
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = ITA
+		value = 1000
+		target_country = FRA
+	}
+	ai_strategy = {
+		type = dont_join_wars_with
+		id = ITA
+		value = 1000
+		target_country = FRA
+	}
+}
+
+FPM_phoney_war_fra = { #don't attack germany during phoney war GAMELIN
+	allowed = {
+		original_tag = FRA
+	}
+	enable = {
+		GER = {
+			has_completed_focus = GER_danzig_or_war
+		}
+		is_historical_focus_on = yes
+	}
+	abort = {
+		date > 1941.1.1
+	}
+	ai_strategy = {
+		type = front_control
+		area = mainland_europe
+		ratio = 0.1
+		priority = 1
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+		manual_attack = no
+	}
+}
+
+FPM_franco_soviet = { #don't attack our allies please
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		OR = {
+			has_completed_focus = SOV_seek_a_defense_pact_with_the_allies
+			FRA = {
+				has_completed_focus = FRA_franco_soviet_treaty
+			}
+			FRA = {
+				has_completed_focus = FRA_soviet_concessions
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = declare_war
+		id = "ROM"
+		value = -50000
+	}
+	ai_strategy = {
+		type = declare_war
+		id = "CZE"
+		value = -50000
+	}
+	ai_strategy = {
+		type = declare_war
+		id = "YUG"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "ROM"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "CZE"
+		value = -50000
+	}
+	ai_strategy = {
+		type = diplo_action_desire
+		target = declare_war
+		id = "YUG"
+		value = -50000
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "ROM"			
+		value = -200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "CZE"			
+		value = -200
+	}
+	ai_strategy = {
+		type = antagonize
+		id = "YUG"			
+		value = -200
+	}
+
+}
+
+FPM_franco_soviet_treaty_war = { #Doesn't work
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		has_global_flag = franco_soviet_treaty
+		NOT = {
+			has_global_flag = franco_soviet_treaty_abandoned
+		}
+		has_war_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = CZE
+		value = 20000
+	}
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = ROM
+		value = 20000
+	}
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = YUG
+		value = 20000
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = CZE
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = YUG
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = ROM
+		value = 1000
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = GER
+		value = 10000
+	}
+
+}
+#dunno if this works
+GER_sichelschnitt = {
+
+	allowed = {
+		original_tag = GER
+	}
+
+	enable = {
+		date < 1940.9.1
+		has_war_with = FRA
+		has_war_with = BEL
+		has_country_flag = manstein_plan_picked
+	}
+
+	abort = {
+		controls_state = 500
+		controls_state = 980
+		controls_state = 18
+		controls_state = 1140
+		controls_state = 785
+		controls_state = 29
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 8 #Luxembourg
+		value = 500 
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 980 # Ardennes
+		value = 500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 18 #Champagne
+		state = 1140
+		value = 550
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 785 #Picardie
+		value = 750
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 29 #Nord-Pas-de-Calais
+		value = 250
+	}
+	
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 28 #Alsace-Lorraine
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 35 #Brabant
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 7 #Holland
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 36 #Friesland
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 34 #Wallonia
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 977 #Antwerp	
+		value = -500
+	}
+
+	ai_strategy = {
+		type = force_concentration_front_factor
+		state = 6 #Vlaanderen
+		value = -500
+	}
+} 
+
+ENG_the_strategic_nightmare = {
+	allowed = {
+		original_tag = ENG
+	}
+	enable = {
+		FRA = {
+			has_completed_focus = FRA_invite_communist_ministers
+			is_in_faction_with = SOV
+			has_government = communism
+		}
+		SOV = {
+			has_government = communism
+		}
+		GER = {
+			NOT = {
+				has_government = communism
+			}
+		}
+		has_government = democratic #Non-aligned path (Edward VIII) is already pro-german, Fascist path (Mosley), is Anti-German. Communist Path is obvious
+		has_capitulated = no
+	}
+
+	abort = {
+		has_war_with = GER
+	}
+
+	ai_strategy = {
+		type = befriend
+		id = GER
+		value = 250
+	}
+	ai_strategy = {
+		type = support
+		id = GER
+		value = 200
+	}
+	ai_strategy = {
+		type = send_lend_lease_desire
+		id = GER
+		value = 200
+	}
+	ai_strategy = {
+		type = send_volunteers_desire
+		id = GER
+		value = 100
+	}
+	ai_strategy = {
+		type = contain
+		id = GER
+		value = -250
+	}
+	ai_strategy = {
+		type = protect
+		id = GER
+		value = 100
+	}
+	ai_strategy = {
+		type = protect
+		id = POL
+		value = -500
+	}
+}
+
+

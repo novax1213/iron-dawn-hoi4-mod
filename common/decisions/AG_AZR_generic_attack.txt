@@ -1,0 +1,75 @@
+foreign_policy_decisions = {
+
+	generic_attack_country = {
+		name = Decision_Attack_Region
+		icon = hol_draw_up_staff_plans
+
+		available = {
+			OR = {
+				is_owner_neighbor_of = FROM
+				any_allied_country = { is_owner_neighbor_of = FROM }
+			}
+			can_declare_war_on = FROM
+			NOT = { has_non_aggression_pact_with = FROM }			
+		}
+
+		cost = 10
+		days_remove = 14
+		fire_only_once = no
+		war_with_target_on_remove = yes
+
+		ai_will_do = {
+			factor = 100
+			modifier = {
+				factor = 0
+				OR = {
+					alliance_strength_ratio < 0.5
+					surrender_progress > 0
+				}
+			}
+			modifier = {
+				factor = 0
+				strength_ratio = { tag = FROM ratio < 0.8 }
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					is_in_faction = yes
+					var:FROM.faction_leader = {
+						strength_ratio = {
+							tag = ROOT
+							ratio > 0.7
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				FROM = {
+					is_subject = yes
+					overlord = {
+						strength_ratio = {
+							tag = ROOT
+							ratio > 0.7
+						}
+					}
+				}
+			}
+			modifier = {
+				factor = 0
+				has_country_flag = imminent_war
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|generic_attack_country|"
+			set_country_flag = { flag = imminent_war days = 20 value = 1 }
+		}
+
+		remove_effect = {
+			declare_war_on = {
+				target = FROM
+				type = annex_everything
+			}
+		}
+	}
+}

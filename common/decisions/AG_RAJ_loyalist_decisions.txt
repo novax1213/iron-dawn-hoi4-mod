@@ -1,0 +1,183 @@
+# Iron Dawn: decisions of the British loyalist path (India)
+
+IRON_DAWN_RAJ_expeditionary_category = {
+
+	# Send drafted infantry to Britain's fronts
+	IRON_DAWN_RAJ_ief_infantry_drafts = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_expeditionary_force }
+		available = {
+			is_subject_of = ENG
+			ENG = { has_war = yes }
+			has_manpower > 50000
+		}
+		cost = 25
+		days_re_enable = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_ief_infantry_drafts|"
+			add_manpower = -30000
+			ENG = { add_manpower = 30000 }
+			add_autonomy_score = { value = 40 localization = IRON_DAWN_RAJ_ief_autonomy }
+			add_to_variable = { IRON_DAWN_RAJ_ief_count = 1 }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	# Ship rifles to the British Army
+	IRON_DAWN_RAJ_ief_equipment_convoy = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_expeditionary_force }
+		available = {
+			is_subject_of = ENG
+			ENG = { has_war = yes }
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		cost = 25
+		days_re_enable = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_ief_equipment_convoy|"
+			send_equipment = { equipment = infantry_equipment amount = 2000 target = ENG }
+			add_autonomy_score = { value = 40 localization = IRON_DAWN_RAJ_ief_autonomy }
+			add_to_variable = { IRON_DAWN_RAJ_ief_count = 1 }
+		}
+
+		ai_will_do = { factor = 1 }
+	}
+
+	# Honour the men who served
+	IRON_DAWN_RAJ_ief_victoria_cross = {
+		icon = GFX_decision_generic_nationalism
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_expeditionary_force }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_RAJ_ief_victoria_cross_tt
+				check_variable = { IRON_DAWN_RAJ_ief_count > 2 }
+			}
+		}
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_ief_victoria_cross|"
+			add_war_support = 0.05
+			add_stability = 0.03
+			army_experience = 25
+			add_autonomy_score = { value = 75 localization = IRON_DAWN_RAJ_ief_autonomy }
+		}
+
+		ai_will_do = { factor = 5 }
+	}
+}
+
+IRON_DAWN_RAJ_accession_category = {
+
+	IRON_DAWN_RAJ_accession_hyderabad = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 427 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_hyderabad|"
+			427 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	IRON_DAWN_RAJ_accession_mysore = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 425 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_mysore|"
+			425 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	IRON_DAWN_RAJ_accession_kashmir = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 441 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_kashmir|"
+			add_manpower = 15000
+			441 = {
+				IRON_DAWN_focus_infra_room_1 = yes # Iron Dawn: infrastructure room
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	IRON_DAWN_RAJ_accession_rajputana = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 433 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_rajputana|"
+			add_manpower = 25000
+			army_experience = 10
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	IRON_DAWN_RAJ_accession_gwalior = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 991 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_gwalior|"
+			991 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+
+	IRON_DAWN_RAJ_accession_travancore = {
+		icon = GFX_decision_generic_construction
+		allowed = { original_tag = RAJ }
+		visible = { has_completed_focus = IRON_DAWN_RAJ_instrument_of_accession }
+		available = { 982 = { is_fully_controlled_by = ROOT } }
+		cost = 50
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_RAJ_accession_travancore|"
+			982 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+
+		ai_will_do = { factor = 3 }
+	}
+}

@@ -1,0 +1,923 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = uruguay_focus
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	continuous_focus_position = { x = 100 y = 1500 }
+	default = no
+	shortcut = {
+		name = URG_uruguayan_army_shortcut
+		target = URG_lessons_of_paso_morlan
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = URG_uruguayan_air_force_shortcut
+		target = URG_create_the_aeronautica_militar
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = URG_the_uruguayan_navy_shortcut
+		target = URG_an_independent_navy
+		scroll_wheel_factor = 1.5
+	}
+	shortcut = {
+		name = URG_uruguayan_industry_shortcut
+		target = URG_state_of_the_economy
+		scroll_wheel_factor = 1.3
+	}
+	shortcut = {
+		name = URG_go_with_terra_shortcut
+		target = URG_go_with_terra
+		scroll_wheel_factor = 0.95
+	}
+	shortcut = {
+		name = URG_go_against_terra_shortcut
+		target = URG_go_against_terra
+		scroll_wheel_factor = 0.9
+	}
+	focus = {
+		id = URG_go_with_terra
+		icon = GFX_URG_go_terra
+		x = 42
+		y = 0
+		mutually_exclusive = { focus = URG_go_against_terra }
+		cost = 6
+		ai_will_do = {
+			base = 200
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = URG_has_more_prison
+				check_variable = { URG_politicians_arrested > 44 }
+			}
+		}
+		continue_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_HISTORICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_go_with_terra|"
+			URG_move_20_colorado = yes
+			custom_effect_tooltip = URG_3_in_prison
+			hidden_effect = {
+				add_to_variable = { URG_politicians_arrested = 3 }
+				URG_set_up_prisoners_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = URG_go_against_terra
+		icon = GFX_URG_kill_terra
+		x = 17
+		y = 0
+		relative_position_id = URG_go_with_terra
+		mutually_exclusive = { focus = URG_go_with_terra }
+		cost = 6
+		ai_will_do = {
+			base = 200
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = URG_has_more_free
+				check_variable = { URG_politicians_arrested < 42 }
+			}
+		}
+		continue_if_invalid = yes
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_go_against_terra|"
+			custom_effect_tooltip = CHL_pathcivilwar
+			custom_effect_tooltip = URG_3_set_free
+			URG_move_20_nacionales = yes
+			hidden_effect = {
+				subtract_from_variable = { URG_politicians_arrested = 3 }
+				URG_set_up_prisoners_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = URG_repay_our_debt_to_the_british
+		icon = GFX_focus_chi_british_cooperation
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_placate_to_the_allies
+		icon = GFX_ARG_placate_west
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_placate_to_the_axis
+		icon = GFX_URG_placate_axis
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_rule_with_an_iron_fist
+		icon = GFX_URG_rule_iron_fist
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_reform_the_constitution
+		icon = GFX_URG_new_constitution
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_join_the_allies_euyl
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_join_the_axis
+		icon = GFX_focus_chi_mission_to_germany
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_launch_the_plan
+		icon = GFX_URG_execute_the_plan
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_form_the_rioplatense_empire
+		icon = GFX_goal_generic_attack_allies
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_prepare_for_an_inevitable_conflict
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_begin_undoing_what_terra_did
+		icon = GFX_focus_renounce_the_treaty_of_trianon
+		x = 0
+		y = 1
+		relative_position_id = URG_go_against_terra
+		prerequisite = { focus = URG_go_against_terra }
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = URG_less_than_40
+				check_variable = { URG_politicians_arrested < 40 }
+			}
+		}
+		cancel_if_invalid = no
+		continue_if_invalid = yes
+		cost = 8
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_begin_undoing_what_terra_did|"
+			custom_effect_tooltip = URG_terra_supporter_not_like
+			add_political_power = 75
+			custom_effect_tooltip = URG_up_to_10_free
+			add_popularity = { ideology = democratic popularity = 0.02 }
+			add_popularity = { ideology = communism popularity = 0.08 }
+			hidden_effect = {
+				random_list = {
+					20 = {
+						subtract_from_variable = { URG_politicians_arrested = 2 }
+					}
+					20 = {
+						subtract_from_variable = { URG_politicians_arrested = 4 }
+					}
+					20 = {
+						subtract_from_variable = { URG_politicians_arrested = 6 }
+					}
+					20 = {
+						subtract_from_variable = { URG_politicians_arrested = 8 }
+					}
+					20 = {
+						subtract_from_variable = { URG_politicians_arrested = 10 }
+					}
+				}
+				subtract_from_variable = { URG_politicians_arrested = 3 }
+				URG_set_up_prisoners_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = URG_reestablish_the_parliament
+		icon = GFX_focus_generic_self_management
+		x = -1
+		y = 1
+		relative_position_id = URG_begin_undoing_what_terra_did
+		prerequisite = { focus = URG_begin_undoing_what_terra_did }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_reestablish_the_parliament|"
+			custom_effect_tooltip = URG_terra_supporter_not_like
+			add_political_power = 50
+			add_popularity = { ideology = democratic popularity = 0.03 }
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+	focus = {
+		id = URG_set_free_all_the_prisoners
+		icon = GFX_URG_set_free
+		x = 1
+		y = 1
+		relative_position_id = URG_begin_undoing_what_terra_did
+		prerequisite = { focus = URG_begin_undoing_what_terra_did }
+		cost = 6
+		ai_will_do = {
+			base = 10
+		}
+		search_filters = { FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_set_free_all_the_prisoners|"
+			custom_effect_tooltip = URG_terra_supporter_not_like
+			add_popularity = { ideology = democratic popularity = 0.07 }
+			add_popularity = { ideology = communism popularity = 0.1 }
+			custom_effect_tooltip = URG_6_set_free
+			hidden_effect = {
+				subtract_from_variable = { URG_politicians_arrested = 6 }
+				URG_set_up_prisoners_modifier = yes
+			}
+		}
+	}
+	focus = {
+		id = URG_repay_the_british_debt
+		icon = GFX_focus_chi_british_cooperation
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_imprison_Terra
+		icon = GFX_URG_arrest_terra
+		x = -1
+		y = 1
+		relative_position_id = URG_set_free_all_the_prisoners
+		prerequisite = { focus = URG_set_free_all_the_prisoners }
+		prerequisite = { focus = URG_reestablish_the_parliament }
+		cost = 10
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_country_flag = URG_terra
+			has_civil_war = no
+			custom_trigger_tooltip = {
+				tooltip = URG_less_than_20
+				check_variable = { URG_politicians_arrested < 18 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_imprison_Terra|"
+			custom_effect_tooltip = URG_terra_supporters_rise_up
+			URG_luis_alberta_de_herrera_c = {
+				remove_country_leader_role = {
+					ideology = conservatism
+				}
+			}
+			add_country_leader_role = {
+				character = URG_consejo_de_estado_provisorio_c
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = liberalism
+					traits = {
+					}
+				}
+				promote_leader = yes
+			}
+			set_party_name = {
+				ideology = democratic
+				long_name = URG_anti_terristas_long
+				name = URG_anti_terristas
+			}
+			start_civil_war = {
+				ruling_party = democratic
+				ideology = neutrality
+				size = 0.45
+				states = {
+					946
+				}
+			}
+			hidden_effect = {
+				clr_country_flag = URG_terra
+				remove_dynamic_modifier = { modifier = URG_the_terra_dictatorship }
+				division_template = {
+					name = "Nacionales"
+					division_names_group = SPAN_INF_02
+					is_locked = no
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 0 y = 4 }
+					}
+				}
+				if = {
+					limit = {
+						is_ai = yes
+					}
+					add_ideas = EUYL_chaos_civil_war_help
+				}
+				random_controlled_state = {
+					create_unit = {
+						division = "name = \"Nacionales\" division_template = \"Nacionales\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 5
+					}
+				}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"Nacionales\" division_template = \"Nacionales\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 3
+					}
+				}
+				if = {
+					limit = {
+						check_variable = { URG_politicians_arrested < 15 }
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Nacionales\" division_template = \"Nacionales\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+							owner = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						original_tag = URG
+						has_civil_war = yes
+						has_government = neutrality
+					}
+					division_template = {
+						name = "Loyalists"
+						division_names_group = SPAN_INF_02
+						is_locked = no
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+						}
+					}
+					random_owned_controlled_state = {
+						create_unit = {
+							division = "name = \"Loyalists\" division_template = \"Loyalists\" start_experience_factor = 0.1 start_equipment_factor = 0.75"
+							owner = PREV
+							count = 7
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = URG_the_will_of_the_people
+		icon = GFX_goal_support_democracy
+		x = 0
+		y = 1
+		relative_position_id = URG_imprison_Terra
+		prerequisite = { focus = URG_imprison_Terra }
+		mutually_exclusive = { focus = URG_a_new_path }
+		available = {
+			always = no
+		}
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_the_will_of_the_people|"
+			custom_effect_tooltip = generic_bypassed_focus_tt
+		}
+	}
+	focus = {
+		id = URG_a_new_path
+		icon = GFX_goal_support_communism
+		x = 6
+		y = 1
+		relative_position_id = URG_imprison_Terra
+		prerequisite = { focus = URG_imprison_Terra }
+		mutually_exclusive = { focus = URG_the_will_of_the_people }
+		available = {
+			always = no
+		}
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_a_new_path|"
+			custom_effect_tooltip = generic_bypassed_focus_tt
+		}
+	}
+	focus = {
+		id = URG_privatize_our_industry
+		icon = GFX_URG_privatize_industry
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_purchase_british_ships
+		icon = GFX_british_navy
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_march_to_buenos_aires
+		icon = GFX_ARG_casa_marcha
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_reform_the_liga_federal
+		icon = GFX_URG_strive_to_reform_liga_federal
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_expand_beyond_our_borders
+		icon = GFX_URG_focus_externally
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_gain_the_edge
+		icon = GFX_goal_generic_demand_territory
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_integrate_our_conquered_lands
+		icon = GFX_focus_por_recover_latin_america
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_anarchist_takeover
+		icon = GFX_URG_anarchist_takeover
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_prepare_for_the_workers_struggle
+		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_liberate_argentinian_workers
+		icon = GFX_focus_ARG_attack
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_form_the_global_anarchist_council
+		icon = GFX_focus_spr_anarchism_knows_no_borders
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_lessons_of_paso_morlan
+		icon = GFX_uruguayan_military
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_expand_the_escuela_militar
+		icon = GFX_focus_SOV_mobilization_plan
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_direccion_de_sanidad
+		icon = GFX_focus_secret_rearmament
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_create_the_aeronautica_militar
+		icon = GFX_URG_build_air
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_escuela_de_aeronautica
+		icon = GFX_focus_SOV_flying_clubs
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_an_independent_navy
+		icon = GFX_URG_build_navy
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_Ley_No_9943
+		icon = GFX_focus_generic_manpower
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_libertad_o_muerte
+		icon = GFX_focus_generic_military_mission
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = URG_finish_the_rincon_del_bonete
+		icon = GFX_focus_generic_hydroelectric_energy
+		cost = 3
+		x = 27
+		y = 0
+		available = {
+			has_full_control_of_state = 300
+			has_full_control_of_state = 946
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_finish_the_rincon_del_bonete|"
+			300 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			946 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = URG_encourage_american_investments
+		icon = GFX_PAR_invite_american_investors
+		cost = 10
+		x = -1
+		y = 1
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_finish_the_rincon_del_bonete
+		}
+		bypass = {
+			OR = {
+				has_war_with = USA
+				NOT = {
+					country_exists = USA
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_encourage_american_investments|"
+			custom_effect_tooltip = URG_american_investments_tt
+			if = {
+				limit = {
+					country_exists = USA
+					USA = { has_opinion = { target = ROOT value > 80 } }
+				}
+				URG_move_20_nacionales = yes
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 4
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 4
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = USA
+					USA = { has_opinion = { target = ROOT value > 50 } }
+				}
+				URG_move_10_nacionales = yes
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 2
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				URG_move_5_nacionales = yes
+				random_owned_controlled_state = {
+					limit = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = URG_farming_subsidies
+		icon = GFX_goal_generic_positive_trade_relations
+		cost = 5
+		x = 1
+		y = 1
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_finish_the_rincon_del_bonete
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_farming_subsidies|"
+			URG_move_10_colorado = yes
+			add_ideas = URG_farming_subsidized
+		}
+	}
+	focus = {
+		id = URG_expand_the_rivera_mines
+		icon = GFX_focus_generic_steel
+		cost = 5
+		x = 0
+		y = 2
+		available = {
+			has_full_control_of_state = 946
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_encourage_american_investments
+			focus = URG_farming_subsidies
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_expand_the_rivera_mines|"
+			add_resource = {
+				type = steel
+				amount = 12
+				state = 946
+			}
+		}
+	}
+	focus = {
+		id = URG_reform_the_brou
+		icon = GFX_URG_reform_the_brou
+		cost = 5
+		x = -2
+		y = 2
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_encourage_american_investments
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_reform_the_brou|"
+			add_ideas = URG_brou_reformed
+		}
+	}
+	focus = {
+		id = URG_create_the_INC
+		icon = GFX_URG_create_the_INC
+		cost = 5
+		x = 2
+		y = 2
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_farming_subsidies
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_create_the_INC|"
+			swap_ideas = {
+				remove_idea = URG_farming_subsidized
+				add_idea = URG_INC
+			}
+		}
+	}
+	focus = {
+		id = URG_strengthen_the_ANCAP
+		icon = GFX_URG_strengthen_ancap
+		x = -1
+		y = 3
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_reform_the_brou
+		}
+		prerequisite = {
+			focus = URG_expand_the_rivera_mines
+		}
+		cost = 10
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_strengthen_the_ANCAP|"
+			URG_move_10_nacionales = yes
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 1
+					instant_build = yes
+				}
+				add_resource = {
+					type = oil
+					amount = 2
+				}
+			}
+			add_tech_bonus = {
+				name = GER_coal_liquidization
+				bonus = 1.0
+				uses = 1
+				category = synth_resources
+			}
+			custom_effect_tooltip = EUYL_available_as_industrial_concern_tt
+			show_ideas_tooltip = URG_ancap_concern
+		}
+	}
+	focus = {
+		id = URG_building_grants
+		icon = GFX_goal_generic_construct_civ_factory
+		cost = 5
+		x = 1
+		y = 3
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_create_the_INC
+		}
+		prerequisite = {
+			focus = URG_expand_the_rivera_mines
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_building_grants|"
+			every_controlled_state = {
+				limit = { is_core_of = ROOT }
+				add_extra_state_shared_building_slots = 2
+			}
+			add_ideas = URG_building_grants_idea
+		}
+	}
+	focus = {
+		id = URG_state_of_the_economy
+		icon = GFX_ARG_develop_uruguayan
+		cost = 5
+		x = 0
+		y = 4
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_building_grants
+		}
+		prerequisite = {
+			focus = URG_strengthen_the_ANCAP
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = URG_repayed_the_debt_to_the_british_tt
+				check_variable = { URG_debt_to_britain > 99 }
+			}
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_state_of_the_economy|"
+			URG = {
+				country_event = uruguay.28
+			}
+		}
+	}
+	focus = {
+		id = URG_agricultural_economy
+		icon = GFX_URG_agricultural_economy
+		cost = 10
+		x = 3
+		y = 5
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_state_of_the_economy
+		}
+		available = {
+			always = no
+		}
+		mutually_exclusive = { focus = URG_industrial_economy }
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_agricultural_economy|"
+			custom_effect_tooltip = generic_bypassed_focus_tt
+		}
+	}
+	focus = {
+		id = URG_industrial_economy
+		icon = GFX_URG_industrial_economy
+		cost = 10
+		x = -3
+		y = 5
+		relative_position_id = URG_finish_the_rincon_del_bonete
+		prerequisite = {
+			focus = URG_state_of_the_economy
+		}
+		available = {
+			always = no
+		}
+		mutually_exclusive = { focus = URG_agricultural_economy }
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|URG_industrial_economy|"
+			custom_effect_tooltip = generic_bypassed_focus_tt
+		}
+	}
+	focus = {
+		id = URG_expand_the_universities
+		icon = GFX_URG_expand_the_UDELAR
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

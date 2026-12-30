@@ -1,0 +1,2184 @@
+# Iron Dawn: hicbir ulke bu agaci kullanamiyor; yalniz baska dosyalarin andigi odaklar kaldi (agackirp.py)
+
+focus_tree = {
+	id = ecuador_tree
+	country = {
+		factor = 0
+	}
+	initial_show_position = {
+		x = 0
+	}
+	default = no
+	shortcut = {
+		name = ECU_nationwide_development_shortcut
+		target = ECU_nationwide_development
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = ECU_the_looming_war_shortcut
+		target = ECU_address_the_border_tensions
+		scroll_wheel_factor = 1.5
+	}
+	shortcut = {
+		name = ECU_support_gallo_shortcut
+		target = ECU_support_gallo
+		scroll_wheel_factor = 1.3
+	}
+	shortcut = {
+		name = ECU_conservatives_shortcut
+		target = ECU_the_elections_that_shouldve_been
+		scroll_wheel_factor = 1.4
+	}
+	shortcut = {
+		name = ECU_fascism_shortcut
+		target = ECU_gain_support_from_the_fascists
+		scroll_wheel_factor = 1.35
+	}
+	shortcut = {
+		name = ECU_armed_forces_shortcut
+		target = ECU_the_legacy_of_cosme_renella_barbatto
+		scroll_wheel_factor = 1.25
+	}
+	focus = {
+		id = ECU_support_la_gloriosa
+		icon = GFX_ECU_support_gloriosa_icon
+		x = 0
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_prevent_la_gloriosa
+		icon = GFX_ECU_prevent_gloriosa_icon
+		x = 2
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_address_the_border_tensions
+		icon = GFX_EUYL_address_conflict_pru_ecu_icon
+		x = 15
+		y = 0
+		cost = 2
+		ai_will_do = {
+			base = 10
+		}
+		available = {
+			has_active_mission = EUYL_conflict_escalation
+			PRU = {
+				exists = yes
+			}
+		}
+		bypass = {
+			has_war_with = PRU
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_address_the_border_tensions|"
+			add_political_power = 25
+			army_experience = 10
+			custom_effect_tooltip = EUYL_will_gain_peru_ecuador_war_dynamic_modifier_tt
+		}
+	}
+	focus = {
+		id = ECU_march_into_western_pastaza
+		icon = GFX_ECU_march_into_territory_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_address_the_border_tensions
+		prerequisite = {
+			focus = ECU_address_the_border_tensions
+		}
+		cost = 4
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			OR = {
+				has_army_manpower = {
+					size > 18499
+				}
+				custom_trigger_tooltip = {
+					tooltip = EUYL_border_tension_level_1_tt
+					check_variable = {
+						EUYL_peru_ecuador_threat_level > 0
+					}
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				has_war_with = PRU
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION FOCUS_FILTER_MANPOWER FOCUS_FILTER_HISTORICAL FOCUS_FILTER_PERU_ECUADOR_WAR
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_march_into_western_pastaza|"
+			add_war_support = 0.01
+			add_manpower = 2000
+			add_political_power = 10
+			custom_effect_tooltip = ECU_PRU_will_be_notified_and_may_retaliate_tt
+			if = {
+				limit = {
+					has_active_mission = EUYL_conflict_escalation
+				}
+				add_days_mission_timeout = {
+					mission = EUYL_conflict_escalation
+					days = -75
+				}
+				hidden_effect = {
+					PRU = {
+						add_days_mission_timeout = {
+							mission = EUYL_conflict_escalation
+							days = -75
+						}
+					}
+				}
+			}
+			hidden_effect = {
+				PRU = {
+					country_event = {
+						id = peruecuador.1
+						hours = 6
+						random_hours = 6
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_adopt_an_offensive_strategy_plan
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		mutually_exclusive = {
+			focus = ECU_adopt_a_defensive_strategy_plan
+		}
+		x = 1
+		y = 1
+		relative_position_id = ECU_march_into_western_pastaza
+		prerequisite = {
+			focus = ECU_march_into_western_pastaza
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_border_tension_level_1_tt
+				check_variable = {
+					EUYL_peru_ecuador_threat_level > 0
+				}
+			}
+		}
+		bypass = {
+			has_war_with = PRU
+		}
+		search_filters = {
+			FOCUS_FILTER_PERU_ECUADOR_WAR
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_adopt_an_offensive_strategy_plan|"
+			custom_effect_tooltip = EUYL_modify_peru_ecuador_war_idea_by_tt
+			add_to_variable = {
+				EUYL_peru_ecuador_attack_bonus = 0.05
+				tooltip = army_attack_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = ECU_adopt_a_defensive_strategy_plan
+		icon = GFX_goal_generic_position_armies
+		mutually_exclusive = {
+			focus = ECU_adopt_an_offensive_strategy_plan
+		}
+		x = -1
+		y = 1
+		relative_position_id = ECU_march_into_western_pastaza
+		prerequisite = {
+			focus = ECU_march_into_western_pastaza
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_border_tension_level_1_tt
+				check_variable = {
+					EUYL_peru_ecuador_threat_level > 0
+				}
+			}
+		}
+		bypass = {
+			has_war_with = PRU
+		}
+		search_filters = {
+			FOCUS_FILTER_PERU_ECUADOR_WAR
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_adopt_a_defensive_strategy_plan|"
+			custom_effect_tooltip = EUYL_modify_peru_ecuador_war_idea_by_tt
+			add_to_variable = {
+				EUYL_peru_ecuador_defense_bonus = 0.05
+				tooltip = army_defence_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = ECU_perform_recon_flights
+		icon = GFX_goal_generic_air_fighter
+		x = 4
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_commence_defensive_preperations
+		icon = GFX_goal_generic_fortify_city
+		x = -1
+		y = 2
+		relative_position_id = ECU_adopt_an_offensive_strategy_plan
+		prerequisite = {
+			focus = ECU_adopt_a_defensive_strategy_plan
+			focus = ECU_adopt_an_offensive_strategy_plan
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			OR = {
+				has_country_flag = ECU_can_begin_defensive_preperations_flag
+				custom_trigger_tooltip = {
+					tooltip = EUYL_border_tension_level_2_tt
+					check_variable = {
+						EUYL_peru_ecuador_threat_level > 1
+					}
+				}
+			}
+		}
+		bypass = {
+			has_war_with = PRU
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_commence_defensive_preperations|"
+			custom_effect_tooltip = EUYL_modify_peru_ecuador_war_idea_by_tt
+			add_to_variable = {
+				EUYL_peru_ecuador_defense_bonus = 0.03
+				tooltip = army_defence_factor_tt
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			unlock_decision_tooltip = {
+				decision = ECU_prepare_defensive_fortifications_in_FROM
+				show_effect_tooltip = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_formalize_militia_regiments
+		icon = GFX_ECU_national_mobilization_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_commence_defensive_preperations
+		prerequisite = {
+			focus = ECU_commence_defensive_preperations
+		}
+		cost = 6
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_border_tension_level_3_tt
+				check_variable = {
+					EUYL_peru_ecuador_threat_level > 2
+				}
+			}
+		}
+		bypass = {
+			has_war_with = PRU
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_formalize_militia_regiments|"
+			add_manpower = 25000
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Brigada Ecuatoriana"
+					}
+				}
+				division_template = {
+					name = "Brigada Ecuatoriana"
+					division_names_group = SPAN_INF_02
+					template_counter = 3
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+					}
+				}
+			}
+			every_controlled_state = {
+				limit = {
+					any_neighbor_state = {
+						owner = {
+							original_tag = PRU
+						}
+					}
+				}
+				create_unit = {
+					division = "name = \"Brigada Ecuatoriana\" division_template = \"Brigada Ecuatoriana\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+					owner = ECU
+				}
+			}
+			custom_effect_tooltip = EUYL_at_start_of_war_gain_following_tt
+			unlock_decision_tooltip = {
+				decision = EUYL_formalize_a_militia_regiment_in_FROM
+				show_effect_tooltip = yes
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			if = {
+				limit = {
+					has_active_mission = EUYL_conflict_escalation
+				}
+				add_days_mission_timeout = {
+					mission = EUYL_conflict_escalation
+					days = -50
+				}
+				hidden_effect = {
+					add_ai_strategy = {
+						type = prepare_for_war
+						id = PRU
+						value = 70
+					}
+					PRU = {
+						add_days_mission_timeout = {
+							mission = EUYL_conflict_escalation
+							days = -50
+						}
+					}
+					if = {
+						limit = {
+							has_war_support < 0.5
+						}
+						country_event = { 
+							id = ecu.5
+							days = 1
+							random_days = 2
+						}
+						PRU = {
+							country_event = { 
+								id = peruecuador.17
+								days = 2
+								random_days = 3
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_march_into_piura
+		icon = GFX_ECU_march_into_piura_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_formalize_militia_regiments
+		prerequisite = {
+			focus = ECU_formalize_militia_regiments
+		}
+		will_lead_to_war_with = PRU
+		cost = 6
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 3
+				has_army_manpower = {
+					size > 44999
+				}
+			}
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+				date < 1941.5.5
+			}
+			modifier = {
+				factor = 10
+				is_historical_focus_on = yes
+				date > 1941.5.10
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = EUYL_border_tension_level_4_tt
+				check_variable = {
+					EUYL_peru_ecuador_threat_level > 3
+				}
+			}
+		}
+		bypass = {
+			OR = {
+				has_war_with = PRU
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_march_into_piura|"
+			custom_effect_tooltip = ECU_PRU_will_be_notified_of_illegal_occupation_land_tt
+			PRU = {
+				country_event = {
+					id = peruecuador.16
+					hours = 3
+					random_hours = 3
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_victor_of_the_peru_ecuador_war
+		icon = GFX_ECU_victor_of_peru_ecuador_war
+		mutually_exclusive = {
+			focus = ECU_loser_of_the_peru_ecuador_war
+		}
+		x = 2
+		y = 1
+		relative_position_id = ECU_march_into_piura
+		prerequisite = {
+			focus = ECU_march_into_piura
+		}
+		cost = 0
+		available = {
+			always = no
+		}
+		search_filters = {
+			FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_victor_of_the_peru_ecuador_war|"
+			add_war_support = 0.1
+			add_ideas = ECU_victor_of_peru_ecuador_war_idea
+		}
+	}
+	focus = {
+		id = ECU_loser_of_the_peru_ecuador_war
+		icon = GFX_ECU_loser_of_peru_ecuador_war
+		mutually_exclusive = {
+			focus = ECU_victor_of_the_peru_ecuador_war
+		}
+		x = -2
+		y = 1
+		relative_position_id = ECU_march_into_piura
+		prerequisite = {
+			focus = ECU_march_into_piura
+		}
+		cost = 0
+		available = {
+			always = no
+		}
+		search_filters = {
+			FOCUS_FILTER_PERU_ECUADOR_WAR FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_loser_of_the_peru_ecuador_war|"
+			custom_effect_tooltip = ECU_protests_will_occur_periodically_now_tt
+			add_ideas = draft_dodging
+			if = {
+				limit = {
+					NOT = {
+						has_active_mission = ECU_la_gloriosa_mission
+					}
+					ECU_jose_velasco_ibarra = {
+						NOT = {
+							has_character_flag = BRA_living_in_the_exterior
+						}
+					}
+				}
+				country_event = {
+					id = ecu.16
+					days = 3
+					hours = 5
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_greater_ecuador
+		icon = GFX_ECU_greater_ecuador_icon
+		x = 6
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_reform_the_organic_law_of_the_bank
+		icon = GFX_ECU_reform_laws_bank_icon
+		x = 8
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_fund_the_AFE
+		icon = GFX_ECU_fund_the_AFE_icon
+		x = 10
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_nationwide_development
+		icon = GFX_ECU_develop_ecuador_icon
+		x = 12
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_promote_the_civilian_industry
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 14
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_the_elections_that_shouldve_been
+		icon = GFX_ECU_elections_shouldve_been_icon
+		mutually_exclusive = {
+			focus = ECU_the_paez_dictatorship
+			focus = ECU_support_gallo
+		}
+		x = 40
+		y = 0
+		allow_branch = {
+			NOT = {
+				has_global_flag = ECU_banana_company_takeover_flag
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = ECU_support_gallo
+						has_completed_focus = ECU_the_paez_dictatorship
+					}
+				}
+			}
+		}
+		offset = {
+			x = -16
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_elections_that_shouldve_been
+			}
+		}
+		cost = 2.9
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		available = {
+			has_country_flag = ECU_cooperated_with_conservatives_flag
+			has_character = ECU_neptali_bonifaz
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_the_elections_that_shouldve_been|"
+			custom_effect_tooltip = ECU_neptali_will_return_to_politics_to_lead_the_conservatives_tt
+			custom_effect_tooltip = ECU_conservative_cooperation_decrease_cost_tt
+			custom_effect_tooltip = CHL_pathcivilwar
+			add_political_power = 25
+			ECU_calculate_conservative_cost = yes
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			ECU_improve_conservative_opinion = yes
+			promote_character = ECU_neptali_bonifaz
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = ECU_neptali_bonifaz_idea
+			hidden_effect = {
+				ECU_neptali_bonifaz = {
+					clr_character_flag = ECU_not_actively_in_politics_flag
+				}
+				country_event = { 
+					id = ecu.24
+					days = 1020
+					random_days = 275
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_slander_the_current_government
+		icon = GFX_ECU_criticize_president_icon
+		x = -1
+		y = 1
+		relative_position_id = ECU_the_elections_that_shouldve_been
+		prerequisite = {
+			focus = ECU_the_elections_that_shouldve_been
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 6
+		available = {
+			has_civil_war = no
+			custom_trigger_tooltip = {
+				tooltip = ECU_a_conservative_isnt_in_charge_tt
+				any_character = {
+					is_country_leader = yes
+					NOT = { has_character_flag = ECU_conservative }
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_slander_the_current_government|"
+			add_political_power = 50
+			unlock_decision_tooltip = {
+				decision = ECU_slander_the_government
+				show_modifiers = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_conservative_to_arms
+		icon = GFX_goal_generic_small_arms
+		x = 1
+		y = 1
+		relative_position_id = ECU_the_elections_that_shouldve_been
+		prerequisite = {
+			focus = ECU_the_elections_that_shouldve_been
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 7.2
+		available = {
+			has_civil_war = no
+			custom_trigger_tooltip = {
+				tooltip = ECU_a_conservative_isnt_in_charge_tt
+				any_character = {
+					is_country_leader = yes
+					NOT = { has_character_flag = ECU_conservative }
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER FOCUS_FILTER_BIPARTISANSHIP
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_conservative_to_arms|"
+			custom_effect_tooltip = EUYL_start_of_civil_war_gain_following_tt
+			effect_tooltip = {
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "name = \"División de Infanteria\" division_template = \"División de Infanteria\" start_experience_factor = 0.02 start_equipment_factor = 0.6"
+						owner = ROOT
+						count = 2
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = 1079
+				}
+				add_manpower = 15000
+			}
+		}
+	}
+	focus = {
+		id = ECU_take_over_the_country
+		icon = GFX_ECU_take_over_country_icon
+		x = -1
+		y = 1
+		relative_position_id = ECU_conservative_to_arms
+		prerequisite = {
+			focus = ECU_conservative_to_arms
+			focus = ECU_slander_the_current_government
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 5
+				check_variable = {
+					ECU_conservative_opinion > 2
+				}
+			}
+		}
+		cost = 5
+		available = {
+			OR = {
+				has_country_leader = {
+					character = ECU_alberto_enriquez_gallo
+					ruling_only = yes
+				}
+				has_country_leader = {
+					character = ECU_asamblea_constituyente
+					ruling_only = yes
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = ECU_conservatives_arent_hostile_tt
+				check_variable = {
+					ECU_conservative_opinion > -1
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_take_over_the_country|"
+			custom_effect_tooltip = ECU_better_conserv_opinion_means_stronger_side_tt
+			set_temp_variable = { ECU_conserv_op = ECU_conservative_opinion }
+			hidden_effect = {
+				clear_variable = ECU_conservative_opinion
+				clear_variable = ECU_liberal_opinion
+				clear_variable = ECU_cooperate_conservative_cost
+				clear_variable = ECU_cooperate_liberal_cost
+				remove_ideas = {
+					ECU_the_constituent_assembly
+					ECU_aftermath_of_4_day_civil_war_1
+				}
+			}
+			custom_effect_tooltip = ECU_liberals_will_start_civil_war_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						check_variable = {
+							ECU_conserv_op > 1
+						}
+					}
+					start_civil_war = {
+						ideology = democratic
+						ruling_party = neutrality
+						capital = 305
+						states = { 305 }
+						keep_all_characters = yes
+						PREV = {
+							ECU_alberto_enriquez_gallo = {
+								set_nationality = PREV.PREV
+							}
+							ECU_liberal_army = {
+								set_nationality = PREV.PREV
+							}
+						}
+						promote_character = ECU_alberto_enriquez_gallo
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = {
+							ECU_conserv_op > 0
+						}
+					}
+					start_civil_war = {
+						ideology = democratic
+						ruling_party = neutrality
+						capital = 305
+						states = { 305 }
+						keep_all_characters = yes
+						PREV = {
+							ECU_alberto_enriquez_gallo = {
+								set_nationality = PREV.PREV
+							}
+							ECU_liberal_army = {
+								set_nationality = PREV.PREV
+							}
+						}
+						promote_character = ECU_alberto_enriquez_gallo
+					}
+				}
+				else = {
+					start_civil_war = {
+						ideology = democratic
+						ruling_party = neutrality
+						capital = 305
+						states = { 305 }
+						keep_all_characters = yes
+						PREV = {
+							ECU_alberto_enriquez_gallo = {
+								set_nationality = PREV.PREV
+							}
+							ECU_liberal_army = {
+								set_nationality = PREV.PREV
+							}
+						}
+						promote_character = ECU_alberto_enriquez_gallo
+					}
+				}
+				ECU_conservative_army = {
+					add_corps_commander_role = {
+						visible = {
+							has_civil_war = yes
+						}
+						skill = 3
+						attack_skill = 4
+						defense_skill = 3
+						planning_skill = 3
+						logistics_skill = 2
+					}
+				}
+				if = {
+					limit = {
+						has_completed_focus = ECU_conservative_to_arms
+					}
+					random_owned_controlled_state = {
+						prioritize = {
+							305
+						}
+						create_unit = {
+							division = "name = \"División de Infanteria\" division_template = \"División de Infanteria\" start_experience_factor = 0.02 start_equipment_factor = 0.6"
+							owner = ROOT
+							count = 2
+						}
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 1079
+					}
+					add_manpower = 15000
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Milicias"
+						}
+					}
+					division_template = {
+						name = "Milicias"
+						division_names_group = SPAN_INF_02
+						template_counter = 3
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+						}
+					}
+				}
+				every_controlled_state = {
+					limit = {
+						any_neighbor_state = {
+							owner = {
+								original_tag = PRU
+							}
+						}
+					}
+					create_unit = {
+						division = "name = \"Brigada Conservadora\" division_template = \"Milicias\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+						owner = ROOT
+					}
+				}
+				random_other_country = {
+					limit = {
+						original_tag = ECU
+						has_civil_war = yes
+					}
+					ECU_liberal_army = {
+						add_corps_commander_role = {
+							visible = {
+								has_civil_war = yes
+							}
+							skill = 2
+							attack_skill = 2
+							defense_skill = 1
+							planning_skill = 3
+							logistics_skill = 2
+						}
+					}
+					if = {
+						limit = {
+							NOT = {
+								has_template = "Milicias"
+							}
+						}
+						division_template = {
+							name = "Milicias"
+							division_names_group = SPAN_INF_02
+							template_counter = 3
+							regiments = {
+								infantry = { x = 0 y = 0 }
+								infantry = { x = 0 y = 1 }
+								infantry = { x = 0 y = 2 }
+								infantry = { x = 0 y = 3 }
+							}
+						}
+					}
+					every_controlled_state = {
+						create_unit = {
+							division = "name = \"Brigada Liberal\" division_template = \"Milicias\" start_experience_factor = 0.04 start_equipment_factor = 0.9"
+							owner = PREV
+							count = 2
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_national_recovery
+		icon = GFX_ECU_consolidate_power_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_take_over_the_country
+		prerequisite = {
+			focus = ECU_take_over_the_country
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 10
+		available = {
+			has_civil_war = no
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_national_recovery|"
+			add_stability = 0.05
+			add_political_power = 50
+			add_timed_idea = {
+				idea = ECU_national_recovery
+				days = 365
+			}
+		}
+	}
+	focus = {
+		id = ECU_neptali_administration
+		icon = GFX_ECU_neptali_administration_icon
+		x = -1
+		y = 1
+		relative_position_id = ECU_national_recovery
+		prerequisite = {
+			focus = ECU_national_recovery
+		}
+		mutually_exclusive = {
+			focus = ECU_caamano_administration
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			has_character = ECU_neptali_bonifaz
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_neptali_administration|"
+			add_trait = {
+				character = ECU_neptali_bonifaz
+				ideology = centrism
+				trait = economic_reformer
+			}
+		}
+	}
+	focus = {
+		id = ECU_caamano_administration
+		icon = GFX_ECU_caamano_administration_icon
+		x = 1
+		y = 1
+		relative_position_id = ECU_national_recovery
+		prerequisite = {
+			focus = ECU_national_recovery
+		}
+		mutually_exclusive = {
+			focus = ECU_neptali_administration
+		}
+		cost = 5
+		ai_will_do = {
+			base = 2 
+		}
+		available = {
+			has_character = ECU_jacinto_jijon_y_caamano
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_caamano_administration|"
+			promote_character = ECU_jacinto_jijon_y_caamano
+			add_trait = {
+				character = ECU_jacinto_jijon_y_caamano
+				ideology = centrism
+				trait = ARG_sharp_tongued_lawyer
+			}
+		}
+	}
+	focus = {
+		id = ECU_pass_conscription_laws
+		icon = GFX_ECU_national_mobilization_icon
+		x = 16
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_foreign_equipment_shipments
+		icon = GFX_BRA_foreign_purchases
+		x = 18
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_review_our_foreign_policy
+		icon = GFX_goal_generic_political_pressure
+		x = 0
+		y = 4
+		relative_position_id = ECU_national_recovery
+		prerequisite = {
+			focus = ECU_neptali_administration
+			focus = ECU_caamano_administration
+		}
+		cost = 5
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+			has_army_manpower = {
+				size > 64999
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_review_our_foreign_policy|"
+			EUYL_clear_monroe_doctrine = yes
+			add_political_power = 25
+			add_ideas = VEN_our_stance_in_the_world_idea
+		}
+	}
+	focus = {
+		id = ECU_via_force
+		icon = GFX_goal_generic_major_war
+		x = 3
+		y = 1
+		relative_position_id = ECU_review_our_foreign_policy
+		prerequisite = {
+			focus = ECU_review_our_foreign_policy
+		}
+		mutually_exclusive = {
+			focus = ECU_via_diplomacy
+		}
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_via_force|"
+			every_other_country = {
+				limit = {
+					capital_scope = { is_on_continent = south_america }
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				add_opinion_modifier = { modifier = BOL_chose_path_of_force target = ROOT }
+				ROOT = {
+					add_opinion_modifier = { modifier = BOL_chose_path_of_force target = PREV }
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_adopt_an_imperialist_foreign_policy
+		icon = GFX_VEN_generic_militarism
+		x = 1
+		y = 1
+		relative_position_id = ECU_via_force
+		prerequisite = {
+			focus = ECU_via_force
+			focus = ECU_increase_funding_to_the_military
+			focus = ECU_looking_outwards
+		}
+		mutually_exclusive = {
+			focus = ECU_recovering_what_was_forgotten
+			focus = ECU_revive_a_lost_idea
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 5
+		offset = {
+			x = 4
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_paez_dictatorship
+			}
+		}
+		available = {
+			NOT = {
+				has_idea = ECU_aftermath_of_4_day_civil_war_1
+			}
+			OR = {
+				has_army_manpower = {
+					size > 69999
+				}
+				threat > 0.1
+				has_war_support > 0.6
+			}
+		}
+		offset = {
+			x = -28
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_paez_dictatorship
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_adopt_an_imperialist_foreign_policy|"
+			add_ideas = ARG_expansionist_policy
+		}
+	}
+	focus = {
+		id = ECU_via_diplomacy
+		icon = GFX_goal_generic_major_alliance
+		x = -3
+		y = 1
+		relative_position_id = ECU_review_our_foreign_policy
+		prerequisite = {
+			focus = ECU_review_our_foreign_policy
+		}
+		mutually_exclusive = {
+			focus = ECU_via_force
+		}
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_via_diplomacy|"
+			every_other_country = {
+				limit = {
+					capital_scope = { is_on_continent = south_america }
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				add_opinion_modifier = { modifier = BOL_chose_path_of_diplomacy target = ROOT }
+				ROOT = {
+					add_opinion_modifier = { modifier = BOL_chose_path_of_diplomacy target = PREV }
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_pushing_our_claims
+		icon = GFX_ECU_greater_ecuador_icon
+		x = 20
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_revive_a_lost_idea
+		icon = GFX_ECU_revive_idea_icon
+		x = 18
+		y = 0
+		relative_position_id = ECU_adopt_an_imperialist_foreign_policy
+		prerequisite = {
+			focus = ECU_increase_funding_to_the_military
+			focus = ECU_looking_outwards
+		}
+		mutually_exclusive = {
+			focus = ECU_recovering_what_was_forgotten
+			focus = ECU_adopt_an_imperialist_foreign_policy
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 10
+		available = {
+			NOT = {
+				has_idea = ECU_aftermath_of_4_day_civil_war_1
+			}
+			has_army_manpower = {
+				size > 59999
+			}
+			has_country_flag = ECU_approached_by_strange_spanish_man_flag
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_revive_a_lost_idea|"
+			hidden_effect = {
+				drop_cosmetic_tag = yes
+			}
+			set_cosmetic_tag = ECU_KINGDOM_QUITO
+			add_country_leader_role = {
+				character = ECU_juan_de_borbon
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1965.1.1.1"
+					traits = { BRA_heir_of_the_throne ECU_ambitious ECU_low_public_support }
+				}
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			unlock_decision_tooltip = ECU_proclaim_the_kingdom_of_ecuador_peru_and_bolivia
+			every_state = {
+				limit = {
+					OR = {
+						has_state_flag = peruvian_starting_state
+						has_state_flag = bolivian_starting_state
+						state = 951
+						state = 688
+					}
+					NOT = {
+						OR = {
+							is_core_of = ROOT
+							is_controlled_by = ROOT
+							is_claimed_by = ROOT
+						}
+					}
+				}
+				add_claim_by = ROOT
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_ideas = ECU_the_ambition_of_jose_juan_flores_1
+		}
+	}
+	focus = {
+		id = ECU_restore_the_empire
+		icon = GFX_ECU_spanish_empire_icon
+		x = 22
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_recovering_what_was_forgotten
+		icon = GFX_col_focus_gran_colombia
+		x = 8
+		y = 1
+		relative_position_id = ECU_via_force
+		prerequisite = {
+			focus = ECU_via_force
+			focus = ECU_increase_funding_to_the_military
+			focus = ECU_looking_outwards
+		}
+		mutually_exclusive = {
+			focus = ECU_adopt_an_imperialist_foreign_policy
+			focus = ECU_revive_a_lost_idea
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 10
+		offset = {
+			x = 4
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_paez_dictatorship
+			}
+		}
+		available = {
+			NOT = {
+				has_idea = ECU_aftermath_of_4_day_civil_war_1
+			}
+			OR = {
+				has_army_manpower = {
+					size > 69999
+				}
+				threat > 0.1
+				has_war_support > 0.6
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_ANNEXATION
+		}
+		offset = {
+			x = -28
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_paez_dictatorship
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_recovering_what_was_forgotten|"
+			add_country_leader_trait = VEN_el_espiritu_de_bolivar
+			every_other_country = {
+				limit = {
+					OR = {
+						original_tag = ECU
+						original_tag = COL
+						original_tag = PAN
+					}
+				}
+				add_opinion_modifier = { target = ROOT modifier = COL_same_origin }
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			unlock_decision_category_tooltip = col_mandato_unificacion
+		}
+	}
+	focus = {
+		id = ECU_win_at_all_costs
+		icon = GFX_goal_generic_major_war
+		x = 24
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_operation_americas
+		icon = GFX_focus_BRA_north_and_south_america
+		x = 26
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_reforming_the_lost_unions
+		icon = GFX_BRA_unite_hispanoamerica
+		x = 28
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_the_paez_dictatorship
+		icon = GFX_ECU_the_paez_dictatorship_icon
+		mutually_exclusive = {
+			focus = ECU_the_elections_that_shouldve_been
+			focus = ECU_support_gallo
+		}
+		x = 55
+		y = 0
+		allow_branch = {
+			NOT = {
+				has_global_flag = ECU_banana_company_takeover_flag
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = ECU_support_gallo
+						has_completed_focus = ECU_the_elections_that_shouldve_been
+					}
+				}
+			}
+		}
+		offset = {
+			x = -28
+			y = 0
+			trigger = {
+				has_game_rule = {
+					rule = obsolete_focus_branches_visibility
+					option = HIDE
+				}
+				has_completed_focus = ECU_the_paez_dictatorship
+			}
+		}
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+		cost = 5
+		available = {
+			has_active_mission = ECU_gallos_looming_coup
+			NOT = {
+				has_country_leader = {
+					character = ECU_alberto_enriquez_gallo
+					ruling_only = yes
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BIPARTISANSHIP FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_the_paez_dictatorship|"
+			add_political_power = 25
+			add_popularity = {
+				ideology = fascism
+				popularity = 0.03
+			}
+			add_timed_idea = {
+				idea = fascist_influence
+				days = 720
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			ECU_worsen_liberal_opinion = yes
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_imprison_gallo
+		icon = GFX_ECU_imprison_gallo_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_the_paez_dictatorship
+		prerequisite = {
+			focus = ECU_the_paez_dictatorship
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			has_active_mission = ECU_gallos_looming_coup
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_BIPARTISANSHIP
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_imprison_gallo|"
+			custom_effect_tooltip = ECU_gallo_imprisoned_tt
+			hidden_effect = {
+				retire_character = ECU_alberto_enriquez_gallo
+				add_timed_idea = {
+					idea = ECU_mutinies
+					days = 300
+				}
+			}
+			ECU_worsen_liberal_opinion = yes
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = ECU_mutinies_in_army_to_protest_against_this_action_tt
+		}
+	}
+	focus = {
+		id = ECU_gain_support_from_the_fascists
+		icon = GFX_ECU_cooperate_fascists_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_imprison_gallo
+		prerequisite = {
+			focus = ECU_imprison_gallo
+		}
+		cost = 5
+		ai_will_do = {
+			base = 5
+		}
+		available = {
+			fascism > 0.1
+			has_civil_war = no
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_gain_support_from_the_fascists|"
+			unlock_decision_category_tooltip = ECU_cooperating_with_the_fascists
+			set_variable = { ECU_states_cooperated = 0 }
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = available_political_advisor
+			show_ideas_tooltip = ECU_vicente_haro_idea
+		}
+	}
+	focus = {
+		id = ECU_the_great_betrayal
+		icon = GFX_ECU_the_great_betrayal_icon
+		x = -4
+		y = 1
+		relative_position_id = ECU_gain_support_from_the_fascists
+		prerequisite = {
+			focus = ECU_gain_support_from_the_fascists
+		}
+		mutually_exclusive = {
+			focus = ECU_take_full_control
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 10
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = ECU_intensified_support_in_more_than_4_states_tt
+				check_variable = {
+					ECU_states_cooperated > 3
+				}
+			}
+		}
+		bypass = {
+			has_country_leader = {
+				character = ECU_jorge_luna_yepez
+				ruling_only = yes
+			}
+			has_government = fascism
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_BIPARTISANSHIP FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_the_great_betrayal|"
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			retire_character = ECU_federico_páez
+			set_party_name = {
+				ideology = fascism
+				long_name = "Acción Revolucionaria Nacionalista Ecuatoriana"
+				name = "ARNE"
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = ECU_liberals_and_conservatives_will_get_angy_tt
+			hidden_effect = {
+				remove_ideas = ECU_the_constituent_assembly
+				set_country_flag = ECU_liberals_and_conservatives_mad_flag
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_1
+					}
+					remove_ideas = ECU_conservative_agitation_1
+				}
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_2
+					}
+					remove_ideas = ECU_conservative_agitation_2
+				}
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_3
+					}
+					remove_ideas = ECU_conservative_agitation_3
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_1
+					}
+					remove_ideas = ECU_liberal_agitation_1
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_2
+					}
+					remove_ideas = ECU_liberal_agitation_2
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_3
+					}
+					remove_ideas = ECU_liberal_agitation_3
+				}
+				set_variable = {
+					ECU_liberal_opinion = -3
+				}
+				set_variable = {
+					ECU_conservative_opinion = -3
+				}
+				add_ideas = {
+					ECU_conservative_agitation_2
+					ECU_liberal_agitation_2
+				}
+				set_variable = {
+					ECU_conservative_quelled_var = 0
+				}
+				set_variable = {
+					ECU_liberal_quelled_var = 0
+				}
+				set_variable = {
+					ECU_conservative_quell_var_cost = 15
+				}
+				set_variable = {
+					ECU_liberal_quell_var_cost = 15
+				}
+				ECU_call_up_juan_de_borbon = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_take_full_control
+		icon = GFX_ECU_take_full_control_icon
+		x = 4
+		y = 1
+		relative_position_id = ECU_gain_support_from_the_fascists
+		prerequisite = {
+			focus = ECU_gain_support_from_the_fascists
+		}
+		mutually_exclusive = {
+			focus = ECU_the_great_betrayal
+		}
+		ai_will_do = {
+			base = 5
+		}
+		cost = 10
+		available = {
+			fascism > 0.4
+			has_country_leader = {
+				character = ECU_federico_páez
+				ruling_only = yes
+			}
+		}
+		bypass = {
+			has_country_leader = {
+				character = ECU_federico_páez
+				ruling_only = yes
+			}
+			has_government = fascism
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_BIPARTISANSHIP FOCUS_FILTER_WAR_SUPPORT FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_take_full_control|"
+			set_politics = {
+				ruling_party = fascism
+				elections_allowed = no
+			}
+			add_country_leader_role = {
+				character = ECU_federico_páez
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1965.1.1.1"
+					traits = { ARG_backbone_of_the_industry }
+				}
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_stability = 0.05
+			add_war_support = 0.05
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			custom_effect_tooltip = ECU_liberals_and_conservatives_will_get_angy_tt
+			hidden_effect = {
+				remove_ideas = ECU_the_constituent_assembly
+				set_country_flag = ECU_liberals_and_conservatives_mad_flag
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_1
+					}
+					remove_ideas = ECU_conservative_agitation_1
+				}
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_2
+					}
+					remove_ideas = ECU_conservative_agitation_2
+				}
+				if = {
+					limit = {
+						has_idea = ECU_conservative_agitation_3
+					}
+					remove_ideas = ECU_conservative_agitation_3
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_1
+					}
+					remove_ideas = ECU_liberal_agitation_1
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_2
+					}
+					remove_ideas = ECU_liberal_agitation_2
+				}
+				if = {
+					limit = {
+						has_idea = ECU_liberal_agitation_3
+					}
+					remove_ideas = ECU_liberal_agitation_3
+				}
+				set_variable = {
+					ECU_liberal_opinion = -3
+				}
+				set_variable = {
+					ECU_conservative_opinion = -3
+				}
+				add_ideas = {
+					ECU_conservative_agitation_2
+					ECU_liberal_agitation_2
+				}
+				set_variable = {
+					ECU_conservative_quelled_var = 0
+				}
+				set_variable = {
+					ECU_liberal_quelled_var = 0
+				}
+				set_variable = {
+					ECU_conservative_quell_var_cost = 15
+				}
+				set_variable = {
+					ECU_liberal_quell_var_cost = 15
+				}
+				ECU_call_up_juan_de_borbon = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_dissolve_the_constituent_assembly
+		icon = GFX_focus_generic_military_dictatorship
+		x = 30
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_diplomatic_mission_to_germany
+		icon = GFX_focus_chi_mission_to_germany
+		x = 32
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_crush_the_bipartisanship_conflict
+		icon = GFX_ECU_quell_democrats_icon
+		x = 34
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_increase_statal_power
+		icon = GFX_ECU_increase_statal_power_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_the_great_betrayal
+		prerequisite = {
+			focus = ECU_the_great_betrayal
+		}
+		ai_will_do = {
+			base = 3
+		}
+		cost = 6
+		available = {
+			has_government = fascism
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_ECONOMIC_GROWTH
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_increase_statal_power|"
+			custom_effect_tooltip = ECU_modify_economic_reignition_intro_tt
+			add_to_variable = {
+				ECU_economy_political_power_gain = 0.1
+				tooltip = political_power_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = ECU_increase_funding_to_the_military
+		icon = GFX_focus_generic_tank_production
+		x = 0
+		y = 4
+		relative_position_id = ECU_increase_statal_power
+		prerequisite = {
+			focus = ECU_increase_statal_power
+		}
+		ai_will_do = {
+			base = 2
+		}
+		cost = 7.2
+		available = {
+			NOT = {
+				has_idea = ECU_aftermath_of_4_day_civil_war_1
+			}
+			has_army_manpower = {
+				size > 49999
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER FOCUS_FILTER_INDUSTRY FOCUS_FILTER_ECONOMIC_GROWTH FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_increase_funding_to_the_military|"
+			custom_effect_tooltip = ECU_modify_economic_reignition_intro_tt
+			add_to_variable = {
+				ECU_economy_production_speed_arms_factory_factor = 0.05
+				tooltip = production_speed_arms_factory_factor_tt
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_manpower = 20000
+			EUYL_add_1_military = yes
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			add_war_support = 0.05
+		}
+	}
+	focus = {
+		id = ECU_ban_the_press
+		icon = GFX_EUYL_generic_ban_press
+		x = 0
+		y = 1
+		relative_position_id = ECU_take_full_control
+		prerequisite = {
+			focus = ECU_take_full_control
+		}
+		ai_will_do = {
+			base = 3
+		}
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_STABILITY FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_ban_the_press|"
+			add_political_power = 50
+			add_stability = 0.03
+		}
+	}
+	focus = {
+		id = ECU_build_up_the_army
+		icon = GFX_ECU_arm_up_militia_icon
+		x = 0
+		y = 1
+		relative_position_id = ECU_ban_the_press
+		prerequisite = {
+			focus = ECU_ban_the_press
+		}
+		ai_will_do = {
+			base = 3
+		}
+		cost = 7.2
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_build_up_the_army|"
+			unlock_decision_category_tooltip = ECU_national_mobilization_cat
+			add_dynamic_modifier = {
+				modifier = ECU_national_mobilization
+			}
+			if = {
+				limit = {
+					has_active_mission = EUYL_conflict_escalation
+				}
+				add_days_mission_timeout = {
+					mission = EUYL_conflict_escalation
+					days = -150
+				}
+			}
+			hidden_effect = {
+				PRU = {
+					add_days_mission_timeout = {
+						mission = EUYL_conflict_escalation
+						days = -150
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_looking_outwards
+		icon = GFX_ECU_look_outwards_icon
+		x = 0
+		y = 3
+		relative_position_id = ECU_build_up_the_army
+		prerequisite = {
+			focus = ECU_build_up_the_army
+		}
+		ai_will_do = {
+			base = 3
+		}
+		cost = 2.9
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_looking_outwards|"
+			add_command_power = 25
+			add_war_support = 0.05
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			set_rule = {
+				can_create_factions = yes
+			}
+			custom_effect_tooltip = CHL_skip_one_line_tt
+			every_state = {
+				limit = {
+					any_neighbor_state = {
+						is_controlled_by = ROOT
+					}
+				}
+				add_claim_by = ROOT
+			}
+			every_other_country = {
+				limit = {
+					capital_scope = { is_on_continent = south_america }
+					is_neighbor_of = ROOT
+					NOT = {
+						has_war_with = ROOT
+					}
+				}
+				add_opinion_modifier = { modifier = BOL_chose_path_of_force target = ROOT }
+				ROOT = {
+					add_opinion_modifier = { modifier = BOL_chose_path_of_force target = PREV }
+				}
+			}
+		}
+	}
+	focus = {
+		id = ECU_banana_company_takeover
+		icon = GFX_ECU_banana_company_takeover_icon
+		x = 36
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_bananas_for_all_f
+		icon = GFX_EUYL_bananer
+		x = 38
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_the_global_enterprise_zone
+		icon = GFX_ECU_global_enterprise_zone_icon
+		x = 40
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_support_gallo
+		icon = GFX_ECU_support_gallo_icon
+		mutually_exclusive = {
+			focus = ECU_the_elections_that_shouldve_been
+			focus = ECU_the_paez_dictatorship
+		}
+		x = 24
+		y = 0
+		cost = 5
+		allow_branch = {
+			NOT = {
+				has_global_flag = ECU_banana_company_takeover_flag
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					OR = {
+						has_completed_focus = ECU_the_elections_that_shouldve_been
+						has_completed_focus = ECU_the_paez_dictatorship
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 20
+		}
+		available = {
+			has_character = ECU_alberto_enriquez_gallo
+			has_active_mission = ECU_gallos_looming_coup
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL FOCUS_FILTER_POLITICAL_CHARACTER FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|ECU_support_gallo|"
+			add_political_power = 25
+			add_days_mission_timeout = {
+				mission = ECU_gallos_looming_coup
+				days = -20
+			}
+			hidden_effect = {
+				country_event = { 
+					id = ecu.24
+					days = 1020
+					random_days = 275
+				}
+			}
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+	focus = {
+		id = ECU_convince_our_liberal_supporters
+		icon = GFX_ECU_convince_liberal_supporters_icon
+		x = 42
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_re_establish_constituent_assembly
+		icon = GFX_ECU_asamblea_constituyente
+		x = 44
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_stabilize_our_politics
+		icon = GFX_goal_generic_neutrality_focus
+		x = 46
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_leftist_agitation
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		x = 48
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_quell_the_parties
+		icon = GFX_ECU_quell_democrats_icon
+		x = 50
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_united_under_one_banner
+		icon = GFX_focus_ETH_callout_to_the_world
+		x = 52
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_the_revolution_lives_on
+		icon = GFX_focus_por_latin_american_communism
+		x = 54
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_integration_campaigns
+		icon = GFX_focus_generic_annex_country_2
+		x = 56
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_national_mobilization_f
+		icon = GFX_ECU_national_mobilization_icon
+		x = 58
+		y = 0
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_civilian_expansion
+		icon = GFX_focus_generic_communist_industry
+		x = 0
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_el_ejercito_ecuatoriano
+		icon = GFX_ECU_ejercito_icon
+		x = 2
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_seek_foreign_military_advising
+		icon = GFX_focus_generic_military_academy
+		x = 4
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_import_american_planes
+		icon = GFX_PRU_purchase_america_planes
+		x = 6
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_the_legacy_of_cosme_renella_barbatto
+		icon = GFX_ECU_legacy_cosme_icon
+		x = 8
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_allocate_industrial_resources_to_plane_production
+		icon = GFX_focus_generic_copy_plane_designs
+		x = 10
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_la_armada_ecuatoriana
+		icon = GFX_ECU_armada_ecuatoriana_icon
+		x = 12
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_depoliticize_the_navy
+		icon = GFX_ECU_depoliticize_navy_icon
+		x = 14
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+	focus = {
+		id = ECU_dockyard_facility_expansion
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 16
+		y = 1
+		cost = 10
+		available = { always = no }
+	}
+}

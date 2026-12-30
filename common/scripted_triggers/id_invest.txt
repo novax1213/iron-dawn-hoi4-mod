@@ -1,0 +1,6 @@
+idinv_can_send = {
+    has_variable = selected_country_to_invest
+    check_variable = { idinv_amount > 0 }
+    NOT = { check_variable = { idinv_amount > idinv_limit } }
+    var:selected_country_to_invest = { exists = yes NOT = { tag = ROOT } NOT = { has_war_with = ROOT } }
+}

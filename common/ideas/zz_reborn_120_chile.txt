@@ -1,0 +1,322 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/ideas/chile.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+ideas = {
+country = {
+		CHL_the_mapuche_conflict_rebellion = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				line_change_production_efficiency_factor = -0.05
+				consumer_goods_factor = 0.15
+				conscription_factor = -0.1
+				war_support_factor = -0.15
+				stability_factor = -0.15
+				resistance_target = 0.15
+			}
+		}
+		CHL_the_mapuche_conflict_much_worse = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				line_change_production_efficiency_factor = -0.05
+				consumer_goods_factor = 0.12
+				conscription_factor = -0.1
+				war_support_factor = -0.15
+				stability_factor = -0.05
+			}
+		}
+		CHL_the_mapuche_conflict_worse = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				line_change_production_efficiency_factor = -0.05
+				consumer_goods_factor = 0.07
+				conscription_factor = -0.08
+				war_support_factor = -0.12
+			}
+		}
+		CHL_the_mapuche_conflict = {
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				line_change_production_efficiency_factor = -0.05
+				consumer_goods_factor = 0.05
+				conscription_factor = -0.05
+				war_support_factor = -0.1
+			}
+		}
+		CHL_the_mapuche_conflict_calmed = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				consumer_goods_factor = 0.05
+				conscription_factor = -0.05
+				war_support_factor = -0.05
+			}
+		}
+		CHL_the_mapuche_conflict_near_gone = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+				conscription_factor = -0.02
+				war_support_factor = -0.02
+			}
+		}
+		CHL_mapuche_conflict_done = {
+			name = CHL_the_mapuche_conflict
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_the_mapuche_conflict
+			
+			modifier = {
+			}
+		}
+		CHL_popular_front_in_power = {
+			picture = CHL_popular_front_in_power
+
+			# Count as left-wing
+
+			allowed = {
+				original_tag = CHL
+			}
+
+			allowed_civil_war = {
+				original_tag = CHL
+				has_government = democratic
+			}
+			removal_cost = -1
+			
+			modifier = {
+				democratic_drift = 0.02
+				communism_drift = 0.01
+				political_power_factor = 0.15
+			}
+		}
+		CHL_liberal_party_in_power = {
+			picture = CHL_liberal_party_in_power
+
+			# Count as right-wing
+
+			allowed = {
+				original_tag = CHL
+			}
+
+			allowed_civil_war = {
+				original_tag = CHL
+				has_government = democratic
+			}
+			removal_cost = -1
+			
+			modifier = {
+				democratic_drift = 0.02
+				neutrality_drift = 0.01
+				political_power_factor = 0.05
+				production_speed_infrastructure_factor = 0.05
+			}
+		}
+		CHL_communist_party_in_power = {
+			picture = CHL_communist_party_in_power
+
+			# Count as left-wing
+
+			allowed = {
+				original_tag = CHL
+			}
+
+			allowed_civil_war = {
+				original_tag = CHL
+				has_government = democratic
+			}
+			removal_cost = -1
+			
+			modifier = {
+				democratic_drift = 0.02
+				communism_drift = 0.05
+				political_power_factor = 0.1
+				war_support_factor = 0.05
+			}
+		}
+		CHL_democratic_alliance_in_power = {
+			picture = CHL_democratic_alliance_in_power
+
+			# Count as left-wing
+
+			allowed = {
+				original_tag = CHL
+			}
+
+			allowed_civil_war = {
+				original_tag = CHL
+				has_government = democratic
+			}
+			removal_cost = -1
+			
+			modifier = {
+				democratic_drift = 0.02
+				communism_drift = 0.02
+				neutrality_drift = 0.01
+				political_power_factor = 0.2
+			}
+		}
+		CHL_unified_in_spirit_idea = {
+			removal_cost = -1
+			picture = CHL_unified_in_spirit 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			available = {
+ 				always = yes
+			}
+
+ 			modifier = {
+				political_power_factor = 0.1
+				army_attack_factor = 0.06
+				army_defence_factor = 0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.1
+				stability_factor = 0.15
+				war_support_factor = 0.1
+			}
+		}
+		CHL_crusade_against_imperialism_idea = {
+			removal_cost = -1
+			picture = vittoria_mutilata 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			available = {
+ 				always = yes
+			}
+
+ 			modifier = {
+ 				war_support_factor = 0.1
+				justify_war_goal_time = -0.8
+				generate_wargoal_tension = -0.6
+			}
+		}
+		CHL_local_mapuche_defense_groups = {
+			removal_cost = -1
+			picture = ast_volunteer_defence_corps 
+
+			allowed = {
+ 				always = no
+ 			}
+
+ 			available = {
+ 				always = yes
+			}
+
+ 			modifier = {
+ 				army_defence_factor = 0.15
+ 				army_org_factor = 0.1
+ 				terrain_trait_xp_gain_factor = 0.35
+			}
+		}
+		CHL_french_aristocracy = {
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			picture = CHL_french_aristocracy
+			
+			modifier = {
+				conscription_factor = -0.05
+				production_factory_max_efficiency_factor = 0.1
+				neutrality_drift = 0.04
+				consumer_goods_factor = -0.05
+			}
+		}
+}
+}

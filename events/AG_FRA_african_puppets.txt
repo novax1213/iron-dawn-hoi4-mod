@@ -1,0 +1,52 @@
+add_namespace = iron_dawn_fra_africa
+
+country_event = {
+	id = iron_dawn_fra_africa.1
+	title = iron_dawn_fra_africa.1.t
+	desc = iron_dawn_fra_africa.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+
+	is_triggered_only = yes
+
+	trigger = {
+		any_country = {
+			has_country_flag = IRON_DAWN_FRA_african_puppet
+			is_subject_of = ROOT
+		}
+	}
+
+	immediate = {
+		hidden_effect = {
+			every_country = {
+				limit = {
+					has_country_flag = IRON_DAWN_FRA_african_puppet
+					is_subject_of = ROOT
+				}
+				every_owned_state = {
+					set_state_flag = IRON_DAWN_FRA_africa_annex_state
+				}
+				ROOT = {
+					annex_country = {
+						target = PREV
+						transfer_troops = yes
+					}
+				}
+			}
+			every_country = {
+				limit = {
+					has_country_flag = IRON_DAWN_FRA_african_puppet
+				}
+				clr_country_flag = IRON_DAWN_FRA_african_puppet
+			}
+			every_owned_state = {
+				limit = { has_state_flag = IRON_DAWN_FRA_africa_annex_state }
+				set_compliance = 70
+				clr_state_flag = IRON_DAWN_FRA_africa_annex_state
+			}
+		}
+	}
+
+	option = {
+		name = iron_dawn_fra_africa.1.a
+	}
+}

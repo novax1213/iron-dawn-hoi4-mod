@@ -1,0 +1,140 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+pe_startup = {
+	pe_load_config = yes
+	clear_array = global.pe_nums
+	for_loop_effect = {
+		start = 1
+		end = 251
+		value = pe_t_n
+		add_to_array = { global.pe_nums = pe_t_n }
+	}
+	set_variable = { global.pe_last_ym = global.year }
+	multiply_variable = { global.pe_last_ym = 12 }
+	set_variable = { global.pe_month_day = global.num_days }
+	if = {
+		limit = {
+			date > 1939.8.1
+			date < 1939.9.1
+		}
+		add_to_variable = { global.pe_last_ym = 7 }
+		subtract_from_variable = { global.pe_month_day = 13 }
+	}
+	pe_clock = yes
+	pe_settle_all = yes
+	set_variable = { global.pe_ready = 1 }
+	if = {
+		limit = {
+			date > 1939.8.1
+			date < 1939.9.1
+		}
+		country_event = {
+			id = pe_step.1
+			days = 2
+		}
+		country_event = {
+			id = pe_step.1
+			days = 7
+		}
+		country_event = {
+			id = pe_step.1
+			days = 12
+		}
+	}
+	else = {
+		pe_plan_all = yes
+	}
+}
+pe_plan_all = {
+	pe_plan = yes
+	every_other_country = {
+		limit = { is_ai = no }
+		pe_plan = yes
+	}
+}
+pe_plan = {
+	country_event = {
+		id = pe_step.1
+		days = 5
+	}
+	country_event = {
+		id = pe_step.1
+		days = 10
+	}
+	country_event = {
+		id = pe_step.1
+		days = 15
+	}
+	country_event = {
+		id = pe_step.1
+		days = 20
+	}
+	country_event = {
+		id = pe_step.1
+		days = 25
+	}
+}
+pe_clock = {
+	set_variable = { global.pe_last_day = global.num_days }
+	set_temp_variable = { pe_t_x = global.num_days }
+	subtract_from_temp_variable = { pe_t_x = global.pe_month_day }
+	set_variable = { global.pe_last_dom = pe_t_x }
+	add_to_variable = { global.pe_last_dom = 1 }
+	divide_temp_variable = { pe_t_x = 5 }
+	round_temp_variable = pe_t_x
+	set_variable = { global.pe_step = pe_t_x }
+	set_variable = { global.pe_slot = global.pe_last_ym }
+	multiply_variable = { global.pe_slot = global.pe_c_parts }
+	add_to_variable = { global.pe_slot = global.pe_step }
+}
+pe_five_days = {
+	set_temp_variable = { pe_t_x = global.num_days }
+	subtract_from_temp_variable = { pe_t_x = global.pe_last_day }
+	if = {
+		limit = { check_variable = { pe_t_x > 0 } }
+		pe_load_config = yes
+		pe_clock = yes
+		pe_settle_world = yes
+	}
+}
+pe_month = {
+	pe_load_config = yes
+	add_to_variable = { global.pe_last_ym = 1 }
+	set_temp_variable = { pe_t_x = global.year }
+	multiply_temp_variable = { pe_t_x = 12 }
+	if = {
+		limit = { check_variable = { global.pe_last_ym < pe_t_x } }
+		set_variable = { global.pe_last_ym = pe_t_x }
+	}
+	set_variable = { global.pe_month_day = global.num_days }
+	pe_clock = yes
+	pe_plan_all = yes
+	pe_settle_world = yes
+}
+pe_settle_world = {
+	pe_settle_all = yes
+	every_country = {
+		limit = {
+			is_ai = no
+			check_variable = { pe_ui_open = 1 }
+		}
+		pe_ui_sort_list = yes
+		pe_ui_chart = yes
+		pe_ui_touch = yes
+	}
+}
+pe_settle_all = {
+	set_temp_variable = { pe_t_x = global.pe_last_ym }
+	modulo_temp_variable = { var = pe_t_x value = 12 }
+	set_variable = { global.pe_last_mon = pe_t_x }
+	add_to_variable = { global.pe_last_mon = 1 }
+	set_temp_variable = { pe_t_y = global.pe_last_ym }
+	subtract_from_temp_variable = { pe_t_y = pe_t_x }
+	divide_temp_variable = { pe_t_y = 12 }
+	round_temp_variable = pe_t_y
+	set_variable = { global.pe_last_year = pe_t_y }
+	pe_inf_init = yes
+	every_country = {
+		pe_settle = yes
+	}
+	pe_ui_world = yes
+}

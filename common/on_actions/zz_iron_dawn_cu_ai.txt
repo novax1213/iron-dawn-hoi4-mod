@@ -1,0 +1,45 @@
+# Iron Dawn: AI China presses the Integrate button itself after The Sky Cannot Have Two Suns, paying the same price as a player
+on_actions = {
+	on_weekly_CHI = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					has_completed_focus = CHI_one_nation_undivided
+					has_completed_focus = CHI_the_sky_cannot_have_two_suns
+				}
+				set_temp_variable = { iron_dawn_cu_cost = 100 }
+				if = {
+					limit = { has_variable = CHI_warlord_integration_pp_cost }
+					set_temp_variable = { iron_dawn_cu_f = CHI_warlord_integration_pp_cost }
+					divide_temp_variable = { iron_dawn_cu_f = 100 }
+					add_to_temp_variable = { iron_dawn_cu_f = 0.5 }
+					clamp_temp_variable = { var = iron_dawn_cu_f min = 0.5 max = 1 }
+					multiply_temp_variable = { iron_dawn_cu_cost = iron_dawn_cu_f }
+					round_temp_variable = iron_dawn_cu_cost
+				}
+				if = {
+					limit = {
+						NOT = { check_variable = { political_power < iron_dawn_cu_cost } }
+						command_power > 24
+						NOT = { any_other_country = { is_subject_of = ROOT has_country_flag = reborn_cu_integrating } }
+					}
+					random_other_country = {
+						limit = {
+							is_subject_of = ROOT
+							is_ai = yes
+							OR = { original_tag = GXC original_tag = YUN original_tag = SHX original_tag = XSM original_tag = SIK original_tag = GDC original_tag = SIC original_tag = XIC original_tag = SND original_tag = HBC original_tag = NXM original_tag = GSM original_tag = KHM original_tag = KUM original_tag = TIB }
+						}
+						set_country_flag = reborn_cu_integrating
+						set_temp_variable = { iron_dawn_cu_pay = iron_dawn_cu_cost }
+						multiply_temp_variable = { iron_dawn_cu_pay = -1 }
+						ROOT = {
+							add_political_power = iron_dawn_cu_pay
+							add_command_power = -25
+						}
+					}
+				}
+			}
+		}
+	}
+}

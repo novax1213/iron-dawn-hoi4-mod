@@ -1,0 +1,545 @@
+# Canonical 25/5/5 composition record and strict v1 user-data API.
+
+DTM_record_begin = {
+	clear_temp_array = dtm_rec_line
+	clear_temp_array = dtm_rec_support
+	clear_temp_array = dtm_rec_reg
+	clear_temp_array = dtm_rec_col_count
+	clear_temp_array = dtm_rec_col_group
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		add_to_temp_array = { dtm_rec_line = -1 }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		add_to_temp_array = { dtm_rec_support = -1 }
+		add_to_temp_array = { dtm_rec_reg = -1 }
+		add_to_temp_array = { dtm_rec_col_count = 0 }
+		add_to_temp_array = { dtm_rec_col_group = -1 }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_valid = 0 }
+	set_temp_variable = { dtm_rec_cost = 0 }
+	set_temp_variable = { dtm_rec_source_id = 0 }
+	set_temp_variable = { dtm_rec_category = 0 }
+	set_temp_variable = { dtm_rec_stage = 0 }
+	set_temp_variable = { dtm_rec_icon = -1 }
+	set_temp_variable = { dtm_rec_name_a = 0 }
+	set_temp_variable = { dtm_rec_name_b = 0 }
+	set_temp_variable = { dtm_rec_description = 0 }
+}
+
+DTM_materialize_record = {
+	DTM_record_begin = yes
+	if = {
+		limit = { check_variable = { dtm_load_id > 0 } check_variable = { dtm_load_id < 100 } }
+		DTM_materialize_builtin = yes
+	}
+	else_if = {
+		limit = { check_variable = { dtm_load_id > 100 } check_variable = { dtm_load_id < 151 } }
+		DTM_materialize_user = yes
+	}
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } }
+		DTM_validate_record = yes
+		set_temp_variable = { dtm_rec_source_id = dtm_load_id }
+		set_temp_variable = { dtm_rec_category = global.dtm_cat^dtm_load_id }
+		set_temp_variable = { dtm_rec_stage = global.dtm_stage^dtm_load_id }
+		set_temp_variable = { dtm_rec_icon = global.dtm_icon^dtm_load_id }
+		set_temp_variable = { dtm_rec_name_a = global.dtm_uname_a^dtm_load_id }
+		set_temp_variable = { dtm_rec_name_b = global.dtm_uname_b^dtm_load_id }
+		set_temp_variable = { dtm_rec_description = global.dtm_udesc^dtm_load_id }
+	}
+}
+
+DTM_validate_record = {
+	set_temp_variable = { dtm_rec_valid = 1 }
+	if = { limit = { NOT = { check_variable = { dtm_rec_line^num = 25 } } } set_temp_variable = { dtm_rec_valid = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_rec_support^num = 5 } } } set_temp_variable = { dtm_rec_valid = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_rec_reg^num = 5 } } } set_temp_variable = { dtm_rec_valid = 0 } }
+	set_temp_variable = { dtm_rec_line_count = 0 }
+	set_temp_variable = { dtm_rec_support_count = 0 }
+	set_temp_variable = { dtm_rec_reg_count = 0 }
+	set_temp_variable = { dtm_rec_x = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_x < 5 } }
+		set_temp_variable = { dtm_rec_y = 0 }
+		set_temp_variable = { dtm_rec_seen_empty = 0 }
+		set_temp_variable = { dtm_rec_this_group = -1 }
+		set_temp_variable = { dtm_rec_this_count = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_y < 5 } }
+			set_temp_variable = { dtm_rec_i = dtm_rec_x }
+			multiply_temp_variable = { dtm_rec_i = 5 }
+			add_to_temp_variable = { dtm_rec_i = dtm_rec_y }
+			set_temp_variable = { dtm_line_type = dtm_rec_line^dtm_rec_i }
+			if = {
+				limit = { OR = { check_variable = { dtm_line_type < -1 } check_variable = { dtm_line_type > global.dtm_line_max_id } } }
+				set_temp_variable = { dtm_rec_valid = 0 }
+			}
+			else_if = {
+				limit = { check_variable = { dtm_line_type = -1 } }
+				set_temp_variable = { dtm_rec_seen_empty = 1 }
+			}
+			else = {
+				if = { limit = { check_variable = { dtm_rec_seen_empty = 1 } } set_temp_variable = { dtm_rec_valid = 0 } }
+				DTM_catalog_line_group = yes
+				if = { limit = { check_variable = { dtm_rec_this_group = -1 } } set_temp_variable = { dtm_rec_this_group = dtm_line_group } }
+				else_if = { limit = { NOT = { check_variable = { dtm_rec_this_group = dtm_line_group } } } set_temp_variable = { dtm_rec_valid = 0 } }
+				add_to_temp_variable = { dtm_rec_this_count = 1 }
+				add_to_temp_variable = { dtm_rec_line_count = 1 }
+			}
+			add_to_temp_variable = { dtm_rec_y = 1 }
+		}
+		set_temp_variable = { dtm_rec_col_count^dtm_rec_x = dtm_rec_this_count }
+		set_temp_variable = { dtm_rec_col_group^dtm_rec_x = dtm_rec_this_group }
+		add_to_temp_variable = { dtm_rec_x = 1 }
+	}
+	if = { limit = { check_variable = { dtm_rec_line_count < 1 } } set_temp_variable = { dtm_rec_valid = 0 } }
+
+	set_temp_variable = { dtm_rec_seen_empty = 0 }
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_temp_variable = { dtm_support_a = dtm_rec_support^dtm_rec_i }
+		if = {
+			limit = { OR = { check_variable = { dtm_support_a < -1 } check_variable = { dtm_support_a > global.dtm_support_max_id } } }
+			set_temp_variable = { dtm_rec_valid = 0 }
+		}
+		else_if = { limit = { check_variable = { dtm_support_a = -1 } } set_temp_variable = { dtm_rec_seen_empty = 1 } }
+		else = {
+			if = { limit = { check_variable = { dtm_rec_seen_empty = 1 } } set_temp_variable = { dtm_rec_valid = 0 } }
+			add_to_temp_variable = { dtm_rec_support_count = 1 }
+			set_temp_variable = { dtm_rec_j = 0 }
+			while_loop_effect = {
+				limit = { check_variable = { dtm_rec_j < dtm_rec_i } }
+				set_temp_variable = { dtm_support_b = dtm_rec_support^dtm_rec_j }
+				DTM_catalog_support_conflict = yes
+				if = { limit = { check_variable = { dtm_support_conflict = 1 } } set_temp_variable = { dtm_rec_valid = 0 } }
+				add_to_temp_variable = { dtm_rec_j = 1 }
+			}
+		}
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_temp_variable = { dtm_reg_type = dtm_rec_reg^dtm_rec_i }
+		if = {
+			limit = { OR = { check_variable = { dtm_reg_type < -1 } check_variable = { dtm_reg_type > global.dtm_regimental_max_id } } }
+			set_temp_variable = { dtm_rec_valid = 0 }
+		}
+		else_if = {
+			limit = { check_variable = { dtm_reg_type > -1 } }
+			add_to_temp_variable = { dtm_rec_reg_count = 1 }
+			if = { limit = { check_variable = { dtm_rec_col_count^dtm_rec_i < 3 } } set_temp_variable = { dtm_rec_valid = 0 } }
+			set_temp_variable = { dtm_line_group = dtm_rec_col_group^dtm_rec_i }
+			DTM_catalog_reg_allows_group = yes
+			if = { limit = { check_variable = { dtm_reg_group_ok = 0 } } set_temp_variable = { dtm_rec_valid = 0 } }
+		}
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+
+	set_temp_variable = { dtm_rec_cost = dtm_rec_line_count }
+	multiply_temp_variable = { dtm_rec_cost = 5 }
+	set_temp_variable = { dtm_rec_cost_support = dtm_rec_support_count }
+	multiply_temp_variable = { dtm_rec_cost_support = 10 }
+	add_to_temp_variable = { dtm_rec_cost = dtm_rec_cost_support }
+	set_temp_variable = { dtm_rec_cost_reg = dtm_rec_reg_count }
+	multiply_temp_variable = { dtm_rec_cost_reg = 5 }
+	add_to_temp_variable = { dtm_rec_cost = dtm_rec_cost_reg }
+	set_temp_variable = { dtm_rec_cost = 0 }
+}
+
+# Technology validation is separate from structural validation so Ctrl+Shift
+# can bypass only research requirements. Error arrays are display-order arrays:
+# line is row-major for both preview matrices; support/regimental are 0-4.
+# The two panes mark unavailable units independently, because they can be
+# showing different compositions: the Designer holds whatever is being edited,
+# the detail pane holds whatever is selected in the list.
+DTM_clear_exp_tech_errors = {
+	clear_array = dtm_exp_cellerr
+	resize_array = { array = dtm_exp_cellerr size = 25 value = 0 }
+	clear_array = dtm_exp_superr
+	resize_array = { array = dtm_exp_superr size = 5 value = 0 }
+	clear_array = dtm_exp_regerr
+	resize_array = { array = dtm_exp_regerr size = 5 value = 0 }
+}
+
+DTM_clear_det_tech_errors = {
+	clear_array = dtm_det_cellerr
+	resize_array = { array = dtm_det_cellerr size = 25 value = 0 }
+	clear_array = dtm_det_superr
+	resize_array = { array = dtm_det_superr size = 5 value = 0 }
+	clear_array = dtm_det_regerr
+	resize_array = { array = dtm_det_regerr size = 5 value = 0 }
+}
+
+DTM_clear_tech_errors = {
+	DTM_clear_exp_tech_errors = yes
+	DTM_clear_det_tech_errors = yes
+	set_temp_variable = { dtm_tech_ok = 1 }
+}
+
+# Marks the detail pane's unavailable units as soon as a template is selected,
+# the way a design tab marks its module cells, rather than waiting for the
+# player to press Add to Country and be told. The Designer's own marks are
+# cleared again afterwards: it is not showing this template.
+DTM_detail_tech_preview = {
+	DTM_validate_technology = yes
+	DTM_clear_exp_tech_errors = yes
+}
+
+DTM_validate_technology = {
+	DTM_clear_tech_errors = yes
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } }
+		set_temp_variable = { dtm_rec_i = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 25 } }
+			set_temp_variable = { dtm_tech_type = dtm_rec_line^dtm_rec_i }
+			if = {
+				limit = { check_variable = { dtm_tech_type > -1 } }
+				DTM_catalog_line_tech = yes
+				if = {
+					limit = { check_variable = { dtm_tech_available = 0 } }
+					set_temp_variable = { dtm_tech_ok = 0 }
+					set_temp_variable = { dtm_rec_y = dtm_rec_i }
+					modulo_temp_variable = { dtm_rec_y = 5 }
+					set_temp_variable = { dtm_rec_x = dtm_rec_i }
+					subtract_from_temp_variable = { dtm_rec_x = dtm_rec_y }
+					divide_temp_variable = { dtm_rec_x = 5 }
+					set_temp_variable = { dtm_rec_row_major = dtm_rec_y }
+					multiply_temp_variable = { dtm_rec_row_major = 5 }
+					add_to_temp_variable = { dtm_rec_row_major = dtm_rec_x }
+					set_variable = { dtm_exp_cellerr^dtm_rec_row_major = 1 }
+					set_variable = { dtm_det_cellerr^dtm_rec_row_major = 1 }
+				}
+			}
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+		set_temp_variable = { dtm_rec_i = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 5 } }
+			set_temp_variable = { dtm_tech_type = dtm_rec_support^dtm_rec_i }
+			if = {
+				limit = { check_variable = { dtm_tech_type > -1 } }
+				DTM_catalog_support_tech = yes
+				if = { limit = { check_variable = { dtm_tech_available = 0 } } set_temp_variable = { dtm_tech_ok = 0 } set_variable = { dtm_exp_superr^dtm_rec_i = 1 } set_variable = { dtm_det_superr^dtm_rec_i = 1 } }
+			}
+			set_temp_variable = { dtm_tech_type = dtm_rec_reg^dtm_rec_i }
+			if = {
+				limit = { check_variable = { dtm_tech_type > -1 } }
+				DTM_catalog_reg_tech = yes
+				if = { limit = { check_variable = { dtm_tech_available = 0 } } set_temp_variable = { dtm_tech_ok = 0 } set_variable = { dtm_exp_regerr^dtm_rec_i = 1 } set_variable = { dtm_det_regerr^dtm_rec_i = 1 } }
+			}
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+	}
+	else = { set_temp_variable = { dtm_tech_ok = 0 } }
+	if = {
+		limit = { check_variable = { dtm_bypass_tech = 1 } }
+		DTM_clear_tech_errors = yes
+	}
+}
+
+DTM_init_user_registry = {
+	clear_array = global.dtm_user_slot_ids
+	clear_array = global.dtm_user_line
+	resize_array = { array = global.dtm_user_line size = 1250 value = -1 }
+	clear_array = global.dtm_user_support
+	resize_array = { array = global.dtm_user_support size = 250 value = -1 }
+	clear_array = global.dtm_user_reg
+	resize_array = { array = global.dtm_user_reg size = 250 value = -1 }
+	set_variable = { global.dtm_user_count = 0 }
+	set_variable = { global.dtm_user_invalid = 0 }
+	set_variable = { dtm_companion_present = 0 }
+	set_temp_variable = { dtm_u_open = 0 }
+	DTM_user_templates_custom = yes
+}
+
+DTM_user_entry_begin = {
+	set_temp_variable = { dtm_u_open = 1 }
+	set_temp_variable = { dtm_u_format = 0 }
+	set_temp_variable = { dtm_u_name_a = 0 }
+	set_temp_variable = { dtm_u_name_b = 0 }
+	set_temp_variable = { dtm_u_description = 0 }
+	set_temp_variable = { dtm_u_category = 1 }
+	set_temp_variable = { dtm_u_stage = 1 }
+	set_temp_variable = { dtm_u_icon = -1 }
+	clear_temp_array = dtm_u_line
+	clear_temp_array = dtm_u_support
+	clear_temp_array = dtm_u_reg
+}
+
+DTM_user_entry_commit = {
+	set_temp_variable = { dtm_u_metadata_ok = 1 }
+	if = { limit = { NOT = { check_variable = { dtm_u_open = 1 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_u_format = 1 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_u_line^num = 25 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_u_support^num = 5 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { NOT = { check_variable = { dtm_u_reg^num = 5 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_u_name_a < 0 } check_variable = { dtm_u_name_a > 25 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_u_name_b < 1 } check_variable = { dtm_u_name_b > 27 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_u_description < 0 } check_variable = { dtm_u_description > 20 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_u_category < 1 } check_variable = { dtm_u_category > 5 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_u_stage < 1 } check_variable = { dtm_u_stage > 3 } } } set_temp_variable = { dtm_u_metadata_ok = 0 } }
+	if = {
+		limit = { NOT = { OR = { check_variable = { dtm_u_icon = -1 } AND = { check_variable = { dtm_u_icon > -1 } check_variable = { dtm_u_icon < 44 } } AND = { check_variable = { dtm_u_icon > 64 } check_variable = { dtm_u_icon < 122 } } } } }
+		set_temp_variable = { dtm_u_metadata_ok = 0 }
+	}
+	if = {
+		limit = { check_variable = { dtm_u_metadata_ok = 1 } }
+		DTM_record_begin = yes
+		set_temp_variable = { dtm_rec_i = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 25 } }
+			set_temp_variable = { dtm_rec_line^dtm_rec_i = dtm_u_line^dtm_rec_i }
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+		set_temp_variable = { dtm_rec_i = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 5 } }
+			set_temp_variable = { dtm_rec_support^dtm_rec_i = dtm_u_support^dtm_rec_i }
+			set_temp_variable = { dtm_rec_reg^dtm_rec_i = dtm_u_reg^dtm_rec_i }
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+		DTM_validate_record = yes
+	}
+	else = { set_temp_variable = { dtm_rec_valid = 0 } }
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } check_variable = { global.dtm_user_count < 50 } }
+		DTM_store_user_record = yes
+	}
+	else = {
+		add_to_variable = { global.dtm_user_invalid = 1 }
+		log = "DTM-IMPORT rejected invalid, unsupported, or over-capacity v1 entry"
+	}
+	set_temp_variable = { dtm_u_open = 0 }
+}
+
+DTM_store_user_record = {
+	set_temp_variable = { dtm_user_index = global.dtm_user_count }
+	set_temp_variable = { dtm_user_id = dtm_user_index }
+	add_to_temp_variable = { dtm_user_id = 101 }
+	add_to_array = { global.dtm_user_slot_ids = dtm_user_id }
+	set_variable = { global.dtm_slot^dtm_user_id = global.dtm_user_count }
+	add_to_variable = { global.dtm_slot^dtm_user_id = 1 }
+	set_variable = { global.dtm_cost^dtm_user_id = dtm_rec_cost }
+	set_variable = { global.dtm_cat^dtm_user_id = dtm_u_category }
+	set_variable = { global.dtm_stage^dtm_user_id = dtm_u_stage }
+	set_variable = { global.dtm_uname_a^dtm_user_id = dtm_u_name_a }
+	set_variable = { global.dtm_uname_b^dtm_user_id = dtm_u_name_b }
+	set_variable = { global.dtm_udesc^dtm_user_id = dtm_u_description }
+	set_variable = { global.dtm_icon^dtm_user_id = dtm_u_icon }
+	set_temp_variable = { dtm_rec_i = 0 }
+	set_temp_variable = { dtm_user_base = dtm_user_index }
+	multiply_temp_variable = { dtm_user_base = 25 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		set_temp_variable = { dtm_user_flat = dtm_user_base }
+		add_to_temp_variable = { dtm_user_flat = dtm_rec_i }
+		set_variable = { global.dtm_user_line^dtm_user_flat = dtm_rec_line^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	set_temp_variable = { dtm_user_base = dtm_user_index }
+	multiply_temp_variable = { dtm_user_base = 5 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_temp_variable = { dtm_user_flat = dtm_user_base }
+		add_to_temp_variable = { dtm_user_flat = dtm_rec_i }
+		set_variable = { global.dtm_user_support^dtm_user_flat = dtm_rec_support^dtm_rec_i }
+		set_variable = { global.dtm_user_reg^dtm_user_flat = dtm_rec_reg^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	add_to_variable = { global.dtm_user_count = 1 }
+}
+
+DTM_materialize_user = {
+	set_temp_variable = { dtm_user_index = dtm_load_id }
+	subtract_from_temp_variable = { dtm_user_index = 101 }
+	if = {
+		limit = { check_variable = { dtm_user_index > -1 } check_variable = { dtm_user_index < global.dtm_user_count } }
+		set_temp_variable = { dtm_rec_i = 0 }
+		set_temp_variable = { dtm_user_base = dtm_user_index }
+		multiply_temp_variable = { dtm_user_base = 25 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 25 } }
+			set_temp_variable = { dtm_user_flat = dtm_user_base }
+			add_to_temp_variable = { dtm_user_flat = dtm_rec_i }
+			set_temp_variable = { dtm_rec_line^dtm_rec_i = global.dtm_user_line^dtm_user_flat }
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+		set_temp_variable = { dtm_rec_i = 0 }
+		set_temp_variable = { dtm_user_base = dtm_user_index }
+		multiply_temp_variable = { dtm_user_base = 5 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_rec_i < 5 } }
+			set_temp_variable = { dtm_user_flat = dtm_user_base }
+			add_to_temp_variable = { dtm_user_flat = dtm_rec_i }
+			set_temp_variable = { dtm_rec_support^dtm_rec_i = global.dtm_user_support^dtm_user_flat }
+			set_temp_variable = { dtm_rec_reg^dtm_rec_i = global.dtm_user_reg^dtm_user_flat }
+			add_to_temp_variable = { dtm_rec_i = 1 }
+		}
+		set_temp_variable = { dtm_rec_valid = 1 }
+	}
+}
+
+DTM_record_to_builder = {
+	clear_temp_array = dtm_ub_r
+	clear_temp_array = dtm_ub_s
+	clear_temp_array = dtm_ub_g
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		add_to_temp_array = { dtm_ub_r = dtm_rec_line^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		add_to_temp_array = { dtm_ub_s = dtm_rec_support^dtm_rec_i }
+		add_to_temp_array = { dtm_ub_g = dtm_rec_reg^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+}
+
+DTM_record_to_designer = {
+	DTM_exp_clear = yes
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		set_temp_variable = { dtm_rec_y = dtm_rec_i }
+		modulo_temp_variable = { dtm_rec_y = 5 }
+		set_temp_variable = { dtm_rec_x = dtm_rec_i }
+		subtract_from_temp_variable = { dtm_rec_x = dtm_rec_y }
+		divide_temp_variable = { dtm_rec_x = 5 }
+		set_temp_variable = { dtm_rec_row_major = dtm_rec_y }
+		multiply_temp_variable = { dtm_rec_row_major = 5 }
+		add_to_temp_variable = { dtm_rec_row_major = dtm_rec_x }
+		set_variable = { dtm_exp_grid^dtm_rec_row_major = dtm_rec_line^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_variable = { dtm_exp_supslots^dtm_rec_i = dtm_rec_support^dtm_rec_i }
+		set_variable = { dtm_exp_regslots^dtm_rec_i = dtm_rec_reg^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+}
+
+DTM_designer_to_record = {
+	DTM_record_begin = yes
+	set_temp_variable = { dtm_rec_category = dtm_exp_export_cat }
+	set_temp_variable = { dtm_rec_stage = dtm_exp_export_stage }
+	set_temp_variable = { dtm_rec_icon = dtm_exp_icon }
+	set_temp_variable = { dtm_rec_name_a = dtm_exp_name_a }
+	set_temp_variable = { dtm_rec_name_b = dtm_exp_name_b }
+	set_temp_variable = { dtm_rec_description = dtm_exp_desc }
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		set_temp_variable = { dtm_rec_y = dtm_rec_i }
+		modulo_temp_variable = { dtm_rec_y = 5 }
+		set_temp_variable = { dtm_rec_x = dtm_rec_i }
+		subtract_from_temp_variable = { dtm_rec_x = dtm_rec_y }
+		divide_temp_variable = { dtm_rec_x = 5 }
+		set_temp_variable = { dtm_rec_row_major = dtm_rec_y }
+		multiply_temp_variable = { dtm_rec_row_major = 5 }
+		add_to_temp_variable = { dtm_rec_row_major = dtm_rec_x }
+		set_temp_variable = { dtm_rec_line^dtm_rec_i = dtm_exp_grid^dtm_rec_row_major }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_temp_variable = { dtm_rec_support^dtm_rec_i = dtm_exp_supslots^dtm_rec_i }
+		set_temp_variable = { dtm_rec_reg^dtm_rec_i = dtm_exp_regslots^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	DTM_validate_record = yes
+}
+
+DTM_record_to_detail = {
+	clear_array = dtm_det_cell
+	resize_array = { array = dtm_det_cell size = 25 value = -1 }
+	clear_array = dtm_det_sup
+	resize_array = { array = dtm_det_sup size = 5 value = -1 }
+	clear_array = dtm_det_reg
+	resize_array = { array = dtm_det_reg size = 5 value = -1 }
+	set_variable = { dtm_det_icon = dtm_rec_icon }
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		set_temp_variable = { dtm_rec_y = dtm_rec_i }
+		modulo_temp_variable = { dtm_rec_y = 5 }
+		set_temp_variable = { dtm_rec_x = dtm_rec_i }
+		subtract_from_temp_variable = { dtm_rec_x = dtm_rec_y }
+		divide_temp_variable = { dtm_rec_x = 5 }
+		set_temp_variable = { dtm_rec_row_major = dtm_rec_y }
+		multiply_temp_variable = { dtm_rec_row_major = 5 }
+		add_to_temp_variable = { dtm_rec_row_major = dtm_rec_x }
+		set_variable = { dtm_det_cell^dtm_rec_row_major = dtm_rec_line^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_variable = { dtm_det_sup^dtm_rec_i = dtm_rec_support^dtm_rec_i }
+		set_variable = { dtm_det_reg^dtm_rec_i = dtm_rec_reg^dtm_rec_i }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	DTM_record_detail_stats = yes
+}
+
+DTM_record_detail_stats = {
+	set_variable = { dtm_det_bats = dtm_rec_line_count }
+	set_variable = { dtm_det_sups = dtm_rec_support_count }
+	set_variable = { dtm_det_regs = dtm_rec_reg_count }
+	set_variable = { dtm_det_width = 0 }
+	set_variable = { dtm_det_hp = 0 }
+	set_variable = { dtm_det_org = 0 }
+	set_temp_variable = { dtm_det_orgsum = 0 }
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 25 } }
+		set_temp_variable = { dtm_rec_type = dtm_rec_line^dtm_rec_i }
+		if = {
+			limit = { check_variable = { dtm_rec_type > -1 } }
+			add_to_variable = { dtm_det_width = global.dtm_exp_line_w^dtm_rec_type }
+			add_to_variable = { dtm_det_hp = global.dtm_exp_hp_l^dtm_rec_type }
+			add_to_temp_variable = { dtm_det_orgsum = global.dtm_exp_org_l^dtm_rec_type }
+		}
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_rec_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_rec_i < 5 } }
+		set_temp_variable = { dtm_rec_type = dtm_rec_support^dtm_rec_i }
+		if = { limit = { check_variable = { dtm_rec_type > -1 } } add_to_variable = { dtm_det_hp = global.dtm_exp_hp_s^dtm_rec_type } add_to_temp_variable = { dtm_det_orgsum = global.dtm_exp_org_s^dtm_rec_type } }
+		set_temp_variable = { dtm_rec_type = dtm_rec_reg^dtm_rec_i }
+		if = { limit = { check_variable = { dtm_rec_type > -1 } } add_to_variable = { dtm_det_hp = global.dtm_exp_hp_r^dtm_rec_type } add_to_temp_variable = { dtm_det_orgsum = global.dtm_exp_org_r^dtm_rec_type } }
+		add_to_temp_variable = { dtm_rec_i = 1 }
+	}
+	set_temp_variable = { dtm_det_units = dtm_rec_line_count }
+	add_to_temp_variable = { dtm_det_units = dtm_rec_support_count }
+	add_to_temp_variable = { dtm_det_units = dtm_rec_reg_count }
+	if = { limit = { check_variable = { dtm_det_units > 0 } } set_variable = { dtm_det_org = dtm_det_orgsum } divide_variable = { dtm_det_org = dtm_det_units } }
+	clear_array = dtm_det_cellbgf
+	for_each_loop = { array = dtm_det_cell if = { limit = { check_variable = { v > -1 } } add_to_array = { dtm_det_cellbgf = 1 } } else = { add_to_array = { dtm_det_cellbgf = 2 } } }
+	clear_array = dtm_det_supbgf
+	for_each_loop = { array = dtm_det_sup if = { limit = { check_variable = { v > -1 } } add_to_array = { dtm_det_supbgf = 1 } } else = { add_to_array = { dtm_det_supbgf = 2 } } }
+	clear_array = dtm_det_regbgf
+	for_each_loop = { array = dtm_det_reg if = { limit = { check_variable = { v > -1 } } add_to_array = { dtm_det_regbgf = 1 } } else = { add_to_array = { dtm_det_regbgf = 2 } } }
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Optional companion override point. The companion defines the same effect in a
+# later-loading file, marks dtm_companion_present, then commits v1 entries.
+DTM_user_templates_custom = { }

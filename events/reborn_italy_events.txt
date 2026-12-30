@@ -1,0 +1,98 @@
+add_namespace = reborn_italy
+
+# target: Italy offers protection (becoming its subject)
+country_event = {
+	id = reborn_italy.1
+	title = reborn_italy.1.t
+	desc = reborn_italy.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { # accept (Greece never accepts)
+		name = reborn_italy.1.a
+		trigger = { NOT = { original_tag = GRE } }
+		ai_chance = { base = 70 }
+		FROM = {
+			puppet = ROOT
+			country_event = { id = reborn_italy.2 hours = 2 }
+		}
+		# Iron Dawn: lands of a Mare Nostrum protectorate keep the compliance saved in the Mare Nostrum screen when annexed
+		if = { limit = { original_tag = ALB } set_global_flag = reborn_im_bonus_ALB }
+		if = { limit = { original_tag = YUG } set_global_flag = reborn_im_bonus_YUG }
+		if = { limit = { original_tag = BUL } set_global_flag = reborn_im_bonus_BUL }
+	}
+	option = { # refuse
+		name = reborn_italy.1.b
+		ai_chance = { base = 30 }
+		if = {
+			limit = { original_tag = ALB }
+			FROM = { set_variable = { reborn_im_inf_ALB = 50 } add_to_variable = { reborn_im_dirty = 1 } }
+		}
+		if = {
+			limit = { original_tag = GRE }
+			FROM = { set_variable = { reborn_im_inf_GRE = 50 } add_to_variable = { reborn_im_dirty = 1 } }
+		}
+		if = {
+			limit = { original_tag = YUG }
+			FROM = { set_variable = { reborn_im_inf_YUG = 50 } add_to_variable = { reborn_im_dirty = 1 } }
+		}
+		if = {
+			limit = { original_tag = BUL }
+			FROM = { set_variable = { reborn_im_inf_BUL = 50 } add_to_variable = { reborn_im_dirty = 1 } }
+		}
+		FROM = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+		FROM = { country_event = { id = reborn_italy.3 hours = 2 } }
+		# Iron Dawn: Greek lands Italy wins after this refusal settle without resistance
+		if = { limit = { original_tag = GRE } set_global_flag = reborn_im_bonus_GRE }
+	}
+}
+
+country_event = {
+	id = reborn_italy.2
+	title = reborn_italy.2.t
+	desc = reborn_italy.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_italy.2.a }
+}
+
+country_event = {
+	id = reborn_italy.3
+	title = reborn_italy.3.t
+	desc = reborn_italy.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_italy.3.a }
+}
+
+# test cheats for the Mare Nostrum screen, only fired from the console: event hile.1 / event hile.2
+add_namespace = hile
+country_event = {
+	id = hile.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		set_variable = { reborn_im_inf_ALB = 100 }
+		set_variable = { reborn_im_inf_GRE = 100 }
+		set_variable = { reborn_im_inf_YUG = 100 }
+		set_variable = { reborn_im_inf_BUL = 100 }
+		add_to_variable = { reborn_im_dirty = 1 }
+	}
+	option = { name = reborn_italy.2.a }
+}
+country_event = {
+	id = hile.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_country_flag = reborn_im_hile }
+			clr_country_flag = reborn_im_hile
+		}
+		else = {
+			set_country_flag = reborn_im_hile
+		}
+		reborn_im_bars = yes
+	}
+	option = { name = reborn_italy.2.a }
+}

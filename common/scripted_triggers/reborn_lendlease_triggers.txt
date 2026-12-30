@@ -1,0 +1,15 @@
+# Iron Dawn: Lend-Lease (scope: USA)
+reborn_ll_can_ship = {
+	custom_trigger_tooltip = {
+		tooltip = REBORN_LL_BLOCKED_TT
+		NOT = { has_country_flag = reborn_ll_blocked }
+	}
+	custom_trigger_tooltip = {
+		tooltip = REBORN_LL_TARGET_TT
+		has_variable = reborn_ll_target
+		var:reborn_ll_target = {
+			exists = yes
+			is_in_faction_with = ROOT
+		}
+	}
+}

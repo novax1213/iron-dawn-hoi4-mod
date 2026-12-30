@@ -1,0 +1,30 @@
+on_actions = {
+	on_daily_TUN = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_idea = TUN_ahmad_ii_idea
+						has_idea = TUN_ahmad_ii_idea_upgraded
+					}
+					date > 1942.06.18
+				}
+				country_event = tunisia.8
+			}
+		}
+	}
+
+	on_unit_leader_created = {
+		effect = {
+			character = {
+				if = {
+					limit = {
+						is_army_leader = yes
+						FROM = { has_completed_focus = TUN_masters_of_desert_warfare }
+					}
+					ROOT = { add_unit_leader_trait = desert_fox }
+				}
+			}
+		}
+	}
+}

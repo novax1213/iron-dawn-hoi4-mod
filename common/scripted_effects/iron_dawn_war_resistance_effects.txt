@@ -1,0 +1,17 @@
+# Iron Dawn: scope is the occupier. Occupied states of kindred cultures get the reduced wartime resistance modifier.
+iron_dawn_war_resistance_kin_check = {
+	every_controlled_state = {
+		limit = { OR = { NOT = { is_owned_by = ROOT } has_dynamic_modifier = { modifier = iron_dawn_war_resistance_kin } } }
+		if = {
+			limit = { NOT = { is_owned_by = ROOT } iron_dawn_heritage_occupation_eligible = yes }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_war_resistance_kin } } }
+				add_dynamic_modifier = { modifier = iron_dawn_war_resistance_kin }
+			}
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = iron_dawn_war_resistance_kin } }
+			remove_dynamic_modifier = { modifier = iron_dawn_war_resistance_kin }
+		}
+	}
+}

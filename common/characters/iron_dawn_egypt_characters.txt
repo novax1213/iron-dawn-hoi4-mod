@@ -1,0 +1,180 @@
+# Iron Dawn: historical Egyptian advisors and commanders
+characters = {
+	EGY_ho_mahmoud_el_nokrashy = {
+		name = "Mahmoud El Nokrashy Pasha"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/reborn_cmd/EGY_mahmoud_el_nokrashy.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_mahmoud_el_nokrashy_small.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = EGY_ho_mahmoud_el_nokrashy_adv
+			allowed = { original_tag = EGY }
+			traits = { silent_workhorse }
+			cost = 150
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_makram_ebeid = {
+		name = "Makram Ebeid Pasha"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/reborn_cmd/EGY_makram_ebeid.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_makram_ebeid_small.dds"
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = EGY_ho_makram_ebeid_adv
+			allowed = { original_tag = EGY }
+			traits = { compassionate_gentleman }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_ali_moustafa_mosharafa = {
+		name = "Ali Moustafa Mosharafa"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/reborn_cmd/EGY_ali_moustafa_mosharafa.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_ali_moustafa_mosharafa_small.dds"
+			}
+		}
+		advisor = {
+			slot = theorist
+			idea_token = EGY_ho_ali_moustafa_mosharafa_adv
+			allowed = { original_tag = EGY }
+			traits = { nuclear_scientist }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_aziz_ali_al_misri = {
+		name = "Aziz Ali al-Misri"
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/EGY_aziz_ali_al_misri.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_aziz_ali_al_misri_small.dds"
+			}
+		}
+		corps_commander = {
+			traits = { old_guard politically_connected }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+			legacy_id = -1
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = EGY_ho_aziz_ali_al_misri_adv
+			ledger = army
+			allowed = { original_tag = EGY }
+			traits = { army_chief_reform_1 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_mohamed_haidar = {
+		name = "Mohamed Haidar Pasha"
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/EGY_mohamed_haidar.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_mohamed_haidar_small.dds"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer politically_connected }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = EGY_ho_mohamed_haidar_adv
+			ledger = army
+			allowed = { original_tag = EGY }
+			traits = { army_logistics_1 }
+			cost = 50
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_ahmed_abdel_aziz = {
+		name = "Ahmed Abdel Aziz"
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/EGY_ahmed_abdel_aziz.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_ahmed_abdel_aziz_small.dds"
+			}
+		}
+		corps_commander = {
+			traits = { cavalry_officer trickster }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 1
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = EGY_ho_ahmed_abdel_aziz_adv
+			ledger = army
+			allowed = { original_tag = EGY }
+			traits = { army_cavalry_1 }
+			cost = 50
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_suleiman_ezzat = {
+		name = "Suleiman Ezzat"
+		portraits = {
+			navy = {
+				large = "gfx/leaders/reborn_cmd/EGY_suleiman_ezzat.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_suleiman_ezzat_small.dds"
+			}
+		}
+		navy_leader = {
+			traits = { blockade_runner }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = -1
+		}
+		advisor = {
+			slot = high_command
+			idea_token = EGY_ho_suleiman_ezzat_adv
+			ledger = navy
+			allowed = { original_tag = EGY }
+			traits = { navy_screen_1 }
+			cost = 50
+			ai_will_do = { factor = 1 }
+		}
+	}
+	EGY_ho_mohamed_sidky_mahmoud = {
+		name = "Mohamed Sidky Mahmoud"
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/EGY_mohamed_sidky_mahmoud.dds"
+				small = "gfx/leaders/reborn_cmd/EGY_mohamed_sidky_mahmoud_small.dds"
+			}
+		}
+		advisor = {
+			slot = air_chief
+			idea_token = EGY_ho_mohamed_sidky_mahmoud_adv
+			ledger = air
+			allowed = { original_tag = EGY }
+			traits = { air_chief_reform_1 }
+			cost = 100
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

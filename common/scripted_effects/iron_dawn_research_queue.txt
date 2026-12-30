@@ -1,0 +1,39 @@
+iron_dawn_rq_swap_down = {
+	set_temp_variable = { iron_dawn_rq_next_index = iron_dawn_rq_swap_index }
+	add_to_temp_variable = { iron_dawn_rq_next_index = 1 }
+	if = {
+		limit = {
+			check_variable = { iron_dawn_rq_swap_index > -1 }
+			check_variable = { iron_dawn_rq_next_index < iron_dawn_rq_queue^num }
+		}
+		set_temp_variable = { iron_dawn_rq_first = iron_dawn_rq_queue^iron_dawn_rq_swap_index }
+		set_temp_variable = { iron_dawn_rq_second = iron_dawn_rq_queue^iron_dawn_rq_next_index }
+		set_variable = { iron_dawn_rq_queue^iron_dawn_rq_swap_index = iron_dawn_rq_second }
+		set_variable = { iron_dawn_rq_queue^iron_dawn_rq_next_index = iron_dawn_rq_first }
+		iron_dawn_rq_refresh = yes
+	}
+}
+
+# Drop finished items without ever changing the player's real research slots.
+iron_dawn_rq_prune = {
+	set_temp_variable = { iron_dawn_rq_prune_index = iron_dawn_rq_queue^num }
+	subtract_from_temp_variable = { iron_dawn_rq_prune_index = 1 }
+	while_loop_effect = {
+		limit = { check_variable = { iron_dawn_rq_prune_index > -1 } }
+		set_temp_variable = { iron_dawn_rq_prune_id = iron_dawn_rq_queue^iron_dawn_rq_prune_index }
+		if = {
+			limit = {
+				NOT = { meta_trigger = { text = { iron_dawn_rq_open_[ID] = yes } ID = "[?iron_dawn_rq_prune_id|0]" } }
+			}
+			remove_from_array = { array = iron_dawn_rq_queue index = iron_dawn_rq_prune_index }
+			iron_dawn_rq_refresh = yes
+		}
+		subtract_from_temp_variable = { iron_dawn_rq_prune_index = 1 }
+	}
+}
+
+iron_dawn_rq_refresh = {
+	set_variable = { iron_dawn_rq_last_index = iron_dawn_rq_queue^num }
+	subtract_from_variable = { iron_dawn_rq_last_index = 1 }
+	add_to_variable = { iron_dawn_rq_dirty = 1 }
+}

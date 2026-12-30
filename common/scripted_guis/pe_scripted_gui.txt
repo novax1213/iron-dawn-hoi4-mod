@@ -1,0 +1,485 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+scripted_gui = {
+	pe_main_gui = {
+		context_type = player_context
+		window_name = "pe_main_window"
+		dirty = pe_ui_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			check_variable = { pe_ui_open = 1 }
+		}
+		properties = {
+			pe_head_flag = { image = "[ROOT.GetFlag]" }
+			pe_chart_flag = { image = "[?pe_ch_who.GetFlag]" }
+			pe_grid_0 = { y = pe_ax_y^0 }
+			pe_grid_1 = { y = pe_ax_y^1 }
+			pe_grid_2 = { y = pe_ax_y^2 }
+			pe_grid_3 = { y = pe_ax_y^3 }
+			pe_grid_4 = { y = pe_ax_y^4 }
+			pe_grid_5 = { y = pe_ax_y^5 }
+			pe_grid_6 = { y = pe_ax_y^6 }
+			pe_grid_7 = { y = pe_ax_y^7 }
+			pe_axis_0 = { y = pe_ax_y^0 }
+			pe_axis_1 = { y = pe_ax_y^1 }
+			pe_axis_2 = { y = pe_ax_y^2 }
+			pe_axis_3 = { y = pe_ax_y^3 }
+			pe_axis_4 = { y = pe_ax_y^4 }
+			pe_axis_5 = { y = pe_ax_y^5 }
+			pe_axis_6 = { y = pe_ax_y^6 }
+			pe_axis_7 = { y = pe_ax_y^7 }
+			pe_vgrid_0 = { x = pe_xl_x^0 }
+			pe_vgrid_1 = { x = pe_xl_x^1 }
+			pe_vgrid_2 = { x = pe_xl_x^2 }
+			pe_vgrid_3 = { x = pe_xl_x^3 }
+			pe_vgrid_4 = { x = pe_xl_x^4 }
+			pe_vgrid_5 = { x = pe_xl_x^5 }
+			pe_vgrid_6 = { x = pe_xl_x^6 }
+			pe_vgrid_7 = { x = pe_xl_x^7 }
+			pe_xl_0 = { x = pe_xl_lx^0 }
+			pe_xl_1 = { x = pe_xl_lx^1 }
+			pe_xl_2 = { x = pe_xl_lx^2 }
+			pe_xl_3 = { x = pe_xl_lx^3 }
+			pe_xl_4 = { x = pe_xl_lx^4 }
+			pe_xl_5 = { x = pe_xl_lx^5 }
+			pe_xl_6 = { x = pe_xl_lx^6 }
+			pe_xl_7 = { x = pe_xl_lx^7 }
+			pe_last_box = { y = pe_ch_ly }
+			pe_last_text = { y = pe_ch_ly }
+		}
+		triggers = {
+			pe_stat_gdp_label_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_gdp_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_pc_label_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_pc_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_growth_label_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_growth_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_rank_label_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_stat_rank_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_list_title_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_1_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_on_1_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_sort = 1 }
+			}
+			pe_sort_text_1_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_2_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_on_2_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_sort = 2 }
+			}
+			pe_sort_text_2_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_3_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_sort_on_3_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_sort = 3 }
+			}
+			pe_sort_text_3_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_metric_0_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_metric_0_on_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_metric = 0 }
+			}
+			pe_metric_0_text_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_metric_1_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_metric_1_on_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_metric = 1 }
+			}
+			pe_metric_1_text_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_view_0_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_view_0_on_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_year = 0 }
+			}
+			pe_view_0_text_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_view_1_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_view_1_on_visible = {
+				check_variable = { pe_ui_page = 0 }
+				check_variable = { pe_ui_year = 1 }
+			}
+			pe_view_1_text_visible = { check_variable = { pe_ui_page = 0 } }
+			pe_chart_flag_visible = { check_variable = { pe_v_chart = 1 } }
+			pe_chart_title_visible = { check_variable = { pe_v_chart = 1 } }
+			pe_grid_0_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 0 } }
+			}
+			pe_grid_1_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 1 } }
+			}
+			pe_grid_2_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 2 } }
+			}
+			pe_grid_3_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 3 } }
+			}
+			pe_grid_4_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 4 } }
+			}
+			pe_grid_5_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 5 } }
+			}
+			pe_grid_6_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 6 } }
+			}
+			pe_grid_7_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 7 } }
+			}
+			pe_axis_0_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 0 } }
+				check_variable = { pe_ax_on^0 = 1 }
+			}
+			pe_axis_1_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 1 } }
+				check_variable = { pe_ax_on^1 = 1 }
+			}
+			pe_axis_2_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 2 } }
+				check_variable = { pe_ax_on^2 = 1 }
+			}
+			pe_axis_3_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 3 } }
+				check_variable = { pe_ax_on^3 = 1 }
+			}
+			pe_axis_4_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 4 } }
+				check_variable = { pe_ax_on^4 = 1 }
+			}
+			pe_axis_5_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 5 } }
+				check_variable = { pe_ax_on^5 = 1 }
+			}
+			pe_axis_6_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 6 } }
+				check_variable = { pe_ax_on^6 = 1 }
+			}
+			pe_axis_7_visible = {
+				check_variable = { pe_v_chart = 1 }
+				NOT = { check_variable = { pe_ax_n < 7 } }
+				check_variable = { pe_ax_on^7 = 1 }
+			}
+			pe_vgrid_0_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 0 }
+			}
+			pe_vgrid_1_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 1 }
+			}
+			pe_vgrid_2_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 2 }
+			}
+			pe_vgrid_3_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 3 }
+			}
+			pe_vgrid_4_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 4 }
+			}
+			pe_vgrid_5_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 5 }
+			}
+			pe_vgrid_6_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 6 }
+			}
+			pe_vgrid_7_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 7 }
+			}
+			pe_xl_0_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 0 }
+			}
+			pe_xl_1_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 1 }
+			}
+			pe_xl_2_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 2 }
+			}
+			pe_xl_3_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 3 }
+			}
+			pe_xl_4_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 4 }
+			}
+			pe_xl_5_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 5 }
+			}
+			pe_xl_6_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 6 }
+			}
+			pe_xl_7_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_xl_x^num > 7 }
+			}
+			pe_info_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_3_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_3_on_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ui_range = 3 }
+			}
+			pe_range_3_text_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_6_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_6_on_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ui_range = 6 }
+			}
+			pe_range_6_text_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_12_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_12_on_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ui_range = 12 }
+			}
+			pe_range_12_text_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_36_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_36_on_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ui_range = 36 }
+			}
+			pe_range_36_text_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_999_visible = { check_variable = { pe_v_line = 1 } }
+			pe_range_999_on_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ui_range = 999 }
+			}
+			pe_range_999_text_visible = { check_variable = { pe_v_line = 1 } }
+			pe_pan_l_visible = { check_variable = { pe_v_line = 1 } }
+			pe_pan_r_visible = { check_variable = { pe_v_line = 1 } }
+			pe_pan_l_off_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ch_left = 0 }
+			}
+			pe_pan_r_off_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ch_right = 0 }
+			}
+			pe_span_visible = { check_variable = { pe_v_line = 1 } }
+			pe_last_box_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ch_n > 0 }
+			}
+			pe_last_text_visible = {
+				check_variable = { pe_v_line = 1 }
+				check_variable = { pe_ch_n > 0 }
+			}
+			pe_pan_l_click_enabled = { check_variable = { pe_ch_left = 1 } }
+			pe_pan_r_click_enabled = { check_variable = { pe_ch_right = 1 } }
+		}
+		effects = {
+			pe_close_button_click = {
+				set_variable = { pe_ui_open = 1 }
+				pe_ui_toggle = yes
+			}
+			pe_sort_1_click = {
+				if = {
+					limit = { NOT = { check_variable = { pe_ui_sort = 1 } } }
+					set_variable = { pe_ui_sort = 1 }
+					pe_ui_sort_list = yes
+					pe_ui_touch = yes
+				}
+			}
+			pe_sort_2_click = {
+				if = {
+					limit = { NOT = { check_variable = { pe_ui_sort = 2 } } }
+					set_variable = { pe_ui_sort = 2 }
+					pe_ui_sort_list = yes
+					pe_ui_touch = yes
+				}
+			}
+			pe_sort_3_click = {
+				if = {
+					limit = { NOT = { check_variable = { pe_ui_sort = 3 } } }
+					set_variable = { pe_ui_sort = 3 }
+					pe_ui_sort_list = yes
+					pe_ui_touch = yes
+				}
+			}
+			pe_metric_0_click = {
+				set_variable = { pe_ui_metric = 0 }
+				pe_ui_chart = yes
+				pe_ui_touch = yes
+			}
+			pe_metric_1_click = {
+				set_variable = { pe_ui_metric = 1 }
+				pe_ui_chart = yes
+				pe_ui_touch = yes
+			}
+			pe_view_0_click = {
+				set_variable = { pe_ui_year = 0 }
+				pe_ui_chart = yes
+				pe_ui_touch = yes
+			}
+			pe_view_1_click = {
+				set_variable = { pe_ui_year = 1 }
+				pe_ui_chart = yes
+				pe_ui_touch = yes
+			}
+			pe_range_3_click = {
+				set_temp_variable = { pe_t_new = 3 }
+				pe_ui_set_range = yes
+			}
+			pe_range_6_click = {
+				set_temp_variable = { pe_t_new = 6 }
+				pe_ui_set_range = yes
+			}
+			pe_range_12_click = {
+				set_temp_variable = { pe_t_new = 12 }
+				pe_ui_set_range = yes
+			}
+			pe_range_36_click = {
+				set_temp_variable = { pe_t_new = 36 }
+				pe_ui_set_range = yes
+			}
+			pe_range_999_click = {
+				set_temp_variable = { pe_t_new = 999 }
+				pe_ui_set_range = yes
+			}
+			pe_pan_l_click = {
+				set_temp_variable = { pe_t_new = 1 }
+				pe_ui_move = yes
+			}
+			pe_pan_r_click = {
+				set_temp_variable = { pe_t_new = -1 }
+				pe_ui_move = yes
+			}
+		}
+	}
+	pe_rank_gui = {
+		context_type = player_context
+		parent_scripted_gui = pe_main_gui
+		window_name = "pe_rank_window"
+		dirty = pe_ui_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			check_variable = { pe_ui_open = 1 }
+			check_variable = { pe_ui_page = 0 }
+		}
+		dynamic_lists = {
+			pe_rank_grid = {
+				array = pe_ui_list
+				change_scope = yes
+				index = pe_ri
+				entry_container = "pe_rank_entry"
+			}
+		}
+		properties = {
+			pe_row_flag = { image = "[THIS.GetFlag]" }
+			pe_row_bar = { frame = pe_bar }
+		}
+		triggers = {
+			pe_row_mine_visible = { tag = ROOT }
+			pe_row_sel_visible = { check_variable = { ROOT.pe_ui_sel = THIS } }
+		}
+		effects = {
+			pe_row_button_click = {
+				set_variable = { ROOT.pe_ui_sel = THIS }
+				ROOT = {
+					pe_ui_chart = yes
+					pe_ui_touch = yes
+				}
+			}
+		}
+	}
+	pe_line_gui = {
+		context_type = player_context
+		parent_scripted_gui = pe_main_gui
+		window_name = "pe_line_window"
+		dirty = pe_ui_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			check_variable = { pe_ui_open = 1 }
+			check_variable = { pe_v_line = 1 }
+		}
+		dynamic_lists = {
+			pe_line_grid = {
+				array = pe_ln_y
+				change_scope = no
+				index = pe_mi
+				entry_container = "pe_line_entry"
+			}
+		}
+		properties = {
+			pe_line = {
+				y = pe_ln_y^pe_mi
+				frame = pe_ln_f^pe_mi
+			}
+			pe_last_line = { y = pe_ch_dy }
+			pe_dot = { y = pe_ch_doty }
+		}
+		triggers = {
+			pe_last_line_visible = { check_variable = { pe_ch_n > 0 } }
+			pe_dot_visible = { check_variable = { pe_ch_n > 0 } }
+		}
+	}
+	pe_year_gui = {
+		context_type = player_context
+		parent_scripted_gui = pe_main_gui
+		window_name = "pe_year_window"
+		dirty = pe_ui_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			check_variable = { pe_ui_open = 1 }
+			check_variable = { pe_v_year = 1 }
+		}
+		dynamic_lists = {
+			pe_candle_grid = {
+				array = pe_k_o
+				change_scope = no
+				index = pe_ki
+				entry_container = "pe_candle_entry"
+			}
+		}
+		properties = {
+			pe_wick_up = {
+				y = pe_k_wy^pe_ki
+				frame = pe_k_wf^pe_ki
+			}
+			pe_wick_down = {
+				y = pe_k_wy^pe_ki
+				frame = pe_k_wf^pe_ki
+			}
+			pe_body_up = {
+				y = pe_k_by^pe_ki
+				frame = pe_k_bf^pe_ki
+			}
+			pe_body_down = {
+				y = pe_k_by^pe_ki
+				frame = pe_k_bf^pe_ki
+			}
+		}
+		triggers = {
+			pe_wick_up_visible = { check_variable = { pe_k_up^pe_ki = 1 } }
+			pe_wick_down_visible = { check_variable = { pe_k_up^pe_ki = 0 } }
+			pe_body_up_visible = { check_variable = { pe_k_up^pe_ki = 1 } }
+			pe_body_down_visible = { check_variable = { pe_k_up^pe_ki = 0 } }
+		}
+	}
+}

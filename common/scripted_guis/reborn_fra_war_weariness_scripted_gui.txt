@@ -1,0 +1,61 @@
+# Iron Dawn: France - War Weariness screen
+scripted_gui = {
+	reborn_fra_ww_launcher = {
+		context_type = player_context
+		window_name = "reborn_fra_ww_launcher_window"
+		ai_enabled = { always = no }
+		visible = {
+			original_tag = FRA
+			OR = {
+				has_war_with = GER
+				check_variable = { reborn_fra_ww_weeks > 0 }
+			}
+		}
+		effects = {
+			reborn_fra_ww_open_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_fra_ww_open }
+					clr_country_flag = reborn_fra_ww_open
+				}
+				else = {
+					set_country_flag = reborn_fra_ww_open
+				}
+			}
+		}
+	}
+
+	reborn_fra_ww_screen = {
+		context_type = player_context
+		window_name = "reborn_fra_ww_window"
+		ai_enabled = { always = no }
+		visible = {
+			original_tag = FRA
+			has_country_flag = reborn_fra_ww_open
+		}
+		properties = {
+			reborn_fra_ww_bar = { frame = reborn_fra_ww_frame }
+		}
+		effects = {
+			reborn_fra_ww_close_button_click = { clr_country_flag = reborn_fra_ww_open }
+			reborn_fra_ww_rally_button_click = { reborn_fra_ww_do_rally = yes }
+			reborn_fra_ww_home_button_click = { reborn_fra_ww_do_home = yes }
+		}
+		triggers = {
+			reborn_fra_ww_rally_button_click_enabled = {
+				has_war_with = GER
+				check_variable = { reborn_fra_ww_weeks > 3 }
+				has_war_support > 0.15
+				has_political_power > 99
+				check_variable = { reborn_fra_ww_cd_rally < 1 }
+			}
+			reborn_fra_ww_home_button_click_enabled = {
+				has_war_with = GER
+				check_variable = { reborn_fra_ww_weeks > 3 }
+				has_stability > 0.2
+				has_political_power > 74
+				check_variable = { reborn_fra_ww_cd_home < 1 }
+				NOT = { has_country_flag = reborn_fra_ww_home_active }
+			}
+		}
+	}
+}

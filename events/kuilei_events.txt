@@ -1,0 +1,3030 @@
+add_namespace = kaiju_a
+add_namespace = kuilei_a
+add_namespace = pingding_aisaiebiya_sj
+add_namespace = yishu_libiya_shijian
+add_namespace = yishu_libiya_zongdu_renxuan
+add_namespace = yishu_libiya_aijibangmang
+add_namespace = jianli_yidali_zhimindi
+country_event = {
+	id = kaiju_a.0
+	title = kaiju_a.0.t
+	desc = kaiju_a.0.desc
+	picture = GFX_report_event_kaiju_ita_bianliang
+	is_triggered_only = yes
+	#Agree to send advisors
+	option = {
+		name = kaiju_a.0.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}
+
+country_event = {
+	id = kuilei_a.0
+	title = kuilei_a.0.t
+	desc = kuilei_a.0.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+	#Agree to send advisors
+	option = {
+		name = kuilei_a.0.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 0
+				OR = {
+					NOT = {
+						has_government = fascism
+					}
+					has_civil_war = yes
+					NOT = {
+						AOI = {
+							has_war_with = ITA
+						}
+					}
+				}
+			}
+		}
+		FROM = {
+			country_event = {
+				hours = 1
+				id = kuilei_a.1
+			}
+			set_country_flag = has_soviet_advisors_flag
+		}
+		custom_effect_tooltip = ETH_send_ita_generals_tt
+	}
+	#Refuse to send advisors
+	option = {
+		name = kuilei_a.0.b
+		ai_chance = {
+			base = 0
+			modifier = {
+				factor = 10
+				OR = {
+					NOT = {
+						has_government = fascism
+					}
+					has_civil_war = yes
+					NOT = {
+						FROM = {
+							is_subject_of = ITA
+						}
+					}
+				}
+			}
+		}
+		FROM = {
+			country_event = {
+				hours = 1
+				id = kuilei_a.2
+			}
+		}
+	}
+}
+
+country_event = {
+	id = kuilei_a.1
+	title = kuilei_a.1.t
+	desc = kuilei_a.1.desc
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = kuilei_a.1.a
+		ai_chance = {
+			base = 10
+		}
+		#custom_effect_tooltip = BBA_ethiopia_fascist_events_15_tt
+		hidden_effect = {
+			ITA = {
+				#Set Italian characters here:
+				ITA_carlo_geloso = {
+					set_nationality = AOI
+					set_character_flag = ITA_advisor_AOI
+				}
+				ITA_alessandro_pirzio_biroli = {
+					set_nationality = AOI
+					set_character_flag = ITA_advisor_AOI
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = kuilei_a.2
+	title = kuilei_a.2.t
+	desc = kuilei_a.2.desc
+	picture = GFX_report_event_generic_army
+	is_triggered_only = yes
+	option = {
+		name = kuilei_a.2.a
+		ai_chance = {
+			base = 10
+		}
+		add_equipment_to_stockpile = {
+			type = infantry_equipment_0
+			amount = 800
+			producer = ITA
+		}
+	}
+}
+
+country_event = {
+	id = kuilei_a.3
+	title = kuilei_a.3.t
+	desc = kuilei_a.3.desc
+	is_triggered_only = yes
+	# picture = GFX_report_event_spr_anarchists2 #TODO_TA set correct image
+	hidden = yes
+	option = {
+		name = kuilei_a.3.a
+		ai_chance = {
+			base = 10
+		}
+		IF = {
+			limit = {
+				ETH_bop_is_mesafint_influence_or_higher = yes
+			}
+			random_list = {
+				10 = {
+					modifier = {
+						factor = 0
+						all_owned_state = {
+							has_state_flag = ETH_state_grown_flag
+						}
+					}
+					log = "random 1: State Grows"
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ROOT
+							NOT = {
+								has_state_flag = ETH_state_grown_flag
+							}
+						}
+						set_variable = {
+							ETH.ETH_local_state = THIS
+						}
+					}
+					activate_mission = kuilei_local_development_state_grows_mission
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						all_owned_state = {
+							OR = {
+								has_state_flag = ETH_industry_grown_flag
+								free_building_slots = {
+									building = industrial_complex
+									size < 1
+									include_locked = no
+								}
+							}
+						}
+					}
+					log = "random 2: Industry "
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ROOT
+							NOT = {
+								has_state_flag = ETH_industry_grown_flag
+							}
+							free_building_slots = {
+								building = industrial_complex
+								size > 0
+								include_locked = no
+							}
+						}
+						set_variable = {
+							ETH.ETH_local_state = THIS
+						}
+					}
+					activate_mission = kuilei_local_development_industry_grows_mission
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						all_owned_state = {
+							OR = {
+								has_state_flag = ETH_industry_grown_flag
+								free_building_slots = {
+									building = industrial_complex
+									size < 1
+									include_locked = no
+								}
+							}
+						}
+					}
+					log = "random 3: weapons manufactory  "
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ROOT
+							NOT = {
+								has_state_flag = ETH_industry_grown_flag
+							}
+							free_building_slots = {
+								building = arms_factory
+								size > 0
+								include_locked = no
+							}
+						}
+						set_variable = {
+							ETH.ETH_local_state = THIS
+						}
+					}
+					activate_mission = kuilei_local_development_arms_industry_grows_mission
+				}
+				10 = {
+					modifier = {
+						factor = 0
+						all_owned_state = {
+							has_state_flag = ETH_production_increased_flag
+						}
+					}
+					log = "random 4"
+					random_owned_controlled_state = {
+						limit = {
+							is_core_of = ROOT
+							NOT = {
+								has_state_flag = ETH_production_increased_flag
+							}
+						}
+						set_variable = {
+							ETH.ETH_local_state = THIS
+						}
+					}
+					activate_mission = kuilei_local_development_improved_production_mission
+				}
+			}
+		}
+		country_event = {
+			id = kuilei_a.3
+			days = 150
+			random_days = 40
+		}
+	}
+}
+
+country_event = {
+	id = kuilei_a.4
+	title = kuilei_a.4.t
+	desc = kuilei_a.4.desc
+	picture = GFX_report_event_fascist_militia
+	is_triggered_only = yes
+	fire_only_once = no
+	option = {
+		name = kuilei_a.4.a
+		ai_chance = {
+			base = 10
+		}
+		division_template = {
+			name = "Mounted Police Regiment"
+			division_names_group = ITA_CAV_01
+			regiments = {
+				cavalry = {
+					x = 0
+					y = 0
+				}
+				cavalry = {
+					x = 0
+					y = 1
+				}
+				cavalry = {
+					x = 0
+					y = 2
+				}
+				cavalry = {
+					x = 1
+					y = 0
+				}
+				cavalry = {
+					x = 1
+					y = 1
+				}
+				cavalry = {
+					x = 1
+					y = 2
+				}
+				cavalry = {
+					x = 2
+					y = 0
+				}
+				cavalry = {
+					x = 2
+					y = 1
+				}
+				cavalry = {
+					x = 2
+					y = 2
+				}
+			}
+			support = {
+				military_police = {
+					x = 0
+					y = 0
+				}
+			}
+			priority = 0
+		}
+		division_template = {
+			name = "Italian militia division"
+			division_names_group = ITA_COL_02
+			regiments = {
+				militia = {
+					x = 0
+					y = 0
+				}
+				militia = {
+					x = 0
+					y = 1
+				}
+				militia = {
+					x = 0
+					y = 2
+				}
+				militia = {
+					x = 1
+					y = 0
+				}
+				militia = {
+					x = 1
+					y = 1
+				}
+				militia = {
+					x = 1
+					y = 2
+				}
+			}
+			support = {
+				recon = {
+					x = 0
+					y = 0
+				}
+				engineer = {
+					x = 0
+					y = 1
+				}
+				logistics_company = {
+					x = 0
+					y = 2
+				}
+			}
+			priority = 0
+		}
+		random_controlled_state = {
+			create_unit = {
+				division = "division_template = \"Mounted Police Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = ROOT
+				count = 4
+			}
+			create_unit = {
+				division = "division_template = \"Italian militia division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = ROOT
+				count = 4
+			}
+		}
+	}
+}
+
+country_event = {
+	id = pingding_aisaiebiya_sj.1
+	title = pingding_aisaiebiya_sj.1.t
+	desc = pingding_aisaiebiya_sj.1.desc
+	picture = GFX_report_event_aisaiebiya_renmin_youxiao
+	is_triggered_only = yes
+	trigger = {
+		has_full_control_of_state = 524
+		is_subject = no
+	}
+	option = {
+		name = pingding_aisaiebiya_sj.1.a
+		ai_chance = {
+			factor = 10
+		}
+		random_controlled_state = {
+			limit = {
+				OR = {
+					state = 842
+					state = 841
+					state = 843
+					state = 840
+					state = 839
+					state = 838
+					state = 837
+					state = 836
+					state = 835
+				}
+			}
+			add_resistance = -5
+			add_compliance = 5
+		}
+	}
+}
+
+country_event = {
+	id = pingding_aisaiebiya_sj.2
+	title = pingding_aisaiebiya_sj.2.t
+	desc = pingding_aisaiebiya_sj.2.desc
+	picture = GFX_report_event_aisaiebiya_renmin_meifanying
+	is_triggered_only = yes
+	trigger = {
+		has_full_control_of_state = 524
+		is_subject = no
+	}
+	option = {
+		name = pingding_aisaiebiya_sj.2.a
+		ai_chance = {
+			factor = 10
+		}
+	}
+}
+
+country_event = {
+	id = pingding_aisaiebiya_sj.3
+	title = pingding_aisaiebiya_sj.3.t
+	desc = pingding_aisaiebiya_sj.3.desc
+	picture = GFX_report_event_aisaiebiya_renmin_fankang
+	is_triggered_only = yes
+	trigger = {
+		has_full_control_of_state = 524
+		is_subject = no
+	}
+	option = {
+		name = pingding_aisaiebiya_sj.3.a
+		ai_chance = {
+			factor = 10
+		}
+		random_controlled_state = {
+			limit = {
+				OR = {
+					state = 842
+					state = 841
+					state = 843
+					state = 840
+					state = 839
+					state = 838
+					state = 837
+					state = 836
+					state = 835
+				}
+			}
+			add_resistance = 5
+			add_compliance = -5
+		}
+	}
+}
+
+country_event = {
+	id = pingding_aisaiebiya_sj.4
+	title = pingding_aisaiebiya_sj.4.t
+	desc = pingding_aisaiebiya_sj.4.desc
+	picture = GFX_report_event_aisaiebiya_renmin_youxiao
+	is_triggered_only = yes
+	trigger = {
+		has_full_control_of_state = 524
+		is_subject = no
+	}
+	option = {
+		name = pingding_aisaiebiya_sj.4.a
+		ai_chance = {
+			factor = 10
+		}
+		division_template = {
+			name = "Collaborationist Native Militia Brigade"
+			is_locked = no
+			template_counter = 67
+			regiments = {
+				irregular_infantry = {
+					x = 0
+					y = 0
+				}
+				irregular_infantry = {
+					x = 0
+					y = 1
+				}
+				irregular_infantry = {
+					x = 1
+					y = 0
+				}
+				irregular_infantry = {
+					x = 1
+					y = 1
+				}
+				irregular_infantry = {
+					x = 2
+					y = 0
+				}
+				irregular_infantry = {
+					x = 2
+					y = 1
+				}
+				irregular_infantry = {
+					x = 3
+					y = 0
+				}
+				irregular_infantry = {
+					x = 3
+					y = 1
+				}
+				irregular_infantry = {
+					x = 3
+					y = 2
+				}
+			}
+			support = {
+				engineer = {
+					x = 0
+					y = 0
+				}
+				field_hospital = {
+					x = 0
+					y = 1
+				}
+				artillery = {
+					x = 0
+					y = 1
+				}
+				recon = {
+					x = 0
+					y = 1
+				}
+			}
+		}
+		hidden_effect = {
+			random_core_state = {
+				create_unit = {
+					division = "name = \"1st Native Militia Brigade\" division_template = \"Collaborationist Native Militia Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"2nd Native Militia Brigade\" division_template = \"Collaborationist Native Militia Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"3rd Native Militia Brigade\" division_template = \"Collaborationist Native Militia Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1"
+					owner = ROOT
+				}
+				create_unit = {
+					division = "name = \"4th Native Militia Brigade\" division_template = \"Collaborationist Native Militia Brigade\" start_experience_factor = 0.1 start_equipment_factor = 1"
+					owner = ROOT
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_zongdu_renxuan.0
+	title = yishu_libiya_zongdu_renxuan.0.t
+	desc = yishu_libiya_zongdu_renxuan.0.desc
+	picture = GFX_report_event_ITA_air_crash
+	trigger = {
+		ITA = {
+			has_country_flag = ITA_balbo_accident_flag
+			NOT = {
+				has_character = ITA_italo_balbo
+			}
+		}
+		tag = IIY
+	}
+	fire_only_once = yes
+	option = {
+		name = yishu_libiya_zongdu_renxuan.0.a
+		ai_chance = {
+			base = 10
+		}
+		retire_character = IIY_italo_balbo
+		remove_ideas = baoerbo_libiya_jingjiqiji
+		add_timed_idea = {
+			idea = libiya_buwending_de_jushi_idea
+			days = 90
+		}
+		ITA = {
+			country_event = {
+				id = yishu_libiya_zongdu_renxuan.2
+				hours = 1
+			}
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_zongdu_renxuan.1
+	title = yishu_libiya_zongdu_renxuan.1.t
+	desc = yishu_libiya_zongdu_renxuan.1.desc
+	picture = GFX_report_event_ITA_air_crash
+	trigger = {
+		ITA = {
+			has_completed_focus = ITA_italo_balbo_focus
+			has_country_leader = {
+				character = ITA_italo_balbo
+				ruling_only = yes
+			}
+		}
+		original_tag = ITA
+	}
+	fire_only_once = yes
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.a
+		ai_chance = {
+			base = 5
+		}
+		if = {
+			limit = {
+				has_character = ITA_rodolfo_graziani
+			}
+			remove_advisor_role = {
+				character = ITA_rodolfo_graziani
+			}
+			add_advisor_role = {
+				character = ITA_rodolfo_graziani
+				advisor = {
+					slot = theorist
+					cost = 100
+					idea_token = ITA_rodolfo_graziani_IIY
+					ledger = army
+					traits = {
+						grand_battle_plan_expert
+					}
+				}
+			}
+			add_advisor_role = {
+				character = ITA_rodolfo_graziani
+			}
+			ITA_rodolfo_graziani = {
+				set_nationality = IIY
+			}
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_rodolfo_graziani
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						yidali_gelaqiniya_feizande_tufu
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_rodolfo_graziani
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						yidali_gelaqiniya_feizande_tufu
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.b
+		ai_chance = {
+			base = 3
+		}
+		ITA_italo_gariboldi = {
+			set_nationality = IIY
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_italo_gariboldi
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_italo_gariboldi
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.c
+		ai_chance = {
+			base = 2
+		}
+		ITA_ettore_bastico = {
+			set_nationality = IIY
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_ettore_bastico
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_ettore_bastico
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_zongdu_renxuan.2
+	title = yishu_libiya_zongdu_renxuan.1.t
+	desc = yishu_libiya_zongdu_renxuan.0.desc
+	picture = GFX_report_event_ITA_air_crash
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.a
+		ai_chance = {
+			base = 5
+		}
+		if = {
+			limit = {
+				has_character = ITA_rodolfo_graziani
+			}
+			remove_advisor_role = {
+				character = ITA_rodolfo_graziani
+			}
+			add_advisor_role = {
+				character = ITA_rodolfo_graziani
+				advisor = {
+					slot = theorist
+					cost = 100
+					idea_token = ITA_rodolfo_graziani_IIY
+					ledger = army
+					traits = {
+						grand_battle_plan_expert
+					}
+				}
+			}
+			add_advisor_role = {
+				character = ITA_rodolfo_graziani
+			}
+			ITA_rodolfo_graziani = {
+				set_nationality = IIY
+			}
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_rodolfo_graziani
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						yidali_gelaqiniya_feizande_tufu
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_rodolfo_graziani
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						yidali_gelaqiniya_feizande_tufu
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.b
+		ai_chance = {
+			base = 3
+		}
+		ITA_italo_gariboldi = {
+			set_nationality = IIY
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_italo_gariboldi
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_italo_gariboldi
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		name = yishu_libiya_zongdu_renxuan.1.c
+		ai_chance = {
+			base = 2
+		}
+		ITA_ettore_bastico = {
+			set_nationality = IIY
+		}
+		IIY = {
+			add_country_leader_role = {
+				character = ITA_ettore_bastico
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ITA_ettore_bastico
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_shijian.0
+	title = yishu_libiya_shijian.0.t
+	desc = yishu_libiya_shijian.0.desc
+	picture = GFX_report_event_fascist_militia
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = yishu_libiya_shijian.0.a
+		ai_chance = {
+			base = 10
+		}
+		division_template = {
+			name = "Ethiopian highland soldiers"
+			division_names_group = ITA_CAM_01
+			regiments = {
+				mountaineers = {
+					x = 0
+					y = 0
+				}
+				mountaineers = {
+					x = 0
+					y = 1
+				}
+				mountaineers = {
+					x = 0
+					y = 2
+				}
+				mountaineers = {
+					x = 1
+					y = 0
+				}
+				mountaineers = {
+					x = 1
+					y = 1
+				}
+				mountaineers = {
+					x = 1
+					y = 2
+				}
+			}
+			support = {
+				recon = {
+					x = 0
+					y = 0
+				}
+				engineer = {
+					x = 0
+					y = 0
+				}
+				artillery = {
+					x = 0
+					y = 0
+				}
+				logistics_company = {
+					x = 0
+					y = 0
+				}
+			}
+			priority = 0
+		}
+		division_template = {
+			name = "indigenous militia division"
+			division_names_group = ITA_CAM_01
+			regiments = {
+				militia = {
+					x = 0
+					y = 0
+				}
+				militia = {
+					x = 0
+					y = 1
+				}
+				militia = {
+					x = 0
+					y = 2
+				}
+				militia = {
+					x = 1
+					y = 0
+				}
+				militia = {
+					x = 1
+					y = 1
+				}
+				militia = {
+					x = 1
+					y = 2
+				}
+			}
+			support = {
+				recon = {
+					x = 0
+					y = 0
+				}
+				engineer = {
+					x = 0
+					y = 1
+				}
+				logistics_company = {
+					x = 0
+					y = 1
+				}
+			}
+			priority = 0
+		}
+		division_template = {
+			name = "Mounted Police Regiment"
+			division_names_group = ITA_CAV_01
+			regiments = {
+				cavalry = {
+					x = 0
+					y = 0
+				}
+				cavalry = {
+					x = 0
+					y = 1
+				}
+				cavalry = {
+					x = 0
+					y = 2
+				}
+				cavalry = {
+					x = 1
+					y = 0
+				}
+			}
+			support = {
+				recon = {
+					x = 0
+					y = 0
+				}
+			}
+			priority = 0
+		}
+		random_controlled_state = {
+			create_unit = {
+				division = "division_template = \"Ethiopian highland soldiers\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = ROOT
+				count = 4
+			}
+			create_unit = {
+				division = "division_template = \"indigenous militia division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+				owner = ROOT
+				count = 6
+			}
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_shijian.1
+	title = yishu_libiya_shijian.1.t
+	desc = yishu_libiya_shijian.1.desc
+	picture = GFX_report_event_fascist_militia
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = yishu_libiya_shijian.1.a
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.0
+	title = yishu_libiya_aijibangmang.0.t
+	desc = yishu_libiya_aijibangmang.0.desc
+	picture = GFX_report_event_aisaiebiya_renmin_fankang
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.0.a
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.1
+	title = yishu_libiya_aijibangmang.1.t
+	desc = yishu_libiya_aijibangmang.1.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.1.a
+		if = {
+			limit = {
+				452 = {
+					naval_base > 0
+				}
+			}
+			452 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				452 = {
+					arms_factory > 0
+				}
+			}
+			452 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				452 = {
+					industrial_complex > 0
+				}
+			}
+			452 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				452 = {
+					infrastructure > 0
+				}
+			}
+			452 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		452 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.2
+	title = yishu_libiya_aijibangmang.2.t
+	desc = yishu_libiya_aijibangmang.2.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.2.a
+		if = {
+			limit = {
+				447 = {
+					naval_base > 0
+				}
+			}
+			447 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				447 = {
+					arms_factory > 0
+				}
+			}
+			447 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				447 = {
+					industrial_complex > 0
+				}
+			}
+			447 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				447 = {
+					infrastructure > 0
+				}
+			}
+			447 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		447 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.3
+	title = yishu_libiya_aijibangmang.3.t
+	desc = yishu_libiya_aijibangmang.3.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.3.a
+		if = {
+			limit = {
+				907 = {
+					naval_base > 0
+				}
+			}
+			907 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				907 = {
+					arms_factory > 0
+				}
+			}
+			907 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				907 = {
+					industrial_complex > 0
+				}
+			}
+			907 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				907 = {
+					infrastructure > 0
+				}
+			}
+			907 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		907 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.4
+	title = yishu_libiya_aijibangmang.4.t
+	desc = yishu_libiya_aijibangmang.4.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.4.a
+		if = {
+			limit = {
+				446 = {
+					naval_base > 0
+				}
+			}
+			446 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				446 = {
+					arms_factory > 0
+				}
+			}
+			446 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				446 = {
+					industrial_complex > 0
+				}
+			}
+			446 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				446 = {
+					infrastructure > 0
+				}
+			}
+			446 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		446 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.5
+	title = yishu_libiya_aijibangmang.5.t
+	desc = yishu_libiya_aijibangmang.5.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.5.a
+		if = {
+			limit = {
+				453 = {
+					naval_base > 0
+				}
+			}
+			453 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				453 = {
+					arms_factory > 0
+				}
+			}
+			453 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				453 = {
+					industrial_complex > 0
+				}
+			}
+			453 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				453 = {
+					infrastructure > 0
+				}
+			}
+			453 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		453 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.6
+	title = yishu_libiya_aijibangmang.6.t
+	desc = yishu_libiya_aijibangmang.6.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.6.a
+		if = {
+			limit = {
+				456 = {
+					naval_base > 0
+				}
+			}
+			456 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				456 = {
+					arms_factory > 0
+				}
+			}
+			456 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				456 = {
+					industrial_complex > 0
+				}
+			}
+			456 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				456 = {
+					infrastructure > 0
+				}
+			}
+			456 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		456 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.7
+	title = yishu_libiya_aijibangmang.7.t
+	desc = yishu_libiya_aijibangmang.7.desc
+	picture = GFX_report_event_generic_ruins
+	is_triggered_only = yes
+	option = {
+		name = yishu_libiya_aijibangmang.7.a
+		if = {
+			limit = {
+				457 = {
+					naval_base > 0
+				}
+			}
+			457 = {
+				damage_building = {
+					type = naval_base
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				457 = {
+					arms_factory > 0
+				}
+			}
+			457 = {
+				damage_building = {
+					type = arms_factory
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				457 = {
+					industrial_complex > 0
+				}
+			}
+			457 = {
+				damage_building = {
+					type = industrial_complex
+					damage = 0.3
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				457 = {
+					infrastructure > 0
+				}
+			}
+			457 = {
+				damage_building = {
+					type = infrastructure
+					damage = 0.3
+				}
+			}
+		}
+		457 = {
+			add_resistance = 5
+			add_compliance = -5
+		}
+		IIY = {
+			country_event = yishu_libiya_aijibangmang.0
+		}
+	}
+}
+
+country_event = {
+	id = yishu_libiya_aijibangmang.8
+	title = yishu_libiya_aijibangmang.8.t
+	desc = yishu_libiya_aijibangmang.8.desc
+	picture = GFX_report_event_generic_ruins
+	mean_time_to_happen = {
+		days = 30
+	}
+
+	trigger = {
+		OR = {
+			452 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			447 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			907 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			446 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			453 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			456 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+			457 = {
+				is_controlled_by = IIY
+				has_state_flag = yjing_shentou_flag
+			}
+		}
+	}
+	fire_only_once = no
+	option = {
+		name = yishu_libiya_aijibangmang.8.a
+		division_template = {
+			name = "Wafd Party Group"
+			division_names_group = ITA_COL_01
+			template_counter = 67
+			regiments = {
+				irregular_infantry = {
+					x = 0
+					y = 0
+				}
+				irregular_infantry = {
+					x = 0
+					y = 1
+				}
+				irregular_infantry = {
+					x = 0
+					y = 2
+				}
+				irregular_infantry = {
+					x = 1
+					y = 0
+				}
+				irregular_infantry = {
+					x = 1
+					y = 1
+				}
+				irregular_infantry = {
+					x = 1
+					y = 2
+				}
+				irregular_infantry = {
+					x = 2
+					y = 0
+				}
+				irregular_infantry = {
+					x = 2
+					y = 1
+				}
+				irregular_infantry = {
+					x = 2
+					y = 2
+				}
+			}
+			support = {
+				recon = {
+					x = 0
+					y = 0
+				}
+				engineer = {
+					x = 0
+					y = 1
+				}
+				artillery = {
+					x = 0
+					y = 2
+				}
+			}
+			priority = 0
+		}
+		if = {
+			limit = {
+				452 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			452 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				447 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			447 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				907 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			907 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				446 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			446 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				453 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			453 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				456 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			456 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+		else_if = {
+			limit = {
+				457 = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+			457 = {
+				create_unit = {
+					division = "division_template = \"Wafd Party Group\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 2
+				}
+				clr_state_flag = yjing_shentou_flag
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.1
+	title = jianli_yidali_zhimindi.1.t
+	desc = jianli_yidali_zhimindi.1.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.1.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			ISE = {
+				retire_country_leader = yes
+			}
+		}
+		ISE = {
+			add_country_leader_role = {
+				character = ISE_prince_aimone
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						ITA_tomislav_of_croatia
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ISE_prince_aimone
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						ITA_tomislav_of_croatia
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.1.b
+		ai_chance = {
+			base = 15
+		}
+		ISE = {
+			add_country_leader_role = {
+				character = ISE_Milan_Nedic
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ISE_Milan_Nedic
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.2
+	title = jianli_yidali_zhimindi.2.t
+	desc = jianli_yidali_zhimindi.2.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.2.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IAE = {
+				retire_country_leader = yes
+			}
+		}
+		IAE = {
+			add_country_leader_role = {
+				character = IAE_mario_roatta
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IAE_mario_roatta
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.2.b
+		ai_chance = {
+			base = 15
+		}
+		IAE = {
+			add_country_leader_role = {
+				character = IAE_Sayyid_Mohammed
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IAE_Sayyid_Mohammed
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.3
+	title = jianli_yidali_zhimindi.3.t
+	desc = jianli_yidali_zhimindi.3.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.3.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IAJ = {
+				retire_country_leader = yes
+			}
+		}
+		IAJ = {
+			add_country_leader_role = {
+				character = IAJ_Hassan_Al_Banna
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IAJ_Hassan_Al_Banna
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.3.b
+		ai_chance = {
+			base = 15
+		}
+		IAJ = {
+			add_country_leader_role = {
+				character = IAJ_Hassan_Al_Banna
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IAJ_Hassan_Al_Banna
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.4
+	title = jianli_yidali_zhimindi.4.t
+	desc = jianli_yidali_zhimindi.4.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.4.a
+		ai_chance = {
+			base = 15
+		}
+		IEL = {
+			add_country_leader_role = {
+				character = IEL_Eoin_O_Duffy
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IEL_Eoin_O_Duffy
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.5
+	title = jianli_yidali_zhimindi.5.t
+	desc = jianli_yidali_zhimindi.5.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.5.a
+		ai_chance = {
+			base = 15
+		}
+		IBF = {
+			add_country_leader_role = {
+				character = IBF_Rupprecht
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IBF_Rupprecht
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.6
+	title = jianli_yidali_zhimindi.6.t
+	desc = jianli_yidali_zhimindi.6.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.6.a
+		ai_chance = {
+			base = 15
+		}
+		IFT = {
+			add_country_leader_role = {
+				character = IFT_Albrecht_von_Wurttemberg
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IFT_Albrecht_von_Wurttemberg
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.7
+	title = jianli_yidali_zhimindi.7.t
+	desc = jianli_yidali_zhimindi.7.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.7.a
+		ai_chance = {
+			base = 15
+		}
+		IJY = {
+			add_country_leader_role = {
+				character = IJY_Galicia_Vicente_Risco
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IJY_Galicia_Vicente_Risco
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.8
+	title = jianli_yidali_zhimindi.8.t
+	desc = jianli_yidali_zhimindi.8.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.8.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IJL = {
+				retire_country_leader = yes
+			}
+		}
+		IJL = {
+			add_country_leader_role = {
+				character = IJL_prince_filiberto
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IJL_prince_filiberto
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.8.b
+		ai_chance = {
+			base = 15
+		}
+		IJL = {
+			add_country_leader_role = {
+				character = IJL_daniel_cardona_i_civit
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IJL_daniel_cardona_i_civit
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.9
+	title = jianli_yidali_zhimindi.9.t
+	desc = jianli_yidali_zhimindi.9.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.9.a
+		ai_chance = {
+			base = 15
+		}
+		ISG = {
+			add_country_leader_role = {
+				character = ISG_William_Weir_Gilmour
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ISG_William_Weir_Gilmour
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.10
+	title = jianli_yidali_zhimindi.10.t
+	desc = jianli_yidali_zhimindi.10.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.10.a
+		ai_chance = {
+			base = 15
+		}
+		IXY = {
+			add_country_leader_role = {
+				character = IXY_Antun_Saadeh
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IXY_Antun_Saadeh
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.11
+	title = jianli_yidali_zhimindi.11.t
+	desc = jianli_yidali_zhimindi.11.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.11.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IMB = {
+				retire_country_leader = yes
+			}
+		}
+		IMB = {
+			add_country_leader_role = {
+				character = IMB_Gian_Galeazzo_Ciano
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IMB_Gian_Galeazzo_Ciano
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.11.b
+		ai_chance = {
+			base = 15
+		}
+		IMB = {
+			add_country_leader_role = {
+				character = IMB_rashid_ali_algaylani
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IMB_rashid_ali_algaylani
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.12
+	title = jianli_yidali_zhimindi.12.t
+	desc = jianli_yidali_zhimindi.12.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.12.a
+		ai_chance = {
+			base = 15
+		}
+		GRE = {
+			GRE_george_mercouris = {
+				set_nationality = IGE
+			}
+		}
+		IGE = {
+			add_country_leader_role = {
+				character = GRE_george_mercouris
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						polemarch
+						likes_turkey
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = GRE_george_mercouris
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						polemarch
+						likes_turkey
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.13
+	title = jianli_yidali_zhimindi.13.t
+	desc = jianli_yidali_zhimindi.13.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.13.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IKD = {
+				retire_country_leader = yes
+			}
+		}
+		IKD = {
+			add_country_leader_role = {
+				character = IKD_bo_ta_yi
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IKD_bo_ta_yi
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.13.b
+		ai_chance = {
+			base = 15
+		}
+		IKD = {
+			add_country_leader_role = {
+				character = IKD_mehmet_recep_peker
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IKD_mehmet_recep_peker
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.14
+	title = jianli_yidali_zhimindi.14.t
+	desc = jianli_yidali_zhimindi.14.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.14.a
+		ai_chance = {
+			base = 15
+		}
+		TOS = {
+			TOS_joseph_ferdinand_von_habsburg = {
+				set_nationality = ILI
+			}
+		}
+		ILI = {
+			add_country_leader_role = {
+				character = TOS_joseph_ferdinand_von_habsburg
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						POL_soldier_king
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = TOS_joseph_ferdinand_von_habsburg
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						POL_soldier_king
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.15
+	title = jianli_yidali_zhimindi.15.t
+	desc = jianli_yidali_zhimindi.15.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.15.a
+		ai_chance = {
+			base = 15
+		}
+		TTS = {
+			TTS_ferdinand_pius = {
+				set_nationality = IAK
+			}
+		}
+		IAK = {
+			add_country_leader_role = {
+				character = TTS_ferdinand_pius
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						duke_of_castro
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = TTS_ferdinand_pius
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						duke_of_castro
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.16
+	title = jianli_yidali_zhimindi.16.t
+	desc = jianli_yidali_zhimindi.16.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.16.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IFR = {
+				retire_country_leader = yes
+			}
+		}
+		IFR = {
+			add_country_leader_role = {
+				character = IFR_leituona_liqi
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IFR_leituona_liqi
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.16.b
+		ai_chance = {
+			base = 15
+		}
+		FRA = {
+			FRA_marcel_bucard = {
+				set_nationality = IFR
+			}
+			FRA_charles_maurras = {
+				set_nationality = IFR
+			}
+		}
+		IFR = {
+			add_country_leader_role = {
+				character = FRA_marcel_bucard
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						fascist_corporatist
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = FRA_charles_maurras
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						editor
+						monarchist_media_mogul
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.17
+	title = jianli_yidali_zhimindi.17.t
+	desc = jianli_yidali_zhimindi.17.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.17.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IXB = {
+				retire_country_leader = yes
+			}
+		}
+		IXB = {
+			add_country_leader_role = {
+				character = IXB_pietro_badoglio
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IXB_pietro_badoglio
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.17.b
+		ai_chance = {
+			base = 15
+		}
+		SPA = {
+			SPA_emilio_mola = {
+				set_nationality = IXB
+			}
+		}
+		IXB = {
+			add_country_leader_role = {
+				character = SPA_emilio_mola
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = SPA_emilio_mola
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.18
+	title = jianli_yidali_zhimindi.18.t
+	desc = jianli_yidali_zhimindi.18.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.18.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IBL = {
+				retire_country_leader = yes
+			}
+		}
+		IBL = {
+			add_country_leader_role = {
+				character = IBL_ugo_cavallero
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IBL_ugo_cavallero
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.18.b
+		ai_chance = {
+			base = 15
+		}
+		BEL = {
+			BEL_leon_degrelle = {
+				set_nationality = IBL
+			}
+		}
+		IBL = {
+			add_country_leader_role = {
+				character = BEL_leon_degrelle
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						BEL_belgian_inquisitor
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = BEL_leon_degrelle
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						BEL_belgian_inquisitor
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.19
+	title = jianli_yidali_zhimindi.19.t
+	desc = jianli_yidali_zhimindi.19.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# We Need a German Official
+		name = jianli_yidali_zhimindi.19.a
+		ai_chance = {
+			base = 90
+		}
+		hidden_effect = {
+			IBD = {
+				retire_country_leader = yes
+			}
+		}
+		IBD = {
+			add_country_leader_role = {
+				character = IBD_giacomo_acerbo
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IBD_giacomo_acerbo
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = "1970.1.1.1"
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.19.b
+		ai_chance = {
+			base = 15
+		}
+		ENG = {
+			ENG_oswald_mosley = {
+				set_nationality = IBD
+			}
+		}
+		IBD = {
+			add_country_leader_role = {
+				character = ENG_oswald_mosley
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						economic_reformer
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = ENG_oswald_mosley
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						economic_reformer
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.20
+	title = jianli_yidali_zhimindi.20.t
+	desc = jianli_yidali_zhimindi.20.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.20.a
+		ai_chance = {
+			base = 15
+		}
+		LBV = {
+			LBV_robert_von_habsburg = {
+				set_nationality = IAL
+			}
+		}
+		IAL = {
+			add_country_leader_role = {
+				character = LBV_robert_von_habsburg
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						archduke_of_austria_este
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = LBV_robert_von_habsburg
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+						archduke_of_austria_este
+					}
+				}
+			}
+		}
+	}
+}
+
+country_event = {
+	id = jianli_yidali_zhimindi.21
+	title = jianli_yidali_zhimindi.21.t
+	desc = jianli_yidali_zhimindi.21.desc
+	picture = GFX_report_event_german_politician_speech
+	is_triggered_only = yes
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.21.a
+		ai_chance = {
+			base = 90
+		}
+		IUD = {
+			add_country_leader_role = {
+				character = IUD_giovanni_messe
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IUD_giovanni_messe
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+	option = {
+		# It might be wise to use a local puppet
+		name = jianli_yidali_zhimindi.21.b
+		ai_chance = {
+			base = 10
+		}
+		IUD = {
+			add_country_leader_role = {
+				character = IUD_mamby_sidibe
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+			add_country_leader_role = {
+				character = IUD_mamby_sidibe
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					expire = 1965.1.1.1
+					traits = {
+						yidali_governor_general_trait
+					}
+				}
+			}
+		}
+	}
+}

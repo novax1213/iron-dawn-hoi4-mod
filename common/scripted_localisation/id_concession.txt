@@ -1,0 +1,63 @@
+defined_text = {
+ name = IdcResource
+ text = { trigger = { check_variable = { idc_kind = 1 } } localization_key = IDC_NAME_OIL }
+ text = { trigger = { check_variable = { idc_kind = 2 } } localization_key = IDC_NAME_STEEL }
+ text = { trigger = { check_variable = { idc_kind = 3 } } localization_key = IDC_NAME_ALUMINIUM }
+ text = { trigger = { check_variable = { idc_kind = 4 } } localization_key = IDC_NAME_RUBBER }
+ text = { trigger = { check_variable = { idc_kind = 5 } } localization_key = IDC_NAME_TUNGSTEN }
+ text = { trigger = { check_variable = { idc_kind = 6 } } localization_key = IDC_NAME_CHROMIUM }
+ text = { trigger = { check_variable = { idc_kind = 7 } } localization_key = IDC_NAME_COAL }
+ text = { localization_key = IDC_CHOOSE }
+}
+
+defined_text = {
+ name = IdcOfferState
+ text = { trigger = { has_country_flag = idc_pending } localization_key = IDC_WAITING }
+ text = { localization_key = IDC_AVAILABLE }
+}
+defined_text = {
+ name = IdcDisplaySupply
+ text = { trigger = { check_variable = { idc_kind > 0 } } localization_key = IDC_AMOUNT }
+ text = { localization_key = IDC_CHOOSE }
+}
+defined_text = {
+ name = IdcCounterparty
+ text = { trigger = { var:idc_target = { is_ai = no } } localization_key = IDC_HUMAN }
+ text = { localization_key = IDC_LIMIT }
+}
+
+defined_text = {
+ name = IdcDealValid
+ text = { trigger = { idc_waiting = yes var:idc_partner = { idc_terms_valid = yes } } localization_key = IDC_OKAY }
+ text = { localization_key = IDC_SHORT }
+}
+defined_text = {
+ name = IdcLocalOutput
+ text = { trigger = { check_variable = { idc_kind = 1 } } localization_key = IDC_LOCAL_OIL }
+ text = { trigger = { check_variable = { idc_kind = 2 } } localization_key = IDC_LOCAL_STEEL }
+ text = { trigger = { check_variable = { idc_kind = 3 } } localization_key = IDC_LOCAL_ALUMINIUM }
+ text = { trigger = { check_variable = { idc_kind = 4 } } localization_key = IDC_LOCAL_RUBBER }
+ text = { trigger = { check_variable = { idc_kind = 5 } } localization_key = IDC_LOCAL_TUNGSTEN }
+ text = { trigger = { check_variable = { idc_kind = 6 } } localization_key = IDC_LOCAL_CHROMIUM }
+ text = { trigger = { check_variable = { idc_kind = 7 } } localization_key = IDC_LOCAL_COAL }
+}
+defined_text = {
+ name = IdcNoteText
+ text = { trigger = { check_variable = { idc_has = 1 } } localization_key = IDC_NOTE_EDIT }
+ text = { localization_key = IDC_NOTE_NEW }
+}
+defined_text = {
+ name = IdcSendText
+ text = { trigger = { check_variable = { idc_has = 1 } } localization_key = IDC_SEND_EDIT }
+ text = { localization_key = IDC_SEND_NEW }
+}
+defined_text = {
+ name = IdcOldResource
+ text = { trigger = { check_variable = { idc_old_kind = 7 } } localization_key = IDC_NAME_COAL }
+ text = { trigger = { check_variable = { idc_old_kind = 1 } } localization_key = IDC_NAME_OIL }
+ text = { trigger = { check_variable = { idc_old_kind = 2 } } localization_key = IDC_NAME_STEEL }
+ text = { trigger = { check_variable = { idc_old_kind = 3 } } localization_key = IDC_NAME_ALUMINIUM }
+ text = { trigger = { check_variable = { idc_old_kind = 4 } } localization_key = IDC_NAME_RUBBER }
+ text = { trigger = { check_variable = { idc_old_kind = 5 } } localization_key = IDC_NAME_TUNGSTEN }
+ text = { trigger = { check_variable = { idc_old_kind = 6 } } localization_key = IDC_NAME_CHROMIUM }
+}

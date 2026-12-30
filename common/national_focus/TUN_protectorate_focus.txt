@@ -1,0 +1,1568 @@
+focus_tree = {
+	id = tunisia_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 100
+			tag = TUN
+		}
+	}
+	default = no
+	continuous_focus_position = { x = 1800 y = 2300 }
+	initial_show_position = { focus = TUN_stick_with_france }
+
+    focus = {
+		id = TUN_stick_with_france
+		icon = GFX_focus_chi_reach_out_to_france
+		x = 15
+		y = 0
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_stick_with_france|"
+			add_stability = 0.10
+		}
+    }
+
+	focus = {
+		id = TUN_study_western_industry
+		icon = GFX_focus_SOV_organize_wreckers
+        prerequisite = { focus = TUN_stick_with_france }
+		x = -7
+		y = 1
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_study_western_industry|"
+            add_tech_bonus = {
+				name = TUN_study_french_industry_bonus
+				bonus = 1.0
+				uses = 2
+				category = industry
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_french_education_programs
+		icon = GFX_focus_research2
+        prerequisite = { focus = TUN_study_western_industry }
+		x = 0
+		y = 1
+        relative_position_id = TUN_study_western_industry
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_french_education_programs|"
+			FRA = {
+				add_to_tech_sharing_group = french_tunisian_research
+			}
+            add_to_tech_sharing_group = french_tunisian_research
+		}
+    }
+
+	focus = {
+		id = TUN_request_a_french_military_mission
+		icon = GFX_focus_generic_military_mission
+        prerequisite = { focus = TUN_stick_with_france }
+		x = -4
+		y = 1
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_request_a_french_military_mission|"
+			effect_tooltip = {
+				add_field_marshal_role = {
+					character = TUN_henri_giraud
+					skill = 4
+					attack_skill = 4
+					defense_skill = 2
+					planning_skill = 4
+					logistics_skill = 2
+					traits = { offensive_doctrine war_hero infantry_leader }
+				}
+				add_advisor_role = {
+					character = TUN_henri_giraud
+					advisor = {
+						slot = army_chief
+						cost = 100
+						idea_token = TUN_henri_giraud_idea
+						traits = { army_chief_offensive_2 }
+					}
+					activate = yes
+				}
+			}
+			custom_effect_tooltip = TUN_newline_tt
+			effect_tooltip = {
+				add_corps_commander_role = {
+					character = TUN_alphonse_juin
+					skill = 3
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 3
+					logistics_skill = 3
+					traits = { organizer }
+				}
+				add_advisor_role = {
+					character = TUN_alphonse_juin
+					advisor = {
+						slot = high_command
+						cost = 100
+						idea_token = TUN_alphonse_juin_idea
+						traits = { army_regrouping_2 }
+					}
+					activate = yes
+				}
+				add_advisor_role = {
+					character = TUN_alphonse_juin
+					advisor = {
+						slot = theorist
+						cost = 150
+						idea_token = TUN_alphonse_juin_theorist_idea
+						traits = { grand_battle_plan_expert }
+					}
+					activate = yes
+				}
+			}
+			hidden_effect = {
+				activate_advisor = TUN_henri_giraud_idea
+				activate_advisor = TUN_alphonse_juin_idea
+				activate_advisor = TUN_alphonse_juin_theorist_idea
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_expand_the_tunisian_tirailleurs
+		icon = GFX_focus_generic_little_entente
+        prerequisite = { focus = TUN_stick_with_france }
+		x = -2
+		y = 1
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_expand_the_tunisian_tirailleurs|"
+			army_experience = 20
+            set_division_template_lock = {
+				division_template = "Liwa' Mushaa"
+				is_locked = no
+			}
+			set_division_template_lock = {
+				division_template = "Liwa' Almidfaeia"
+				is_locked = no
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_establish_a_reserve_corps
+		icon = GFX_goal_generic_propaganda
+        prerequisite = { focus = TUN_request_a_french_military_mission }
+		prerequisite = { focus = TUN_expand_the_tunisian_tirailleurs }
+		x = 1
+		y = 1
+        relative_position_id = TUN_request_a_french_military_mission
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_establish_a_reserve_corps|"
+			army_experience = 20
+			add_war_support = 0.05
+            add_manpower = 50000
+		}
+    }
+
+    focus = {
+		id = TUN_replace_the_treaty_of_bardo
+		icon = GFX_focus_renounce_the_treaty_of_trianon
+        prerequisite = { focus = TUN_stick_with_france }
+        available = {
+            custom_trigger_tooltip = {
+				tooltip = TUN_is_ally_with_france_tt
+				is_ally_with = FRA
+			}
+            OR = {
+                any_country = {
+                    has_war_with = FRA
+                    is_major = yes
+                    NOT = { original_tag = TUN }
+                }
+                FRA = { has_completed_focus = FRA_france_undividable }
+				threat > 0.10
+				date > 1938.01.01
+            }
+        }
+		x = 0
+		y = 2
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+		continue_if_invalid = no
+
+		bypass = {
+			NOT = { is_ally_with = FRA }
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_replace_the_treaty_of_bardo|"
+            FRA = {
+                set_autonomy = {
+                    target = TUN
+					autonomous_state = autonomy_lon_mandate
+					freedom_level = 0.5
+                    end_wars = no
+                    end_civil_wars = no
+                }
+            }
+			hidden_effect = {
+				set_politics = {
+					ruling_party = neutrality
+				}
+				set_popularities = {
+					democratic = 45
+					neutrality = 45
+					fascism = 5
+					communism = 5
+				}
+			}
+			effect_tooltip = {
+				add_popularity = {
+					ideology = democratic
+					popularity = 0.10
+				}
+			}
+            if = {
+                limit = { has_idea = TUN_ahmad_ii_idea }
+				custom_effect_tooltip = TUN_newline_tt
+                swap_ideas = {
+                    remove_idea = TUN_ahmad_ii_idea
+                    add_idea = TUN_ahmad_ii_idea_upgraded
+                }
+            }
+            else = {
+                add_stability = 0.10
+            }
+			swap_ideas = {
+				remove_idea = TUN_tunisian_nationalism_idea
+				add_idea = TUN_tunisian_nationalism_idea_2
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_invite_french_corporations
+		icon = GFX_focus_mex_privatisation
+        prerequisite = { focus = TUN_stick_with_france }
+		available = {
+			controls_state = 458
+		}
+		x = 2
+		y = 1
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_invite_french_corporations|"
+			swap_ideas = {
+				remove_idea = TUN_weak_industry_idea
+				add_idea = TUN_weak_industry_idea_2
+			}
+            458 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			custom_effect_tooltip = TUN_invite_french_corporations_tt
+		}
+    }
+
+	focus = {
+		id = TUN_urbanization
+		icon = GFX_goal_generic_construction
+        prerequisite = { focus = TUN_stick_with_france }
+		available = {
+			controls_state = 458
+			controls_state = 665
+		}
+		x = 4
+		y = 1
+        relative_position_id = TUN_stick_with_france
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_urbanization|"
+			458 = {
+				add_extra_state_shared_building_slots = 3
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			665 = {
+				add_extra_state_shared_building_slots = 3
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_migration_to_the_cities
+		icon = GFX_focus_generic_the_giant_wakes
+        prerequisite = { focus = TUN_invite_french_corporations }
+		prerequisite = { focus = TUN_urbanization }
+		x = 1
+		y = 1
+        relative_position_id = TUN_invite_french_corporations
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_migration_to_the_cities|"
+			swap_ideas = {
+				remove_idea = TUN_agrarian_society_idea
+				add_idea = TUN_agrarian_society_idea_2
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_an_arab_officer_corps
+		icon = GFX_focus_generic_military_academy
+        prerequisite = { focus = TUN_replace_the_treaty_of_bardo }
+		prerequisite = { focus = TUN_establish_a_reserve_corps }
+		x = -3
+		y = 1
+        relative_position_id = TUN_replace_the_treaty_of_bardo
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_an_arab_officer_corps|"
+            add_ideas = TUN_arab_officer_corps_idea
+		}
+    }
+
+	focus = {
+		id = TUN_professional_soldiers
+		icon = GFX_focus_generic_manpower
+        prerequisite = { focus = TUN_an_arab_officer_corps }
+		mutually_exclusive = { focus = TUN_mandatory_service }
+		x = -3
+		y = 1
+        relative_position_id = TUN_an_arab_officer_corps
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_professional_soldiers|"
+            add_ideas = TUN_professional_soldiers_idea
+		}
+    }
+
+	focus = {
+		id = TUN_mandatory_service
+		icon = GFX_focus_CZE_german_puppet
+        prerequisite = { focus = TUN_an_arab_officer_corps }
+		mutually_exclusive = { focus = TUN_professional_soldiers }
+		x = -1
+		y = 1
+        relative_position_id = TUN_an_arab_officer_corps
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_mandatory_service|"
+            add_ideas = TUN_mandatory_service_idea
+		}
+    }
+
+	focus = {
+		id = TUN_desert_wargames
+		icon = GFX_goal_generic_military_sphere
+        prerequisite = { focus = TUN_an_arab_officer_corps }
+		x = 1
+		y = 1
+        relative_position_id = TUN_an_arab_officer_corps
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_desert_wargames|"
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.5
+				uses = 2
+				category = land_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_the_marseille_accord
+		icon = GFX_focus_hol_the_foundations_of_defense
+        prerequisite = { focus = TUN_replace_the_treaty_of_bardo }
+        available = {
+			custom_trigger_tooltip = {
+				tooltip = TUN_is_ally_with_france_tt
+				is_ally_with = FRA
+			}
+            OR = {
+                any_country = {
+                    has_war_with = FRA
+                    is_major = yes
+                    NOT = { original_tag = TUN }
+                }
+                FRA = { has_completed_focus = FRA_france_undividable }
+				threat > 0.20
+				date > 1939.01.01
+            }
+        }
+		x = 0
+		y = 2
+        relative_position_id = TUN_replace_the_treaty_of_bardo
+		cost = 8
+		continue_if_invalid = no
+
+		bypass = {
+			NOT = { is_ally_with = FRA }
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_the_marseille_accord|"
+            country_event = tunisia.1
+			custom_effect_tooltip = TUN_the_marseille_accords_tt
+			set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+				election_frequency = 60
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.20
+			}
+			if = {
+				limit = {
+					TUN_salah_farhat = {
+						is_political_advisor = yes
+					}
+				}
+				custom_effect_tooltip = TUN_newline_tt
+				deactivate_advisor = TUN_salah_farhat_idea
+			}
+			custom_effect_tooltip = TUN_newline_tt
+			swap_ideas = {
+				remove_idea = TUN_tunisian_nationalism_idea_2
+				add_idea = TUN_tunisian_nationalism_idea_3
+			}
+			effect_tooltip = {
+				add_advisor_role = {
+					character = TUN_albert_camus
+					advisor = {
+						slot = political_advisor
+						idea_token = TUN_albert_camus_idea
+						traits = { TUN_pied_noir_journalist }
+					}
+					activate = no
+				}
+				add_advisor_role = {
+					character = TUN_jacques_berque
+					advisor = {
+						slot = political_advisor
+						idea_token = TUN_jacques_berque_idea
+						traits = { TUN_agriculturalist }
+					}
+					activate = no
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_business_boom
+		icon = GFX_goal_generic_consumer_goods
+        prerequisite = { focus = TUN_replace_the_treaty_of_bardo }
+		prerequisite = { focus = TUN_migration_to_the_cities }
+		x = 3
+		y = 1
+        relative_position_id = TUN_replace_the_treaty_of_bardo
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_business_boom|"
+            add_timed_idea = {
+				idea = TUN_business_boom_idea
+				days = 180
+			}
+			custom_effect_tooltip = TUN_newline_tt
+			unlock_decision_category_tooltip = TUN_growth_and_development_category
+			unlock_decision_tooltip = TUN_invest_in_commercial_industry_decision
+			unlock_decision_tooltip = TUN_invest_in_military_industry_decision
+			unlock_decision_tooltip = TUN_invest_in_naval_industry_decision
+			unlock_decision_tooltip = TUN_invest_in_infrastructure_decision
+			unlock_decision_tooltip = TUN_invest_in_railways_decision
+		}
+    }
+
+	focus = {
+		id = TUN_new_steel_mills
+		icon = GFX_focus_generic_steel
+        prerequisite = { focus = TUN_business_boom }
+		available = {
+			controls_state = 458
+			controls_state = 665
+		}
+		x = -1
+		y = 1
+        relative_position_id = TUN_business_boom
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_new_steel_mills|"
+			458 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+			665 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_tunis_arsenal
+		icon = GFX_goal_generic_construct_mil_factory
+        prerequisite = { focus = TUN_business_boom }
+		available = {
+			controls_state = 458
+		}
+		x = 1
+		y = 1
+        relative_position_id = TUN_business_boom
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_tunis_arsenal|"
+			458 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+				    type = arms_factory
+				    level = 2
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_the_north_african_congress
+		icon = GFX_goal_generic_national_unity
+        prerequisite = { focus = TUN_the_marseille_accord }
+		x = 0
+		y = 1
+        relative_position_id = TUN_the_marseille_accord
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_the_north_african_congress|"
+			set_cosmetic_tag = TUN_NAF
+			add_stability = 0.10
+            add_state_core = 459
+			add_state_core = 460
+			add_state_core = 513
+			add_state_core = 514
+			add_state_core = 461
+			add_state_core = 462
+			add_victory_points = {
+				province = 11969
+				value = 25
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_the_north_african_air_force
+		icon = GFX_goal_generic_air_doctrine
+        prerequisite = { focus = TUN_the_north_african_congress }
+		x = -7
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_the_north_african_air_force|"
+			air_experience = 30
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_study_french_aircraft
+		icon = GFX_goal_generic_air_fighter
+        prerequisite = { focus = TUN_the_north_african_air_force }
+		x = 0
+		y = 1
+        relative_position_id = TUN_the_north_african_air_force
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_study_french_aircraft|"
+			air_experience = 30
+			add_tech_bonus = {
+				name = TUN_study_french_rifles_bonus
+				bonus = 1.0
+				uses = 2
+				category = air_equipment
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_introduce_egalitarianism
+		icon = GFX_focus_generic_women_in_military
+        prerequisite = { focus = TUN_the_north_african_congress }
+		x = -5
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_introduce_egalitarianism|"
+			add_ideas = TUN_egalitarianism_idea
+			add_stability = -0.10
+		}
+    }
+
+	focus = {
+		id = TUN_integrate_our_militaries
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { 
+			focus = TUN_professional_soldiers 
+			focus = TUN_mandatory_service
+		}
+		prerequisite = { focus = TUN_desert_wargames }
+        prerequisite = { focus = TUN_the_north_african_congress }
+		available = {
+			controls_province = 11969
+		}
+		x = -3
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_integrate_our_militaries|"
+			custom_effect_tooltip = TUN_integrate_our_militaries_tt
+			hidden_effect = {
+				division_template = {
+					name = "Division d'infanterie"
+					division_names_group = FRA_INF_01
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					
+					support = {
+						artillery = { x = 0 y = 0 }
+					}
+				}
+				load_oob = "TUN_integrated_militaries"
+			}
+			army_experience = 20
+		}
+    }
+
+	focus = {
+		id = TUN_adopt_french_rifle_designs
+		icon = GFX_goal_generic_small_arms
+        prerequisite = { focus = TUN_integrate_our_militaries }
+		x = -1
+		y = 1
+        relative_position_id = TUN_integrate_our_militaries
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_adopt_french_rifle_designs|"
+			army_experience = 10
+			add_tech_bonus = {
+				name = TUN_study_french_rifles_bonus
+				bonus = 1.0
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_north_african_special_forces
+		icon = GFX_goal_generic_special_forces
+        prerequisite = { focus = TUN_adopt_french_rifle_designs }
+		x = 0
+		y = 1
+        relative_position_id = TUN_adopt_french_rifle_designs
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_north_african_special_forces|"
+			army_experience = 10
+			add_tech_bonus = {
+				name = TUN_north_african_special_forces_bonus
+				bonus = 1.0
+				uses = 2
+				category = marine_tech
+				category = mountaineers_tech
+				category = para_tech
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_develop_a_military_industrial_complex
+		icon = GFX_focus_research
+        prerequisite = { focus = TUN_north_african_special_forces }
+		prerequisite = { focus = TUN_adopt_french_armor_designs }
+		x = 1
+		y = 1
+        relative_position_id = TUN_north_african_special_forces
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_develop_a_military_industrial_complex|"
+			add_research_slot = 1
+		}
+    }
+
+	focus = {
+		id = TUN_adopt_french_artillery_designs
+		icon = GFX_goal_generic_army_artillery2
+        prerequisite = { focus = TUN_integrate_our_militaries }
+		x = 1
+		y = 1
+        relative_position_id = TUN_integrate_our_militaries
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_adopt_french_artillery_designs|"
+			army_experience = 10
+			add_tech_bonus = {
+				name = TUN_study_french_artillery_bonus
+				bonus = 1.0
+				uses = 1
+				category = artillery
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_adopt_french_armor_designs
+		icon = GFX_goal_generic_army_tanks
+        prerequisite = { focus = TUN_adopt_french_artillery_designs }
+		x = 0
+		y = 1
+        relative_position_id = TUN_adopt_french_artillery_designs
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_adopt_french_armor_designs|"
+			army_experience = 10
+			add_tech_bonus = {
+				name = TUN_study_french_armor_bonus
+				bonus = 1.0
+				uses = 1
+				category = armor
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_integrate_our_economies
+		icon = GFX_focus_SOV_merge_plants
+        prerequisite = { focus = TUN_the_north_african_congress }
+		prerequisite = { focus = TUN_new_steel_mills }
+		prerequisite = { focus = TUN_tunis_arsenal }
+		x = 3
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_integrate_our_economies|"
+			remove_ideas = TUN_weak_industry_idea_2
+			custom_effect_tooltip = TUN_newline_tt
+			unlock_decision_category_tooltip = TUN_growth_and_development_category
+			unlock_decision_tooltip = TUN_invest_in_our_cities_decision
+			unlock_decision_tooltip = TUN_subsidized_consumer_goods_decision
+		}
+    }
+
+	focus = {
+		id = TUN_develop_algeria
+		icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = TUN_integrate_our_economies }
+		available = {
+			controls_state = 459
+			controls_state = 460
+			controls_state = 513
+		}
+		x = -1
+		y = 1
+        relative_position_id = TUN_integrate_our_economies
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_develop_algeria|"
+			459 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			460 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			513 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_support_algerian_industry
+		icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = TUN_develop_algeria }
+		available = {
+			controls_state = 459
+			controls_state = 460
+			controls_state = 513
+		}
+		x = 0
+		y = 1
+        relative_position_id = TUN_develop_algeria
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_support_algerian_industry|"
+			459 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			460 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			513 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = arms_factory
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_develop_morocco
+		icon = GFX_goal_generic_construct_civilian
+        prerequisite = { focus = TUN_integrate_our_economies }
+		available = {
+			controls_state = 461
+			controls_state = 462
+		}
+		x = 1
+		y = 1
+        relative_position_id = TUN_integrate_our_economies
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_develop_morocco|"
+			461 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			462 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_support_moroccan_industry
+		icon = GFX_goal_generic_construct_civ_factory
+        prerequisite = { focus = TUN_develop_morocco }
+		available = {
+			controls_state = 461
+			controls_state = 462
+		}
+		x = 0
+		y = 1
+        relative_position_id = TUN_develop_morocco
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_support_moroccan_industry|"
+			461 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			462 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+				    type = arms_factory
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_economic_modernization
+		icon = GFX_goal_generic_positive_trade_relations
+        prerequisite = { focus = TUN_support_algerian_industry }
+		prerequisite = { focus = TUN_support_moroccan_industry }
+		x = 1
+		y = 1
+        relative_position_id = TUN_support_algerian_industry
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_economic_modernization|"
+			remove_ideas = TUN_agrarian_society_idea_2
+			custom_effect_tooltip = TUN_newline_tt
+			unlock_decision_category_tooltip = TUN_growth_and_development_category
+			unlock_decision_tooltip = TUN_invest_in_public_healthcare_decision
+			unlock_decision_tooltip = TUN_invest_in_technology_decision
+		}
+    }
+
+	focus = {
+		id = TUN_embrace_secularism
+		icon = GFX_focus_TUR_loosen_the_laws_on_secularism
+        prerequisite = { focus = TUN_the_north_african_congress }
+		x = 5
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_embrace_secularism|"
+			add_ideas = TUN_secularism_idea
+			add_stability = -0.10
+		}
+    }
+
+	focus = {
+		id = TUN_the_north_african_navy
+		icon = GFX_goal_generic_navy_doctrines_tactics
+        prerequisite = { focus = TUN_the_north_african_congress }
+		x = 7
+		y = 1
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_the_north_african_navy|"
+			navy_experience = 30
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.5
+				uses = 2
+				category = naval_doctrine
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_study_french_warships
+		icon = GFX_focus_generic_destroyer
+        prerequisite = { focus = TUN_the_north_african_navy }
+		x = 0
+		y = 1
+        relative_position_id = TUN_the_north_african_navy
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_study_french_warships|"
+			navy_experience = 30
+			add_tech_bonus = {
+				name = TUN_study_french_rifles_bonus
+				bonus = 1.0
+				uses = 2
+				category = dd_tech
+				category = ss_tech
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_rally_the_army_of_africa
+		icon = GFX_focus_focus_fra_revolution_utmost
+        prerequisite = { focus = TUN_the_north_african_congress }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = TUN_is_ally_with_france_tt
+				is_ally_with = FRA
+			}
+			has_war = yes
+		}
+		x = 0
+		y = 5
+        relative_position_id = TUN_the_north_african_congress
+		cost = 8
+		continue_if_invalid = no
+
+		bypass = {
+			NOT = { is_ally_with = FRA }
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_rally_the_army_of_africa|"
+			add_manpower = 100000
+			add_war_support = 0.15
+			custom_effect_tooltip = TUN_newline_tt
+			effect_tooltip = {
+				add_corps_commander_role = {
+					character = TUN_charles_mast
+					skill = 3
+					attack_skill = 2
+					defense_skill = 3
+					planning_skill = 3
+					logistics_skill = 2
+					traits = { infantry_leader }
+				}
+				add_advisor_role = {
+					character = TUN_charles_mast
+					advisor = {
+						slot = high_command
+						cost = 100
+						idea_token = TUN_charles_mast_idea
+						traits = { army_infantry_2 }
+					}
+					activate = no
+				}
+			}
+			custom_effect_tooltip = TUN_newline_tt
+			effect_tooltip = {
+				add_corps_commander_role = {
+					character = TUN_marie_pierre_koenig
+					skill = 2
+					attack_skill = 1
+					defense_skill = 3
+					planning_skill = 2
+					logistics_skill = 2
+					traits = { inflexible_strategist }
+				}
+				add_advisor_role = {
+					character = TUN_marie_pierre_koenig
+					advisor = {
+						slot = high_command
+						cost = 100
+						idea_token = TUN_marie_pierre_koenig_idea
+						traits = { army_entrenchment_2 }
+					}
+					activate = no
+				}
+				custom_effect_tooltip = TUN_newline_tt
+				add_advisor_role = {
+					character = TUN_edmond_jouhaud
+					advisor = {
+						slot = air_chief
+						cost = 100
+						idea_token = TUN_edmond_jouhaud_idea
+						traits = { air_chief_ground_support_2 }
+					}
+					activate = no
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_expand_the_camel_corps
+		icon = GFX_goal_generic_cavalry
+        prerequisite = { focus = TUN_rally_the_army_of_africa }
+		available = {
+			controls_province = 11969
+		}
+		x = -2
+		y = 1
+        relative_position_id = TUN_rally_the_army_of_africa
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_expand_the_camel_corps|"
+			custom_effect_tooltip = TUN_expand_the_camel_corps_tt
+			hidden_effect = {
+				division_template = {
+					name = "Cavalerie de chameaux"
+					division_names_group = FRA_CAV_01
+					regiments = {
+						camelry = { x = 0 y = 0 }
+						camelry = { x = 0 y = 1 }
+						camelry = { x = 0 y = 2 }
+						camelry = { x = 1 y = 0 }
+						camelry = { x = 1 y = 1 }
+						camelry = { x = 1 y = 2 }
+						camelry = { x = 2 y = 0 }
+						camelry = { x = 2 y = 1 }
+						camelry = { x = 2 y = 2 }
+					}
+					
+					support = {
+						recon = { x = 0 y = 0 }
+					}
+				}
+				load_oob = "TUN_camelry"
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_masters_of_desert_warfare
+		icon = GFX_focus_por_luso_tropicalism
+        prerequisite = { focus = TUN_rally_the_army_of_africa }
+		x = 2
+		y = 1
+        relative_position_id = TUN_rally_the_army_of_africa
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_masters_of_desert_warfare|"
+			custom_effect_tooltip = TUN_masters_of_desert_warfare_tt
+			hidden_effect = {
+				every_character = {
+					limit = {
+						is_unit_leader = yes
+						NOT = { has_trait = desert_fox }
+					}
+					add_trait = { trait = desert_fox }
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_build_the_tunis_gabes_railway
+		icon = GFX_goal_generic_construct_infrastructure
+        prerequisite = { 
+			focus = TUN_stick_with_france 
+		}
+		available = {
+			controls_state = 665
+		}
+		x = 7
+		y = 1
+        relative_position_id = TUN_stick_with_france 
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_build_the_tunis_gabes_railway|"
+			665 = {
+				add_building_construction = {
+                    type = supply_node
+                    level = 1
+                    instant_build = yes
+                    province = 7005
+                }
+			}
+			build_railway = {
+                level = 2
+                build_only_on_allied = yes
+                controller_priority = {
+                    base = 1
+                }
+                fallback = yes
+                start_province = 11921
+                target_province = 11957
+            }
+		}
+    }
+
+	focus = {
+		id = TUN_construct_rural_road_connections
+		icon = GFX_goal_generic_position_armies
+        prerequisite = { focus = TUN_build_the_tunis_gabes_railway }
+		available = {
+			controls_state = 458
+			controls_state = 665
+		}
+		x = 0
+		y = 1
+        relative_position_id = TUN_build_the_tunis_gabes_railway
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_construct_rural_road_connections|"
+			458 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+			665 = {
+				add_extra_state_shared_building_slots = 1
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+				    type = infrastructure
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_establish_the_tunis_shipyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+        prerequisite = { focus = TUN_construct_rural_road_connections }
+		available = {
+			controls_state = 458
+		}
+		x = 0
+		y = 1
+        relative_position_id = TUN_construct_rural_road_connections
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_establish_the_tunis_shipyards|"
+			458 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+				    type = industrial_complex
+				    level = 1
+				    instant_build = yes
+				}
+				add_building_construction = {
+				    type = dockyard
+				    level = 1
+				    instant_build = yes
+				}
+			}
+		}
+    }
+
+	focus = {
+		id = TUN_the_first_tunisian_university
+		icon = GFX_focus_research
+        prerequisite = { focus = TUN_establish_the_tunis_shipyards }
+		x = 0
+		y = 1
+        relative_position_id = TUN_establish_the_tunis_shipyards
+		cost = 8
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		available_if_capitulated = yes
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|TUN_the_first_tunisian_university|"
+			add_research_slot = 1
+		}
+    }
+}

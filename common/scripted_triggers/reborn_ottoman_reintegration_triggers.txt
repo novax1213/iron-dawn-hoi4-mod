@@ -1,0 +1,17 @@
+# Iron Dawn: Ottoman reintegration decisions. State scope, ROOT = the integrating country.
+# A state of the eyalet still waiting to become a core: we claim or own it, and it is not a core yet.
+TUR_ott_reint_state_pending = {
+	NOT = { is_core_of = ROOT }
+	OR = {
+		is_claimed_by = ROOT
+		is_owned_by = ROOT
+	}
+}
+
+# A state that does not block the eyalet: nothing to integrate there, or owned and controlled by ROOT.
+TUR_ott_reint_state_ready = {
+	OR = {
+		NOT = { TUR_ott_reint_state_pending = yes }
+		is_owned_and_controlled_by = ROOT
+	}
+}

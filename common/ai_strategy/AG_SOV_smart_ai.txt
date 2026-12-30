@@ -1,0 +1,63 @@
+IRON_DAWN_SOV_home_air_defense = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war = yes
+		any_owned_state = {
+			is_core_of = SOV
+			is_on_continent = europe
+			NOT = { is_controlled_by = SOV }
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 40 value = 15000 }
+	ai_strategy = { type = strategic_air_importance id = 133 value = 12000 }
+	ai_strategy = { type = strategic_air_importance id = 130 value = 8000 }
+}
+
+IRON_DAWN_SOV_counteroffensive = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		surrender_progress < 0.4
+		GER = { surrender_progress > 0.1 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.3
+		priority = 120
+		ordertype = front
+		execution_type = balanced
+	}
+	ai_strategy = { type = front_unit_request tag = GER value = 25 }
+}
+
+IRON_DAWN_SOV_finish_them = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war_with = GER
+		GER = { surrender_progress > 0.4 }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = GER
+		ratio = 0.3
+		priority = 130
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+}
+
+IRON_DAWN_SOV_dont_overstock_guns = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_equipment = { infantry_equipment > 40000 }
+	}
+	abort = {
+		has_equipment = { infantry_equipment < 10000 }
+	}
+	ai_strategy = { type = equipment_production_factor id = infantry value = -50 }
+}

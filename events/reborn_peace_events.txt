@@ -1,0 +1,75 @@
+add_namespace = reborn_peace
+
+# Teklif geldi (ROOT = alan ülke, FROM = gönderen ülke)
+country_event = {
+	id = reborn_peace.1
+	title = reborn_peace.1.t
+	desc = reborn_peace.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { # Kabul
+		name = reborn_peace.1.a
+		FROM = {
+			clr_country_flag = reborn_peace_pending
+			country_event = { id = reborn_peace.2 }
+		}
+		FROM = { save_event_target_as = idpt_sender }
+		reborn_peace_apply = yes
+		ai_chance = {
+			base = 10
+			# Karşı taraf kendi teslimiyetini öneriyorsa yapay zeka çoğunlukla kabul eder
+			modifier = {
+				add = 60
+				FROM = { check_variable = { reborn_peace_s_type = 0 } }
+				NOT = { FROM = { check_variable = { reborn_peace_s_choice = 1 } } }
+			}
+			# Beyaz barış ve ateşkes: kendi durumumuz kötüyse kabul
+			modifier = {
+				add = 50
+				FROM = { check_variable = { reborn_peace_s_type = 0 } }
+				surrender_progress > 0.3
+			}
+			# Talepler: ancak çökmek üzereysek kabul
+			modifier = {
+				factor = 0.1
+				FROM = { check_variable = { reborn_peace_s_type = 1 } }
+				NOT = { surrender_progress > 0.5 }
+			}
+			modifier = {
+				add = 60
+				FROM = { check_variable = { reborn_peace_s_type = 1 } }
+				surrender_progress > 0.7
+			}
+		}
+	}
+
+	option = { # Ret
+		name = reborn_peace.1.b
+		FROM = {
+			clr_country_flag = reborn_peace_pending
+			country_event = { id = reborn_peace.3 }
+		}
+		ai_chance = { base = 40 }
+	}
+}
+
+# Gönderene: kabul edildi (FROM = alan ülke)
+country_event = {
+	id = reborn_peace.2
+	title = reborn_peace.2.t
+	desc = reborn_peace.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+	option = { name = reborn_peace.2.a }
+}
+
+# Gönderene: reddedildi (FROM = alan ülke)
+country_event = {
+	id = reborn_peace.3
+	title = reborn_peace.3.t
+	desc = reborn_peace.3.d
+	picture = GFX_report_event_generic_soldiers_surrendering
+	is_triggered_only = yes
+	option = { name = reborn_peace.3.a }
+}

@@ -1,0 +1,35 @@
+# Iron Dawn: once Guangdong and Guangxi are united, they are asked to become China's puppet.
+on_actions = {
+	on_daily_GDC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = iron_dawn_lg_asked }
+					owns_state = 593
+					owns_state = 594
+					is_subject = no
+					country_exists = CHI
+					NOT = { has_war_with = CHI }
+				}
+				set_global_flag = iron_dawn_lg_asked
+				country_event = { id = iron_dawn_lg.1 days = 1 }
+			}
+		}
+	}
+	on_daily_GXC = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = iron_dawn_lg_asked }
+					owns_state = 593
+					owns_state = 594
+					is_subject = no
+					country_exists = CHI
+					NOT = { has_war_with = CHI }
+				}
+				set_global_flag = iron_dawn_lg_asked
+				country_event = { id = iron_dawn_lg.1 days = 1 }
+			}
+		}
+	}
+}

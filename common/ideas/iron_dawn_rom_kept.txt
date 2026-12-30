@@ -1,0 +1,67 @@
+# used by Hungary and Belgium
+ideas = {
+	country = {
+		ROM_war_preparation = {
+
+			picture = generic_war_preparation
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+
+			allowed_civil_war = {
+
+			}
+
+			modifier = {
+				army_defence_factor = 0.05
+			}
+		}
+		ROM_coastal_defense_ships = {
+
+			picture = generic_coastal_defense_ships
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+
+			allowed_civil_war = {
+
+			}
+
+			equipment_bonus = {
+				ship_hull_cruiser = { #If you change this - Change the custom tooltip too: ROM_coastal_defense_ships_tech_tt
+					armor_value = 0.2
+					lg_attack = 0.1
+					build_cost_ic = -0.1
+					instant = yes
+				}
+			}
+		}
+		ROM_agrarian_reform = {
+
+			picture = generic_agrarian_society
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+
+			allowed_civil_war = {
+
+			}
+
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+	}
+}

@@ -1,0 +1,29 @@
+add_namespace = reborn_straits
+
+# country: Turkey allows us through
+country_event = {
+	id = reborn_straits.1
+	title = reborn_straits.1.t
+	desc = reborn_straits.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_straits.1.a }
+}
+# country: Turkey closes the straits to us
+country_event = {
+	id = reborn_straits.2
+	title = reborn_straits.2.t
+	desc = reborn_straits.2.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_straits.2.a }
+}
+# country: the straits were closed to us in peacetime -> we got a war goal against the holder (FROM = holder)
+country_event = {
+	id = reborn_straits.3
+	title = reborn_straits.3.t
+	desc = reborn_straits.3.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_straits.3.a }
+}

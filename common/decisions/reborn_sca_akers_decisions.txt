@@ -1,0 +1,45 @@
+# Iron Dawn: after forming Scandinavia, integrate Akers Mekaniske Verksted (120 days), then order convoys from it
+formable_nations_mod_category = {
+
+	reborn_sca_integrate_akers = {
+		icon = generic_naval
+		allowed = { OR = { original_tag = DEN original_tag = SWE original_tag = FIN } }
+		visible = {
+			has_country_flag = form_nordic_nation_flag
+			NOT = { has_country_flag = reborn_sca_akers_integrated }
+		}
+		available = {
+			has_country_flag = form_nordic_nation_flag
+			has_war = no
+		}
+		cost = 50
+		fire_only_once = yes
+		days_remove = 120
+		complete_effect = { log = "IDW|D|[Root.GetTag]|reborn_sca_integrate_akers|"
+			custom_effect_tooltip = reborn_sca_integrate_akers_tt
+		}
+		remove_effect = {
+			set_country_flag = reborn_sca_akers_integrated
+			custom_effect_tooltip = reborn_sca_akers_unlocked_tt
+		}
+		ai_will_do = { base = 5 }
+	}
+
+	reborn_sca_akers_convoys = {
+		icon = generic_naval
+		allowed = { OR = { original_tag = DEN original_tag = SWE original_tag = FIN original_tag = NOR } }
+		visible = {
+			has_country_flag = form_nordic_nation_flag
+			OR = {
+				has_country_flag = reborn_sca_akers_integrated
+				original_tag = NOR
+			}
+		}
+		cost = 25
+		days_re_enable = 60
+		complete_effect = { log = "IDW|D|[Root.GetTag]|reborn_sca_akers_convoys|"
+			add_equipment_to_stockpile = { type = convoy_1 amount = 40 }
+		}
+		ai_will_do = { base = 1 }
+	}
+}

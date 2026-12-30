@@ -1,0 +1,15 @@
+# Iron Dawn: keep the Little Entente name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_ROM = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_entente_formed
+					NOT = { has_cosmetic_tag = ROM_LITTLE_ENTENTE }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = ROM_LITTLE_ENTENTE
+			}
+		}
+	}
+}

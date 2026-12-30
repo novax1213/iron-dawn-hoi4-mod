@@ -1,0 +1,18 @@
+TUR_cw3_offensives = {
+	priority = 85
+	icon = spr_civil_war_offensives
+	on_map_area = {
+		state = 49
+		name = TUR_cw3_offensives
+		zoom = 250
+	}
+	allowed = { original_tag = TUR }
+	visible = {
+		has_global_flag = TUR_cw3_offensives_active
+		has_civil_war = yes
+		OR = {
+			has_country_flag = TUR_cw3_player
+			has_country_flag = TUR_cw3_kem
+		}
+	}
+}

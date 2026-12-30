@@ -1,0 +1,42 @@
+iron_dawn_sync_local_infrastructure_construction = {
+    if = {
+        limit = { has_dynamic_modifier = { modifier = iron_dawn_major_factory_infrastructure } }
+        remove_dynamic_modifier = { modifier = iron_dawn_major_factory_infrastructure }
+        clear_variable = iron_dawn_infra_offset_civ
+        clear_variable = iron_dawn_infra_offset_mil
+    }
+    if = {
+        limit = {
+            controller = { is_major = no }
+            check_variable = { var = non_damaged_building_level@infrastructure value = 0 compare = greater_than }
+        }
+        set_temp_variable = { iron_dawn_current_infrastructure_bonus = non_damaged_building_level@infrastructure }
+        multiply_temp_variable = { iron_dawn_current_infrastructure_bonus = 0.05 }
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_dynamic_modifier = { modifier = iron_dawn_minor_infrastructure_construction } }
+                    NOT = {
+                        check_variable = {
+                            var = iron_dawn_local_infrastructure_bonus
+                            value = temp_var:iron_dawn_current_infrastructure_bonus
+                            compare = equals
+                        }
+                    }
+                }
+            }
+            set_variable = { iron_dawn_local_infrastructure_bonus = temp_var:iron_dawn_current_infrastructure_bonus }
+            if = {
+                limit = { NOT = { has_dynamic_modifier = { modifier = iron_dawn_minor_infrastructure_construction } } }
+                add_dynamic_modifier = { modifier = iron_dawn_minor_infrastructure_construction }
+            }
+            force_update_dynamic_modifier = yes
+        }
+    }
+    else_if = {
+        limit = { has_dynamic_modifier = { modifier = iron_dawn_minor_infrastructure_construction } }
+        remove_dynamic_modifier = { modifier = iron_dawn_minor_infrastructure_construction }
+        clear_variable = iron_dawn_local_infrastructure_bonus
+        force_update_dynamic_modifier = yes
+    }
+}

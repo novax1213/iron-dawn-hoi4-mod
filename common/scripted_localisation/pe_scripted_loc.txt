@@ -1,0 +1,473 @@
+# GDP page from "War Crimes Mod" by its Steam author, see licenses/war_crimes_mod_credit.txt
+defined_text = {
+	name = GetPeDay
+	text = {
+		trigger = { check_variable = { global.pe_last_dom > 0 } }
+		localization_key = pe_n_day
+	}
+	text = {
+		localization_key = pe_n_noday
+	}
+}
+defined_text = {
+	name = GetPeGdp
+	text = {
+		trigger = { check_variable = { pe_gdp < 10000 } }
+		localization_key = pe_n_gdp_s
+	}
+	text = {
+		localization_key = pe_n_gdp_l
+	}
+}
+defined_text = {
+	name = GetPeGrowth
+	text = {
+		trigger = { check_variable = { pe_growth_ok = 1 } }
+		localization_key = pe_n_growth
+	}
+	text = {
+		localization_key = pe_n_none
+	}
+}
+defined_text = {
+	name = GetPeKind
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 0 } }
+		localization_key = pe_n_kind_0
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 1 } }
+		localization_key = pe_n_kind_1
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 2 } }
+		localization_key = pe_n_kind_2
+	}
+	text = {
+		localization_key = pe_n_kind_3
+	}
+}
+defined_text = {
+	name = GetPeKindShort
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 0 } }
+		localization_key = pe_n_kinds_0
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 1 } }
+		localization_key = pe_n_kinds_1
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 2 } }
+		localization_key = pe_n_kinds_2
+	}
+	text = {
+		localization_key = pe_n_kinds_3
+	}
+}
+defined_text = {
+	name = GetPeBig
+	text = {
+		trigger = { check_variable = { pe_ch_big = 1 } }
+		localization_key = pe_n_big
+	}
+	text = {
+		localization_key = pe_n_empty
+	}
+}
+defined_text = {
+	name = GetPeUnit
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 0 } }
+		localization_key = pe_n_unit_0
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 1 } }
+		localization_key = pe_n_empty
+	}
+	text = {
+		localization_key = pe_n_unit_2
+	}
+}
+defined_text = {
+	name = GetPeAx0E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax0e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax0e_1
+	}
+	text = {
+		localization_key = pe_n_ax0e_0
+	}
+}
+defined_text = {
+	name = GetPeAx1E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax1e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax1e_1
+	}
+	text = {
+		localization_key = pe_n_ax1e_0
+	}
+}
+defined_text = {
+	name = GetPeAx2E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax2e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax2e_1
+	}
+	text = {
+		localization_key = pe_n_ax2e_0
+	}
+}
+defined_text = {
+	name = GetPeAx3E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax3e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax3e_1
+	}
+	text = {
+		localization_key = pe_n_ax3e_0
+	}
+}
+defined_text = {
+	name = GetPeAx4E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax4e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax4e_1
+	}
+	text = {
+		localization_key = pe_n_ax4e_0
+	}
+}
+defined_text = {
+	name = GetPeAx5E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax5e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax5e_1
+	}
+	text = {
+		localization_key = pe_n_ax5e_0
+	}
+}
+defined_text = {
+	name = GetPeAx6E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax6e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax6e_1
+	}
+	text = {
+		localization_key = pe_n_ax6e_0
+	}
+}
+defined_text = {
+	name = GetPeAx7E
+	text = {
+		trigger = { check_variable = { pe_ax_de = 2 } }
+		localization_key = pe_n_ax7e_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ax_de = 1 } }
+		localization_key = pe_n_ax7e_1
+	}
+	text = {
+		localization_key = pe_n_ax7e_0
+	}
+}
+defined_text = {
+	name = GetPeLastE
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 2 } }
+		localization_key = pe_n_laste_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 1 } }
+		localization_key = pe_n_laste_1
+	}
+	text = {
+		localization_key = pe_n_laste_0
+	}
+}
+defined_text = {
+	name = GetPeHighE
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 2 } }
+		localization_key = pe_n_highe_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 1 } }
+		localization_key = pe_n_highe_1
+	}
+	text = {
+		localization_key = pe_n_highe_0
+	}
+}
+defined_text = {
+	name = GetPeLowE
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 2 } }
+		localization_key = pe_n_lowe_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 1 } }
+		localization_key = pe_n_lowe_1
+	}
+	text = {
+		localization_key = pe_n_lowe_0
+	}
+}
+defined_text = {
+	name = GetPeUpE
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 2 } }
+		localization_key = pe_n_upe_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 1 } }
+		localization_key = pe_n_upe_1
+	}
+	text = {
+		localization_key = pe_n_upe_0
+	}
+}
+defined_text = {
+	name = GetPeMoreE
+	text = {
+		trigger = { check_variable = { pe_ch_d < 1 } }
+		localization_key = pe_n_zero
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 2 } }
+		localization_key = pe_n_moree_2
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_ne = 1 } }
+		localization_key = pe_n_moree_1
+	}
+	text = {
+		localization_key = pe_n_moree_0
+	}
+}
+defined_text = {
+	name = GetPeInfo
+	text = {
+		trigger = { check_variable = { pe_ch_n < 0 } check_variable = { pe_ch_kind > 1 } }
+		localization_key = pe_n_info_0d
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_n < 0 } }
+		localization_key = pe_n_info_0g
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_n < 1 } }
+		localization_key = pe_n_info_1
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind > 1 } }
+		localization_key = pe_n_info_d
+	}
+	text = {
+		localization_key = pe_n_info_g
+	}
+}
+defined_text = {
+	name = GetPeSpan
+	text = {
+		trigger = { check_variable = { pe_ch_n > 0 } }
+		localization_key = pe_n_span
+	}
+	text = {
+		localization_key = pe_n_empty
+	}
+}
+defined_text = {
+	name = GetPeTime0
+	text = {
+		trigger = { check_variable = { pe_xl_k^0 = 0 } }
+		localization_key = pe_n_xl_0_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^0 = 1 } }
+		localization_key = pe_n_xl_0_1
+	}
+	text = {
+		localization_key = pe_n_xl_0_2
+	}
+}
+defined_text = {
+	name = GetPeTime1
+	text = {
+		trigger = { check_variable = { pe_xl_k^1 = 0 } }
+		localization_key = pe_n_xl_1_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^1 = 1 } }
+		localization_key = pe_n_xl_1_1
+	}
+	text = {
+		localization_key = pe_n_xl_1_2
+	}
+}
+defined_text = {
+	name = GetPeTime2
+	text = {
+		trigger = { check_variable = { pe_xl_k^2 = 0 } }
+		localization_key = pe_n_xl_2_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^2 = 1 } }
+		localization_key = pe_n_xl_2_1
+	}
+	text = {
+		localization_key = pe_n_xl_2_2
+	}
+}
+defined_text = {
+	name = GetPeTime3
+	text = {
+		trigger = { check_variable = { pe_xl_k^3 = 0 } }
+		localization_key = pe_n_xl_3_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^3 = 1 } }
+		localization_key = pe_n_xl_3_1
+	}
+	text = {
+		localization_key = pe_n_xl_3_2
+	}
+}
+defined_text = {
+	name = GetPeTime4
+	text = {
+		trigger = { check_variable = { pe_xl_k^4 = 0 } }
+		localization_key = pe_n_xl_4_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^4 = 1 } }
+		localization_key = pe_n_xl_4_1
+	}
+	text = {
+		localization_key = pe_n_xl_4_2
+	}
+}
+defined_text = {
+	name = GetPeTime5
+	text = {
+		trigger = { check_variable = { pe_xl_k^5 = 0 } }
+		localization_key = pe_n_xl_5_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^5 = 1 } }
+		localization_key = pe_n_xl_5_1
+	}
+	text = {
+		localization_key = pe_n_xl_5_2
+	}
+}
+defined_text = {
+	name = GetPeTime6
+	text = {
+		trigger = { check_variable = { pe_xl_k^6 = 0 } }
+		localization_key = pe_n_xl_6_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^6 = 1 } }
+		localization_key = pe_n_xl_6_1
+	}
+	text = {
+		localization_key = pe_n_xl_6_2
+	}
+}
+defined_text = {
+	name = GetPeTime7
+	text = {
+		trigger = { check_variable = { pe_xl_k^7 = 0 } }
+		localization_key = pe_n_xl_7_0
+	}
+	text = {
+		trigger = { check_variable = { pe_xl_k^7 = 1 } }
+		localization_key = pe_n_xl_7_1
+	}
+	text = {
+		localization_key = pe_n_xl_7_2
+	}
+}
+defined_text = {
+	name = GetPePoint
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 0 } }
+		localization_key = pe_n_pt_g
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 1 } }
+		localization_key = pe_n_pt_p
+	}
+	text = {
+		localization_key = pe_n_pt_d
+	}
+}
+defined_text = {
+	name = GetPePointDiff
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 0 } }
+		localization_key = pe_n_pd_g
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_kind = 1 } }
+		localization_key = pe_n_pd_p
+	}
+	text = {
+		localization_key = pe_n_pd_d
+	}
+}
+defined_text = {
+	name = GetPeVs
+	text = {
+		trigger = { check_variable = { pe_ln_first^pe_mi = 1 } }
+		localization_key = pe_n_empty
+	}
+	text = {
+		trigger = { check_variable = { pe_ch_st = 1 } }
+		localization_key = pe_n_vs_5
+	}
+	text = {
+		localization_key = pe_n_vs_m
+	}
+}
+defined_text = {
+	name = GetPeTipYear
+	text = {
+		trigger = { check_variable = { pe_ui_metric = 1 } }
+		localization_key = pe_n_ty_p
+	}
+	text = {
+		localization_key = pe_n_ty_g
+	}
+}

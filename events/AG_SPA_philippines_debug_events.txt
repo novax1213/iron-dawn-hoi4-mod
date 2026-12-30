@@ -1,0 +1,37 @@
+add_namespace = IRON_DAWN_SPA_philippines_debug
+
+country_event = {
+	id = IRON_DAWN_SPA_philippines_debug.1
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_variable = { var = IRON_DAWN_SPA_phi_loyalist_progress  value = 4 }
+		clr_country_flag = IRON_DAWN_SPA_phi_mission_in_progress
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_SPA_philippines_debug.2
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		set_country_flag = IRON_DAWN_SPA_philippine_uprising_done
+		IRON_DAWN_SPA_start_philippine_uprising = yes
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_SPA_philippines_debug.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		every_other_country = {
+			limit = { original_tag = PHI }
+			ROOT = { puppet = PREV }
+			set_cosmetic_tag = PHI_capitania_general_tag
+		}
+	}
+}

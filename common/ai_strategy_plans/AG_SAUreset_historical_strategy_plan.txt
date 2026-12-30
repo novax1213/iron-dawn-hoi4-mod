@@ -1,0 +1,148 @@
+SAU_reset_historical_plan = {
+	name = "SAU historical plan (Reset)"
+	desc = ""
+
+	allowed = {
+		original_tag = SAU
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = SAU_reset_ai_behavior
+					option = DEFAULT
+				}
+			}
+			has_country_flag = SAU_AI_RANDOM_HISTORICAL_flag
+			has_game_rule = {
+				rule = SAU_reset_ai_behavior
+				option = HISTORICAL
+			}
+		}
+	}
+	abort = {
+		is_subject = yes
+	}
+
+	ai_national_focuses = {
+		Saudi_Arabia_focus_one
+		Saudi_Arabia_changye_manman
+		Saudi_Arabia_kong_wangzuo
+		Saudi_Arabia_yiben_shate_zhengtong
+
+		Saudi_Arabia_junshixian_kaitou
+
+		Saudi_Arabia_wangguo_jiaoyu_zhengce
+		Saudi_Arabia_gongye_wunianjihua_one
+		Saudi_Arabia_zhengshou_zhakati
+
+		Saudi_Arabia_gaige_zongjiao_guanli
+		Saudi_Arabia_xianzhi_zongjiao_quanli
+
+		Saudi_Arabia_gongye_zengjia_yiliao_touzi
+		Saudi_Arabia_gongye_jianli_yiliao_zhongxin
+		Saudi_Arabia_gongye_kuangye_daxue
+		Saudi_Arabia_lingchen_miejue_jihua
+		Saudi_Arabia_gongye_jiang_mumin_qianru_chengshi
+
+
+		Saudi_Arabia_junshi_lujunxian_one
+		Saudi_Arabia_junshi_anquan_junshi_xueyuan
+		Saudi_Arabia_tudi_zhizhan
+		Saudi_Arabia_gongye_saiwenhe_tiekuang_kaicai
+		Saudi_Arabia_gongye_jinkuang_kaicai
+		Saudi_Arabia_liangshi_zhizhan
+		Saudi_Arabia_gongye_qingli_nueji
+
+		Saudi_Arabia_oulaima_zhanglao_weiyuanhui
+		Saudi_Arabia_jiaoyu_fazhan_jijin
+		Saudi_Arabia_jiaoyu_guowang_daxue
+
+		Saudi_Arabia_jixu_jinxing_xijila
+		Saudi_Arabia_xiaoruo_shaliya_fa
+
+		Saudi_Arabia_yiben_shate_wunian_jihua
+		Saudi_Arabia_gongye_gangtiechang
+		Saudi_Arabia_gongye_huangjin_touzi_chanye
+		Saudi_Arabia_gongye_wunianjihua_two
+		Saudi_Arabia_gongye_guojia_yinhang
+		Saudi_Arabia_gongye_caigou_guowai_jixie_shebei
+
+		Saudi_Arabia_gongye_lianyouchang
+
+		Saudi_Arabia_haijun_lujunxian_one
+		Saudi_Arabia_haijun_kuojian_xiuli_matou
+		Saudi_Arabia_haijun_bosiwan_jiandui
+		Saudi_Arabia_gongye_kuojian_yuanyou_matou
+
+		Saudi_Arabia_diaochaju_jiandiejigou
+		Saudi_Arabia_gongye_gaige_nongye_bumen
+		Saudi_Arabia_gongye_nongye_fazhan_jihua
+
+		Saudi_Arabia_gongye_yu_yingbang_tuogou
+
+		Saudi_Arabia_xilan_hegu_dingju_jihua
+		Saudi_Arabia_nongye_zaibutie_jihua
+
+
+		Saudi_Arabia_hegu_mofan_jihua
+		Saudi_Arabia_gonggong_jianshe_jihua
+
+		Saudi_Arabia_gongye_alabo_tielu_jihua
+
+		Saudi_Arabia_shehui_baoxian_zhidu
+
+		Saudi_Arabia_guliwailai_touzi
+		Saudi_Arabia_shazhong_waijiao
+		Saudi_Arabia_wenhe_wahabi_zhuyi
+
+
+
+		#1937
+		
+		#1938
+		
+		#1939
+		
+		#1940
+		
+		
+		#1941
+		
+		#1942
+		
+		
+		
+		
+		#1943
+	}
+	focus_factors = {
+		Saudi_Arabia_jiaofa_caijue_yubo = 0
+		Saudi_Arabia_muhanmude_laheman_shate_luxian = 0
+		Saudi_Arabia_luori_yuhui = 0
+	}			
+
+	research = {
+
+	}
+
+	ideas = {
+
+	}
+	traits = {
+		
+	}
+
+	
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+}

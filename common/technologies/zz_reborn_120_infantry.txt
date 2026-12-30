@@ -1,0 +1,23 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/technologies/infantry.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+technologies = {
+	TtbE_river_fleet_tech = { #hidden tech to boost Romania via Expand our River Fleet focus
+		# Remember to update tt: ROM_river_fleet_idea_bonus_tt
+
+		allow = {
+			always = no
+		}
+
+		research_cost = 1
+		start_year = 1936
+
+		category_all_infantry = {
+			river = {
+				movement = 0.05
+				attack = 0.05
+				defence = 0.1
+			}
+		}
+	}
+}

@@ -1,0 +1,111 @@
+# ============================================================================
+# Division Template Manager - equipment design detail
+# Catalogue tables: common/scripted_effects/zz_GENERATED_DTM_designs.txt
+# Interface layout: interface/DTM_browser.gui (dtm_design_window)
+#
+# Designs are read-only: no structure validation, no technology check, no Army
+# XP and no creation, so nothing here touches the 25/5/5 record layer in
+# DTM_records.txt. Everything above the record - the list, the filters, the row
+# frames, the selection and the footer - is shared with the Template Library.
+#
+# Design ids start at 201 (global.dtm_dsg_id_base). DTM_materialize_record
+# bounds the user range below 151, so the two id spaces cannot collide.
+# ============================================================================
+
+# Fills the design detail pane for dtm_sel_id. The chassis slots are dealt into
+# two rows of seven, drawn above and below the blueprint exactly as the native
+# designer lays them out. A gridbox entry can only index its own array with ^i,
+# so each row owns its arrays: dtm_dsg_slot / dtm_dsg_mod / dtm_dsg_icon for the
+# top row and the same names suffixed with 2 for the bottom row.
+#   dtm_dsg_slot  -1 = this chassis has no slot in that position (padlock)
+#   dtm_dsg_mod   -1 = the slot exists but this design leaves it empty
+#   dtm_dsg_icon  resolved sprite id: module icon, slot hint, or padlock
+DTM_dsg_detail_load = {
+	set_variable = { dtm_dsg_chassis = -1 }
+	set_variable = { dtm_dsg_count = 0 }
+	clear_array = dtm_dsg_slot
+	resize_array = { array = dtm_dsg_slot size = 7 value = -1 }
+	clear_array = dtm_dsg_mod
+	resize_array = { array = dtm_dsg_mod size = 7 value = -1 }
+	clear_array = dtm_dsg_icon
+	resize_array = { array = dtm_dsg_icon size = 7 value = -1 }
+	clear_array = dtm_dsg_slot2
+	resize_array = { array = dtm_dsg_slot2 size = 7 value = -1 }
+	clear_array = dtm_dsg_mod2
+	resize_array = { array = dtm_dsg_mod2 size = 7 value = -1 }
+	clear_array = dtm_dsg_icon2
+	resize_array = { array = dtm_dsg_icon2 size = 7 value = -1 }
+	# Row lengths are per design, so an empty selection must draw no cells at all
+	# rather than keeping the previous design's.
+	clear_array = global.dtm_dsg_row1_ids
+	clear_array = global.dtm_dsg_row2_ids
+	# Which module cells lack their technology, cleared before every check.
+	clear_array = dtm_dsg_err
+	resize_array = { array = dtm_dsg_err size = 7 value = 0 }
+	clear_array = dtm_dsg_err2
+	resize_array = { array = dtm_dsg_err2 size = 7 value = 0 }
+	# The chassis has no module cell of its own, so an unresearched hull is marked
+	# on the blueprint instead. Without it a hull you cannot build looked like a
+	# buildable design, or - where a module needs the same technology, as super
+	# heavy armour does - like one bad module on an otherwise fine ship.
+	set_variable = { dtm_dsg_err_chassis = 0 }
+	if = {
+		limit = { check_variable = { dtm_sel_id > 0 } }
+		set_temp_variable = { dtm_dsg_load_id = dtm_sel_id }
+		DTM_dsg_materialize = yes
+		# Run on selection, not only on click, so the pane shows what is missing
+		# before the player presses anything.
+		DTM_dsg_check_tech = yes
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Applies the selected design to the player's country as an equipment variant.
+#
+# This is the only place a design tab writes anything. There is deliberately no
+# technology check: create_equipment_variant does not test technology, vanilla's
+# own focus effects create variants freely, and mapping all 310 modules onto the
+# tech tree would be a second database to keep true. The engine still decides
+# what can actually be produced.
+#
+# Experience is required but not spent, exactly as DTM_create_record treats Army
+# XP for templates - division_template and create_equipment_variant are both
+# free effects, so a gate is the only honest option.
+#
+# global.dtm_dsg_made records what this campaign has already applied. HOI4 has no
+# trigger for "does this variant exist", so this catches the ordinary double
+# click; it cannot see a variant the player made in the native designer.
+DTM_dsg_add_to_country = {
+	if = {
+		limit = { check_variable = { dtm_sel_id > 200 } }
+		if = {
+			limit = { check_variable = { global.dtm_dsg_made^dtm_sel_id = 1 } }
+			set_variable = { dtm_msg = 21 }
+		}
+		else = {
+			# Technology first, so a design you cannot research yet is refused
+			# before experience is even considered. Ctrl+Shift-click bypasses it,
+			# exactly as it does for a template.
+			DTM_dsg_check_tech = yes
+			if = {
+				limit = { check_variable = { dtm_bypass_tech = 1 } }
+				set_temp_variable = { dtm_dsg_tech_ok = 1 }
+			}
+			DTM_dsg_check_xp = yes
+			if = {
+				limit = { check_variable = { dtm_dsg_tech_ok = 0 } }
+				set_variable = { dtm_msg = 22 }
+			}
+			else_if = {
+				limit = { check_variable = { dtm_dsg_xp_ok = 1 } }
+				DTM_dsg_create = yes
+				set_variable = { dtm_msg = 19 }
+			}
+			else = {
+				set_variable = { dtm_msg = 20 }
+			}
+		}
+		set_temp_variable = { dtm_bypass_tech = 0 }
+		add_to_variable = { dtm_dirty = 1 }
+	}
+}

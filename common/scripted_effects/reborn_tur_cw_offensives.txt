@@ -1,0 +1,29 @@
+# TUR scope. Schedule the first state for the day after the split.
+TUR_cw3_start_offensives = {
+	set_country_flag = TUR_cw3_offensives_initialized
+	set_global_flag = TUR_cw3_offensives_active
+	country_event = { id = reborn_tur_cw.40 days = 1 }
+}
+
+# State scope. Keep the seen flag until peace so a cleared state cannot flare up twice.
+TUR_cw3_clear_offensive = {
+	if = {
+		limit = { has_state_flag = TUR_cw3_unplanned_offensive }
+		remove_dynamic_modifier = { modifier = unplanned_offensive }
+		clr_state_flag = TUR_cw3_unplanned_offensive
+	}
+	clr_state_flag = TUR_cw3_offensive_in_preparation
+}
+
+TUR_cw3_end_offensives = {
+	clr_global_flag = TUR_cw3_offensives_active
+	every_country = {
+		limit = { has_country_flag = TUR_cw3_kem }
+		clear_variable = TUR_cw3_democratic_offensives_applied
+	}
+	every_state = {
+		limit = { has_state_flag = TUR_cw3_offensive_seen }
+		TUR_cw3_clear_offensive = yes
+		clr_state_flag = TUR_cw3_offensive_seen
+	}
+}

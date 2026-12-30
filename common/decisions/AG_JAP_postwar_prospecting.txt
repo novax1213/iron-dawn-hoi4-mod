@@ -1,0 +1,289 @@
+prospect_for_resources = {
+	IRON_DAWN_JAP_fushun_oil_shale = {
+		icon = oil
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 716
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_fushun_oil_shale_done }
+			716 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			716 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 75
+		days_remove = 90
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_fushun_oil_shale_done
+			716 = {
+				add_resource = {
+					type = oil
+					amount = 15
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_JAP_north_manchuria_oil = {
+		icon = oil
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 714
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_north_manchuria_oil_done }
+			714 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			714 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 75
+		days_remove = 120
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_north_manchuria_oil_done
+			714 = {
+				add_resource = {
+					type = oil
+					amount = 15
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_JAP_dalian_refinery = {
+		icon = oil
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 745
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_dalian_refinery_done }
+			745 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			745 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_dalian_refinery_done
+			745 = {
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_JAP_manchurian_alunite = {
+		icon = aluminium
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 328
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_manchurian_alunite_done }
+			328 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			328 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 75
+		days_remove = 90
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_manchurian_alunite_done
+			328 = {
+				add_resource = {
+					type = aluminium
+					amount = 15
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_JAP_shandong_bauxite = {
+		icon = aluminium
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 597
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_shandong_bauxite_done }
+			597 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			597 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_shandong_bauxite_done
+			597 = {
+				add_resource = {
+					type = aluminium
+					amount = 10
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_JAP_hainan_rubber = {
+		icon = rubber
+		allowed = {
+			original_tag = JAP
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 591
+			}
+		}
+		visible = {
+			has_country_flag = IRON_DAWN_JAP_fought_china
+			NOT = { has_war_with = CHI }
+			NOT = { has_country_flag = IRON_DAWN_JAP_hainan_rubber_done }
+			591 = { is_owned_and_controlled_by = ROOT }
+		}
+		available = {
+			num_of_civilian_factories_available_for_projects > 4
+			591 = { is_owned_and_controlled_by = ROOT }
+		}
+		fire_only_once = yes
+		cost = 75
+		days_remove = 120
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 0.5
+				has_political_power < 75
+			}
+			modifier = {
+				factor = 3
+				has_political_power > 200
+			}
+		}
+		remove_effect = {
+			set_country_flag = IRON_DAWN_JAP_hainan_rubber_done
+			591 = {
+				add_resource = {
+					type = rubber
+					amount = 20
+				}
+			}
+		}
+	}
+}

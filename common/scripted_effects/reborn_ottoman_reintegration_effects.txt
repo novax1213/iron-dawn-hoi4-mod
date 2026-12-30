@@ -1,0 +1,15 @@
+# Iron Dawn: Ottoman reintegration decisions. State scope, ROOT = the integrating country.
+# Turns a state of the eyalet that ROOT owns and controls into a core and drops ROOT's claim on it.
+TUR_ott_reint_core_state = {
+	if = {
+		limit = {
+			NOT = { is_core_of = ROOT }
+			is_owned_and_controlled_by = ROOT
+		}
+		add_core_of = ROOT
+		if = {
+			limit = { is_claimed_by = ROOT }
+			remove_claim_by = ROOT
+		}
+	}
+}

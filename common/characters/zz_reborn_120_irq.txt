@@ -1,0 +1,252 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/irq.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	IRQ_mustafa_barzani = { 
+		
+		name = IRQ_mustafa_barzani
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_IRQ_mustafa_barzani
+				small = GFX_portrait_IRQ_mustafa_barzani_small
+			}
+			army = {
+				large = "gfx/leaders/reborn_cmd/IRQ_mustafa_barzani.dds"
+				small = "gfx/leaders/reborn_cmd/IRQ_mustafa_barzani_small.dds"
+			}
+		}
+		
+		corps_commander = {
+			traits = { hill_fighter desert_fox }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+			legacy_id = -1 
+			visible = {
+				OR = {
+					always = no # Iron Dawn: odak yok (IRQ_reapproachment_with_the_tribes)
+					always = no # Iron Dawn: odak yok (IRQ_kurdish_revolt)
+				}
+			}
+		}
+				
+	}
+	IRQ_abd_almalik_ibn_hisham={ #This guy appears to maybe not be real/alt is from the 700's, likely skip?
+		name=IRQ_abd_almalik_ibn_hisham
+		portraits={
+			civilian={
+				large=GFX_portrait_Abd_al-Malik_ibn_Hisham
+			}
+		}
+		country_leader={
+			ideology=conservatism
+			expire="1949.1.1.12"
+			id=-1
+		}
+	}
+	IRQ_muhammad_amin_zaki = {
+		name = IRQ_muhammad_amin_zaki
+		portraits = {
+			civilian = {
+				small = GFX_portrait_IRQ_muhammad_amin_zaki_small
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = IRQ_muhammad_amin_zaki
+			traits = {
+				IRQ_kurdish_politician
+			}
+			allowed = {
+				has_dlc = "Graveyard of Empires"
+				OR = {
+					original_tag = IRQ
+					original_tag = KUR
+				}
+			}
+			available = {
+				OR = {
+					always = no # Iron Dawn: odak yok (IRQ_kurdish_outreach)
+					always = no # Iron Dawn: odak yok (IRQ_promote_kurdish_culture)
+					always = no # Iron Dawn: odak yok (IRQ_encourage_federalism)
+				}
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	IRQ_ali_mahmud_al_shaykh = { #Advisor instead, foreign affairs or justice
+		instance = {
+			allowed = {
+				has_dlc = "Graveyard of Empires"	
+			}
+			name = IRQ_ali_mahmud_al_shaykh
+			portraits = {
+				army = {
+					small = GFX_reborn_idea_IRQ_ali_mahmud_al_shaykh
+				}
+			}
+			advisor = {
+				slot = political_advisor
+				idea_token = IRQ_ali_mahmud_al_shaykh
+				traits = {
+					SWE_minister_of_justice
+				}
+				cost = 150
+				ai_will_do = {
+					factor = 1.000
+				}
+				allowed = { 
+					original_tag = IRQ
+				}
+			}
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Graveyard of Empires" }
+			}
+			name=IRQ_ali_mahmud_al_shaykh
+			portraits={
+				army={
+					small=GFX_reborn_idea_IRQ_ali_mahmud_al_shaykh
+				}
+			}
+			advisor={
+				slot = high_command
+				idea_token = IRQ_ali_mahmud_al_shaykh
+				traits = {
+					navy_amphibious_assault_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+				allowed = { 
+					original_tag = IRQ
+				}
+			}
+		}
+	}
+	IRQ_ali_abn_hussein={
+		name=IRQ_ali_abn_hussein
+		portraits={
+			army={
+				small=GFX_reborn_idea_IRQ_ali_abn_hussein
+			}
+		}
+
+		advisor={
+			allowed = {
+				NOT = { has_dlc = "Graveyard of Empires" }
+				original_tag = IRQ
+			} 
+			slot = political_advisor
+			idea_token = IRQ_ali_abn_hussein
+
+			traits  = {
+				backroom_backstabber 
+			}
+			ai_will_do  = {
+				factor  = 0.000
+			}
+		}
+	}
+	IRQ_ali_ben_jawad={ #Non-existent, name similar to an old prophet
+		name=IRQ_ali_ben_jawad
+		portraits={
+			army={
+				small=GFX_reborn_idea_IRQ_ali_ben_jawad
+			}
+		}
+		advisor={
+			
+			cost = 100
+			slot = theorist
+			idea_token = IRQ_ali_ben_jawad
+			ledger = air
+			
+			traits = {
+				air_warfare_theorist
+			}
+
+			allowed = {
+				NOT = { has_dlc = "Graveyard of Empires" }
+				original_tag = IRQ
+			}
+		}
+	}
+	IRQ_abdullah={
+		name=IRQ_abdullah
+		portraits={
+			army={
+				small=GFX_reborn_idea_IRQ_abdullah
+			}
+		}
+
+		advisor={
+
+			allowed = {
+				NOT = { has_dlc = "Graveyard of Empires" }
+				original_tag = IRQ
+			}
+			
+			slot = army_chief
+			idea_token = IRQ_abdullah
+			
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	IRQ_amir_al_illah = {
+		instance = {
+			allowed = {
+				has_dlc = "Graveyard of Empires"
+			}
+
+			name = IRQ_amir_al_illah
+			portraits = {
+				army = {
+					small = GFX_reborn_idea_IRQ_amir_al_illah
+				}
+			}
+			advisor = {
+				slot = air_chief
+				idea_token = IRQ_amir_al_illah
+				cost = 100
+
+				traits = {
+					air_chief_all_weather_2
+				}
+			}
+			
+		}
+		instance = {
+			allowed = {
+				NOT = { has_dlc = "Graveyard of Empires" }
+			}
+			name=IRQ_amir_al_illah
+			portraits={
+				army={
+					small=GFX_reborn_idea_IRQ_amir_al_illah
+				}
+			}
+			advisor={
+
+				slot = political_advisor
+				idea_token = IRQ_amir_al_illah
+				traits  = {
+					prince_of_terror 
+				}
+			}
+		}
+	}
+}

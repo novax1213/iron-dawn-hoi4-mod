@@ -1,0 +1,228 @@
+### SPOT OPTIMIZATION MOD UPDATED
+### Steam Workshop 3423474015  (guncelleme 22 Subat 2026, 634 KB, 41 dosya)
+### Kaynak mod vanilla icin yazilmis, buraya AGORA'ya uyacak sekilde alindi.
+### Entegrasyon: 19 Eylul 2026
+###
+### Dosyalar AGORA_SPOT_ onekiyle duruyor; oneksiz olanlar WZL bayraklari,
+### iki ruh simgesi ve integrated_dlc altindaki tek asset.
+###
+###
+### ALINAN ICERIK
+###     common/defines/AGORA_SPOT_optimization.lua
+###         ~180 define. Grafik kisitlari (sis, golge, bloom, hava durumu,
+###         ucak animasyonu, harita simgesi gruplama), AI guncelleme sikliklari,
+###         baris konferansi ve tumen istegi ayarlari.
+###         Dosya adi bilerek "AGORA_SPOT_": alfabetik olarak bizim
+###         zz_AGORA_submod_optimization.lua dosyamizdan ONCE yuklenir, yani
+###         ikisinde de gecen anahtarlarda BIZIM degerimiz gecerli kalir.
+###         Ortak 6 anahtar ve kimin kazandigi:
+###             GAME_SPEED_SECONDS            SPOT {0.35,0.15,0.1,0.035,0} -> biz {0.5,0.25,0.12,0.06,0}
+###             LAG_DAYS_FOR_LOWER_SPEED      SPOT 225 -> biz 10
+###             LAG_DAYS_FOR_PAUSE            SPOT 250 -> biz 25
+###             AIFC_UPDATE_FREQUENCY_DAYS    SPOT 5   -> biz 8
+###             AIFC_REFRESH_NEED_PER_DAY     SPOT 2   -> biz 1.0
+###             WANTED_UNITS_INDUSTRY_FACTOR  SPOT 2.5 -> biz 1.8
+###         SPOT'un 225/250 degeri motorun kendiliginden hiz dusurmesini
+###         kapatiyor; biz bilerek acik biraktik. Tersini isteyen zz_ dosyasindaki
+###         iki satiri silsin, SPOT'un degerleri devreye girer.
+###
+###     common/ai_strategy/AGORA_SPOT_division_limiter.txt
+###         AI tumen ust siniri (majorlerde 240, minorlerde 32-50 civari).
+###         Gec oyun laginin en buyuk tek kaynagi.
+###     common/ai_strategy/AGORA_SPOT_ai_strategy.txt
+###         Pazar kapandiginda AI'nin pazara girmemesi + Wasteland'in hicbir sey
+###         insa etmemesi.
+###
+###     common/game_rules/AGORA_SPOT_game_rules.txt      10 kural
+###     common/ideas/AGORA_SPOT_new_ideas.txt            6 ruh
+###     common/decisions/AGORA_SPOT_decisions.txt        oyuncu <-> AI gecisi
+###     common/decisions/AGORA_SPOT_shackles_decision.txt
+###     common/decisions/categories/AGORA_SPOT_decision_categories.txt
+###     common/on_actions/AGORA_SPOT_on_actions.txt
+###     common/on_actions/AGORA_SPOT_international_market.txt
+###     common/on_actions/AGORA_SPOT_shackles_on_actions.txt
+###     common/on_actions/AGORA_SPOT_gamerules_on_actions.txt
+###     common/country_tags/AGORA_SPOT_countries.txt
+###     common/countries/AGORA_SPOT_Wasteland.txt
+###     common/national_focus/AGORA_SPOT_wasteland.txt
+###     history/countries/WZL - Wasteland.txt
+###     events/AGORA_SPOT_optimization_start_events.txt
+###     events/AGORA_SPOT_DAM_events.txt
+###     events/AGORA_SPOT_shackles.txt
+###     interface/AGORA_SPOT_shackles.gfx
+###     gfx/interface/ideas/{unindustrialized,uninterested}.dds
+###     gfx/flags/{,medium/,small/}WZL{,_neutrality,_democratic,_communism,_fascism}.tga
+###     integrated_dlc/dlc022_waking_the_tiger/gfx/entities/wtt_units_infantry.asset
+###     localisation/english/AGORA_SPOT_l_english.yml
+###
+###
+### AGORA ICIN YAPILAN DEGISIKLIKLER
+###
+###     1. WST -> WZL
+###         AGORA WST tag'ini Westphalia icin kullaniyor (eif_countries.txt:35).
+###         SPOT'un Wasteland ulkesi WZL'ye tasindi. 184 referans guncellendi.
+###
+###     2. optimization_rule varsayilani HARD -> NORMAL
+###         HARD, muaf listesinde olmayan her AI ulkesine
+###         optimization_game_speed_balance ruhunu veriyor: sanayi -2.5,
+###         asker toplama yok, tumen sablonlari kilitli, savas ilan edemez.
+###         AGORA'da bu, icerik verilen onlarca ulkeyi devre disi birakirdi.
+###         Artik oyuncunun acik tercihi.
+###
+###     3. Muaf tag listesi genisletildi (events/..._start_events.txt)
+###         SPOT'un listesinde 50 vanilla major vardi. AGORA + agorasubmod'un
+###         focus agaci verdigi 52 tag daha eklendi (SAU, AZR, IRQ, PER, BHR,
+###         QAT dahil). Toplam 102.
+###
+###     4. Kisitlama (shackles) olayi oyun kuralina baglandi
+###         Onceden her oyunun basinda pencere aciliyordu. Artik
+###         spot_shackles = yes gerekiyor, varsayilan kapali.
+###
+###     5. events/AGORA_SPOT_shackles.txt icinden 43 ulke cikarildi
+###         AGORA icerigi olan ve kisitlanacak olan tag'ler: AFG ARG ARM AZR
+###         BHU BOL BRA CHL COG COL COS CRO CUB DEN ECU ELS EST ETH GUA HAI HON
+###         ICE IRE IRQ LAT LBA LIB LIT MEX NIC NOR PAN PAR POR PRU RAJ SAU SWE
+###         SWI TUR URG VEN YEM. Geriye 93 ulke kaldi, ozellik calismaya devam
+###         ediyor.
+###         Ayrica 22 adet "load_focus_tree = shackles_focus" satiri silindi;
+###         bunlar kisitlanan ulkenin odak agacini BOS bir agacla degistiriyordu,
+###         yani AGORA agaclarini yok ediyordu. Bos agac (shackles.txt) bu yuzden
+###         hic alinmadi.
+###
+###     6. Ham Ingilizce dizeler yerellestirme anahtarina cevrildi
+###         SPOT'un oyun kurallari name/text/desc alanlarina dogrudan Ingilizce
+###         cumle yaziyordu ("YNo", "Annex Chinese Warlords"). Hepsi SPOT_RULE_*
+###         anahtarina cevrildi ve loc dosyasi yazildi. Ayrica SPOT'taki
+###         "RULE_OPTION_optiimization_NORMAL_DESC" yazim hatasi duzeltildi.
+###
+###     7. Eksik ideoloji bayraklari eklendi
+###         SPOT yalnizca democratic ve neutrality veriyordu, ama Wasteland'in
+###         dort ideolojide de lideri var. Eksikler neutrality'den kopyalandi
+###         (base + communism + fascism, uc boyutta da).
+###
+###
+### SPOT'TA BULUNAN VE BURADA DUZELTILEN HATALAR
+###
+###     A. common/on_actions/_on_actions_gamerules.txt - yuvalama bozuk
+###         "wasteland" ve "meast" kurallarinin if bloklari hic kapatilmamisti.
+###         Sonuc: asian_countries / european_countries / meast yalnizca
+###         wasteland = yes iken, north_america / unify_china de yalnizca
+###         meast = yes iken calisiyordu. Dosya ayrica bir } eksigiyle bitiyordu.
+###         Dosya sekiz bagimsiz if blogu halinde yeniden kuruldu; 221 etkinin
+###         tamami birebir korundu (annex_country, transfer_state_to,
+###         add_core_of, set_demilitarized_zone, add_state_core).
+###
+###     B. Kosulsuz calisan DEN -> ICE ilhaki
+###         Ayni dosyada, hicbir kurala bagli olmadan her oyunda Izlanda
+###         Danimarka'ya ilhak ediliyordu. european_countries kuralina baglandi.
+###
+###     C. common/national_focus/wst.txt - kapanis parantezi eksik
+###         focus_tree blogu kapatilmamisti. Eklendi.
+###
+###     D. Bos "if = { LIMIT = { ... } }" bloklari
+###         optimization_on_actions.txt ve international_market.txt icinde
+###         govdesi olmayan, buyuk harfle LIMIT yazilmis iki blok vardi.
+###         Hicbir ise yaramiyorlardi, kaldirildi.
+###
+###
+### BILEREK ALINMAYANLAR
+###
+###     common/ai_peace/1_fascist.txt                    (1301 satir)
+###         HOI4 1.19'da common/ai_peace/ diye bir klasor okunmuyor; dogru yol
+###         common/peace_conference/ai_peace/. Dosya kaynak modda da olu.
+###         Ustelik AGORA orada kendi eif_peace.txt dosyasini tutuyor, tasimak
+###         AGORA'nin baris yapay zekasini ezerdi.
+###
+###     map/terrain/reflection.dds                       (262 KB)
+###         AGORA zaten kucultulmus surumu veriyor (262 KB; vanilla 2 MB).
+###         SPOT'unki ayni boyutta, kazanc yok, AGORA'ninkini ezerdi.
+###
+###     gfx/flags/FRA_VICHY_democratic.tga
+###         SPOT'unki vanilla ile bayt bayt ayni (md5 6e933e743a21).
+###         AGORA kendi Vichy bayragini koymus; almak onu ezip vanillaya
+###         geri dondururdu.
+###
+###     gfx/leaders/ITA/Portrait_Italy_Generic_land_4.dds
+###         AGORA kendi portresini koymus (33 KB). SPOT'unki onu ezerdi.
+###
+###     interface/map.light  ve  interface/weather.effects
+###         HOI4'te .light ve .effects diye bir dosya bicimi yok; motor bu iki
+###         dosyayi hic okumuyor (tum oyunda tek ornekleri bunlar). Hava durumu
+###         gercekte common/weather.txt'te tanimli. Sis/golge/hava kapatma
+###         zaten defines dosyasindaki WEATHER_*, DRAW_FOW_*, DRAW_SHADOWS_*
+###         ve BLOOM_* degerleriyle calisiyor, o kisim alindi.
+###
+###     common/countries/01_colors.txt
+###         Gereksiz: renk zaten Wasteland.txt icinde. HOI4 ulke renklerini
+###         common/countries/colors.txt'ten okur, keyfi bir dosya adindan degil.
+###
+###     common/national_focus/shackles.txt
+###         Bos odak agaci. Tek kullanimi yukarida 5. maddede silinen
+###         load_focus_tree satirlariydi.
+###
+###     errorlog_cleaner.py, descriptor.mod, thumbnail.png
+###         Mod icerigi degil.
+###
+###
+### KOZMETIK RISK (tek dosya, silinerek geri alinir)
+###     integrated_dlc/dlc022_waking_the_tiger/gfx/entities/wtt_units_infantry.asset
+###         Cin piyadesinin 3B animasyon durumlarini kirpiyor (vanillaya gore
+###         424 satir fark). Amac CPU kazanci. Haritada Cin birlikleri tuhaf
+###         gorunurse bu dosyayi silmek yeterli, baska hicbir seyi etkilemez.
+###
+###
+### YENI OYUN KURALLARI (hepsi Optimization grubunda)
+###     optimization_rule       AI Optimization        varsayilan: Disable
+###     spot_shackles           AI Shackles            varsayilan: Off
+###     unify_china             Cin savas agalarini ilhak et      varsayilan: Off
+###     wasteland               Kucuk ulkeleri birlestir          varsayilan: Off
+###     meast                   Ortadogu'yu birlestir             varsayilan: Off
+###     asian_countries         Asya'yi birlestir                 varsayilan: Off
+###     european_countries      Avrupa'yi birlestir               varsayilan: Off
+###     north_america           Kuzey Amerika'yi birlestir        varsayilan: Off
+###     eth_war                 Habesistan savasi                 varsayilan: On
+###     international_markett   Uluslararasi pazar                varsayilan: On
+###
+###     DIKKAT: birlestirme kurallari AGORA icerigini haritadan siler.
+###     Ozellikle "meast = yes" bizim Suudi Arabistan agacimizi, "asian" ve
+###     "european" da AGORA'nin onlarca ulkesini yok eder. Varsayilan hepsi
+###     kapali; acmak bilincli bir tercih olmali.
+
+### ==========================================================================
+### 11 Ekim 2026 - "Annex Asian Countries" -> "America-Japan Wars"
+### ==========================================================================
+###     Kural ici adi (asian_countries) ayni; gorunen ad ve isi degisti.
+###     ESKI: 30 Asya/Okyanusya ulkesi (Japonya ve Cin dahil) Wasteland'e (WZL).
+###     YENI (common/on_actions/AGORA_SPOT_gamerules_on_actions.txt):
+###         JAP ilhak eder: CHI PRC MAN MEN GXC YUN SHX SIK XSM KHM GSM NXM
+###                         XIC SIC HBC SND GDC
+###         USA ilhak eder: baskenti north_america ya da south_america
+###                         kitasinda olan butun ulkeler
+###     Tibet ve Mogolistan bilerek disarida. Yalniz yeni oyunda (on_startup).
+###
+###     GUNCELLEME (ayni gun): iki ayri kurala bolundu.
+###       asian_countries     = "America-Japan War 1" (Wasteland surumu)
+###           Asya/Okyanusya listesi (JAP ve CHI cikarildi, TIB kaldi) +
+###           baskenti Amerika kitasinda olan USA disi butun ulkeler -> WZL.
+###           Yalniz USA, JAP, CHI kalir.
+###       america_japan_war_2 = "America-Japan War 2" (ilhak surumu, YENI kural)
+###           JAP ilhak eder: Cin ulkeleri + TIB. USA ilhak eder: Amerika kitasi.
+###       Ikisi ayni anda acilmamali.
+###
+###     DUZELTME (ayni gun, kullanici netlestirdi):
+###       "America-Japan War 1" YALNIZ butun Cin'i Wasteland'e verir:
+###           CHI PRC MAN MEN GXC YUN SHX SIK XSM KHM GSM NXM XIC SIC HBC SND GDC TIB
+###       Japonya, ABD ve diger butun ulkeler (Asya, Okyanusya, Amerika) dokunulmaz.
+###
+###     SON HAL (ayni gun): War 1 listesine JAP ve USA da eklendi;
+###       Cin + Tibet + Japonya + ABD -> Wasteland, diger ulkeler dokunulmaz.
+###
+###     War 2 GUNCELLEME: ABD artik yalniz north_america kitasindaki ulkeleri ilhak eder
+###       (1936: CAN, MEX) ve ENG'den 311 Belize, 690/693 Bahamalar, 332 Labrador, 331
+###       Newfoundland eyaletlerini alir. Guney/Orta Amerika ve Karayipler dokunulmaz.
+###       (Haritada Orta Amerika ve Karayipler south_america kitasina kayitli.)
+###
+###     War 2 GUNCELLEME 2: ABD artik North America (FORM_NOA_USA) kurar. Kararin istedigi
+###       butun topraklar: CAN MEX GUA HON ELS COS NIC PAN ilhak, kitada baska ulkelerdeki
+###       eyaletler (Belize, Labrador, Newfoundland...) + Bahamalar devredilir; complete_effect
+###       (kozmetik, +%20 istikrar, baskent New York, cekirdekler) birebir uygulanir.

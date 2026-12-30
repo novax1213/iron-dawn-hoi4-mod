@@ -1,0 +1,114 @@
+iron_dawn_ger_east_cat = {
+	iron_dawn_ger_turkestan = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDGER_REQ_SOUTH
+				SOV = { check_variable = { iron_dawn_sov_pct_A > 24 } }
+			}
+		}
+		cost = 50
+		days_re_enable = 42
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ger_turkestan|"
+			custom_effect_tooltip = IDGER_EFF_TURK
+			hidden_effect = {
+				SOV = {
+					set_country_flag = { flag = iron_dawn_gersup_ca days = 42 }
+					if = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.40 } }
+				}
+			}
+		}
+		ai_will_do = { base = 25 }
+	}
+	iron_dawn_ger_siberia = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDGER_REQ_MOSCOW
+				SOV = { check_variable = { iron_dawn_sov_pct_B > 18 } }
+			}
+		}
+		cost = 50
+		days_re_enable = 42
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ger_siberia|"
+			custom_effect_tooltip = IDGER_EFF_SIB
+			hidden_effect = {
+				SOV = {
+					set_country_flag = { flag = iron_dawn_gersup_sib days = 42 }
+					if = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.41 } }
+				}
+			}
+		}
+		ai_will_do = { base = 25 }
+	}
+	iron_dawn_ger_sabotage = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDGER_REQ_ANY
+				SOV = { OR = { check_variable = { iron_dawn_sov_pct_A > 9 } check_variable = { iron_dawn_sov_pct_B > 9 } } }
+			}
+		}
+		cost = 40
+		days_re_enable = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ger_sabotage|"
+			custom_effect_tooltip = IDGER_EFF_SAB
+			hidden_effect = {
+				SOV = {
+					set_country_flag = { flag = iron_dawn_gersab days = 30 }
+					add_dynamic_modifier = { modifier = iron_dawn_sov_sabotage }
+					if = { limit = { is_ai = no } country_event = { id = iron_dawn_frac.42 } }
+				}
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+	iron_dawn_ger_blau = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDGER_REQ_BLAU
+				217 = { NOT = { iron_dawn_sov_axis_state = yes } }
+			}
+		}
+		cost = 75
+		days_re_enable = 150
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ger_blau|"
+			custom_effect_tooltip = IDGER_EFF_OFF
+			hidden_effect = {
+				set_country_flag = { flag = iron_dawn_ger_off_blau days = 75 }
+				add_dynamic_modifier = { modifier = iron_dawn_ger_offensive }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+	iron_dawn_ger_typhoon = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = GER }
+		visible = { has_war_with = SOV }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDGER_REQ_TYPHOON
+				219 = { NOT = { iron_dawn_sov_axis_state = yes } }
+			}
+		}
+		cost = 75
+		days_re_enable = 150
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ger_typhoon|"
+			custom_effect_tooltip = IDGER_EFF_OFF
+			hidden_effect = {
+				set_country_flag = { flag = iron_dawn_ger_off_typhoon days = 75 }
+				add_dynamic_modifier = { modifier = iron_dawn_ger_offensive }
+			}
+		}
+		ai_will_do = { base = 30 }
+	}
+}

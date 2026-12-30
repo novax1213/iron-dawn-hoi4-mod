@@ -1,0 +1,127 @@
+# befriend
+# conquer
+# antagonize
+# build_ship
+# build_army
+# unit_ratio
+# build_building
+# research_tech
+# garrison
+# protect
+# influence
+
+EUYL_STOP_GARRISONING_DURING_CIVIL_WAR_FFS = { ## i tried my best :( (still no worjki_)
+	allowed = { 
+		OR = {
+			original_tag = VEN 
+			original_tag = PRU 
+			original_tag = CHL 
+			original_tag = BRA 
+			original_tag = ARG 
+			original_tag = BOL
+		}
+	} 
+
+	abort = {
+		has_civil_war = no
+	}
+	
+	enable = {
+		has_civil_war = yes
+	}
+	
+	ai_strategy = {
+		type = garrison
+		value = -150
+	}
+}
+
+EUYL_slightly_naval_focused_nation = {
+	allowed = { OR = { original_tag = ARG original_tag = BRA original_tag = CHL } }
+	enable = {
+		OR = {
+			original_tag = ARG 
+			original_tag = BRA 
+			original_tag = CHL
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = unit_ratio
+		id = capital_ship
+		value = 45
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = submarine
+		value = 15
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = 15
+	}
+
+	ai_strategy = {
+		type = unit_ratio
+		id = convoy
+		value = 10
+	}
+}
+
+PRU_blockade_guayaquil_AI = {
+	enable = {
+		has_war_with = ECU 
+		has_active_mission = PRU_blockade_guayaquil
+	}
+
+	abort = {
+		NOT = {
+			has_war_with = ECU
+		}
+	}
+
+	ai_strategy = {
+		type = naval_convoy_raid_region
+		id = 105
+		value = 200
+	}
+}
+
+# EUYL_train_divisions_pls_thanks = { #EIF
+# 	enable = {
+# 		always = yes
+# 		OR = {
+# 			original_tag = HON
+# 			original_tag = COS
+# 		}
+# 	}
+# 	abort = {
+# 		always = no
+# 	}
+
+# 	ai_strategy = { type = build_army id = infantry 	value = 100 }	
+# 	ai_strategy = { type = build_army id = heavy_armor 	value = 5 }
+
+# 	ai_strategy = { type = role_ratio id = infantry 	value = 100 }	
+# 	ai_strategy = { type = role_ratio id = mountaineers	value = 5	}	
+# 	ai_strategy = { type = role_ratio id = marines 		value = 0 	}		
+# 	ai_strategy = { type = role_ratio id = motorized 	value = 10 	}	
+# 	ai_strategy = { type = role_ratio id = mechanized 	value = 0   }		
+# 	ai_strategy = { type = role_ratio id = garrison	 	value = 0 	}
+# 	ai_strategy = { type = role_ratio id = militia 		value = 0 	}
+
+# 	ai_strategy = { type = role_ratio id = light_armor 	value = 5 	}
+# 	ai_strategy = { type = role_ratio id = medium_armor value = 0 	}
+# 	ai_strategy = { type = role_ratio id = heavy_armor 	value = 5 	}
+
+# 	#ai_strategy = { type = dockyard_to_military_factory_ratio value = -100 }
+
+# 	ai_strategy = {
+# 		type = force_build_armies
+# 		value = 250
+# 	}
+# }

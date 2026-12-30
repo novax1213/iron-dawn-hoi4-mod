@@ -1,0 +1,405 @@
+division_template = {
+	name = "Camicie Nere"	# Camicie Nere
+	division_names_group = AOI_INF_02
+	regiments = {
+		militia = {
+			x = 0
+			y = 0
+		}
+		militia = {
+			x = 0
+			y = 1
+		}
+		militia = {
+			x = 1
+			y = 0
+		}
+		militia = {
+			x = 1
+			y = 1
+		}
+		militia = {
+			x = 2
+			y = 0
+		}
+		militia = {
+			x = 2
+			y = 1
+		}
+		militia = {
+			x = 3
+			y = 0
+		}
+		militia = {
+			x = 3
+			y = 1
+		}
+	}
+	support = {
+		recon = {
+			x = 0
+			y = 0
+		}
+		engineer = {
+			x = 0
+			y = 1
+		}
+		artillery = {
+			x = 0
+			y = 1
+		}
+	}
+}
+
+division_template = {
+	name = "indigenous colonial Division"
+	division_names_group = ITA_COL_01
+	regiments = {
+		irregular_infantry = {
+			x = 0
+			y = 0
+		}
+		irregular_infantry = {
+			x = 0
+			y = 1
+		}
+		irregular_infantry = {
+			x = 0
+			y = 2
+		}
+		irregular_infantry = {
+			x = 1
+			y = 0
+		}
+		irregular_infantry = {
+			x = 1
+			y = 1
+		}
+		irregular_infantry = {
+			x = 1
+			y = 2
+		}
+		irregular_infantry = {
+			x = 2
+			y = 0
+		}
+		irregular_infantry = {
+			x = 2
+			y = 1
+		}
+		irregular_infantry = {
+			x = 2
+			y = 2
+		}
+	}
+	support = {
+		recon = {
+			x = 0
+			y = 0
+		}
+		engineer = {
+			x = 0
+			y = 1
+		}
+		artillery = {
+			x = 0
+			y = 1
+		}
+	}
+}
+
+division_template = {
+	name = "Indigenous Colonial Infantry Division"
+	division_names_group = ITA_COL_01
+	regiments = {
+		infantry = {
+			x = 0
+			y = 0
+		}
+		infantry = {
+			x = 0
+			y = 1
+		}
+		infantry = {
+			x = 0
+			y = 2
+		}
+		infantry = {
+			x = 1
+			y = 0
+		}
+		infantry = {
+			x = 1
+			y = 1
+		}
+		infantry = {
+			x = 1
+			y = 2
+		}
+		infantry = {
+			x = 2
+			y = 0
+		}
+		infantry = {
+			x = 2
+			y = 1
+		}
+		infantry = {
+			x = 2
+			y = 2
+		}
+	}
+	support = {
+		recon = {
+			x = 0
+			y = 0
+		}
+		engineer = {
+			x = 0
+			y = 1
+		}
+		artillery = {
+			x = 0
+			y = 1
+		}
+	}
+}
+
+division_template = {
+	name = "garrison Division"
+	division_names_group = ITA_GAR_01
+	regiments = {
+		infantry = {
+			x = 0
+			y = 0
+		}
+		infantry = {
+			x = 0
+			y = 1
+		}
+		infantry = {
+			x = 1
+			y = 0
+		}
+		infantry = {
+			x = 1
+			y = 1
+		}
+	}
+	support = {
+		engineer = {
+			x = 0
+			y = 0
+		}
+	}
+}
+
+division_template = {
+	name = "Motorized armored division"
+	division_names_group = ITA_ARM_01
+	regiments = {
+		motorized = {
+			x = 0
+			y = 0
+		}
+		motorized = {
+			x = 0
+			y = 1
+		}
+		motorized = {
+			x = 0
+			y = 2
+		}
+		motorized = {
+			x = 1
+			y = 0
+		}
+		motorized = {
+			x = 1
+			y = 1
+		}
+		motorized = {
+			x = 1
+			y = 2
+		}
+	}
+	support = {
+		mot_recon = {
+			x = 0
+			y = 0
+		}
+		engineer = {
+			x = 0
+			y = 1
+		}
+		artillery = {
+			x = 0
+			y = 1
+		}
+	}
+}
+
+division_template = {
+	name = "Mounted Police Regiment"
+	division_names_group = ITA_CAV_01
+	regiments = {
+		cavalry = {
+			x = 0
+			y = 0
+		}
+		cavalry = {
+			x = 0
+			y = 1
+		}
+		cavalry = {
+			x = 0
+			y = 2
+		}
+		cavalry = {
+			x = 1
+			y = 0
+		}
+	}
+	support = {
+		recon = {
+			x = 0
+			y = 0
+		}
+	}
+}
+
+units = {
+	division = {
+		name = "1a North Africa Camicie Nere"		# Eniwetok Kichi Shubitai
+		location = 1149
+		division_template = "Camicie Nere"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		name = "2a North Africa Camicie Nere"		# Eniwetok Kichi Shubitai
+		location = 1149
+		division_template = "Camicie Nere"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "Motorized armored division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "garrison Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		name = "1a indigenous colonial Division"		# Eniwetok Kichi Shubitai
+		location = 11954
+		division_template = "indigenous colonial Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		name = "2a indigenous colonial Division"		# Eniwetok Kichi Shubitai
+		location = 11954
+		division_template = "indigenous colonial Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 11954
+		division_template = "garrison Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "Indigenous Colonial Infantry Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "Indigenous Colonial Infantry Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "garrison Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+	division = {
+		location = 1130
+		division_template = "garrison Division"		# Chuton-chi Shidan
+		force_equipment_variants = {
+			infantry_equipment_0 = {
+				owner = ITA
+			}
+		}
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = IIY
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = IIY
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+	}
+	add_equipment_production = {
+		equipment = {
+			type = artillery_equipment_1
+			creator = IIY
+		}
+		requested_factories = 1
+		progress = 0.3
+		efficiency = 50
+	}
+}

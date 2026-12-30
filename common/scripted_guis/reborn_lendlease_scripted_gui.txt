@@ -1,0 +1,286 @@
+# Iron Dawn: USA Lend-Lease & Congress
+scripted_gui = {
+
+	reborn_ll_launcher = {
+		context_type = player_context
+		window_name = "reborn_ll_launcher_window"
+		ai_enabled = { always = no }
+		visible = { original_tag = USA }
+		effects = {
+			reborn_ll_open_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_ll_open }
+					clr_country_flag = reborn_ll_open
+				}
+				else = {
+					if = {
+						limit = { NOT = { has_variable = reborn_ll_qty } }
+						set_variable = { reborn_ll_qty = 1 }
+					}
+					reborn_ll_members = yes
+					set_country_flag = reborn_ll_open
+				}
+			}
+		}
+	}
+
+	reborn_ll_screen = {
+		context_type = player_context
+		window_name = "reborn_ll_window"
+		ai_enabled = { always = no }
+		visible = {
+			original_tag = USA
+			has_country_flag = reborn_ll_open
+		}
+		dynamic_lists = {
+			reborn_ll_members_grid = {
+				array = reborn_ll_members
+				change_scope = yes
+				entry_container = "reborn_ll_entry"
+			}
+		}
+		properties = {
+			reborn_ll_entry_flag = {
+				image = "[THIS.GetFlag]"
+			}
+		}
+		effects = {
+			reborn_ll_close_button_click = { USA = { clr_country_flag = reborn_ll_open } }
+			reborn_ll_qty_m10_click = {
+				add_to_variable = { reborn_ll_qty = -10 }
+				clamp_variable = { var = reborn_ll_qty min = 1 max = 50 }
+				add_to_variable = { reborn_ll_dirty = 1 }
+			}
+			reborn_ll_qty_m1_click = {
+				add_to_variable = { reborn_ll_qty = -1 }
+				clamp_variable = { var = reborn_ll_qty min = 1 max = 50 }
+				add_to_variable = { reborn_ll_dirty = 1 }
+			}
+			reborn_ll_qty_p1_click = {
+				add_to_variable = { reborn_ll_qty = 1 }
+				clamp_variable = { var = reborn_ll_qty min = 1 max = 50 }
+				add_to_variable = { reborn_ll_dirty = 1 }
+			}
+			reborn_ll_qty_p10_click = {
+				add_to_variable = { reborn_ll_qty = 10 }
+				clamp_variable = { var = reborn_ll_qty min = 1 max = 50 }
+				add_to_variable = { reborn_ll_dirty = 1 }
+			}
+			reborn_ll_entry_select_click = {
+				USA = {
+					set_variable = { reborn_ll_target = PREV }
+					reborn_ll_copy_sel = yes
+					add_to_variable = { reborn_ll_dirty = 1 }
+				}
+			}
+			reborn_ll_entry_flag_click = {
+				USA = {
+					set_variable = { reborn_ll_target = PREV }
+					reborn_ll_copy_sel = yes
+					add_to_variable = { reborn_ll_dirty = 1 }
+				}
+			}
+			reborn_ll_send_rifles_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { infantry_equipment > 4999 }
+					}
+					send_equipment = { equipment = infantry_equipment amount = 5000 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 5 }
+					add_to_variable = { reborn_ll_m_rifles = 5000 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_rifles = 5000 } }
+				}
+				clamp_variable = { var = reborn_ll_m_rifles min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_rifles min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_support_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { support_equipment > 499 }
+					}
+					send_equipment = { equipment = support_equipment amount = 500 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 3 }
+					add_to_variable = { reborn_ll_m_support = 500 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_support = 500 } }
+				}
+				clamp_variable = { var = reborn_ll_m_support min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_support min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_artillery_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { artillery_equipment > 499 }
+					}
+					send_equipment = { equipment = artillery_equipment amount = 500 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 4 }
+					add_to_variable = { reborn_ll_m_artillery = 500 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_artillery = 500 } }
+				}
+				clamp_variable = { var = reborn_ll_m_artillery min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_artillery min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_trucks_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { motorized_equipment > 999 }
+					}
+					send_equipment = { equipment = motorized_equipment amount = 1000 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 5 }
+					add_to_variable = { reborn_ll_m_trucks = 1000 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_trucks = 1000 } }
+				}
+				clamp_variable = { var = reborn_ll_m_trucks min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_trucks min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_antitank_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { anti_tank_equipment > 499 }
+					}
+					send_equipment = { equipment = anti_tank_equipment amount = 500 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 3 }
+					add_to_variable = { reborn_ll_m_antitank = 500 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_antitank = 500 } }
+				}
+				clamp_variable = { var = reborn_ll_m_antitank min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_antitank min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_antiair_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { anti_air_equipment > 499 }
+					}
+					send_equipment = { equipment = anti_air_equipment amount = 500 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 3 }
+					add_to_variable = { reborn_ll_m_antiair = 500 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_antiair = 500 } }
+				}
+				clamp_variable = { var = reborn_ll_m_antiair min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_antiair min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_trains_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { train_equipment > 24 }
+					}
+					send_equipment = { equipment = train_equipment amount = 25 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 6 }
+					add_to_variable = { reborn_ll_m_trains = 25 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_trains = 25 } }
+				}
+				clamp_variable = { var = reborn_ll_m_trains min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_trains min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+			reborn_ll_send_convoys_click = {
+				set_temp_variable = { reborn_ll_i = 0 }
+				set_temp_variable = { reborn_ll_gain = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { reborn_ll_i < reborn_ll_qty }
+						has_equipment = { convoy > 49 }
+					}
+					send_equipment = { equipment = convoy amount = 50 target = var:reborn_ll_target }
+					add_to_temp_variable = { reborn_ll_i = 1 }
+					add_to_temp_variable = { reborn_ll_gain = 6 }
+					add_to_variable = { reborn_ll_m_convoys = 50 }
+					var:reborn_ll_target = { add_to_variable = { reborn_ll_got_convoys = 50 } }
+				}
+				clamp_variable = { var = reborn_ll_m_convoys min = 0 max = 2000000 }
+				var:reborn_ll_target = { clamp_variable = { var = reborn_ll_got_convoys min = 0 max = 2000000 } }
+				reborn_ll_copy_sel = yes
+				var:reborn_ll_target = { add_to_variable = { reborn_ll_received = reborn_ll_gain } }
+				reborn_ll_anger = yes
+			}
+		}
+		triggers = {
+			reborn_ll_send_rifles_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { infantry_equipment > 4999 }
+			}
+			reborn_ll_send_support_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { support_equipment > 499 }
+			}
+			reborn_ll_send_artillery_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { artillery_equipment > 499 }
+			}
+			reborn_ll_send_trucks_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { motorized_equipment > 999 }
+			}
+			reborn_ll_send_antitank_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { anti_tank_equipment > 499 }
+			}
+			reborn_ll_send_antiair_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { anti_air_equipment > 499 }
+			}
+			reborn_ll_send_trains_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { train_equipment > 24 }
+			}
+			reborn_ll_send_convoys_click_enabled = {
+				reborn_ll_can_ship = yes
+				has_equipment = { convoy > 49 }
+			}
+			reborn_ll_empty_visible = {
+				NOT = { any_of = { array = reborn_ll_members value = v always = yes } }
+			}
+			reborn_ll_selected_visible = {
+				has_variable = reborn_ll_target
+				var:reborn_ll_target = { exists = yes }
+			}
+		}
+	}
+}

@@ -1,0 +1,156 @@
+# Iron Dawn: Imperium Romaniae, Romania as the heir of the Eastern Roman Empire, in the Form New Nation category
+formable_nations_mod_category = {
+
+	reborn_romaniae_form = {
+		icon = reborn_romaniae
+		allowed = { original_tag = ROM }
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = { state = 46 state = 76 state = 77 state = 78 state = 79 state = 80 state = 81 state = 82 state = 83 state = 84 state = 766 state = 971 state = 43 state = 154 state = 155 state = 973 state = 974 state = 48 state = 211 state = 212 state = 801 state = 1094 state = 1095 state = 45 state = 107 state = 108 state = 764 state = 802 state = 803 state = 1093 state = 105 state = 106 state = 970 state = 47 state = 182 state = 184 state = 185 state = 186 state = 187 state = 731 state = 1096 state = 1097 state = 1098 state = 1105 state = 341 state = 797 }
+		}
+
+		visible = {
+			NOT = { has_global_flag = reborn_romaniae_formed }
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_romania_tt
+				46 = { is_owned_and_controlled_by = ROOT }
+				76 = { is_owned_and_controlled_by = ROOT }
+				77 = { is_owned_and_controlled_by = ROOT }
+				78 = { is_owned_and_controlled_by = ROOT }
+				79 = { is_owned_and_controlled_by = ROOT }
+				80 = { is_owned_and_controlled_by = ROOT }
+				81 = { is_owned_and_controlled_by = ROOT }
+				82 = { is_owned_and_controlled_by = ROOT }
+				83 = { is_owned_and_controlled_by = ROOT }
+				84 = { is_owned_and_controlled_by = ROOT }
+				766 = { is_owned_and_controlled_by = ROOT }
+				971 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_hungary_tt
+				43 = { is_owned_and_controlled_by = ROOT }
+				154 = { is_owned_and_controlled_by = ROOT }
+				155 = { is_owned_and_controlled_by = ROOT }
+				973 = { is_owned_and_controlled_by = ROOT }
+				974 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_bulgaria_tt
+				48 = { is_owned_and_controlled_by = ROOT }
+				211 = { is_owned_and_controlled_by = ROOT }
+				212 = { is_owned_and_controlled_by = ROOT }
+				801 = { is_owned_and_controlled_by = ROOT }
+				1094 = { is_owned_and_controlled_by = ROOT }
+				1095 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_serbia_tt
+				45 = { is_owned_and_controlled_by = ROOT }
+				107 = { is_owned_and_controlled_by = ROOT }
+				108 = { is_owned_and_controlled_by = ROOT }
+				764 = { is_owned_and_controlled_by = ROOT }
+				802 = { is_owned_and_controlled_by = ROOT }
+				803 = { is_owned_and_controlled_by = ROOT }
+				1093 = { is_owned_and_controlled_by = ROOT }
+				105 = { is_owned_and_controlled_by = ROOT }
+				106 = { is_owned_and_controlled_by = ROOT }
+				970 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_greece_tt
+				47 = { is_owned_and_controlled_by = ROOT }
+				182 = { is_owned_and_controlled_by = ROOT }
+				184 = { is_owned_and_controlled_by = ROOT }
+				185 = { is_owned_and_controlled_by = ROOT }
+				186 = { is_owned_and_controlled_by = ROOT }
+				187 = { is_owned_and_controlled_by = ROOT }
+				731 = { is_owned_and_controlled_by = ROOT }
+				1096 = { is_owned_and_controlled_by = ROOT }
+				1097 = { is_owned_and_controlled_by = ROOT }
+				1098 = { is_owned_and_controlled_by = ROOT }
+				1105 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = {
+				tooltip = reborn_romaniae_constantinople_tt
+				341 = { is_owned_and_controlled_by = ROOT }
+				797 = { is_owned_and_controlled_by = ROOT }
+			}
+			custom_trigger_tooltip = { tooltip = is_puppet_tt OR = { is_subject = no has_global_flag = puppets_allowed } }
+		}
+
+		priority = 10
+		fire_only_once = yes
+		cost = 0
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|reborn_romaniae_form|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_country_flag = reborn_romaniae_formed
+			set_global_flag = reborn_romaniae_formed
+			reborn_romaniae_set_tag = yes
+			add_ideas = reborn_romaniae
+			custom_effect_tooltip = reborn_romaniae_cores_tt
+			set_capital = { state = 797 }
+			797 = { set_state_name = reborn_romaniae_constantinople }
+			set_province_name = { id = 9833 name = reborn_romaniae_constantinople }
+			hidden_effect = {
+				sound_effect = complete_focus
+				46 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				76 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				77 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				78 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				79 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				80 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				81 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				82 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				83 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				84 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				766 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				971 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				43 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				154 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				155 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				973 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				974 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				48 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				211 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				212 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				801 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1094 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1095 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				45 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				107 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				108 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				764 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				802 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				803 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1093 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				105 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				106 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				970 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				47 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				182 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				184 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				185 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				186 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				187 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				731 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1096 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1097 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1098 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1105 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				341 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				797 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+			}
+			news_event = { id = reborn_romaniae.1 hours = 6 }
+		}
+	}
+}

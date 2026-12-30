@@ -1,0 +1,285 @@
+##############################
+##############################
+##### WW BELGIAN EVENTS #####
+##############################
+##############################
+
+add_namespace = ww_BEL_event_diplomatic
+
+country_event = { #To GER/USA/ENG: BEL requests equipment
+	id = ww_BEL_event_diplomatic.15
+	title = ww_BEL_event_diplomatic.15.t
+	desc = ww_BEL_event_diplomatic.15.desc
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+
+	option = { #sure, inf
+		name = ww_BEL_event_diplomatic.15.a
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 5
+				has_equipment = {
+					infantry_equipment > 1999
+				}
+			}
+		}
+
+		ROOT = {
+			send_equipment = {
+				equipment = infantry_equipment
+				amount = 2000
+				target = FROM
+			}
+		}
+
+		hidden_effect = {
+			FROM = {
+				set_country_flag = BEL_got_inf_eqiupment_flag
+				country_event = {
+					id = ww_BEL_event_diplomatic.18
+					hours = 6
+				}
+			}
+		}
+		
+	}
+
+	option = { #sure, support
+		name = ww_BEL_event_diplomatic.15.c
+		ai_chance = {
+			base = 10
+			modifier = {
+				factor = 2
+				has_equipment = {
+					support_equipment > 1999
+				}
+			}
+		}
+
+		ROOT = {
+			send_equipment = {
+				equipment = support_equipment
+				amount = 250
+				target = FROM
+			}
+		}
+		
+
+		hidden_effect = {
+			FROM = {
+				set_country_flag = BEL_got_support_eqiupment_flag
+				country_event = {
+					id = ww_BEL_event_diplomatic.18
+					hours = 6
+				}
+			}
+		}
+		
+	}
+
+	option = { #no
+		name = ww_BEL_event_diplomatic.15.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				factor = 1000
+				has_equipment = {
+					infantry_equipment < 2000
+				}
+				has_equipment = {
+					support_equipment < 2000
+				}
+			}
+		}
+
+		FROM = {
+			country_event = {
+				id = ww_BEL_event_diplomatic.19
+				hours = 6
+			}
+		}
+	}
+}
+
+country_event = { #To GER/USA/ENG: BEL requests factory access
+	id = ww_BEL_event_diplomatic.16
+	title = ww_BEL_event_diplomatic.16.t
+	desc = ww_BEL_event_diplomatic.16.desc
+	picture = GFX_report_event_generic_factory
+
+	is_triggered_only = yes
+
+	option = { #sure
+		name = ww_BEL_event_diplomatic.16.a
+		ai_chance = {
+			base = 10
+		}
+
+		ROOT = {
+			add_popularity = {
+				ideology = ROOT
+				popularity = 0.05
+			}
+		}
+
+		FROM = {
+			add_offsite_building = {
+				type = industrial_complex
+				level = 1
+			}
+			add_offsite_building = {
+				type = arms_factory
+				level = 1
+			}
+
+			hidden_effect = {
+				set_country_flag = BEL_got_factory_access_flag
+				country_event = {
+					id = ww_BEL_event_diplomatic.18
+					hours = 6
+				}
+			}
+		}
+	}
+
+	option = { #no
+		name = ww_BEL_event_diplomatic.16.b
+		ai_chance = {
+			base = 1
+		}
+
+		FROM = {
+			country_event = {
+				id = ww_BEL_event_diplomatic.19
+				hours = 6
+			}
+		}
+	}
+}
+
+country_event = { #To GER/USA/ENG: BEL requests military experience sharing
+	id = ww_BEL_event_diplomatic.17
+	title = ww_BEL_event_diplomatic.17.t
+	desc = ww_BEL_event_diplomatic.17.desc
+	picture = GFX_report_event_military_planning
+
+	is_triggered_only = yes
+
+	option = { #sure
+		name = ww_BEL_event_diplomatic.17.a
+		ai_chance = {
+			base = 10
+		}
+
+		ROOT = {
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.25
+				uses = 2
+				category = land_doctrine
+			}
+
+			army_experience = 25
+		}
+
+		
+
+		FROM = {
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.25
+				uses = 2
+				category = land_doctrine
+			}
+
+			army_experience = 25
+			hidden_effect = {
+				set_country_flag = BEL_joint_military_exercises_flag
+				country_event = {
+					id = ww_BEL_event_diplomatic.18
+					hours = 6
+				}
+			}
+		}
+	}
+
+	option = { #no 
+		name = ww_BEL_event_diplomatic.17.b
+		ai_chance = {
+			base = 1
+		}
+
+		FROM = {
+			country_event = {
+				id = ww_BEL_event_diplomatic.19
+				hours = 6
+			}
+		}
+	}
+}
+
+country_event = { #To BEL: Generic accept
+	id = ww_BEL_event_diplomatic.18
+	title = ww_BEL_event_diplomatic.18.t
+	desc = ww_BEL_event_diplomatic.18.desc
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = ww_BEL_event_diplomatic.18.a
+		ai_chance = {
+			base = 10
+		}
+
+		add_legitimacy = 3
+
+		IF = {
+			limit = { has_country_flag = BEL_got_inf_eqiupment_flag }
+
+			clr_country_flag = BEL_got_inf_eqiupment_flag
+
+			event_option_tooltip = ww_BEL_event_diplomatic.15.a
+		}
+
+		IF = {
+			limit = { has_country_flag = BEL_got_support_eqiupment_flag }
+
+			clr_country_flag = BEL_got_support_eqiupment_flag
+
+			event_option_tooltip = ww_BEL_event_diplomatic.15.c
+		}
+
+		IF = {
+			limit = { has_country_flag = BEL_got_factory_access_flag }
+
+			clr_country_flag = BEL_got_factory_access_flag
+
+			event_option_tooltip = ww_BEL_event_diplomatic.16.a
+		}
+
+		IF = {
+			limit = { has_country_flag = BEL_joint_military_exercises_flag }
+
+			clr_country_flag = BEL_joint_military_exercises_flag 
+
+			event_option_tooltip = ww_BEL_event_diplomatic.17.a
+		}
+	}
+}
+
+country_event = { #To BEL: generic reject
+	id = ww_BEL_event_diplomatic.19
+	title = ww_BEL_event_diplomatic.19.t
+	desc = ww_BEL_event_diplomatic.19.desc
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = ww_BEL_event_diplomatic.19.a
+		ai_chance = {
+			base = 10
+		}
+	}
+}

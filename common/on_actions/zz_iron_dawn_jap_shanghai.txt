@@ -1,0 +1,23 @@
+# Iron Dawn: counts how long Japan has held Shanghai (613); losing it resets the count
+on_actions = {
+	on_daily_JAP = {
+		effect = {
+			if = {
+				limit = { NOT = { has_country_flag = iron_dawn_jap_rng_formed } }
+				if = {
+					limit = { 613 = { state_is_fully_controlled_by_ROOT_or_subject = yes } }
+					if = {
+						limit = { NOT = { has_country_flag = iron_dawn_jap_shanghai_held } }
+						set_country_flag = iron_dawn_jap_shanghai_held
+						set_country_flag = { flag = iron_dawn_jap_shanghai_wait days = 30 value = 1 }
+					}
+				}
+				else_if = {
+					limit = { has_country_flag = iron_dawn_jap_shanghai_held }
+					clr_country_flag = iron_dawn_jap_shanghai_held
+					clr_country_flag = iron_dawn_jap_shanghai_wait
+				}
+			}
+		}
+	}
+}

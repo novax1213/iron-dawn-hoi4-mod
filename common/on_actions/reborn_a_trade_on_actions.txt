@@ -1,0 +1,12 @@
+on_actions = {
+	# who buys equipment from this country (used by the weekly strait and canal fees)
+	on_weekly = {
+		effect = {
+			clear_array = reborn_trade_buyers
+			every_country = {
+				limit = { any_purchase_contract = { seller = ROOT } }
+				add_to_array = { ROOT.reborn_trade_buyers = THIS }
+			}
+		}
+	}
+}

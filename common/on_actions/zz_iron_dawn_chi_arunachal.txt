@@ -1,0 +1,15 @@
+# Iron Dawn: China is weakened until it holds Arunachal Pradesh
+on_actions = {
+	on_daily_CHI = {
+		effect = {
+			if = {
+				limit = { owns_state = 434 has_idea = iron_dawn_chi_lost_arunachal }
+				remove_ideas = iron_dawn_chi_lost_arunachal
+			}
+			if = {
+				limit = { NOT = { owns_state = 434 } NOT = { has_idea = iron_dawn_chi_lost_arunachal } }
+				add_ideas = iron_dawn_chi_lost_arunachal
+			}
+		}
+	}
+}

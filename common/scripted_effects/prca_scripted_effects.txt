@@ -1,0 +1,308 @@
+THIS_activate_propaganda = {
+	if = {
+		limit = { check_variable = { THIS.prop_1_frame?1 = 1 } }
+		set_variable = { THIS.prop_1_frame = THIS.frame }
+
+		else_if = {
+			limit = { check_variable = { THIS.prop_2_frame?1 = 1 } }
+			set_variable = { THIS.prop_2_frame = THIS.frame }
+
+			else_if = {
+				limit = { check_variable = { THIS.prop_3_frame?1 = 1 } }
+				set_variable = { THIS.prop_3_frame = THIS.frame }
+			}
+		}
+	}
+	add_to_variable = { THIS.prop_count = 1 }
+	THIS_update_tileset = yes
+	iron_dawn_prca_sync_progress = yes
+}
+
+THIS_deactivate_propaganda = {
+	if = {
+		limit = { check_variable = { THIS.prop_1_frame = THIS.frame } }
+		set_variable  = { THIS.prop_1_frame = 1}
+
+		else_if = {
+			limit = { check_variable = { THIS.prop_2_frame = THIS.frame } }
+			set_variable  = { THIS.prop_2_frame = 1}
+
+			else_if = {
+				limit = { check_variable = { THIS.prop_3_frame = THIS.frame } }
+				set_variable  = { THIS.prop_3_frame = 1}
+			}
+		}
+	}
+	subtract_from_variable = { THIS.prop_count = 1 }
+	THIS_update_tileset = yes
+	iron_dawn_prca_sync_progress = yes
+}
+
+THIS_activate_leaflet = {
+	if = {
+		limit = { check_variable = { THIS.leaflet_1_frame?1 = 1 } }
+		set_variable = { THIS.leaflet_1_frame = THIS.frame }
+
+		else_if = {
+			limit = { check_variable = { THIS.leaflet_2_frame?1 = 1 } }
+			set_variable = { THIS.leaflet_2_frame = THIS.frame }
+
+			else_if = {
+				limit = { check_variable = { THIS.leaflet_3_frame?1 = 1 } }
+				set_variable = { THIS.leaflet_3_frame = THIS.frame }
+			}
+		}
+	}
+	add_to_variable = { THIS.leaflet_count = 1 }
+	THIS_update_leaflet_modifier = yes
+	THIS_update_tileset = yes
+}
+
+THIS_deactivate_leaflet = {
+	if = {
+		limit = { check_variable = { THIS.leaflet_1_frame = THIS.frame } }
+		set_variable  = { THIS.leaflet_1_frame = 1}
+
+		else_if = {
+			limit = { check_variable = { THIS.leaflet_2_frame = THIS.frame } }
+			set_variable  = { THIS.leaflet_2_frame = 1}
+
+			else_if = {
+				limit = { check_variable = { THIS.leaflet_3_frame = THIS.frame } }
+				set_variable  = { THIS.leaflet_3_frame = 1}
+			}
+		}
+	}
+	subtract_from_variable = { THIS.leaflet_count = 1 }
+	THIS_update_leaflet_modifier = yes
+	THIS_update_tileset = yes
+}
+
+THIS_update_leaflet_modifier = {
+	set_temp_variable = { temp_value = -0.10 }
+
+	multiply_temp_variable = { temp_value = THIS.leaflet_scale_modifier?1 }
+	set_variable = { THIS.leaflet_ppf_value_tt = temp_value }
+	multiply_temp_variable = { temp_value = THIS.leaflet_count }
+	set_variable = { THIS.leaflet_ppf_value = temp_value }
+
+	set_temp_variable = { temp_value = -0.05 }
+
+	multiply_temp_variable = { temp_value = THIS.leaflet_scale_modifier?1 }
+	set_variable = { THIS.leaflet_aof_value_tt = temp_value }
+	multiply_temp_variable = { temp_value = THIS.leaflet_count }
+	set_variable = { THIS.leaflet_aof_value = temp_value }
+
+	hidden_effect = {
+		add_dynamic_modifier = { modifier = prca_hostile_leaflet }
+	}
+}
+
+THIS_update_tileset = {
+	if = {
+		limit = { has_country_flag = show_leaflets }
+		set_variable  = { THIS.slot_1_frame = THIS.leaflet_1_frame }
+		set_variable  = { THIS.slot_2_frame = THIS.leaflet_2_frame }
+		set_variable  = { THIS.slot_3_frame = THIS.leaflet_3_frame }
+		else = {
+			set_variable  = { THIS.slot_1_frame = THIS.prop_1_frame }
+			set_variable  = { THIS.slot_2_frame = THIS.prop_2_frame }
+			set_variable  = { THIS.slot_3_frame = THIS.prop_3_frame }
+		}
+	}
+}
+
+THIS_reset_propaganda = {
+	set_variable = { THIS.prop_1_frame = 1 }
+	set_variable = { THIS.prop_2_frame = 1 }
+	set_variable = { THIS.prop_3_frame = 1 }
+	THIS_update_tileset = yes
+	iron_dawn_prca_sync_progress = yes
+}
+
+THIS_update_department_icon_on_unlock = {
+	if = {
+		limit = {
+			check_variable = {
+				var = THIS.department_ico_1_frame
+				value = 2
+				compare = not_equals
+			}
+		}
+		set_variable = { THIS.department_ico_1_frame = 2 }
+
+		else_if = {
+			limit = {
+				check_variable = {
+					var = THIS.department_ico_2_frame
+					value = 2
+					compare = not_equals
+				}
+			}
+			set_variable = { THIS.department_ico_2_frame = 2 }
+
+			else_if = {
+				limit = {
+					check_variable = {
+						var = THIS.department_ico_3_frame
+						value = 2
+						compare = not_equals
+					}
+				}
+				set_variable = { THIS.department_ico_3_frame = 2 }
+			}
+		}
+	}
+}
+
+THIS_recalc_weekly_tokens_gain = {
+	set_variable = { THIS.prca_tokens_weekly = 0 }
+	set_variable = { THIS.prca_departments_tokens_weekly = 0 }
+
+	# Positive effects (i.e. Departments)
+	add_to_variable = { THIS.prca_tokens_weekly = THIS.prca_newspaper_tokens_weekly }
+	add_to_variable = { THIS.prca_tokens_weekly = THIS.prca_radio_tokens_weekly }
+	add_to_variable = { THIS.prca_tokens_weekly = THIS.prca_movie_tokens_weekly }
+
+	add_to_variable = { THIS.prca_departments_tokens_weekly = THIS.prca_newspaper_tokens_weekly }
+	add_to_variable = { THIS.prca_departments_tokens_weekly = THIS.prca_radio_tokens_weekly }
+	add_to_variable = { THIS.prca_departments_tokens_weekly = THIS.prca_movie_tokens_weekly }
+
+	# Negative effects (i.e. Hostile Radio Broadcasts)
+	add_to_variable = { THIS.prca_tokens_weekly = THIS.prca_hrb_add_tokens_weekly }
+}
+
+THIS_clamp_max_tokens = {
+	clamp_variable = {
+		var = THIS.prca_tokens
+		min = -100
+		max = 500
+	}
+}
+
+THIS_test = {
+	log = "THIS WORKS"
+}
+
+# Read the engine's active decision timer so loaded campaigns keep their actual remaining time.
+iron_dawn_prca_apply_campaign_progress = {
+	if = {
+		limit = { check_variable = { temp_var:prca_days_left > 0 } }
+		set_temp_variable = { prca_elapsed = temp_var:prca_duration }
+		subtract_from_temp_variable = { prca_elapsed = temp_var:prca_days_left }
+		divide_temp_variable = { prca_elapsed = temp_var:prca_duration }
+		multiply_temp_variable = { prca_elapsed = 20 }
+		round_temp_variable = prca_elapsed
+		add_to_temp_variable = { prca_elapsed = 1 }
+		clamp_temp_variable = { var = prca_elapsed min = 1 max = 20 }
+		if = {
+			limit = { check_variable = { prop_1_frame = temp_var:prca_poster } }
+			set_variable = { iron_dawn_prca_days_1 = temp_var:prca_days_left }
+			set_variable = { iron_dawn_prca_bar_1 = temp_var:prca_elapsed }
+		}
+		if = {
+			limit = { check_variable = { prop_2_frame = temp_var:prca_poster } }
+			set_variable = { iron_dawn_prca_days_2 = temp_var:prca_days_left }
+			set_variable = { iron_dawn_prca_bar_2 = temp_var:prca_elapsed }
+		}
+		if = {
+			limit = { check_variable = { prop_3_frame = temp_var:prca_poster } }
+			set_variable = { iron_dawn_prca_days_3 = temp_var:prca_days_left }
+			set_variable = { iron_dawn_prca_bar_3 = temp_var:prca_elapsed }
+		}
+	}
+}
+
+iron_dawn_prca_sync_progress = {
+	set_variable = { iron_dawn_prca_days_1 = 0 }
+	set_variable = { iron_dawn_prca_days_2 = 0 }
+	set_variable = { iron_dawn_prca_days_3 = 0 }
+	set_variable = { iron_dawn_prca_bar_1 = 1 }
+	set_variable = { iron_dawn_prca_bar_2 = 1 }
+	set_variable = { iron_dawn_prca_bar_3 = 1 }
+	if = {
+		limit = { has_decision = prca_antispyware }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_antispyware }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 2 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_research }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_research }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 3 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_stability }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_stability }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 4 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_construction }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_construction }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 5 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_army }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_army }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 6 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_navy }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_navy }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 7 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_airforce }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_airforce }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 8 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_conscription }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_conscription }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 9 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_war_support }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_war_support }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 10 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_war_support_chi }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_war_support_chi }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 10 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_production }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_production }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 11 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	if = {
+		limit = { has_decision = prca_ENG_together }
+		set_temp_variable = { prca_days_left = days_decision_timeout@prca_ENG_together }
+		set_temp_variable = { prca_duration = 160 }
+		set_temp_variable = { prca_poster = 15 }
+		iron_dawn_prca_apply_campaign_progress = yes
+	}
+	add_to_variable = { iron_dawn_prca_dirty = 1 }
+}

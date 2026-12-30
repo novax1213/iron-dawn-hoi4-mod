@@ -1,0 +1,7303 @@
+FPM_debug = {
+
+	FPM_debug_decision = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_debug_decision|"
+			51 = {
+				add_victory_points = {
+					province = 9522
+					value = 25
+				}
+			}
+			country_event = francepm.34
+		}
+	}
+
+	FPM_armistice_testing= {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_armistice_testing|"
+			ENG = {
+				add_to_faction = FRA
+			}
+			set_country_flag = FPM_armistice_testing_flag
+			GER = {
+				declare_war_on = {
+					target = ROOT
+					type = annex_everything
+				}
+			}
+			ENG = {
+				add_to_war = {
+					targeted_alliance = FRA
+					enemy = GER
+				}
+			}
+			complete_national_focus = FRA_begin_rearmament
+			complete_national_focus = FRA_they_shall_not_pass2
+		}
+	}
+	
+	FPM_inflation_debug_r = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_inflation_debug_r|"
+			clr_country_flag = FRA_inflation_1
+			clr_country_flag = FRA_inflation_2
+			clr_country_flag = FRA_inflation_3
+			clr_country_flag = FRA_inflation_4
+			clr_country_flag = FRA_inflation_5
+		}
+	}
+	FPM_monetary_debug_c = {
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_monetary_debug_c|"
+			custom_effect_tooltip = clear_monetary_policy_flag
+			clr_country_flag = monetary_policy_in_progress
+		}
+	}
+
+	FPM_raise_inflation = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_raise_inflation|"
+			FPM_inflation_increase = yes
+		}
+	}
+	FPM_lower_inflation = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_lower_inflation|"
+			FPM_inflation_decrease = yes
+		}
+	}
+	FPM_increase_1 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_1|"
+			FPM_econ_increase_1 = yes
+		}
+	}
+	FPM_increase_2 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_2|"
+			FPM_econ_increase_2 = yes
+		}
+	}
+	FPM_increase_3 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_3|"
+			FPM_econ_increase_3 = yes
+		}
+	}
+	FPM_increase_4 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_4|"
+			FPM_econ_increase_4 = yes
+		}
+	}
+	FPM_increase_5 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_5|"
+			FPM_econ_increase_5 = yes
+		}
+	}
+	FPM_decrease_1 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_1|"
+			FPM_econ_decrease_1 = yes
+		}
+	}
+	FPM_decrease_2 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_2|"
+			FPM_econ_decrease_2 = yes
+		}
+	}
+	FPM_decrease_3 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_3|"
+			FPM_econ_decrease_3 = yes
+		}
+	}
+	FPM_decrease_4 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_4|"
+			FPM_econ_decrease_4 = yes
+		}
+	}
+	FPM_decrease_5 = {
+
+		icon = ger_mefo_bills
+
+		available = { }
+
+		visible = {
+			is_debug = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_5|"
+			FPM_econ_decrease_5 = yes
+		}
+	}
+}
+
+FRA_spreading_the_red_flame_cat = {
+	FRA_communist_propaganda_south_america_decision = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		priority = 8
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_align_south_america
+		}
+
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { base = 5 }
+
+		targets = { ARG BOL BRA CHL COL COS CUB DOM ECU ELS GUA HAI HON MEX NIC PAN PAR PRU URG VEN }
+
+		target_trigger = {
+			NOT = {
+				ROOT = { has_wargoal_against = FROM }
+				ROOT = { has_war_with = FROM }
+			}
+			FROM = {
+				is_subject = no
+				is_major = no
+				NOT = { has_government = communism }
+				NOT = { has_government = fascism }
+				has_civil_war = no
+				NOT = { has_idea = FRA_communist_influence }
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_communist_propaganda_south_america_decision|[From.GetName]"
+			add_named_threat = { threat = 1 name = FRA_communist_propaganda }
+
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.72
+					hours = 12
+				}
+			}
+
+			effect_tooltip = {
+				FROM = {
+					add_timed_idea = {
+						idea = FRA_communist_influence
+						days = 730
+					}
+				}
+			}
+			custom_effect_tooltip = FRA_workers_revolution_puppet_tt
+		}
+	}
+
+	FRA_communist_propaganda_middle_east_decision = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		priority = 8
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_instigate_middle_eastern_revolutions
+		}
+
+		cost = 25
+		fire_only_once = yes
+		ai_will_do = { base = 5 }
+
+		targets = { PER IRQ SYR SAU EGY JOR LEB OMA YEM PAL KUW QAT UAE TUR }
+
+		target_trigger = {
+			NOT = {
+				ROOT = { has_wargoal_against = FROM }
+				ROOT = { has_war_with = FROM }
+			}
+			FROM = {
+				is_subject = no
+				is_major = no
+				NOT = { has_government = communism }
+				NOT = { has_government = fascism }
+				has_civil_war = no
+				NOT = { has_idea = FRA_communist_influence }
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_communist_propaganda_middle_east_decision|[From.GetName]"
+			add_named_threat = { threat = 1 name = FRA_communist_propaganda }
+
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.72
+					hours = 12
+				}
+			}
+
+			effect_tooltip = {
+				FROM = {
+					add_timed_idea = {
+						idea = FRA_communist_influence
+						days = 730
+					}
+				}
+			}
+			custom_effect_tooltip = FRA_workers_revolution_puppet_tt
+		}
+	}
+
+	FRA_communist_propaganda_expanded_decision = {
+		icon = GFX_decision_eng_propaganda_campaigns
+		priority = 8
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			always = yes
+			OR = { has_completed_focus = FRA_world_revolution has_completed_focus = UFRA_world_revolution }
+		}
+
+		available = {
+		}
+
+		cost = 25
+
+		ai_will_do = {
+			base = 5
+		}
+
+		fire_only_once = yes
+
+		target_array = ROOT.FRA_european_targets_array
+
+		target_trigger = {
+			NOT = {
+				ROOT = { has_wargoal_against = FROM }
+				ROOT = { has_war_with = FROM }
+			}
+			FROM = {
+				is_subject = no
+				is_major = no
+				NOT = { has_government = communism }
+				NOT = { has_government = fascism }
+				has_civil_war = no
+				NOT = {
+					has_idea = FRA_communist_influence
+				}
+			}
+			if = {
+				limit = {
+					ROOT = {
+						has_country_flag = FRA_SOV_agreed_sphere_of_influence
+					}
+				}
+				FROM = {
+					NOT = {
+						original_tag = FIN
+						original_tag = EST
+						original_tag = LAT
+						original_tag = LIT
+						original_tag = SLO
+						original_tag = ROM
+						original_tag = YUG
+						original_tag = BUL
+					}
+				}
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_communist_propaganda_expanded_decision|[From.GetName]"
+			add_named_threat = { threat = 1 name = FRA_communist_propaganda }
+
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.72
+					hours = 12
+				}
+			}
+			effect_tooltip = {
+				FROM = {
+					add_timed_idea = {
+						idea = FRA_communist_influence
+						days = 730
+					}
+				}
+			}
+			custom_effect_tooltip = FRA_workers_revolution_puppet_tt
+		}
+	}
+
+	FRA_supporting_the_uprising_decision = {
+		icon = GFX_decision_generic_prepare_civil_war
+		priority = 8
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_support_the_proletarian_uprising
+		}
+
+		available = {
+			has_equipment = { infantry_equipment > 1999 }
+		}
+
+		fire_only_once = yes
+		ai_will_do = { base = 5 }
+		days_remove = 15
+
+		target_array = FRA.started_communist_cw_here
+
+		target_trigger = {
+			FROM = {
+				has_government = communism
+				has_civil_war = yes
+			}
+		}
+
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 1999 }
+		}
+		custom_cost_text = decision_cost_ie_2000
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_supporting_the_uprising_decision|[From.GetName]"
+			hidden_effect = {
+				add_equipment_to_stockpile = {
+					type = infantry_equipment
+					amount = -2000
+				}
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.82
+					hours = 12
+				}
+			}
+		}
+	}
+
+	FRA_proletarian_solidarity_decision = {
+		icon = GFX_decision_SWI_support_humanitarian_efforts
+		priority = 8
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_proletarian_solidarity
+		}
+
+		cost = 25
+		fire_only_once = yes
+
+		target_array = FRA.started_communist_cw_here
+
+		target_trigger = {
+			FROM = {
+				has_government = communism
+				has_civil_war = no
+				any_core_state = {
+					is_fully_controlled_by = FROM
+					OR = {
+						has_resources_amount = { resource = oil amount > 9 delivered = yes }
+						has_resources_amount = { resource = aluminium amount > 9 delivered = yes }
+						has_resources_amount = { resource = rubber amount > 9 delivered = yes }
+						has_resources_amount = { resource = tungsten amount > 9 delivered = yes }
+						has_resources_amount = { resource = steel amount > 9 delivered = yes }
+						has_resources_amount = { resource = chromium amount > 9 delivered = yes }
+					}
+				}
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_proletarian_solidarity_decision|[From.GetName]"
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.84
+					hours = 12
+				}
+			}
+
+			custom_effect_tooltip = if_they_accept_tt
+			effect_tooltip = {
+				FROM = {
+					IF = {
+						limit = {
+							is_subject_of = FRA
+						}
+						add_ideas = FRA_proletarian_solidarity_subject_ns
+					}
+					ELSE = {
+						add_ideas = FRA_proletarian_solidarity_ns
+					}
+				}
+			}
+		}
+	}
+}
+
+FRA_sister_republics_cat = {
+	FRA_integrate_sister_republics_decision = {
+		icon = GFX_decision_hol_draw_up_staff_plans
+		priority = 11
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_european_commune
+		}
+
+		available = {
+			has_war = no
+			NOT = {
+				has_country_flag = FRA_currently_integrating_sister_republic_flag
+			}
+		}
+
+		cost = 30
+		days_remove = 70
+
+		ai_will_do = {
+			base = 5
+		}
+
+		fire_only_once = yes
+		target_array = ROOT.subjects
+
+		target_trigger = {
+			FROM = {
+				has_autonomy_state = autonomy_sister_republic
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_integrate_sister_republics_decision|[From.GetName]"
+			set_country_flag = FRA_currently_integrating_sister_republic_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_currently_integrating_sister_republic_flag
+
+			FROM = {
+				country_event = {
+					id = wuw_FRA_diplomacy.81
+					hours = 12
+				}
+			}
+		}
+	}
+}
+
+FRA_anti_colonialism_category = {
+	FRA_support_resistance_decision = {
+		icon = GFX_decision_generic_nationalism
+		target_array = FRA.african_colonial_states_array
+		target_root_trigger = { original_tag = FRA }
+		state_target = yes
+		on_map_mode = map_only
+		fire_only_once = yes
+
+		available = {
+			NOT = { has_country_flag = FRA_independence_support_progress_flag }
+			NOT = { FROM.owner = { is_in_faction_with = ROOT } }
+		}
+
+		visible = {
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = FRA_state_supporting_resistance_modifier
+						scope = THIS.owner
+					}
+				}
+			}
+			FROM = { NOT = { is_core_of = THIS.owner } }
+			FROM = { NOT = { is_owned_by = ROOT } }
+		}
+
+		days_remove = 30
+
+		custom_cost_trigger = {
+			command_power > 24.9
+		}
+		custom_cost_text = ETH_support_resistance_decision_cost
+
+		modifier = {
+			industrial_capacity_factory = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_resistance_decision|[From.GetName]"
+			set_country_flag = FRA_independence_support_progress_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_independence_support_progress_flag
+			add_command_power = -25
+			FROM = {
+				add_compliance = -35
+				add_resistance = 15
+				add_dynamic_modifier = {
+					modifier = FRA_state_supporting_resistance_modifier
+					scope = THIS.owner
+					days = 365
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 10
+				AND = {
+					has_war = no
+					command_power > 50
+				}
+			}
+		}
+	}
+
+	FRA_arm_resistance_decision = {
+		icon = GFX_decision_generic_prepare_civil_war
+		target_array = FRA.african_colonial_states_array
+		target_root_trigger = { original_tag = FRA }
+		state_target = yes
+		on_map_mode = map_only
+		fire_only_once = yes
+
+		available = {
+			NOT = { FROM.owner = { is_in_faction_with = ROOT } }
+			NOT = { has_country_flag = FRA_arm_resistance_flag }
+		}
+
+		visible = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = FRA_state_supporting_resistance_modifier
+					scope = THIS.owner
+				}
+			}
+			FROM = { NOT = { is_core_of = THIS.owner } }
+		}
+
+		days_remove = 7
+		custom_cost_trigger = {
+			has_equipment = { infantry_equipment > 999 }
+		}
+		custom_cost_text = decision_cost_ie_1000
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_arm_resistance_decision|[From.GetName]"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -1000
+			}
+			set_country_flag = FRA_arm_resistance_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_arm_resistance_flag
+			FROM = {
+				add_resistance = 40
+			}
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				add = 15
+				AND = {
+					has_war = no
+					has_equipment = { infantry_equipment > 999 }
+				}
+			}
+		}
+	}
+
+	FRA_support_independence_decision = {
+		icon = GFX_decision_generic_civil_support
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					capital_scope = { is_on_continent = asia }
+					capital_scope = { is_on_continent = africa }
+				}
+				is_subject = yes
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		target_root_trigger = { original_tag = FRA }
+		fire_only_once = no
+
+		available = {
+			NOT = {
+				has_country_flag = {
+					flag = FRA_independence_support_progress_flag
+					value > 0
+				}
+			}
+			NOT = { is_in_faction_with = FROM }
+		}
+
+		remove_trigger = { FROM = { is_subject = no } }
+		days_remove = 90
+		days_re_enable = 30
+		cost = 15
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_support_independence_decision|[From.GetName]"
+			FROM = {
+				add_timed_idea = {
+					idea = FRA_supporting_colonial_independence_idea
+					days = 90
+				}
+			}
+			set_country_flag = {
+				flag = FRA_independence_support_progress_flag
+				days = 90
+				value = 1
+			}
+		}
+
+		ai_will_do = {
+			base = 0
+			modifier = {
+				add = 200
+				AND = {
+					has_war = no
+					has_equipment = { infantry_equipment > 999 }
+				}
+			}
+			modifier = {
+				factor = 2
+				has_government = communism
+			}
+		}
+	}
+
+	FRA_anti_colonialism_decision = {
+		icon = GFX_decision_eng_propaganda_campaigns
+
+		target_trigger = {
+			FROM = {
+				OR = {
+					capital_scope = { is_on_continent = north_america }
+					capital_scope = { is_on_continent = europe }
+					original_tag = JAP
+				}
+				any_owned_state = {
+					OR = {
+						is_on_continent = asia
+						is_on_continent = africa
+					}
+					NOT = { is_core_of = PREV }
+					is_in_array = {
+						array = FRA.african_colonial_states_array
+						value = THIS
+					}
+					has_active_resistance = yes
+				}
+			}
+		}
+
+		target_array = global.colonial_powers
+		target_root_trigger = { original_tag = FRA }
+		fire_only_once = yes
+
+		available = {
+			NOT = { has_country_flag = FRA_independence_support_progress_flag }
+			NOT = { is_in_faction_with = FROM }
+		}
+
+		days_remove = 30
+		cost = 15
+
+		modifier = {
+			political_power_factor = -0.25
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_anti_colonialism_decision|[From.GetName]"
+			set_country_flag = FRA_independence_support_progress_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = FRA_independence_support_progress_flag
+			FROM = {
+				every_owned_state = {
+					limit = {
+						OR = {
+							is_on_continent = asia
+							is_on_continent = africa
+						}
+						is_controlled_by = PREV
+						has_active_resistance = yes
+					}
+					add_compliance = -20
+					add_resistance = 5
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 2
+			modifier = {
+				add = 20
+				has_war = no
+			}
+		}
+	}
+}
+
+political_actions = {
+
+	FRA_restore_the_mexican_empire = {
+	
+		priority = 30
+	
+		icon = GFX_decision_eng_trade_unions_support
+	
+		ai_will_do = {
+			base = 100
+		}
+	
+		allowed = {  
+			original_tag = FRA
+		}
+	
+		visible = { 
+			original_tag = FRA
+			has_completed_focus = FRA_third_invasion_of_mexico
+		} 
+	
+		available = {
+			has_completed_focus = FRA_third_invasion_of_mexico
+			is_subject = no
+			OR = {
+				AND = {
+					MEX = {
+						exists = no
+					}
+					OR = {
+						277 = {
+							is_controlled_by = ROOT
+						}
+						any_country = {
+							is_subject_of = ROOT
+							controls_state = 277
+						}
+					}
+				}
+				MEX = {
+					is_subject_of = ROOT
+				}
+			}	
+		}
+	
+		cost = 10
+
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_restore_the_mexican_empire|"
+
+			every_state = {
+				limit = {
+					OR = {
+						is_controlled_by = ROOT
+						any_country = {
+							is_subject_of = ROOT
+							controls_state = PREV
+						}
+					}
+					NOT = {
+						is_core_of = ROOT
+					}
+					is_core_of = MEX
+					NOT = {
+						is_owned_and_controlled_by = MEX
+					}
+				}
+				transfer_state_to = MEX
+			}
+
+			MEX = {
+				drop_cosmetic_tag = yes
+				set_cosmetic_tag = MEX_habsburg_empire
+				country_event = {
+					id = WW_hungary.61
+					hours = 0
+				}	
+			}
+			
+			IF = {
+				limit = {
+					MEX = {
+						NOT = {
+							is_subject_of = ROOT
+						}
+					}
+				}
+				puppet = MEX 
+			}
+
+			hidden_effect = {
+				set_country_flag = HUN_created_mexican_habsburg_monarchy 
+			}
+
+		}
+	
+	}
+
+	FRA_reestablish_new_france = {
+	
+		priority = 30
+	
+		icon = GFX_decision_eng_trade_unions_support
+	
+		ai_will_do = {
+			base = 100
+		}
+	
+		allowed = {  
+			original_tag = FRA
+		}
+	
+		visible = { 
+			original_tag = FRA
+			has_completed_focus = FRA_reclaim_new_france
+		} 
+
+		fire_only_once = yes
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 371
+				state = 372
+				state = 373
+				state = 374
+				state = 383
+				state = 382
+				state = 392
+				state = 384
+				state = 381
+				state = 391
+				state = 390
+				state = 389
+				state = 388
+				state = 394
+				state = 395
+				state = 396
+				state = 261
+				state = 393
+				state = 276
+				state = 682
+				state = 866
+				state = 468
+				state = 862
+				state = 863
+				state = 860
+				state = 861
+				state = 466
+				state = 332
+				state = 331
+				state = 465
+				state = 464
+			}
+		}
+	
+		available = {
+			is_subject = no
+			QUE = {
+				OR = {
+					exists = no
+					is_subject_of = FRA
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = FRA_new_france_trigger_tt
+				371 = {
+					is_owned_or_subject_trigger = yes
+				}
+				372 = {
+					is_owned_or_subject_trigger = yes
+				}	
+				373 = {
+					is_owned_or_subject_trigger = yes
+				}
+				374 = {
+					is_owned_or_subject_trigger = yes
+				}
+				383 = {
+					is_owned_or_subject_trigger = yes
+				}
+				382 = {
+					is_owned_or_subject_trigger = yes
+				}
+				392 = {
+					is_owned_or_subject_trigger = yes
+				}
+				384 = {
+					is_owned_or_subject_trigger = yes
+				}
+				381 = {
+					is_owned_or_subject_trigger = yes
+				}
+				391 = {
+					is_owned_or_subject_trigger = yes
+				}
+				390 = {
+					is_owned_or_subject_trigger = yes
+				}
+				389 = {
+					is_owned_or_subject_trigger = yes
+				}
+				388 = {
+					is_owned_or_subject_trigger = yes
+				}
+				394 = {
+					is_owned_or_subject_trigger = yes
+				}
+				395 = {
+					is_owned_or_subject_trigger = yes
+				}
+				396 = {
+					is_owned_or_subject_trigger = yes
+				}
+				261 = {
+					is_owned_or_subject_trigger = yes
+				}
+				393 = {
+					is_owned_or_subject_trigger = yes
+				}
+				276 = {
+					is_owned_or_subject_trigger = yes
+				}
+				682 = {
+					is_owned_or_subject_trigger = yes
+				}
+				866 = {
+					is_owned_or_subject_trigger = yes
+				}
+				468 = {
+					is_owned_or_subject_trigger = yes
+				}
+				862 = {
+					is_owned_or_subject_trigger = yes
+				}
+				863 = {
+					is_owned_or_subject_trigger = yes
+				}
+				860 = {
+					is_owned_or_subject_trigger = yes
+				}
+				861 = {
+					is_owned_or_subject_trigger = yes
+				}
+				466 = {
+					is_owned_or_subject_trigger = yes
+				}
+				332 = {
+					is_owned_or_subject_trigger = yes
+				}
+				331 = {
+					is_owned_or_subject_trigger = yes
+				}
+				465 = {
+					is_owned_or_subject_trigger = yes
+				}
+				464 = {
+					is_owned_or_subject_trigger = yes
+				}
+			}
+			
+		}
+	
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_reestablish_new_france|"
+			if = {
+				limit = {
+					QUE = {
+						is_subject_of = FRA
+					}
+				}
+				custom_effect_tooltip = FRA_new_france_effect_que_tt
+				hidden_effect = {
+					QUE = {
+						set_cosmetic_tag = QUE_new_france
+					}
+					371 = { transfer_state_to = QUE add_core_of = QUE }
+					372 = { transfer_state_to = QUE add_core_of = QUE }
+					373 = { transfer_state_to = QUE add_core_of = QUE }
+					374 = { transfer_state_to = QUE add_core_of = QUE }
+					383 = { transfer_state_to = QUE add_core_of = QUE }
+					382 = { transfer_state_to = QUE add_core_of = QUE }
+					392 = { transfer_state_to = QUE add_core_of = QUE }
+					384 = { transfer_state_to = QUE add_core_of = QUE }
+					381 = { transfer_state_to = QUE add_core_of = QUE }
+					391 = { transfer_state_to = QUE add_core_of = QUE }
+					390 = { transfer_state_to = QUE add_core_of = QUE }
+					389 = { transfer_state_to = QUE add_core_of = QUE }
+					388 = { transfer_state_to = QUE add_core_of = QUE }
+					394 = { transfer_state_to = QUE add_core_of = QUE }
+					395 = { transfer_state_to = QUE add_core_of = QUE }
+					396 = { transfer_state_to = QUE add_core_of = QUE }
+					261 = { transfer_state_to = QUE add_core_of = QUE }
+					393 = { transfer_state_to = QUE add_core_of = QUE }
+					276 = { transfer_state_to = QUE add_core_of = QUE }
+					682 = { transfer_state_to = QUE add_core_of = QUE }
+					866 = { transfer_state_to = QUE add_core_of = QUE }
+					468 = { transfer_state_to = QUE add_core_of = QUE }
+					862 = { transfer_state_to = QUE add_core_of = QUE }
+					863 = { transfer_state_to = QUE add_core_of = QUE }
+					860 = { transfer_state_to = QUE add_core_of = QUE }
+					861 = { transfer_state_to = QUE add_core_of = QUE }
+					466 = { transfer_state_to = QUE add_core_of = QUE }
+					332 = { transfer_state_to = QUE add_core_of = QUE }
+					331 = { transfer_state_to = QUE add_core_of = QUE }
+					465 = { transfer_state_to = QUE add_core_of = QUE }
+					464 = { transfer_state_to = QUE add_core_of = QUE }
+				}
+			}
+			else = {
+				custom_effect_tooltip = FRA_new_france_effect_no_que_tt
+				hidden_effect = {
+					QUE = {
+						set_cosmetic_tag = QUE_new_france
+					}
+					371 = { transfer_state_to = QUE add_core_of = QUE }
+					372 = { transfer_state_to = QUE add_core_of = QUE }
+					373 = { transfer_state_to = QUE add_core_of = QUE }
+					374 = { transfer_state_to = QUE add_core_of = QUE }
+					383 = { transfer_state_to = QUE add_core_of = QUE }
+					382 = { transfer_state_to = QUE add_core_of = QUE }
+					392 = { transfer_state_to = QUE add_core_of = QUE }
+					384 = { transfer_state_to = QUE add_core_of = QUE }
+					381 = { transfer_state_to = QUE add_core_of = QUE }
+					391 = { transfer_state_to = QUE add_core_of = QUE }
+					390 = { transfer_state_to = QUE add_core_of = QUE }
+					389 = { transfer_state_to = QUE add_core_of = QUE }
+					388 = { transfer_state_to = QUE add_core_of = QUE }
+					394 = { transfer_state_to = QUE add_core_of = QUE }
+					395 = { transfer_state_to = QUE add_core_of = QUE }
+					396 = { transfer_state_to = QUE add_core_of = QUE }
+					261 = { transfer_state_to = QUE add_core_of = QUE }
+					393 = { transfer_state_to = QUE add_core_of = QUE }
+					276 = { transfer_state_to = QUE add_core_of = QUE }
+					682 = { transfer_state_to = QUE add_core_of = QUE }
+					866 = { transfer_state_to = QUE add_core_of = QUE }
+					468 = { transfer_state_to = QUE add_core_of = QUE }
+					862 = { transfer_state_to = QUE add_core_of = QUE }
+					863 = { transfer_state_to = QUE add_core_of = QUE }
+					860 = { transfer_state_to = QUE add_core_of = QUE }
+					861 = { transfer_state_to = QUE add_core_of = QUE }
+					466 = { transfer_state_to = QUE add_core_of = QUE }
+					332 = { transfer_state_to = QUE add_core_of = QUE }
+					331 = { transfer_state_to = QUE add_core_of = QUE }
+					465 = { transfer_state_to = QUE add_core_of = QUE }
+					464 = { transfer_state_to = QUE add_core_of = QUE }
+					set_autonomy = {
+						target = QUE
+						autonomy_state = autonomy_colony
+					}
+				}
+			}
+		}
+	
+	}
+
+	FPM_integrate_cochinchina = {
+
+		allowed = {
+			original_tag = VIN
+		}
+
+		visible = {
+			original_tag = VIN
+			286 = {
+				NOT = { is_core_of = VIN }
+			}
+		}
+
+		available = {
+			is_subject = no
+			286 = {
+				is_owned_and_controlled_by = VIN
+				NOT = { is_core_of = VIN }
+			}
+		}
+
+		priority = 10
+
+		fire_only_once = yes
+
+		cost = 50
+		ai_will_do = {
+			factor = 500
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_integrate_cochinchina|"
+			286 = {
+				add_core_of = VIN
+			}
+		}
+	}
+
+	FPM_the_popular_front_mission = { #popular front mission
+		days_mission_timeout = 420
+		priority = 20
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { #econ
+				tooltip = FPM_below_15_econ_spirit
+				check_variable = {
+					FPM_eco_consumer_goods_factor < 0.3
+				}
+			}
+			has_stability > 0.5 #stab
+			OR = { #spanish civil war
+				AND = {
+					has_completed_focus = FRA_non_intervention_committee
+					communism < 0.09
+				}
+				AND = {
+					OR = { has_completed_focus = FRA_intervention_in_spain has_completed_focus = UFRA_intervention_in_spain }
+					communism > 0.30
+				}
+			}
+		}
+		visible = {
+			original_tag = FRA
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_the_popular_front_mission|"
+			country_event = {
+				id = francepm.3
+			}		
+		}
+		timeout_effect = {
+			country_event = {
+				id = francepm.12
+			}
+		}
+
+	}
+
+	FPM_the_national_bloc_mission = { #national bloc missions
+		cancel_trigger = { NOT = { has_focus_tree = french_focus } } # Rule by Decree only exists in the old tree
+		days_mission_timeout = 610
+		priority = 20
+		fire_only_once = yes
+		available = { 
+			custom_trigger_tooltip = { #econ
+				tooltip = FPM_below_20_econ_spirit
+				check_variable = {
+					FPM_eco_consumer_goods_factor < 0.2
+				}
+			}
+			has_completed_focus = FRA_law_and_order #government reform
+			if = { #no annoying lefies     
+				limit = {
+					has_idea = FRA_leftist_opposition
+				}
+				NOT = {
+					has_idea = FRA_leftist_opposition
+				}
+			}
+			else_if = {
+				limit = {
+					has_idea = FRA_leftist_opposition2
+				}
+				NOT = {
+					has_idea = FRA_leftist_opposition2
+				}
+			} 
+			else_if = {
+				limit = {
+					has_idea = FRA_leftist_opposition4
+				}
+				NOT = {
+					has_idea = FRA_leftist_opposition4
+				}
+			} 
+			else = {
+				NOT = {
+					has_idea = FRA_leftist_opposition3
+				}
+			}
+			has_stability > 0.5 #stability
+		}
+		visible = {
+			original_tag = FRA
+			
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_the_national_bloc_mission|"
+			if = {
+				limit = {
+					OR = {
+						has_completed_focus = FRA_utilize_the_leagues
+					}
+				}
+				country_event = {
+					id = francepm.18
+				}
+			}
+
+
+			else = {
+				country_event = {
+					id = francepm.20
+				}		
+			}
+		}
+		timeout_effect = {
+			if = {
+				limit = {
+					OR = {
+						has_completed_focus = FRA_utilize_the_leagues
+					}				
+				}
+				country_event = {
+					id = francepm.19
+				}
+
+				else = {
+					country_event = {
+						id = francepm.17
+					}
+				}
+
+			}
+
+		}
+
+	}
+
+	FPM_the_popular_front_mission_2 = {
+		days_mission_timeout = FPM_popular_front_var?260
+		priority = 20
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = { #econ
+				tooltip = FPM_below_15_econ_spirit
+				check_variable = {
+					FPM_eco_consumer_goods_factor < 0.3
+				}
+			}
+			has_stability > 0.75			
+			OR = {
+				threat < 0.15
+				has_war_support > 0.3
+			}
+		}
+		visible = {
+			original_tag = FRA
+			
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_the_popular_front_mission_2|"
+			country_event = {
+				id = francepm.15
+			}
+			
+		}
+		timeout_effect = {
+			country_event = {
+				id = francepm.16
+			}
+			clr_country_flag = chautemps_gov
+		}
+
+	}
+
+	FPM_the_popular_front_mission_3 = {
+		days_mission_timeout = 260
+		priority = 20
+		fire_only_once = yes
+		available = {
+			always = no
+		}
+		visible = {
+			original_tag = FRA
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+
+		timeout_effect = {
+			country_event = {
+				id = francepm.14
+			}
+			clr_country_flag = chautemps_gov
+		}
+	}
+
+	FPM_restore_the_popular_front = { #chautemps tries to fix the popular front
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_country_leader = {
+				character = FRA_camille_chautemps
+				ruling_only = yes
+			}
+			has_country_flag = chautemps_gov
+		}
+
+		available = {
+			has_stability > 0.6
+		}
+
+		fire_only_once = yes
+		cost = 75
+
+		priority = 25
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_restore_the_popular_front|"
+			remove_country_leader_trait = ineffective_leadership
+			custom_effect_tooltip = FPM_end_the_pause_tt
+			hidden_effect = {
+				set_variable = { var = FPM_popular_front_var value = days_mission_timeout@FPM_the_popular_front_mission_3 }
+				remove_mission = FPM_the_popular_front_mission_3
+				activate_mission = FPM_the_popular_front_mission_2
+			}
+			custom_effect_tooltip = FRA_modify_disjointed_gov_tt
+			add_to_variable = {
+				FRA_disjointed_gov_pp_cost = 0.2
+				tooltip = political_power_gain_tt
+			}	
+			set_country_flag = chautemps_attemps_to_restore_pop_front
+		}
+	}
+
+	FPM_form_union_gov_1 = { #blum tries to form a union gov from left-centre-right
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_country_leader = {
+				character = FRA_leon_blum
+				ruling_only = yes
+			}
+			has_active_mission = FPM_national_union_government
+		}
+
+		available = {
+			has_stability > 0.60
+		}
+
+		fire_only_once = yes
+		cost = 50
+
+		priority = 25
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_form_union_gov_1|"
+			custom_effect_tooltip = FRA_modify_disjointed_gov_tt
+			add_to_variable = {
+				FRA_disjointed_gov_pp_cost = 0.2
+				tooltip = political_power_gain_tt
+			}	
+			add_to_variable = {
+				FRA_disjointed_gov_stab_factor = 0.1
+				tooltip = stability_factor_tt
+			}
+			set_country_flag = FPM_national_union_gov
+			set_country_flag = FPM_limited_coalition
+		}
+	}
+
+	FPM_form_union_gov_2 = { #blum tries to form a union gov from left-right
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_country_leader = {
+				character = FRA_leon_blum
+				ruling_only = yes
+			}
+			has_active_mission = FPM_national_union_government
+		}
+
+		available = {
+			has_stability > 0.75
+		}
+
+		fire_only_once = yes
+		cost = 50
+
+		priority = 25
+
+		ai_will_do = {
+			factor = 0
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_form_union_gov_2|"
+			custom_effect_tooltip = FRA_modify_disjointed_gov_tt
+			add_to_variable = {
+				FRA_disjointed_gov_pp_cost = 0.4
+				tooltip = political_power_gain_tt
+			}	
+			add_to_variable = {
+				FRA_disjointed_gov_stab_factor = 0.1
+				tooltip = stability_factor_tt
+			}
+			set_country_flag = FPM_national_union_gov
+			set_country_flag = FPM_full_coalition
+		}
+	}
+	
+	FPM_national_union_government = { #get the union gov done within this timespan or fail
+		days_mission_timeout = 26
+		priority = 20
+		fire_only_once = yes
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = FPM_nat_union_gov_formed
+				has_country_flag = FPM_national_union_gov
+			}
+		}
+		visible = {
+			original_tag = FRA
+			
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_national_union_government|"
+			country_event = {
+				id = francepm.4
+			}
+		}
+		timeout_effect = {
+			country_event = {
+				id = francepm.16
+			}
+		}
+
+	}
+
+	FRA_heal_from_ww1 = { 
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+			has_idea = FRA_wwi_truma2
+			has_idea = FRA_wwi_truma
+			}
+		}
+
+		available = {
+			has_stability > 0.9
+			OR = {
+				AND = {
+					51 = {
+						is_owned_or_subject_trigger = yes
+					}
+					42 = {
+						is_owned_or_subject_trigger = yes
+					}
+				}
+				GER = {
+					is_in_faction_with = FRA
+					custom_trigger_tooltip = {
+						tooltip = FRA_invest_in_our_weaker_allies_trigger_tt
+						check_variable = { num_of_military_factories < FRA.num_of_military_factories }
+					}
+				}
+			}
+			OR = {
+				has_completed_focus = FRA_global_unity
+				has_completed_focus = FRA_class_against_class
+				OR = { has_completed_focus = FRA_egalite_liberte_solidarite has_completed_focus = UFRA_egalite_liberte_solidarite }
+				has_completed_focus = FRA_national_unity_government
+				OR = { has_completed_focus = FRA_the_natural_borders_of_france has_completed_focus = UFRA_the_natural_borders_of_france }
+				OR = { has_completed_focus = FRA_bring_home_quebec has_completed_focus = UFRA_bring_home_quebec }
+				has_completed_focus = FRA_le_roy
+				has_completed_focus = FRA_anti_fascism
+				has_completed_focus = FRA_ending_the_enlightenment
+				OR = { has_completed_focus = FRA_je_suis_la_deluge has_completed_focus = UFRA_je_suis_la_deluge }
+			}
+		}
+
+		fire_only_once = yes
+		cost = 100
+
+		ai_will_do = {
+			factor = 999
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_heal_from_ww1|"
+			if = {
+				limit = {
+					has_idea = FRA_wwi_truma2
+				}
+				remove_ideas = FRA_wwi_truma2
+			}
+			if = {
+				limit = {
+					has_idea = FRA_wwi_truma
+				}
+				remove_ideas = FRA_wwi_truma
+			}
+		}
+	}
+
+	# FRA_form_neapolitan_kingdom = {
+
+	# 	icon = GFX_decision_CHL_nacista_coup_attempt
+
+	# 	visible = {
+	# 		original_tag = FRA
+	# 		has_completed_focus = FRA_over_the_alps
+	# 	}
+
+	# 	ai_will_do = {
+	# 		factor = 200
+	# 	}
+
+	# 	available = {
+	# 		117 = {
+	# 			is_controlled_by_ROOT_or_subject = yes
+	# 		}
+	# 		849 = {
+	# 			is_controlled_by_ROOT_or_subject = yes
+	# 		}
+	# 		156 = {
+	# 			is_controlled_by_ROOT_or_subject = yes
+	# 		}
+	# 		115 = {
+	# 			is_controlled_by_ROOT_or_subject = yes
+	# 		}
+	# 	}
+
+	# 	cost = 100
+
+	# 	complete_effect = {
+	# 		release_puppet_on_controlled = TTS
+	# 		TTS = {
+	# 			set_cosmetic_tag = TTS_napoleonic_naples
+	# 		}
+	# 	}
+	# }
+}
+
+#who knows if this works tbh
+FPM_eastern_european_diplomacy_cat = {
+	FRA_pressure_country_government_east_europe = {
+		priority = 50
+
+		icon = generic_political_discourse
+
+		ai_will_do = {
+			base = 0.8
+			modifier = {
+				factor = 2
+				has_political_power > 160
+			}
+			modifier = { #If ideological rallies happened, then it's better
+				factor = 4
+			}
+			modifier = { #Do it only once, don't spam
+				factor = 0
+				FROM = { has_country_flag = FRA_government_pressured_flag }
+			}
+		}
+
+		targets = { YUG ROM SER SLO MNT BOS HRZ MAC CRO TRA MOL CZE BUL }
+
+		target_trigger = {
+			SOV_basic_pressure_government_triggers = yes
+		}
+
+		target_root_trigger = {
+			has_completed_focus = FRA_reconnect_to_the_balkans
+			is_subject = no
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			FROM = {
+				has_opinion = {
+					target = ROOT
+					value > 49
+				}
+				SOV_is_valid_subject = yes # Italy might not give a sh*t about their petty overlord ;)
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		visible = {
+		}
+
+		days_re_enable = 365
+
+		cost = 50
+
+
+		remove_effect = {
+			FROM = {
+				country_event = { id = fpmdiploevents.30 }
+				set_country_flag = FRA_government_pressured_flag #For AI weights - don't spam
+			}
+			custom_effect_tooltip = FRA_pressure_government_effects_tt
+		}
+	}
+
+	FRA_promote_ideology_rallies_east_europe = {
+		priority = 50
+
+		icon = generic_political_rally
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 2
+				has_political_power > 160
+			}
+		}
+
+		targets = { YUG ROM SER SLO MNT BOS HRZ MAC CRO TRA MOL CZE BUL }
+
+		target_trigger = {
+			SOV_basic_promote_rallies_triggers = yes
+		}
+
+		target_root_trigger = {
+			has_completed_focus = FRA_reconnect_to_the_balkans
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			FROM = {
+				SOV_is_valid_subject = yes # Italy might not give a sh*t about their petty overlord ;)
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		visible = {
+		}
+
+		days_remove = 90
+
+		fire_only_once = yes
+
+		cost = 50
+
+		modifier = {
+			political_power_gain = -0.25
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promote_ideology_rallies_east_europe|[From.GetName]"
+		}
+
+		remove_effect = {
+			FROM = {
+				country_event = { id = NSB_soviet_foreign_politics_events.2 hours = 4 random_hours = 2 }
+			}
+			custom_effect_tooltip = SOV_promote_rallies_effects_tt
+			custom_effect_tooltip = SOV_promote_ideological_rallies_cd_tt
+		}
+	}
+
+	FRA_pressure_country_government_pol = {
+		priority = 50
+
+		icon = generic_political_discourse
+
+		ai_will_do = {
+			base = 0.8
+			modifier = {
+				factor = 2
+				has_political_power > 160
+			}
+			modifier = { #Do it only once, don't spam
+				factor = 0
+				FROM = { has_country_flag = FRA_government_pressured_flag }
+			}
+		}
+
+		targets = { POL }
+
+		target_trigger = {
+			SOV_basic_pressure_government_triggers = yes
+		}
+
+		target_root_trigger = {
+			has_completed_focus = FRA_revive_the_franco_polish_alliance
+			is_subject = no
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			FROM = {
+				has_opinion = {
+					target = ROOT
+					value > 49
+				}
+				SOV_is_valid_subject = yes # Italy might not give a sh*t about their petty overlord ;)
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		visible = {
+		}
+
+		days_re_enable = 365
+
+		cost = 50
+
+		remove_effect = {
+			FROM = {
+				country_event = { id = fpmdiploevents.30 }
+				set_country_flag = FRA_government_pressured_flag #For AI weights - don't spam
+			}
+			custom_effect_tooltip = FRA_pressure_government_effects_tt
+		}
+	}
+
+	FRA_promote_ideology_rallies_pol = {
+		priority = 50
+
+		icon = generic_political_rally
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 2
+				has_political_power > 160
+			}
+		}
+
+		targets = { POL }
+
+		target_trigger = {
+			SOV_basic_promote_rallies_triggers = yes
+		}
+
+		target_root_trigger = {
+			has_completed_focus = FRA_revive_the_franco_polish_alliance
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			FROM = {
+				SOV_is_valid_subject = yes # Italy might not give a sh*t about their petty overlord ;)
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		visible = {
+		}
+
+		days_remove = 90
+
+		fire_only_once = yes
+
+		cost = 50
+
+		modifier = {
+			political_power_gain = -0.25
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_promote_ideology_rallies_pol|[From.GetName]"
+		}
+
+		remove_effect = {
+			FROM = {
+				country_event = { id = NSB_soviet_foreign_politics_events.2 hours = 4 random_hours = 2 }
+			}
+			custom_effect_tooltip = SOV_promote_rallies_effects_tt
+			custom_effect_tooltip = SOV_promote_ideological_rallies_cd_tt
+		}
+	}
+}
+
+economy_decisions = {
+
+	#The Right
+	FPM_economic_growth = {
+		allowed = { original_tag = FRA }
+		icon = gre_paying_ifc_debt
+		days_mission_timeout = 30
+		priority = 20
+		fire_only_once = no
+		available = {
+			NOT = {
+				custom_trigger_tooltip = {
+					tooltip = FPM_not_has_ie
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+			}
+		}
+		visible = {
+			original_tag = FRA
+		}
+		activation = {
+			has_active_mission = FPM_rising_inflation
+			OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+		}
+		is_good = yes
+		timeout_effect = {
+			activate_mission = FPM_economic_growth
+			FPM_econ_increase_1 = yes
+		}
+	}
+	#The Left
+	FPM_mobilize_the_economy = {
+
+		icon = generic_industry
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+			OR = { has_completed_focus = FRA_nationalize_key_industry has_completed_focus = UFRA_nationalize_key_industry }
+			has_country_flag = popular_front_victory
+			has_capitulated = no
+		}
+
+		available = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_capitulated = no
+			OR = { has_completed_focus = FRA_dirigisme has_completed_focus = UFRA_dirigisme }
+			custom_trigger_tooltip = {
+				tooltip = FPM_has_ie
+				has_dynamic_modifier = {
+					modifier = FRA_economy_dynamic_modifier
+				}
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		days_remove = 90
+		ai_will_do = {
+			base = 1000
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_mobilize_the_economy|"
+			random_list = {
+				80 = {
+					FPM_econ_increase_5 = yes
+				}
+				20 = {
+					FPM_econ_decrease_3 = yes
+				}
+
+			}
+		}
+	}
+
+	#The Center (Popular Front Route)
+	FPM_invite_foreign_investment = {
+		icon = hol_attract_foreign_investors
+
+		visible = {
+			has_country_leader_ideology = liberalism
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+			has_completed_focus = FRA_form_the_popular_front
+			has_country_flag = repealed_socialist_legislation
+			has_country_flag = FPM_election_happened
+			has_capitulated = no
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			has_capitulated = no
+			has_completed_focus = FRA_end_capital_flight
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		days_remove = 90
+
+		modifier = {
+			stability_factor = -0.03
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_invite_foreign_investment|"
+			random_list = {
+				20 = {
+					FPM_econ_increase_1 = yes
+				}
+				20 = {
+					FPM_econ_increase_2 = yes
+				}
+				20 = {
+					FPM_econ_increase_3 = yes
+				}
+				20 = {
+					FPM_econ_increase_4 = yes
+				}
+				20 = {
+					FPM_econ_increase_5 = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 1000
+		}
+	}
+
+	FPM_divert_funds = {
+
+		icon = generic_merge_plant_tank
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				GER = {
+					has_completed_focus = GER_remilitarize_the_rhineland
+					has_completed_focus = GER_oppose_hitler_ww
+				}
+				ITA = {
+					owns_state = 271	
+				}
+				JAP = {
+					has_war_with = CHI
+				}
+				threat > 0.1
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			threat > 0.15
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			industrial_capacity_factory = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_divert_funds|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_devalue_currency = {
+
+		icon = gre_investment_decisions
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_capitulated = no
+			OR = { has_completed_focus = FRA_devalue_the_franc has_completed_focus = UFRA_devalue_the_franc }
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+			has_capitulated = no
+		}
+
+		available = {
+			has_stability > 0.3
+		}
+
+		priority = 5
+
+		cost = FPM_eco_decision_super_high
+
+		days_re_enable = 180
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_devalue_currency|"
+			FPM_econ_increase_3 = yes
+			FPM_inflation_increase = yes
+			add_days_mission_timeout = {
+				mission = FPM_rising_inflation
+				days = -30
+			}
+			FRA_inflation_rollover_effect = yes
+			add_stability = -0.06
+		}
+
+		ai_will_do = {
+			base = 1000
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+					has_stability < 0.49
+					has_country_flag = repealed_socialist_legislation
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	FPM_collective_bargaining = {
+
+		icon = generic_civil_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = fall_of_france
+				}
+			}
+		}
+
+		available = {
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_strengthen_the_unions has_completed_focus = UFRA_strengthen_the_unions }
+			}
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			political_power_factor = 0.05
+			stability_factor = 0.025
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_collective_bargaining|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	FPM_fourty_hour_work_week = {
+
+		icon = generic_industry
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = fall_of_france
+				}
+			}
+		}
+
+		available = {
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_strengthen_the_unions has_completed_focus = UFRA_strengthen_the_unions }
+			}
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			production_factory_efficiency_gain_factor = 0.05
+			production_factory_max_efficiency_factor = -0.1
+			stability_factor = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_fourty_hour_work_week|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+			set_country_flag = FRA_work_week_shortened
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	FPM_paid_vacations = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = fall_of_france
+				}
+			}
+		}
+
+		available = {
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_strengthen_the_unions has_completed_focus = UFRA_strengthen_the_unions }
+			}
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			stability_factor = 0.025
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_paid_vacations|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			country_event = france.348
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_workplace_safety = {
+
+		icon = eng_trade_union_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = fall_of_france
+				}
+			}
+		}
+
+		available = {
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_strengthen_the_unions has_completed_focus = UFRA_strengthen_the_unions }
+			}
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			stability_factor = 0.025
+			production_factory_efficiency_gain_factor = -0.05
+			production_factory_max_efficiency_factor = 0.05
+			production_oil_factor = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_workplace_safety|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+
+	}
+
+	FPM_offer_loans = {
+
+		icon = generic_merge_plant_materiel
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_country_leader_ideology = liberalism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			hidden_trigger = {
+				NOT = {
+					has_global_flag = fall_of_france
+				}
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_country_leader_ideology = liberalism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = -0.03
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_offer_loans|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+
+	}
+	
+	FPM_public_works = {
+
+		icon = generic_factory
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}		
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			production_speed_buildings_factor = 0.07
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_public_works|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_collectivize_economy = {
+
+		icon = generic_wreckers
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			has_capitulated = no
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+			}
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			IF = {
+				limit = {
+					OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				}
+				OR = { has_completed_focus = FRA_force_the_issue has_completed_focus = UFRA_force_the_issue }
+			}
+			else_if = {
+				limit = {
+					OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				}
+				OR = { has_completed_focus = FRA_general_work_council has_completed_focus = UFRA_general_work_council }
+			}
+			else = {
+				has_country_flag = political_crisis_over
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = 0.02
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_collectivize_economy|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_4 = yes
+				FPM_econ_cap_increase_4 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -20
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_expand_heavy_industry = {
+
+		icon = generic_merge_plant_aircraft
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			has_capitulated = no
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+			}
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			IF = {
+				limit = {
+					OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				}
+				OR = { has_completed_focus = FRA_force_the_issue has_completed_focus = UFRA_force_the_issue }
+			}
+			else_if = {
+				limit = {
+					OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				}
+				OR = { has_completed_focus = FRA_general_work_council has_completed_focus = UFRA_general_work_council }
+			}
+			else = {
+				has_country_flag = political_crisis_over
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = 0.03
+			production_speed_arms_factory_factor = 0.08
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_expand_heavy_industry|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_4 = yes
+				FPM_econ_cap_increase_4 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -20
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_promote_workplace_democracy = {
+
+		icon = eng_trade_unions_demand
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			has_country_flag = popular_front_victory
+			has_capitulated = no
+			OR = {
+				OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+			}
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_government = communism
+			}
+			IF = {
+				limit = {
+					OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+				}
+				OR = { has_completed_focus = FRA_force_the_issue has_completed_focus = UFRA_force_the_issue }
+			}
+			else_if = {
+				limit = {
+					OR = { has_completed_focus = FRA_reform_the_labour_laws has_completed_focus = UFRA_reform_the_labour_laws }
+				}
+				OR = { has_completed_focus = FRA_general_work_council has_completed_focus = UFRA_general_work_council }
+			}
+			else = {
+				has_country_flag = political_crisis_over
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = -0.04
+			production_speed_buildings_factor = -0.04
+			industrial_capacity_factory = -0.04
+			industrial_capacity_dockyard = -0.04
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_promote_workplace_democracy|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_4 = yes
+				FPM_econ_cap_increase_4 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -20
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			OR = {
+				custom_trigger_tooltip = {
+					tooltip = repealed_socialist_legislation
+					has_country_flag = repealed_socialist_legislation
+				}
+				has_government = fascism
+				has_government = neutrality
+				has_capitulated = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_nationalize_the_railroads = {
+
+		icon = generic_construction
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = socialism
+				has_country_leader_ideology = liberalism				
+				has_government = communism
+			}
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			has_country_flag = FPM_election_happened
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = socialism
+				has_country_leader_ideology = liberalism
+				has_government = communism
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+		days_remove = -1
+
+		modifier = {
+			production_speed_rail_way_factor = 0.1
+			production_speed_supply_node_factor = 0.05
+			supply_node_range = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_nationalize_the_railroads|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = -10
+				}
+				FRA_inflation_rollover_effect = yes
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+			custom_effect_tooltip = available_designer
+			show_ideas_tooltip = sncf
+			hidden_effect= {
+				set_country_flag = FPM_formed_sncf
+			}
+		}
+
+		remove_trigger = {
+			NOT = {
+				OR = {	
+					has_country_leader_ideology = socialism
+					has_country_leader_ideology = liberalism
+					has_government = communism
+					has_capitulated = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+					date < 1937.6.1 #
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_form_the_cartels = {
+
+		icon = gre_investment_decisions
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				has_idea = FPM_business_cartels
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_form_the_cartels|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				FPM_inflation_increase = yes
+			}
+			add_ideas = FPM_business_cartels
+			custom_effect_tooltip = generic_skip_one_line_tt
+			unlock_decision_tooltip = FPM_combat_the_cartels
+			unlock_decision_tooltip = FPM_integrate_the_cartels
+		}
+	}
+
+	FPM_combat_the_cartels = {
+
+		icon = generic_break_treaty
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			NOT = {
+				OR = {
+					has_completed_focus = FRA_utilize_the_leagues
+				}
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			has_idea = FPM_business_cartels
+			NOT = {
+				has_country_flag = FRA_set_cartel_policy
+			}
+		}
+
+		available = {
+			NOT = {
+				OR = {
+					has_completed_focus = FRA_utilize_the_leagues
+				}
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = 180
+
+		modifier = {
+			stability_factor = -0.05
+			stability_weekly = 0.0025 
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_combat_the_cartels|"
+			set_country_flag = FRA_set_cartel_policy
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_decrease_3 = yes
+				FPM_econ_cap_increase_3 = yes
+				FPM_inflation_decrease = yes
+			}
+			remove_ideas = FPM_business_cartels
+			add_stability = 0.1
+		}
+	}
+
+	FPM_integrate_the_cartels = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_completed_focus = FRA_utilize_the_leagues
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			has_idea = FPM_business_cartels
+			NOT = {
+				has_country_flag = FRA_set_cartel_policy
+			}
+		}
+
+		available = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_completed_focus = FRA_utilize_the_leagues
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = 180
+
+		modifier = {
+			stability_weekly = 0.005
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_integrate_the_cartels|"
+			set_country_flag = FRA_set_cartel_policy
+		}
+
+		remove_effect = {
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+			}
+			swap_ideas = {
+				remove_idea = FPM_business_cartels
+				add_idea = FPM_integrated_business_cartels
+			}
+			add_stability = 0.05
+		}
+	}
+
+	FRA_austerity_measures = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_completed_focus = FRA_austerity_measures
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+		}
+
+		available = {
+			has_completed_focus = FRA_austerity_measures
+			NOT = {
+				has_country_flag = FRA_inflation_1
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = no
+
+		
+		days_re_enable = 180
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FRA_austerity_measures|"
+			FPM_inflation_decrease = yes
+			add_stability = -0.02
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 2000
+			}
+		}
+
+	}
+
+	FPM_raise_taxes = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				has_country_flag = FRA_lowered_taxes
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = 0.03
+			stability_factor = -0.03
+			production_speed_buildings_factor = 0.075
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_raise_taxes|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_decrease = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 2000
+			}
+		}
+	}
+
+	FPM_lower_taxes = {
+
+		icon = generic_political_discourse
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = -0.03
+			stability_factor = 0.03
+			production_speed_buildings_factor = -0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_lower_taxes|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				FPM_inflation_increase = yes
+			}
+			set_country_flag = FRA_lowered_taxes
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_restrict_unions = {
+
+		icon = generic_police_action
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			stability_factor = 0.025
+			party_popularity_stability_factor = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_restrict_unions|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_work_week = {
+
+		icon = generic_industry
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			has_country_flag = FRA_work_week_shortened
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			industrial_capacity_factory = 0.05
+			production_factory_efficiency_gain_factor = 0.05
+			stability_factor = -0.025
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_work_week|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+				
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_family_allowances = {
+
+		icon = SOV_place_hq
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+			if = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			monthly_population = 0.05
+			stability_factor = 0.05
+			civilian_factory_use = 1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_family_allowances|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_vocational_education= {
+
+		icon = generic_research
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+			if = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			line_change_production_efficiency_factor = 0.05
+			production_factory_start_efficiency_factor = 0.075
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_vocational_education|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_increase_military_budget = {
+
+		icon = generic_military
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_military_budget|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		modifier = {
+			conscription = 0.01
+			mobilization_speed = 0.05
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_begin_privatization = {
+
+		icon = SOV_place_hq
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			global_building_slots_factor = 0.2
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_begin_privatization|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_connect_the_country = {
+
+		icon = generic_construction
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			production_speed_infrastructure_factor = 0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_connect_the_country|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_increase = yes
+				14 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				19 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				21 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+				735 = {
+					add_building_construction = {
+						type = infrastructure
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_lower_pensions = {
+
+		icon = generic_break_treaty
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				OR = { has_completed_focus = FRA_agricultural_protectionism has_completed_focus = UFRA_agricultural_protectionism }
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+			if = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				OR = { has_completed_focus = FRA_laissez_faire has_completed_focus = UFRA_laissez_faire }
+			}
+			if = {
+				limit = {
+					has_completed_focus = FRA_form_the_popular_front
+				}
+				has_completed_focus = FRA_promote_the_free_market
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = -0.03
+			recruitable_population_factor = -0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_lower_pensions|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				FPM_econ_decrease_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = 90
+				}
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 750
+		}
+	}
+
+	FPM_cut_social_spending = {
+
+		icon = hol_attract_foreign_investors
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				OR = { has_completed_focus = FRA_agricultural_protectionism has_completed_focus = UFRA_agricultural_protectionism }
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+			if = {
+				limit = {
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				OR = { has_completed_focus = FRA_laissez_faire has_completed_focus = UFRA_laissez_faire }
+			}
+			if = {
+				limit = {
+					has_completed_focus = FRA_form_the_popular_front
+				}
+				has_completed_focus = FRA_promote_the_free_market
+			}
+		}
+
+		cost = FPM_eco_decision_cost_low
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			production_factory_max_efficiency_factor = 0.08
+			stability_factor = -0.02
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_cut_social_spending|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_decrease_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = 90
+				}
+				
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 750
+		}
+	}
+
+	FPM_lower_price_floors = {
+
+		icon = generic_decision
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				OR = { has_completed_focus = FRA_laissez_faire has_completed_focus = UFRA_laissez_faire }
+			}
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			OR = { has_completed_focus = FRA_agricultural_protectionism has_completed_focus = UFRA_agricultural_protectionism }
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			stability_factor = -0.05
+			production_speed_industrial_complex_factor = 0.03
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_lower_price_floors|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_1 = yes
+				FPM_econ_cap_increase_1 = yes
+				FPM_inflation_decrease = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 1000
+			}
+		}
+	}
+
+	FPM_trade_liberalization = {
+
+		icon = hol_exchange_intelligence_data
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = liberalism
+				has_country_leader_ideology = conservatism
+				has_government = neutrality
+				has_government = fascism
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+		}
+
+		available = {
+			OR = {
+				has_country_leader_ideology = liberalism	
+				has_country_leader_ideology = conservatism
+				has_government = neutrality
+				has_government = fascism
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			trade_opinion_factor = 0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_trade_liberalization|"
+			custom_effect_tooltip = FRA_every_other_country_tt
+			effect_tooltip = {
+				remove_relation_modifier = {
+					target = FRA
+					modifier = FRA_uncompetitive_exports
+				}
+			}
+			hidden_effect = {
+				every_other_country = {
+					ROOT = {
+						remove_relation_modifier = {
+							target = PREV
+							modifier = FRA_uncompetitive_exports
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				FPM_inflation_increase = yes
+			}
+			
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_promote_investment = {
+
+		icon = eng_trade_unions_support
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			production_speed_buildings_factor = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_promote_investment|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				FPM_inflation_increase = yes
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_industrial_organization = {
+
+		icon = generic_wreckers
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			OR = {
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			has_country_flag = FPM_election_happened
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			
+		}
+
+		available = {
+			OR = {	
+				has_country_leader_ideology = conservatism
+				has_government = fascism
+				has_government = neutrality
+			}
+			IF = {
+				limit = {
+					has_country_flag = popular_front_victory
+				}
+				custom_trigger_tooltip = {
+					has_country_flag = repealed_socialist_legislation
+					tooltip = repealed_socialist_legislation
+				}
+			}
+			OR = { has_completed_focus = FRA_stimulate_the_dynamic_market has_completed_focus = UFRA_stimulate_the_dynamic_market }
+		}
+
+		cost = FPM_eco_decision_cost_medium
+		fire_only_once = yes
+
+		days_remove = -1
+
+		modifier = {
+			consumer_goods_factor = 0.03
+			production_speed_arms_factory_factor = 0.05
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_industrial_organization|"
+			if = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = FRA_economy_dynamic_modifier
+					}
+				}
+				
+				FPM_econ_increase_2 = yes
+				FPM_econ_cap_increase_2 = yes
+				FPM_inflation_increase = yes
+			}
+			random_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					is_core_of = ROOT
+					free_building_slots = {
+						building = arms_factory
+						size > 1
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+
+		remove_trigger = {
+			has_country_leader_ideology = socialism
+			has_government = communism
+			has_capitulated = yes
+		}
+
+		ai_will_do = {
+			base = 500
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 0
+			}
+		}
+	}
+
+	FPM_civs1 = {
+		icon = generic_merge_plant_materiel
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+		visible = {
+			industrial_complex > 0
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+		}
+		available = {
+			industrial_complex > FPM_civ_decision_start
+			has_capitulated = no
+		}
+		cost = FPM_eco_decision_cost_low
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_civs1|"
+			if = {
+				limit = {
+					OR = { has_completed_focus = FRA_general_work_council has_completed_focus = UFRA_general_work_council }
+				}
+				add_to_variable = { FPM_civ_decision_start = 5 }
+				FPM_econ_increase_2 = yes
+			}
+			else = {
+				add_to_variable = { FPM_civ_decision_start = 5 }
+				FPM_econ_increase_1 = yes
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+	}
+
+	FPM_mils1 = {
+		icon = generic_merge_plant_tank
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+		visible = {
+			arms_factory > 0
+			has_dynamic_modifier = {
+				modifier = FRA_economy_dynamic_modifier
+			}
+		}
+		available = {
+			arms_factory > FPM_mil_decision_start
+			has_capitulated = no
+		}
+		cost = FPM_eco_decision_cost_low
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_mils1|"
+			if = {
+				limit = {
+					has_completed_focus = FRA_dirigisme_alt
+				}
+				FPM_econ_increase_2 = yes
+				add_to_variable = { FPM_mil_decision_start = 10 }
+			}
+			else = {
+				FPM_econ_increase_1 = yes
+				add_to_variable = { FPM_mil_decision_start = 10 }
+			}
+		}
+		ai_will_do = {
+			factor = 1000
+		}
+	}
+
+	#Indochina Railway, for Vietnam (VIN) TAG
+	FPM_trans_indochinois = {
+
+		icon = GFX_decision_generic_train
+
+		allowed = {
+			original_tag = VIN
+		}
+
+		visible = {
+		}
+
+		available = {
+		}
+
+		priority = 10
+
+		fire_only_once = yes
+
+		cost = 15
+		days_remove = 90
+		ai_will_do = {
+			base = 500
+		}
+
+		highlight_states = {
+			highlight_provinces = {
+				10162
+				4405		
+				4334	
+				1300
+				4255
+				10137
+			}
+		}
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_trans_indochinois|"
+			build_railway = {
+				path = { 10162 4405 4334 1300 4255 10137 }
+			}
+		}
+	}
+}
+
+FPM_inflation = {
+	
+	FPM_rising_inflation = {
+		icon = gre_paying_ifc_debt
+		days_mission_timeout = 90
+		priority = 20
+		fire_only_once = no
+		available = {
+			OR = {
+				has_war = yes
+				NOT = {
+					custom_trigger_tooltip = {
+						tooltip = FPM_not_has_ie
+						has_dynamic_modifier = {
+							modifier = FRA_economy_dynamic_modifier
+						}
+					}
+					hidden_trigger = {
+						has_global_flag = fall_of_france
+					}
+				}
+			}
+		}
+		visible = {
+			original_tag = FRA	
+		}
+		activation = {
+			has_war = no
+			NOT = {
+				has_global_flag = fall_of_france
+			}
+			NOT = {
+				has_country_flag = FRA_economy_good
+			}
+			has_country_flag = FRA_inflation_start
+		}
+		is_good = yes
+		timeout_effect = {
+			activate_mission = FPM_rising_inflation
+			if = {
+				limit = {
+					has_country_flag = FRA_inflation_1
+				}
+				FPM_econ_decrease_1 = yes
+				random_list = {
+					80 ={
+					}
+					20 = {
+						custom_effect_tooltip = FPM_increase_inflation
+						hidden_effect = {
+							FPM_inflation_increase = yes
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = FRA_inflation_2
+				}
+				FPM_econ_decrease_2 = yes
+				random_list = {
+					90 ={
+					}
+					10 = {
+						custom_effect_tooltip = FPM_increase_inflation
+						hidden_effect = {
+							FPM_inflation_increase = yes
+						}					
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = FRA_inflation_3
+				}
+				FPM_econ_decrease_3 = yes
+				random_list = {
+					95 ={
+					}
+					5 = {
+						custom_effect_tooltip = FPM_increase_inflation
+						hidden_effect = {
+							FPM_inflation_increase = yes
+						}						
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					has_country_flag = FRA_inflation_4
+				}
+				FPM_econ_decrease_4 = yes
+
+			}
+			else_if = {
+				limit = {
+					has_country_flag = FRA_inflation_5
+				}
+				FPM_econ_decrease_5 = yes
+			}
+			hidden_effect = {
+				add_days_mission_timeout = {
+					mission = FPM_rising_inflation
+					days = FPM_rising_inflation_var
+				}
+				set_variable = { var = FPM_rising_inflation_var value = 0 }
+			}
+		}
+	}
+
+	FPM_increase_interest_rates = {
+
+		icon = ger_mefo_bills
+
+		available = { 
+			NOT = {
+				has_country_flag = FRA_inflation_1
+			}
+			custom_trigger_tooltip = {
+				tooltip = no_monetary_policy_in_progress
+				NOT = {
+					has_country_flag = monetary_policy_in_progress
+				}
+			}
+		}
+		visible = {
+			has_country_flag = FRA_inflation_start
+		}
+		days_remove = 50
+
+		fire_only_once = no
+
+		cost = FPM_eco_decision_cost_medium
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 500
+			}
+			modifier = {
+				OR = {
+					has_completed_focus = FRA_request_emergency_powers
+					OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+				}
+				factor = -500
+			}
+		}
+		
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_interest_rates|"
+			set_country_flag = monetary_policy_in_progress
+			FPM_econ_decrease_1 = yes
+			FPM_inflation_decrease = yes
+		}
+
+		remove_effect = {
+			clr_country_flag = monetary_policy_in_progress
+		}
+	}
+
+	FPM_decrease_interest_rates = {
+
+		icon = ger_mefo_bills
+
+		available = { 
+			NOT = {
+				has_country_flag = FRA_inflation_5
+			}
+			custom_trigger_tooltip = {
+				tooltip = no_monetary_policy_in_progress
+				NOT = {
+					has_country_flag = monetary_policy_in_progress
+				}
+			}
+		}
+		visible = {
+			has_country_flag = FRA_inflation_start
+		}
+		days_remove = 50
+
+		fire_only_once = no
+
+		cost = FPM_eco_decision_cost_medium
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_decrease_interest_rates|"
+			set_country_flag = monetary_policy_in_progress
+			FPM_econ_increase_1 = yes
+			FPM_inflation_increase = yes
+
+		}
+
+		remove_effect = {
+			clr_country_flag = monetary_policy_in_progress
+		}
+
+		ai_will_do = {
+			base = 0
+		}
+	}
+
+	FPM_increase_reserve_requirements = {
+
+		icon = hol_attract_foreign_investors
+
+		available = { 
+			NOT = {
+				has_country_flag = FRA_inflation_1
+			}
+			custom_trigger_tooltip = {
+				tooltip = no_monetary_policy_in_progress
+				NOT = {
+					has_country_flag = monetary_policy_in_progress
+				}
+			}
+		}
+		visible = {
+			has_country_flag = FRA_inflation_start
+		}
+		days_remove = 50
+
+		fire_only_once = no
+
+		cost = FPM_eco_decision_high
+		
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_2
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 500
+			}
+			modifier = {
+				NOT = {
+					OR = {
+						has_completed_focus = FRA_request_emergency_powers
+						OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc } #cause their economic decisions are weaker they need to take this one instead
+					}
+				}
+				factor = -500
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_increase_reserve_requirements|"
+			set_country_flag = monetary_policy_in_progress
+			
+			FPM_inflation_decrease = yes
+		}
+
+		remove_effect = {
+			clr_country_flag = monetary_policy_in_progress
+		}
+	}
+
+	FPM_control_the_banks = {
+
+		icon = GFX_decision_eng_trade_unions_demand
+
+		available = { 
+		}
+
+		visible = {
+			has_completed_focus = FRA_form_the_popular_front
+			has_country_flag = FRA_inflation_start
+		}
+
+		fire_only_once = yes
+
+		cost = FPM_eco_decision_high
+		
+		ai_will_do = {
+			base = 200
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_control_the_banks|"
+			add_days_mission_timeout = {
+				mission = FPM_rising_inflation
+				days = 90
+			}
+		}
+	}
+
+	FPM_cooperate_with_the_banks = {
+
+		icon = GFX_decision_eng_trade_unions_support
+
+		available = { 
+			NOT = {
+				OR = {
+					has_country_flag = FRA_inflation_1
+					has_country_flag = FRA_inflation_2
+				}
+			}
+		}
+		visible = {
+			OR = { has_completed_focus = FRA_revive_the_national_bloc has_completed_focus = UFRA_revive_the_national_bloc }
+			has_country_flag = FRA_inflation_start
+		}
+
+		fire_only_once = yes
+
+		cost = FPM_eco_decision_high
+		
+		ai_will_do = {
+			base = 1
+			modifier = {
+				OR = {
+					has_country_flag = FRA_inflation_3
+					has_country_flag = FRA_inflation_4
+					has_country_flag = FRA_inflation_5
+				}
+				factor = 2000
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_cooperate_with_the_banks|"
+			custom_effect_tooltip = FPM_cooperate_with_the_banks_tt
+			hidden_effect = {
+				FPM_inflation_decrease = yes
+				FPM_inflation_decrease = yes
+			}
+		}
+	}
+}
+
+FPM_embrace_the_strike_wave_cat = {
+	
+	FPM_military_plot = {
+		days_mission_timeout = FPM_military_plot_var?400
+		priority = 30
+		fire_only_once = yes
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		visible = {
+			original_tag = FRA
+		}
+		activation = {
+			always = no
+		}
+		is_good = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_military_plot|"
+		}
+		timeout_effect = {
+			country_event = lar_low_stability_civil_war.4
+			custom_effect_tooltip = FPM_fra_civil_war_support
+			set_temp_variable = { FRA_rw_support = party_popularity@fascism }
+			add_to_temp_variable = { FRA_rw_support = party_popularity@neutrality }
+			if = {
+				limit = {
+					has_country_flag = rw_dems_radicalized
+				}
+				set_temp_variable = { FRA_rw_dem_support = party_popularity@democratic }
+				multiply_temp_variable = { FRA_rw_dem_support = 0.5 }
+				add_to_temp_variable = { FRA_rw_support = FRA_rw_dem_support }
+			}
+			if = {
+				limit = {
+					has_country_flag = capitalists_radicalized
+				}
+				multiply_temp_variable = { FRA_rw_support = 0.75 }
+			}
+			else = {
+				multiply_temp_variable = { FRA_rw_support = 0.5 }
+			}
+			add_to_temp_variable = { FRA_rw_support = 0.5 }
+			hidden_effect = {
+				start_civil_war = {
+					army_ratio = FRA_rw_support
+					navy_ratio = 0.75
+					air_ratio = FRA_rw_support
+					ideology = fascism
+					states = {
+						28 17 26 25 33 18 24 31 22 30 23 14 459 460 513 514 1 851 27 806
+					}
+					keep_all_characters = yes
+					hidden_effect = {
+						PREV = {
+							FRA_esperey = {
+								set_nationality = PREV.PREV
+							}
+							FRA_maxime_weygand = {
+								set_nationality = PREV.PREV
+							}
+							FRA_hering = {
+								set_nationality = PREV.PREV
+							}
+							FRA_pretelat = {
+								set_nationality = PREV.PREV
+							}
+							FRA_charles_huntziger = {
+								set_nationality = PREV.PREV
+							}
+							FRA_charles_nogues = {
+								set_nationality = PREV.PREV
+							}
+							FRA_jean_marie_bergeret = {
+								set_nationality = PREV.PREV
+							}
+							FRA_francois_darlan = {
+								set_nationality = PREV.PREV
+							}
+							FRA_jean_francois_jannekeyn = {
+								set_nationality = PREV.PREV
+							}
+							FRA_philippe_petain = {
+								set_nationality = PREV.PREV
+							}
+							FRA_rene_prioux = {
+								set_nationality = PREV.PREV
+							}
+							FRA_henri_dentz = {
+								set_nationality = PREV.PREV
+							}
+							FRA_henri_giraud = {
+								set_nationality = PREV.PREV
+							}
+							FRA_alphonse_georges = {
+								set_nationality = PREV.PREV
+							}
+							FRA_jeanmarie_charles_abrial = {
+								set_nationality = PREV.PREV
+							}
+							FRA_auphan = {
+								set_nationality = PREV.PREV
+							}
+							FRA_charles_platon = {
+								set_nationality = PREV.PREV
+							}
+							FRA_jeanpierre_esteva = {
+								set_nationality = PREV.PREV
+							}
+						}
+						retire_country_leader = yes
+						add_country_leader_role = {
+							character = FRA_esperey
+							country_leader = {
+								expire = "1965.1.1"
+								ideology = rexism
+								traits = {
+									nationalist_symbol
+								}
+							}
+							promote_leader = yes
+						}
+						FRA_hering = {
+							add_corps_commander_role = {
+								traits={ infantry_officer organizer engineer_officer }
+								skill=3
+								attack_skill=2
+								defense_skill=2
+								planning_skill=4
+								logistics_skill=2
+							} 
+						}
+						FRA_philippe_petain = {
+							add_field_marshal_role = {
+								traits = { old_guard politically_connected  }
+								skill = 2
+								attack_skill = 2
+								defense_skill = 4
+								planning_skill = 3
+								logistics_skill = 3
+							}
+						}
+						if = {
+							limit = {
+								MOR = {
+									is_subject_of = FRA
+								}
+							}
+							declare_war_on = {
+								target = MOR
+								type = annex_everything
+							}
+						}
+						if = {
+							limit = {
+								TUN = {
+									is_subject_of = FRA
+								}
+							}
+							declare_war_on = {
+								target = TUN
+								type = annex_everything
+							}
+						}
+						if = {
+							limit = {
+								VIN = {
+									is_subject_of = FRA
+								}
+							}
+							declare_war_on = {
+								target = VIN
+								type = annex_everything
+							}
+						}
+						if = {
+							limit = {
+								SYR = {
+									is_subject_of = FRA
+								}
+							}
+							declare_war_on = {
+								target = SYR
+								type = annex_everything
+							}
+						}
+						if = {
+							limit = {
+								LEB = {
+									is_subject_of = FRA
+								}
+							}
+							declare_war_on = {
+								target = LEB
+								type = annex_everything
+							}
+						}
+						set_country_flag = FRA_military_coup_occured
+					}
+				}
+			}
+			set_country_flag = military_coup_attempted
+		}
+	}
+
+	FPM_support_strikes = {
+		
+		icon = generic_civil_support
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_capitulated = no
+			has_active_mission = FPM_military_plot
+		}
+
+		available = {
+			has_active_mission = FPM_military_plot
+			OR = { has_completed_focus = FRA_invite_communist_ministers has_completed_focus = UFRA_invite_communist_ministers }
+		}
+
+		cost = 20
+
+		days_remove = 50
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_support_strikes|"
+			add_to_variable = {	FPM_strike_industrial_capacity_factory = -0.05 }
+			add_to_variable = {	FPM_strike_industrial_capacity_dockyard = -0.05 }
+			custom_effect_tooltip = FPM_modify_strikes
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			add_days_mission_timeout = {
+				mission = FPM_military_plot
+				days = -60
+			}
+		}
+
+		modifier = {
+			stability_factor = -0.05
+		}
+	}
+
+	FPM_rally_feminist_movement = {
+		
+		icon = generic_political_rally
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_capitulated = no
+			has_active_mission = FPM_military_plot
+		}
+
+		available = {
+			has_active_mission = FPM_military_plot
+			has_completed_focus = FRA_role_of_the_sexes
+		}
+
+		cost = 10
+
+		days_remove = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_rally_feminist_movement|"
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+			}
+			add_days_mission_timeout = {
+				mission = FPM_military_plot
+				days = -30
+			}
+		}
+
+		modifier = {
+			stability_factor = -0.025
+			political_power_factor = -0.25
+		}
+	}
+
+	FPM_concessions_to_the_radicals = {
+		
+		icon = hol_exchange_intelligence_data
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_capitulated = no
+			has_active_mission = FPM_military_plot
+		}
+
+		available = {
+			has_active_mission = FPM_military_plot
+		}
+
+		cost = 25
+
+		fire_only_once = yes
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_concessions_to_the_radicals|"
+			add_days_mission_timeout = {
+				mission = FPM_military_plot
+				days = 100
+			}
+			custom_effect_tooltip = concessions_to_the_radicals_tt
+			add_popularity = {
+				ideology = communism
+				popularity = -0.05
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+			}
+			set_country_flag = FRA_concessions_to_radicals
+		}
+	}
+
+	FPM_urge_restraint = {
+		
+		icon = eng_propaganda_campaigns
+		priority = 10
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = {
+			has_capitulated = no
+			has_active_mission = FPM_military_plot
+		}
+
+		available = {
+			has_active_mission = FPM_military_plot
+		}
+
+		cost = 15
+		days_remove = 75
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_urge_restraint|"
+			add_days_mission_timeout = {
+				mission = FPM_military_plot
+				days = 75
+			}
+			add_popularity = {
+				ideology = communism
+				popularity = -0.025
+			}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.025
+			}
+		}
+
+		modifier = {
+			political_power_factor = 0.15
+			stability_weekly = 0.005
+		}
+	}
+
+	FPM_purge_the_military = {
+
+		icon = generic_assassination
+		priority = 20
+		visible = {
+			has_capitulated = no
+			has_active_mission = FPM_military_plot
+		}
+		
+		allowed = {
+			original_tag = FRA
+		}
+
+		available = {
+			has_active_mission = FPM_military_plot
+			OR = { has_completed_focus = FRA_force_the_issue has_completed_focus = UFRA_force_the_issue }
+		}
+		
+		ai_will_do = {
+			base = 999 #AVOID COUP PLEASE AI???
+		}
+		fire_only_once = yes
+
+		custom_cost_trigger = {
+			command_power > 24
+		}
+		custom_cost_text = decision_cost_CP_25
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|FPM_purge_the_military|"
+			hidden_effect = {
+				add_command_power = -25
+			}
+			remove_mission = FPM_military_plot
+			add_timed_idea = {
+				idea = FPM_purged_military
+				days = 365
+			}
+			retire_character = FRA_maxime_weygand
+			retire_character = FRA_pretelat
+			retire_character = FRA_hering
+			retire_character = FRA_charles_huntziger
+			retire_character = FRA_charles_nogues
+			retire_character = FRA_jean_marie_bergeret
+			retire_character = FRA_francois_darlan 
+			retire_character = FRA_jean_francois_jannekeyn
+			retire_character = FRA_rene_prioux
+			retire_character = FRA_henri_dentz
+			retire_character = FRA_henri_giraud
+			retire_character = FRA_alphonse_georges
+			retire_character = FRA_jeanmarie_charles_abrial
+			retire_character = FRA_auphan
+			retire_character = FRA_charles_platon
+			retire_character = FRA_jeanpierre_esteva
+		}
+	}
+}
+
+FPM_form_european_commune_cat = {
+	
+	form_european_commune = {
+
+		icon = generic_form_nation
+		fire_only_once = yes
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 7
+				state = 8
+				state = 35
+				state = 36
+				state = 6
+				state = 34
+				state = 806
+				state = 977
+				state = 980
+				state = 29
+				state = 18
+				state = 1140
+				state = 17
+				state = 28
+				state = 15
+				state = 16
+				state = 27
+				state = 14
+				state = 30
+				state = 24
+				state = 23
+				state = 33
+				state = 26
+				state = 20
+				state = 32
+				state = 735
+				state = 25
+				state = 22
+				state = 21
+				state = 851
+				state = 19
+				state = 20
+				state = 1
+				state = 2
+				state = 785
+				state = 31
+				state = 158
+				state = 159
+				state = 39
+				state = 160
+				state = 161
+				state = 162
+				state = 157
+				state = 117
+				state = 156
+				state = 115
+				state = 114
+				state = 736
+				state = 849
+				state = 850
+				state = 852
+				state = 909
+				state = 51
+				state = 42
+				state = 55
+				state = 56
+				state = 57
+				state = 50
+				state = 59
+				state = 58
+				state = 60
+				state = 54
+				state = 52
+				state = 53
+				state = 61
+				state = 64
+				state = 65
+				state = 62
+				state = 68
+				state = 66
+				state = 67
+				state = 63
+				state = 978
+				state = 848
+				state = 153
+				state = 152
+				state = 976
+				state = 4
+				state = 975
+			}
+		}
+		
+		available = {
+			has_completed_focus = FRA_european_commune
+			is_subject = no
+			controls_state = 8
+			# Netherlands
+			custom_trigger_tooltip = {
+				tooltip = form_eu_netherlands_required_states_tt
+				controls_state = 7
+				controls_state = 35
+				controls_state = 36
+			}
+			# Belgium
+			custom_trigger_tooltip = {
+				tooltip = form_eu_belgium_required_states_tt
+				controls_state = 6
+				controls_state = 34
+				controls_state = 977
+				controls_state = 980
+			}
+			# France
+			custom_trigger_tooltip = {
+				tooltip = form_eu_france_required_states_tt
+				controls_state = 29
+				controls_state = 18
+				controls_state = 1140
+				controls_state = 17
+				controls_state = 28
+				controls_state = 15
+				controls_state = 16
+				controls_state = 27
+				controls_state = 14
+				controls_state = 30
+				controls_state = 24
+				controls_state = 23
+				controls_state = 33
+				controls_state = 26
+				controls_state = 20
+				controls_state = 32
+				controls_state = 735
+				controls_state = 25
+				controls_state = 22
+				controls_state = 21
+				controls_state = 851
+				controls_state = 19
+				controls_state = 20
+				controls_state = 1
+				controls_state = 785
+				controls_state = 31
+				controls_state = 806
+			}
+			# Italy
+			custom_trigger_tooltip = {
+				tooltip = form_eu_italy_required_states_tt
+				controls_state = 158
+				controls_state = 159
+				controls_state = 39
+				controls_state = 160
+				controls_state = 161
+				controls_state = 162
+				controls_state = 157
+				controls_state = 2
+				controls_state = 117
+				controls_state = 156
+				controls_state = 115
+				controls_state = 114
+				controls_state = 736
+				controls_state = 849
+				controls_state = 850
+				controls_state = 852
+			}
+			# Germany
+			custom_trigger_tooltip = {
+				tooltip = form_country_germany_required_states_tt
+				controls_state = 51
+				controls_state = 42
+				controls_state = 56
+				controls_state = 57
+				controls_state = 55
+				controls_state = 50
+				controls_state = 59
+				controls_state = 58
+				controls_state = 60
+				controls_state = 54
+				controls_state = 52
+				controls_state = 53
+				controls_state = 61
+				controls_state = 64
+				controls_state = 65
+				controls_state = 62
+				controls_state = 68
+				controls_state = 66
+				controls_state = 67
+				controls_state = 63
+				controls_state = 978
+			}
+			# Austria
+			custom_trigger_tooltip = {
+				tooltip = form_country_austria_required_states_tt
+				controls_state = 848
+				controls_state = 153
+				controls_state = 152
+				controls_state = 976
+				controls_state = 4
+				controls_state = 975
+			}
+		}
+		visible = {
+			original_tag = FRA
+			has_government = communism
+			has_completed_focus = FRA_european_commune
+		}
+		
+		complete_effect = { log = "IDW|D|[Root.GetTag]|form_european_commune|"
+			set_cosmetic_tag = EUR_commune
+			8 = { add_core_of = ROOT }
+			# Netherlands
+			custom_effect_tooltip = form_eu_netherlands_coring_states_tt 
+			hidden_effect = {
+				7 = { add_core_of = ROOT }
+				35 = { add_core_of = ROOT }
+				36 = { add_core_of = ROOT }
+			}
+			# Belgium
+			custom_effect_tooltip = form_eu_belgium_coring_states_tt
+			hidden_effect = {
+				6 = { add_core_of = ROOT }
+				34 = { add_core_of = ROOT }
+				977 = { add_core_of = ROOT }
+				980 = { add_core_of = ROOT }
+			}
+			# Italy
+			custom_effect_tooltip = form_eu_italy_coring_states_tt
+			hidden_effect = {
+				158 = { add_core_of = ROOT }
+				159 = { add_core_of = ROOT }
+				39 = { add_core_of = ROOT }
+				160 = { add_core_of = ROOT }
+				161 = { add_core_of = ROOT }
+				162 = { add_core_of = ROOT }
+				157 = { add_core_of = ROOT }
+				2 = { add_core_of = ROOT }
+				117 = { add_core_of = ROOT }
+				156 = { add_core_of = ROOT }
+				115 = { add_core_of = ROOT }
+				114 = { add_core_of = ROOT }
+				736 = { add_core_of = ROOT }
+				163 = { add_core_of = ROOT }
+				849 = { add_core_of = ROOT }
+				850 = { add_core_of = ROOT }
+				852 = { add_core_of = ROOT }
+			}
+			# Germany
+			custom_effect_tooltip = form_country_germany_coring_states_tt
+			hidden_effect = {
+				51 = { add_core_of = ROOT }
+				42 = { add_core_of = ROOT }
+				56 = { add_core_of = ROOT }
+				57 = { add_core_of = ROOT }
+				55 = { add_core_of = ROOT }
+				50 = { add_core_of = ROOT }
+				59 = { add_core_of = ROOT }
+				58 = { add_core_of = ROOT }
+				60 = { add_core_of = ROOT }
+				54 = { add_core_of = ROOT }
+				52 = { add_core_of = ROOT }
+				53 = { add_core_of = ROOT }
+				61 = { add_core_of = ROOT }
+				64 = { add_core_of = ROOT }
+				65 = { add_core_of = ROOT }
+				62 = { add_core_of = ROOT }
+				68 = { add_core_of = ROOT }
+				66 = { add_core_of = ROOT }
+				67 = { add_core_of = ROOT }
+				63 = { add_core_of = ROOT }
+				5 = { add_core_of = ROOT }
+				763 = { add_core_of = ROOT }
+				909 = { add_core_of = ROOT }
+				978 = { add_core_of = ROOT }
+			}
+			# Austria
+			custom_effect_tooltip = form_country_austria_coring_states_tt
+			hidden_effect = {
+				848 = { add_core_of = ROOT }
+				153 = { add_core_of = ROOT }
+				152 = { add_core_of = ROOT }
+				976 = { add_core_of = ROOT }
+				4 = { add_core_of = ROOT }
+				975 = { add_core_of = ROOT }
+				}
+				hidden_effect = {
+					news_event = { id = fpmdiploevents.73 hours = 6 }
+					set_country_flag = FRA_form_european_commune_flag
+					if = {
+						limit = {
+							country_exists = SWI
+						}
+						country_event = { id = fpmdiploevents.62 days = 5 }
+						SWI = {
+							country_event = { id = fpmdiploevents.63 days = 5 }
+						}
+					}
+					713 = { add_core_of = ROOT }
+					730 = { add_core_of = ROOT }
+					270 = { add_core_of = ROOT }
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	FRA_commune_EU_iberian_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 177 # Islas Baleares
+				state = 165 # Catalonia
+				state = 1144
+				state = 167 # Valencia
+				state = 794 # Eastern Aragon
+				state = 166 # Western Aragon
+				state = 1143
+				state = 172 # Navarra
+				state = 792 # Pais Vasco
+				state = 790 # Asturias
+				state = 171 # Galicia
+				state = 174 # Leon
+				state = 791 # Valladolid
+				state = 176 # Burgos
+				state = 793 # Guadalajara
+				state = 168 # Murcia
+				state = 788 # Salamanca
+				state = 41 # Madrid
+				state = 175 # Ciudad Real
+				state = 170 # Extramadura
+				state = 789 # Cordoba
+				state = 173 # Granada
+				state = 169 # Sevilla
+				state = 180 # Porto
+				state = 181 # Guarda
+				state = 112 # Lisbon
+				state = 795 # Santarem
+				state = 179 # Beja
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 177 # Islas Baleares
+			controls_state = 165 # Catalonia
+			controls_state = 1144
+			controls_state = 167 # Valencia
+			controls_state = 794 # Eastern Aragon
+			controls_state = 166 # Western Aragon
+			controls_state = 1143
+			controls_state = 172 # Navarra
+			controls_state = 792 # Pais Vasco
+			controls_state = 790 # Asturias
+			controls_state = 171 # Galicia
+			controls_state = 174 # Leon
+			controls_state = 791 # Valladolid
+			controls_state = 176 # Burgos
+			controls_state = 793 # Guadalajara
+			controls_state = 168 # Murcia
+			controls_state = 788 # Salamanca
+			controls_state = 41 # Madrid
+			controls_state = 175 # Ciudad Real
+			controls_state = 170 # Extramadura
+			controls_state = 789 # Cordoba
+			controls_state = 173 # Granada
+			controls_state = 169 # Sevilla
+			controls_state = 180 # Porto
+			controls_state = 181 # Guarda
+			controls_state = 112 # Lisbon
+			controls_state = 795 # Santarem
+			controls_state = 179 # Beja
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 177 # Islas Baleares
+							state = 165 # Catalonia
+							state = 1144
+							state = 167 # Valencia
+							state = 794 # Eastern Aragon
+							state = 166 # Western Aragon
+							state = 1143
+							state = 172 # Navarra
+							state = 792 # Pais Vasco
+							state = 790 # Asturias
+							state = 171 # Galicia
+							state = 174 # Leon
+							state = 791 # Valladolid
+							state = 176 # Burgos
+							state = 793 # Guadalajara
+							state = 168 # Murcia
+							state = 788 # Salamanca
+							state = 41 # Madrid
+							state = 175 # Ciudad Real
+							state = 170 # Extramadura
+							state = 789 # Cordoba
+							state = 173 # Granada
+							state = 169 # Sevilla
+							state = 118 # Gibraltar
+							state = 180 # Porto
+							state = 181 # Guarda
+							state = 112 # Lisbon
+							state = 795 # Santarem
+							state = 179 # Beja
+							state = 118
+							state = 178
+							state = 697
+							state = 698
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_czechoslovakia_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 69 # North Sudetenland
+				state = 972 # South Sudetenland
+				state = 9 # Bohemia
+				state = 75 # Moravia
+				state = 74 # Czech Silesia
+				state = 72 # Zaolzie
+				state = 70 # Western Slovakia
+				state = 664 # Southern Slovakia
+				state = 71 # Eastern Slovakia
+				state = 73 # Carpathian Ruthenia
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 69 # North Sudetenland
+			controls_state = 972 # South Sudetenland
+			controls_state = 9 # Bohemia
+			controls_state = 75 # Moravia
+			controls_state = 74 # Czech Silesia
+			controls_state = 72 # Zaolzie
+			controls_state = 70 # Western Slovakia
+			controls_state = 664 # Southern Slovakia
+			controls_state = 71 # Eastern Slovakia
+			controls_state = 73 # Carpathian Ruthenia
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 69 # North Sudetenland
+							state = 972 # South Sudetenland
+							state = 9 # Bohemia
+							state = 75 # Moravia
+							state = 74 # Czech Silesia
+							state = 72 # Zaolzie
+							state = 70 # Western Slovakia
+							state = 664 # Southern Slovakia
+							state = 71 # Eastern Slovakia
+							state = 73 # Carpathian Ruthenia
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	FRA_commune_EU_poland_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 762 # Katowice
+				state = 86 # Poznan
+				state = 85 # Danzig
+				state = 807 # Gdynia
+				state = 98 # Plock
+				state = 87 # Lodz
+				state = 10 # Warsaw
+				state = 90 # Kielce
+				state = 92 # Lublin
+				state = 88 # Krakow
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 762 # Katowice
+			controls_state = 86 # Poznan
+			controls_state = 85 # Danzig
+			controls_state = 807 # Gdynia
+			controls_state = 98 # Plock
+			controls_state = 87 # Lodz
+			controls_state = 10 # Warsaw
+			controls_state = 90 # Kielce
+			controls_state = 88 # Krakow
+			controls_state = 92 # Lublin
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 69 # North Sudetenland
+							state = 972 # South Sudetenland
+							state = 9 # Bohemia
+							state = 75 # Moravia
+							state = 74 # Czech Silesia
+							state = 72 # Zaolzie
+							state = 70 # Western Slovakia
+							state = 664 # Southern Slovakia
+							state = 71 # Eastern Slovakia
+							state = 73 # Carpathian Ruthenia
+							state = 762 # Katowice
+							state = 86 # Poznan
+							state = 85 # Danzig
+							state = 88 # Krakow
+							state = 807 # Gdynia
+							state = 98 # Plock
+							state = 87 # Lodz
+							state = 10 # Warsaw
+							state = 90 # Kielce
+							state = 92 # Lublin
+							state = 97 # Bialystok
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	FRA_commune_EU_baltic_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 188 # Memel
+				state = 189 # Semigallen
+				state = 814 # Sudava
+				state = 11 # Kaunas
+				state = 815 # Aukstailjia
+				state = 190 # Kurzeme
+				state = 809 # Zemgale
+				state = 808 # Riga
+				state = 810 # Latgale
+				state = 12 # Vidzeme
+				state = 191 # Tartu
+				state = 13 # Pärnu
+				state = 813 # Virumaa
+				state = 812 # Harju
+				state = 811 # Saremaa
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			NOT = { has_country_flag = FRA_commune_integrated_baltic_states_flag }
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 188 # Memel
+			controls_state = 189 # Semigallen
+			controls_state = 814 # Sudava
+			controls_state = 11 # Kaunas
+			controls_state = 815 # Aukstailjia
+			controls_state = 190 # Kurzeme
+			controls_state = 809 # Zemgale
+			controls_state = 808 # Riga
+			controls_state = 810 # Latgale
+			controls_state = 12 # Vidzeme
+			controls_state = 191 # Tartu
+			controls_state = 13 # Pärnu
+			controls_state = 813 # Virumaa
+			controls_state = 812 # Harju
+			controls_state = 811 # Saremaa
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 188 # Memel
+							state = 189 # Semigallen
+							state = 814 # Sudava
+							state = 11 # Kaunas
+							state = 815 # Aukstailjia
+							state = 190 # Kurzeme
+							state = 809 # Zemgale
+							state = 808 # Riga
+							state = 810 # Latgale
+							state = 12 # Vidzeme
+							state = 191 # Tartu
+							state = 13 # Pärnu
+							state = 813 # Virumaa
+							state = 812 # Harju
+							state = 811 # Saremaa
+							state = 784 # Wilno
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_gb_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 127 # Sussex
+				state = 123 # South-West England
+				state = 338 # Gloustershire
+				state = 126 # Greater London Area
+				state = 125 # East Anglia
+				state = 129 # East Midlands
+				state = 128 # West Midlands
+				state = 122 # Wales
+				state = 132 # Lancashire
+				state = 130 # Yorkshire
+				state = 931 # Cumbria
+				state = 131 # Northumberland
+				state = 932 # Isle of Man
+				state = 133 # Lanark
+				state = 121 # Lothian
+				state = 136 # Aberdeenshire
+				state = 120 # Scottish Highlands
+				state = 933 # Shetland Islands
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 127 # Sussex
+			controls_state = 123 # South-West England
+			controls_state = 338 # Gloustershire
+			controls_state = 126 # Greater London Area
+			controls_state = 125 # East Anglia
+			controls_state = 129 # East Midlands
+			controls_state = 128 # West Midlands
+			controls_state = 122 # Wales
+			controls_state = 132 # Lancashire
+			controls_state = 130 # Yorkshire
+			controls_state = 931 # Cumbria
+			controls_state = 131 # Northumberland
+			controls_state = 932 # Isle of Man
+			controls_state = 133 # Lanark
+			controls_state = 121 # Lothian
+			controls_state = 136 # Aberdeenshire
+			controls_state = 120 # Scottish Highlands
+			controls_state = 933 # Shetland Islands
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 127 # Sussex
+							state = 123 # South-West England
+							state = 338 # Gloustershire
+							state = 126 # Greater London Area
+							state = 125 # East Anglia
+							state = 129 # East Midlands
+							state = 128 # West Midlands
+							state = 122 # Wales
+							state = 132 # Lancashire
+							state = 130 # Yorkshire
+							state = 931 # Cumbria
+							state = 131 # Northumberland
+							state = 932 # Isle of Man
+							state = 133 # Lanark
+							state = 121 # Lothian
+							state = 136 # Aberdeenshire
+							state = 120 # Scottish Highlands
+							state = 933 # Shetland Islands
+							state = 116 # Malta
+							state = 118 # Gibraltar
+							state = 703
+							state = 704
+							state = 720
+							state = 299
+							state = 696
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_ireland_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 119 # Northern Ireland
+				state = 113 # Leinster
+				state = 134 # Connaught
+				state = 135 # Munster
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 119 # Northern Ireland
+			controls_state = 113 # Leinster
+			controls_state = 134 # Connaught
+			controls_state = 135 # Munster
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 119 # Northern Ireland
+							state = 113 # Leinster
+							state = 134 # Connaught
+							state = 135 # Munster
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	FRA_commune_EU_scandinavian_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 912 # North Schleswig
+				state = 99 # Jutland
+				state = 911 # Fyn
+				state = 37 # Sjaelland
+				state = 910 # Bornholm
+				state = 138 # Skåne
+				state = 124 # Gotland
+				state = 139 # Småland
+				state = 140 # Västergötland
+				state = 915 # Bohuslän
+				state = 913 # Östergötland
+				state = 919 # Värmland
+				state = 141 # Södermanland
+				state = 916 # Dalarna
+				state = 38 # Gävleborg
+				state = 917 # Jämtland
+				state = 918 # Västerbotten
+				state = 666 # Norrbotten
+				state = 110 # Oslofjord
+				state = 921 # Telemark
+				state = 922 # agder
+				state = 142 # Vestlandet
+				state = 920 # Opplandene
+				state = 143 # Trondelag
+				state = 923 # Helgeland
+				state = 144 # Nordland
+				state = 924 # Troms
+				state = 925 # Finnmark
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 912 # North Schleswig
+			controls_state = 99 # Jutland
+			controls_state = 911 # Fyn
+			controls_state = 37 # Sjaelland
+			controls_state = 910 # Bornholm
+			controls_state = 138 # Skåne
+			controls_state = 124 # Gotland
+			controls_state = 139 # Småland
+			controls_state = 140 # Västergötland
+			controls_state = 915 # Bohuslän
+			controls_state = 913 # Östergötland
+			controls_state = 919 # Värmland
+			controls_state = 141 # Södermanland
+			controls_state = 916 # Dalarna
+			controls_state = 38 # Gävleborg
+			controls_state = 917 # Jämtland
+			controls_state = 918 # Västerbotten
+			controls_state = 666 # Norrbotten
+			controls_state = 110 # Oslofjord
+			controls_state = 921 # Telemark
+			controls_state = 922 # agder
+			controls_state = 142 # Vestlandet
+			controls_state = 920 # Opplandene
+			controls_state = 143 # Trondelag
+			controls_state = 923 # Helgeland
+			controls_state = 144 # Nordland
+			controls_state = 924 # Troms
+			controls_state = 925 # Finnmark
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 912 # North Schleswig
+							state = 99 # Jutland
+							state = 911 # Fyn
+							state = 37 # Sjaelland
+							state = 910 # Bornholm
+							state = 138 # Skåne
+							state = 124 # Gotland
+							state = 139 # Småland
+							state = 140 # Västergötland
+							state = 915 # Bohuslän
+							state = 913 # Östergötland
+							state = 919 # Värmland
+							state = 141 # Södermanland
+							state = 916 # Dalarna
+							state = 38 # Gävleborg
+							state = 917 # Jämtland
+							state = 918 # Västerbotten
+							state = 666 # Norrbotten
+							state = 110 # Oslofjord
+							state = 921 # Telemark
+							state = 922 # agder
+							state = 142 # Vestlandet
+							state = 920 # Opplandene
+							state = 143 # Trondelag
+							state = 923 # Helgeland
+							state = 144 # Nordland
+							state = 924 # Troms
+							state = 925 # Finnmark
+							state = 100 # Iceland
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+
+			custom_effect_tooltip = generic_skip_one_line_tt
+
+			# Faroe Islands
+			337 = {
+				add_core_of = ROOT
+			}
+
+			# Jan Mayen
+			914 = {
+				add_core_of = ROOT
+			}
+
+			# Iceland
+			100 = {
+				add_core_of = ROOT
+			}
+
+			# Greenland
+			101 = {
+				add_core_of = ROOT
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_finnish_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 148 # Lappi
+				state = 929 # Oulu
+				state = 150 # Kuopio
+				state = 928 # Kymi
+				state = 930 # Mikkeli
+				state = 149 # Vaasa
+				state = 927 # Häme
+				state = 926 # Turku
+				state = 111 # Helsinki
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 148 # Lappi
+			controls_state = 929 # Oulu
+			controls_state = 150 # Kuopio
+			controls_state = 928 # Kymi
+			controls_state = 930 # Mikkeli
+			controls_state = 149 # Vaasa
+			controls_state = 927 # Häme
+			controls_state = 926 # Turku
+			controls_state = 111 # Helsinki
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 148 # Lappi
+							state = 722 # Petsamo
+							state = 147 # Salla
+							state = 929 # Oulu
+							state = 150 # Kuopio
+							state = 146 # Karjala
+							state = 928 # Kymi
+							state = 930 # Mikkeli
+							state = 149 # Vaasa
+							state = 927 # Häme
+							state = 926 # Turku
+							state = 111 # Helsinki
+							state = 145 # Åland
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_hungary_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 155 # North Transdanubia
+				state = 974 # South Transdanubia
+				state = 973 # Bacs-Bodrog
+				state = 43 # Northern Hungary
+				state = 154 # Alföld
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 155 # North Transdanubia
+			controls_state = 974 # South Transdanubia
+			controls_state = 973 # Bacs-Bodrog
+			controls_state = 43 # Northern Hungary
+			controls_state = 154 # Alföld
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 155 # North Transdanubia
+							state = 974 # South Transdanubia
+							state = 973 # Bacs-Bodrog
+							state = 43 # Northern Hungary
+							state = 154 # Alföld
+							state = 664 # Southern Slovakia
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+
+	FRA_commune_EU_romanian_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 79 # Moldova
+				state = 76 # North Transylvania
+				state = 83 # Crisana
+				state = 84 # Transylvania
+				state = 82 # Banat
+				state = 81 # Oltenia
+				state = 46 # Muntenia
+				state = 971 # Northern Dobruja
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 971 # Northern Dobruja
+			controls_state = 79 # Moldova
+			controls_state = 76 # North Transylvania
+			controls_state = 83 # Crisana
+			controls_state = 84 # Transylvania
+			controls_state = 82 # Banat
+			controls_state = 81 # Oltenia
+			controls_state = 46 # Muntenia
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 971 # Northern Dobruja
+							state = 77 # Dobruja
+							state = 80 # Bucovina
+							state = 78 # Besarabia
+							state = 766 # Southern Besarabia
+							state = 79 # Moldova
+							state = 76 # North Transylvania
+							state = 83 # Crisana
+							state = 84 # Transylvania
+							state = 82 # Banat
+							state = 81 # Oltenia
+							state = 46 # Muntenia
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	FRA_commune_EU_balkans_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 77 # Dobruja
+				state = 102 # North Slovenia
+				state = 853 # Ljubljana
+				state = 103 # Dalmatia
+				state = 1141
+				state = 163 # Zara
+				state = 109 # Croatia
+				state = 45 # Vojvodina
+				state = 764 # West Banat
+				state = 104 # Bosnia
+				state = 804 # Herzegovina
+				state = 105 # Montenegro
+				state = 107 # Serbia
+				state = 108 # Morava
+				state = 802 # Kosovo
+				state = 803 # Southern Serbia
+				state = 970 # Debar
+				state = 106 # Macedonia
+				state = 934 # Schkoder
+				state = 44 # Tirana
+				state = 805 # Northern Epirus
+				state = 48 # Sofia
+				state = 801 # Moesia
+				state = 211 # Burgas
+				state = 212 # Plovdiv
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 77 # Dobruja
+			controls_state = 102 # North Slovenia
+			controls_state = 853 # Ljubljana
+			controls_state = 103 # Dalmatia
+			controls_state = 163 # Zara
+			controls_state = 109 # Croatia
+			controls_state = 45 # Vojvodina
+			controls_state = 764 # West Banat
+			controls_state = 104 # Bosnia
+			controls_state = 804 # Herzegovina
+			controls_state = 105 # Montenegro
+			controls_state = 107 # Serbia
+			controls_state = 108 # Morava
+			controls_state = 802 # Kosovo
+			controls_state = 803 # Southern Serbia
+			controls_state = 970 # Debar
+			controls_state = 106 # Macedonia
+			controls_state = 934 # Schkoder
+			controls_state = 44 # Tirana
+			controls_state = 805 # Northern Epirus
+			controls_state = 48 # Sofia
+			controls_state = 801 # Moesia
+			controls_state = 211 # Burgas
+			controls_state = 212 # Plovdiv
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 77 # Dobruja
+							state = 102 # North Slovenia
+							state = 853 # Ljubljana
+							state = 103 # Dalmatia
+							state = 1141
+							state = 163 # Zara
+							state = 109 # Croatia
+							state = 45 # Vojvodina
+							state = 764 # West Banat
+							state = 104 # Bosnia
+							state = 804 # Herzegovina
+							state = 105 # Montenegro
+							state = 107 # Serbia
+							state = 108 # Morava
+							state = 802 # Kosovo
+							state = 803 # Southern Serbia
+							state = 970 # Debar
+							state = 106 # Macedonia
+							state = 934 # Schkoder
+							state = 44 # Tirana
+							state = 805 # Northern Epirus
+							state = 48 # Sofia
+							state = 801 # Moesia
+							state = 211 # Burgas
+							state = 212 # Plovdiv
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+	}
+	
+	FRA_commune_EU_grece_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 100
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 185 # Epirus
+				state = 186 # Pelopennese
+				state = 47 # Attica
+				state = 731 # Central Macedonia
+				state = 184 # Thrace
+				state = 187 # Aegean Islands
+				state = 182 # Crete
+				state = 164 # Dodecanese Islands
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 185 # Epirus
+			controls_state = 186 # Pelopennese
+			controls_state = 47 # Attica
+			controls_state = 731 # Central Macedonia
+			controls_state = 184 # Thrace
+			controls_state = 187 # Aegean Islands
+			controls_state = 182 # Crete
+			controls_state = 164 # Dodecanese Islands
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 185 # Epirus
+							state = 186 # Pelopennese
+							state = 47 # Attica
+							state = 731 # Central Macedonia
+							state = 184 # Thrace
+							state = 187 # Aegean Islands
+							state = 182 # Crete
+							state = 164 # Dodecanese Islands
+							state = 805 # Northern Epirus
+							OR = { state = 183 state = 1142 } # Cyprus
+						}
+					}
+					add_core_of = ROOT
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+			}
+		}
+			
+	FRA_commune_EU_bosphorus_expansion_decision = {
+
+		icon = GFX_decision_generic_nationalism
+		fire_only_once = yes
+
+		cost = 50
+
+		on_map_mode = decision_view_only
+
+		highlight_states = { 
+			highlight_state_targets = {
+				state = 341 # Edirne
+				state = 797 # Istanbul
+			}
+		}
+
+		allowed = {
+			original_tag = FRA
+		}
+
+		visible = { 
+			has_country_flag = FRA_form_european_commune_flag
+		}
+
+		available = {
+			controls_state = 341 # Edirne
+			controls_state = 797 # Istanbul
+		}
+
+		days_remove = 70
+
+		remove_effect = {
+
+			custom_effect_tooltip = gain_cores_on_the_highlighted_states_tt
+			hidden_effect = {
+				every_state = {
+					limit = {
+						OR = {
+							state = 341 # Edirne
+							state = 797 # Istanbul
+						}
+					}
+					add_core_of = ROOT
+				}
+					341 = { set_state_name = "Thracia" }
+					set_province_name = { id = 11842 name = "Adrianople" }
+					797 = { set_state_name = "Constantinople" }
+					set_province_name = { id = 9833 name = "Constantinople" }
+				}
+			}
+		ai_will_do = {
+			base = 200
+			}
+		}
+	}
+
+FPM_rebuilding_france = {
+
+	FRA_rebuild_state = {
+		icon = GFX_decision_generic_construction
+		available = {
+			has_completed_focus = FRA_the_marshall_plan
+			num_of_civilian_factories_available_for_projects > 4
+		}
+
+		visible = { 
+			has_completed_focus = FRA_the_marshall_plan 
+			any_owned_state = {
+				has_dynamic_modifier = {
+					modifier = FRA_economic_devastation
+				}
+			}
+		}
+
+		state_target = yes
+		targets = { 29 785 18 28 17 15 16 24 30 14 27 20 26 33 23 25 19 806 31 22 32 21 851 735 }
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = FRA_economic_devastation
+				}
+			}
+		}
+		on_map_mode = map_and_decisions_view
+
+		cost = FPM_econ_recovery_cost
+		days_remove = 60
+
+		modifier = {
+			civilian_factory_use = 4
+		}
+
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = FRA_economic_devastation
+				}
+			}
+		}
+		ai_will_do = {
+			base = 500
+		}
+	}
+
+	
+}

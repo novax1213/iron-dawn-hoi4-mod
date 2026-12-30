@@ -1,0 +1,9 @@
+# Iron Dawn: states Cuba annexed from its puppets, no resistance while Cuba holds them
+iron_dawn_cuba_calm = {
+	icon = GFX_modifiers_bul_arranged_territorial_expansion
+	enable = { always = yes }
+	remove_trigger = { OWNER = { NOT = { original_tag = CUB } } }
+	resistance_target = -1
+	resistance_growth = -1
+	resistance_decay = 1
+}

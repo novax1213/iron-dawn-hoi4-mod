@@ -1,0 +1,173 @@
+formable_nations_mod_category = {
+
+	IRON_DAWN_form_benelux_france_union = {
+
+		icon = formable_nations_benelux
+
+		ai_will_do = {
+			base = 1
+		}
+
+		allowed = {
+			original_tag = BEL
+		}
+
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_formed_a_nation }
+			
+			has_completed_focus = BEL_the_kingdom_of_belgium
+
+			OR = {
+				has_cosmetic_tag = FORM_BEN
+				AND = {
+					HOL = { exists = no }
+					LUX = { exists = no }
+				}
+			}
+
+			NOT = { has_cosmetic_tag = FORM_BFR }
+			NOT = { has_global_flag = IRON_DAWN_benelux_france_union_formed }
+		}
+
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 6
+				state = 34
+				state = 977
+				state = 980
+				state = 7
+				state = 35
+				state = 36
+				state = 8
+				state = 29
+				state = 18
+				state = 1140
+				state = 17
+				state = 28
+				state = 15
+				state = 16
+				state = 27
+				state = 14
+				state = 30
+				state = 24
+				state = 23
+				state = 33
+				state = 26
+				state = 20
+				state = 32
+				state = 735
+				state = 25
+				state = 22
+				state = 21
+				state = 851
+				state = 19
+				state = 1
+				state = 785
+				state = 31
+				state = 806
+			}
+		}
+
+		available = {
+			custom_trigger_tooltip = { tooltip = IRON_DAWN_already_formed_a_nation_tt NOT = { has_country_flag = IRON_DAWN_formed_a_nation } }
+			is_subject = no
+			has_completed_focus = BEL_the_kingdom_of_belgium
+			custom_trigger_tooltip = {
+				tooltip = form_eu_belgium_required_states_tt
+				controls_state = 6
+				controls_state = 34
+				controls_state = 977
+				controls_state = 980
+			}
+			custom_trigger_tooltip = {
+				tooltip = form_eu_netherlands_required_states_tt
+				controls_state = 7
+				controls_state = 35
+				controls_state = 36
+			}
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_form_bfr_luxembourg_tt
+				controls_state = 8
+			}
+			custom_trigger_tooltip = {
+				tooltip = form_eu_france_required_states_tt
+				controls_state = 29
+				controls_state = 18
+				controls_state = 1140
+				controls_state = 17
+				controls_state = 28
+				controls_state = 15
+				controls_state = 16
+				controls_state = 27
+				controls_state = 14
+				controls_state = 30
+				controls_state = 24
+				controls_state = 23
+				controls_state = 33
+				controls_state = 26
+				controls_state = 20
+				controls_state = 32
+				controls_state = 735
+				controls_state = 25
+				controls_state = 22
+				controls_state = 21
+				controls_state = 851
+				controls_state = 19
+				controls_state = 1
+				controls_state = 785
+				controls_state = 31
+				controls_state = 806
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_form_benelux_france_union|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_cosmetic_tag = FORM_BFR
+			add_stability = 0.10
+			add_war_support = 0.05
+			set_capital = { state = 16 }
+			custom_effect_tooltip = core_land
+			hidden_effect = {
+				sound_effect = complete_focus
+				set_country_flag = unform_available
+				set_global_flag = IRON_DAWN_benelux_france_union_formed
+				add_state_core = 6
+				add_state_core = 34
+				add_state_core = 977
+				add_state_core = 980
+				add_state_core = 7
+				add_state_core = 35
+				add_state_core = 36
+				add_state_core = 8
+				add_state_core = 29
+				add_state_core = 18
+				add_state_core = 1140
+				add_state_core = 17
+				add_state_core = 28
+				add_state_core = 15
+				add_state_core = 16
+				add_state_core = 27
+				add_state_core = 14
+				add_state_core = 30
+				add_state_core = 24
+				add_state_core = 23
+				add_state_core = 33
+				add_state_core = 26
+				add_state_core = 20
+				add_state_core = 32
+				add_state_core = 735
+				add_state_core = 25
+				add_state_core = 22
+				add_state_core = 21
+				add_state_core = 851
+				add_state_core = 19
+				add_state_core = 1
+				add_state_core = 785
+				add_state_core = 31
+				add_state_core = 806
+			}
+		}
+	}
+}

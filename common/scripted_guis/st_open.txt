@@ -1,0 +1,71 @@
+scripted_gui = {
+
+	st_open = {
+		ai_enabled = { always = no }
+		context_type = player_context
+
+		window_name = "st_open_container"
+
+		dirty = ef_refresh_st
+		visible = {
+			is_ai = no
+			NOT = { has_country_flag = hidden_switch }
+			NOT = {
+				has_global_flag = EF_disabled_stt
+			}
+		}
+
+		effects = {
+			open_ST_click = {
+				if = {
+					limit = { ROOT = { NOT = { has_country_flag = transfer_enabled } } }
+					ROOT = { set_country_flag = transfer_enabled }
+					add_to_variable = { ef_refresh_st = 1 }
+				}
+				else = {
+					ROOT = { clr_country_flag = transfer_enabled }
+					clear_variable = ef_refresh_st
+				}
+			}
+			close_ST_click = {
+				clr_country_flag = transfer_enabled
+				clear_variable = ef_refresh_st
+			}
+		}
+		triggers = {
+			open_ST_visible = {
+				NOT = { has_country_flag = transfer_enabled }
+			}
+			close_ST_visible = {
+				has_country_flag = transfer_enabled
+			}
+		}
+	}
+
+	st_hide = {
+		ai_enabled = { always = no }
+		context_type = player_context
+
+		window_name = "st_hide_container"
+		dirty = ef_refresh_st
+		effects = {
+			hide_ST_click = {
+				if = {
+					limit = { NOT = { has_country_flag = hidden_switch } }
+					set_country_flag = hidden_switch
+					add_to_variable = { ef_refresh_st = 1 }
+				}
+				else = {
+					clr_country_flag = hidden_switch
+					clear_variable = ef_refresh_st
+				}
+			}
+		}
+		triggers = {
+			hide_ST_click_enabled = {
+				always = yes
+			}
+		}
+	}
+
+}

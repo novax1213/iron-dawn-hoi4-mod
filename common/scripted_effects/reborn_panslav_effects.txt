@@ -1,0 +1,18 @@
+# Iron Dawn: Pan-Slavic Union, flag and map color follow the ruling ideology
+reborn_panslav_set_tag = {
+	if = {
+		limit = { has_government = communism }
+		if = { limit = { NOT = { has_cosmetic_tag = SLAVIC_UNION_RED } } set_cosmetic_tag = SLAVIC_UNION_RED }
+	}
+	else_if = {
+		limit = { has_government = fascism }
+		if = { limit = { NOT = { has_cosmetic_tag = SLAVIC_UNION_BLACK } } set_cosmetic_tag = SLAVIC_UNION_BLACK }
+	}
+	else_if = {
+		limit = { has_government = neutrality }
+		if = { limit = { NOT = { has_cosmetic_tag = SLAVIC_UNION_CROWN } } set_cosmetic_tag = SLAVIC_UNION_CROWN }
+	}
+	else = {
+		if = { limit = { NOT = { has_cosmetic_tag = SLAVIC_UNION } } set_cosmetic_tag = SLAVIC_UNION }
+	}
+}

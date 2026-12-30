@@ -1,0 +1,62 @@
+characters = {
+	SOV_ks_vladimir_lenin = {
+		name = SOV_ks_vladimir_lenin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SOV/iron_dawn_lenin.dds"
+				small = "gfx/interface/ideas/iron_dawn_lenin_small.dds"
+			}
+		}
+		allowed_civil_war = { tag = SOV has_government = communism }
+		country_leader = {
+			ideology = leninism
+			desc = POLITICS_KS_VLADIMIR_LENIN_DESC
+			traits = { iron_dawn_old_revolutionary iron_dawn_architect_of_october iron_dawn_voice_of_the_revolution }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MEX_ks_vladimir_lenin = {
+		name = SOV_ks_vladimir_lenin
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SOV/iron_dawn_lenin.dds"
+				small = "gfx/interface/ideas/iron_dawn_lenin_small.dds"
+			}
+		}
+		country_leader = {
+			ideology = leninism
+			desc = POLITICS_KS_VLADIMIR_LENIN_DESC
+			traits = { iron_dawn_old_revolutionary }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	SOV_ks_nadezhda_krupskaya = {
+		name = SOV_ks_nadezhda_krupskaya
+		gender = female
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/SOV/iron_dawn_krupskaya.dds"
+				small = "gfx/interface/ideas/iron_dawn_krupskaya_small.dds"
+			}
+		}
+		allowed_civil_war = { tag = SOV has_government = communism }
+		country_leader = {
+			ideology = leninism
+			desc = POLITICS_KS_NADEZHDA_KRUPSKAYA_DESC
+			traits = { iron_dawn_keeper_of_the_secret }
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SOV_ks_nadezhda_krupskaya_adv
+			allowed = { original_tag = SOV }
+			available = { has_country_flag = sov_ks_lenin_leads is_country_leader = no }
+			traits = { iron_dawn_keeper_of_the_secret }
+			cost = 75
+			ai_will_do = { factor = 5 }
+		}
+	}
+}

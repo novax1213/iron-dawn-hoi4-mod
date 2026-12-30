@@ -1,0 +1,13 @@
+# Iron Dawn: Claim to Core. Every week claimed states that reached the compliance rule become cores.
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { AND = { is_ai = yes check_variable = { global.CORING_BLOCKED = 1 } } }
+				}
+				reborn_c2c_run = yes
+			}
+		}
+	}
+}

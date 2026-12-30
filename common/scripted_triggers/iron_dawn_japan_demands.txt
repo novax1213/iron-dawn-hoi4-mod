@@ -1,0 +1,377 @@
+iron_dawn_jap_any_demand_available = {
+	OR = {
+		iron_dawn_jap_can_make_demand_110 = yes
+		iron_dawn_jap_can_make_demand_120 = yes
+		iron_dawn_jap_can_make_demand_130 = yes
+		iron_dawn_jap_can_make_demand_140 = yes
+		iron_dawn_jap_can_make_demand_150 = yes
+		iron_dawn_jap_can_make_demand_160 = yes
+		iron_dawn_jap_can_make_demand_161 = yes
+		iron_dawn_jap_can_make_demand_210 = yes
+		iron_dawn_jap_can_make_demand_220 = yes
+		iron_dawn_jap_can_make_demand_230 = yes
+		iron_dawn_jap_can_make_demand_240 = yes
+		iron_dawn_jap_can_make_demand_241 = yes
+		iron_dawn_jap_can_make_demand_242 = yes
+		iron_dawn_jap_can_make_demand_310 = yes
+		iron_dawn_jap_can_make_demand_320 = yes
+		iron_dawn_jap_can_make_demand_330 = yes
+		iron_dawn_jap_can_make_demand_340 = yes
+		iron_dawn_jap_can_make_demand_420 = yes
+		iron_dawn_jap_can_make_demand_430 = yes
+		iron_dawn_jap_can_make_demand_440 = yes
+		iron_dawn_jap_can_make_demand_450 = yes
+		iron_dawn_jap_can_make_demand_460 = yes
+	}
+}
+
+iron_dawn_jap_can_make_demand_110 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_army_faction_demands_factories
+			num_of_military_factories > num_of_naval_factories
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_120 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		amount_taken_ideas = {
+			amount > 0
+			slots = { army_chief }
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_army_faction_demands_chief_of_army
+	}
+}
+
+iron_dawn_jap_can_make_demand_130 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_military_demands_conscription_law_change
+			has_manpower > 249999
+			has_idea = scraping_the_barrel
+			has_war = no
+			AND = {
+				has_idea = all_adults_serve
+				surrender_progress > 0.15
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_140 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		has_army_manpower = {
+			size > 2000000
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_army_faction_demands_more_fielded_men
+	}
+}
+
+iron_dawn_jap_can_make_demand_150 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_army_faction_demands_trucks
+			has_equipment = {
+				motorized_equipment > 149
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_160 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		NOT = { has_completed_focus = JAP_rethink_armor_doctrine }
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_army_faction_demands_tanks
+			AND = {
+				NOT = { has_tech = basic_medium_tank_chassis }
+				has_equipment = {
+					light_tank_chassis > 949
+				}
+			}
+			AND = {
+				has_tech = basic_medium_tank_chassis
+				has_equipment = {
+					medium_tank_chassis > 249
+				}
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_161 = {
+	NOT = {
+		JAP_army_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_army_faction_demands_artillery
+			has_equipment = {
+				artillery_equipment > 199
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_210 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_army_faction_demands_dockyards
+			num_of_naval_factories > num_of_military_factories
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_220 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		amount_taken_ideas = {
+			amount > 0
+			slots = { navy_chief }
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_naval_faction_demands_chief_of_navy_flag
+	}
+}
+
+iron_dawn_jap_can_make_demand_230 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_military_demands_conscription_law_change
+			has_manpower > 249999
+			has_idea = scraping_the_barrel
+			has_war = no
+			AND = {
+				has_idea = all_adults_serve
+				surrender_progress > 0.15
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_240 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			NOT = {	has_completed_focus = JAP_focus_on_aircraft_carriers }
+			has_country_flag = JAP_naval_faction_demands_carriers
+			has_navy_size = {
+				unit = carrier
+				size > 17
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_241 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			NOT = {	has_completed_focus = JAP_balanced_naval_approach }
+			has_country_flag = JAP_naval_faction_demands_carriers
+			has_country_flag = JAP_naval_faction_demands_battleships
+			AND = {
+				has_navy_size = {
+					unit = carrier
+					size > 8
+				}
+				has_navy_size = {
+					archetype = ship_hull_heavy
+					size > 12
+				}
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_242 = {
+	NOT = {
+		JAP_naval_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			NOT = {	has_completed_focus = JAP_sea_battleship_initiative }
+			has_country_flag = JAP_naval_faction_demands_carriers
+			has_country_flag = JAP_naval_faction_demands_battleships
+			has_navy_size = {
+				archetype = ship_hull_heavy
+				size > 24
+			}
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_310 = {
+	NOT = {
+		JAP_zaibatsu_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_war = yes
+			has_country_flag = JAP_zaibatsu_faction_demands_factories
+			num_of_civilian_factories > JAP_combined_military_factories_and_dockyards
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_320 = {
+	NOT = {
+		JAP_zaibatsu_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			JAP_yosuke_matsuoka = {
+				is_political_advisor = yes
+			}
+			JAP_koyata_iwasaki = {
+				is_political_advisor = yes
+			}
+			JAP_chikuhei_nakajima = {
+				is_political_advisor = yes
+			}
+			JAP_yoshisuke_aikawa = {
+				is_political_advisor = yes
+			}
+			JAP_kenjiro_matsumoto = {
+				is_political_advisor = yes
+			}
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_zaibatsu_faction_demands_industrial_advisor_flag
+	}
+}
+
+iron_dawn_jap_can_make_demand_330 = {
+	NOT = {
+		JAP_zaibatsu_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_idea = civilian_economy
+			has_war = yes
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_zaibatsu_faction_demands_trade_law_change
+	}
+}
+
+iron_dawn_jap_can_make_demand_340 = {
+	NOT = {
+		JAP_zaibatsu_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_zaibatsu_faction_demands_industrial_company
+			has_idea = sumitomo
+			has_idea = mitsubishi_civilian
+			has_idea = mitsui_bank
+			has_idea = yasuda_zaibatsu
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_420 = {
+	NOT = {
+		JAP_government_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		amount_taken_ideas = {
+			amount > 2
+			slots = { political_advisor }
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_civic_faction_demands_civilian_advisor_appointment
+	}
+}
+
+iron_dawn_jap_can_make_demand_430 = {
+	NOT = {
+		JAP_government_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_idea = free_trade
+			has_war = yes
+		}
+	}
+	NOT = {
+		has_country_flag = JAP_civic_faction_demands_trade_law_change_flag
+	}
+}
+
+iron_dawn_jap_can_make_demand_440 = {
+	NOT = {
+		JAP_government_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_government_faction_demands_more_influence
+			JAP_army_faction_is_tier_3_at_least = no
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_450 = {
+	NOT = {
+		JAP_government_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_government_faction_demands_more_influence
+			JAP_naval_faction_is_tier_3_at_least = no
+		}
+	}
+}
+
+iron_dawn_jap_can_make_demand_460 = {
+	NOT = {
+		JAP_government_faction_is_tier_3_at_least = no
+	}
+	NOT = {
+		OR = {
+			has_country_flag = JAP_government_faction_demands_more_influence
+			JAP_zaibatsu_faction_is_tier_3_at_least = no
+		}
+	}
+}

@@ -1,0 +1,27 @@
+add_namespace = iron_dawn_culture_diplomacy
+
+country_event = {
+	id = iron_dawn_culture_diplomacy.1
+	title = iron_dawn_culture_diplomacy.1.t
+	desc = iron_dawn_culture_diplomacy.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_culture_diplomacy.1.a
+		trigger = { iron_dawn_culture_diplomacy_can_accept = yes }
+		ai_chance = { base = 100 }
+		FROM = { add_to_faction = ROOT }
+	}
+
+	option = {
+		name = iron_dawn_culture_diplomacy.1.b
+		trigger = { iron_dawn_culture_diplomacy_can_accept = yes }
+		ai_chance = { base = 0 }
+	}
+
+	option = {
+		name = iron_dawn_culture_diplomacy.1.c
+		trigger = { NOT = { iron_dawn_culture_diplomacy_can_accept = yes } }
+		ai_chance = { base = 100 }
+	}
+}

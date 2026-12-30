@@ -1,0 +1,2277 @@
+# ============================================================================
+# Division Template Manager - native division-designer inspired layout
+# Logic: common/scripted_guis/DTM_browser.txt
+#
+# Panels are separate scripted GUI windows attached to the main frame because
+# scripted GUI visibility cannot reliably hide nested containers per tab.
+# The 1200x760 frame and its major spacing mirror divisiondesignerview.gui.
+# ============================================================================
+
+guiTypes = {
+
+	# --- Entry point: header of the Recruit & Deploy window ---------------------
+	# Attached to the deployment_tab token, so it only shows while that menu is
+	# open. Positions on attached windows are top-left relative. This sits between
+	# the "Deployment" title (ends ~x245) and the close button (~x507) of the
+	# 550-wide countrydeploymentview.
+	containerWindowType = {
+		name = "dtm_open_button_window"
+		position = { x = 375 y = 8 }
+		size = { width = 175 height = 36 }
+
+		buttonType = {
+			name = "dtm_open_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "DTM_OPEN_BUTTON"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_OPEN_BUTTON_TT"
+			clicksound = click_default
+		}
+	}
+
+	# --- Main window ------------------------------------------------------------
+	containerWindowType = {
+		name = "dtm_browser_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1200 height = 760 }
+		orientation = CENTER
+		origo = center
+		moveable = yes
+		show_sound = pop_up
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		iconType = {
+			name = "dtm_window_emblem"
+			position = { x = 26 y = 12 }
+			spriteType = "GFX_division_template_icon"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_window_title"
+			position = { x = 300 y = 8 }
+			font = "hoi_36header"
+			text = "DTM_WINDOW_TITLE"
+			format = centre
+			maxWidth = 600
+			maxHeight = 34
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "dtm_close_button"
+			position = { x = -44 y = 10 }
+			orientation = "UPPER_RIGHT"
+			quadTextureSprite = "GFX_closebutton"
+			shortcut = "ESCAPE"
+			clicksound = click_close
+			pdx_tooltip = "CLOSE"
+		}
+
+		# Mode switch, centered: Library and the Designer that edits it, then My
+		# Templates, then the three read-only design tabs. Six 171-wide buttons at
+		# a 175 pitch span 1046 of the 1200 frame, so the row starts at x=77 and
+		# still clears the filter bar at y=90. Screen order is the x below and
+		# nothing else - dtm_tab keeps its original numbering (1 Library,
+		# 2 My Templates, 3 Designer, 4-6 designs), which is what dtm_ui_frames
+		# and every click effect index on.
+		buttonType = {
+			name = "dtm_tab_builtin"
+			position = { x = 77 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_BUILTIN"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_BUILTIN_TT"
+		}
+		buttonType = {
+			name = "dtm_tab_export"
+			position = { x = 252 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_EXPORT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_EXPORT_TT"
+		}
+		buttonType = {
+			name = "dtm_tab_user"
+			position = { x = 427 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_USER"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_USER_TT"
+		}
+		buttonType = {
+			name = "dtm_tab_tank"
+			position = { x = 602 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_TANK"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_TANK_TT"
+		}
+		buttonType = {
+			name = "dtm_tab_plane"
+			position = { x = 777 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_PLANE"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_PLANE_TT"
+		}
+		buttonType = {
+			name = "dtm_tab_ship"
+			position = { x = 952 y = 50 }
+			spriteType = "GFX_sort_button_171x35"
+			buttonText = "DTM_TAB_SHIP"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_TAB_SHIP_TT"
+		}
+
+		# Persistent status bar. Success, error, and selection feedback appears here.
+		containerWindowType = {
+			name = "dtm_footer_bar"
+			position = { x = 20 y = 692 }
+			size = { width = 1160 height = 40 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_footer"
+			position = { x = 36 y = 698 }
+			font = "hoi_16mbs"
+			text = "DTM_FOOTER"
+			format = left
+			maxWidth = 1128
+			maxHeight = 32
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Library filters --------------------------------------------------------
+	containerWindowType = {
+		name = "dtm_filter_window"
+		position = { x = 20 y = 90 }
+		size = { width = 1160 height = 46 }
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_header_1"
+		}
+
+		instantTextBoxType = {
+			name = "dtm_filter_cat_label"
+			position = { x = 16 y = 14 }
+			font = "hoi_16mbs"
+			text = "DTM_FILTER_CAT_LABEL"
+			format = left
+			maxWidth = 54
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "dtm_fcat_all"
+			position = { x = 70 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FILTER_ALL"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fcat_inf"
+			position = { x = 156 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FCAT_1"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fcat_arm"
+			position = { x = 242 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FCAT_2"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fcat_mob"
+			position = { x = 328 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FCAT_3"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fcat_spec"
+			position = { x = 414 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FCAT_4"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fcat_gar"
+			position = { x = 500 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FCAT_5"
+			buttonFont = "hoi_16mbs"
+		}
+
+		instantTextBoxType = {
+			name = "dtm_filter_stage_label"
+			position = { x = 625 y = 14 }
+			font = "hoi_16mbs"
+			text = "DTM_FILTER_STAGE_LABEL"
+			format = left
+			maxWidth = 55
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "dtm_fstage_all"
+			position = { x = 680 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_FILTER_ALL"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fstage_early"
+			position = { x = 766 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_1"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fstage_mid"
+			position = { x = 852 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_2"
+			buttonFont = "hoi_16mbs"
+		}
+		buttonType = {
+			name = "dtm_fstage_late"
+			position = { x = 938 y = 8 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_3"
+			buttonFont = "hoi_16mbs"
+		}
+
+		# Live result counter for the current filter combination.
+		instantTextBoxType = {
+			name = "dtm_filter_count"
+			position = { x = 1028 y = 14 }
+			font = "hoi_16mbs"
+			text = "DTM_FILTER_COUNT"
+			format = right
+			maxWidth = 116
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Shared row list ---------------------------------------------------------
+	# One window for every browse tab (Library, My Templates, Tanks, Planes,
+	# Ships). The rows are always dtm_list, so the list markup, the row entry
+	# container and the row bindings exist exactly once.
+	containerWindowType = {
+		name = "dtm_list_window"
+		position = { x = 20 y = 148 }
+		size = { width = 462 height = 534 }
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 30
+		margin = { top = 10 left = 10 bottom = 10 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+		}
+
+		gridboxtype = {
+			name = "dtm_list_grid"
+			position = { x = 0 y = 0 }
+			size = { width = 100%% height = 100%% }
+			slotsize = { width = 414 height = 30 }
+			format = "UPPER_LEFT"
+			max_slots_horizontal = 1
+		}
+	}
+
+	# --- Template details: designer-style dossier -------------------------------
+	# Right-hand pane for the Library and My Templates tabs: identity header,
+	# base-stat strip, a read-only composition matrix + support column, flavor
+	# text and the action row. Sits beside dtm_list_window, not inside it, so the
+	# design pane can replace it per tab without nested-container visibility.
+	containerWindowType = {
+		name = "dtm_detail_window"
+		position = { x = 482 y = 148 }
+		size = { width = 698 height = 534 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		containerWindowType = {
+			name = "dtm_detail_header_bar"
+			position = { x = 12 y = 12 }
+			size = { width = 674 height = 66 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		iconType = {
+			name = "dtm_detail_emblem_bg"
+			position = { x = 24 y = 20 }
+			spriteType = "GFX_division_icon_bg"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_detail_emblem"
+			position = { x = 34 y = 21 }
+			spriteType = "GFX_DTM_empty"
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_detail_name"
+			position = { x = 134 y = 20 }
+			font = "hoi_24header"
+			text = "DTM_DETAIL_NAME"
+			format = left
+			maxWidth = 528
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+
+		# Type / stage / XP-cost tag line under the name.
+		instantTextBoxType = {
+			name = "dtm_detail_meta"
+			position = { x = 136 y = 52 }
+			font = "hoi_16mbs"
+			text = "DTM_DETAIL_META"
+			format = left
+			maxWidth = 526
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		# Base-stat strip: Org / HP / width / battalions / support / XP cost.
+		containerWindowType = {
+			name = "dtm_detail_stats_bar"
+			position = { x = 12 y = 84 }
+			size = { width = 674 height = 34 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_detail_stats"
+			position = { x = 24 y = 92 }
+			font = "hoi_18mbs"
+			text = "DTM_DETAIL_STATS"
+			format = centre
+			maxWidth = 650
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_composition_header"
+			position = { x = 24 y = 118 }
+			font = "hoi_18mbs"
+			text = "DESIGNER_DIVISIONAL_COMPOSITION"
+			format = left
+			maxWidth = 410
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_det_sup_header"
+			position = { x = 544 y = 118 }
+			font = "hoi_16mbs"
+			text = "SUPPORT_HEADER"
+			format = center
+			maxWidth = 94
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+
+		# Read-only 5x5 preview of the selected template's real layout.
+		containerWindowType = {
+			name = "dtm_det_matrix_area"
+			position = { x = 24 y = 136 }
+			size = { width = 510 height = 240 }
+
+			gridboxtype = {
+				name = "dtm_det_cell_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 102 height = 48 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 5
+			}
+		}
+
+		containerWindowType = {
+			name = "dtm_det_supcol_area"
+			position = { x = 550 y = 136 }
+			size = { width = 82 height = 240 }
+
+			gridboxtype = {
+				name = "dtm_det_sup_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 82 height = 48 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		# Regimental Support preview row (one slot per regiment column).
+		containerWindowType = {
+			name = "dtm_det_reg_band"
+			position = { x = 68 y = 380 }
+			size = { width = 422 height = 70 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		containerWindowType = {
+			name = "dtm_det_reg_area"
+			position = { x = 74 y = 384 }
+			size = { width = 410 height = 48 }
+
+			gridboxtype = {
+				name = "dtm_det_reg_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 82 height = 48 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 5
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_det_reg_header"
+			position = { x = 74 y = 430 }
+			font = "hoi_16mbs"
+			text = "REGIMENTAL_SUPPORT_HEADER"
+			format = center
+			maxWidth = 410
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_detail_desc"
+			position = { x = 24 y = 462 }
+			font = "hoi_16mbs"
+			text = "DTM_DETAIL_DESC"
+			format = left
+			maxWidth = 650
+			maxHeight = 18
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "dtm_edit_button"
+			position = { x = 322 y = 492 }
+			quadTextureSprite = "GFX_button_123x34"
+			buttonText = "EDIT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EDIT_BUTTON_TT"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "dtm_load_button"
+			position = { x = 453 y = 492 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_ADD_TO_COUNTRY"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_ADD_TO_COUNTRY_TT"
+			clicksound = click_default
+		}
+	}
+
+	# --- Design details: chassis + module slots ---------------------------------
+	# Right-hand pane for the Tanks / Planes / Ships tabs. Same frame, header and
+	# stat strip as dtm_detail_window so both panes read as one design; the 5x5
+	# composition matrix is replaced by the equipment designer's slot layout, and
+	# there is no Edit or Add to Country button because designs are read-only.
+	containerWindowType = {
+		name = "dtm_design_window"
+		position = { x = 482 y = 148 }
+		size = { width = 698 height = 534 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		containerWindowType = {
+			name = "dtm_dsg_header_bar"
+			position = { x = 12 y = 12 }
+			size = { width = 674 height = 66 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		iconType = {
+			name = "dtm_dsg_emblem_bg"
+			position = { x = 24 y = 20 }
+			spriteType = "GFX_division_icon_bg"
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_dsg_emblem"
+			position = { x = 72 y = 43 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_dsg_name"
+			position = { x = 134 y = 20 }
+			font = "hoi_24header"
+			text = "DTM_DSG_NAME"
+			format = left
+			maxWidth = 528
+			maxHeight = 30
+			alwaystransparent = yes
+		}
+
+		# Kind / category / stage tag line under the name.
+		instantTextBoxType = {
+			name = "dtm_dsg_meta"
+			position = { x = 136 y = 52 }
+			font = "hoi_16mbs"
+			text = "DTM_DETAIL_META"
+			format = left
+			maxWidth = 526
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_dsg_stats_bar"
+			position = { x = 12 y = 84 }
+			size = { width = 674 height = 34 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_transparent"
+			}
+		}
+
+		# The strip carries the design's stats and nothing else, centred across the
+		# whole bar exactly as the Template Library centres a template's profile.
+		# It owns its tooltip directly: a text box hovers over its whole maxWidth
+		# box, so there is no plate to size against the text.
+		instantTextBoxType = {
+			name = "dtm_dsg_stat_line"
+			position = { x = 12 y = 92 }
+			font = "hoi_18mbs"
+			text = "DTM_DSG_STAT_LINE"
+			format = centre
+			maxWidth = 674
+			maxHeight = 24
+			pdx_tooltip = "DTM_DSG_STAT_TT"
+		}
+
+		# Native-designer layout: a module row, the blueprint, a second module row.
+		# Vanilla uses a 73px column pitch with 76-wide plates (they butt together)
+		# and a 508x248 preview, so six slots per row span 441 and both rows and
+		# the preview are centred in the 698-wide pane.
+		containerWindowType = {
+			name = "dtm_dsg_row1_area"
+			position = { x = 92 y = 122 }
+			size = { width = 517 height = 47 }
+
+			gridboxtype = {
+				name = "dtm_dsg_row1_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 73 height = 47 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 7
+			}
+		}
+
+		# Backdrop and line art are both 508x248 and overlay at native size. They
+		# are centred icons so the ship hull views line up with the tank and plane
+		# blueprints without per-kind positioning.
+		iconType = {
+			name = "dtm_dsg_preview_bg"
+			position = { x = 349 y = 295 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_dsg_preview_art"
+			position = { x = 349 y = 295 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		# Chassis name across the top of the blueprint, where the native designer
+		# puts it. Declared after the artwork because declaration order is z-order:
+		# in front of it the blueprint simply painted over the text.
+		instantTextBoxType = {
+			name = "dtm_dsg_chassis_name"
+			position = { x = 95 y = 180 }
+			font = "hoi_18mbs"
+			text = "DTM_DSG_CHASSIS_NAME"
+			format = centre
+			maxWidth = 508
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		# The hull's own technology, marked on the blueprint at the left of the
+		# chassis name. The chassis has no module cell, so without this a hull you
+		# cannot research yet is refused with nothing on screen to say why.
+		iconType = {
+			name = "dtm_dsg_chassis_err"
+			position = { x = 112 y = 192 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_dsg_row2_area"
+			position = { x = 92 y = 421 }
+			size = { width = 517 height = 47 }
+
+			gridboxtype = {
+				name = "dtm_dsg_row2_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 73 height = 47 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 7
+			}
+		}
+
+		# Production cost, bottom left, with the strategic resources it consumes
+		# beside it - the same pairing the native designer shows. The cost box is
+		# wide enough for a five-figure hull with two decimals ("Production Cost:
+		# 21296.63"); at 200 it wrapped onto a second line and pushed the number
+		# under the label. The pair has to end before the Add button at x = 453.
+		instantTextBoxType = {
+			name = "dtm_dsg_cost"
+			position = { x = 24 y = 500 }
+			font = "hoi_18mbs"
+			text = "DTM_DSG_COST"
+			format = left
+			maxWidth = 250
+			maxHeight = 24
+			pdx_tooltip = "DTM_DSG_COST_TT"
+		}
+
+		instantTextBoxType = {
+			name = "dtm_dsg_resources"
+			position = { x = 280 y = 500 }
+			font = "hoi_18mbs"
+			text = "DTM_DSG_RESOURCES"
+			format = left
+			maxWidth = 168
+			maxHeight = 24
+			pdx_tooltip = "DTM_DSG_RESOURCES_TT"
+		}
+
+		# Upgrade steppers, at the end of the bottom module row where the native
+		# designer keeps them: name over level, a decrease button left and an
+		# increase button right, using vanilla's own sprites. The buttons are
+		# permanently disabled - the pane reports a design, it does not edit one -
+		# but they are drawn because their absence is what made this stop looking
+		# like the designer. A design that buys no levels hides the whole block.
+		instantTextBoxType = {
+			name = "dtm_dsg_upg1"
+			position = { x = 380 y = 418 }
+			font = "hoi_16mbs"
+			text = "DTM_DSG_UPG1"
+			format = centre
+			maxWidth = 93
+			maxHeight = 20
+			pdx_tooltip = "DTM_DSG_UPGRADES_TT"
+		}
+
+		# The level sits between the two buttons and shares their vertical span,
+		# with vertical_alignment doing the centring, exactly as the native
+		# designer does it. Centring it by eye inside a two-line box could not
+		# line up, because the offset depends on the font's line height.
+		instantTextBoxType = {
+			name = "dtm_dsg_upg1_lvl"
+			position = { x = 413 y = 440 }
+			font = "hoi_16mbs"
+			text = "DTM_DSG_UPG1_LVL"
+			format = centre
+			vertical_alignment = center
+			maxWidth = 27
+			maxHeight = 33
+			pdx_tooltip = "DTM_DSG_UPGRADES_TT"
+		}
+
+		buttonType = {
+			name = "dtm_dsg_upg1_dec"
+			position = { x = 380 y = 440 }
+			quadTextureSprite = "GFX_naval_decrease_amount"
+		}
+
+		buttonType = {
+			name = "dtm_dsg_upg1_inc"
+			position = { x = 440 y = 440 }
+			quadTextureSprite = "GFX_naval_increase_amount"
+		}
+
+		instantTextBoxType = {
+			name = "dtm_dsg_upg2"
+			position = { x = 510 y = 418 }
+			font = "hoi_16mbs"
+			text = "DTM_DSG_UPG2"
+			format = centre
+			maxWidth = 93
+			maxHeight = 20
+			pdx_tooltip = "DTM_DSG_UPGRADES_TT"
+		}
+
+		# The level sits between the two buttons and shares their vertical span,
+		# with vertical_alignment doing the centring, exactly as the native
+		# designer does it. Centring it by eye inside a two-line box could not
+		# line up, because the offset depends on the font's line height.
+		instantTextBoxType = {
+			name = "dtm_dsg_upg2_lvl"
+			position = { x = 543 y = 440 }
+			font = "hoi_16mbs"
+			text = "DTM_DSG_UPG2_LVL"
+			format = centre
+			vertical_alignment = center
+			maxWidth = 27
+			maxHeight = 33
+			pdx_tooltip = "DTM_DSG_UPGRADES_TT"
+		}
+
+		buttonType = {
+			name = "dtm_dsg_upg2_dec"
+			position = { x = 510 y = 440 }
+			quadTextureSprite = "GFX_naval_decrease_amount"
+		}
+
+		buttonType = {
+			name = "dtm_dsg_upg2_inc"
+			position = { x = 570 y = 440 }
+			quadTextureSprite = "GFX_naval_increase_amount"
+		}
+
+		# Applies the design with create_equipment_variant. Same position and
+		# sprite as the template pane's button so both panes read as one tool.
+		buttonType = {
+			name = "dtm_dsg_add_button"
+			position = { x = 453 y = 492 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_DSG_ADD"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_DSG_ADD_TT"
+			clicksound = click_default
+		}
+	}
+
+	# --- Export helper: composition workspace left, battalion palette right ----
+	containerWindowType = {
+		name = "dtm_export_window"
+		position = { x = 20 y = 90 }
+		size = { width = 1160 height = 592 }
+
+		instantTextBoxType = {
+			name = "dtm_exp_intro"
+			position = { x = 0 y = 0 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_INTRO"
+			format = left
+			maxWidth = 1140
+			maxHeight = 26
+			alwaystransparent = yes
+		}
+
+		# Live division profile: Org / HP / width / battalions / support / cost.
+		containerWindowType = {
+			name = "dtm_exp_totals_bar"
+			position = { x = 0 y = 26 }
+			size = { width = 1160 height = 34 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_totals"
+			position = { x = 16 y = 34 }
+			font = "hoi_18mbs"
+			text = "DTM_EXP_TOTALS"
+			format = centre
+			maxWidth = 1128
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		# Brush chip: the selected palette unit's icon + placement hint.
+		iconType = {
+			name = "dtm_exp_brush_icon"
+			position = { x = 14 y = 78 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.55
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_brush"
+			position = { x = 32 y = 68 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_BRUSH_TEXT"
+			format = left
+			maxWidth = 620
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_exp_composition_panel"
+			position = { x = 0 y = 92 }
+			size = { width = 650 height = 450 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_composition_header"
+				position = { x = 20 y = 12 }
+				font = "hoi_18mbs"
+				text = "DESIGNER_DIVISIONAL_COMPOSITION"
+				format = left
+				maxWidth = 260
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+
+			# Combat width marker centered above the five regiment columns.
+			iconType = {
+				name = "dtm_exp_width_icon"
+				position = { x = 269 y = 50 }
+				spriteType = "GFX_combat_width_icon"
+				centerposition = yes
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_width_big"
+				position = { x = 224 y = 40 }
+				font = "hoi_20bs"
+				text = "DTM_EXP_WIDTH_BIG"
+				format = center
+				maxWidth = 90
+				maxHeight = 26
+				alwaystransparent = yes
+			}
+
+			# 5x5 battalion matrix, using the native designer's 102px column rhythm.
+			containerWindowType = {
+				name = "dtm_exp_matrix_area"
+				position = { x = 20 y = 72 }
+				size = { width = 510 height = 240 }
+
+				gridboxtype = {
+					name = "dtm_exp_cell_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 102 height = 48 }
+					format = "UPPER_LEFT"
+					max_slots_horizontal = 5
+				}
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_supcol_header"
+				position = { x = 536 y = 44 }
+				font = "hoi_16mbs"
+				text = "SUPPORT_HEADER"
+				format = center
+				maxWidth = 88
+
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+
+			containerWindowType = {
+				name = "dtm_exp_supcol_area"
+				position = { x = 544 y = 72 }
+				size = { width = 82 height = 240 }
+
+				gridboxtype = {
+					name = "dtm_exp_supslot_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 82 height = 48 }
+					format = "UPPER_LEFT"
+					max_slots_horizontal = 1
+				}
+			}
+
+			# Regimental Support strip, native designer style: a dark band with
+			# one slot under each regiment column and the label beneath.
+			containerWindowType = {
+				name = "dtm_exp_reg_band"
+				position = { x = 14 y = 318 }
+				size = { width = 622 height = 78 }
+
+				background = {
+					name = "Background"
+					spriteType = "GFX_tiled_header_1"
+				}
+			}
+
+			containerWindowType = {
+				name = "dtm_exp_reg_area"
+				position = { x = 70 y = 326 }
+				size = { width = 410 height = 48 }
+
+				gridboxtype = {
+					name = "dtm_exp_reg_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 82 height = 48 }
+					format = "UPPER_LEFT"
+					max_slots_horizontal = 5
+				}
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_reg_label"
+				position = { x = 70 y = 378 }
+				font = "hoi_16mbs"
+				text = "REGIMENTAL_SUPPORT_HEADER"
+				format = center
+				maxWidth = 410
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+		}
+
+		# Unit palette, framed like the composition panel for a two-column look.
+		containerWindowType = {
+			name = "dtm_exp_pal_panel"
+			position = { x = 665 y = 92 }
+			size = { width = 495 height = 450 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_pal_header"
+				position = { x = 20 y = 12 }
+				font = "hoi_18mbs"
+				text = "DTM_EXP_PAL_HEADER"
+				format = left
+				maxWidth = 280
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "dtm_exp_show_special"
+				position = { x = 350 y = 15 }
+				quadTextureSprite = "GFX_checkbox_small"
+				pdx_tooltip = "DTM_EXP_SHOW_SPECIAL_TT"
+				clicksound = click_default
+				frame = 1
+			}
+
+			instantTextBoxType = {
+				name = "dtm_exp_show_special_label"
+				position = { x = 368 y = 15 }
+				font = "hoi_16mbs"
+				text = "DTM_EXP_SHOW_SPECIAL"
+				format = left
+				maxWidth = 105
+				maxHeight = 24
+				alwaystransparent = yes
+			}
+
+			# Native-style battalion category filters. Short labels keep all five
+			# categories on one row; full names are available in their tooltips.
+			buttonType = {
+				name = "dtm_exp_filter_combat"
+				position = { x = 20 y = 38 }
+				spriteType = "GFX_sort_button_83x29"
+				buttonText = "DTM_EXP_FILTER_COMBAT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "group_combat_support_title"
+			}
+			buttonType = {
+				name = "dtm_exp_filter_mobile"
+				position = { x = 106 y = 38 }
+				spriteType = "GFX_sort_button_83x29"
+				buttonText = "DTM_CAT_3"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "group_mobile_title"
+			}
+			buttonType = {
+				name = "dtm_exp_filter_infantry"
+				position = { x = 192 y = 38 }
+				spriteType = "GFX_sort_button_83x29"
+				buttonText = "DTM_CAT_1"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "group_infantry_title"
+			}
+			buttonType = {
+				name = "dtm_exp_filter_armored"
+				position = { x = 278 y = 38 }
+				spriteType = "GFX_sort_button_83x29"
+				buttonText = "DTM_EXP_FILTER_ARMORED"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "DTM_EXP_FILTER_ARMORED_TT"
+			}
+			buttonType = {
+				name = "dtm_exp_filter_mobile_support"
+				position = { x = 364 y = 38 }
+				spriteType = "GFX_sort_button_83x29"
+				buttonText = "DTM_EXP_FILTER_MOBILE_SUPPORT"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "group_mobile_combat_support_title"
+			}
+
+			containerWindowType = {
+				name = "dtm_exp_pal_area"
+				position = { x = 12 y = 72 }
+				size = { width = 470 height = 150 }
+				verticalScrollbar = "right_vertical_slider"
+				smooth_scrolling = yes
+				scroll_wheel_factor = 30
+				margin = { top = 10 left = 10 bottom = 10 }
+
+				background = {
+					name = "Background"
+					quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+				}
+
+				gridboxtype = {
+					name = "dtm_exp_pal_grid"
+					position = { x = 0 y = 0 }
+					size = { width = 100%% height = 100%% }
+					slotsize = { width = 430 height = 30 }
+					format = "UPPER_LEFT"
+					max_slots_horizontal = 1
+				}
+			}
+
+			buttonType = {
+				name = "dtm_exp_aux_support_tab"
+				position = { x = 36 y = 230 }
+				spriteType = "GFX_sort_button_202x29"
+				buttonText = "group_support_title"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "DTM_EXP_SUP_HEADER_TT"
+			}
+
+			buttonType = {
+				name = "dtm_exp_aux_reg_tab"
+				position = { x = 253 y = 230 }
+				spriteType = "GFX_sort_button_202x29"
+				buttonText = "REGIMENTAL_SUPPORT_HEADER"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "DTM_EXP_REGPAL_HEADER_TT"
+			}
+		}
+
+		# Native-style lower action bar: source/reset on left, final action on right.
+		buttonType = {
+			name = "dtm_exp_scan"
+			position = { x = 0 y = 556 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_EXP_SCAN"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EXP_SCAN_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_exp_clear"
+			position = { x = 231 y = 556 }
+			quadTextureSprite = "GFX_button_reset_123x34"
+			buttonText = "DTM_EXP_CLEAR"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EXP_CLEAR_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_exp_addcountry"
+			position = { x = 690 y = 556 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_ADD_TO_COUNTRY"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_ADD_TO_COUNTRY_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_exp_export"
+			position = { x = 921 y = 556 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_EXP_EXPORT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EXP_EXPORT_TT"
+			clicksound = click_default
+		}
+
+	}
+
+	# Designer support palette tab. Separate scripted GUI windows are used here
+	# because nested scripted-GUI container visibility is unreliable in HOI4.
+	containerWindowType = {
+		name = "dtm_exp_spal_area"
+		position = { x = 697 y = 446 }
+		size = { width = 470 height = 178 }
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 30
+		margin = { top = 10 left = 10 bottom = 10 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+		}
+
+		gridboxtype = {
+			name = "dtm_exp_spal_grid"
+			position = { x = 0 y = 0 }
+			size = { width = 100%% height = 100%% }
+			slotsize = { width = 430 height = 30 }
+			format = "UPPER_LEFT"
+			max_slots_horizontal = 1
+		}
+	}
+
+	# Designer regimental support palette tab.
+	containerWindowType = {
+		name = "dtm_exp_rpal_area"
+		position = { x = 697 y = 446 }
+		size = { width = 470 height = 178 }
+		verticalScrollbar = "right_vertical_slider"
+		smooth_scrolling = yes
+		scroll_wheel_factor = 30
+		margin = { top = 10 left = 10 bottom = 10 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+		}
+
+		gridboxtype = {
+			name = "dtm_exp_rpal_grid"
+			position = { x = 0 y = 0 }
+			size = { width = 100%% height = 100%% }
+			slotsize = { width = 430 height = 30 }
+			format = "UPPER_LEFT"
+			max_slots_horizontal = 1
+		}
+	}
+
+	# Export settings form popup. Name/description are picked from scrollable
+	# lists because HOI4 scripted GUIs have no text-input element (and script
+	# variables cannot hold strings). The left column is the template-emblem
+	# picker (every vanilla counter emblem, all green by default); the other
+	# form controls share one left edge beside it.
+	containerWindowType = {
+		name = "dtm_exp_form_popup"
+		position = { x = 160 y = 40 }
+		size = { width = 880 height = 640 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		containerWindowType = {
+			name = "dtm_expf_header_bar"
+			position = { x = 12 y = 8 }
+			size = { width = 856 height = 38 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_header"
+			position = { x = 28 y = 14 }
+			font = "hoi_20bs"
+			text = "DTM_EXP_FORM_HEADER"
+			format = left
+			maxWidth = 564
+			maxHeight = 28
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_help"
+			position = { x = 28 y = 44 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_HELP"
+			format = left
+			maxWidth = 564
+			maxHeight = 84
+			alwaystransparent = yes
+		}
+
+		# Divider separating the instructions from the form controls below.
+		iconType = {
+			name = "dtm_expf_divider"
+			position = { x = 53 y = 148 }
+			spriteType = "GFX_divider"
+			alwaystransparent = yes
+		}
+
+		# --- Emblem picker: left column, 2 emblems per row, full form height ---
+		instantTextBoxType = {
+			name = "dtm_expf_icon_label"
+			position = { x = 28 y = 162 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_ICON_LABEL"
+			format = left
+			maxWidth = 180
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		# Currently selected emblem, updated by DTM_GetExpfIconSel; the textbox
+		# shows "Default" instead when the Default option (-1) is selected.
+		iconType = {
+			name = "dtm_expf_icon_preview"
+			position = { x = 225 y = 173 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.55
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_icon_sel_text"
+			position = { x = 190 y = 164 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_ICON_SEL_TEXT"
+			format = centre
+			maxWidth = 70
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_expf_icon_area"
+			position = { x = 28 y = 186 }
+			size = { width = 212 height = 424 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 10 left = 10 bottom = 10 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+			}
+
+			gridboxtype = {
+				name = "dtm_expf_icon_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 92 height = 54 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 2
+			}
+		}
+
+		# --- Name: two scrollable word lists (prefix + core word) ---
+		instantTextBoxType = {
+			name = "dtm_expf_name_label"
+			position = { x = 278 y = 162 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_NAME_LABEL"
+			format = left
+			maxWidth = 564
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_expf_na_area"
+			position = { x = 278 y = 186 }
+			size = { width = 250 height = 120 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 10 left = 10 bottom = 10 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+			}
+
+			gridboxtype = {
+				name = "dtm_expf_na_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 202 height = 30 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		containerWindowType = {
+			name = "dtm_expf_nb_area"
+			position = { x = 592 y = 186 }
+			size = { width = 250 height = 120 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 10 left = 10 bottom = 10 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+			}
+
+			gridboxtype = {
+				name = "dtm_expf_nb_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 202 height = 30 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_name_preview"
+			position = { x = 592 y = 334 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_NAME_PREVIEW"
+			format = left
+			maxWidth = 250
+			maxHeight = 120
+			alwaystransparent = yes
+		}
+
+		# --- Description: scrollable list + merged title/description preview ---
+		instantTextBoxType = {
+			name = "dtm_expf_desc_label"
+			position = { x = 278 y = 314 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_DESC_LABEL"
+			format = left
+			maxWidth = 564
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_expf_desc_area"
+			position = { x = 278 y = 334 }
+			size = { width = 250 height = 120 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 10 left = 10 bottom = 10 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+			}
+
+			gridboxtype = {
+				name = "dtm_expf_desc_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 202 height = 30 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		# --- Type / Stage toggle-button rows ---
+		instantTextBoxType = {
+			name = "dtm_expf_type_label"
+			position = { x = 278 y = 460 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_TYPE_LABEL"
+			format = left
+			maxWidth = 564
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "dtm_expf_type1"
+			position = { x = 278 y = 482 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_CAT_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_type2"
+			position = { x = 368 y = 482 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_CAT_2"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_type3"
+			position = { x = 458 y = 482 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_CAT_3"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_type4"
+			position = { x = 548 y = 482 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_CAT_4"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_type5"
+			position = { x = 638 y = 482 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_CAT_5"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_stage_label"
+			position = { x = 278 y = 518 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_STAGE_LABEL"
+			format = left
+			maxWidth = 564
+			maxHeight = 22
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "dtm_expf_stage1"
+			position = { x = 278 y = 540 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_1"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_stage2"
+			position = { x = 368 y = 540 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_2"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "dtm_expf_stage3"
+			position = { x = 458 y = 540 }
+			spriteType = "GFX_sort_button_83x29"
+			buttonText = "DTM_STAGE_3"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "dtm_expf_confirm"
+			position = { x = 278 y = 576 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_EXP_EXPORT"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EXP_FORM_CONFIRM_TT"
+			clicksound = click_default
+		}
+
+		# Right-aligned: right edge flush with the name/preview column (x 842).
+		buttonType = {
+			name = "dtm_expf_cancel"
+			position = { x = 719 y = 576 }
+			quadTextureSprite = "GFX_button_reset_123x34"
+			buttonText = "DTM_EXP_FORM_CANCEL"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+	}
+
+	# --- Export form: name-prefix picker row ---
+	containerWindowType = {
+		name = "dtm_expf_na_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_expf_na_row_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_202x29_button"
+			pdx_tooltip = "DTM_EXP_FORM_NA_ROW_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_na_row_text"
+			position = { x = 12 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_NA_ROW"
+			format = left
+			maxWidth = 184
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Export form: name-word picker row ---
+	containerWindowType = {
+		name = "dtm_expf_nb_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_expf_nb_row_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_202x29_button"
+			pdx_tooltip = "DTM_EXP_FORM_NB_ROW_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_nb_row_text"
+			position = { x = 12 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_NB_ROW"
+			format = left
+			maxWidth = 184
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Export form: description picker row ---
+	containerWindowType = {
+		name = "dtm_expf_desc_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 202 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_expf_desc_row_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_202x29_button"
+			pdx_tooltip = "DTM_EXP_FORM_DESC_ROW_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		instantTextBoxType = {
+			name = "dtm_expf_desc_row_text"
+			position = { x = 12 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_DESC_ROW"
+			format = left
+			maxWidth = 184
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Export form: emblem picker cell (emblem sprite set by properties) ---
+	containerWindowType = {
+		name = "dtm_expf_icon_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 92 height = 54 }
+		clipping = no
+
+		# Native designer subunit plate, stretched up exactly like the detail
+		# preview cells (buttons render sprites at natural size or larger -
+		# shrinking is ignored, and no ~80px 2-frame button sprite exists).
+		# Frame 2 = flat riveted plate, frame 1 = boxed (the selected emblem).
+		buttonType = {
+			name = "dtm_expf_icon_row_btn"
+			position = { x = 0 y = 5 }
+			size = { x = 76 y = 44 }
+			quadTextureSprite = "GFX_div_subunit_item_bg"
+			pdx_tooltip = "DTM_EXP_FORM_ICON_ROW_TT"
+			clicksound = click_default
+			frame = 2
+			scale = 1.2
+		}
+
+		iconType = {
+			name = "dtm_expf_icon_row_icon"
+			position = { x = 38 y = 22 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.75
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		# "Default" label on the Default cell (empty string on emblem cells).
+		# Left-format textboxes position reliably inside list entries (centre
+		# ones anchor wrong), so this is placed by hand: nudge x/y to fine-tune.
+		instantTextBoxType = {
+			name = "dtm_expf_icon_row_text"
+			position = { x = 13 y = 14 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_FORM_ICON_ROW_TEXT"
+			format = left
+			maxWidth = 70
+			maxHeight = 20
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# Scope-backed army selector popup. It is a separate scripted GUI window
+	# because nested container visibility is unreliable.
+	containerWindowType = {
+		name = "dtm_exp_source_popup"
+		position = { x = 92 y = 196 }
+		size = { width = 506 height = 312 }
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window"
+		}
+
+		containerWindowType = {
+			name = "dtm_exp_source_header_bar"
+			position = { x = 12 y = 8 }
+			size = { width = 482 height = 38 }
+
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_header_1"
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_source_header"
+			position = { x = 20 y = 14 }
+			font = "hoi_20bs"
+			text = "DTM_EXP_SOURCE_HEADER"
+			format = left
+			maxWidth = 466
+			maxHeight = 28
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_source_help"
+			position = { x = 20 y = 43 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_SOURCE_HELP"
+			format = left
+			maxWidth = 466
+			maxHeight = 38
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "dtm_exp_source_area"
+			position = { x = 20 y = 88 }
+			size = { width = 466 height = 140 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 10 left = 10 bottom = 10 }
+
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window_1_scrollbar"
+			}
+
+			gridboxtype = {
+				name = "dtm_exp_source_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 100%% height = 100%% }
+				slotsize = { width = 430 height = 30 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_source_empty"
+			position = { x = 36 y = 135 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_SOURCE_EMPTY"
+			format = center
+			maxWidth = 420
+			maxHeight = 44
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_source_summary"
+			position = { x = 20 y = 238 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_SOURCE_SUMMARY"
+			format = left
+			maxWidth = 466
+			maxHeight = 24
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "dtm_exp_source_refresh"
+			position = { x = 20 y = 268 }
+			quadTextureSprite = "GFX_button_221x34"
+			buttonText = "DTM_EXP_SOURCE_REFRESH"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "DTM_EXP_SOURCE_REFRESH_TT"
+			clicksound = click_default
+		}
+
+		buttonType = {
+			name = "dtm_exp_source_close"
+			position = { x = 363 y = 268 }
+			quadTextureSprite = "GFX_button_reset_123x34"
+			buttonText = "CLOSE"
+			buttonFont = "hoi_18mbs"
+			clicksound = click_default
+		}
+	}
+
+	# --- Template list row: template emblem, name, stage + XP meta column ------
+	containerWindowType = {
+		name = "dtm_list_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 414 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_row_select"
+			position = { x = 0 y = 0 }
+			size = { x = 412 y = 29 }
+			spriteType = "GFX_sort_button_428x29_button"
+			pdx_tooltip = "DTM_ROW_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		# Category icon, shown only when the template's emblem is Default (-1).
+		iconType = {
+			name = "dtm_row_default_icon"
+			position = { x = 18 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_row_template_icon"
+			position = { x = 18 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.38
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		# Design rows put the vanilla designer role icon where a template row puts
+		# its emblem. One scale has to serve three shapes - tank badges are 35x35,
+		# ship role frames 35x38, plane silhouettes a wide 57x21 - so 0.6 is the
+		# largest that keeps the plane icon clear of dtm_row_name at x = 36.
+		# Tune the size here and nowhere else.
+		iconType = {
+			name = "dtm_row_role_icon"
+			position = { x = 18 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.6
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_row_name"
+			position = { x = 36 y = 5 }
+			font = "hoi_18mbs"
+			text = "DTM_ROW_NAME"
+			format = left
+			maxWidth = 230
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_row_meta"
+			position = { x = 270 y = 6 }
+			font = "hoi_16mbs"
+			text = "DTM_ROW_META"
+			format = right
+			maxWidth = 130
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Design detail: one module slot (read-only) -----------------------------
+	# Icon-only, like the native designer: the plate carries the module icon and
+	# the name lives in the tooltip. GFX_equipment_module_bg is 76x47 against a
+	# 73 column pitch, so neighbouring plates butt together as they do in vanilla.
+	# The two rows are separate grids over separate arrays, because a grid entry
+	# can only index its own array with ^i.
+	containerWindowType = {
+		name = "dtm_dsg_row1_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 73 height = 47 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_dsg_row1_bg"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_equipment_module_bg"
+			pdx_tooltip = "DTM_DSG_MOD_TT"
+		}
+
+		iconType = {
+			name = "dtm_dsg_row1_icon"
+			position = { x = 38 y = 23 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		# Shown on a module whose technology is not researched, the way the
+		# Template Library marks an unavailable battalion.
+		iconType = {
+			name = "dtm_dsg_row1_err"
+			position = { x = 38 y = 23 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "dtm_dsg_row2_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 73 height = 47 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_dsg_row2_bg"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_equipment_module_bg"
+			pdx_tooltip = "DTM_DSG_MOD_TT2"
+		}
+
+		iconType = {
+			name = "dtm_dsg_row2_icon"
+			position = { x = 38 y = 23 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		# Shown on a module whose technology is not researched, the way the
+		# Template Library marks an unavailable battalion.
+		iconType = {
+			name = "dtm_dsg_row2_err"
+			position = { x = 38 y = 23 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+	# --- Export source selector row --------------------------------------------
+	containerWindowType = {
+		name = "dtm_exp_source_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 430 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_exp_source_select"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_428x29_button"
+			pdx_tooltip = "DTM_EXP_SOURCE_ROW_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		instantTextBoxType = {
+			name = "dtm_exp_source_name"
+			position = { x = 14 y = 5 }
+			font = "hoi_18mbs"
+			text = "DTM_EXP_SOURCE_ROW"
+			format = left
+			maxWidth = 398
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Detail preview: battalion cell (read-only, same look as the Designer).
+	# The bg sprite is the native designer's: frame 1 boxed unit (with the
+	# horizontal connector line linking the columns), frame 2 empty riveted
+	# plate. Frames are driven from dtm_det_cellbgf via scripted-gui properties.
+	containerWindowType = {
+		name = "dtm_det_cell_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 102 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_det_cell_bg"
+			position = { x = 7 y = 3 }
+			size = { x = 96 y = 44 }
+			quadTextureSprite = "GFX_div_unit_item_bg_wide"
+			pdx_tooltip = "DTM_DET_CELL_TT"
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_det_cell_icon"
+			position = { x = 58 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.9
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_det_cell_err"
+			position = { x = 58 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Detail preview: support company slot (read-only) -----------------------
+	containerWindowType = {
+		name = "dtm_det_sup_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 82 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_det_sup_bg"
+			position = { x = 8 y = 8 }
+			size = { x = 76 y = 44 }
+			quadTextureSprite = "GFX_div_subunit_item_bg"
+			pdx_tooltip = "DTM_DET_SUP_TT"
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_det_sup_icon"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.8
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_det_sup_err"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Detail preview: regimental support slot (read-only) --------------------
+	containerWindowType = {
+		name = "dtm_det_reg_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 82 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_det_reg_bg"
+			position = { x = 8 y = 8 }
+			size = { x = 76 y = 44 }
+			quadTextureSprite = "GFX_div_subunit_item_bg"
+			pdx_tooltip = "DTM_DET_REG_TT"
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_det_reg_icon"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.75
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_det_reg_err"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Battalion matrix cell ---------------------------------------------------
+	# Native designer look: GFX_div_unit_item_bg_wide frame 1 is the boxed unit
+	# slot with the horizontal connector line linking the regiment columns,
+	# frame 2 the riveted empty plate. Frame comes from dtm_exp_cellbgf.
+	containerWindowType = {
+		name = "dtm_exp_cell_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 102 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_cell_btn"
+			position = { x = 7 y = 3 }
+			size = { x = 96 y = 44 }
+			quadTextureSprite = "GFX_div_unit_item_bg_wide"
+			pdx_tooltip = "DTM_CELL_TT"
+			clicksound = click_default
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_cell_icon"
+			position = { x = 58 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_cell_err"
+			position = { x = 58 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Support company slot --------------------------------------------------
+	containerWindowType = {
+		name = "dtm_exp_supslot_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 82 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_supslot_btn"
+			position = { x = 8 y = 8 }
+			size = { x = 76 y = 44 }
+			quadTextureSprite = "GFX_div_subunit_item_bg"
+			pdx_tooltip = "DTM_SUPSLOT_TT"
+			clicksound = click_default
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_supslot_icon"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.8
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_supslot_err"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Regimental support slot (one per regiment column) ----------------------
+	containerWindowType = {
+		name = "dtm_exp_regslot_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 82 height = 48 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_regslot_btn"
+			position = { x = 8 y = 8 }
+			size = { x = 76 y = 44 }
+			quadTextureSprite = "GFX_div_subunit_item_bg"
+			pdx_tooltip = "DTM_REGSLOT_TT"
+			clicksound = click_default
+			frame = 2
+		}
+
+		iconType = {
+			name = "dtm_regslot_icon"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.75
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		iconType = {
+			name = "dtm_regslot_err"
+			position = { x = 40 y = 24 }
+			spriteType = "GFX_production_prohibition_sign_icon"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Battalion palette row -------------------------------------------------
+	containerWindowType = {
+		name = "dtm_exp_pal_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 430 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_pal_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_428x29_button"
+			pdx_tooltip = "DTM_PAL_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		iconType = {
+			name = "dtm_pal_icon"
+			position = { x = 22 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_pal_name"
+			position = { x = 48 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_LINE_NAME_TEXT"
+			format = left
+			maxWidth = 366
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Support company palette row ------------------------------------------
+	containerWindowType = {
+		name = "dtm_exp_spal_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 430 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_spal_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_428x29_button"
+			pdx_tooltip = "DTM_SPAL_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		iconType = {
+			name = "dtm_spal_icon"
+			position = { x = 22 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_spal_name"
+			position = { x = 48 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_SUP_NAME_TEXT"
+			format = left
+			maxWidth = 366
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	# --- Regimental support palette row -----------------------------------------
+	# Regimental support only ships medium sprites, so scale them to match the
+	# small battalion/support palette icons.
+	containerWindowType = {
+		name = "dtm_exp_rpal_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 430 height = 30 }
+		clipping = no
+
+		buttonType = {
+			name = "dtm_rpal_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_sort_button_428x29_button"
+			pdx_tooltip = "DTM_RPAL_TT"
+			clicksound = click_default
+			frame = 1
+		}
+
+		iconType = {
+			name = "dtm_rpal_icon"
+			position = { x = 22 y = 15 }
+			spriteType = "GFX_DTM_empty"
+			scale = 0.55
+			centerposition = yes
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "dtm_rpal_name"
+			position = { x = 48 y = 5 }
+			font = "hoi_16mbs"
+			text = "DTM_EXP_REG_NAME_TEXT"
+			format = left
+			maxWidth = 366
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

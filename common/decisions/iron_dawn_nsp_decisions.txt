@@ -1,0 +1,154 @@
+# Iron Dawn: New Spain, Cuba's formable, in the Form New Nation category
+formable_nations_mod_category = {
+
+	iron_dawn_nsp_form = {
+		icon = iron_dawn_nsp
+		allowed = { original_tag = CUB }
+		on_map_mode = decision_view_only
+
+		highlight_states = {
+			highlight_state_targets = { state = 315 state = 1113 state = 277 state = 474 state = 475 state = 476 state = 477 state = 478 state = 479 state = 480 state = 481 state = 482 state = 483 state = 484 state = 485 state = 313 state = 311 state = 312 state = 1087 state = 1088 state = 314 state = 317 state = 316 state = 304 state = 685 state = 375 state = 376 state = 377 state = 378 state = 379 state = 380 state = 382 state = 366 state = 318 state = 319 state = 686 state = 689 state = 371 }
+		}
+
+		visible = {
+			NOT = { has_country_flag = iron_dawn_nsp_formed }
+		}
+
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_cuba_tt
+				315 = { controls_or_subject_of = yes }
+				1113 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_mexico_tt
+				277 = { controls_or_subject_of = yes }
+				474 = { controls_or_subject_of = yes }
+				475 = { controls_or_subject_of = yes }
+				476 = { controls_or_subject_of = yes }
+				477 = { controls_or_subject_of = yes }
+				478 = { controls_or_subject_of = yes }
+				479 = { controls_or_subject_of = yes }
+				480 = { controls_or_subject_of = yes }
+				481 = { controls_or_subject_of = yes }
+				482 = { controls_or_subject_of = yes }
+				483 = { controls_or_subject_of = yes }
+				484 = { controls_or_subject_of = yes }
+				485 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_central_tt
+				313 = { controls_or_subject_of = yes }
+				311 = { controls_or_subject_of = yes }
+				312 = { controls_or_subject_of = yes }
+				1087 = { controls_or_subject_of = yes }
+				1088 = { controls_or_subject_of = yes }
+				314 = { controls_or_subject_of = yes }
+				317 = { controls_or_subject_of = yes }
+				316 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_panama_tt
+				304 = { controls_or_subject_of = yes }
+				685 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_north_tt
+				375 = { controls_or_subject_of = yes }
+				376 = { controls_or_subject_of = yes }
+				377 = { controls_or_subject_of = yes }
+				378 = { controls_or_subject_of = yes }
+				379 = { controls_or_subject_of = yes }
+				380 = { controls_or_subject_of = yes }
+				382 = { controls_or_subject_of = yes }
+				366 = { controls_or_subject_of = yes }
+			}
+			custom_trigger_tooltip = { tooltip = is_puppet_tt OR = { is_subject = no has_global_flag = puppets_allowed } }
+		}
+
+		priority = 10
+		fire_only_once = yes
+		cost = 0
+
+		ai_will_do = {
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_nsp_form|"
+			set_country_flag = IRON_DAWN_formed_a_nation
+			set_country_flag = iron_dawn_nsp_formed
+			iron_dawn_nsp_set_tag = yes
+			custom_effect_tooltip = iron_dawn_nsp_cores_tt
+			hidden_effect = {
+				sound_effect = complete_focus
+				315 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1113 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				277 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				474 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				475 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				476 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				477 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				478 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				479 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				480 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				481 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				482 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				483 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				484 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				485 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				313 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				311 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				312 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1087 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				1088 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				314 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				317 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				316 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				304 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				685 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				375 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				376 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				377 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				378 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				379 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				380 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				382 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				366 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				318 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				319 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				686 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				689 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				371 = { if = { limit = { is_owned_by = ROOT NOT = { is_core_of = ROOT } } add_core_of = ROOT } }
+				iron_dawn_sub_refresh = yes
+			}
+		}
+	}
+
+	# after New Spain: Spain in Europe becomes core too, repeatable so land taken later counts
+	iron_dawn_nsp_spain = {
+		icon = iron_dawn_nsp
+		allowed = { original_tag = CUB }
+		on_map_mode = decision_view_only
+		highlight_states = { highlight_state_targets = { state = 41 state = 165 state = 166 state = 167 state = 168 state = 169 state = 170 state = 171 state = 172 state = 173 state = 174 state = 175 state = 176 state = 177 state = 178 state = 788 state = 789 state = 790 state = 791 state = 792 state = 793 state = 794 state = 1143 state = 1144 } }
+		visible = { has_country_flag = iron_dawn_nsp_formed }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_nsp_spain_own_tt
+				any_owned_state = { OR = { state = 41 state = 165 state = 166 state = 167 state = 168 state = 169 state = 170 state = 171 state = 172 state = 173 state = 174 state = 175 state = 176 state = 177 state = 178 state = 788 state = 789 state = 790 state = 791 state = 792 state = 793 state = 794 state = 1143 state = 1144 } NOT = { is_core_of = ROOT } }
+			}
+		}
+		priority = 10
+		cost = 0
+		ai_will_do = { base = 10 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_nsp_spain|"
+			custom_effect_tooltip = iron_dawn_nsp_spain_tt
+			hidden_effect = {
+				sound_effect = complete_focus
+				every_owned_state = {
+					limit = { OR = { state = 41 state = 165 state = 166 state = 167 state = 168 state = 169 state = 170 state = 171 state = 172 state = 173 state = 174 state = 175 state = 176 state = 177 state = 178 state = 788 state = 789 state = 790 state = 791 state = 792 state = 793 state = 794 state = 1143 state = 1144 } NOT = { is_core_of = ROOT } }
+					add_core_of = ROOT
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,67 @@
+
+on_actions = {
+
+	on_daily_ENG = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+					NOT = { tag = ENG }
+					NOT = { tag = FRA }
+					NOT = { is_subject_of = ENG }
+					NOT = { is_subject_of = FRA }
+					OR = {
+						is_in_faction_with = ENG
+						ENG = { has_guaranteed = PREV }
+					}
+				}
+				ENG = {
+					if = {
+						limit = { PREV = { is_in_faction_with = ENG } }
+						remove_from_faction = PREV
+					}
+					if = {
+						limit = { has_guaranteed = PREV }
+						diplomatic_relation = {
+							country = PREV
+							relation = guarantee
+							active = no
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_FRA = {
+		effect = {
+			every_country = {
+				limit = {
+					is_ai = yes
+					NOT = { tag = FRA }
+					NOT = { tag = ENG }
+					NOT = { is_subject_of = FRA }
+					NOT = { is_subject_of = ENG }
+					OR = {
+						is_in_faction_with = FRA
+						FRA = { has_guaranteed = PREV }
+					}
+				}
+				FRA = {
+					if = {
+						limit = { PREV = { is_in_faction_with = FRA } }
+						remove_from_faction = PREV
+					}
+					if = {
+						limit = { has_guaranteed = PREV }
+						diplomatic_relation = {
+							country = PREV
+							relation = guarantee
+							active = no
+						}
+					}
+				}
+			}
+		}
+	}
+}

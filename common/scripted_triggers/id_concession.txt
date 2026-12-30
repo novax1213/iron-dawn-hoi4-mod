@@ -1,0 +1,34 @@
+idc_free = { NOT = { has_country_flag = idc_pending } }
+idc_terms_valid = {
+ has_variable = idc_target
+ check_variable = { idc_kind > 0 }
+ check_variable = { idc_qty > 0 }
+ NOT = { has_war_with = var:idc_target }
+ check_variable = { idc_fee > 0 }
+ check_variable = { idc_fee < 6 }
+ set_temp_variable = { idc_need = idc_fee }
+ subtract_from_temp_variable = { idc_need = idc_old_fee }
+ OR = {
+  check_variable = { idc_need < 1 }
+  NOT = { check_variable = { num_of_civilian_factories_available_for_projects < idc_need } }
+ }
+ var:idc_target = { exists = yes }
+ NOT = { check_variable = { idc_qty > idc_qty_limit } }
+ check_variable = { idc_qty_limit > 0 }
+}
+idc_can_offer = {
+ idc_free = yes
+ idc_terms_valid = yes
+ var:idc_target = { idc_free = yes }
+}
+idc_waiting = {
+ has_country_flag = idc_incoming
+ has_country_flag = idc_pending
+ has_variable = idc_partner
+ var:idc_partner = {
+  exists = yes
+  has_country_flag = idc_pending
+  NOT = { has_country_flag = idc_incoming }
+  var:idc_target = { tag = PREV.PREV }
+ }
+}

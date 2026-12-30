@@ -1,0 +1,215 @@
+add_namespace = GOE_RAJ_gulf
+
+country_event = {
+	id = GOE_RAJ_gulf.1
+	title = GOE_RAJ_gulf.1.t
+	desc = GOE_RAJ_gulf.1.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { #Grant the request
+		name = GOE_RAJ_gulf.1.a
+
+		ai_chance = {
+			base = 1
+		}
+
+		FROM = {
+			transfer_state = 658
+			transfer_state = 659
+			transfer_state = 765
+			transfer_state = 1014
+
+			658 = { add_core_of = IAD } # Trucial States
+			659 = { add_core_of = IAD } # Hadhramaut
+			765 = { add_core_of = IAD } # Qatar
+			1014 = { add_core_of = IAD } # Bahrain
+
+			# Umman topraklari: 294 Oman, 1015 Interior Oman, 1016 Dhofar.
+			# Kuklanin cekirdegi olur; Ingiltere elindeyse hemen devredilir, Umman elindeyse birlesme teklifiyle gelir.
+			294 = { add_core_of = IAD } # Oman
+			if = {
+				limit = { 294 = { is_owned_by = ROOT } } # ROOT = Ingiltere
+				transfer_state = 294
+			}
+			1015 = { add_core_of = IAD } # Interior Oman
+			if = {
+				limit = { 1015 = { is_owned_by = ROOT } } # ROOT = Ingiltere
+				transfer_state = 1015
+			}
+			1016 = { add_core_of = IAD } # Dhofar
+			if = {
+				limit = { 1016 = { is_owned_by = ROOT } } # ROOT = Ingiltere
+				transfer_state = 1016
+			}
+
+			if = {
+				limit = {
+					OMA = {
+						exists = yes
+					}
+				}
+				OMA = {
+					every_owned_state = { add_core_of = IAD } # Umman topraklari kuklanin cekirdegi olsun
+				}
+			}
+
+			release_puppet = IAD
+			set_autonomy = {
+				target = IAD
+				autonomy_state = autonomy_IRON_DAWN_raj_dependency # Kukla seviyesi: Raj Dependency
+			}
+
+			save_event_target_as = iron_dawn_iad_overlord
+			if = {
+				limit = { is_in_faction = yes }
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = IAD
+				}
+				else = {
+					every_country = {
+						limit = {
+							is_faction_leader = yes
+							is_in_faction_with = event_target:iron_dawn_iad_overlord
+						}
+						add_to_faction = IAD
+					}
+				}
+			}
+		}
+
+		# Kukla kurulduktan sonra butun Arap dunyasi kuklanin cekirdegi olur
+		hidden_effect = {
+			every_state = {
+				limit = {
+					OR = {
+						is_core_of = SAU
+						is_core_of = YEM
+						is_core_of = FSA
+						is_core_of = OMA
+						is_core_of = IMO
+						is_core_of = UAE
+						is_core_of = QAT
+						is_core_of = BHR
+						is_core_of = KUW
+						is_core_of = IRQ
+						is_core_of = SYR
+						is_core_of = LEB
+						is_core_of = JOR
+						is_core_of = PAL
+						is_core_of = EGY
+						is_core_of = SUD
+						is_core_of = LBA
+						is_core_of = TUN
+						is_core_of = ALG
+						is_core_of = MOR
+						is_core_of = MRT
+					}
+				}
+				add_core_of = IAD
+			}
+		}
+		custom_effect_tooltip = IRON_DAWN_IAD_arab_cores_tt
+
+		hidden_effect = {
+			FROM = { country_event = { id = GOE_RAJ_gulf.2 hours = 4 random_hours = 2 } }
+		}
+	}
+
+	option = { #Refuse
+		name = GOE_RAJ_gulf.1.b
+
+		ai_chance = {
+			base = 0
+		}
+	}
+}
+
+country_event = {
+	id = GOE_RAJ_gulf.2
+	title = GOE_RAJ_gulf.2.t
+	desc = GOE_RAJ_gulf.2.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { OMA = { exists = yes } }
+			OMA = { country_event = GOE_RAJ_gulf.3 }
+		}
+		hidden_effect = {
+			if = {
+				limit = {
+					IAD = {
+						exists = yes
+						is_subject_of = ROOT
+					}
+				}
+				set_autonomy = {
+					target = IAD
+					autonomy_state = autonomy_IRON_DAWN_raj_dependency
+				}
+			}
+			if = {
+				limit = {
+					is_in_faction = yes
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					add_to_faction = IAD
+				}
+				else = {
+					every_country = {
+						limit = {
+							is_faction_leader = yes
+							is_in_faction_with = ROOT
+						}
+						add_to_faction = IAD
+					}
+				}
+			}
+		}
+	}
+
+	option = {
+		name = GOE_RAJ_gulf.2.a
+	}
+}
+
+country_event = {
+	id = GOE_RAJ_gulf.3
+	title = GOE_RAJ_gulf.3.t
+	desc = GOE_RAJ_gulf.3.desc
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = { # Kabul
+		name = GOE_RAJ_gulf.3.a
+		ai_chance = { base = 100 }
+		FROM = {
+			annex_country = { target = ROOT transfer_troops = yes }
+		}
+		if = {
+			limit = {
+				IAD = {
+					exists = yes
+					is_subject_of = FROM
+				}
+			}
+			every_state = {
+				limit = {
+					is_core_of = OMA
+					is_owned_by = FROM
+				}
+				IAD = { transfer_state = PREV }
+			}
+		}
+	}
+
+	option = { # Ret
+		name = GOE_RAJ_gulf.3.b
+		ai_chance = { base = 0 }
+		FROM = { country_event = iron_dawn_raj_annex.2 }
+	}
+}

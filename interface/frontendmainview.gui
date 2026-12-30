@@ -1,0 +1,1259 @@
+guiTypes = {
+
+	containerWindowType = {
+		name ="frontend_background"	# Iron Dawn TEST: without this window the engine may draw the live 3D map behind the menus
+		# Iron Dawn: the engine keeps this picture on in country selection, so it is a 1936 world map
+		position = { x=0 y =0 }
+		size = {
+			width = 1920
+			height = 1440
+			min = { width = 100% height = 100% }
+			max = { width = 100% height = 10000 }
+			preserve_aspect_ratio = yes
+		}
+		Orientation = center
+		Origo = center
+		clipping = no 
+		
+		# The frontend manager requires a background element. Its sprite is transparent.
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_frontend_bg"
+			alwaysTransparent = yes
+		}
+		
+	}
+	
+	containerWindowType = {
+		name = "owned_dlc_item"
+		size = { width = 70 height = 70 }
+		clipping = yes
+
+		iconType = {	# Iron Dawn: frame around the DLC medal (centre is transparent)
+			name = "reborn_dlc_frame"
+			spriteType = "GFX_reborn_dlc_frame_owned"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+
+		buttonType =	# Iron Dawn: the engine's DLC button, kept off screen; the medals are drawn by mainmenu_dlc_ownership
+		{
+			position = { x = -10000 y = -10000 }
+			name ="dlc_button"
+			spriteType = "GFX_reborn_cs_empty"
+		}
+
+		iconType = {	# Iron Dawn: the engine's glow, kept off screen
+			name = "glowup"
+			position = { x = -10000 y = -10000 }
+			spriteType = "GFX_spirit_glow"
+		}
+
+		buttonType = {	# Iron Dawn: the engine's ticks, kept off screen; reborn_dlc_mark shows owned / not owned
+			name = "owned_tick"
+			spriteType = "GFX_BPT_area_defense_setting_tick"
+			position = { x = -10000 y = -10000 }
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "enabled_tick"
+			spriteType = "GFX_general_check"
+			position = { x = -10000 y = -10000 }
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_dlc_mark"
+			spriteType = "GFX_reborn_dlc_tick"
+			position = { x = 46 y = 46 }
+			alwaysTransparent = yes
+		}
+	}
+	
+	containerWindowType = {
+		name = "change_background"
+		size = { width = 100 height = 40 }
+		position = { x = -20 y = -20 }
+		Orientation = lower_right
+		Origo = lower_right
+		hide = yes
+
+		buttonType = {
+			name ="change_background_button"
+			position = { x = -206 y = -24 }
+			
+			quadTextureSprite = "GFX_button_238x38"
+			buttonText = "CHANGE_BACKGROUND"
+			buttonFont = "hoi_24header"
+			Orientation = center
+			hide = yes
+		}
+
+		containerWindowType = {
+			name = "background_selection"
+			size = { width = 238 height = 700 }
+			position = { x = -156 y = -700 }
+			margin = { top = 18 bottom = 13 left = 8}
+
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window2_1b_border"
+			}
+			
+			checkboxType = {
+					name = "select_all_checkbox"
+					position = { x = 13 y = 0 }
+					quadTextureSprite ="GFX_generic_checkbox"
+					buttonText = ""
+					buttonFont = "Main_14_black"
+					clicksound = click_checkbox
+				}
+			instantTextBoxType={
+					position = {x = 53 y = 6 }
+					name = "select_all_label"
+					font = "hoi_18mbs"
+					borderSize = {x = 0 y = 0}	
+					maxWidth = 150
+					maxHeight = 18
+					text = "SELECT_ALL"	
+					orientation = "UPPER_LEFT"
+					format = left
+					
+			}
+						
+		containerWindowType = {
+			name = "background_selection_list"
+			size = { width = 230 height = 576 }
+			position = { x = 0 y = 90 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 63
+			smooth_scrolling = yes
+			background = {
+				name = "Background"
+				quadTextureSprite ="GFX_tiled_window_transparent"
+			}
+			
+				gridBoxType = {
+					position = { x = 9 y = 0 }
+					name = "available_backgrounds"
+					size = { width = 200 height = 0 }
+					slotsize = { width = 200 height = 150 }
+					max_slots_horizontal = 1		
+				}
+
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "available_background"
+		size = { width = 190 height = 140 }
+		position = { x = 0 y = 0 }
+		hide = yes
+
+		buttonType = {
+			name = "change_background_button"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+		
+		containerWindowType = {
+		name = "highlight"
+		size = { width = 192 height = 144 }
+			background = {
+				name = "glowup"
+				quadTextureSprite = "GFX_tiled_frame_selected"
+				alwaysTransparent = yes
+			}
+		}
+	}
+
+	containerWindowType = {
+		name = "unowned_dlc_item"
+		size = { width = 70 height = 70 }
+		clipping = yes
+
+		iconType = {	# Iron Dawn: frame around the DLC medal (centre is transparent)
+			name = "reborn_dlc_frame"
+			spriteType = "GFX_reborn_dlc_frame_unowned"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+
+		buttonType =	# Iron Dawn: the engine's DLC button, kept off screen; the medals are drawn by mainmenu_dlc_ownership
+		{
+			position = { x = -10000 y = -10000 }
+			name ="dlc_button"
+			spriteType = "GFX_reborn_cs_empty"
+		}
+
+		buttonType = {	# Iron Dawn: the engine's ticks, kept off screen; reborn_dlc_mark shows owned / not owned
+			name = "owned_tick"
+			spriteType = "GFX_BPT_area_defense_setting_tick"
+			position = { x = -10000 y = -10000 }
+			alwaysTransparent = yes
+		}
+
+		buttonType = {
+			name = "enabled_tick"
+			spriteType = "GFX_general_check"
+			position = { x = -10000 y = -10000 }
+			alwaysTransparent = yes
+		}
+
+		iconType = {
+			name = "reborn_dlc_mark"
+			spriteType = "GFX_reborn_dlc_cross"
+			position = { x = 46 y = 46 }
+			alwaysTransparent = yes
+		}
+	}
+
+	### MAIN MENU PANEL (DLC Ownership) 
+	containerWindowType = {
+		name  ="mainmenu_dlc_ownership"
+		# Iron Dawn: DLC ownership row aligned to the compact panels
+		position = { x = -468 y = 429 }
+		size = { width = 936 height = 78 }
+		Orientation = CENTER
+		origo = UPPER_LEFT
+
+		# Iron Dawn: the 12 DLC medals (the engine's list holds the 12 DLCs that have a medal, in this order),
+		# drawn under the engine's slots so each frame and tick/cross sits on top of its medal
+
+		gridBoxType = {
+			name = "potential_dlc_list"
+			position = { x = 0 y = 0 }
+			size = { width = 936 height = 78 }
+			slotsize = { width = 78 height = 78 }
+			max_slots_horizontal = 12
+			add_horizontal = yes
+			format = "UPPER_LEFT"
+		}
+	}
+	
+    ### MAIN MENU PANEL (upperright)
+	containerWindowType = {
+		name  ="mainmenu_panel_upperleft"
+		# Iron Dawn: full-screen and drawn under the menu panels. The menu video lives here (not in
+		# frontend_background) so it goes away with the main menu and the map shows in country selection.
+		# The engine hides this panel by sliding it to 'position'; at 0,0 it never left the screen.
+		position = { x=0 y=-4000 }
+		show_position = { x=0 y=0 }
+		animation_type = decelerated
+		animation_time = 250
+		size = { width = 100% height = 100% }
+		Orientation = UPPER_LEFT
+		Origo = UPPER_LEFT
+		clipping = no
+
+		iconType = {
+			name = "reborn_menu_vid_00"
+			spriteType = "GFX_reborn_menu_vid_00"
+			position = { x = -1312 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_01"
+			spriteType = "GFX_reborn_menu_vid_01"
+			position = { x = -1077 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_02"
+			spriteType = "GFX_reborn_menu_vid_02"
+			position = { x = -843 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_03"
+			spriteType = "GFX_reborn_menu_vid_03"
+			position = { x = -608 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_04"
+			spriteType = "GFX_reborn_menu_vid_04"
+			position = { x = -373 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_05"
+			spriteType = "GFX_reborn_menu_vid_05"
+			position = { x = -139 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_06"
+			spriteType = "GFX_reborn_menu_vid_06"
+			position = { x = 96 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_07"
+			spriteType = "GFX_reborn_menu_vid_07"
+			position = { x = 331 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_08"
+			spriteType = "GFX_reborn_menu_vid_08"
+			position = { x = 565 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_09"
+			spriteType = "GFX_reborn_menu_vid_09"
+			position = { x = 800 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_menu_vid_10"
+			spriteType = "GFX_reborn_menu_vid_10"
+			position = { x = 1035 y = -720 }
+			orientation = center
+			scale = 5.3333
+			alwaystransparent = yes
+		}
+
+		# Iron Dawn sidebar layout: video on the right, menu column on the left
+
+		containerWindowType = {
+			name = "reborn_screen_frame"
+			position = { x = 0 y = 0 }
+			size = { width = 100% height = 100% }
+			clipping = no
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_reborn_screen_frame"
+				alwaystransparent = yes
+			}
+		}
+
+
+		#instantTextBoxType={
+		#	name = "Version Name"
+		#	font = "hoi_24header"
+		#	position = { x = -150 y = -220 }
+		#	text = main_menu_version_text
+		#	maxWidth = 300
+		#	maxHeight = 160
+		#	alwaysTransparent = yes
+		#	format = center
+		#}
+
+		#ButtonType = {
+		#	name = "new_discord_button"
+		#	position = { x = 300 y = -260 }
+		#	quadTextureSprite ="GFX_discord_button2"	
+		#	pdx_tooltip = "Iron_Dawn_Developer_Discord"
+		#	web_link = "https://discord.gg/x2cmKGCkz2"
+		#	clicksound = click_default
+		#}
+		
+		# containerWindowType = {
+		# 	name = "EventWindow_News2"
+		# 	position = { x=-65 y=-210 }	
+		# 	size = { width = 528 height = 595 }
+		# 	#moveable = yes
+		# 	Orientation = CENTER
+		# 	show_sound = world_news_effect
+		# 	hide_sound = menu_close_window
+			
+		# 	background = {
+		# 		name = "Background2"	
+		# 		spriteType ="GFX_ef_menu_trans_tiled_window"
+		# 	}
+
+		# 	containerWindowType = {
+		# 		name = "top_Window2"
+		# 		position = { x=0 y=0 }	
+		# 		size = { width = 530 height =80 }
+		# 		Orientation = UPPER_LEFT		
+				
+		# 		background = { 
+		# 			name = "Background2"	
+		# 			spriteType ="GFX_ef_menu_trans_tiled_window"  
+		# 			alwaystransparent = yes
+		# 		}
+				
+		# 		instantTextBoxType = {
+		# 			name = "Title2"
+		# 			position = { x = 12 y = 22 }
+		# 			font = "hoi_36header"
+		# 			borderSize = {x = 0 y = 0}
+		# 			text = DEV_TITLE
+		# 			maxWidth = 490
+		# 			maxHeight = 32
+		# 			format = centre
+		# 		}
+		# 	}
+
+		# 	containerWindowType = {
+		# 		name = "midsection2"
+		# 		position = { x=0 y=30 }	
+		# 		size = { width = 580 height = 385 }
+		# 		Orientation = UPPER_LEFT
+			
+		# 		instantTextBoxType = {
+		# 			name = "Description2"
+		# 			position = { x = 39 y = 50 }
+		# 			font = "hoi_26mbs"
+		# 			borderSize = {x = 0 y = 0}
+		# 			text = DESC_TEXT
+		# 			maxWidth = 460
+		# 			maxHeight = 230
+		# 			format = left
+		# 		}	
+		# 	}			
+
+
+		# 	containerWindowType = {
+		# 		name = "bottom_Window2"
+		# 		position = { x=125 y=360 }	
+		# 		size = { width = 581 height = 405 }
+		# 		Orientation = LOWER_LEFT
+		# 		Origo = LOWER_LEFT
+
+		# 		buttonType = {
+		# 			name = "btn_minimize2"
+		# 			position = { x = 0 y = 0 }
+		# 			quadTextureSprite ="GFX_main_lobby_button"	
+		# 			buttonText = INFO_TEXT
+		# 			buttonFont = "hoi_24header"
+		# 			clicksound = click_default
+		# 			oversound = ui_menu_over
+		# 			web_link = "https://discord.com/channels/906250175377473537/924029556262862868"
+		# 		}
+		# 	}
+		# }		
+	}
+	
+	### MAIN MENU PANEL (upperright)
+	containerWindowType = {
+		name ="mainmenu_panel_upperright"
+		position = { x=200 y =-1 }
+		show_position = { x=-200 y =-1 }
+		animation_type = decelerated
+		animation_time = 1000					
+		size = { width = 256 height = 768}
+		Orientation = upper_right
+		Origo = upper_right
+		
+		
+
+		ButtonType = {
+			name = "achievements_button"
+			position = { x = -50 y = 25 }
+			quadTextureSprite ="achievements"
+			pdx_tooltip = "MENU_ACHIEVEMENTS"
+		}
+
+		#ButtonType = {
+		#	name ="frontend_dev_logo"
+		#	buttonText = "Discord"
+		#	buttonFont = "hoi_30header"
+		#	quadTextureSprite ="GFX_main_lobby_button"	
+		#	spriteType = "GFX_frontend_dev_logo"
+		#	position = { x= 280 y = 15 }
+		#	web_link = "https://discord.gg/fbWPf4D8QZ"
+		#	alwaystransparent = no
+		#}
+		
+		ButtonType = {
+			name ="pdx_int_logo"
+			spriteType = "GFX_pdx_int_logo"
+			position = { x= -10000 y = -10000 }	# Iron Dawn: replaced by the Join Discord menu button
+			web_link = "https://giris.iron_dawn-reborn.workers.dev/oyun" # Iron Dawn: join our Discord through the bot (Discord login + Steam check gives the Steam role); no invite link is shown
+		}
+		
+		#ButtonType = {
+		#	name ="pdx_int_logo2"
+		#	buttonText = "Discord"
+		#	buttonFont = "hoi_30header"
+		#	position = { x= 240 y = 15 }
+		#	web_link = "https://discord.gg/fbWPf4D8QZ"
+		#}  		
+		
+	}
+
+	### SINGLE PLAYER MENU (Iron Dawn: same look as the main menu panel)
+	containerWindowType = {
+		name = "mainmenu_single_player"
+		position = { x = -515 y = 145 }
+		size = { width = 1030 height = 405 }
+		Origo = UPPER_LEFT
+		Orientation = CENTER
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_reborn_menu_panel_bg"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "iron_dawn_compact_card"
+			spriteType = "GFX_iron_dawn_compact_card"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "iron_dawn_compact_dlc_title"
+			position = { x = 47 y = 248 }
+			font = "hoi_20bs"
+			text = "REBORN_FE_DLC_TITLE"
+			format = left
+			maxWidth = 455
+			maxHeight = 26
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_mod_version"
+			position = { x = 47 y = 370 }
+			font = "hoi_18b"
+			text = "REBORN_MOD_VERSION"
+			maxWidth = 330
+			maxHeight = 24
+			format = left
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_kizilelma_logo_sp"
+			spriteType = "GFX_reborn_kizilelma_logo"
+			position = { x = 362 y = -78 }
+			scale = 0.51
+			alwaystransparent = yes
+		}
+
+
+		# Iron Dawn: same DLC medals for the single player menu
+		iconType = {
+			name = "reborn_sp_dlc_medal_1"
+			spriteType = "GFX_frontend_medal_dlc023"
+			position = { x = 52 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_2"
+			spriteType = "GFX_frontend_medal_dlc028"
+			position = { x = 130 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_3"
+			spriteType = "GFX_frontend_medal_dlc031"
+			position = { x = 208 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_4"
+			spriteType = "GFX_frontend_medal_dlc034"
+			position = { x = 286 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_5"
+			spriteType = "GFX_frontend_medal_dlc036"
+			position = { x = 364 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_6"
+			spriteType = "GFX_frontend_medal_dlc038"
+			position = { x = 442 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_7"
+			spriteType = "GFX_frontend_medal_dlc040"
+			position = { x = 520 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_8"
+			spriteType = "GFX_frontend_medal_dlc043"
+			position = { x = 598 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_9"
+			spriteType = "GFX_frontend_medal_dlc046"
+			position = { x = 676 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_10"
+			spriteType = "GFX_frontend_medal_dlc049"
+			position = { x = 754 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_11"
+			spriteType = "GFX_frontend_medal_dlc051"
+			position = { x = 832 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_sp_dlc_medal_12"
+			spriteType = "GFX_frontend_medal_dlc052"
+			position = { x = 910 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {
+			name = "sp_continue_button"
+			position = { x = 205 y = 99 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_primary"
+			buttonText = "FE_CONTINUE"
+			buttonFont = "hoi_20bs"
+			format = center	# Iron Dawn: flag - Continue - flag
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_continue_button_reborn_icon"
+			position = { x = 223 y = 115 }
+			spriteType = "GFX_reborn_nav_icon_continue"
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "sp_continue_flag_left"
+			quadTextureSprite ="GFX_flag_small2_not_masked"
+			position = { x = 258 y = 114 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_continue_flag_left_overlay"
+			quadTextureSprite ="GFX_flag_small2_not_masked"
+			position = { x = 258 y = 114 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_continue_flag_right"
+			quadTextureSprite ="GFX_flag_small2_not_masked"
+			position = { x = 423 y = 114 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "sp_continue_flag_right_overlay"
+			quadTextureSprite ="GFX_flag_small2_not_masked"
+			position = { x = 423 y = 114 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+
+		ButtonType = {
+			name = "sp_new_button"
+			position = { x = -10000 y = -10000 }	# Iron Dawn: removed on request; the engine still looks the button up by name
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "REBORN_FE_NEW_LIST"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_new_button_reborn_icon"
+			position = { x = -10000 y = -10000 }
+			spriteType = "GFX_reborn_nav_icon_new"
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {
+			name = "sp_load_button"
+			position = { x = 521 y = 99 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "REBORN_FE_NEW_OR_LOAD"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_load_button_reborn_icon"
+			position = { x = 540 y = 115 }
+			spriteType = "GFX_reborn_nav_icon_new"
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {
+			name = "sp_tutorial_button"
+			position = { x = 205 y = 168 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "FE_TUTORIAL"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+		iconType = {
+			name = "sp_tutorial_button_reborn_icon"
+			position = { x = 223 y = 184 }
+			spriteType = "GFX_reborn_nav_icon_tutorial"
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {
+			name = "sp_back_button"
+			position = { x = 521 y = 168 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "BACK"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_close
+			oversound = ui_menu_over
+			shortcut = "ESCAPE"
+		}
+		iconType = {
+			name = "sp_back_button_reborn_icon"
+			position = { x = 540 y = 184 }
+			spriteType = "GFX_reborn_nav_icon_back"
+			alwaysTransparent = yes
+		}
+	}
+
+	### MAIN MENU PANEL (bottom)
+	containerWindowType = {
+		name ="mainmenu_panel_bottom"
+		position = { x = -515 y = 145 }
+		size = { width = 1030 height = 405 }
+		Origo = UPPER_LEFT
+		Orientation = CENTER
+		clipping = no
+
+		background = {	# Iron Dawn: the engine expects a Background; transparent so the frame art shows
+			name = "Background"
+			quadTextureSprite = "GFX_reborn_menu_panel_bg"
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "iron_dawn_compact_card"
+			spriteType = "GFX_iron_dawn_compact_card"
+			position = { x = 0 y = 0 }
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "iron_dawn_compact_dlc_title"
+			position = { x = 47 y = 248 }
+			font = "hoi_20bs"
+			text = "REBORN_FE_DLC_TITLE"
+			format = left
+			maxWidth = 455
+			maxHeight = 26
+			alwaysTransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_mod_version"
+			position = { x = 47 y = 370 }
+			font = "hoi_18b"
+			text = "REBORN_MOD_VERSION"
+			maxWidth = 330
+			maxHeight = 24
+			format = left
+			alwaysTransparent = yes
+		}
+		iconType = {	# Iron Dawn: Kizilelma logo above the menu (drawn by this panel so the video cannot cover it)
+			name = "reborn_kizilelma_logo"
+			spriteType = "GFX_reborn_kizilelma_logo"
+			position = { x = 362 y = -78 }
+			scale = 0.51
+			alwaystransparent = yes
+		}
+
+
+
+
+		positionType = {
+			name = "subscription_size"
+			position = { x = 1030 y = 405 }	# Iron Dawn: same as size; the engine resizes the panel to this
+		}
+				
+
+
+
+		# Iron Dawn: DLC medals live in this menu panel so they never show in game
+		iconType = {
+			name = "reborn_dlc_medal_1"
+			spriteType = "GFX_frontend_medal_dlc023"
+			position = { x = 52 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_2"
+			spriteType = "GFX_frontend_medal_dlc028"
+			position = { x = 130 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_3"
+			spriteType = "GFX_frontend_medal_dlc031"
+			position = { x = 208 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_4"
+			spriteType = "GFX_frontend_medal_dlc034"
+			position = { x = 286 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_5"
+			spriteType = "GFX_frontend_medal_dlc036"
+			position = { x = 364 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_6"
+			spriteType = "GFX_frontend_medal_dlc038"
+			position = { x = 442 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_7"
+			spriteType = "GFX_frontend_medal_dlc040"
+			position = { x = 520 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_8"
+			spriteType = "GFX_frontend_medal_dlc043"
+			position = { x = 598 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_9"
+			spriteType = "GFX_frontend_medal_dlc046"
+			position = { x = 676 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_10"
+			spriteType = "GFX_frontend_medal_dlc049"
+			position = { x = 754 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_11"
+			spriteType = "GFX_frontend_medal_dlc051"
+			position = { x = 832 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+		iconType = {
+			name = "reborn_dlc_medal_12"
+			spriteType = "GFX_frontend_medal_dlc052"
+			position = { x = 910 y = 292 }
+			scale = 0.6
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {
+			name = "single_player_button"
+			position = { x = 47 y = 99 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_primary"
+			buttonText = "FE_SINGLE_PLAYER"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "single_player_icon"
+			position = { x = 65 y = 115 }
+			spriteType = "GFX_reborn_nav_icon_single"
+			alwaysTransparent = yes
+		}
+
+
+		ButtonType = {
+			name = "multi_player_button"
+			position = { x = 363 y = 99 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "FE_MULTI_PLAYER"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "multi_player_icon"
+			position = { x = 382 y = 115 }
+			spriteType = "GFX_reborn_nav_icon_multi"
+			alwaysTransparent = yes
+		}
+
+
+		@warn_icon_x = 313
+		iconType = {
+			name = "single_player_button_warn"
+			position = { x = @warn_icon_x y = 110 }
+			spriteType = "GFX_missing_dlc_warning_sign"
+		}
+
+		instantTextBoxType = {
+
+			name ="version_label"
+			position = { x = 526 y = 370 }
+			textureFile = ""
+			font = "hoi_18b"
+			borderSize = {x = 0 y = 0}
+			text = "ALPHA"	
+			format = right
+			maxWidth = 455
+			maxHeight = 20	
+		}
+
+		positionType = {
+			name = "version_label_subscription_position"
+			position = { x = 526 y = 370 }
+		}
+		
+		
+		ButtonType = {
+			name = "settings_button"
+			position = { x = 680 y = 99 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "OPTIONS"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "settings_icon"
+			position = { x = 698 y = 115 }
+			spriteType = "GFX_reborn_nav_icon_settings"
+			alwaysTransparent = yes
+		}
+
+
+		buttonType = {
+			name = "career_profile_button"
+			position = { x = 47 y = 168 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "MENU_BAR_CAREER_PROFILE"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "career_profile_icon"
+			position = { x = 65 y = 184 }
+			spriteType = "GFX_reborn_nav_icon_career"
+			alwaysTransparent = yes
+		}
+
+
+		iconType = {
+			name = "career_profile_button_star"
+			position = { x = -712 y = 197 }
+			spriteType = "GFX_icon_best_in_career"
+			centerposition = yes
+			orientation = upper_right
+			alwaysTransparent = yes
+		}
+		
+		buttonType = {
+			name = "friends_button"
+			position = { x = -10000 y = -10000 }
+			quadTextureSprite ="GFX_main_lobby_button"
+			buttonText = "MENU_BAR_FRIENDS"
+			buttonFont = "hoi_24header"
+			clicksound = click_default
+			oversound = ui_menu_over
+			hide = yes
+		}
+
+		ButtonType = {	# Iron Dawn: replaced by reborn_discord_button
+			name = "credits_button"
+			position = { x = -10000 y = -10000 }
+			quadTextureSprite ="GFX_reborn_nav_button"
+			buttonText = "FE_CREDITS"
+			buttonFont = "hoi_24header"
+			hide = yes
+		}
+
+		iconType = {
+			name = "credits_icon"
+			position = { x = -10000 y = -10000 }
+			spriteType = "GFX_reborn_nav_icon_credits"
+			alwaysTransparent = yes
+		}
+
+		ButtonType = {	# Iron Dawn: in place of Credits; joins our Discord through the bot (Discord login + Steam check)
+			name = "reborn_discord_button"
+			position = { x = 363 y = 168 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "REBORN_FE_JOIN_DISCORD"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			pdx_tooltip = "REBORN_FE_JOIN_DISCORD_TT"
+			web_link = "https://giris.iron_dawn-reborn.workers.dev/oyun"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "reborn_discord_icon"
+			position = { x = 382 y = 184 }
+			spriteType = "GFX_reborn_nav_icon_discord"
+			alwaysTransparent = yes
+		}
+
+
+		ButtonType = {
+			name = "nudge_button"
+			position = { x = -10000 y = -10000 }
+			quadTextureSprite ="GFX_main_lobby_button"
+			buttonText = "Nudge!"
+			buttonFont = "hoi_24header"
+			hide = yes
+		}
+
+		ButtonType = {
+			name = "exit_button"
+			position = { x = 680 y = 168 }
+			size = { x = 304 y = 58 }
+			quadTextureSprite = "GFX_iron_dawn_compact_button"
+			buttonText = "FE_EXIT"
+			buttonFont = "hoi_20bs"
+			format = center
+
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+
+		iconType = {
+			name = "exit_icon"
+			position = { x = 698 y = 184 }
+			spriteType = "GFX_reborn_nav_icon_exit"
+			alwaysTransparent = yes
+		}
+
+
+		# iconType = {
+		# 	name = "subscription_divider"
+		# 	position = { x = 4 y = 336}
+		# 	spriteType = "GFX_main_lobby_divider"
+		# }
+
+		# containerWindowType = {
+		# 	name = "subscription_widget"
+		# 	position = { x = 17 y = 370 }
+		# 	size = { width = 288 height = 108 }
+
+		# 	ButtonType = {
+		# 		name = "show_subscription"
+		# 		position = { x = 0 y = 0 }
+		# 		quadTextureSprite ="GFX_subscription_widget"
+		# 		buttonText = "SUBSCRIPTION_WIDGET"
+		# 		buttonFont = "hoi_24header"
+		# 		multiline = yes
+		# 	}
+		# }
+
+		# containerWindowType = {
+		# 	name = "subscription_widget_simp_chinese"
+		# 	position = { x = 17 y = 370 }
+		# 	size = { width = 288 height = 108 }
+		# 	hide = yes
+
+		# 	ButtonType = {
+		# 		name = "show_subscription"
+		# 		position = { x = 0 y = 0 }
+		# 		quadTextureSprite ="GFX_subscription_widget_chinese"
+		# 		buttonText = "SUBSCRIPTION_WIDGET_SIMP_CHINESE"
+		# 		buttonFont = "hoi_24header"
+		# 		multiline = yes
+		# 		web_link = "https://cn.heartsofiron.com/add-ons"
+		# 	}
+		# }
+
+		# containerWindowType = {
+		# 	name = "subscription_widget_subscribed"
+		# 	position = { x = 17 y = 370 }
+		# 	size = { width = 288 height = 108 }
+
+		# 	ButtonType = {
+		# 		name = "show_subscription"
+		# 		position = { x = 0 y = 0 }
+		# 		quadTextureSprite ="GFX_subscription_widget_active"
+		# 		frame = 1
+		# 		buttonText = "SUBSCRIPTION_WIDGET_SUBSCRIBED"
+		# 		buttonFont = "hoi_24header"
+		# 		multiline = yes
+		# 	}
+		# }
+	}
+	
+	
+
+
+	containerWindowType = {
+		name = "mainmenu_social_buttons"
+		position = { x = 100 y = 0 }	
+		size = { width = 240 height = 90 }
+		show_position = { x=100 y =500 }
+		animation_type = decelerated
+		animation_time = 1000
+		Orientation = UPPER_LEFT
+		
+		ButtonType = {
+			name = "privacy_policy_button"
+			position = { x = -10000 y = -10000 }
+			quadTextureSprite = "privacy"
+		}
+		
+		ButtonType = {
+			name = "homepage_button"
+			position = { x = -10000 y = -10000 }
+			quadTextureSprite = "homepage"
+		}
+		
+		positionType = {
+			name = "position_without_social_gui"
+			position = { x = 0 y = 175 }
+		}
+
+		positionType = {
+			name = "subscription_position"
+			position = { x = -50 y = 109 }
+		}
+
+		positionType = {
+			name = "subscription_position_without_social_gui"
+			position = { x = 0 y = 239 }
+		}
+		
+		containerWindowType = {
+			name = "social_view_interface_window"
+			position = { x = 250 y = 0  }
+			size = { width = 60 height = 40 }
+			
+			buttonType = {
+				name = "toggle_button"
+				quadTextureSprite = "GFX_sort_button_83x29" ## Orig: 60x29
+				position = { x=0 y=0  }
+				buttonFont = "hoi_16mbs"
+			}
+				
+			iconType = {
+				name = "button_toggle_socialview_icon"
+				spriteType = "GFX_socialview_icon"
+				position = { x=0 y=0 }
+				alwaystransparent = yes
+			}
+				
+			instantTextBoxType={
+				name = "friends_online"
+				font = "cg_16b"
+				position = { x=20 y=15 }
+				text = "0"
+				maxWidth = 30
+				maxHeight = 16
+				alwaysTransparent = yes
+				format = center
+			}
+				
+			iconType = {
+				name = "new_message"
+				position = { x=42 y =5 }
+				spriteType = "GFX_new_message_icon"
+				pdx_tooltip = "SOCIAL_NEW_MESSAGE"
+			}
+				
+			iconType = {
+				name = "new_friend"
+				position = { x=42 y=17 }
+				spriteType = "GFX_new_friend_icon"
+				pdx_tooltip = "SOCIAL_NEW_FRIEND"
+			}
+		} 
+	}
+
+	## This position needs updated
+	containerWindowType = {
+		name = "mainmenu_achievement_button"
+		position = { x=-400 y =630 }	
+		size = { width = 100 height = 100 }
+		Orientation = upper_right
+		clipping = no
+		
+		ButtonType = {
+			name = "achievements_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite ="achievements"
+			pdx_tooltip = "MENU_ACHIEVEMENTS"
+		}		
+	}
+}

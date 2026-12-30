@@ -1,0 +1,375 @@
+# Iron Dawn: Canals
+scripted_gui = {
+
+
+
+	reborn_cn_suez_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_suez_window"
+		ai_enabled = { always = no }
+		dirty = global.reborn_cn_suez_dirty
+		visible = {
+			has_country_flag = reborn_cn_suez_holder
+			has_country_flag = reborn_cn_suez_open
+		}
+		dynamic_lists = {
+			reborn_cn_suez_list_grid = {
+				array = global.reborn_cn_suez_list
+				change_scope = yes
+				entry_container = "reborn_cn_suez_entry"
+			}
+		}
+		properties = {
+			reborn_cn_suez_entry_flag = { image = "[THIS.GetFlag]" }
+		}
+		effects = {
+			reborn_cn_suez_close_window_button_click = { ROOT = { clr_country_flag = reborn_cn_suez_open } }
+			reborn_cn_suez_fee_minus_button_click = {
+				subtract_from_variable = { global.reborn_cn_suez_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_suez_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_fee_plus_button_click = {
+				add_to_variable = { global.reborn_cn_suez_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_suez_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_minus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_suez_custom } } set_country_flag = reborn_cn_suez_custom set_variable = { reborn_cn_suez_fee = global.reborn_cn_suez_fee } }
+				subtract_from_variable = { reborn_cn_suez_fee = 1 }
+				clamp_variable = { var = reborn_cn_suez_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_plus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_suez_custom } } set_country_flag = reborn_cn_suez_custom set_variable = { reborn_cn_suez_fee = global.reborn_cn_suez_fee } }
+				add_to_variable = { reborn_cn_suez_fee = 1 }
+				clamp_variable = { var = reborn_cn_suez_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_allow_button_click = {
+				reborn_cn_suez_set_allowed = yes
+				country_event = { id = reborn_canals.1 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_close_button_click = {
+				reborn_cn_suez_set_closed = yes
+				save_global_event_target_as = reborn_ww_closed
+				news_event = { id = reborn_waterways.2 }
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+			reborn_cn_suez_default_button_click = {
+				reborn_cn_suez_set_default = yes
+				ROOT = { reborn_cn_suez_pay = yes }
+			}
+		}
+		triggers = {
+			reborn_cn_suez_allow_button_visible = { NOT = { has_country_flag = reborn_cn_suez_permit } }
+			reborn_cn_suez_close_button_visible = { NOT = { has_country_flag = reborn_cn_suez_closed } }
+			reborn_cn_suez_default_button_visible = {
+				OR = {
+					has_country_flag = reborn_cn_suez_permit
+					has_country_flag = reborn_cn_suez_closed
+					has_country_flag = reborn_cn_suez_custom
+				}
+			}
+			reborn_cn_suez_allow_button_click_enabled = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+
+
+	reborn_cn_suez_info_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_suez_info_window"
+		ai_enabled = { always = no }
+		visible = {
+			NOT = { has_country_flag = reborn_cn_suez_holder }
+			has_country_flag = reborn_cn_suez_info_open
+		}
+		effects = {
+			reborn_cn_suez_info_close_button_click = { clr_country_flag = reborn_cn_suez_info_open }
+		}
+	}
+
+
+
+	reborn_cn_panama_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_panama_window"
+		ai_enabled = { always = no }
+		dirty = global.reborn_cn_panama_dirty
+		visible = {
+			has_country_flag = reborn_cn_panama_holder
+			has_country_flag = reborn_cn_panama_open
+		}
+		dynamic_lists = {
+			reborn_cn_panama_list_grid = {
+				array = global.reborn_cn_panama_list
+				change_scope = yes
+				entry_container = "reborn_cn_panama_entry"
+			}
+		}
+		properties = {
+			reborn_cn_panama_entry_flag = { image = "[THIS.GetFlag]" }
+		}
+		effects = {
+			reborn_cn_panama_close_window_button_click = { ROOT = { clr_country_flag = reborn_cn_panama_open } }
+			reborn_cn_panama_fee_minus_button_click = {
+				subtract_from_variable = { global.reborn_cn_panama_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_panama_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_fee_plus_button_click = {
+				add_to_variable = { global.reborn_cn_panama_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_panama_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_minus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_panama_custom } } set_country_flag = reborn_cn_panama_custom set_variable = { reborn_cn_panama_fee = global.reborn_cn_panama_fee } }
+				subtract_from_variable = { reborn_cn_panama_fee = 1 }
+				clamp_variable = { var = reborn_cn_panama_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_plus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_panama_custom } } set_country_flag = reborn_cn_panama_custom set_variable = { reborn_cn_panama_fee = global.reborn_cn_panama_fee } }
+				add_to_variable = { reborn_cn_panama_fee = 1 }
+				clamp_variable = { var = reborn_cn_panama_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_allow_button_click = {
+				reborn_cn_panama_set_allowed = yes
+				country_event = { id = reborn_canals.3 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_close_button_click = {
+				reborn_cn_panama_set_closed = yes
+				save_global_event_target_as = reborn_ww_closed
+				news_event = { id = reborn_waterways.3 }
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+			reborn_cn_panama_default_button_click = {
+				reborn_cn_panama_set_default = yes
+				ROOT = { reborn_cn_panama_pay = yes }
+			}
+		}
+		triggers = {
+			reborn_cn_panama_allow_button_visible = { NOT = { has_country_flag = reborn_cn_panama_permit } }
+			reborn_cn_panama_close_button_visible = { NOT = { has_country_flag = reborn_cn_panama_closed } }
+			reborn_cn_panama_default_button_visible = {
+				OR = {
+					has_country_flag = reborn_cn_panama_permit
+					has_country_flag = reborn_cn_panama_closed
+					has_country_flag = reborn_cn_panama_custom
+				}
+			}
+			reborn_cn_panama_allow_button_click_enabled = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+
+
+	reborn_cn_panama_info_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_panama_info_window"
+		ai_enabled = { always = no }
+		visible = {
+			NOT = { has_country_flag = reborn_cn_panama_holder }
+			has_country_flag = reborn_cn_panama_info_open
+		}
+		effects = {
+			reborn_cn_panama_info_close_button_click = { clr_country_flag = reborn_cn_panama_info_open }
+		}
+	}
+
+
+
+	reborn_cn_kiel_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_kiel_window"
+		ai_enabled = { always = no }
+		dirty = global.reborn_cn_kiel_dirty
+		visible = {
+			has_country_flag = reborn_cn_kiel_holder
+			has_country_flag = reborn_cn_kiel_open
+		}
+		dynamic_lists = {
+			reborn_cn_kiel_list_grid = {
+				array = global.reborn_cn_kiel_list
+				change_scope = yes
+				entry_container = "reborn_cn_kiel_entry"
+			}
+		}
+		properties = {
+			reborn_cn_kiel_entry_flag = { image = "[THIS.GetFlag]" }
+		}
+		effects = {
+			reborn_cn_kiel_close_window_button_click = { ROOT = { clr_country_flag = reborn_cn_kiel_open } }
+			reborn_cn_kiel_fee_minus_button_click = {
+				subtract_from_variable = { global.reborn_cn_kiel_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_kiel_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_fee_plus_button_click = {
+				add_to_variable = { global.reborn_cn_kiel_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_kiel_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_minus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_kiel_custom } } set_country_flag = reborn_cn_kiel_custom set_variable = { reborn_cn_kiel_fee = global.reborn_cn_kiel_fee } }
+				subtract_from_variable = { reborn_cn_kiel_fee = 1 }
+				clamp_variable = { var = reborn_cn_kiel_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_plus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_kiel_custom } } set_country_flag = reborn_cn_kiel_custom set_variable = { reborn_cn_kiel_fee = global.reborn_cn_kiel_fee } }
+				add_to_variable = { reborn_cn_kiel_fee = 1 }
+				clamp_variable = { var = reborn_cn_kiel_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_allow_button_click = {
+				reborn_cn_kiel_set_allowed = yes
+				country_event = { id = reborn_canals.5 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_close_button_click = {
+				reborn_cn_kiel_set_closed = yes
+				save_global_event_target_as = reborn_ww_closed
+				news_event = { id = reborn_waterways.4 }
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+			reborn_cn_kiel_default_button_click = {
+				reborn_cn_kiel_set_default = yes
+				ROOT = { reborn_cn_kiel_pay = yes }
+			}
+		}
+		triggers = {
+			reborn_cn_kiel_allow_button_visible = { NOT = { has_country_flag = reborn_cn_kiel_permit } }
+			reborn_cn_kiel_close_button_visible = { NOT = { has_country_flag = reborn_cn_kiel_closed } }
+			reborn_cn_kiel_default_button_visible = {
+				OR = {
+					has_country_flag = reborn_cn_kiel_permit
+					has_country_flag = reborn_cn_kiel_closed
+					has_country_flag = reborn_cn_kiel_custom
+				}
+			}
+			reborn_cn_kiel_allow_button_click_enabled = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+
+
+	reborn_cn_kiel_info_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_kiel_info_window"
+		ai_enabled = { always = no }
+		visible = {
+			NOT = { has_country_flag = reborn_cn_kiel_holder }
+			has_country_flag = reborn_cn_kiel_info_open
+		}
+		effects = {
+			reborn_cn_kiel_info_close_button_click = { clr_country_flag = reborn_cn_kiel_info_open }
+		}
+	}
+
+
+
+	reborn_cn_hormuz_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_hormuz_window"
+		ai_enabled = { always = no }
+		dirty = global.reborn_cn_hormuz_dirty
+		visible = {
+			has_country_flag = reborn_cn_hormuz_holder
+			has_country_flag = reborn_cn_hormuz_open
+		}
+		dynamic_lists = {
+			reborn_cn_hormuz_list_grid = {
+				array = global.reborn_cn_hormuz_list
+				change_scope = yes
+				entry_container = "reborn_cn_hormuz_entry"
+			}
+		}
+		properties = {
+			reborn_cn_hormuz_entry_flag = { image = "[THIS.GetFlag]" }
+		}
+		effects = {
+			reborn_cn_hormuz_close_window_button_click = { ROOT = { clr_country_flag = reborn_cn_hormuz_open } }
+			reborn_cn_hormuz_fee_minus_button_click = {
+				subtract_from_variable = { global.reborn_cn_hormuz_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_hormuz_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_fee_plus_button_click = {
+				add_to_variable = { global.reborn_cn_hormuz_fee = 1 }
+				clamp_variable = { var = global.reborn_cn_hormuz_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_minus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_hormuz_custom } } set_country_flag = reborn_cn_hormuz_custom set_variable = { reborn_cn_hormuz_fee = global.reborn_cn_hormuz_fee } }
+				subtract_from_variable = { reborn_cn_hormuz_fee = 1 }
+				clamp_variable = { var = reborn_cn_hormuz_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_plus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_cn_hormuz_custom } } set_country_flag = reborn_cn_hormuz_custom set_variable = { reborn_cn_hormuz_fee = global.reborn_cn_hormuz_fee } }
+				add_to_variable = { reborn_cn_hormuz_fee = 1 }
+				clamp_variable = { var = reborn_cn_hormuz_fee min = 0 max = 2 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_allow_button_click = {
+				reborn_cn_hormuz_set_allowed = yes
+				country_event = { id = reborn_canals.7 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_close_button_click = {
+				reborn_cn_hormuz_set_closed = yes
+				save_global_event_target_as = reborn_ww_closed
+				news_event = { id = reborn_waterways.5 }
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+			reborn_cn_hormuz_default_button_click = {
+				reborn_cn_hormuz_set_default = yes
+				ROOT = { reborn_cn_hormuz_pay = yes }
+			}
+		}
+		triggers = {
+			reborn_cn_hormuz_allow_button_visible = { NOT = { has_country_flag = reborn_cn_hormuz_permit } }
+			reborn_cn_hormuz_close_button_visible = { NOT = { has_country_flag = reborn_cn_hormuz_closed } }
+			reborn_cn_hormuz_default_button_visible = {
+				OR = {
+					has_country_flag = reborn_cn_hormuz_permit
+					has_country_flag = reborn_cn_hormuz_closed
+					has_country_flag = reborn_cn_hormuz_custom
+				}
+			}
+			reborn_cn_hormuz_allow_button_click_enabled = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+
+
+	reborn_cn_hormuz_info_screen = {
+		context_type = player_context
+		window_name = "reborn_cn_hormuz_info_window"
+		ai_enabled = { always = no }
+		visible = {
+			NOT = { has_country_flag = reborn_cn_hormuz_holder }
+			has_country_flag = reborn_cn_hormuz_info_open
+		}
+		effects = {
+			reborn_cn_hormuz_info_close_button_click = { clr_country_flag = reborn_cn_hormuz_info_open }
+		}
+	}
+}

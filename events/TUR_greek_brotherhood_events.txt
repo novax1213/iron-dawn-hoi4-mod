@@ -1,0 +1,53 @@
+add_namespace = TUR_reconciliation
+
+country_event = {
+	id = TUR_reconciliation.1
+	title = TUR_reconciliation.1.t
+	desc = TUR_reconciliation.1.d
+	picture = GFX_news_event_TUR_nationalist_backlash
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_reconciliation.1.a
+		add_political_power = -50
+		add_stability = -0.15
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = TUR_reconciliation.1.b
+		add_stability = -0.40
+		add_war_support = -0.20
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+country_event = {
+	id = TUR_reconciliation.2
+	title = TUR_reconciliation.2.t
+	desc = TUR_reconciliation.2.d
+	picture = GFX_news_event_generic_riot
+
+	is_triggered_only = yes
+
+	option = {
+		name = TUR_reconciliation.2.a
+		add_political_power = -60
+		army_experience = -75
+		ai_chance = {
+			base = 50
+		}
+	}
+	option = {
+		name = TUR_reconciliation.2.b
+		add_stability = -0.50
+		add_war_support = -0.25
+		ai_chance = {
+			base = 50
+		}
+	}
+}

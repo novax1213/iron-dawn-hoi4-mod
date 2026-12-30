@@ -1,0 +1,190 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "reborn_st_tur_window"
+		position = { x = -435 y = -380 }
+		size = { width = 870 height = 760 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_frame_tile"
+		}
+
+		iconType = { name = "reborn_st_banner" spriteType = "GFX_reborn_st_banner" position = { x = 12 y = 12 } alwaystransparent = yes }
+		instantTextBoxType = {
+			name = "reborn_st_tur_title"
+			position = { x = 30 y = 168 }
+			font = "hoi_24header"
+			text = "REBORN_ST_TUR_TITLE"
+			maxWidth = 760
+			maxHeight = 34
+			format = left
+		}
+		buttonType = {
+			name = "reborn_st_tur_close_button"
+			position = { x = -52 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+		instantTextBoxType = {
+			name = "reborn_st_tur_info"
+			position = { x = 24 y = 220 }
+			font = "hoi_16mbs"
+			text = "REBORN_ST_TUR_INFO"
+			maxWidth = 820
+			maxHeight = 56
+			format = left
+		}
+		iconType = { name = "reborn_st_card0" spriteType = "GFX_reborn_st_card" position = { x = 12 y = 282 } alwaystransparent = yes }
+		iconType = { name = "reborn_st_card0_icon" spriteType = "GFX_reborn_st_icon_factory" position = { x = 24 y = 296 } alwaystransparent = yes }
+		instantTextBoxType = { name = "reborn_st_card0_label" position = { x = 64 y = 292 } font = "hoi_16mbs" text = "REBORN_ST_C_INCOME" maxWidth = 140 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_card0_value" position = { x = 64 y = 318 } font = "hoi_18mbs" text = "REBORN_ST_C_INCOME_V" maxWidth = 140 maxHeight = 24 format = left }
+		iconType = { name = "reborn_st_card1" spriteType = "GFX_reborn_st_card" position = { x = 224 y = 282 } alwaystransparent = yes }
+		iconType = { name = "reborn_st_card1_icon" spriteType = "GFX_reborn_st_icon_fee" position = { x = 236 y = 296 } alwaystransparent = yes }
+		instantTextBoxType = { name = "reborn_st_card1_label" position = { x = 276 y = 292 } font = "hoi_16mbs" text = "REBORN_ST_C_FEE" maxWidth = 140 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_card1_value" position = { x = 276 y = 318 } font = "hoi_18mbs" text = "REBORN_ST_C_FEE_V" maxWidth = 60 maxHeight = 24 format = left }
+		iconType = { name = "reborn_st_card2" spriteType = "GFX_reborn_st_card" position = { x = 436 y = 282 } alwaystransparent = yes }
+		iconType = { name = "reborn_st_card2_icon" spriteType = "GFX_reborn_st_icon_ships" position = { x = 448 y = 296 } alwaystransparent = yes }
+		instantTextBoxType = { name = "reborn_st_card2_label" position = { x = 488 y = 292 } font = "hoi_16mbs" text = "REBORN_ST_C_PAYERS" maxWidth = 140 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_card2_value" position = { x = 488 y = 318 } font = "hoi_18mbs" text = "REBORN_ST_C_PAYERS_V" maxWidth = 140 maxHeight = 24 format = left }
+		iconType = { name = "reborn_st_card3" spriteType = "GFX_reborn_st_card" position = { x = 648 y = 282 } alwaystransparent = yes }
+		iconType = { name = "reborn_st_card3_icon" spriteType = "GFX_reborn_st_icon_status" position = { x = 660 y = 296 } alwaystransparent = yes }
+		instantTextBoxType = { name = "reborn_st_card3_label" position = { x = 700 y = 292 } font = "hoi_16mbs" text = "REBORN_ST_C_STATUS" maxWidth = 140 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_card3_value" position = { x = 700 y = 318 } font = "hoi_18mbs" text = "REBORN_ST_C_STATUS_V" maxWidth = 140 maxHeight = 24 format = left }
+		buttonType = {
+			name = "reborn_st_fee_minus_button"
+			position = { x = 344 y = 316 }
+			spriteType = "GFX_reborn_st_btn_minus"
+			pdx_tooltip = "REBORN_ST_FEE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_st_fee_plus_button"
+			position = { x = 382 y = 316 }
+			spriteType = "GFX_reborn_st_btn_plus"
+			pdx_tooltip = "REBORN_ST_FEE_TT"
+			clicksound = click_default
+		}
+
+		iconType = { name = "reborn_st_list_header" spriteType = "GFX_reborn_st_list_header" position = { x = 12 y = 374 } alwaystransparent = yes }
+		instantTextBoxType = { name = "reborn_st_h_country" position = { x = 24 y = 380 } font = "hoi_16mbs" text = "REBORN_ST_H_COUNTRY" maxWidth = 200 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_h_status" position = { x = 230 y = 380 } font = "hoi_16mbs" text = "REBORN_ST_H_STATUS" maxWidth = 100 maxHeight = 20 format = left }
+		instantTextBoxType = { name = "reborn_st_h_fee" position = { x = 340 y = 380 } font = "hoi_16mbs" text = "REBORN_ST_H_FEE" maxWidth = 188 maxHeight = 20 format = centre }
+		instantTextBoxType = { name = "reborn_st_h_actions" position = { x = 560 y = 380 } font = "hoi_16mbs" text = "REBORN_ST_H_ACTIONS" maxWidth = 280 maxHeight = 20 format = left }
+		gridBoxType = {
+			name = "reborn_st_list_grid"
+			position = { x = 12 y = 406 }
+			size = { width = 846 height = 342 }
+			slotsize = { width = 846 height = 48 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 7
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_st_info_window"
+		position = { x = -280 y = -170 }
+		size = { width = 560 height = 340 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_frame_tile"
+		}
+		iconType = { name = "reborn_st_info_banner" spriteType = "GFX_reborn_st_info_banner" position = { x = 12 y = 12 } alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_st_info_close_button"
+			position = { x = -52 y = 20 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+		instantTextBoxType = {
+			name = "reborn_st_info_title"
+			position = { x = 26 y = 116 }
+			font = "hoi_20b"
+			text = "REBORN_ST_INFO_TITLE"
+			maxWidth = 500
+			maxHeight = 28
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_st_info_text"
+			position = { x = 24 y = 166 }
+			font = "hoi_16mbs"
+			text = "REBORN_ST_INFO_TEXT"
+			maxWidth = 510
+			maxHeight = 160
+			format = left
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_st_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 846 height = 48 }
+
+		iconType = { name = "reborn_st_entry_bg" spriteType = "GFX_reborn_st_row" position = { x = 0 y = 1 } alwaystransparent = yes }
+
+		buttonType = {
+			name = "reborn_st_entry_flag"
+			spriteType = "GFX_flag_small2"
+			position = { x = 8 y = 8 }
+		}
+		iconType = {
+			name = "reborn_st_entry_flag_frame"
+			position = { x = 4 y = 4 }
+			spriteType = "GFX_small_flag_frame_thin2"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_st_entry_text"
+			position = { x = 56 y = 2 }
+			font = "hoi_16mbs"
+			text = "REBORN_ST_ENTRY"
+			maxWidth = 276
+			maxHeight = 44
+			format = left
+		}
+		buttonType = { name = "reborn_st_cfee_minus_button" position = { x = 340 y = 9 } spriteType = "GFX_reborn_st_btn_minus" pdx_tooltip = "REBORN_ST_CFEE_TT" clicksound = click_default }
+		instantTextBoxType = { name = "reborn_st_entry_fee" position = { x = 378 y = 15 } font = "hoi_16mbs" text = "REBORN_ST_ENTRY_FEE" maxWidth = 114 maxHeight = 20 format = centre }
+		buttonType = { name = "reborn_st_cfee_plus_button" position = { x = 494 y = 9 } spriteType = "GFX_reborn_st_btn_plus" pdx_tooltip = "REBORN_ST_CFEE_TT" clicksound = click_default }
+		buttonType = {
+			name = "reborn_st_allow_button"
+			position = { x = 552 y = 8 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "REBORN_ST_ALLOW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_ST_ALLOW_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_st_close_button"
+			position = { x = 648 y = 8 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "REBORN_ST_CLOSE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_ST_CLOSE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_st_default_button"
+			position = { x = 744 y = 8 }
+			spriteType = "GFX_reborn_cn_btn_94"
+			buttonText = "REBORN_ST_DEFAULT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_ST_DEFAULT_TT"
+			clicksound = click_default
+		}
+	}
+}

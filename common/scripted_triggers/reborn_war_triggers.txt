@@ -1,0 +1,12 @@
+# Iron Dawn: diplomasi panelinden savaş ilanı
+# Kapsam: THIS = hedef ülke, ROOT = savaş ilan edecek oyuncu
+reborn_war_can_declare = {
+	exists = yes
+	NOT = { tag = ROOT }
+	NOT = { is_in_faction_with = ROOT }
+	NOT = { is_subject_of = ROOT }
+	ROOT = {
+		is_subject = no
+		NOT = { is_subject_of = PREV }
+	}
+}

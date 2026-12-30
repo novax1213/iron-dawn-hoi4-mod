@@ -1,0 +1,69 @@
+add_namespace = ITA_ticino_demand
+
+country_event = {
+	id = ITA_ticino_demand.1
+	title = ITA_ticino_demand.1.t
+	desc = ITA_ticino_demand.1.desc
+	picture = GFX_report_event_generic_sign_treaty2
+
+	is_triggered_only = yes
+
+	option = {
+		name = ITA_ticino_demand.1.a
+
+		ai_chance = {
+			factor = 100
+		}
+
+		if = {
+			limit = {
+				846 = { is_owned_by = SWI }
+			}
+			ITA = {
+				transfer_state = 846
+			}
+			846 = {
+				add_core_of = ITA
+				remove_core_of = SWI
+			}
+		}
+
+		if = {
+			limit = {
+				ITA = { ITA_is_ruled_by_a_pope = yes }
+			}
+			if = {
+				limit = {
+					847 = { is_owned_by = SWI }
+				}
+				ITA = {
+					transfer_state = 847
+				}
+				847 = {
+					add_core_of = ITA
+					remove_core_of = SWI
+				}
+			}
+			if = {
+				limit = {
+					151 = { is_owned_by = SWI }
+				}
+				ITA = {
+					transfer_state = 151
+				}
+				151 = {
+					add_core_of = ITA
+					remove_core_of = SWI
+				}
+			}
+		}
+	}
+
+	option = {
+		name = ITA_ticino_demand.1.b
+
+		ai_chance = {
+			factor = 0
+		}
+	}
+}

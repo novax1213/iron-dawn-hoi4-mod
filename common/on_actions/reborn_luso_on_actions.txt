@@ -1,0 +1,27 @@
+# Iron Dawn: keep the Lusophone Union name and flag after events change the cosmetic tag
+on_actions = {
+	on_weekly_POR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_luso_formed
+					NOT = { has_cosmetic_tag = LUSOPHONE_UNION }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = LUSOPHONE_UNION
+			}
+		}
+	}
+	on_weekly_BRA = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_luso_formed
+					NOT = { has_cosmetic_tag = LUSOPHONE_UNION }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = LUSOPHONE_UNION
+			}
+		}
+	}
+}

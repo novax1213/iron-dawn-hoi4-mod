@@ -1,0 +1,18 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = CHI }
+				CHI = { iron_dawn_china_spirit_check = yes }
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = CHI }
+				iron_dawn_china_spirit_check = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,466 @@
+guiTypes = {
+	# Iron Dawn: Odak Sirasi (focus queue)
+	# Mantik: common/scripted_guis/reborn_fq_scripted_gui.txt, common/scripted_effects/reborn_fq_effects.txt
+
+	# ---- Ac/kapa: odak ekraninda gorunur "Focus Queue" dugmesi (Ctrl+G de calisir)
+	containerWindowType = {
+		name = "reborn_fq_toggle_window"
+		position = { x = -690 y = 8 }
+		size = { width = 150 height = 36 }
+		Orientation = upper_right
+		clipping = no
+
+		buttonType = {
+			name = "reborn_fq_toggle_button"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonText = "REBORN_FQ_TITLE"
+			buttonFont = "hoi_16mbs"
+			shortcut = "ctrl+g"
+			pdx_tooltip = "REBORN_FQ_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	# ---- Ctrl+G haritada da calissin: her zaman acik, gorunmez kisayol (oyunun kendi gizli RETURN dugmesi gibi ekran disinda)
+	containerWindowType = {
+		name = "reborn_fq_hotkey_window"
+		position = { x = 0 y = 0 }
+		size = { width = 1 height = 1 }
+		Orientation = upper_left
+		clipping = no
+
+		buttonType = {
+			name = "reborn_fq_hotkey_button"
+			position = { x = -1000 y = -5000 }
+			spriteType = "GFX_rp_invisible"
+			shortcut = "ctrl+g"
+		}
+	}
+
+	# ---- Sira penceresi (Iron Dawn: vanilla look, two columns)
+	containerWindowType = {
+		name = "reborn_fq_window"
+		position = { x = -740 y = 52 }
+		size = { width = 720 height = 570 }
+		Orientation = upper_right
+		moveable = no	# kept in place: the map copy sits exactly under/over it
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_fq_title"
+			position = { x = 24 y = 18 }
+			font = "hoi_30header"
+			text = "REBORN_FQ_TITLE"
+			maxWidth = 400
+			maxHeight = 36
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_hint"
+			position = { x = 26 y = 54 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_HINT"
+			maxWidth = 600
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_fq_close_x"
+			position = { x = 672 y = 14 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_status"
+			position = { x = 26 y = 80 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_STATUS"
+			maxWidth = 670
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_avail_label"
+			position = { x = 26 y = 108 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_AVAIL_LABEL"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_label"
+			position = { x = 376 y = 108 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_QUEUE_LABEL2"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_fq_avail_list"
+			position = { x = 20 y = 132 }
+			size = { width = 336 height = 340 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 6 bottom = 6 left = 6 }
+			clipping = yes
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+			gridboxtype = {
+				name = "reborn_fq_avail_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 318 height = 1 }
+				slotsize = { width = 318 height = 49 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {
+			name = "reborn_fq_queue_list"
+			position = { x = 370 y = 132 }
+			size = { width = 336 height = 340 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 6 bottom = 6 left = 6 }
+			clipping = yes
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+			gridboxtype = {
+				name = "reborn_fq_queue_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 318 height = 1 }
+				slotsize = { width = 318 height = 49 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_total"
+			position = { x = 376 y = 482 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_TOTAL"
+			maxWidth = 320
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_fq_close_button"
+			position = { x = 114 y = 518 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "REBORN_FQ_CLOSE"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_fq_clear_button"
+			position = { x = 464 y = 518 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "REBORN_FQ_CLEAR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_FQ_CLEAR_TT"
+			clicksound = click_default
+		}
+	}
+
+	# ---- Sira penceresi, harita kopyasi (odak ekrani kapaliyken de Ctrl+G ile acilir; ayni yerde durur) (Iron Dawn: vanilla look, two columns)
+	containerWindowType = {
+		name = "reborn_fq_window_map"
+		position = { x = -743 y = 130 }
+		size = { width = 720 height = 570 }
+		Orientation = upper_right
+		moveable = no	# kept in place: the map copy sits exactly under/over it
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_fq_title"
+			position = { x = 24 y = 18 }
+			font = "hoi_30header"
+			text = "REBORN_FQ_TITLE"
+			maxWidth = 400
+			maxHeight = 36
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_hint"
+			position = { x = 26 y = 54 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_HINT"
+			maxWidth = 600
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_fq_close_x"
+			position = { x = 672 y = 14 }
+			quadTextureSprite = "GFX_closebutton"
+			pdx_tooltip = "CLOSE"
+			clicksound = click_close
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_status"
+			position = { x = 26 y = 80 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_STATUS"
+			maxWidth = 670
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_avail_label"
+			position = { x = 26 y = 108 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_AVAIL_LABEL"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_label"
+			position = { x = 376 y = 108 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_QUEUE_LABEL2"
+			maxWidth = 300
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		containerWindowType = {
+			name = "reborn_fq_avail_list"
+			position = { x = 20 y = 132 }
+			size = { width = 336 height = 340 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 6 bottom = 6 left = 6 }
+			clipping = yes
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+			gridboxtype = {
+				name = "reborn_fq_avail_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 318 height = 1 }
+				slotsize = { width = 318 height = 49 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+		containerWindowType = {
+			name = "reborn_fq_queue_list"
+			position = { x = 370 y = 132 }
+			size = { width = 336 height = 340 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 30
+			margin = { top = 6 bottom = 6 left = 6 }
+			clipping = yes
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+			gridboxtype = {
+				name = "reborn_fq_queue_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 318 height = 1 }
+				slotsize = { width = 318 height = 49 }
+				format = "UPPER_LEFT"
+				max_slots_horizontal = 1
+			}
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_total"
+			position = { x = 376 y = 482 }
+			font = "hoi_18mbs"
+			text = "REBORN_FQ_TOTAL"
+			maxWidth = 320
+			maxHeight = 22
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "reborn_fq_close_button"
+			position = { x = 114 y = 518 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "REBORN_FQ_CLOSE"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_fq_clear_button"
+			position = { x = 464 y = 518 }
+			spriteType = "GFX_button_148x34"
+			buttonText = "REBORN_FQ_CLEAR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_FQ_CLEAR_TT"
+			clicksound = click_default
+		}
+	}
+
+	# ---- Liste satirlari
+	containerWindowType = {
+		name = "reborn_fq_avail_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 318 height = 46 }
+		clipping = yes
+		buttonType = {
+			name = "reborn_fq_avail_entry_button"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_reborn_fq_entry"
+			pdx_tooltip = "REBORN_FQ_ADD_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_fq_avail_entry_icon"
+			position = { x = 6 y = 4 }
+			spriteType = "GFX_goal_unknown"
+			scale = 0.43
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_avail_entry_text"
+			position = { x = 54 y = 5 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_ENTRY_NAME"
+			maxWidth = 228
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_avail_entry_days"
+			position = { x = 54 y = 24 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_AVAIL_DAYS"
+			maxWidth = 228
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_avail_entry_plus"
+			position = { x = 288 y = 11 }
+			font = "hoi_24header"
+			text = "REBORN_FQ_PLUS"
+			maxWidth = 24
+			maxHeight = 24
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_fq_queue_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 318 height = 46 }
+		clipping = yes
+		buttonType = {
+			name = "reborn_fq_queue_entry_button"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_reborn_fq_entry_q"
+			pdx_tooltip = "REBORN_FQ_REMOVE_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "reborn_fq_queue_entry_badge"
+			position = { x = 6 y = 10 }
+			spriteType = "GFX_reborn_fq_badge"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_entry_num"
+			position = { x = 6 y = 13 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_ENTRY_NUM"
+			maxWidth = 24
+			maxHeight = 18
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		iconType = {
+			name = "reborn_fq_queue_entry_icon"
+			position = { x = 32 y = 4 }
+			spriteType = "GFX_goal_unknown"
+			scale = 0.43
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_entry_text"
+			position = { x = 78 y = 5 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_ENTRY_NAME"
+			maxWidth = 200
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_entry_days"
+			position = { x = 78 y = 24 }
+			font = "hoi_16mbs"
+			text = "REBORN_FQ_QUEUE_DAYS"
+			maxWidth = 170
+			maxHeight = 18
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "reborn_fq_queue_entry_x"
+			position = { x = 288 y = 11 }
+			font = "hoi_24header"
+			text = "REBORN_FQ_X"
+			maxWidth = 24
+			maxHeight = 24
+			format = centre
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

@@ -1,0 +1,426 @@
+id_sync_historical_legacy = {
+    if = {
+        limit = { original_tag = TUR }
+        if = {
+            limit = {
+                OR = {
+                    has_completed_focus = TUR_cal_crown_the_caliph
+                    has_country_flag = TUR_cal_caliphate
+                    has_cosmetic_tag = OTT_UNIFIED
+                }
+            }
+            if = { limit = { NOT = { has_idea = id_legacy_ottoman } } add_ideas = id_legacy_ottoman }
+        }
+        else_if = {
+            limit = {
+                OR = {
+                    has_completed_focus = TUR_reclaim_seljuk_empire
+                    has_cosmetic_tag = TUR_seljuk
+                }
+            }
+            if = { limit = { NOT = { has_idea = id_legacy_seljuk } } add_ideas = id_legacy_seljuk }
+        }
+        else_if = {
+            limit = { NOT = { has_idea = id_legacy_turkish } }
+            add_ideas = id_legacy_turkish
+        }
+    }
+    else = { id_world_legacy_assign = yes }
+    set_country_flag = id_world_legacy_v1
+}
+
+id_world_legacy_assign = {
+    if = { limit = { OR = { original_tag = FRA original_tag = IFR } } add_ideas = id_legacy_world_fra }
+    else_if = { limit = { original_tag = GER } add_ideas = id_legacy_world_ger }
+    else_if = { limit = { OR = { original_tag = ENG original_tag = IBD } } add_ideas = id_legacy_world_eng }
+    else_if = { limit = { original_tag = ITA } add_ideas = id_legacy_world_ita }
+    else_if = { limit = { OR = { original_tag = USA original_tag = USB } } add_ideas = id_legacy_world_usa }
+    else_if = { limit = { original_tag = SOV } add_ideas = id_legacy_world_sov }
+    else_if = { limit = { original_tag = JAP } add_ideas = id_legacy_world_jap }
+    else_if = { limit = { original_tag = CHI } add_ideas = id_legacy_world_chi }
+    else_if = { limit = { original_tag = PRC } add_ideas = id_legacy_world_prc }
+    else_if = { limit = { original_tag = RAJ } add_ideas = id_legacy_world_raj }
+    else_if = { limit = { OR = { original_tag = EGY original_tag = IAJ } } add_ideas = id_legacy_world_egy }
+    else_if = { limit = { OR = { original_tag = GRE original_tag = IGE } } add_ideas = id_legacy_world_gre }
+    else_if = { limit = { original_tag = PER } add_ideas = id_legacy_world_per }
+    else_if = { limit = { OR = { original_tag = IRQ original_tag = IMB } } add_ideas = id_legacy_world_irq }
+    else_if = { limit = { original_tag = AFG } add_ideas = id_legacy_world_afg }
+    else_if = { limit = { original_tag = ALB } add_ideas = id_legacy_world_alb }
+    else_if = { limit = { original_tag = ARG } add_ideas = id_legacy_world_arg }
+    else_if = { limit = { original_tag = AST } add_ideas = id_legacy_world_ast }
+    else_if = { limit = { OR = { original_tag = AUS original_tag = IAL } } add_ideas = id_legacy_world_aus }
+    else_if = { limit = { original_tag = AZR } add_ideas = id_legacy_world_azr }
+    else_if = { limit = { OR = { original_tag = BEL original_tag = IBL } } add_ideas = id_legacy_world_bel }
+    else_if = { limit = { original_tag = BHU } add_ideas = id_legacy_world_bhu }
+    else_if = { limit = { OR = { original_tag = BOL original_tag = BCG original_tag = BOA original_tag = PRA } } add_ideas = id_legacy_world_bol }
+    else_if = { limit = { original_tag = BRA } add_ideas = id_legacy_world_bra }
+    else_if = { limit = { original_tag = BRM } add_ideas = id_legacy_world_brm }
+    else_if = { limit = { original_tag = BUL } add_ideas = id_legacy_world_bul }
+    else_if = { limit = { original_tag = CAN } add_ideas = id_legacy_world_can }
+    else_if = { limit = { original_tag = CHL } add_ideas = id_legacy_world_chl }
+    else_if = { limit = { original_tag = COG } add_ideas = id_legacy_world_cog }
+    else_if = { limit = { original_tag = COL } add_ideas = id_legacy_world_col }
+    else_if = { limit = { original_tag = COS } add_ideas = id_legacy_world_cos }
+    else_if = { limit = { original_tag = CUB } add_ideas = id_legacy_world_cub }
+    else_if = { limit = { original_tag = CYP } add_ideas = id_legacy_world_cyp }
+    else_if = { limit = { original_tag = CZE } add_ideas = id_legacy_world_cze }
+    else_if = { limit = { original_tag = DEN } add_ideas = id_legacy_world_den }
+    else_if = { limit = { original_tag = DOM } add_ideas = id_legacy_world_dom }
+    else_if = { limit = { original_tag = ECU } add_ideas = id_legacy_world_ecu }
+    else_if = { limit = { original_tag = ELS } add_ideas = id_legacy_world_els }
+    else_if = { limit = { original_tag = EST } add_ideas = id_legacy_world_est }
+    else_if = { limit = { original_tag = ETH } add_ideas = id_legacy_world_eth }
+    else_if = { limit = { original_tag = FIN } add_ideas = id_legacy_world_fin }
+    else_if = { limit = { original_tag = GUA } add_ideas = id_legacy_world_gua }
+    else_if = { limit = { original_tag = GXC } add_ideas = id_legacy_world_gxc }
+    else_if = { limit = { original_tag = HAI } add_ideas = id_legacy_world_hai }
+    else_if = { limit = { original_tag = HOL } add_ideas = id_legacy_world_hol }
+    else_if = { limit = { original_tag = HON } add_ideas = id_legacy_world_hon }
+    else_if = { limit = { original_tag = HUN } add_ideas = id_legacy_world_hun }
+    else_if = { limit = { original_tag = ICE } add_ideas = id_legacy_world_ice }
+    else_if = { limit = { OR = { original_tag = IIY original_tag = LBA } } add_ideas = id_legacy_world_iiy }
+    else_if = { limit = { original_tag = INS } add_ideas = id_legacy_world_ins }
+    else_if = { limit = { OR = { original_tag = IRE original_tag = IEL } } add_ideas = id_legacy_world_ire }
+    else_if = { limit = { original_tag = LAT } add_ideas = id_legacy_world_lat }
+    else_if = { limit = { original_tag = LEB } add_ideas = id_legacy_world_leb }
+    else_if = { limit = { original_tag = LIB } add_ideas = id_legacy_world_lib }
+    else_if = { limit = { original_tag = LIT } add_ideas = id_legacy_world_lit }
+    else_if = { limit = { original_tag = LUX } add_ideas = id_legacy_world_lux }
+    else_if = { limit = { original_tag = MAL } add_ideas = id_legacy_world_mal }
+    else_if = { limit = { original_tag = MAN } add_ideas = id_legacy_world_man }
+    else_if = { limit = { original_tag = MEN } add_ideas = id_legacy_world_men }
+    else_if = { limit = { original_tag = MEX } add_ideas = id_legacy_world_mex }
+    else_if = { limit = { original_tag = MON } add_ideas = id_legacy_world_mon }
+    else_if = { limit = { original_tag = MOR } add_ideas = id_legacy_world_mor }
+    else_if = { limit = { original_tag = NEP } add_ideas = id_legacy_world_nep }
+    else_if = { limit = { original_tag = NIC } add_ideas = id_legacy_world_nic }
+    else_if = { limit = { original_tag = NOR } add_ideas = id_legacy_world_nor }
+    else_if = { limit = { original_tag = NZL } add_ideas = id_legacy_world_nzl }
+    else_if = { limit = { OR = { original_tag = OMA original_tag = IMO } } add_ideas = id_legacy_world_oma }
+    else_if = { limit = { original_tag = PAL } add_ideas = id_legacy_world_pal }
+    else_if = { limit = { original_tag = PAN } add_ideas = id_legacy_world_pan }
+    else_if = { limit = { original_tag = PAR } add_ideas = id_legacy_world_par }
+    else_if = { limit = { OR = { original_tag = PHI original_tag = PSR } } add_ideas = id_legacy_world_phi }
+    else_if = { limit = { original_tag = POL } add_ideas = id_legacy_world_pol }
+    else_if = { limit = { original_tag = POR } add_ideas = id_legacy_world_por }
+    else_if = { limit = { OR = { original_tag = PRU original_tag = INC original_tag = RAN } } add_ideas = id_legacy_world_pru }
+    else_if = { limit = { original_tag = ROM } add_ideas = id_legacy_world_rom }
+    else_if = { limit = { original_tag = SAF } add_ideas = id_legacy_world_saf }
+    else_if = { limit = { original_tag = SAU } add_ideas = id_legacy_world_sau }
+    else_if = { limit = { original_tag = SHX } add_ideas = id_legacy_world_shx }
+    else_if = { limit = { original_tag = SIA } add_ideas = id_legacy_world_sia }
+    else_if = { limit = { OR = { original_tag = SIK original_tag = ETS } } add_ideas = id_legacy_world_sik }
+    else_if = { limit = { OR = { original_tag = SPR original_tag = IXB } } add_ideas = id_legacy_world_spr }
+    else_if = { limit = { original_tag = SWE } add_ideas = id_legacy_world_swe }
+    else_if = { limit = { original_tag = SWI } add_ideas = id_legacy_world_swi }
+    else_if = { limit = { OR = { original_tag = SYR original_tag = IXY } } add_ideas = id_legacy_world_syr }
+    else_if = { limit = { original_tag = TAN } add_ideas = id_legacy_world_tan }
+    else_if = { limit = { original_tag = TIB } add_ideas = id_legacy_world_tib }
+    else_if = { limit = { original_tag = TUN } add_ideas = id_legacy_world_tun }
+    else_if = { limit = { original_tag = URG } add_ideas = id_legacy_world_urg }
+    else_if = { limit = { original_tag = VEN } add_ideas = id_legacy_world_ven }
+    else_if = { limit = { original_tag = VIN } add_ideas = id_legacy_world_vin }
+    else_if = { limit = { original_tag = XSM } add_ideas = id_legacy_world_xsm }
+    else_if = { limit = { original_tag = YEM } add_ideas = id_legacy_world_yem }
+    else_if = { limit = { original_tag = YUG } add_ideas = id_legacy_world_yug }
+    else_if = { limit = { original_tag = YUN } add_ideas = id_legacy_world_yun }
+    else_if = { limit = { original_tag = ZIM } add_ideas = id_legacy_world_zim }
+    else_if = { limit = { original_tag = AFA } add_ideas = id_legacy_world_afa }
+    else_if = { limit = { original_tag = ABK } add_ideas = id_legacy_world_abk }
+    else_if = { limit = { original_tag = ACF } add_ideas = id_legacy_world_acf }
+    else_if = { limit = { original_tag = ADU } add_ideas = id_legacy_world_adu }
+    else_if = { limit = { original_tag = AHW } add_ideas = id_legacy_world_ahw }
+    else_if = { limit = { OR = { original_tag = ALG original_tag = IAE } } add_ideas = id_legacy_world_alg }
+    else_if = { limit = { original_tag = ALT } add_ideas = id_legacy_world_alt }
+    else_if = { limit = { original_tag = ALW } add_ideas = id_legacy_world_alw }
+    else_if = { limit = { original_tag = ANG } add_ideas = id_legacy_world_ang }
+    else_if = { limit = { original_tag = ANU } add_ideas = id_legacy_world_anu }
+    else_if = { limit = { original_tag = AOI } add_ideas = id_legacy_world_aoi }
+    else_if = { limit = { original_tag = ARE } add_ideas = id_legacy_world_are }
+    else_if = { limit = { original_tag = ARM } add_ideas = id_legacy_world_arm }
+    else_if = { limit = { original_tag = ASI } add_ideas = id_legacy_world_asi }
+    else_if = { limit = { original_tag = ASY } add_ideas = id_legacy_world_asy }
+    else_if = { limit = { original_tag = ATJ } add_ideas = id_legacy_world_atj }
+    else_if = { limit = { original_tag = BAH } add_ideas = id_legacy_world_bah }
+    else_if = { limit = { original_tag = BAN } add_ideas = id_legacy_world_ban }
+    else_if = { limit = { original_tag = BAR } add_ideas = id_legacy_world_bar }
+    else_if = { limit = { original_tag = BAS } add_ideas = id_legacy_world_bas }
+    else_if = { limit = { OR = { original_tag = BAY original_tag = IBF } } add_ideas = id_legacy_world_bay }
+    else_if = { limit = { original_tag = BEG } add_ideas = id_legacy_world_beg }
+    else_if = { limit = { original_tag = BGE } add_ideas = id_legacy_world_bge }
+    else_if = { limit = { original_tag = BHR } add_ideas = id_legacy_world_bhr }
+    else_if = { limit = { original_tag = BIA } add_ideas = id_legacy_world_bia }
+    else_if = { limit = { original_tag = BJR } add_ideas = id_legacy_world_bjr }
+    else_if = { limit = { OR = { original_tag = BLC original_tag = KLT } } add_ideas = id_legacy_world_blc }
+    else_if = { limit = { original_tag = BLI } add_ideas = id_legacy_world_bli }
+    else_if = { limit = { original_tag = BLR } add_ideas = id_legacy_world_blr }
+    else_if = { limit = { original_tag = BLZ } add_ideas = id_legacy_world_blz }
+    else_if = { limit = { original_tag = BOS } add_ideas = id_legacy_world_bos }
+    else_if = { limit = { original_tag = BOT } add_ideas = id_legacy_world_bot }
+    else_if = { limit = { original_tag = BOU } add_ideas = id_legacy_world_bou }
+    else_if = { limit = { original_tag = BRD } add_ideas = id_legacy_world_brd }
+    else_if = { limit = { original_tag = BRI } add_ideas = id_legacy_world_bri }
+    else_if = { limit = { original_tag = BRN } add_ideas = id_legacy_world_brn }
+    else_if = { limit = { original_tag = BSK } add_ideas = id_legacy_world_bsk }
+    else_if = { limit = { original_tag = BUK } add_ideas = id_legacy_world_buk }
+    else_if = { limit = { original_tag = BYA } add_ideas = id_legacy_world_bya }
+    else_if = { limit = { original_tag = CAM } add_ideas = id_legacy_world_cam }
+    else_if = { limit = { original_tag = CAR } add_ideas = id_legacy_world_car }
+    else_if = { limit = { OR = { original_tag = CAT original_tag = IJL } } add_ideas = id_legacy_world_cat }
+    else_if = { limit = { original_tag = CAY } add_ideas = id_legacy_world_cay }
+    else_if = { limit = { original_tag = CBV } add_ideas = id_legacy_world_cbv }
+    else_if = { limit = { original_tag = CHA } add_ideas = id_legacy_world_cha }
+    else_if = { limit = { original_tag = CHM } add_ideas = id_legacy_world_chm }
+    else_if = { limit = { original_tag = CHR } add_ideas = id_legacy_world_chr }
+    else_if = { limit = { original_tag = CHU } add_ideas = id_legacy_world_chu }
+    else_if = { limit = { original_tag = CIN } add_ideas = id_legacy_world_cin }
+    else_if = { limit = { original_tag = CIP } add_ideas = id_legacy_world_cip }
+    else_if = { limit = { original_tag = CKK } add_ideas = id_legacy_world_ckk }
+    else_if = { limit = { original_tag = CMR } add_ideas = id_legacy_world_cmr }
+    else_if = { limit = { original_tag = COR } add_ideas = id_legacy_world_cor }
+    else_if = { limit = { original_tag = CPS } add_ideas = id_legacy_world_cps }
+    else_if = { limit = { original_tag = CRC } add_ideas = id_legacy_world_crc }
+    else_if = { limit = { original_tag = CRI } add_ideas = id_legacy_world_cri }
+    else_if = { limit = { original_tag = CRO } add_ideas = id_legacy_world_cro }
+    else_if = { limit = { original_tag = CSA } add_ideas = id_legacy_world_csa }
+    else_if = { limit = { original_tag = DAG } add_ideas = id_legacy_world_dag }
+    else_if = { limit = { original_tag = DAH } add_ideas = id_legacy_world_dah }
+    else_if = { limit = { original_tag = DAY } add_ideas = id_legacy_world_day }
+    else_if = { limit = { OR = { original_tag = DDR original_tag = WGR } } add_ideas = id_legacy_world_ddr }
+    else_if = { limit = { original_tag = DIP } add_ideas = id_legacy_world_dip }
+    else_if = { limit = { original_tag = DJI } add_ideas = id_legacy_world_dji }
+    else_if = { limit = { original_tag = DNZ } add_ideas = id_legacy_world_dnz }
+    else_if = { limit = { original_tag = DON } add_ideas = id_legacy_world_don }
+    else_if = { limit = { original_tag = DRJ } add_ideas = id_legacy_world_drj }
+    else_if = { limit = { OR = { original_tag = EHA original_tag = HBC } } add_ideas = id_legacy_world_eha }
+    else_if = { limit = { original_tag = EQG } add_ideas = id_legacy_world_eqg }
+    else_if = { limit = { original_tag = ERI } add_ideas = id_legacy_world_eri }
+    else_if = { limit = { original_tag = EVE } add_ideas = id_legacy_world_eve }
+    else_if = { limit = { original_tag = EZO } add_ideas = id_legacy_world_ezo }
+    else_if = { limit = { OR = { original_tag = FER original_tag = VLA } } add_ideas = id_legacy_world_fer }
+    else_if = { limit = { original_tag = FIJ } add_ideas = id_legacy_world_fij }
+    else_if = { limit = { original_tag = FLA } add_ideas = id_legacy_world_fla }
+    else_if = { limit = { original_tag = FOR } add_ideas = id_legacy_world_for }
+    else_if = { limit = { original_tag = FSA } add_ideas = id_legacy_world_fsa }
+    else_if = { limit = { original_tag = FSM } add_ideas = id_legacy_world_fsm }
+    else_if = { limit = { original_tag = GAB } add_ideas = id_legacy_world_gab }
+    else_if = { limit = { original_tag = GAL } add_ideas = id_legacy_world_gal }
+    else_if = { limit = { original_tag = GAM } add_ideas = id_legacy_world_gam }
+    else_if = { limit = { original_tag = GAR } add_ideas = id_legacy_world_gar }
+    else_if = { limit = { original_tag = GBA } add_ideas = id_legacy_world_gba }
+    else_if = { limit = { original_tag = GDC } add_ideas = id_legacy_world_gdc }
+    else_if = { limit = { original_tag = GDL } add_ideas = id_legacy_world_gdl }
+    else_if = { limit = { original_tag = GEA } add_ideas = id_legacy_world_gea }
+    else_if = { limit = { original_tag = GEN } add_ideas = id_legacy_world_gen }
+    else_if = { limit = { original_tag = GEO } add_ideas = id_legacy_world_geo }
+    else_if = { limit = { original_tag = GHA } add_ideas = id_legacy_world_gha }
+    else_if = { limit = { OR = { original_tag = GLC original_tag = IJY } } add_ideas = id_legacy_world_glc }
+    else_if = { limit = { original_tag = GNA } add_ideas = id_legacy_world_gna }
+    else_if = { limit = { original_tag = GNB } add_ideas = id_legacy_world_gnb }
+    else_if = { limit = { original_tag = GOW } add_ideas = id_legacy_world_gow }
+    else_if = { limit = { OR = { original_tag = GRN original_tag = INU } } add_ideas = id_legacy_world_grn }
+    else_if = { limit = { original_tag = GSM } add_ideas = id_legacy_world_gsm }
+    else_if = { limit = { original_tag = GUK } add_ideas = id_legacy_world_guk }
+    else_if = { limit = { original_tag = GUM } add_ideas = id_legacy_world_gum }
+    else_if = { limit = { original_tag = GYA } add_ideas = id_legacy_world_gya }
+    else_if = { limit = { original_tag = HAN } add_ideas = id_legacy_world_han }
+    else_if = { limit = { original_tag = HAR } add_ideas = id_legacy_world_har }
+    else_if = { limit = { original_tag = HAW } add_ideas = id_legacy_world_haw }
+    else_if = { limit = { original_tag = HES } add_ideas = id_legacy_world_hes }
+    else_if = { limit = { original_tag = HRZ } add_ideas = id_legacy_world_hrz }
+    else_if = { limit = { original_tag = HYD } add_ideas = id_legacy_world_hyd }
+    else_if = { limit = { original_tag = IAD } add_ideas = id_legacy_world_iad }
+    else_if = { limit = { OR = { original_tag = IAK original_tag = OCC } } add_ideas = id_legacy_world_iak }
+    else_if = { limit = { original_tag = IAS } add_ideas = id_legacy_world_ias }
+    else_if = { limit = { OR = { original_tag = IFT original_tag = WUR } } add_ideas = id_legacy_world_ift }
+    else_if = { limit = { original_tag = IKD } add_ideas = id_legacy_world_ikd }
+    else_if = { limit = { original_tag = ILI } add_ideas = id_legacy_world_ili }
+    else_if = { limit = { original_tag = ING } add_ideas = id_legacy_world_ing }
+    else_if = { limit = { OR = { original_tag = ISE original_tag = SER } } add_ideas = id_legacy_world_ise }
+    else_if = { limit = { OR = { original_tag = ISG original_tag = SCO } } add_ideas = id_legacy_world_isg }
+    else_if = { limit = { original_tag = ISR } add_ideas = id_legacy_world_isr }
+    else_if = { limit = { original_tag = ITZ } add_ideas = id_legacy_world_itz }
+    else_if = { limit = { original_tag = IUD } add_ideas = id_legacy_world_iud }
+    else_if = { limit = { original_tag = IVO } add_ideas = id_legacy_world_ivo }
+    else_if = { limit = { original_tag = JAM } add_ideas = id_legacy_world_jam }
+    else_if = { limit = { original_tag = JAN } add_ideas = id_legacy_world_jan }
+    else_if = { limit = { original_tag = JIC } add_ideas = id_legacy_world_jic }
+    else_if = { limit = { original_tag = JOR } add_ideas = id_legacy_world_jor }
+    else_if = { limit = { original_tag = KAL } add_ideas = id_legacy_world_kal }
+    else_if = { limit = { original_tag = KAM } add_ideas = id_legacy_world_kam }
+    else_if = { limit = { original_tag = KAR } add_ideas = id_legacy_world_kar }
+    else_if = { limit = { original_tag = KAS } add_ideas = id_legacy_world_kas }
+    else_if = { limit = { original_tag = KAT } add_ideas = id_legacy_world_kat }
+    else_if = { limit = { original_tag = KAZ } add_ideas = id_legacy_world_kaz }
+    else_if = { limit = { original_tag = KBK } add_ideas = id_legacy_world_kbk }
+    else_if = { limit = { original_tag = KEN } add_ideas = id_legacy_world_ken }
+    else_if = { limit = { original_tag = KHA } add_ideas = id_legacy_world_kha }
+    else_if = { limit = { original_tag = KHI } add_ideas = id_legacy_world_khi }
+    else_if = { limit = { original_tag = KHL } add_ideas = id_legacy_world_khl }
+    else_if = { limit = { original_tag = KHM } add_ideas = id_legacy_world_khm }
+    else_if = { limit = { original_tag = KKP } add_ideas = id_legacy_world_kkp }
+    else_if = { limit = { original_tag = KOL } add_ideas = id_legacy_world_kol }
+    else_if = { limit = { original_tag = KOM } add_ideas = id_legacy_world_kom }
+    else_if = { limit = { original_tag = KOR } add_ideas = id_legacy_world_kor }
+    else_if = { limit = { original_tag = KOS } add_ideas = id_legacy_world_kos }
+    else_if = { limit = { original_tag = KSH } add_ideas = id_legacy_world_ksh }
+    else_if = { limit = { original_tag = KUB } add_ideas = id_legacy_world_kub }
+    else_if = { limit = { original_tag = KUM } add_ideas = id_legacy_world_kum }
+    else_if = { limit = { original_tag = KUR } add_ideas = id_legacy_world_kur }
+    else_if = { limit = { original_tag = KUW } add_ideas = id_legacy_world_kuw }
+    else_if = { limit = { original_tag = KYR } add_ideas = id_legacy_world_kyr }
+    else_if = { limit = { original_tag = LAO } add_ideas = id_legacy_world_lao }
+    else_if = { limit = { original_tag = LBV } add_ideas = id_legacy_world_lbv }
+    else_if = { limit = { original_tag = LES } add_ideas = id_legacy_world_les }
+    else_if = { limit = { original_tag = LOF } add_ideas = id_legacy_world_lof }
+    else_if = { limit = { original_tag = LOI } add_ideas = id_legacy_world_loi }
+    else_if = { limit = { original_tag = MAC } add_ideas = id_legacy_world_mac }
+    else_if = { limit = { original_tag = MAD } add_ideas = id_legacy_world_mad }
+    else_if = { limit = { original_tag = MAS } add_ideas = id_legacy_world_mas }
+    else_if = { limit = { original_tag = MAY } add_ideas = id_legacy_world_may }
+    else_if = { limit = { original_tag = MEK } add_ideas = id_legacy_world_mek }
+    else_if = { limit = { original_tag = MEL } add_ideas = id_legacy_world_mel }
+    else_if = { limit = { original_tag = MIS } add_ideas = id_legacy_world_mis }
+    else_if = { limit = { original_tag = MLD } add_ideas = id_legacy_world_mld }
+    else_if = { limit = { original_tag = MLI } add_ideas = id_legacy_world_mli }
+    else_if = { limit = { original_tag = MLT } add_ideas = id_legacy_world_mlt }
+    else_if = { limit = { original_tag = MLW } add_ideas = id_legacy_world_mlw }
+    else_if = { limit = { original_tag = MNT } add_ideas = id_legacy_world_mnt }
+    else_if = { limit = { original_tag = MOL } add_ideas = id_legacy_world_mol }
+    else_if = { limit = { original_tag = MPU } add_ideas = id_legacy_world_mpu }
+    else_if = { limit = { original_tag = MRT } add_ideas = id_legacy_world_mrt }
+    else_if = { limit = { original_tag = MYS } add_ideas = id_legacy_world_mys }
+    else_if = { limit = { original_tag = MZB } add_ideas = id_legacy_world_mzb }
+    else_if = { limit = { original_tag = NAH } add_ideas = id_legacy_world_nah }
+    else_if = { limit = { original_tag = NAV } add_ideas = id_legacy_world_nav }
+    else_if = { limit = { original_tag = NEN } add_ideas = id_legacy_world_nen }
+    else_if = { limit = { original_tag = NGA } add_ideas = id_legacy_world_nga }
+    else_if = { limit = { original_tag = NGR } add_ideas = id_legacy_world_ngr }
+    else_if = { limit = { original_tag = NIR } add_ideas = id_legacy_world_nir }
+    else_if = { limit = { original_tag = NMB } add_ideas = id_legacy_world_nmb }
+    else_if = { limit = { original_tag = NOA } add_ideas = id_legacy_world_noa }
+    else_if = { limit = { original_tag = NOG } add_ideas = id_legacy_world_nog }
+    else_if = { limit = { OR = { original_tag = NWF original_tag = PSH } } add_ideas = id_legacy_world_nwf }
+    else_if = { limit = { original_tag = NXM } add_ideas = id_legacy_world_nxm }
+    else_if = { limit = { original_tag = OKN } add_ideas = id_legacy_world_okn }
+    else_if = { limit = { original_tag = ORO } add_ideas = id_legacy_world_oro }
+    else_if = { limit = { original_tag = OVO } add_ideas = id_legacy_world_ovo }
+    else_if = { limit = { original_tag = PAK } add_ideas = id_legacy_world_pak }
+    else_if = { limit = { OR = { original_tag = PAP original_tag = VAT } } add_ideas = id_legacy_world_pap }
+    else_if = { limit = { OR = { original_tag = PIE original_tag = SPM } } add_ideas = id_legacy_world_pie }
+    else_if = { limit = { original_tag = PLU } add_ideas = id_legacy_world_plu }
+    else_if = { limit = { original_tag = PNG } add_ideas = id_legacy_world_png }
+    else_if = { limit = { original_tag = POK } add_ideas = id_legacy_world_pok }
+    else_if = { limit = { original_tag = PRE } add_ideas = id_legacy_world_pre }
+    else_if = { limit = { original_tag = PSA } add_ideas = id_legacy_world_psa }
+    else_if = { limit = { original_tag = PUE } add_ideas = id_legacy_world_pue }
+    else_if = { limit = { original_tag = QAT } add_ideas = id_legacy_world_qat }
+    else_if = { limit = { original_tag = QEM } add_ideas = id_legacy_world_qem }
+    else_if = { limit = { original_tag = QSH } add_ideas = id_legacy_world_qsh }
+    else_if = { limit = { original_tag = QUE } add_ideas = id_legacy_world_que }
+    else_if = { limit = { original_tag = RAA } add_ideas = id_legacy_world_raa }
+    else_if = { limit = { original_tag = RAP } add_ideas = id_legacy_world_rap }
+    else_if = { limit = { original_tag = RAR } add_ideas = id_legacy_world_rar }
+    else_if = { limit = { original_tag = RAS } add_ideas = id_legacy_world_ras }
+    else_if = { limit = { original_tag = RCG } add_ideas = id_legacy_world_rcg }
+    else_if = { limit = { original_tag = RCO } add_ideas = id_legacy_world_rco }
+    else_if = { limit = { original_tag = RGB } add_ideas = id_legacy_world_rgb }
+    else_if = { limit = { original_tag = RHD } add_ideas = id_legacy_world_rhd }
+    else_if = { limit = { original_tag = RHI } add_ideas = id_legacy_world_rhi }
+    else_if = { limit = { original_tag = RIF } add_ideas = id_legacy_world_rif }
+    else_if = { limit = { original_tag = RIG } add_ideas = id_legacy_world_rig }
+    else_if = { limit = { original_tag = RJP } add_ideas = id_legacy_world_rjp }
+    else_if = { limit = { original_tag = RKA } add_ideas = id_legacy_world_rka }
+    else_if = { limit = { original_tag = RKB } add_ideas = id_legacy_world_rkb }
+    else_if = { limit = { original_tag = RKC } add_ideas = id_legacy_world_rkc }
+    else_if = { limit = { original_tag = RKG } add_ideas = id_legacy_world_rkg }
+    else_if = { limit = { original_tag = RKH } add_ideas = id_legacy_world_rkh }
+    else_if = { limit = { original_tag = RKI } add_ideas = id_legacy_world_rki }
+    else_if = { limit = { original_tag = RKK } add_ideas = id_legacy_world_rkk }
+    else_if = { limit = { OR = { original_tag = RKL original_tag = URL } } add_ideas = id_legacy_world_rkl }
+    else_if = { limit = { original_tag = RKM } add_ideas = id_legacy_world_rkm }
+    else_if = { limit = { original_tag = RKN } add_ideas = id_legacy_world_rkn }
+    else_if = { limit = { OR = { original_tag = RKO original_tag = UBD } } add_ideas = id_legacy_world_rko }
+    else_if = { limit = { original_tag = RKT } add_ideas = id_legacy_world_rkt }
+    else_if = { limit = { original_tag = RKU } add_ideas = id_legacy_world_rku }
+    else_if = { limit = { original_tag = RKV } add_ideas = id_legacy_world_rkv }
+    else_if = { limit = { original_tag = RNA } add_ideas = id_legacy_world_rna }
+    else_if = { limit = { original_tag = RNG } add_ideas = id_legacy_world_rng }
+    else_if = { limit = { original_tag = ROA } add_ideas = id_legacy_world_roa }
+    else_if = { limit = { original_tag = RPA } add_ideas = id_legacy_world_rpa }
+    else_if = { limit = { original_tag = RUS } add_ideas = id_legacy_world_rus }
+    else_if = { limit = { original_tag = RUT } add_ideas = id_legacy_world_rut }
+    else_if = { limit = { original_tag = RWA } add_ideas = id_legacy_world_rwa }
+    else_if = { limit = { original_tag = SAB } add_ideas = id_legacy_world_sab }
+    else_if = { limit = { original_tag = SAM } add_ideas = id_legacy_world_sam }
+    else_if = { limit = { original_tag = SAO } add_ideas = id_legacy_world_sao }
+    else_if = { limit = { original_tag = SAR } add_ideas = id_legacy_world_sar }
+    else_if = { limit = { original_tag = SAX } add_ideas = id_legacy_world_sax }
+    else_if = { limit = { original_tag = SBE } add_ideas = id_legacy_world_sbe }
+    else_if = { limit = { OR = { original_tag = SCC original_tag = SIC } } add_ideas = id_legacy_world_scc }
+    else_if = { limit = { OR = { original_tag = SDC original_tag = SND } } add_ideas = id_legacy_world_sdc }
+    else_if = { limit = { original_tag = SDL } add_ideas = id_legacy_world_sdl }
+    else_if = { limit = { original_tag = SEN } add_ideas = id_legacy_world_sen }
+    else_if = { limit = { original_tag = SHL } add_ideas = id_legacy_world_shl }
+    else_if = { limit = { original_tag = SID } add_ideas = id_legacy_world_sid }
+    else_if = { limit = { original_tag = SIE } add_ideas = id_legacy_world_sie }
+    else_if = { limit = { original_tag = SIL } add_ideas = id_legacy_world_sil }
+    else_if = { limit = { original_tag = SIN } add_ideas = id_legacy_world_sin }
+    else_if = { limit = { original_tag = SKC } add_ideas = id_legacy_world_skc }
+    else_if = { limit = { original_tag = SKK } add_ideas = id_legacy_world_skk }
+    else_if = { limit = { original_tag = SLO } add_ideas = id_legacy_world_slo }
+    else_if = { limit = { original_tag = SLV } add_ideas = id_legacy_world_slv }
+    else_if = { limit = { original_tag = SMI } add_ideas = id_legacy_world_smi }
+    else_if = { limit = { original_tag = SNG } add_ideas = id_legacy_world_sng }
+    else_if = { limit = { original_tag = SOK } add_ideas = id_legacy_world_sok }
+    else_if = { limit = { original_tag = SOL } add_ideas = id_legacy_world_sol }
+    else_if = { limit = { original_tag = SOM } add_ideas = id_legacy_world_som }
+    else_if = { limit = { original_tag = SRL } add_ideas = id_legacy_world_srl }
+    else_if = { limit = { original_tag = SSI } add_ideas = id_legacy_world_ssi }
+    else_if = { limit = { original_tag = STA } add_ideas = id_legacy_world_sta }
+    else_if = { limit = { original_tag = SUD } add_ideas = id_legacy_world_sud }
+    else_if = { limit = { original_tag = SUL } add_ideas = id_legacy_world_sul }
+    else_if = { limit = { original_tag = SUR } add_ideas = id_legacy_world_sur }
+    else_if = { limit = { original_tag = SWA } add_ideas = id_legacy_world_swa }
+    else_if = { limit = { original_tag = TAH } add_ideas = id_legacy_world_tah }
+    else_if = { limit = { original_tag = TAJ } add_ideas = id_legacy_world_taj }
+    else_if = { limit = { original_tag = TAT } add_ideas = id_legacy_world_tat }
+    else_if = { limit = { original_tag = TAY } add_ideas = id_legacy_world_tay }
+    else_if = { limit = { original_tag = THC } add_ideas = id_legacy_world_thc }
+    else_if = { limit = { original_tag = THU } add_ideas = id_legacy_world_thu }
+    else_if = { limit = { original_tag = TIG } add_ideas = id_legacy_world_tig }
+    else_if = { limit = { original_tag = TIR } add_ideas = id_legacy_world_tir }
+    else_if = { limit = { original_tag = TML } add_ideas = id_legacy_world_tml }
+    else_if = { limit = { original_tag = TMS } add_ideas = id_legacy_world_tms }
+    else_if = { limit = { original_tag = TNE } add_ideas = id_legacy_world_tne }
+    else_if = { limit = { original_tag = TNG } add_ideas = id_legacy_world_tng }
+    else_if = { limit = { original_tag = TOG } add_ideas = id_legacy_world_tog }
+    else_if = { limit = { original_tag = TOS } add_ideas = id_legacy_world_tos }
+    else_if = { limit = { original_tag = TRA } add_ideas = id_legacy_world_tra }
+    else_if = { limit = { original_tag = TRI } add_ideas = id_legacy_world_tri }
+    else_if = { limit = { OR = { original_tag = TTS original_tag = TWS } } add_ideas = id_legacy_world_tts }
+    else_if = { limit = { original_tag = TZN } add_ideas = id_legacy_world_tzn }
+    else_if = { limit = { original_tag = UAE } add_ideas = id_legacy_world_uae }
+    else_if = { limit = { original_tag = UDM } add_ideas = id_legacy_world_udm }
+    else_if = { limit = { original_tag = UGA } add_ideas = id_legacy_world_uga }
+    else_if = { limit = { original_tag = UKR } add_ideas = id_legacy_world_ukr }
+    else_if = { limit = { original_tag = UZB } add_ideas = id_legacy_world_uzb }
+    else_if = { limit = { original_tag = VAN } add_ideas = id_legacy_world_van }
+    else_if = { limit = { original_tag = VGE } add_ideas = id_legacy_world_vge }
+    else_if = { limit = { original_tag = VOL } add_ideas = id_legacy_world_vol }
+    else_if = { limit = { original_tag = WES } add_ideas = id_legacy_world_wes }
+    else_if = { limit = { original_tag = WIS } add_ideas = id_legacy_world_wis }
+    else_if = { limit = { original_tag = WLA } add_ideas = id_legacy_world_wla }
+    else_if = { limit = { original_tag = WLL } add_ideas = id_legacy_world_wll }
+    else_if = { limit = { original_tag = WLS } add_ideas = id_legacy_world_wls }
+    else_if = { limit = { original_tag = WPG } add_ideas = id_legacy_world_wpg }
+    else_if = { limit = { original_tag = WST } add_ideas = id_legacy_world_wst }
+    else_if = { limit = { original_tag = XIA } add_ideas = id_legacy_world_xia }
+    else_if = { limit = { original_tag = XIC } add_ideas = id_legacy_world_xic }
+    else_if = { limit = { original_tag = YAK } add_ideas = id_legacy_world_yak }
+    else_if = { limit = { original_tag = YAM } add_ideas = id_legacy_world_yam }
+    else_if = { limit = { original_tag = YUC } add_ideas = id_legacy_world_yuc }
+    else_if = { limit = { original_tag = ZAM } add_ideas = id_legacy_world_zam }
+    else_if = { limit = { original_tag = ZXL } add_ideas = id_legacy_world_zxl }
+    else = { add_ideas = id_legacy_national }
+}

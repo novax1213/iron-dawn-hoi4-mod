@@ -1,0 +1,84 @@
+guiTypes = {
+
+    containerWindowType = {
+        name = "romanian_states"
+        position = { x = 0 y = 0 }
+        size = { width = 100% height= 500 }
+
+        instantTextBoxType = {
+            name ="romanian_states_TEXT"
+            position = { x = -300 y = 535 }
+            font = "hoi_18mbs"
+            maxWidth = 1000
+            text = "romanian_states_text_info"
+            format = left
+        }
+        instantTextBoxType = {
+            name ="romanian_info_TEXT"
+            position = { x = 5 y = -20 }
+            font = "hoi_18mbs"
+            maxWidth = 1000
+            text = "romanian_states_info"
+            format = left
+        }
+    }
+
+    containerWindowType = {
+        name = "monarchist_internal_problem"
+        position = { x = 0 y = 0 }
+        size = { width = 100% height= 350 }
+
+
+        iconType = {
+            name = "ROM_carol_ii_leader_portrait"
+            position = { x = 173 y = 30 }
+            spriteType = "ROM_portrait_Carol_II"
+        }
+
+        iconType = {
+            name = "leader_monarchist_rom"
+            position = { x = 165 y = 18 }
+            spriteType = "GFX_event_leader_frame"
+        }
+
+        instantTextBoxType = {
+            name ="monarchist_influence_political_text"
+            position = { x = 0 y = 260 }
+            font = "hoi_18mbs"
+            maxWidth = 500
+            text = "ROM_carol_influence_display"
+            pdx_tooltip = "ROM_carol_influence_tooltip"
+            format = center
+        }
+        instantTextBoxType = {
+            name = "camarilla_influence_text"
+            position = { x = 0 y = 282 }
+            font = "hoi_18mbs"
+            maxWidth = 500
+            text = "ROM_camarilla_influence_display"
+            pdx_tooltip = "ROM_camarilla_influence_tooltip"
+            format = center
+        }
+        instantTextBoxType = {
+            name = "lupescu_influence_text"
+            position = { x = 0 y = 304 }
+            font = "hoi_18mbs"
+            maxWidth = 500
+            text = "ROM_lupescu_influence_display"
+            pdx_tooltip = "ROM_lupescu_influence_tooltip"
+            format = center
+        }
+        buttonType = {
+            name = "view_mechanic_info"
+            quadTextureSprite = "GFX_icon_button_32x32"
+            position = { x = 450 y = -1}
+            pdx_tooltip = "VIEW_MECHANIC_INFO"
+        }
+        iconType = {
+            name = "view_mechanic_icon"
+            spriteType = "GFX_relation_faction"
+            position = { x = 450 y = 1}
+            alwaystransparent = yes
+        }
+    }
+}

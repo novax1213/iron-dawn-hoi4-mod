@@ -1,0 +1,297 @@
+ideas = {
+	country = {
+		# vanilla common/ideas/argentina.txt
+		ARG_us_army_training_idea = {
+
+			allowed = {
+				always = no
+				tag = ARG
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			picture = generic_army_war_college
+			modifier = {
+				experience_gain_army = 0.1
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		# vanilla common/ideas/brazil.txt
+		BRA_radio_nacional_idea = { 
+
+			allowed = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = SWE_radiotjanst
+
+			modifier = {
+				research_speed_factor = 0.04
+				drift_defence_factor = 0.3
+				#democratic_drift = 0.1
+				stability_factor = 0.05
+			}
+		}
+
+
+		# vanilla common/ideas/chile.txt
+		CHL_democratic_volunteer_corps = {
+			picture = SPR_international_brigades
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = { 
+				original_tag = CHL 
+			}
+			removal_cost = -1 
+			
+			modifier = {
+				conscription_factor = 0.05
+				send_volunteer_divisions_required = -0.4
+				send_volunteer_size = 2
+				send_volunteers_tension = -0.3
+				lend_lease_tension = -0.4
+			}
+		}
+
+		# vanilla common/ideas/chile.txt
+		CHL_laissez_faire = {
+			picture = can_wartime_prices_and_trade_board
+
+			# Count as right-wing
+
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				original_tag = CHL
+			}
+			removal_cost = -1
+			
+			modifier = {
+				trade_laws_cost_factor = -0.25
+				economy_cost_factor = -0.25
+				opinion_gain_monthly_same_ideology_factor = 0.4
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		# vanilla common/ideas/chile.txt
+		JUNO_hidden_aa_production_ns_2 = { #Hidden idea to apply aa production bonuses. 
+
+			removal_cost = -1
+
+			picture = generic_artillery_regiments 
+				
+			allowed = {
+				OR = {
+					original_tag = URG
+					original_tag = PAR
+					original_tag = BOL
+					original_tag = BRA
+					original_tag = ARG
+					original_tag = CHL
+				}
+			}
+					
+			equipment_bonus = { 
+				anti_air_equipment = {
+					instant = yes
+					build_cost_ic = -0.1
+				}
+			}
+		}
+
+		# vanilla common/ideas/chile.txt
+		idea_JUNO_truck_production_cost = {
+			removal_cost = -1
+			#picture = ITA_bandits_war
+				
+			allowed = {
+				OR = {
+					original_tag = URG
+					original_tag = PAR
+					original_tag = BOL
+					original_tag = BRA
+					original_tag = ARG
+					original_tag = CHL
+				}
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+					
+			equipment_bonus = {
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+					reliability = 0.05
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.1
+					reliability = 0.05
+				}
+			}
+
+			modifier = {
+			}
+		}
+
+		# vanilla common/ideas/congo.txt
+		COG_the_arme_populaire_de_liberation_idea = {
+
+			picture = generic_communist_army
+			
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			
+			modifier = {
+				army_core_defence_factor = 0.05
+				army_core_attack_factor = 0.05
+				mobilization_speed = 0.1
+				conscription = 0.015
+			}
+		}
+
+		# vanilla common/ideas/persia.txt
+		PER_azadi_idea = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			picture = MEX_revolutionary_army
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+				
+			}
+			modifier = {
+				autonomy_gain = 1.0
+				stability_factor = -0.05
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		# vanilla common/ideas/persia.txt
+		PER_compliant_subject_idea = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			picture = generic_deal_with_the_devil2
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+			
+			}
+			modifier = {
+				autonomy_gain = 1.0
+				political_power_gain = 0.1
+			}
+		}
+
+		# vanilla common/ideas/persia.txt
+		PER_feat_of_engineering_idea = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = PER_feat_of_engineering_idea
+			
+			removal_cost = -1
+			
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				production_speed_supply_node_factor = 0.15	
+			}
+		}
+
+		# vanilla common/ideas/persia.txt
+		PER_motorization_investments_idea = {
+			allowed = {
+				always = yes
+			}
+	
+			allowed_civil_war = {
+				always = yes
+			}
+	
+			picture = FRA_motorized_focus
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+				motorized_equipment = {
+					instant = yes
+					build_cost_ic = -0.15
+					reliability = 0.05
+				}
+				mechanized_equipment = {
+					instant = yes
+					build_cost_ic = -0.1
+					reliability = 0.05
+				}
+			}
+
+			modifier = {
+			
+			}
+		}
+
+		# vanilla common/ideas/persia.txt
+		PER_state_atheism_idea = {
+			allowed = {
+				always = yes
+			}
+	
+			allowed_civil_war = {
+				has_government = neutrality
+			}
+	
+			picture = raj_marginalized_muslim_community
+			
+			removal_cost = -1
+			
+			equipment_bonus = {
+			
+			}
+
+			modifier = {
+				stability_factor = -0.1
+				research_speed_factor = 0.05
+			}
+		}
+	}
+}

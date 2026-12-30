@@ -1,0 +1,152 @@
+# Iron Dawn: Straits & Canals - one button for every waterway
+scripted_gui = {
+	reborn_ww_launcher = {
+		context_type = player_context
+		window_name = "reborn_ww_launcher_window"
+		ai_enabled = { always = no }
+		visible = { always = yes }	# Iron Dawn: always there; the panel says "nobody yet" until the first weekly holder check
+		effects = {
+			reborn_ww_open_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_ww_open }
+					clr_country_flag = reborn_ww_open
+				}
+				else = {
+					set_country_flag = reborn_ww_open
+				}
+			}
+		}
+	}
+
+	reborn_ww_screen = {
+		context_type = player_context
+		window_name = "reborn_ww_window"
+		ai_enabled = { always = no }
+		visible = { has_country_flag = reborn_ww_open }
+		effects = {
+			reborn_ww_close_button_click = { clr_country_flag = reborn_ww_open }
+			reborn_ww_st_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_st_holder }
+					if = {
+						limit = { has_country_flag = reborn_st_tur_open }
+						clr_country_flag = reborn_st_tur_open
+					}
+					else = {
+						reborn_st_fill_list = yes
+						reborn_st_pay = yes
+						set_country_flag = reborn_st_tur_open
+					}
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = reborn_st_info_open }
+						clr_country_flag = reborn_st_info_open
+					}
+					else = {
+						set_country_flag = reborn_st_info_open
+					}
+				}
+			}
+			reborn_ww_suez_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_cn_suez_holder }
+					if = {
+						limit = { has_country_flag = reborn_cn_suez_open }
+						clr_country_flag = reborn_cn_suez_open
+					}
+					else = {
+						reborn_cn_suez_fill_list = yes
+						reborn_cn_suez_pay = yes
+						set_country_flag = reborn_cn_suez_open
+					}
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = reborn_cn_suez_info_open }
+						clr_country_flag = reborn_cn_suez_info_open
+					}
+					else = {
+						set_country_flag = reborn_cn_suez_info_open
+					}
+				}
+			}
+			reborn_ww_panama_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_cn_panama_holder }
+					if = {
+						limit = { has_country_flag = reborn_cn_panama_open }
+						clr_country_flag = reborn_cn_panama_open
+					}
+					else = {
+						reborn_cn_panama_fill_list = yes
+						reborn_cn_panama_pay = yes
+						set_country_flag = reborn_cn_panama_open
+					}
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = reborn_cn_panama_info_open }
+						clr_country_flag = reborn_cn_panama_info_open
+					}
+					else = {
+						set_country_flag = reborn_cn_panama_info_open
+					}
+				}
+			}
+			reborn_ww_kiel_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_cn_kiel_holder }
+					if = {
+						limit = { has_country_flag = reborn_cn_kiel_open }
+						clr_country_flag = reborn_cn_kiel_open
+					}
+					else = {
+						reborn_cn_kiel_fill_list = yes
+						reborn_cn_kiel_pay = yes
+						set_country_flag = reborn_cn_kiel_open
+					}
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = reborn_cn_kiel_info_open }
+						clr_country_flag = reborn_cn_kiel_info_open
+					}
+					else = {
+						set_country_flag = reborn_cn_kiel_info_open
+					}
+				}
+			}
+			reborn_ww_hormuz_button_click = {
+				if = {
+					limit = { has_country_flag = reborn_cn_hormuz_holder }
+					if = {
+						limit = { has_country_flag = reborn_cn_hormuz_open }
+						clr_country_flag = reborn_cn_hormuz_open
+					}
+					else = {
+						reborn_cn_hormuz_fill_list = yes
+						reborn_cn_hormuz_pay = yes
+						set_country_flag = reborn_cn_hormuz_open
+					}
+				}
+				else = {
+					if = {
+						limit = { has_country_flag = reborn_cn_hormuz_info_open }
+						clr_country_flag = reborn_cn_hormuz_info_open
+					}
+					else = {
+						set_country_flag = reborn_cn_hormuz_info_open
+					}
+				}
+			}
+		}
+		triggers = {
+			reborn_ww_st_button_click_enabled = { any_country = { has_country_flag = reborn_st_holder } }
+			reborn_ww_suez_button_click_enabled = { any_country = { has_country_flag = reborn_cn_suez_holder } }
+			reborn_ww_panama_button_click_enabled = { any_country = { has_country_flag = reborn_cn_panama_holder } }
+			reborn_ww_kiel_button_click_enabled = { any_country = { has_country_flag = reborn_cn_kiel_holder } }
+			reborn_ww_hormuz_button_click_enabled = { any_country = { has_country_flag = reborn_cn_hormuz_holder } }
+		}
+	}
+}

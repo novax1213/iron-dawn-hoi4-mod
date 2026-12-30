@@ -1,0 +1,18 @@
+# Iron Dawn: Germanic Union, flag and map color follow the ruling ideology
+reborn_germanic_set_tag = {
+	if = {
+		limit = { has_government = democratic }
+		if = { limit = { NOT = { has_cosmetic_tag = GER_GERMANIC_UNION_DEM } } set_cosmetic_tag = GER_GERMANIC_UNION_DEM }
+	}
+	else_if = {
+		limit = { has_government = communism }
+		if = { limit = { NOT = { has_cosmetic_tag = GER_GERMANIC_UNION_RED } } set_cosmetic_tag = GER_GERMANIC_UNION_RED }
+	}
+	else_if = {
+		limit = { has_government = neutrality }
+		if = { limit = { NOT = { has_cosmetic_tag = GER_GERMANIC_UNION_CROWN } } set_cosmetic_tag = GER_GERMANIC_UNION_CROWN }
+	}
+	else = {
+		if = { limit = { NOT = { has_cosmetic_tag = GER_GERMANIC_UNION } } set_cosmetic_tag = GER_GERMANIC_UNION }
+	}
+}

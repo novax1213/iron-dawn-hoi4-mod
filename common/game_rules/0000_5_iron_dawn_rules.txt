@@ -1,0 +1,83 @@
+# Iron Dawn rule group 5
+
+unit_limit_options = {
+	name = "RULE_UNIT_LIMIT_OPTIONS"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_game_rule_unit_limits"
+	default = {
+		name = "STANDARD"
+		text = "RULE_OPTION_STANDARD"
+		desc = "RULE_UNIT_LIMIT_OPTIONS_STANDARD_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "AI_ONLY"
+		text = "RULE_UNIT_LIMIT_OPTIONS_AI_ONLY"
+		desc = "RULE_UNIT_LIMIT_OPTIONS_AI_ONLY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "NONE"
+		text = "RULE_OPTION_TURN_OFF"
+		desc = "RULE_UNIT_LIMIT_OPTIONS_TURN_OFF_DESC"
+		allow_achievements = yes
+	}
+}
+
+max_unit_limit_options = {
+	name = "RULE_MAX_UNIT_LIMIT_OPTIONS"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_game_rule_unit_limits"
+	default = {
+		name = "STANDARD"
+		text = "RULE_OPTION_LIMIT_STANDARD"
+		desc = "RULE_OPTION_LIMIT_STANDARD_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "LIMITED"
+		text = "RULE_OPTION_LIMIT_LIMITED"
+		desc = "RULE_OPTION_LIMIT_LIMITED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "EXTRA"
+		text = "RULE_OPTION_LIMIT_EXTRA"
+		desc = "RULE_OPTION_LIMIT_EXTRA_DESC"
+		allow_achievements = yes
+	}
+}
+
+remove_all_multiplayer_tools = {
+	name = "RULE_ALLOW_REMOVE_ALL_MULTIPLAYER_TOOLS"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_lend_lease"
+	default = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_REMOVE_ALL_MULTIPLAYER_TOOLS_DESC"
+	}
+	option = {
+		name = "ALLOWED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_REMOVE_ALL_MULTIPLAYER_TOOLS_DESC"
+		allow_achievements = yes
+	}
+}
+
+allow_gdp_ranking = {
+	name = "RULE_ALLOW_GDP_RANKING"
+	group = "RULE_GROUP_IRON_DAWN"
+	icon = "GFX_kick_from_faction"
+	default = {
+		name = "ALLOWED"
+		text = "RULE_OPTION_ALLOWED"
+		desc = "RULE_ALLOW_GDP_RANKING_ALLOWED_DESC"
+	}
+	option = {
+		name = "BLOCKED"
+		text = "RULE_OPTION_BLOCKED"
+		desc = "RULE_ALLOW_GDP_RANKING_BLOCKED_DESC"
+		allow_achievements = yes
+	}
+}

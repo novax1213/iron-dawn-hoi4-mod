@@ -1,0 +1,52 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_dynamic_modifiers.txt
+# ================================================================
+
+# Deducts steel, chromium and oil from country resources
+BMCR_resource_modifier = {
+    enable = { always = yes }
+
+    country_resource_cost_steel    = BMCR_steel_usage
+    country_resource_cost_chromium = BMCR_chrom_usage
+    country_resource_cost_oil      = BMCR_oil_usage
+}
+
+# Steel shortage — construction and repair grind to a halt
+BMCR_steel_shortage_modifier = {
+    enable = { always = yes }
+
+    production_speed_buildings_factor = BMCR_steel_shortage_penalty
+    industry_repair_factor            = BMCR_steel_shortage_penalty
+}
+
+# Chromium shortage — manufacturing inefficiency, consumer goods overhead rises
+BMCR_chrom_shortage_modifier = {
+    enable = { always = yes }
+
+    consumer_goods_factor = BMCR_chrom_shortage_penalty
+}
+
+# Oil shortage — building speed slows, political power bleeds, stability drains weekly
+BMCR_oil_shortage_modifier = {
+    enable = { always = yes }
+
+    production_speed_buildings_factor = BMCR_oil_build_penalty
+    political_power_factor            = BMCR_oil_pp_penalty
+    stability_weekly                  = BMCR_oil_stability_weekly
+}
+
+# Fuel rationing policy effects
+# Driven by variables set by the active rationing stance decision
+BMCR_rationing_modifier = {
+    enable = { has_country_flag = BMCR_rationing_active }
+
+    political_power_gain              = BMCR_rationing_pp_gain
+    stability_weekly                  = BMCR_rationing_stab_weekly
+    war_support_weekly                = BMCR_rationing_ws_weekly
+    production_speed_buildings_factor = BMCR_rationing_build_speed
+    industrial_capacity_factory                = BMCR_rationing_factory_output
+    production_speed_industrial_complex_factor = BMCR_rationing_civ_build
+    production_speed_arms_factory_factor       = BMCR_rationing_mil_build
+    fuel_gain_factor                           = BMCR_rationing_fuel_gain
+}

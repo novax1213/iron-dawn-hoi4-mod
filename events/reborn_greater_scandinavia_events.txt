@@ -1,0 +1,19 @@
+add_namespace = reborn_greater_scandinavia
+
+# Iron Dawn: news event when Greater Scandinavia is proclaimed
+news_event = {
+	id = reborn_greater_scandinavia.1
+	title = reborn_greater_scandinavia.1.t
+	desc = reborn_greater_scandinavia.1.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = reborn_greater_scandinavia.1.a
+		trigger = { has_country_flag = reborn_greater_scandinavia_formed }
+	}
+	option = {
+		name = reborn_greater_scandinavia.1.b
+		trigger = { NOT = { has_country_flag = reborn_greater_scandinavia_formed } }
+	}
+}

@@ -1,0 +1,252 @@
+add_namespace = LOR_court
+
+country_event = {
+    id = LOR_court.1
+    title = LOR_court.1.t
+    desc = LOR_court.1.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+    }
+
+    option = {
+        name = LOR_court.1.a
+        ai_chance = { factor = 70 }
+        add_political_power = -50
+        add_to_variable = { var = ROM_carol_influence_mechanic_percent value = -10 }
+        ROM_carol_influence_mechanic = yes
+        add_to_variable = { var = ROM_carol_popularity_percent value = -5 }
+        ROM_carol_popularity_clamp = yes
+    }
+    option = {
+        name = LOR_court.1.b
+        ai_chance = { factor = 30 }
+        add_stability = -0.05
+        add_to_variable = { var = ROM_carol_influence_mechanic_percent value = -15 }
+        ROM_carol_influence_mechanic = yes
+        add_to_variable = { var = ROM_carol_popularity_percent value = -15 }
+        ROM_carol_popularity_clamp = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.2
+    title = LOR_court.2.t
+    desc = LOR_court.2.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+    }
+
+    option = {
+        name = LOR_court.2.a
+        ai_chance = { factor = 60 }
+        add_timed_idea = { idea = ROM_camarilla_state_contracts days = 90 }
+        add_stability = 0.02
+        add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = 10 }
+        ROM_camarilla_influence_mechanic = yes
+    }
+    option = {
+        name = LOR_court.2.b
+        ai_chance = { factor = 40 }
+        add_political_power = -35
+        add_stability = -0.02
+        add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = -25 }
+        ROM_camarilla_influence_mechanic = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.3
+    title = LOR_court.3.t
+    desc = LOR_court.3.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+    }
+
+    option = {
+        name = LOR_court.3.a
+        ai_chance = { factor = 40 }
+        add_timed_idea = { idea = ROM_lupescu_appointments days = 90 }
+        add_stability = 0.02
+        add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = 10 }
+        ROM_lupescu_influence_mechanic = yes
+        add_to_variable = { var = ROM_carol_popularity_percent value = -5 }
+        ROM_carol_popularity_clamp = yes
+    }
+    option = {
+        name = LOR_court.3.b
+        ai_chance = { factor = 60 }
+        add_political_power = -35
+        add_to_variable = { var = ROM_carol_popularity_percent value = -5 }
+        ROM_carol_popularity_clamp = yes
+        add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = -25 }
+        ROM_lupescu_influence_mechanic = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.4
+    title = LOR_court.4.t
+    desc = LOR_court.4.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_carol_influence_mechanic_percent value = 70 compare = greater_than_or_equals }
+    }
+
+    option = {
+        name = LOR_court.4.a
+        ai_chance = { factor = 50 }
+        add_stability = -0.03
+        add_to_variable = { var = ROM_carol_influence_mechanic_percent value = 10 }
+        ROM_carol_influence_mechanic = yes
+    }
+    option = {
+        name = LOR_court.4.b
+        ai_chance = { factor = 50 }
+        add_political_power = -50
+        add_to_variable = { var = ROM_carol_influence_mechanic_percent value = -20 }
+        ROM_carol_influence_mechanic = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.5
+    title = LOR_court.5.t
+    desc = LOR_court.5.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_camarilla_influence_mechanic_percent value = 90 compare = greater_than_or_equals }
+    }
+    option = {
+        name = LOR_court.5.a
+        ai_chance = { factor = 40 }
+        add_timed_idea = { idea = ROM_camarilla_corruption_scandal days = 90 }
+        add_political_power = -25
+        add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = -10 }
+        ROM_camarilla_influence_mechanic = yes
+    }
+    option = {
+        name = LOR_court.5.b
+        ai_chance = { factor = 60 }
+        add_political_power = -60
+        add_stability = -0.03
+        add_to_variable = { var = ROM_camarilla_influence_mechanic_percent value = -35 }
+        ROM_camarilla_influence_mechanic = yes
+        add_to_variable = { var = ROM_carol_popularity_percent value = -5 }
+        ROM_carol_popularity_clamp = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.6
+    title = LOR_court.6.t
+    desc = LOR_court.6.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_lupescu_influence_mechanic_percent value = 90 compare = greater_than_or_equals }
+    }
+    option = {
+        name = LOR_court.6.a
+        ai_chance = { factor = 40 }
+        add_timed_idea = { idea = ROM_palace_public_scandal days = 90 }
+        add_political_power = -25
+        add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = -10 }
+        ROM_lupescu_influence_mechanic = yes
+    }
+    option = {
+        name = LOR_court.6.b
+        ai_chance = { factor = 60 }
+        add_political_power = -60
+        add_stability = -0.03
+        add_to_variable = { var = ROM_lupescu_influence_mechanic_percent value = -35 }
+        ROM_lupescu_influence_mechanic = yes
+        add_to_variable = { var = ROM_carol_popularity_percent value = -5 }
+        ROM_carol_popularity_clamp = yes
+    }
+}
+
+country_event = {
+    id = LOR_court.7
+    title = LOR_court.7.t
+    desc = LOR_court.7.d
+    picture = GFX_internal_government_problems
+    is_triggered_only = yes
+    trigger = {
+        ROM_court_pressure_active = yes
+        check_variable = { var = ROM_carol_influence_mechanic_percent value = 30 compare = less_than }
+    }
+
+    option = {
+        name = LOR_court.7.a
+        trigger = { NOT = { has_country_flag = ROM_path_of_secret_dacia_flag } }
+        ai_chance = { factor = 1 }
+        set_country_flag = ROM_carol_succession_chosen
+        set_country_flag = ROM_carol_chose_maria
+        clr_country_flag = ROM_the_kings_gambit_active
+        set_country_flag = ROM_path_of_secret_dacia_flag
+        unlock_national_focus = ROM_path_of_secret_dacia
+        set_politics = {
+            ruling_party = neutrality
+            elections_allowed = no
+        }
+        ROM = {
+            create_country_leader = {
+                name = "Maria of Romania"
+                desc = ""
+                picture = "gfx/leaders/ROM/ROM_portrait_Queen_Maria.png"
+                expire = "1965.1.1"
+                ideology = despotism
+            }
+        }
+    }
+    option = {
+        name = LOR_court.7.b
+        trigger = { NOT = { has_country_flag = ROM_vlaho_bulgarian_tsardom_flag } }
+        ai_chance = { factor = 1 }
+        set_country_flag = ROM_carol_succession_chosen
+        clr_country_flag = ROM_the_kings_gambit_active
+        set_country_flag = ROM_vlaho_bulgarian_tsardom_flag
+        set_country_flag = ROM_bulgarian_showdown_flag
+        unlock_national_focus = ROM_vlaho_bulgarian_tsardom
+        ROM = {
+            create_country_leader = {
+                name = "Mihai I of Romania"
+                desc = ""
+                picture = "gfx/leaders/ROM/GFX_portrait_Mihai_I.png"
+                expire = "1965.1.1"
+                ideology = despotism
+            }
+        }
+    }
+    option = {
+        name = LOR_court.7.c
+        trigger = { NOT = { has_country_flag = ROM_the_double_headed_eagle_is_reborn_flag } }
+        ai_chance = { factor = 1 }
+        set_country_flag = ROM_carol_succession_chosen
+        clr_country_flag = ROM_the_kings_gambit_active
+        set_country_flag = ROM_the_double_headed_eagle_is_reborn_flag
+        complete_national_focus = ROM_the_double_headed_eagle_is_reborn
+        ROM = {
+            create_country_leader = {
+                name = "Nicolae I"
+                desc = ""
+                picture = "gfx/leaders/ROM/ROM_leader_portrait_king_nicolae.png"
+                expire = "1965.1.1"
+                ideology = despotism
+            }
+        }
+    }
+}

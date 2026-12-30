@@ -1,0 +1,288 @@
+ef_ai_behavior_category = {
+	ef_ai_national_ideas_occupation_1 = {
+		icon = eng_propaganda_campaigns
+		priority = 1
+		cost = 75
+
+		visible = {
+			NOT = { has_country_flag = natideas_occupation_1_completed }
+			OR = {
+				original_tag = ITA	# Italya ve AOI: isgal sarti yok, PP yettikce alir
+				original_tag = AOI
+				any_controlled_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+				any_owned_state = {
+					NOT = { is_core_of = ROOT }
+					compliance < 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 20
+			modifier = {
+				has_war = yes
+				factor = 2
+			}
+			modifier = {
+				num_occupied_states > 4
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					original_tag = ITA
+					original_tag = AOI
+				}
+				add = 1000
+			}
+			modifier = {
+				NOT = { original_tag = ITA }
+				NOT = { original_tag = AOI }
+				# PP tukenmesin: bedelin ustunde 50 PP pay kalsin
+				has_political_power < 125
+				factor = 0
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ef_ai_national_ideas_occupation_1|"
+			hidden_effect = {
+				set_country_flag = natideas_occupation_1_completed
+				add_ideas = natoccupation_1
+			}
+		}
+	}
+
+	ef_ai_national_ideas_occupation_2 = {
+		icon = eng_propaganda_campaigns
+		priority = 1
+		cost = 125
+
+		visible = {
+			has_country_flag = natideas_occupation_1_completed
+			NOT = { has_country_flag = natideas_occupation_2_completed }
+			OR = {
+				original_tag = ITA	# Italya ve AOI: isgal sarti yok, PP yettikce alir
+				original_tag = AOI
+				any_controlled_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+				any_owned_state = {
+					NOT = { is_core_of = ROOT }
+					compliance < 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 12
+			modifier = {
+				has_war = yes
+				factor = 2
+			}
+			modifier = {
+				num_occupied_states > 4
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					original_tag = ITA
+					original_tag = AOI
+				}
+				add = 1000
+			}
+			modifier = {
+				NOT = { original_tag = ITA }
+				NOT = { original_tag = AOI }
+				# PP tukenmesin: bedelin ustunde 50 PP pay kalsin
+				has_political_power < 175
+				factor = 0
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ef_ai_national_ideas_occupation_2|"
+			hidden_effect = {
+				set_country_flag = natideas_occupation_2_completed
+				swap_ideas = {
+					remove_idea = natoccupation_1
+					add_idea = natoccupation_2
+				}
+			}
+		}
+	}
+
+	ef_ai_national_ideas_occupation_3 = {
+		icon = eng_propaganda_campaigns
+		priority = 1
+		cost = 175
+
+		visible = {
+			has_country_flag = natideas_occupation_2_completed
+			NOT = { has_country_flag = natideas_occupation_3_completed }
+			OR = {
+				original_tag = ITA	# Italya ve AOI: isgal sarti yok, PP yettikce alir
+				original_tag = AOI
+				any_controlled_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+				any_owned_state = {
+					NOT = { is_core_of = ROOT }
+					compliance < 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 8
+			modifier = {
+				has_war = yes
+				factor = 2
+			}
+			modifier = {
+				num_occupied_states > 4
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					original_tag = ITA
+					original_tag = AOI
+				}
+				add = 1000
+			}
+			modifier = {
+				NOT = { original_tag = ITA }
+				NOT = { original_tag = AOI }
+				# PP tukenmesin: bedelin ustunde 50 PP pay kalsin
+				has_political_power < 225
+				factor = 0
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ef_ai_national_ideas_occupation_3|"
+			hidden_effect = {
+				set_country_flag = natideas_occupation_3_completed
+				swap_ideas = {
+					remove_idea = natoccupation_2
+					add_idea = natoccupation_3
+				}
+			}
+		}
+	}
+
+	ef_ai_national_ideas_occupation_4 = {
+		icon = eng_propaganda_campaigns
+		priority = 1
+		cost = 200
+
+		visible = {
+			has_country_flag = natideas_occupation_3_completed
+			NOT = { has_country_flag = natideas_occupation_4_completed }
+			OR = {
+				original_tag = ITA	# Italya ve AOI: isgal sarti yok, PP yettikce alir
+				original_tag = AOI
+				any_controlled_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+				any_owned_state = {
+					NOT = { is_core_of = ROOT }
+					compliance < 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 6
+			modifier = {
+				has_war = yes
+				factor = 2
+			}
+			modifier = {
+				num_occupied_states > 4
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					original_tag = ITA
+					original_tag = AOI
+				}
+				add = 1000
+			}
+			modifier = {
+				NOT = { original_tag = ITA }
+				NOT = { original_tag = AOI }
+				# PP tukenmesin: bedelin ustunde 50 PP pay kalsin
+				has_political_power < 250
+				factor = 0
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ef_ai_national_ideas_occupation_4|"
+			hidden_effect = {
+				set_country_flag = natideas_occupation_4_completed
+				swap_ideas = {
+					remove_idea = natoccupation_3
+					add_idea = natoccupation_4
+				}
+			}
+		}
+	}
+
+	ef_ai_national_ideas_occupation_5 = {
+		icon = eng_propaganda_campaigns
+		priority = 1
+		cost = 300
+
+		visible = {
+			has_country_flag = natideas_occupation_4_completed
+			NOT = { has_country_flag = natideas_occupation_5_completed }
+			OR = {
+				original_tag = ITA	# Italya ve AOI: isgal sarti yok, PP yettikce alir
+				original_tag = AOI
+				any_controlled_state = {
+					NOT = { is_owned_by = ROOT }
+				}
+				any_owned_state = {
+					NOT = { is_core_of = ROOT }
+					compliance < 60
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 4
+			modifier = {
+				has_war = yes
+				factor = 2
+			}
+			modifier = {
+				num_occupied_states > 4
+				factor = 2
+			}
+			modifier = {
+				OR = {
+					original_tag = ITA
+					original_tag = AOI
+				}
+				add = 1000
+			}
+			modifier = {
+				NOT = { original_tag = ITA }
+				NOT = { original_tag = AOI }
+				# PP tukenmesin: bedelin ustunde 50 PP pay kalsin
+				has_political_power < 350
+				factor = 0
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|ef_ai_national_ideas_occupation_5|"
+			hidden_effect = {
+				set_country_flag = natideas_occupation_5_completed
+				swap_ideas = {
+					remove_idea = natoccupation_4
+					add_idea = natoccupation_5
+				}
+			}
+		}
+	}
+
+}

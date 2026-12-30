@@ -1,0 +1,45 @@
+characters={
+	EGY_Fouad_Sadek_Pasha={
+		name="Fouad Sadek Pasha"
+		portraits={
+			civilian={
+				large="gfx/leaders/EGY/Portrait_Fouad_Sadek_Pasha.dds"
+			}
+		}
+		corps_commander={
+			traits={ cavalry_officer }
+			skill=3
+			attack_skill=1
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+		}
+	}
+	EGY_Mohamed_Fawzi={
+		name="Mohamed Fawzi"
+		portraits={
+			civilian={
+				large="gfx/leaders/EGY/Portrait_Mohamed_Fawzi.dds"
+				small="gfx/leaders/EGY/Portrait_Mohamed_Fawzi_small.dds"
+			}
+		}
+		advisor = {
+    		slot = navy_chief
+    		allowed = {
+        		original_tag = EGY
+    		}
+			available={
+				always = yes
+			}
+    		traits = {
+				navy_chief_decisive_battle_1
+    		}
+    		ai_will_do = {
+        		factor = 1.0
+    		}
+    		cost = 150
+    		ledger = navy
+		}
+	}
+
+}

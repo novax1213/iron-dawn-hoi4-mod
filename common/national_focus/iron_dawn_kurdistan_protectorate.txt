@@ -1,0 +1,607 @@
+focus_tree = {
+	id = iron_dawn_kurdistan_protectorate_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 1000
+			tag = KUR
+			has_country_flag = TUR_cw3_kur
+			is_subject_of = TUR
+		}
+	}
+	default = no
+	initial_show_position = { focus = KUR_protectorate_mandate }
+	continuous_focus_position = { x = 0 y = 1750 }
+
+	focus = {
+		id = KUR_protectorate_mandate
+		icon = GFX_focus_KUR_protectorate_mandate
+		x = 16
+		y = 0
+		cost = 4
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_mandate|"
+			add_political_power = 25
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_charter
+		icon = GFX_focus_KUR_protectorate_charter
+		x = 3
+		y = 1
+		cost = 4
+		prerequisite = { focus = KUR_protectorate_mandate }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_charter|"
+			add_political_power = 30
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_councils
+		icon = GFX_focus_KUR_protectorate_councils
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_charter }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_councils|"
+			add_ideas = KUR_van_district_councils
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_schools
+		icon = GFX_focus_KUR_protectorate_schools
+		x = 4
+		y = 3
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_councils }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_schools|"
+			add_tech_bonus = { name = KUR_protectorate_schools bonus = 0.35 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_liaison
+		icon = GFX_focus_KUR_protectorate_liaison
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_schools }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_liaison|"
+			add_political_power = 20
+			if = {
+				limit = { country_exists = TUR }
+				add_opinion_modifier = { target = TUR modifier = KUR_protectorate_ankara_liaison }
+				TUR = { add_opinion_modifier = { target = ROOT modifier = KUR_protectorate_ankara_liaison } }
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_home_guard
+		icon = GFX_focus_KUR_protectorate_home_guard
+		x = 10
+		y = 1
+		cost = 4
+		prerequisite = { focus = KUR_protectorate_mandate }
+		ai_will_do = { base = 2 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_home_guard|"
+			TUR_cw3_kurdish_detachment_template = yes
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Van Home Guard\" division_template = \"Kurdish Volunteer Detachment\" start_experience_factor = 0.20 start_equipment_factor = 0.75"
+					owner = ROOT
+					count = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_cadre
+		icon = GFX_focus_KUR_protectorate_cadre
+		x = 11
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_home_guard }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_cadre|"
+			army_experience = 15
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_highland
+		icon = GFX_focus_KUR_protectorate_highland
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_cadre }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_highland|"
+			if = {
+				limit = { NOT = { has_tech = tech_mountaineers } }
+				set_technology = { tech_mountaineers = 1 }
+			}
+			division_template = {
+				name = "Van Highland Rifles"
+				is_locked = yes
+				priority = 1
+				regiments = {
+					mountaineers = { x = 0 y = 0 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 1 y = 0 }
+				}
+			}
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Van Highland Rifles\" division_template = \"Van Highland Rifles\" start_experience_factor = 0.25 start_equipment_factor = 0.75"
+					owner = ROOT
+					count = 1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_quartermaster
+		icon = GFX_focus_KUR_protectorate_quartermaster
+		x = 11
+		y = 4
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_highland }
+		prerequisite = { focus = KUR_protectorate_winter_kits }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_quartermaster|"
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 }
+			add_ideas = KUR_van_quartermaster
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_van_roads
+		icon = GFX_focus_KUR_protectorate_van_roads
+		x = 16
+		y = 1
+		cost = 4
+		prerequisite = { focus = KUR_protectorate_mandate }
+		available = {
+			800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_van_roads|"
+			800 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					if = {
+						limit = { infrastructure < 6 }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_passes
+		icon = GFX_focus_KUR_protectorate_passes
+		x = 19
+		y = 1
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_mandate }
+		available = {
+			352 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_passes|"
+			352 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					if = {
+						limit = { infrastructure < 6 }
+						add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+					}
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_supply_hub
+		icon = GFX_focus_KUR_protectorate_supply_hub
+		x = 18
+		y = 4
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_van_freight }
+		prerequisite = { focus = KUR_protectorate_diyarbakir_bridges }
+		available = {
+			350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+			800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_supply_hub|"
+			350 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_building_construction = { type = supply_node level = 1 province = 4512 instant_build = yes }
+				}
+			}
+			if = {
+				limit = {
+					350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+					800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					start_province = 4512
+					target_province = 6935
+					controller_priority = {
+						base = -1
+						modifier = { tag = KUR add = 2 }
+					}
+				}
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_workshops
+		icon = GFX_focus_KUR_protectorate_workshops
+		x = 25
+		y = 1
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_mandate }
+		available = {
+			800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_workshops|"
+			800 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			800 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_dynamic_modifier = { modifier = KUR_van_cooperative_works_site }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_arsenal
+		icon = GFX_focus_KUR_protectorate_arsenal
+		x = 29
+		y = 1
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_mandate }
+		available = {
+			350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_arsenal|"
+			350 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+			}
+			350 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_dynamic_modifier = { modifier = KUR_diyarbakir_arsenal_site }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_procurement
+		icon = GFX_focus_KUR_protectorate_procurement
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_leather }
+		prerequisite = { focus = KUR_protectorate_machine_tools }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_procurement|"
+			add_ideas = KUR_protectorate_local_procurement
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_foundations
+		icon = GFX_focus_KUR_protectorate_foundations
+		x = 16
+		y = 7
+		cost = 6
+		prerequisite = { focus = KUR_protectorate_telegraph }
+		prerequisite = { focus = KUR_protectorate_repair_columns }
+		prerequisite = { focus = KUR_protectorate_supply_hub }
+		prerequisite = { focus = KUR_protectorate_procurement }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_foundations|"
+			add_stability = 0.03
+			add_war_support = 0.03
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_grain
+		icon = GFX_focus_KUR_protectorate_grain
+		x = 0
+		y = 2
+		cost = 4
+		prerequisite = { focus = KUR_protectorate_charter }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_grain|"
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_clinics
+		icon = GFX_focus_KUR_protectorate_clinics
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_grain }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_clinics|"
+			add_stability = 0.01
+			add_manpower = 1200
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_telegraph
+		icon = GFX_focus_KUR_protectorate_telegraph
+		x = 2
+		y = 5
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_liaison }
+		prerequisite = { focus = KUR_protectorate_clinics }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_telegraph|"
+			add_political_power = 25
+			add_ideas = KUR_eastern_telegraph_service
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_border_watch
+		icon = GFX_focus_KUR_protectorate_border_watch
+		x = 7
+		y = 2
+		cost = 4
+		prerequisite = { focus = KUR_protectorate_home_guard }
+		available = {
+			352 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_border_watch|"
+			352 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_building_construction = { type = bunker level = 1 province = 12476 instant_build = yes }
+				}
+			}
+			army_experience = 5
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_winter_kits
+		icon = GFX_focus_KUR_protectorate_winter_kits
+		x = 7
+		y = 3
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_border_watch }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_winter_kits|"
+			add_timed_idea = { idea = KUR_winter_field_kits days = 180 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 }
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_repair_columns
+		icon = GFX_focus_KUR_protectorate_repair_columns
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_quartermaster }
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_repair_columns|"
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 }
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_tunceli_roads
+		icon = GFX_focus_KUR_protectorate_tunceli_roads
+		x = 22
+		y = 1
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_mandate }
+		available = {
+			353 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_tunceli_roads|"
+			353 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT infrastructure < 6 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_diyarbakir_bridges
+		icon = GFX_focus_KUR_protectorate_diyarbakir_bridges
+		x = 19
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_passes }
+		available = {
+			350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_diyarbakir_bridges|"
+			350 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT infrastructure < 6 }
+					add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_van_freight
+		icon = GFX_focus_KUR_protectorate_van_freight
+		x = 16
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_van_roads }
+		available = {
+			800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_van_freight|"
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 45 }
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_leather
+		icon = GFX_focus_KUR_protectorate_leather
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_workshops }
+		available = {
+			800 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_leather|"
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 150 }
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_coal_yards
+		icon = GFX_focus_KUR_protectorate_coal_yards
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_arsenal }
+		available = {
+			350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_coal_yards|"
+			350 = {
+				if = {
+					limit = { is_owned_by = ROOT is_controlled_by = ROOT }
+					add_resource = { type = coal amount = 2 }
+				}
+			}
+			add_political_power = 10
+		}
+	}
+
+	focus = {
+		id = KUR_protectorate_machine_tools
+		icon = GFX_focus_KUR_protectorate_machine_tools
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = KUR_protectorate_coal_yards }
+		available = {
+			350 = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { base = 1 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|KUR_protectorate_machine_tools|"
+			add_tech_bonus = { name = KUR_protectorate_machine_tools bonus = 0.35 uses = 1 category = industry }
+		}
+	}
+}

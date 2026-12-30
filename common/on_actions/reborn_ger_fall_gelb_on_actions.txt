@@ -1,0 +1,48 @@
+# Iron Dawn: realistic Fall Gelb. AI Germany attacks the Low Countries and France on the date chosen by the Unpredictable Germany rule
+# (default: 10 May 1940). The phoney-war strategy only holds the AI back; this makes the attack actually happen.
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					is_historical_focus_on = yes
+					NOT = { has_global_flag = reborn_ger_fall_gelb_done }
+				}
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = { rule = UNPREDICTABLEGERMANY option = SPRING40 }
+						has_global_flag = ATTACKSPRING40
+					}
+					date > 1940.5.9
+					date < 1941.1.1
+				}
+				reborn_ger_fall_gelb = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = { rule = UNPREDICTABLEGERMANY option = WINTER40 }
+						has_global_flag = ATTACKWINTER40
+					}
+					date > 1940.1.16
+					date < 1941.1.1
+				}
+				reborn_ger_fall_gelb = yes
+			}
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = { rule = UNPREDICTABLEGERMANY option = FALL39 }
+						has_global_flag = ATTACKFALL39
+					}
+					date > 1939.11.11
+					date < 1941.1.1
+				}
+				reborn_ger_fall_gelb = yes
+			}
+			}
+		}
+	}
+}

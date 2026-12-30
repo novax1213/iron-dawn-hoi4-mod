@@ -1,0 +1,151 @@
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = IRON_DAWN_GER_bel_annexed }
+					controls_state = 6
+					controls_state = 34
+					controls_state = 977
+					controls_state = 980
+				}
+				set_country_flag = IRON_DAWN_GER_bel_annexed
+				if = {
+					limit = {
+						country_exists = BEL
+						NOT = { BEL = { is_subject_of = ROOT } }
+					}
+					annex_country = { target = BEL transfer_troops = no }
+				}
+				every_state = {
+					limit = {
+						is_core_of = BEL
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+					}
+					ROOT = { transfer_state = PREV }
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = IRON_DAWN_GER_cog_puppeted }
+					controls_state = 295
+					controls_state = 718
+					controls_state = 888
+					controls_state = 889
+					controls_state = 890
+				}
+				set_country_flag = IRON_DAWN_GER_cog_puppeted
+				if = {
+					limit = {
+						country_exists = COG
+						NOT = { COG = { is_subject_of = ROOT } }
+					}
+					annex_country = { target = COG transfer_troops = no }
+				}
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = COG
+							state = 768
+							state = 769
+						}
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+					}
+					ROOT = { transfer_state = PREV }
+				}
+				release_puppet = COG
+				if = {
+					limit = { owns_state = 768 }
+					COG = { transfer_state = 768 }
+				}
+				if = {
+					limit = { owns_state = 769 }
+					COG = { transfer_state = 769 }
+				}
+				every_state = {
+					limit = { is_owned_by = COG }
+					owner = {
+						give_resource_rights = { receiver = ROOT state = PREV }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = IRON_DAWN_GER_hol_puppeted }
+					controls_state = 7
+					controls_state = 35
+					controls_state = 36
+				}
+				set_country_flag = IRON_DAWN_GER_hol_puppeted
+				if = {
+					limit = {
+						country_exists = HOL
+						NOT = { HOL = { is_subject_of = ROOT } }
+					}
+					annex_country = { target = HOL transfer_troops = no }
+				}
+				every_state = {
+					limit = {
+						is_core_of = HOL
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+					}
+					ROOT = { transfer_state = PREV }
+				}
+				release_puppet = HOL
+				if = {
+					limit = { owns_state = 309 }
+					HOL = { set_state_owner = 309 }
+				}
+				if = {
+					limit = { owns_state = 695 }
+					HOL = { set_state_owner = 695 }
+				}
+				every_state = {
+					limit = { is_owned_by = HOL }
+					owner = {
+						give_resource_rights = { receiver = ROOT state = PREV }
+					}
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = IRON_DAWN_GER_ins_puppeted }
+					controls_state = 335
+					controls_state = 1058
+					controls_state = 1051
+					controls_state = 672
+				}
+				set_country_flag = IRON_DAWN_GER_ins_puppeted
+				if = {
+					limit = {
+						country_exists = INS
+						NOT = { INS = { is_subject_of = ROOT } }
+					}
+					annex_country = { target = INS transfer_troops = no }
+				}
+				every_state = {
+					limit = {
+						is_core_of = INS
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+					}
+					ROOT = { transfer_state = PREV }
+				}
+				release_puppet = INS
+				every_state = {
+					limit = { is_owned_by = INS }
+					owner = {
+						give_resource_rights = { receiver = ROOT state = PREV }
+					}
+				}
+			}
+		}
+	}
+}

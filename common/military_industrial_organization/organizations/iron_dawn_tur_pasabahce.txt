@@ -1,0 +1,18 @@
+TUR_ic_pasabahce_organization = {
+	include = generic_support_equipment_organization
+	icon = GFX_idea_generic_infantry_equipment_manufacturer_1
+	allowed = {
+		original_tag = TUR
+		has_dlc = "Arms Against Tyranny"
+	}
+	visible = { owner = { has_completed_focus = TUR_atk_ic_bayar_4 } }
+	available = { owner = { has_completed_focus = TUR_atk_ic_bayar_4 } }
+
+	initial_trait = {
+		name = TUR_mio_initial_trait_pasabahce_optical_glass
+		limit_to_equipment_type = { support_equipment }
+		equipment_bonus = { reliability = 0.05 }
+		production_bonus = { production_capacity_factor = 0.05 }
+		organization_modifier = { military_industrial_organization_research_bonus = 0.05 }
+	}
+}

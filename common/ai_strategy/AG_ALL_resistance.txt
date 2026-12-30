@@ -1,0 +1,28 @@
+IRON_DAWN_ALL_fight_resistance = {
+	allowed = { always = yes }
+	enable = {
+		any_controlled_state = {
+			NOT = { is_core_of = ROOT }
+			resistance > 20
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = garrison_reinforcement_priority value = 100 }
+	ai_strategy = { type = role_ratio id = garrison value = 10 }
+	ai_strategy = { type = role_ratio id = suppression value = 5 }
+}
+
+IRON_DAWN_ALL_fight_resistance_high = {
+	allowed = { always = yes }
+	enable = {
+		any_controlled_state = {
+			NOT = { is_core_of = ROOT }
+			resistance > 50
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = garrison_reinforcement_priority value = 200 }
+	ai_strategy = { type = role_ratio id = garrison value = 10 }
+	ai_strategy = { type = role_ratio id = suppression value = 5 }
+	ai_strategy = { type = garrison value = 20 }
+}

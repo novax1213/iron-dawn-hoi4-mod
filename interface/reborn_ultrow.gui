@@ -1,0 +1,109 @@
+guiTypes = {
+	# Iron Dawn: Actions listesinde vanilla "Justify War goal" satırının tam üstüne çizilen "Ultimatum" satırı.
+	# Ölçüler vanilla satırla aynı (countrydiplomacyview.gui: diplomacy_action_entry).
+	# actions_grid kutunun içinde x = 10, y = 32'de başlar, her satır 29 piksel: k. satır y = 32 + 29 * k
+	# Justify, Declare war'un hemen altında olduğu için pencereler 1., 2. ve 3. satırda.
+	# Mantık: common/scripted_guis/reborn_ultrow_scripted_gui.txt
+
+	containerWindowType = {
+		name = "reborn_ultrow_window_0"
+		position = { x = 10 y = 61 }
+		size = { width = 230 height = 28 }
+		clipping = no
+
+		buttonType = {
+			name = "reborn_ultrow_btn"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OPEN_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ultrow_btn_off"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OFF_TT"
+		}
+		instantTextboxType = {
+			name = "reborn_ultrow_text"
+			position = { x = 8 y = 4 }
+			textureFile = ""
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "REBORN_ULTROW_NAME"
+			maxWidth = 190
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_ultrow_window_1"
+		position = { x = 10 y = 90 }
+		size = { width = 230 height = 28 }
+		clipping = no
+
+		buttonType = {
+			name = "reborn_ultrow_btn"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OPEN_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ultrow_btn_off"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OFF_TT"
+		}
+		instantTextboxType = {
+			name = "reborn_ultrow_text"
+			position = { x = 8 y = 4 }
+			textureFile = ""
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "REBORN_ULTROW_NAME"
+			maxWidth = 190
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_ultrow_window_2"
+		position = { x = 10 y = 119 }
+		size = { width = 230 height = 28 }
+		clipping = no
+
+		buttonType = {
+			name = "reborn_ultrow_btn"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OPEN_TT"
+			clicksound = click_action
+		}
+		buttonType = {
+			name = "reborn_ultrow_btn_off"
+			position = { x = 2 y = 0 }
+			quadTextureSprite = "GFX_diplo_actions_bg"
+			pdx_tooltip = "REBORN_WAR_OFF_TT"
+		}
+		instantTextboxType = {
+			name = "reborn_ultrow_text"
+			position = { x = 8 y = 4 }
+			textureFile = ""
+			font = "hoi_18mbs"
+			borderSize = { x = 0 y = 0 }
+			text = "REBORN_ULTROW_NAME"
+			maxWidth = 190
+			maxHeight = 20
+			fixedsize = yes
+			format = left
+			alwaystransparent = yes
+		}
+	}
+}

@@ -1,0 +1,142 @@
+scripted_gui = {
+	iron_dawn_rq_toggle_gui = {
+		context_type = player_context
+		parent_window_name = "countrytechtreeview"
+		window_name = "iron_dawn_rq_toggle_window"
+		dirty = iron_dawn_rq_dirty
+		ai_enabled = { always = no }
+		visible = { is_ai = no }
+		effects = {
+			iron_dawn_rq_toggle_click = {
+				if = {
+					limit = { has_country_flag = iron_dawn_rq_open }
+					clr_country_flag = iron_dawn_rq_open
+				}
+				else = {
+					set_country_flag = iron_dawn_rq_open
+					if = {
+						limit = { NOT = { check_variable = { iron_dawn_rq_group > 0 } } }
+						set_variable = { iron_dawn_rq_group = 1 }
+					}
+					iron_dawn_rq_prune = yes
+					iron_dawn_rq_build_catalogue = yes
+				}
+				iron_dawn_rq_refresh = yes
+			}
+		}
+	}
+
+	iron_dawn_rq_panel_gui = {
+		context_type = player_context
+		parent_window_name = "countrytechtreeview"
+		window_name = "iron_dawn_rq_panel"
+		dirty = iron_dawn_rq_dirty
+		ai_enabled = { always = no }
+		visible = { is_ai = no has_country_flag = iron_dawn_rq_open }
+		triggers = {
+			iron_dawn_rq_empty_visible = { check_variable = { iron_dawn_rq_queue^num = 0 } }
+			iron_dawn_rq_empty_catalogue_visible = { check_variable = { iron_dawn_rq_catalogue^num = 0 } }
+			iron_dawn_rq_up_click_enabled = { check_variable = { iron_dawn_rq_index > 0 } }
+			iron_dawn_rq_down_click_enabled = { check_variable = { iron_dawn_rq_index < iron_dawn_rq_last_index } }
+			iron_dawn_rq_clear_click_enabled = { check_variable = { iron_dawn_rq_queue^num > 0 } }
+			iron_dawn_rq_add_click_enabled = {
+				check_variable = { iron_dawn_rq_queue^num < 40 }
+				NOT = { is_in_array = { iron_dawn_rq_queue = iron_dawn_rq_item } }
+			}
+		}
+		effects = {
+			iron_dawn_rq_close_click = {
+				clr_country_flag = iron_dawn_rq_open
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_clear_click = {
+				clear_array = iron_dawn_rq_queue
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_add_click = {
+				if = {
+					limit = {
+						check_variable = { iron_dawn_rq_queue^num < 40 }
+						NOT = { is_in_array = { iron_dawn_rq_queue = iron_dawn_rq_item } }
+						is_in_array = { iron_dawn_rq_catalogue = iron_dawn_rq_item }
+						meta_trigger = { text = { iron_dawn_rq_open_[ID] = yes } ID = "[?iron_dawn_rq_item|0]" }
+					}
+					add_to_array = { iron_dawn_rq_queue = iron_dawn_rq_item }
+					iron_dawn_rq_refresh = yes
+				}
+			}
+			iron_dawn_rq_remove_click = {
+				if = {
+					limit = { check_variable = { iron_dawn_rq_index > -1 } check_variable = { iron_dawn_rq_index < iron_dawn_rq_queue^num } }
+					remove_from_array = { array = iron_dawn_rq_queue index = iron_dawn_rq_index }
+					iron_dawn_rq_refresh = yes
+				}
+			}
+			iron_dawn_rq_up_click = {
+				set_temp_variable = { iron_dawn_rq_swap_index = iron_dawn_rq_index }
+				subtract_from_temp_variable = { iron_dawn_rq_swap_index = 1 }
+				iron_dawn_rq_swap_down = yes
+			}
+			iron_dawn_rq_down_click = {
+				set_temp_variable = { iron_dawn_rq_swap_index = iron_dawn_rq_index }
+				iron_dawn_rq_swap_down = yes
+			}
+			iron_dawn_rq_group_1_click = {
+				set_variable = { iron_dawn_rq_group = 1 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_2_click = {
+				set_variable = { iron_dawn_rq_group = 2 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_3_click = {
+				set_variable = { iron_dawn_rq_group = 3 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_4_click = {
+				set_variable = { iron_dawn_rq_group = 4 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_5_click = {
+				set_variable = { iron_dawn_rq_group = 5 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_6_click = {
+				set_variable = { iron_dawn_rq_group = 6 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_7_click = {
+				set_variable = { iron_dawn_rq_group = 7 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+			iron_dawn_rq_group_8_click = {
+				set_variable = { iron_dawn_rq_group = 8 }
+				iron_dawn_rq_build_catalogue = yes
+				iron_dawn_rq_refresh = yes
+			}
+		}
+		dynamic_lists = {
+			iron_dawn_rq_queue_list = {
+				array = iron_dawn_rq_queue
+				value = iron_dawn_rq_item
+				index = iron_dawn_rq_index
+				change_scope = no
+				entry_container = "iron_dawn_rq_queue_item"
+			}
+			iron_dawn_rq_catalogue_list = {
+				array = iron_dawn_rq_catalogue
+				value = iron_dawn_rq_item
+				index = iron_dawn_rq_index
+				change_scope = no
+				entry_container = "iron_dawn_rq_catalogue_item"
+			}
+		}
+	}
+}

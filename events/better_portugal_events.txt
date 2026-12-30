@@ -1,0 +1,433 @@
+add_namespace = better_portugal
+
+### 1 - Intro ###
+country_event = {
+	id = better_portugal.1
+	title = better_portugal.1.t
+	desc = better_portugal.1.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.1.a
+	}
+}
+
+### 2 - The Duke of Braganza returns ###
+country_event = {
+	id = better_portugal.2
+	title = better_portugal.2.t
+	desc = better_portugal.2.d
+	picture = GFX_report_event_POR_BP_crown
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.2.a
+		add_stability = 0.03
+	}
+}
+
+### 3 - Salazar's answer ###
+country_event = {
+	id = better_portugal.3
+	title = better_portugal.3.t
+	desc = better_portugal.3.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.3.a
+		add_ideas = POR_BP_salazar_the_kings_minister
+	}
+}
+
+### 4 - NEWS: Monarchy restored ###
+news_event = {
+	id = better_portugal.4
+	title = better_portugal.4.t
+	desc = better_portugal.4.d
+	picture = GFX_news_event_POR_BP_crown
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.4.a
+		trigger = { tag = POR }
+	}
+	option = {
+		name = better_portugal.4.b
+		trigger = { NOT = { tag = POR } }
+	}
+}
+
+### 5 - Coronation ###
+country_event = {
+	id = better_portugal.5
+	title = better_portugal.5.t
+	desc = better_portugal.5.d
+	picture = GFX_report_event_POR_BP_crown
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.5.a
+		add_war_support = 0.05
+	}
+}
+
+### 6 - NEWS: Portuguese Empire proclaimed ###
+news_event = {
+	id = better_portugal.6
+	title = better_portugal.6.t
+	desc = better_portugal.6.d
+	picture = GFX_news_event_POR_BP_armillary
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.6.a
+		trigger = { tag = POR }
+	}
+	option = {
+		name = better_portugal.6.b
+		trigger = { NOT = { tag = POR } }
+	}
+}
+
+### 7 - A Stranger in the Fog ###
+country_event = {
+	id = better_portugal.7
+	title = better_portugal.7.t
+	desc = better_portugal.7.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+
+	option = { # Let the people believe
+		name = better_portugal.7.a
+		ai_chance = { factor = 60 }
+		add_war_support = 0.05
+		add_popularity = { ideology = neutrality popularity = 0.05 }
+	}
+	option = { # Quietly send him to an asylum
+		name = better_portugal.7.b
+		ai_chance = { factor = 40 }
+		add_stability = 0.05
+	}
+}
+
+### 10 - BRAZIL: The Rio Coup (fired in Brazil, FROM = Portugal) ###
+country_event = {
+	id = better_portugal.10
+	title = better_portugal.10.t
+	desc = better_portugal.10.d
+	picture = GFX_report_event_POR_BP_flag
+	is_triggered_only = yes
+
+	option = { # The Empire is restored
+		name = better_portugal.10.a
+		ai_chance = { factor = 100 }
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		add_country_leader_role = { character = BRA_BP_pedro_henrique promote_leader = yes country_leader = { ideology = despotism traits = { BRA_BP_heir_of_pedro_ii } expire = "1990.1.1.1" } }
+		set_cosmetic_tag = BRA_BP_EMPIRE
+		if = {
+			limit = { has_idea = BRA_BP_monarchist_agitation }
+			remove_ideas = BRA_BP_monarchist_agitation
+		}
+		if = {
+			limit = { has_idea = BRA_BP_army_infiltrated }
+			remove_ideas = BRA_BP_army_infiltrated
+		}
+		start_civil_war = { ideology = democratic size = 0.4 }
+		FROM = { country_event = { id = better_portugal.11 days = 1 } }
+		news_event = { id = better_portugal.13 hours = 12 }
+	}
+	option = { # Crush the plotters (only offered to human players)
+		name = better_portugal.10.b
+		trigger = { is_ai = no }
+		ai_chance = { factor = 0 }
+		add_stability = 0.05
+		add_war_support = 0.05
+		if = {
+			limit = { has_idea = BRA_BP_army_infiltrated }
+			remove_ideas = BRA_BP_army_infiltrated
+		}
+		FROM = { country_event = { id = better_portugal.12 days = 1 } }
+	}
+}
+
+### 11 - PORTUGAL: The coup succeeds ###
+country_event = {
+	id = better_portugal.11
+	title = better_portugal.11.t
+	desc = better_portugal.11.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.11.a
+		set_country_flag = POR_BP_brazil_ally
+		BRA = { set_country_flag = BRA_BP_imperial_ally }
+		if = { limit = { is_in_faction = no } create_faction = POR_BP_lusitanian_pact }
+		if = {
+			limit = { is_faction_leader = yes BRA = { is_in_faction = no } }
+			add_to_faction = BRA
+		}
+		every_country = {
+			limit = { original_tag = BRA NOT = { tag = BRA } NOT = { has_war_with = ROOT } }
+			ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+		}
+		add_political_power = 50
+	}
+}
+
+### 12 - PORTUGAL: The coup fails ###
+country_event = {
+	id = better_portugal.12
+	title = better_portugal.12.t
+	desc = better_portugal.12.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+
+	option = { # Then we take it by force
+		name = better_portugal.12.a
+		add_stability = -0.05
+		create_wargoal = { type = puppet_wargoal_focus target = BRA }
+	}
+}
+
+### 13 - NEWS: Empire of Brazil ###
+news_event = {
+	id = better_portugal.13
+	title = better_portugal.13.t
+	desc = better_portugal.13.d
+	picture = GFX_news_event_POR_BP_flag
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.13.a
+		trigger = { OR = { tag = POR original_tag = BRA } }
+	}
+	option = {
+		name = better_portugal.13.b
+		trigger = { NOT = { OR = { tag = POR original_tag = BRA } } }
+	}
+}
+
+### 14 - NEWS: United Kingdom of Portugal, Brazil and the Algarves ###
+news_event = {
+	id = better_portugal.14
+	title = better_portugal.14.t
+	desc = better_portugal.14.d
+	picture = GFX_news_event_POR_BP_crown
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.14.a
+		trigger = { tag = POR }
+	}
+	option = {
+		name = better_portugal.14.b
+		trigger = { NOT = { tag = POR } }
+	}
+}
+
+### 20 - CHILE: The Portuguese ultimatum (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.20
+	title = better_portugal.20.t
+	desc = better_portugal.20.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = { # Accept
+		name = better_portugal.20.a
+		ai_chance = {
+			factor = 30
+			modifier = { add = 40 FROM = { has_army_size = { size > 40 } } }
+			modifier = { factor = 0.2 is_in_faction = yes }
+		}
+		FROM = {
+			puppet = ROOT
+			country_event = { id = better_portugal.21 days = 1 }
+		}
+	}
+	option = { # Refuse
+		name = better_portugal.20.b
+		ai_chance = { factor = 50 }
+		FROM = {
+			create_wargoal = { type = puppet_wargoal_focus target = ROOT }
+			country_event = { id = better_portugal.22 days = 1 }
+		}
+	}
+}
+
+### 21 - PORTUGAL: Chile accepts ###
+country_event = {
+	id = better_portugal.21
+	title = better_portugal.21.t
+	desc = better_portugal.21.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.21.a
+		add_political_power = 50
+	}
+}
+
+### 22 - PORTUGAL: Chile refuses ###
+country_event = {
+	id = better_portugal.22
+	title = better_portugal.22.t
+	desc = better_portugal.22.d
+	picture = GFX_report_event_POR_BP_swords
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.22.a
+		add_war_support = 0.05
+	}
+}
+
+### 30-32 - Faction requests (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.30
+	title = better_portugal.30.t
+	desc = better_portugal.30.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.30.a
+		ai_chance = { factor = 80 }
+		add_to_faction = FROM
+		FROM = { country_event = { id = better_portugal.33 days = 1 } }
+	}
+	option = {
+		name = better_portugal.30.b
+		ai_chance = { factor = 20 }
+		FROM = { country_event = { id = better_portugal.34 days = 1 } }
+	}
+}
+
+country_event = {
+	id = better_portugal.31
+	title = better_portugal.31.t
+	desc = better_portugal.31.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.30.a
+		ai_chance = { factor = 80 }
+		add_to_faction = FROM
+		FROM = { country_event = { id = better_portugal.33 days = 1 } }
+	}
+	option = {
+		name = better_portugal.30.b
+		ai_chance = { factor = 20 }
+		FROM = { country_event = { id = better_portugal.34 days = 1 } }
+	}
+}
+
+country_event = {
+	id = better_portugal.32
+	title = better_portugal.32.t
+	desc = better_portugal.32.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.30.a
+		ai_chance = { factor = 80 }
+		add_to_faction = FROM
+		FROM = { country_event = { id = better_portugal.33 days = 1 } }
+	}
+	option = {
+		name = better_portugal.30.b
+		ai_chance = { factor = 20 }
+		FROM = { country_event = { id = better_portugal.34 days = 1 } }
+	}
+}
+
+### 33 - PORTUGAL: Accepted into faction ###
+country_event = {
+	id = better_portugal.33
+	title = better_portugal.33.t
+	desc = better_portugal.33.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.33.a
+	}
+}
+
+### 34 - PORTUGAL: Rejected ###
+country_event = {
+	id = better_portugal.34
+	title = better_portugal.34.t
+	desc = better_portugal.34.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.34.a
+		if = {
+			limit = { is_in_faction = no }
+			create_faction = POR_BP_lusitanian_pact
+		}
+	}
+}
+
+### 40 - BRITAIN: Treaty of Windsor reaffirmed (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.40
+	title = better_portugal.40.t
+	desc = better_portugal.40.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.40.a
+		ai_chance = { factor = 90 }
+		give_guarantee = FROM
+	}
+	option = {
+		name = better_portugal.40.b
+		ai_chance = { factor = 10 }
+	}
+}
+
+### 41 - BRITAIN: Portugal breaks away (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.41
+	title = better_portugal.41.t
+	desc = better_portugal.41.d
+	picture = GFX_report_event_POR_BP_swords
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.41.a
+	}
+}
+
+### 50 - NEWS: The Fifth Empire ###
+news_event = {
+	id = better_portugal.50
+	title = better_portugal.50.t
+	desc = better_portugal.50.d
+	picture = GFX_news_event_POR_BP_armillary
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = better_portugal.50.a
+		trigger = { tag = POR }
+	}
+	option = {
+		name = better_portugal.50.b
+		trigger = { NOT = { tag = POR } }
+	}
+}

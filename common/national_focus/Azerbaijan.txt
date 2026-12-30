@@ -1,0 +1,4112 @@
+focus_tree = {
+	id = azerbaijan_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = AZR
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 50 y = 1650 }
+
+	focus = {
+		id = AZR_new_path
+		x = 15
+		y = 0
+		icon = GFX_focus_ARG_cut_ties_with_britain
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_new_path|"
+			set_country_flag = AZR_new_elections
+			add_popularity = { ideology = democratic popularity = -0.15 }
+			ENG = { remove_resource_rights = 229 }
+		}
+	}
+
+	focus = {
+		id = AZR_evict_companies
+		relative_position_id = AZR_new_path
+		x = 0
+		y = 1
+		icon = GFX_focus_eng_concessions_to_the_trade_unions
+		prerequisite = { focus = AZR_new_path }
+		cost = 5
+
+		search_filters = { FOCUS_FILTER_STABILITY }
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_evict_companies|"
+			country_event = IRON_DAWN_AZR_oil.1
+			if = {
+				limit = { has_idea = AZR_oil_idea }
+				remove_ideas = AZR_oil_idea
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_revive_communism
+		relative_position_id = AZR_evict_companies
+		x = -10
+		y = 1
+		icon = GFX_focus_generic_workers_and_farmers_rise
+		prerequisite = { focus = AZR_evict_companies }
+		mutually_exclusive = { focus = AZR_qajar_path }
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			is_subject = no
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revive_communism|"
+			add_timed_idea = { idea = communist_influence days = 365 }
+			add_political_power = 150
+		}
+	}
+
+	focus = {
+		id = AZR_qajar_path
+		relative_position_id = AZR_evict_companies
+		x = 8
+		y = 1
+		icon = GFX_focus_PER_proclaim_greater_iran
+		prerequisite = { focus = AZR_evict_companies }
+		mutually_exclusive = { focus = AZR_revive_communism }
+		cost = 10
+
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_STABILITY }
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = yes
+
+		available = {
+			is_subject = no
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_qajar_path|"
+			add_timed_idea = { idea = neutrality_influence days = 720 }
+			add_political_power = 150
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+	id = AZR_visit_tehran
+		relative_position_id = AZR_qajar_path
+		x = 0
+		y = 1
+	icon = GFX_focus_generic_befriend_iran
+	prerequisite = { focus = AZR_qajar_path }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	available = { 
+	NOT = { has_war_with = PER } 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_visit_tehran|"
+	add_opinion_modifier = { target = PER modifier = large_increase }
+	PER = {
+	add_opinion_modifier = {
+	target = AZR
+	modifier = large_increase
+	}	
+	}
+	add_ideas = AZR_focus_on_quality
+
+	}
+	}
+
+	focus = {
+	id = AZR_lost_home
+		relative_position_id = AZR_visit_tehran
+		x = 1
+		y = 1
+	icon = GFX_goal_generic_more_territorial_claims
+	prerequisite = { focus = AZR_visit_tehran }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+
+
+	available = { 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_lost_home|"
+	add_war_support = 0.1
+	add_political_power = 100
+	add_popularity = {
+	ideology = neutrality
+	popularity = 0.1
+	}
+	add_ideas = AZR_focus_on_home
+
+
+	}
+	}
+
+	focus = {
+	id = AZR_side_with_islamists
+		relative_position_id = AZR_visit_tehran
+		x = -1
+		y = 1
+	icon = GFX_focus_TUR_loosen_the_laws_on_secularism
+	prerequisite = { focus = AZR_visit_tehran }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	search_filters = {FOCUS_FILTER_STABILITY}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+
+	available = { 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_side_with_islamists|"
+	swap_ideas = {
+	remove_idea = AZR_secular_state
+	add_idea = AZR_islamic_state_idea
+	}
+	add_popularity = {
+	ideology = neutrality
+	popularity = 0.05
+	}
+
+
+	}
+	}
+
+	focus = {
+	id = AZR_get_home_back
+		relative_position_id = AZR_side_with_islamists
+		x = 1
+		y = 1
+	icon = GFX_goal_generic_territory_or_war
+	prerequisite = { focus = AZR_side_with_islamists }
+	prerequisite = { focus = AZR_lost_home }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	available = { 
+	is_subject = no 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_get_home_back|"
+	promote_character = azr_aliagha_shikhlinski
+	AZR = { 
+		country_event = { id = azerbaijan.48 hours = 6 }
+	}
+	set_politics = {
+	ruling_party = neutrality
+	elections_allowed = no
+	name = AZR_qajar_dynasty_party
+	long_name = AZR_qajar_dynasty_party_long
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_our_own_oil_company
+		relative_position_id = AZR_get_home_back
+		x = 0
+		y = 1
+	icon = GFX_focus_generic_resource_extraction
+	prerequisite = { focus = AZR_get_home_back }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+
+	available = { 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_our_own_oil_company|"
+	add_ideas = AZR_oil_britain_idea
+	add_political_power = 150
+	if = {
+	limit = {
+	controls_state = 229
+	controls_state = 1119
+	controls_state = 1120
+	}
+	add_resource = {
+	type = oil
+	amount = 20
+	state = 229
+	}
+	}
+
+	}
+	}
+
+	focus = {
+		id = AZR_build_mosques
+		relative_position_id = AZR_get_home_back
+		x = 2
+		y = 1
+		icon = GFX_focus_PER_university_of_isfahan
+		prerequisite = { focus = AZR_get_home_back }
+		cost = 10
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		available = { 
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_build_mosques|"
+		add_research_slot = 1
+		remove_ideas = AZR_corrupt_aristocrats
+			if = {
+				limit = {
+					controls_state = 229
+					controls_state = 1119
+					controls_state = 1120
+				}
+				229 = {
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else = {
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						is_in_home_area = yes
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+
+	}
+	}
+
+	focus = {
+		id = AZR_azeri_workforce
+		relative_position_id = AZR_build_mosques
+		x = 0
+		y = 1
+		icon = GFX_focus_GER_autarky_ambitions
+		prerequisite = { focus = AZR_build_mosques focus = AZR_our_own_oil_company }
+		cost = 10
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		available = { 
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_azeri_workforce|"
+		add_ideas = AZR_workforce
+				random_owned_controlled_state = {
+					limit = {
+						is_core_of = ROOT
+						is_in_home_area = yes
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+	}
+	}
+
+	focus = {
+	id = AZR_expand_military
+		relative_position_id = AZR_get_home_back
+		x = -2
+		y = 1
+	icon = GFX_goal_generic_axis_build_infantry 
+	prerequisite = { focus = AZR_get_home_back }
+	cost = 10
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	available = { 
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_expand_military|"
+	add_political_power = 50
+	add_tech_bonus = {
+	name = AZR_open_up_war_factories
+	bonus = 1.0
+	uses = 2
+	category = industry
+	}
+	if = {
+	limit = {
+	controls_state = 229
+	controls_state = 1119
+	controls_state = 1120
+	}
+	229 = {
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = {
+	type = arms_factory
+	level = 2
+	instant_build = yes
+	}
+	}
+	}
+	else = {
+	random_owned_controlled_state = {
+	limit = {
+	is_core_of = ROOT
+	is_in_home_area = yes
+	}
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = {
+	type = arms_factory
+	level = 2
+	instant_build = yes
+	}
+	}
+	}
+
+	}
+	}
+
+	focus = {
+	id = AZR_retake_armenia
+		relative_position_id = AZR_our_own_oil_company
+		x = 0
+		y = 1
+	icon = GFX_war_arm
+	prerequisite = { focus = AZR_our_own_oil_company focus = AZR_expand_military focus = AZR_build_mosques }
+	cost = 5
+	search_filters = {FOCUS_FILTER_ANNEXATION}
+
+	will_lead_to_war_with = ARM
+
+	available = {
+	AZR = {
+	NOT = { 
+	is_in_faction_with = ARM
+	} 
+	}
+	is_puppet = no
+	AZR = {
+	NOT = { has_war_with = ARM }
+	}
+	}
+
+	bypass = {
+	OR = {
+	has_war_with = ARM
+	is_in_faction_with = ARM
+	}
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_retake_armenia|"
+	create_wargoal = {
+	target = ARM
+	type = annex_everything
+	expire = 0
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_qajar_heirs
+		relative_position_id = AZR_retake_armenia
+		x = 1
+		y = 1
+		icon = GFX_focus_rom_royal_dictatorship
+		prerequisite = { focus = AZR_retake_armenia }
+		mutually_exclusive = { focus = AZR_safavid_heirs }
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		will_lead_to_war_with = PER
+
+		available = {
+		}
+
+		bypass = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_qajar_heirs|"
+		custom_effect_tooltip = unlock_qajar_tt
+		set_country_flag = qajar_in_power_flag
+		division_template = {
+						name = "Qajar Volunteers"
+						priority = 1
+						division_names_group = AZR_INF_01
+						regiments = {
+							irregular_infantry = { x = 0 y = 0 }
+							irregular_infantry = { x = 0 y = 1 }
+							irregular_infantry = { x = 0 y = 2 }
+		    	   		 	irregular_infantry = { x = 1 y = 0 }
+							irregular_infantry = { x = 1 y = 1 }
+							irregular_infantry = { x = 1 y = 2 }
+						}
+						support = {
+						}
+					}
+
+				random_owned_controlled_state = {
+					limit = { ROOT = { has_full_control_of_state = PREV } }
+					create_unit = {
+						division = "name = \"Qajar Volunteers\" division_template = \"Qajar Volunteers\" start_experience_factor = 1.0" 
+						owner = AZR
+					}
+				}
+				add_corps_commander_role = {
+				character = azr_aleksander_mirza_qajar
+				traits = { cavalry_officer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_finding_shah
+		relative_position_id = AZR_qajar_heirs
+		x = 0
+		y = 1
+		icon = GFX_focus_generic_monarchy_2
+		prerequisite = { focus = AZR_qajar_heirs }
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		will_lead_to_war_with = PER
+
+		available = {
+		}
+
+		bypass = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_finding_shah|"
+		country_event = { id = azerbaijan.75 }
+		}
+	}
+
+	focus = {
+		id = AZR_rely_on_british
+		relative_position_id = AZR_finding_shah
+		x = 1
+		y = 1
+		icon = GFX_focus_chi_british_cooperation
+		prerequisite = { focus = AZR_finding_shah }
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		available = {
+		has_country_flag = AZR_persian_king_flag
+		NOT = { has_war_with = ENG }
+		ENG = { exists = yes}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_rely_on_british|"
+		add_political_power = 100
+		ENG = {
+				add_opinion_modifier = {
+					target = AZR
+					modifier = TUR_valued_strategic_partners
+				}
+			}
+			AZR = {
+				add_opinion_modifier = {
+					target = ENG
+					modifier = TUR_valued_strategic_partners
+				}
+			}
+			diplomatic_relation = { 
+			country = ENG
+			relation = non_aggression_pact 
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_british_guns
+		relative_position_id = AZR_rely_on_british
+		x = 0
+		y = 1
+		icon = GFX_focus_focus_fra_maquis
+		prerequisite = { focus = AZR_rely_on_british }
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		available = {
+		NOT = { has_war_with = ENG }
+		ENG = { exists = yes}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_british_guns|"
+		add_equipment_to_stockpile = { 
+				type = infantry_equipment
+				amount = 5000
+				producer = ENG
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_safavid_heirs
+		relative_position_id = AZR_retake_armenia
+		x = -1
+		y = 1
+		icon = GFX_goal_proclaim_safavids_heir
+		prerequisite = { focus = AZR_retake_armenia }
+		mutually_exclusive = { focus = AZR_qajar_heirs }
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		will_lead_to_war_with = PER
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_safavid_heirs|"
+		custom_effect_tooltip = unlock_safavid_tt
+		set_country_flag = safavid_in_power_flag
+		add_ideas = ideological_fanaticism_focus
+		}
+	}
+
+	focus = {
+	id = AZR_annex_iran
+		relative_position_id = AZR_safavid_heirs
+		x = 1
+		y = 2
+	icon = GFX_focus_generic_attack_iran
+	prerequisite = { focus = AZR_safavid_heirs focus = AZR_finding_shah }
+	cost = 5
+	search_filters = {FOCUS_FILTER_ANNEXATION}
+
+	will_lead_to_war_with = PER
+
+	available = {
+							AZR = {
+						NOT = { 
+							is_in_faction_with = PER
+							} 
+						}
+		is_puppet = no
+		AZR = {
+			NOT = { has_war_with = PER }
+		}
+	}
+
+					bypass = {
+		OR = {
+			has_war_with = PER
+			is_in_faction_with = PER
+		}
+	}
+			completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_annex_iran|"
+		create_wargoal = {
+			target = PER
+			type = annex_everything
+			expire = 0
+		}
+	}
+	}
+
+	focus = {
+	id = AZR_rebuild_empire
+		relative_position_id = AZR_annex_iran
+		x = 0
+		y = 1
+	icon = GFX_focus_PER_middle_east_protectorate
+	prerequisite = { focus = AZR_annex_iran }
+	cost = 5
+	search_filters = {FOCUS_FILTER_ANNEXATION}
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	available = {
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_rebuild_empire|"
+	add_ideas = AZR_rebuild_empire_idea
+	}
+
+	}
+
+	focus = {
+	id = AZR_retake_georgia
+		relative_position_id = AZR_rebuild_empire
+		x = 2
+		y = 1
+	icon = GFX_war_geo
+	prerequisite = { focus = AZR_rebuild_empire }
+	cost = 5
+	 search_filters = {FOCUS_FILTER_ANNEXATION}
+
+	will_lead_to_war_with = GEO
+
+	available = {
+							AZR = {
+						NOT = { 
+							is_in_faction_with = GEO
+							} 
+						}
+		is_puppet = no
+		AZR = {
+			NOT = { has_war_with = GEO }
+		}
+	}
+
+					bypass = {
+		OR = {
+			has_war_with = GEO
+			is_in_faction_with = GEO
+		}
+	}
+			completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_retake_georgia|"
+		create_wargoal = {
+			target = GEO
+			type = annex_everything
+			expire = 0
+		}
+		every_state = {
+		limit = { is_core_of = GEO }
+		add_core_of = ROOT
+		}
+	}
+	}
+
+	focus = {
+		id = AZR_retake_india
+		relative_position_id = AZR_rebuild_empire
+		x = -2
+		y = 1
+		icon = GFX_focus_attack_india 
+		prerequisite = { focus = AZR_rebuild_empire }
+		cost = 5
+		 search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		will_lead_to_war_with = RAJ
+
+		available = {
+								AZR = {
+							NOT = { 
+								is_in_faction_with = RAJ
+								} 
+							}
+			is_puppet = no
+			AZR = {
+				NOT = { has_war_with = RAJ }
+			}
+		}
+
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_retake_india|"
+				444 = { add_core_of = ROOT }
+				1012 = { add_core_of = ROOT }
+				988 = { add_core_of = ROOT }
+			create_wargoal = {
+				target = RAJ
+				type = annex_everything
+				expire = 0
+			}
+		}
+	}
+
+	focus = {
+	id = AZR_retake_middle_east
+		relative_position_id = AZR_rebuild_empire
+		x = 0
+		y = 1
+	icon = GFX_focus_AFG_savior_of_the_holy_lands 
+	prerequisite = { focus = AZR_rebuild_empire }
+	cost = 5
+	 search_filters = {FOCUS_FILTER_ANNEXATION}
+
+	will_lead_to_war_with = AFG
+	will_lead_to_war_with = IRQ
+
+	available = {
+		is_puppet = no
+	}
+
+	bypass = {
+	}
+			completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_retake_middle_east|"
+		create_wargoal = {
+			target = AFG
+			type = annex_everything
+			expire = 0
+		}
+			create_wargoal = {
+			target = IRQ
+			type = annex_everything
+			expire = 0
+		}
+		create_wargoal = {
+			target = KUW
+			type = annex_everything
+			expire = 0
+		}
+		every_state = {
+		limit = { is_core_of = AFG }
+		add_core_of = ROOT
+		}
+		every_state = {
+		limit = { is_core_of = IRQ }
+		add_core_of = ROOT
+		}
+		every_state = {
+		limit = { is_core_of = KUW }
+		add_core_of = ROOT
+		}
+	}
+	}
+
+	focus = {
+		id = AZR_empire_strikes_back
+		relative_position_id = AZR_annex_iran
+		x = -2
+		y = 1
+		icon = GFX_focus_generic_attack_turkey
+		prerequisite = { focus = AZR_annex_iran }
+		cost = 5
+		 search_filters = {FOCUS_FILTER_ANNEXATION}
+		will_lead_to_war_with = TUR
+		mutually_exclusive = { focus = AZR_support_ottomans }
+
+		available = {
+			is_puppet = no
+		}
+
+						bypass = {
+		}
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_empire_strikes_back|"
+				800 = { add_core_of = ROOT }
+				352 = { add_core_of = ROOT }
+			create_wargoal = {
+				target = TUR
+				type = annex_everything
+				expire = 0
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_new_seljuk_empire
+		relative_position_id = AZR_empire_strikes_back
+		x = -1
+		y = 2
+		icon = GFX_focus_TUR_crowning_ourselves_with_the_fin_ugor
+		prerequisite = { focus = AZR_empire_strikes_back }
+		cost = 5
+
+		available = {
+		TUR = {
+		exists = no
+		}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_new_seljuk_empire|"
+		country_event =  azerbaijan.126
+		}
+	}
+
+	focus = {
+		id = AZR_secure_levant
+		relative_position_id = AZR_new_seljuk_empire
+		x = 0
+		y = 1
+		icon = GFX_focus_IRQ_liberate_levant
+		prerequisite = { focus = AZR_new_seljuk_empire }
+		cost = 5
+
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+		will_lead_to_war_with = SYR
+		will_lead_to_war_with = LEB
+		will_lead_to_war_with = JOR
+		will_lead_to_war_with = PAL
+		will_lead_to_war_with = OMA
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_secure_levant|"
+		create_wargoal = {
+				target = SYR
+				type = annex_everything
+				expire = 0
+			}
+			every_state = {
+			limit = { is_core_of = SYR }
+			add_core_of = ROOT
+			}
+			create_wargoal = {
+				target = LEB
+				type = annex_everything
+				expire = 0
+			}
+			every_state = {
+			limit = { is_core_of = LEB }
+			add_core_of = ROOT
+			}
+
+			create_wargoal = {
+				target = JOR
+				type = annex_everything
+				expire = 0
+			}
+			every_state = {
+			limit = { is_core_of = JOR }
+			add_core_of = ROOT
+			}
+
+			create_wargoal = {
+				target = PAL
+				type = annex_everything
+				expire = 0
+			}
+			every_state = {
+			limit = { is_core_of = PAL }
+			add_core_of = ROOT
+			}
+
+			create_wargoal = {
+				target = OMA
+				type = annex_everything
+				expire = 0
+			}
+			every_state = {
+			limit = { is_core_of = OMA }
+			add_core_of = ROOT
+			}
+
+			658 = {
+			add_core_of = ROOT
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_support_ottomans
+		relative_position_id = AZR_annex_iran
+		x = -4
+		y = 1
+		icon = GFX_focus_TUR_pivot_to_the_past
+		prerequisite = { focus = AZR_annex_iran }
+		mutually_exclusive = { focus = AZR_empire_strikes_back }
+		cost = 5
+
+		available = {
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_support_ottomans|"
+		set_rule = {
+				can_send_volunteers = yes
+			}
+		TUR = {
+		set_country_flag = TUR_ottoman_officers_invited_back
+		set_country_flag = AZR_turn_turkey_ottoman_flag
+		start_civil_war = {
+						ruling_party = fascism
+						ideology = neutrality
+						size = 0.5
+			}
+		}
+		TUR = {
+			country_event = { id = azerbaijan.49 hours = 6 }
+		}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+	}
+
+	focus = {
+		id = AZR_ottoman_faction
+		relative_position_id = AZR_support_ottomans
+		x = 0
+		y = 1
+		icon = GFX_focus_generic_befriend_turkey
+		prerequisite = { focus = AZR_support_ottomans }
+		cost = 5
+
+		available = {
+		is_subject = no
+		is_in_faction = no
+		TUR = {
+		has_civil_war = no
+		}
+		}
+
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_ottoman_faction|"
+		set_rule = { 
+				can_create_factions = yes 
+			}
+			create_faction_from_template = faction_template_AZR_safavid_faction
+
+			TUR = {
+				hidden_effect = {
+					country_event = { id = generic.5 hours = 6 random_hours = 24 }
+					add_ai_strategy = {
+					type = alliance
+					id = AZR
+					value = 1000
+					}
+					set_politics = {
+				ruling_party = neutrality
+				elections_allowed = no
+			}
+			add_country_leader_role = {
+			character = TUR_abdulmejid_ii
+			country_leader = {
+				expire = "1965.1.1"
+				ideology = despotism
+				traits = {
+					gentle_scholar
+				}
+			}
+			promote_leader = yes
+		}
+			set_capital = { state = 797 }
+				}
+				custom_effect_tooltip = generic_invite_to_faction_tt
+			}
+		}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+	}
+
+	focus = {
+	id = AZR_retake_soviets
+		relative_position_id = AZR_rebuild_empire
+		x = 0
+		y = 2
+	icon = GFX_focus_attack_soviet 
+	prerequisite = { focus = AZR_retake_middle_east focus = AZR_retake_georgia focus = AZR_retake_india }
+	cost = 5
+	will_lead_to_war_with = SOV
+	search_filters = {FOCUS_FILTER_ANNEXATION}
+
+	available = {
+	AZR = {
+	NOT = { 
+	is_in_faction_with = SOV
+	} 
+	}
+	is_puppet = no
+	AZR = {
+	NOT = { has_war_with = SOV }
+	}
+	}
+
+	bypass = {
+	OR = {
+	has_war_with = SOV
+	is_in_faction_with = SOV
+	}
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_retake_soviets|"
+	584 = { add_core_of = ROOT }
+	830 = { add_core_of = ROOT }
+	1102 = { add_core_of = ROOT }
+	create_wargoal = {
+	target = SOV
+	type = annex_everything
+	expire = 0
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_soviet_support
+		relative_position_id = AZR_revive_communism
+		x = 0
+		y = 1
+	icon = GFX_focus_SOV_third_rome
+	prerequisite = { focus = AZR_revive_communism }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	available = {
+	NOT = { has_war_with = SOV }
+	SOV = {
+	exists = yes
+	is_puppet = no
+	}
+	NOT = {
+	has_government = fascism
+	}
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_soviet_support|"
+	add_equipment_to_stockpile = {
+	type = infantry_equipment
+	amount = 2000
+	producer = SOV
+	}
+	add_ideas = AZR_idea_peasant_council
+	add_popularity = { ideology = communism popularity = 0.1 }
+	add_opinion_modifier = { target = SOV modifier = ROM_a_deal_with_the_devil }
+	SOV = { add_opinion_modifier = { target = ROOT modifier = ROM_a_deal_with_the_devil } }
+
+	}
+	}
+
+	focus = {
+	id = AZR_red_army
+		relative_position_id = AZR_soviet_support
+		x = 1
+		y = 1
+	icon = GFX_focus_SOV_builder_of_the_red_army
+	prerequisite = { focus = AZR_soviet_support }
+	cost = 5
+	search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+	search_filters = {FOCUS_FILTER_MANPOWER}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_red_army|"
+	add_ideas = militarism_focus
+	add_war_support = 0.1
+
+	}
+	}
+
+	focus = {
+	id = AZR_sov_economy
+		relative_position_id = AZR_soviet_support
+		x = -1
+		y = 1
+	icon = GFX_goal_generic_soviet_construction
+	prerequisite = { focus = AZR_soviet_support }
+	cost = 7
+	search_filters = {FOCUS_FILTER_STABILITY}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_sov_economy|"
+	add_timed_idea = { idea = AZR_idea_soviet_aid days = 720 }
+	add_offsite_building = { type = industrial_complex level = 2 }
+	add_stability = 0.10
+
+	}
+	}
+
+	focus = {
+	id = AZR_assemble_communist_party
+		relative_position_id = AZR_sov_economy
+		x = 1
+		y = 1
+	icon = GFX_focus_generic_soviet_politics
+	prerequisite = { focus = AZR_sov_economy focus = AZR_red_army }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	available = {
+	is_subject = no
+	}
+
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_assemble_communist_party|"
+	AZR = {
+	country_event = azerbaijan.34
+	}
+	set_politics = {
+	ruling_party = communism
+	elections_allowed = no
+	}
+	add_popularity = {
+	ideology = neutrality
+	popularity = -0.2
+	}
+			swap_ideas = {
+	remove_idea = AZR_idea_peasant_council
+	add_idea = AZR_idea_empowered_peasant_councils
+	}
+
+
+	}
+	}
+
+	focus = {
+	id = AZR_establish_worker_union
+		relative_position_id = AZR_assemble_communist_party
+		x = -2
+		y = 1
+	icon = GFX_focus_ARG_women_in_industry
+	prerequisite = { focus = AZR_assemble_communist_party }
+	cost = 5
+	search_filters = {FOCUS_FILTER_STABILITY}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_establish_worker_union|"
+	add_ideas = AZR_workers_union_idea 
+	add_stability = 0.10
+
+
+	}
+	}
+
+	focus = {
+	id = AZR_oil_excavations
+		relative_position_id = AZR_establish_worker_union
+		x = -1
+		y = 1
+	icon = GFX_goal_generic_oil_refinery
+	prerequisite = { focus = AZR_establish_worker_union }
+	cost = 5
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_oil_excavations|"
+	random_owned_controlled_state = {
+	limit = {
+	is_core_of = ROOT
+	is_in_home_area = yes
+	}
+	add_resource = {
+	type = oil
+	amount = 32
+	}
+	}
+	229 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = industrial_complex
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_soviet_oil
+		relative_position_id = AZR_establish_worker_union
+		x = 1
+		y = 1
+	icon = GFX_goal_generic_trade
+	prerequisite = { focus = AZR_establish_worker_union }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+
+	available = {
+	is_in_faction_with = SOV
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_soviet_oil|"
+	add_ideas = AZR_oil_britain_idea
+	random_owned_controlled_state = {
+	add_resource = {
+	type = oil
+	amount = 25
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_soviet_research
+		relative_position_id = AZR_establish_worker_union
+		x = 0
+		y = 2
+	icon = GFX_focus_generic_socialist_science
+	prerequisite = { focus = AZR_establish_worker_union }
+	cost = 10
+	search_filters = {FOCUS_FILTER_RESEARCH}
+
+	available = {
+	is_in_faction_with = SOV
+	SOV = { has_government = communism }
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_soviet_research|"
+	add_research_slot = 1
+
+	}
+	}
+
+	focus = {
+	id = AZR_join_ussr
+		relative_position_id = AZR_assemble_communist_party
+		x = 0
+		y = 1
+	icon = GFX_focus_chi_mission_to_the_soviet_union
+	prerequisite = { focus = AZR_assemble_communist_party }
+	cost = 5
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	bypass = {
+	is_in_faction_with = SOV
+	}
+
+	available = {
+	SOV = {
+	is_faction_leader = yes
+	has_government = communism
+	}
+	is_in_faction = no
+	NOT = { has_war_with = SOV }
+	is_subject = no
+	NOT = {
+	any_other_country = {
+	is_in_faction_with = SOV
+	has_war_with = AZR
+	}
+	}
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_join_ussr|"
+	if = {
+	limit = {
+	SOV = {
+	exists = yes
+	has_government = communism
+	is_faction_leader = yes
+	}
+	}
+	SOV = {
+	country_event = generic.2
+	}
+	}
+	else = {
+	get_best_alliance_match_communism_effect = yes
+	var:best_leader = {
+	country_event = generic.2
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_empower_council
+		relative_position_id = AZR_assemble_communist_party
+		x = 3
+		y = 1
+		icon = GFX_focus_SOV_stalins_cult_of_personality
+		prerequisite = { focus = AZR_assemble_communist_party }
+		cost = 5
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_empower_council|"
+		swap_ideas = { remove_idea = AZR_idea_empowered_peasant_councils add_idea = AZR_idea_very_empowered_peasant_councils }
+
+		}
+	}
+
+	focus = {
+	id = AZR_increase_support_soviet
+		relative_position_id = AZR_empower_council
+		x = 2
+		y = 1
+	icon = GFX_focus_generic_tank_production
+	prerequisite = { focus = AZR_empower_council }
+	cost = 5
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_increase_support_soviet|"
+	if = {
+	limit = {
+	controls_state = 229
+	controls_state = 1119
+	controls_state = 1120
+	}
+	add_resource = {
+	type = steel
+	amount = 8
+	state = 229
+	}
+	}
+	else = {
+	random_owned_controlled_state = {
+	limit = {
+	is_core_of = ROOT
+	is_in_home_area = yes
+	}
+	add_resource = {
+	type =  steel
+	amount = 8
+	}
+	}
+	}
+	if = {
+	limit = {
+	controls_state = 229
+	controls_state = 1119
+	controls_state = 1120
+	}
+	229 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = industrial_complex
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	else = {
+	random_owned_controlled_state = {
+	limit = {
+	is_core_of = ROOT
+	is_in_home_area = yes
+	}
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = industrial_complex
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_beacon_of_socialism
+		relative_position_id = AZR_empower_council
+		x = 0
+		y = 1
+		icon = GFX_focus_SWE_refuge_for_revolutionaries
+		prerequisite = { focus = AZR_empower_council }
+		cost = 5
+		search_filters = {FOCUS_FILTER_MANPOWER}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_beacon_of_socialism|"
+		add_ideas = AZR_beacon_mideast_socialism
+
+		}
+	}
+
+	focus = {
+		id = AZR_remove_religion
+		relative_position_id = AZR_beacon_of_socialism
+		x = -2
+		y = 1
+		icon = GFX_focus_PER_state_atheism
+		prerequisite = { focus = AZR_beacon_of_socialism }
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_MANPOWER}
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_remove_religion|"
+										swap_ideas = {
+				remove_idea = AZR_secular_state
+	 				add_idea = AZR_atheist_state_idea
+				}
+
+		}
+	}
+
+	focus = {
+		id = AZR_remove_aristocrats_communist
+		relative_position_id = AZR_beacon_of_socialism
+		x = 2
+		y = 1
+		icon = GFX_focus_rom_parties_end
+		prerequisite = { focus = AZR_beacon_of_socialism }
+		cost = 5
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_remove_aristocrats_communist|"
+		remove_ideas = AZR_corrupt_aristocrats
+
+		}
+	}
+
+	focus = {
+		id = AZR_soviet_teachings
+		relative_position_id = AZR_empower_council
+		x = -2
+		y = 1
+		icon = GFX_focus_YUG_pan_slavic_congress
+		prerequisite = { focus = AZR_empower_council }
+		cost = 5
+
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_soviet_teachings|"
+		add_ideas = AZR_soviet_officers_idea
+
+		}
+	}
+
+	focus = {
+		id = AZR_spread_revolution
+		relative_position_id = AZR_beacon_of_socialism
+		x = 0
+		y = 1
+		icon = GFX_focus_focus_fra_revolution_utmost
+		prerequisite = { focus = AZR_soviet_teachings focus = AZR_increase_support_soviet focus = AZR_beacon_of_socialism }
+		cost = 5
+		search_filters = {FOCUS_FILTER_STABILITY}
+		search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_spread_revolution|"
+				add_war_support = 0.1
+		add_stability = 0.1
+
+		}
+	}
+
+	focus = {
+	id = AZR_revolution_geo
+		relative_position_id = AZR_spread_revolution
+		x = 0
+		y = 1
+	icon = GFX_attack_transcaucasia
+	prerequisite = { focus = AZR_spread_revolution }
+	cost = 5
+	will_lead_to_war_with = GEO
+	will_lead_to_war_with = ARM
+	search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+	available = {
+							AZR = {
+						NOT = {
+							is_in_faction_with = GEO
+							} 
+						}
+		is_puppet = no
+	}
+
+	bypass = {
+		OR = {
+			has_war_with = GEO
+			is_in_faction_with = GEO
+		}
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revolution_geo|"
+	custom_effect_tooltip = unlock_transcaucasia
+			set_country_flag = azr_transcaucasia_flag
+			set_country_flag = azr_middle_eastern_flag
+		activate_targeted_decision = { target = ARM decision = generic_attack_country }
+		activate_targeted_decision = { target = GEO decision = generic_attack_country }
+	}
+	}
+
+	focus = {
+		id = AZR_revolution_iran
+		relative_position_id = AZR_revolution_geo
+		x = -2
+		y = 1
+		icon = GFX_focus_generic_attack_iran
+		prerequisite = { focus = AZR_revolution_geo }
+		will_lead_to_war_with = PER
+		cost = 5
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		available = {
+								AZR = {
+							NOT = { 
+								is_in_faction_with = PER
+								} 
+							}
+			is_puppet = no
+			AZR = {
+				NOT = { has_war_with = PER }
+			}
+		}
+
+						bypass = {
+			OR = {
+				has_war_with = PER
+				is_in_faction_with = PER
+			}
+		}
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revolution_iran|"
+			activate_targeted_decision = { target = PER decision = generic_attack_country }
+			every_state = {
+	   limit = { is_core_of = PER }
+	   add_core_of = ROOT
+	   }
+		}
+	}
+
+	focus = {
+		id = AZR_revolution_turk
+		relative_position_id = AZR_revolution_geo
+		x = 0
+		y = 1
+		icon = GFX_focus_generic_attack_turkey
+		prerequisite = { focus = AZR_revolution_geo }
+		cost = 5
+		will_lead_to_war_with = TUR
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+								available = {
+								AZR = {
+							NOT = { 
+								is_in_faction_with = TUR
+								} 
+							}
+			is_puppet = no
+			AZR = {
+				NOT = { has_war_with = TUR }
+			}
+		}
+
+						bypass = {
+			OR = {
+				has_war_with = TUR
+				is_in_faction_with = TUR
+			}
+		}
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revolution_turk|"
+			activate_targeted_decision = { target = TUR decision = generic_attack_country }
+			every_state = {
+	   limit = { is_core_of = TUR }
+	   add_core_of = ROOT
+	   }
+	800 = { add_core_of = ROOT }
+	353 = { add_core_of = ROOT }
+	352 = { add_core_of = ROOT }
+	350 = { add_core_of = ROOT }
+		}
+	}
+
+	focus = {
+		id = AZR_revolution_iraq
+		relative_position_id = AZR_revolution_geo
+		x = 2
+		y = 1
+		icon = GFX_focus_generic_attack_iraq
+		prerequisite = { focus = AZR_revolution_geo }
+		cost = 5
+		will_lead_to_war_with = IRQ
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+								available = {
+								AZR = {
+							NOT = { 
+								is_in_faction_with = IRQ
+								} 
+							}
+			is_puppet = no
+			AZR = {
+				NOT = { has_war_with = IRQ }
+			}
+		}
+
+						bypass = {
+			OR = {
+				has_war_with = IRQ
+				is_in_faction_with = IRQ
+			}
+		}
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revolution_iraq|"
+			activate_targeted_decision = { target = IRQ decision = generic_attack_country }
+			every_state = {
+	   limit = { is_core_of = IRQ }
+	   add_core_of = ROOT
+	   }
+		}
+	}
+
+	focus = {
+		id = AZR_request_french_colonies
+		relative_position_id = AZR_revolution_turk
+		x = 0
+		y = 1
+		icon = GFX_focus_chi_reach_out_to_france
+		prerequisite = { focus = AZR_revolution_turk focus = AZR_revolution_iraq focus = AZR_revolution_iran }
+		cost = 5
+		will_lead_to_war_with = FRA
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+								available = {
+			is_puppet = no
+		}
+
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_request_french_colonies|"
+				FRA = {
+		country_event = azerbaijan.54
+		}
+				every_state = {
+	   limit = { is_core_of = SYR }
+	   add_core_of = ROOT
+	   }
+	add_state_core = 1082
+	add_state_core = 1083
+	every_state = {
+	   limit = { is_core_of = LEB }
+	   add_core_of = ROOT
+	   }
+		}
+	}
+
+	focus = {
+		id = AZR_request_british_colonies
+		relative_position_id = AZR_request_french_colonies
+		x = -1
+		y = 1
+		icon = GFX_focus_chi_british_cooperation
+		prerequisite = { focus = AZR_request_french_colonies }
+		cost = 5
+		will_lead_to_war_with = ENG
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+								available = {
+			is_puppet = no
+		}
+
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_request_british_colonies|"
+				ENG = {
+		country_event = azerbaijan.57
+		}
+				every_state = {
+	   limit = { is_core_of = OMA }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = JOR }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = PAL }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = KUW }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = BHR }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = QAT }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = UAE }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = IMO }
+	   add_core_of = ROOT
+	   }
+		}
+	}
+
+	focus = {
+		id = AZR_revolution_sau
+		relative_position_id = AZR_request_french_colonies
+		x = 1
+		y = 1
+		icon = GFX_focus_ETH_an_arabic_base
+		prerequisite = { focus = AZR_request_french_colonies }
+		cost = 5
+		will_lead_to_war_with = SAU
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		search_filters = {FOCUS_FILTER_ANNEXATION}
+
+
+								available = {
+								AZR = {
+							NOT = { 
+								is_in_faction_with = SAU
+								} 
+							}
+			is_puppet = no
+			AZR = {
+				NOT = { has_war_with = SAU }
+			}
+		}
+
+						bypass = {
+			OR = {
+				has_war_with = SAU
+				is_in_faction_with = SAU
+			}
+		}
+				completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_revolution_sau|"
+			activate_targeted_decision = { target = SAU decision = generic_attack_country }
+			activate_targeted_decision = { target = YEM decision = generic_attack_country }
+			every_state = {
+	   limit = { is_core_of = SAU }
+	   add_core_of = ROOT
+	   }
+	every_state = {
+	   limit = { is_core_of = YEM }
+	   add_core_of = ROOT
+	   }
+		}
+	}
+
+	focus = {
+		id = AZR_industrial
+		icon = GFX_focus_AFG_a_modern_economy
+
+		x = 37
+		y = 0
+
+		cost = 5
+		available = {
+
+		}
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_industrial|"
+		add_tech_bonus = {
+				name = industrial_bonus
+				bonus = 1.0
+				uses = 1
+				category = industry
+			}
+		add_ideas = azr_4_years_progress
+	}
+
+	}
+
+	focus = {
+	id = AZR_talent_development
+	icon = GFX_focus_AFG_education_reform 
+	cost = 5
+	prerequisite = {
+		focus = AZR_industrial
+	}
+	x = 0
+	y = 1
+	relative_position_id = AZR_industrial
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_talent_development|"
+	add_Ideas = AZR_qualified_personnel
+		random_owned_controlled_state = {
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+				OR = {
+					is_in_home_area = yes
+					NOT = {
+						owner = {
+							any_owned_state = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 0
+									include_locked = yes
+								}
+								is_in_home_area = yes
+							}
+						}
+					}
+				}
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	}
+
+	focus = {
+		id = AZR_local_production
+		icon = GFX_focus_generic_industry_3
+		cost = 5
+		prerequisite = {
+			focus = AZR_talent_development
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_talent_development
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_local_production|"
+		random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_protectionist_measures
+		icon = GFX_focus_DEN_heavy_regulations
+		cost = 5
+		prerequisite = {
+			focus = AZR_talent_development
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_talent_development
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_protectionist_measures|"
+		add_ideas = AZR_protectionism_idea
+		}
+	}
+
+	focus = {
+		id = AZR_shell_company
+		icon = GFX_focus_hol_oranje_boven
+		cost = 5
+		prerequisite = {
+			focus = AZR_talent_development
+		}
+		x = 0
+		y = 2
+		relative_position_id = AZR_talent_development
+
+		bypass = {
+		NOT = {
+		country_exists = HOL
+		}
+		}
+
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_shell_company|"
+		add_opinion_modifier = {
+					target = HOL
+					modifier = large_increase
+				}
+				HOL = {
+					add_opinion_modifier = {
+						target = AZR
+						modifier = large_increase
+					}
+				}
+		add_ideas = AZR_export_idea
+		HOL = { country_event = azerbaijan.77 }
+		}
+	}
+
+	focus = {
+		id = AZR_fund_university
+		icon = GFX_focus_research
+		cost = 10
+		prerequisite = {
+			focus = AZR_shell_company
+		}
+		x = 0
+		y = 1
+		relative_position_id = AZR_shell_company
+		bypass = {
+		}
+
+		available = {
+		num_of_factories > 49
+		}
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_fund_university|"
+		add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = AZR_student_exchange
+		icon = GFX_focus_generic_university_1
+		cost = 5
+		prerequisite = {
+			focus = AZR_protectionist_measures
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_protectionist_measures
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_student_exchange|"
+		add_ideas = AZR_foreign_specialists
+		}
+	}
+
+	focus = {
+	id = AZR_railway_project
+	icon = GFX_focus_generic_railroad
+	cost = 5
+	prerequisite = {
+		focus = AZR_shell_company
+	}
+	x = -1
+	y = 2
+	relative_position_id = AZR_shell_company
+	bypass = {
+	}
+
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_railway_project|"
+			229 = {
+		IRON_DAWN_focus_infra_room_1 = yes
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes
+		}
+	}
+	1100 = {
+		IRON_DAWN_focus_infra_room_1 = yes
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes
+		}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_resource_project
+	icon = GFX_focus_generic_university_3 
+	cost = 5
+	prerequisite = {
+	focus = AZR_industrial
+	}
+	x = 2
+	y = 1
+	relative_position_id = AZR_industrial
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_RESEARCH}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_resource_project|"
+	add_tech_bonus = {
+	name = OTT_Three_Blacks_Project
+	category = synth_resources
+	bonus = 1.5
+	}
+	add_tech_bonus = {
+	name = OTT_Three_Blacks_Project
+	category = excavation_tech
+	bonus = 1.5
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_economic_commissions
+	icon = GFX_focus_generic_welfare
+	cost = 5
+	prerequisite = {
+	focus = AZR_industrial
+	}
+	x = -2
+	y = 1
+	relative_position_id = AZR_industrial
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_economic_commissions|"
+	add_political_power = 100
+	swap_ideas = {
+	remove_idea = azr_4_years_progress
+	add_idea = azr_4_years_progress_2
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_autarky
+	icon = GFX_focus_GER_autarky_achieved
+	cost = 5
+	prerequisite = {
+	focus = AZR_economic_commissions
+	}
+	x = -1
+	y = 1
+	relative_position_id = AZR_economic_commissions
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_STABILITY}
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_autarky|"
+	add_stability = 0.05
+	add_ideas = AZR_autarky_idea
+	}
+	}
+
+	focus = {
+		id = AZR_second_industrial
+		icon = GFX_focus_generic_full_employment
+		cost = 10
+		prerequisite = {
+			focus = AZR_autarky
+		}
+		x = -2
+		y = 1
+		relative_position_id = AZR_autarky
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_second_industrial|"
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_investments
+		icon = GFX_goal_generic_intelligence_exchange
+		cost = 10
+		prerequisite = {
+			focus = AZR_second_industrial
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_second_industrial
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_investments|"
+		add_offsite_building = { type = industrial_complex level = 1 }
+		add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+	id = AZR_baku_industrial
+	icon = GFX_SOV_fourth_five_year_plan_ccp_2d_sov_compatibility
+	cost = 10
+	prerequisite = {
+		focus = AZR_autarky
+	}
+	x = 0
+	y = 1
+	relative_position_id = AZR_autarky
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_baku_industrial|"
+			229 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = dockyard
+			level = 2
+			instant_build = yes
+		}
+		add_building_construction = {
+			type = naval_base
+			province = 7661
+			level = 2
+			instant_build = yes
+		}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_tech_institute
+	icon = GFX_focus_research
+	cost = 10
+	prerequisite = {
+	focus = AZR_baku_industrial focus = AZR_second_industrial
+	}
+	x = -1
+	y = 1
+	relative_position_id = AZR_baku_industrial
+	bypass = {
+	}
+
+	available = {
+	num_of_factories > 24
+	}
+
+	search_filters = {FOCUS_FILTER_RESEARCH}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_tech_institute|"
+	add_research_slot = 1
+	}
+	}
+
+	focus = {
+	id = AZR_steel_mines
+	icon = GFX_focus_generic_steel
+	cost = 5
+	prerequisite = {
+		focus = AZR_shell_company focus = AZR_baku_industrial
+	}
+	x = -2
+	y = 1
+	relative_position_id = AZR_shell_company
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	search_filters = {FOCUS_FILTER_POLITICAL}
+
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_steel_mines|"
+	add_political_power = 50
+	229 = {
+	add_resource = {
+		type = steel
+		amount = 25
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_expand_mines
+		icon = GFX_focus_generic_mining_industry
+		cost = 5
+		prerequisite = {
+			focus = AZR_steel_mines
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_steel_mines
+		bypass = {
+		}
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_expand_mines|"
+		1100 = {
+		add_resource = {
+			type = steel
+			amount = 20
+		}
+		}
+		}
+	}
+
+	focus = {
+		id = AZR_ganja_mines
+		icon = GFX_focus_generic_aluminum
+		cost = 5
+		prerequisite = {
+			focus = AZR_steel_mines
+		}
+		x = 0
+		y = 2
+		relative_position_id = AZR_steel_mines
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_ganja_mines|"
+		add_political_power = 50
+		1100 = {
+		add_resource = {
+			type = aluminium
+			amount = 25
+		}
+		}
+		}
+	}
+
+	focus = {
+	id = AZR_development_program
+	icon = GFX_goal_generic_construct_civ_factory
+	cost = 10
+	prerequisite = {
+	focus = AZR_investments focus = AZR_tech_institute
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_investments
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	search_filters = {FOCUS_FILTER_STABILITY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_development_program|"
+	add_stability = 0.05
+	random_owned_controlled_state = {
+	limit = {
+	free_building_slots = {
+	building = industrial_complex
+	size > 0
+	include_locked = yes
+	}
+	OR = {
+	is_in_home_area = yes
+	NOT = {
+	owner = {
+	any_owned_state = {
+	free_building_slots = {
+	building = industrial_complex
+	size > 0
+	include_locked = yes
+	}
+	is_in_home_area = yes
+	}
+	}
+	}
+	}
+	}
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = {
+	type = industrial_complex
+	level = 2
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_expand_oil_production
+		icon = GFX_focus_generic_resource_extraction
+		cost = 5
+		prerequisite = {
+			focus = AZR_student_exchange focus = AZR_shell_company
+		}
+		x = 0
+		y = 1
+		relative_position_id = AZR_student_exchange
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_expand_oil_production|"
+		229 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = fuel_silo
+				level = 1
+				instant_build = yes
+			}
+		}
+		229 = {
+				add_resource = {
+				type = oil
+				amount = 20
+			}
+			}
+			229 = {
+				add_resource = {
+				type = oil
+				amount = 70
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_kura_dam
+		icon = GFX_focus_generic_hydroelectric_energy
+		cost = 5
+		prerequisite = {
+			focus = AZR_expand_oil_production
+		}
+		x = 0
+		y = 2
+		relative_position_id = AZR_expand_oil_production
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		search_filters = {FOCUS_FILTER_STABILITY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_kura_dam|"
+		add_stability = 0.1
+		229 = {
+				add_building_construction = {
+					type = dam
+					level = 1
+					instant_build = yes
+					province = {
+						id = 11645
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_baku_refinery
+		icon = GFX_focus_PER_increase_oil_sales
+		cost = 5
+		prerequisite = {
+			focus = AZR_expand_oil_production
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_expand_oil_production
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_baku_refinery|"
+		229 = {
+		add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = AZE_Baku_Oil_Refinery
+				bonus = 0.5
+				uses = 2
+				category = synth_resources
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_trade_initiative
+		icon = GFX_goal_generic_positive_trade_relations
+		cost = 5
+		prerequisite = {
+			focus = AZR_baku_refinery
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_baku_refinery
+		bypass = {
+		}
+
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_trade_initiative|"
+		add_ideas = AZR_more_trading
+		}
+	}
+
+	focus = {
+	id = AZR_transportation
+	icon = GFX_goal_generic_construct_infrastructure
+	cost = 5
+	prerequisite = {
+		focus = AZR_resource_project
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_resource_project
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_transportation|"
+	229 = {
+		IRON_DAWN_focus_infra_room_1 = yes
+		add_building_construction = {
+			type = infrastructure
+			level = 1
+			instant_build = yes
+		}
+					add_extra_state_shared_building_slots = 2
+		add_building_construction = {
+			type = fuel_silo
+			level = 2
+			instant_build = yes
+		}
+	}
+	add_equipment_to_stockpile = {
+		type = convoy
+		amount = 30
+		producer = AZR
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_coal_mining
+		icon = GFX_focus_JAP_expand_coal_islands
+		cost = 5
+		prerequisite = {
+			focus = AZR_transportation
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_transportation
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_coal_mining|"
+
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = industrial_complex
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				add_resource = {
+				type = coal
+				amount = 5
+			}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_barnobel_operations
+		icon = GFX_focus_generic_befriend_sweden
+		cost = 5
+		prerequisite = {
+			focus = AZR_coal_mining
+		}
+		x = 0
+		y = 1
+		relative_position_id = AZR_coal_mining
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_barnobel_operations|"
+		add_ideas = AZR_oil_company_idea
+		add_offsite_building = {
+			type = industrial_complex
+			level = 1
+		}
+		add_opinion_modifier = {
+					target = SWE
+					modifier = large_increase
+				}
+				SWE = {
+					add_opinion_modifier = {
+						target = AZR
+						modifier = large_increase
+					}
+				}
+		}
+	}
+
+	focus = {
+	id = AZR_industry_karabakh
+	icon = GFX_goal_generic_construct_civ_factory
+	cost = 10
+	prerequisite = {
+		focus = AZR_shell_company focus = AZR_student_exchange
+	}
+	x = 1
+	y = 2
+	relative_position_id = AZR_shell_company
+	bypass = {
+	}
+
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_industry_karabakh|"
+						random_core_state = {
+				prioritize = { 1109 }
+			limit = {
+				is_in_home_area = yes					
+				free_building_slots = {
+					building = infrastructure
+					size > 1
+				}
+			}
+			IRON_DAWN_focus_infra_room_2 = yes
+			add_building_construction = {
+				type = infrastructure
+				level = 2
+				instant_build = yes
+			}
+		}
+										random_owned_controlled_state = {
+										prioritize = { 1109 }
+			limit = {
+				free_building_slots = {
+					building = arms_factory
+					size > 0
+					include_locked = yes
+				}
+				OR = {
+					is_in_home_area = yes
+					NOT = {
+						owner = {
+							any_owned_state = {
+								free_building_slots = {
+									building = arms_factory
+									size > 0
+									include_locked = yes
+								}
+								is_in_home_area = yes
+							}
+						}
+					}
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+						random_owned_controlled_state = {
+						prioritize = { 1109 }
+			limit = {
+				free_building_slots = {
+					building = industrial_complex
+					size > 0
+					include_locked = yes
+				}
+				OR = {
+					is_in_home_area = yes
+					NOT = {
+						owner = {
+							any_owned_state = {
+								free_building_slots = {
+									building = industrial_complex
+									size > 0
+									include_locked = yes
+								}
+								is_in_home_area = yes
+							}
+						}
+					}
+				}
+			}
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = industrial_complex
+				level = 1
+				instant_build = yes
+			}
+		}
+	}
+	}
+
+	focus = {
+		id = AZR_cotton_industry
+		icon = GFX_focus_generic_farmland
+		cost = 5
+		prerequisite = {
+			focus = AZR_railway_project focus = AZR_industry_karabakh
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_railway_project
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_cotton_industry|"
+		swap_ideas = {
+				remove_idea = AZR_export_idea
+				add_idea = AZR_export_idea_1
+			}
+			add_offsite_building = { type = industrial_complex level = 1 }
+			random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+			}
+		}
+	}
+
+	focus = {
+	id = AZR_azerbaijan_army
+	icon = GFX_azr_army_goal
+
+	x = 49
+	y = 0
+
+	cost = 5
+	available = {
+
+	}
+
+	search_filters = {FOCUS_FILTER_ARMY_XP}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_azerbaijan_army|"
+	army_experience = 50
+			add_doctrine_cost_reduction = {
+			name = land_doc_bonus
+			cost_reduction = 0.5
+			uses = 1
+			category = land_doctrine
+	}
+	}
+
+	}
+
+	focus = {
+		id = AZR_army_funding
+		icon = GFX_focus_SWI_issue_war_bonds
+		cost = 5
+		prerequisite = {
+			focus = AZR_azerbaijan_army
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_azerbaijan_army
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		search_filters = {FOCUS_FILTER_POLITICAL}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_army_funding|"
+				army_experience = 50
+				add_ideas = AZR_increased_military_budget
+		}
+	}
+
+	focus = {
+		id = AZR_buy_guns
+		icon = GFX_goal_generic_small_arms
+		cost = 5
+		prerequisite = {
+			focus = AZR_azerbaijan_army
+		}
+		x = 0
+		y = 2
+		relative_position_id = AZR_azerbaijan_army
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_buy_guns|"
+			add_equipment_to_stockpile = {
+					type = infantry_equipment_0
+					amount = 2500
+				}
+		}
+	}
+
+	focus = {
+		id = AZR_motorization_effort
+		icon = GFX_focus_generic_truck
+		cost = 5
+		prerequisite = {
+			focus = AZR_buy_guns
+		}
+		x = 0
+		y = 1
+		relative_position_id = AZR_buy_guns
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_motorization_effort|"
+					division_template = {
+						name = "Motorlu Diviziyası"
+						division_names_group = AZR_MOT_01
+						regiments = {
+							motorized = { x = 0 y = 0 }
+							motorized = { x = 0 y = 1 }
+							motorized = { x = 0 y = 2 }
+							motorized = { x = 1 y = 0 }
+							motorized = { x = 1 y = 1 }
+						}
+					}
+				random_owned_controlled_state = {
+					create_unit = {
+						division = "division_template = \"Motorlu Diviziyası\" start_experience_factor = 0.1"
+						owner = ROOT
+					}
+				}	
+
+			add_tech_bonus = {
+				name = AZE_Motorization
+				bonus = 1.5
+				uses = 1
+				category = motorized_equipment
+				category = cat_mechanized_equipment
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_build_new_army
+		icon = GFX_goal_generic_allies_build_infantry
+		cost = 5
+		prerequisite = {
+			focus = AZR_azerbaijan_army
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_azerbaijan_army
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_build_new_army|"
+		custom_effect_tooltip = AZR_army_reform_tt
+		add_doctrine_cost_reduction = {
+				name = AZR_build_new_army
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_ganja_school
+		icon = GFX_SOV_military_engineering_university_ccp_2d_sov_compatibility
+		cost = 5
+		prerequisite = {
+			focus = AZR_build_new_army
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_build_new_army
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_ganja_school|"
+		add_ideas = AZR_ganja_military_school
+		}
+	}
+
+	focus = {
+	id = AZR_military_directorate
+	icon = GFX_focus_generic_combined_arms
+	cost = 5
+	prerequisite = {
+	focus = AZR_army_funding
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_army_funding
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_military_directorate|"
+	swap_ideas = {
+	remove_idea = AZR_increased_military_budget
+	add_idea = AZR_increased_military_budget_1
+	}
+	random_owned_controlled_state = {
+	limit = {
+	free_building_slots = {
+	building = arms_factory
+	size > 0
+	include_locked = yes
+	}
+	OR = {
+	is_in_home_area = yes
+	NOT = {
+	owner = {
+	any_owned_state = {
+	free_building_slots = {
+	building = arms_factory
+	size > 0
+	include_locked = yes
+	}
+	is_in_home_area = yes
+	}
+	}
+	}
+	}
+	}
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = arms_factory
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_baku_defense
+		icon = GFX_goal_generic_fortify_city
+		cost = 5
+		prerequisite = {
+			focus = AZR_military_directorate
+		}
+		x = -1
+		y = 2
+		relative_position_id = AZR_military_directorate
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_baku_defense|"
+		add_ideas = AZR_fort_expansion
+		every_state = {
+					limit = {
+						state = 229
+						state = 1119
+						state = 1120
+	 			}
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 4458
+					}
+					instant_build = yes
+				}
+
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 4545
+					}
+					instant_build = yes
+				}
+
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 7495
+					}
+					instant_build = yes
+				}
+
+				add_building_construction = {
+					type = bunker
+					level = 2
+					province = {
+						id = 1536
+					}
+					instant_build = yes
+				}
+	 		}
+		}
+	}
+
+	focus = {
+		id = AZR_arti_focus
+		icon = GFX_goal_generic_army_artillery2
+		cost = 5
+		prerequisite = {
+			focus = AZR_military_directorate
+		}
+		x = 1
+		y = 2
+		relative_position_id = AZR_military_directorate
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_arti_focus|"
+		add_ideas = AZR_artillery_idea
+		add_tech_bonus = {
+				name = AZE_Improve_Artillery_Batallions
+				bonus = 1
+				uses = 1
+				category = artillery
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_baku_arsenal
+		icon = GFX_focus_generic_reorient_production
+		cost = 10
+		prerequisite = {
+			focus = AZR_arti_focus
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_arti_focus
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_baku_arsenal|"
+													random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_anti_tank_investments
+		icon = GFX_goal_generic_army_artillery
+		cost = 5
+		prerequisite = {
+			focus = AZR_arti_focus
+		}
+		x = 0
+		y = 2
+		relative_position_id = AZR_arti_focus
+		bypass = {
+		}
+
+		search_filters = {FOCUS_FILTER_RESEARCH}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_anti_tank_investments|"
+		add_tech_bonus = {
+				name = AZE_AT_investments
+				bonus = 1
+				uses = 1
+				category = cat_anti_tank
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_diverse_production
+		icon = GFX_focus_generic_mass_production
+		cost = 5
+		prerequisite = { focus = AZR_military_directorate }
+		x = 0
+		y = 1
+		relative_position_id = AZR_military_directorate
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_INDUSTRY}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_diverse_production|"
+		swap_ideas = {
+				remove_idea = AZR_increased_military_budget_1
+				add_idea = AZR_increased_military_budget_2
+			}
+					random_owned_controlled_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					OR = {
+						is_in_home_area = yes
+						NOT = {
+							owner = {
+								any_owned_state = {
+									free_building_slots = {
+										building = arms_factory
+										size > 0
+										include_locked = yes
+									}
+									is_in_home_area = yes
+								}
+							}
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+	id = AZR_standard_equipment
+	icon = GFX_focus_ETH_freedom_at_gunpoint 
+	cost = 5
+	prerequisite = {
+		focus = AZR_diverse_production
+	}
+	x = 0
+	y = 2
+	relative_position_id = AZR_diverse_production
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_standard_equipment|"
+	add_ideas = AZR_mass_production_idea
+			add_tech_bonus = {
+		name = AZR_standard_equipment
+		bonus = 1
+		uses = 1
+		category = infantry_weapons
+	}
+	add_tech_bonus = {
+		name = AZR_standard_equipment
+		bonus = 1
+		uses = 1
+		category = support_tech
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_air_academy
+		icon = GFX_azr_air_goal
+		cost = 5
+		x = 59
+		y = 0
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_AIR_XP}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_air_academy|"
+		air_experience = 50
+		add_doctrine_cost_reduction = {
+				name = air_doc_bonus
+				cost_reduction = 0.5
+				uses = 2
+				category = air_doctrine
+		}
+	}
+	}
+
+	focus = {
+	id = AZR_pilot_school
+	icon =  GFX_focus_generic_air_research_boost
+	cost = 5
+	prerequisite = {
+	focus = AZR_air_academy
+	}
+	x = -2
+	y = 1
+	relative_position_id = AZR_air_academy
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_pilot_school|"
+	add_doctrine_cost_reduction = {
+	name = AZE_Caspiy_Air_Academy
+	cost_reduction = 0.5
+	uses = 2
+	category = air_doctrine
+	}
+	random_owned_controlled_state = {
+	prioritize = { 229 }
+	limit = {
+	is_core_of = ROOT
+	can_construct_building = air_facility
+	}
+	construct_building_in_random_province = { air_facility = 1 }
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_air_fields
+	icon = GFX_focus_generic_air_bases
+	cost = 5
+	prerequisite = {
+	focus = AZR_air_academy
+	}
+	x = 0
+	y = 1
+	relative_position_id = AZR_air_academy
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_AIR_XP}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_air_fields|"
+	air_experience = 50
+	1100 = {
+	add_building_construction = {
+	type = air_base
+	level = 2
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_new_planes
+	icon = GFX_goal_generic_air_fighter
+	cost = 5
+	prerequisite = {
+	focus = AZR_air_fields
+	}
+	x = -1
+	y = 1
+	relative_position_id = AZR_air_fields
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_new_planes|"
+	add_equipment_to_stockpile = {
+	type = small_plane_airframe
+	amount = 100
+	producer = ENG
+	}
+	add_tech_bonus = {
+	name = PER_new_planes
+	bonus = 1
+	uses = 1
+	category = light_fighter
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_air_production
+	icon = GFX_focus_generic_aircraft_production
+	cost = 5
+	prerequisite = {
+	focus = AZR_air_fields
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_air_fields
+	bypass = {
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_air_production|"
+	add_ideas = GEO_fighter_production
+	}
+	}
+
+	focus = {
+	id = AZR_tac_bombers
+	icon = GFX_goal_generic_air_bomber
+	cost = 5
+	prerequisite = {
+	focus = AZR_new_planes focus = AZR_air_production
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_new_planes
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_tac_bombers|"
+	add_tech_bonus = {
+	name = PER_havapeima
+	bonus = 1
+	uses = 1
+	category = tactical_bomber
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_air_space
+		icon = GFX_focus_SOV_flying_clubs
+		cost = 5
+		prerequisite = {
+			focus = AZR_air_academy
+		}
+		x = 2
+		y = 1
+		relative_position_id = AZR_air_academy
+		bypass = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_air_space|"
+		add_ideas = AZR_more_aces
+		}
+	}
+
+	focus = {
+		id = AZR_defend_anti_air
+		icon = GFX_focus_SWE_let_fly_all_guns
+		cost = 5
+		prerequisite = {
+			focus = AZR_air_space
+		}
+		x = 1
+		y = 1
+		relative_position_id = AZR_air_space
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_defend_anti_air|"
+		229 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 2
+					instant_build = yes
+				}
+			}
+			add_tech_bonus = {
+				name = AZR_AA_investments
+				bonus = 1
+				uses = 2
+				category = cat_anti_air
+			}
+		}
+	}
+
+	focus = {
+	id = AZR_radar_imports
+	icon = GFX_focus_generic_energy
+	cost = 5
+	prerequisite = {
+	focus = AZR_air_production
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_air_production
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_radar_imports|"
+	add_breakthrough_progress = {
+	specialization = specialization_air
+	value = 0.25
+	}
+	add_tech_bonus = {
+	name = PER_radar
+	bonus = 1
+	uses = 1
+	category = radar_tech
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_mountain_warfare
+	icon = GFX_focus_generic_provoke_border_clashes
+	cost = 5
+	prerequisite = { focus = AZR_ganja_school }
+	x = 0
+	y = 1
+	relative_position_id = AZR_ganja_school
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_mountain_warfare|"
+	if = {
+			limit = { has_idea = AZR_ganja_military_school_2 } 
+			swap_ideas = {
+				remove_idea = AZR_ganja_military_school_2
+				add_idea = AZR_ganja_military_school_4
+			}
+		}
+		else_if = {
+			limit = { has_idea = AZR_ganja_military_school_3 } 
+			swap_ideas = {
+				remove_idea = AZR_ganja_military_school_3
+				add_idea = AZR_ganja_military_school_5
+			}
+		}
+		else_if = {
+			limit = { has_idea = AZR_ganja_military_school_6 } 
+			swap_ideas = {
+				remove_idea = AZR_ganja_military_school_6
+				add_idea = AZR_ganja_military_school_7
+			}
+		}
+		else = {
+			swap_ideas = {
+				remove_idea = AZR_ganja_military_school
+				add_idea = AZR_ganja_military_school_1
+			}
+		}
+		add_tech_bonus = {
+			name = PER_learn_from_simko
+			bonus = 1
+			uses = 1
+			technology = tech_mountaineers
+			technology = tech_mountaineers2
+			technology = tech_mountaineers3
+		}
+	}
+	}
+
+	focus = {
+		id = AZR_create_intel_agency
+		icon = GFX_focus_SWI_embrace_rote_drei
+		cost = 5
+		prerequisite = { focus = AZR_mountain_warfare }
+		x = 1
+		y = 1
+		relative_position_id = AZR_mountain_warfare
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_create_intel_agency|"
+		add_tech_bonus = {
+				name = mp_tech_bonus_name
+				bonus = 1
+				uses = 1
+				category = military_police_tech
+			}
+			if = {
+				limit = { has_dlc = "La Resistance"}
+				if = {
+					limit = { has_intelligence_agency = yes }
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_commando_training } }
+						upgrade_intelligence_agency = upgrade_commando_training
+					}
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_crypto_strength } }
+						upgrade_intelligence_agency = upgrade_crypto_strength
+					}
+					if = {
+						limit = { NOT = { has_done_agency_upgrade = upgrade_decryption_boost } }
+						upgrade_intelligence_agency = upgrade_decryption_boost
+					}
+					if = {
+						limit = {
+							OR = {
+								has_done_agency_upgrade = upgrade_commando_training
+								has_done_agency_upgrade = upgrade_crypto_strength
+								has_done_agency_upgrade = upgrade_decryption_boost
+							}
+							NOT = { has_done_agency_upgrade = upgrade_training_centers }
+						}
+						upgrade_intelligence_agency = upgrade_training_centers
+					}
+				}
+				else = {
+					create_intelligence_agency = yes
+					gain_random_agency_upgrade = yes
+				}
+			}
+			else = {
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_azeri_mountaineers
+		icon = GFX_focus_AUS_osterreichische_gebirgsjager
+		cost = 5
+		prerequisite = { focus = AZR_mountain_warfare }
+		x = 0
+		y = 2
+		relative_position_id = AZR_mountain_warfare
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_MANPOWER}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_azeri_mountaineers|"
+		division_template = {
+						name = "Dağ Diviziyası"
+						division_names_group = AZR_MTN_01
+						regiments = {
+							mountaineers = { x = 0 y = 0 }
+							mountaineers = { x = 0 y = 1 }
+							mountaineers = { x = 0 y = 2 }
+							mountaineers = { x = 1 y = 0 }
+							mountaineers = { x = 1 y = 1 }
+							mountaineers = { x = 1 y = 2 }
+							mountaineers = { x = 2 y = 0 }
+							mountaineers = { x = 2 y = 1 }
+							mountaineers = { x = 2 y = 2 }
+						}
+					}
+				random_owned_controlled_state = {
+					prioritize = { 229 }
+					create_unit = {
+						division = "division_template = \"Dağ Diviziyası\" start_experience_factor =  0.8"
+						owner = ROOT
+					}
+				}
+
+			custom_effect_tooltip = FIN_winter_warfare_battalion_tt
+			hidden_effect = {
+				set_technology = {
+					winter_logistics_support_tech = 1
+					popup = no
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_military_education
+		icon = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
+		cost = 5
+		prerequisite = { focus = AZR_ganja_school }
+		x = -1
+		y = 2
+		relative_position_id = AZR_ganja_school
+		bypass = {
+		}
+
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_military_education|"
+		add_doctrine_cost_reduction = {
+				name = AZR_military_education
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = AZR_supply_corps
+		icon = GFX_focus_SOV_the_road_of_life
+		cost = 5
+		prerequisite = { focus = AZR_military_education }
+		x = -1
+		y = 1
+		relative_position_id = AZR_military_education
+		bypass = {
+		}
+		search_filters = {FOCUS_FILTER_RESEARCH}
+		search_filters = {FOCUS_FILTER_ARMY_XP}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_supply_corps|"
+		add_tech_bonus = {
+				name = AZE_Supply_Corps
+				bonus = 1
+				uses = 1
+				category = support_tech
+			}
+			army_experience = 20
+			every_unit_leader = {
+				add_logistics = 1
+			}
+			if = {
+				limit = { has_idea = AZR_ganja_military_school_1 } 
+				swap_ideas = {
+					remove_idea = AZR_ganja_military_school_1
+					add_idea = AZR_ganja_military_school_4
+				}
+			}
+			else_if = {
+				limit = { has_idea = AZR_ganja_military_school_3 } 
+				swap_ideas = {
+					remove_idea = AZR_ganja_military_school_3
+					add_idea = AZR_ganja_military_school_6
+				}
+			}
+			else_if = {
+				limit = { has_idea = AZR_ganja_military_school_5 } 
+				swap_ideas = {
+					remove_idea = AZR_ganja_military_school_5
+					add_idea = AZR_ganja_military_school_7
+				}
+			}
+			else = {
+				swap_ideas = {
+					remove_idea = AZR_ganja_military_school
+					add_idea = AZR_ganja_military_school_2
+				}
+			}
+		}
+	}
+
+	focus = {
+	id = AZR_german_engineers
+	icon = GFX_focus_generic_military_mission 
+	cost = 5
+	prerequisite = {
+	focus = AZR_motorization_effort
+	}
+	x = 0
+	y = 2
+	relative_position_id = AZR_motorization_effort
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_german_engineers|"
+	add_tech_bonus = {
+	name = PER_french_engis
+	bonus = 0.5
+	uses = 2
+	category = infantry_weapons
+	}
+	add_tech_bonus = {
+	name = PER_aus_engis
+	bonus = 0.5
+	uses = 2
+	category = artillery
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_reformed_army
+	icon = GFX_focus_chi_army_reform 
+	cost = 5
+	prerequisite = {
+	focus = AZR_military_education
+	}
+	x = 0
+	y = 2
+	relative_position_id = AZR_military_education
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_reformed_army|"
+	add_war_support = 0.10
+	add_ideas = AZR_reformed_military
+
+	if = {
+	limit = { has_idea = AZR_ganja_military_school_1 } 
+	swap_ideas = {
+	remove_idea = AZR_ganja_military_school_1
+	add_idea = AZR_ganja_military_school_5
+	}
+	}
+	else_if = {
+	limit = { has_idea = AZR_ganja_military_school_2 } 
+	swap_ideas = {
+	remove_idea = AZR_ganja_military_school_2
+	add_idea = AZR_ganja_military_school_6
+	}
+	}
+	else_if = {
+	limit = { has_idea = AZR_ganja_military_school_4 } 
+	swap_ideas = {
+	remove_idea = AZR_ganja_military_school_4
+	add_idea = AZR_ganja_military_school_7
+	}
+	}
+	else = {
+	swap_ideas = {
+	remove_idea = AZR_ganja_military_school
+	add_idea = AZR_ganja_military_school_3
+	}
+	}
+
+	}
+	}
+
+	focus = {
+	id = AZR_navy_project
+	icon = GFX_azr_navy_goal
+	cost = 5
+	x = 69
+	y = 0
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_navy_project|"
+	229 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = dockyard
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+		id = AZR_oil_tankers
+		icon = GFX_focus_generic_merchant_fleet
+		cost = 5
+		prerequisite = {
+			focus = AZR_navy_project
+		}
+		x = -1
+		y = 1
+		relative_position_id = AZR_navy_project
+		bypass = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_oil_tankers|"
+		add_ideas = GEO_new_oil_tankers
+			add_equipment_to_stockpile = { type = convoy_1 amount = 75 }
+		}
+	}
+
+	focus = {
+	id = AZR_dockyard_projects
+	icon = GFX_goal_generic_construct_naval_dockyard
+	cost = 5
+	prerequisite = {
+	focus = AZR_navy_project
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_navy_project
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_dockyard_projects|"
+	229 = {
+	add_extra_state_shared_building_slots = 1
+	add_building_construction = {
+	type = dockyard
+	level = 1
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_naval_school
+	icon = GFX_focus_generic_naval_discipline
+	cost = 5
+	prerequisite = {
+		focus = AZR_dockyard_projects
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_dockyard_projects
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_NAVY_XP}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_naval_school|"
+	navy_experience = 50
+			add_tech_bonus = {
+		name = OTT_Naval_Academy
+		category = naval_doctrine
+		bonus = 1
+		uses = 2
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_naval_facilities
+	icon = GFX_focus_generic_refit_civilian_ships
+	cost = 5
+	prerequisite = {
+	focus = AZR_dockyard_projects
+	}
+	x = 0
+	y = 2
+	relative_position_id = AZR_dockyard_projects
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_INDUSTRY}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_naval_facilities|"
+		229 = {
+	add_extra_state_shared_building_slots = 2
+	add_building_construction = {
+		type = dockyard
+		level = 2
+		instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_capital_defense
+	icon = GFX_focus_generic_coastal_fort
+	cost = 5
+	prerequisite = {
+	focus = AZR_navy_project
+	}
+	x = 0
+	y = 2
+	relative_position_id = AZR_navy_project
+	bypass = {
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_capital_defense|"
+	229 = {
+	add_building_construction = {
+	type = coastal_bunker
+	province = 7661
+	level = 3
+	instant_build = yes
+	}
+	}
+			229 = {
+	add_building_construction = {
+	type = coastal_bunker
+	province = 1536
+	level = 3
+	instant_build = yes
+	}
+			add_building_construction = {
+	type = coastal_bunker
+	province = 7495
+	level = 3
+	instant_build = yes
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_naval_engineers
+	icon = GFX_goal_generic_navy_doctrines_tactics
+	cost = 5
+	prerequisite = {
+	focus = AZR_navy_project
+	}
+	x = -2
+	y = 2
+	relative_position_id = AZR_navy_project
+	bypass = {
+	}
+
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_naval_engineers|"
+	add_ideas = AZR_foreign_engineers_idea
+	}
+	}
+
+	focus = {
+	id = AZR_german_navy
+	icon = GFX_focus_chi_mission_to_germany
+	cost = 5
+	mutually_exclusive = { focus = AZR_french_navy }
+	prerequisite = {
+	focus = AZR_naval_engineers
+	}
+	x = -1
+	y = 1
+	relative_position_id = AZR_naval_engineers
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_german_navy|"
+	add_tech_bonus = {
+	name = PER_marine_academie
+	bonus = 0.5
+	uses = 2
+	category = naval_doctrine
+	}
+	if = {
+	limit = {
+	country_exists = GER
+	}
+	add_opinion_modifier = {
+	target = GER
+	modifier = large_increase
+	}
+	GER = {
+	add_opinion_modifier = {
+	target = AZR
+	modifier = large_increase
+	}
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_french_navy
+	icon = GFX_focus_chi_british_cooperation
+	cost = 5
+	mutually_exclusive = { focus = AZR_german_navy }
+	prerequisite = {
+	focus = AZR_naval_engineers
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_naval_engineers
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_POLITICAL}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_french_navy|"
+	add_doctrine_cost_reduction = {
+	name = AZR_french_navy
+	cost_reduction = 0.5
+	uses = 2
+	category = naval_doctrine
+	}
+	if = {
+	limit = {
+	country_exists = ENG
+	}
+	add_opinion_modifier = {
+	target = ENG
+	modifier = large_increase
+	}
+	ENG = {
+	add_opinion_modifier = {
+	target = AZR
+	modifier = large_increase
+	}
+	}
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_expand_navy
+	icon = GFX_goal_generic_navy_battleship
+	cost = 5
+	prerequisite = {
+		focus = AZR_german_navy focus = AZR_french_navy
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_german_navy
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_expand_navy|"
+		add_tech_bonus = {
+			name = PER_fleet_expansion
+			bonus = 0.5
+			uses = 2
+			category = naval_equipment
+		}
+	}
+	}
+
+	focus = {
+	id = AZR_trade_protection
+	icon = GFX_focus_SWE_coastal_support
+	cost = 5
+	prerequisite = {
+	focus = AZR_expand_navy
+	}
+	x = -1
+	y = 1
+	relative_position_id = AZR_expand_navy
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_trade_protection|"
+	add_tech_bonus = {
+		name = PER_trade_protection
+		bonus = 1
+		uses = 1
+		category = dd_tech
+	}
+	}
+	}
+
+	focus = {
+	id = AZR_trade_raiding
+	icon = GFX_focus_generic_trade_interdiction
+	cost = 5
+	prerequisite = {
+	focus = AZR_expand_navy
+	}
+	x = 1
+	y = 1
+	relative_position_id = AZR_expand_navy
+	bypass = {
+	}
+	search_filters = {FOCUS_FILTER_RESEARCH}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|AZR_trade_raiding|"
+	add_tech_bonus = {
+	name = PER_trade_disruption
+	bonus = 1
+	uses = 1
+	category = ss_tech
+	}
+	}
+	}
+}

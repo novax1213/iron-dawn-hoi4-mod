@@ -1,0 +1,274 @@
+add_namespace = azerbaijan
+add_namespace = armenia
+add_namespace = btwe_news
+
+country_event = {
+	id = azerbaijan.20
+	title = azerbaijan.20.t
+	desc = azerbaijan.20.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.20.a
+		ai_chance = {
+			base = 5
+		}
+		AZR = {
+			country_event = { id = azerbaijan.21 hours = 6 }
+		}
+	}
+
+	option = {
+		name = azerbaijan.20.b
+		ai_chance = {
+			base = 0
+		}
+		AZR = {
+			country_event = { id = azerbaijan.22 hours = 6 }
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.21
+	title = azerbaijan.21.t
+	desc = azerbaijan.21.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.21.a
+		AZR = { annex_country = {
+		target = ARM
+		transfer_troops = yes }
+		}
+		 		ARM = {
+			every_unit_leader = {
+				set_nationality = AZR
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.22
+	title = azerbaijan.22.t
+	desc = azerbaijan.22.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.22.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.23
+	title = azerbaijan.23.t
+	desc = azerbaijan.23.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.23.a
+		ai_chance = {
+			base = 5
+		}
+		AZR = {
+			country_event = { id = azerbaijan.24 hours = 6 }
+		}
+	}
+
+	option = {
+		name = azerbaijan.23.b
+		ai_chance = {
+		base = 0
+		}
+		AZR = {
+			country_event = { id = azerbaijan.25 hours = 6 }
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.24
+	title = azerbaijan.24.t
+	desc = azerbaijan.24.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.24.a
+		AZR = { annex_country = {
+		target = GEO
+		transfer_troops = yes }
+		}
+		 		GEO = {
+			every_unit_leader = {
+				set_nationality = AZR
+			}
+		}
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+	id = azerbaijan.25
+	title = azerbaijan.25.t
+	desc = azerbaijan.25.d
+	picture = GFX_report_event_generic_handshake
+
+	is_triggered_only = yes
+
+	option = {
+		name = azerbaijan.25.a
+		ai_chance = {
+			factor = 100
+		}
+	}
+}
+
+country_event = {
+    id = azerbaijan.36
+    title = azerbaijan.36.t
+    desc = azerbaijan.36.d
+    picture = GFX_report_event_german_reichstag_gathering
+
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.36.a
+        ai_chance = {
+            base = 1
+        }
+        set_capital = { state = 1085 }
+    }
+
+    option = {
+        name = azerbaijan.36.b
+        ai_chance = {
+            base = 1
+        }
+        set_capital = { state = 1000 }
+    }
+}
+
+country_event = {
+    id = azerbaijan.76
+    title = azerbaijan.76.t
+    desc = azerbaijan.76.d
+    picture = GFX_report_event_german_reichstag_gathering
+
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    option = {
+        name = azerbaijan.76.a
+        ai_chance = {
+            base = 1
+        }
+        set_capital = { state = 1085 }
+    }
+
+    option = {
+        name = azerbaijan.76.b
+        ai_chance = {
+            base = 1
+        }
+        set_capital = { state = 266 }
+    }
+}
+
+country_event = {
+    id = armenia.2
+    title = armenia.2.t
+    desc = armenia.2.d
+    picture = GFX_report_event_german_reichstag_gathering
+
+    fire_only_once = yes
+
+    is_triggered_only = yes
+
+    option = {
+        name = armenia.2.a
+        ai_chance = {
+            base = 5
+        }
+        set_capital = { state = 231 }
+    }
+
+    option = {
+        name = armenia.2.b
+        ai_chance = {
+            base = 0
+        }
+        set_capital = { state = 1085 }
+    }
+
+    option = {
+        name = armenia.2.c
+        ai_chance = {
+            base = 0
+        }
+        set_capital = { state = 230 }
+    }
+}
+
+news_event = {
+	id = btwe_news.3
+	title = btwe_news.3.t
+	desc = btwe_news.3.desc
+	picture = GFX_news_event_generic_parliament
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = btwe_news.3.a
+	}
+}
+
+news_event = {
+	id = btwe_news.5
+	title = btwe_news.5.t
+	desc = btwe_news.5.desc
+	picture = GFX_news_event_generic_parliament
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = btwe_news.5.a
+	}
+}
+
+news_event = {
+	id = btwe_news.12
+	title = btwe_news.12.t
+	desc = btwe_news.12.d
+	picture = GFX_news_event_generic_parliament
+
+	major = yes
+	is_triggered_only = yes
+
+	option = {
+		name = btwe_news.12.a
+	}
+}

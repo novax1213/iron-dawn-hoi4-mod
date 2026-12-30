@@ -1,0 +1,3051 @@
+CEA_managing_the_banana_republic = {
+	HON_worsening_banana_exports = {
+		priority = 5
+		icon = GFX_HON_worsening_banana_export_icon
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			NOT = {
+				HON_active_poor_banana_exports = yes
+			}
+		}
+
+		cancel_trigger = {
+			exists = no
+		}
+
+		days_mission_timeout = 480
+
+		timeout_effect = {
+			HON_worsen_banana_exports = yes
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_worsening_banana_exports|"
+			add_stability = 0.02
+			add_political_power = 20
+		}
+	}
+	
+	CEA_brewing_strikes = {
+		priority = 15
+		icon = revolt
+
+		activation = {
+			has_idea = CEA_the_banana_republic
+			has_stability < 0.4
+			NOT = {
+				has_country_flag = CEA_improving_work_conditions_flag 
+				#has_idea = COS_conservative_coffee_oligarchy_support_1
+				#has_idea = COS_conservative_coffee_oligarchy_support_2
+			}
+			NOT = {
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+		}
+
+		available = {
+			OR = {
+				has_country_flag = CEA_improving_work_conditions_flag
+				has_stability > 0.39
+				#has_idea = COS_conservative_coffee_oligarchy_support_1
+				#has_idea = COS_conservative_coffee_oligarchy_support_2
+			}
+		}
+
+		cancel_trigger = {
+			NOT = {
+				has_idea = CEA_the_banana_republic
+			}
+		}
+
+		days_mission_timeout = 235
+
+		timeout_effect = {
+			add_timed_idea = {
+				idea = strikes_1
+				days = 60
+			}
+
+			if = {
+				limit = {
+					NOT = {
+						has_country_flag = CEA_recent_strikes_flag
+					}
+				}
+				set_country_flag = {
+					flag = CEA_recent_strikes_flag
+					days = 365
+					value = 1
+				}
+			}
+
+			custom_effect_tooltip = CEA_going_on_strikes_too_often_deter_USA_tt
+
+			if = {
+				limit = {
+					has_country_flag = CEA_recent_strikes_flag
+				}
+				set_country_flag = {
+					flag = CEA_USA_deterred_by_our_fragile_stability_flag
+					days = 240
+					value = 1
+				}
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|CEA_brewing_strikes|"
+			add_stability = 0.01
+		}
+	}
+
+	CEA_pay_off_the_debt = {
+		priority = 20
+		icon = eng_trade_unions_demand
+
+		activation = {
+			always = no
+		}
+
+		available = {
+			NOT = {
+				has_idea = CEA_repaying_the_american_debt
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				USA = {
+					exists = no
+					has_war_with = ROOT
+				}
+				NOT = {
+					has_idea = CEA_repaying_the_american_debt
+				}
+			}
+		}
+
+		days_mission_timeout = 720
+
+		timeout_effect = { ##might expand on this later on, depends on how lazy I am lol
+			add_stability = -0.15
+		}
+	}
+
+	HON_entice_the_shareholders_mission = {
+		priority = 50
+		icon = generic_political_address
+
+		activation = {
+			always = no 
+		}
+
+		available = {
+			num_of_controlled_states > 39
+		}
+
+		is_good = no 
+
+		fire_only_once = yes
+
+		days_mission_timeout = 1240
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_entice_the_shareholders_mission|"
+			add_stability = 0.1
+			add_war_support = 0.1 
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			every_controlled_state = {
+				limit = {
+					NOT = {
+						is_core_of = ROOT 
+					}
+				}
+				add_compliance = 0.15
+			}
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			swap_ideas = {
+				remove_idea = HON_the_banana_company_administration_5
+				add_idea = HON_the_banana_company_administration_6
+			}
+		}
+
+		timeout_effect = {
+			add_stability = -0.15
+		}
+	}
+
+	HON_war_plan_FROM = {
+		icon = generic_operation
+		
+		custom_cost_trigger = {
+			command_power > 24
+		}
+
+		custom_cost_text = decision_cost_CP_25
+
+		ai_will_do = {
+			base = 150
+		}
+		target_root_trigger = {
+			has_completed_focus = HON_branch_out_the_administration
+		}
+		target_array = neighbors
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT 
+			}
+		}
+
+		available = {
+			exists = yes 
+			has_civil_war = no 
+			FROM = {
+				has_war_with = ROOT
+			}
+			hidden_trigger = { 
+				NOT = { has_country_flag = PAR_focusing_mil }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				FROM = {
+					NOT = { has_war_with = ROOT }
+				}
+				has_civil_war = yes 
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_war_plan_FROM|[From.GetName]" 
+			set_country_flag = PAR_focusing_mil
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = PAR_focusing_mil
+		}
+
+		targeted_modifier = {
+			tag = FROM 
+			attack_bonus_against = 0.08
+			defense_bonus_against = 0.08
+		}
+
+		modifier = { political_power_factor = -0.1 }
+
+		days_remove = 75
+
+		remove_effect = { clr_country_flag = PAR_focusing_mil }
+	}
+
+	HON_integrate_the_plantations_of_FROM = {
+		icon = generic_nationalism
+
+		state_target = yes 
+
+		target_array = controlled_states
+
+		ai_will_do = {
+			base = 150
+		}
+		target_root_trigger = {
+			has_completed_focus = HON_integrate_the_plantations_into_the_administration
+		}
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT 
+				NOT = { is_core_of = ROOT }
+			}
+		}
+
+		visible = {
+			FROM = {
+				NOT = { is_core_of = ROOT }
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+
+		cost = 50
+
+		days_remove = 30
+
+		modifier = {
+			political_power_factor = -0.05
+		}
+
+		fire_only_once = yes 
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_integrate_the_plantations_of_FROM|[From.GetName]"
+			FROM = {
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	HON_establish_a_banana_trade_route_with_FROM = {
+		icon = generic_fundraising
+		target_root_trigger = {
+			has_completed_focus = HON_establish_banana_trading_partners
+		}
+		target_trigger = {
+			FROM = {
+				is_subject = no
+				NOT = {
+					has_war_with = ROOT 
+				}
+				OR = {
+					is_major = yes 
+					AND = {
+						ic_ratio = {
+							tag = ROOT 
+							ratio > 0.9
+						}
+						capital_scope = {
+							OR = {
+								is_on_continent = south_america
+								is_on_continent = north_america
+							}
+						}
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 75
+		}
+
+		cost = 75
+
+		fire_only_once = yes 
+
+		available = {
+			NOT = { has_country_flag = HON_establishing_banana_trade_route_flag }
+		}
+
+		visible = {
+			FROM = {
+				exists = yes 
+			}
+		}
+
+		days_remove = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_establish_a_banana_trade_route_with_FROM|[From.GetName]"
+			FROM = { add_ideas = HON_banana_trade_idea }
+			EUYL_add_1_civilian = yes 
+			set_country_flag = HON_establishing_banana_trade_route_flag
+		}
+
+		remove_effect = {
+			clr_country_flag = HON_establishing_banana_trade_route_flag
+		}
+	}
+
+	CEA_redirect_fundings_to_improve_worker_conditions = {
+		icon = generic_fundraising
+
+		visible = {
+			has_active_mission = CEA_brewing_strikes
+			NOT = {
+				has_country_flag = CEA_improving_work_conditions_flag
+			}
+		}
+
+		cost = 20
+
+		days_remove = 45
+
+		modifier = {
+			consumer_goods_factor = 0.2
+			political_power_gain = -0.3
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+
+		cancel_trigger = {
+			NOT = {
+				has_active_mission = CEA_brewing_strikes
+			}
+		}
+
+		cancel_effect = {
+			add_political_power = 20
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = CEA_worker_conditions_improved_for_year_tt
+			hidden_effect = {
+				set_country_flag = {
+					flag = CEA_improving_work_conditions_flag
+					days = 365
+					value = 1
+				}
+			}
+		}
+	}
+
+	CEA_request_additional_financing_from_the_USA = {
+		icon = generic_welfare
+
+		available = {
+			NOT = {
+				has_country_flag = CEA_USA_deterred_by_our_fragile_stability_flag
+				has_idea = strikes_1
+			}
+			NOT = {
+				has_country_flag = CEA_cant_ask_for_financing_flag
+			}
+			NOT = {
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 15
+		}
+
+		visible = {
+			NOT = {
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+		}
+
+		cost = CEA_request_financing_cost
+
+		days_remove = 180
+
+		days_re_enable = 180
+
+		cancel_trigger = {
+			OR = {
+				NOT = {
+					has_idea = CEA_the_banana_republic
+				}
+				USA = { exists = no }
+				USA = { has_war_with = ROOT }
+			}
+		}
+
+		modifier = {
+			political_power_factor = 0.05
+			consumer_goods_factor = -0.1
+			production_speed_buildings_factor = 0.1
+			industrial_capacity_factory = 0.1
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = EUYL_decision_will_reappear_in_180_days_tt
+
+			if = {
+				limit = {
+					has_completed_focus = CEA_USA_root_economic_cooperation
+				}
+				EUYL_add_1_civilian = yes
+			}
+		}
+	}
+
+	CEA_improve_the_plantation_in_FROM = {
+		icon = GFX_EUYL_banana_icon
+
+		on_map_mode = map_and_decisions_view
+
+		cost = 20
+
+		state_target = yes
+
+		target_array = controlled_states
+
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 7
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+		}
+		target_root_trigger = {
+			has_completed_focus = CEA_improve_the_plantations
+		}
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		visible = {
+			OR = {
+				has_idea = CEA_the_banana_republic
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		available = {
+			OR = {
+				has_idea = CEA_the_banana_republic
+				has_country_leader = {
+					character = HON_sam_zemurray
+					ruling_only = yes
+				}
+			}
+			NOT = {
+				has_idea = strikes_1
+				has_country_flag = CEA_recently_bolstered_banana_production_flag
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|CEA_improve_the_plantation_in_FROM|[From.GetName]"
+			if = {
+				limit = {
+					has_completed_focus = HON_private_banana_militias
+					FROM = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = CEA_local_banana_production
+							}
+						}
+					}
+				}
+				random_list = {
+					40 = {
+						FROM = {
+							add_extra_state_shared_building_slots = 1
+							add_building_construction = {
+								type = arms_factory
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+					60 = {
+
+					}
+				}
+			}
+			FROM = {
+				if = {
+					limit = {
+						has_dynamic_modifier = {
+							modifier = CEA_local_banana_production
+						}
+					}
+					remove_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					add_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+				else = {
+					add_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+				}
+			}
+			set_country_flag = {
+				flag = CEA_recently_bolstered_banana_production_flag
+				days = 90
+				value = 1
+			}
+		}
+	}
+
+	CEA_repay_a_minor_portion_of_the_debt = {
+		icon = gre_paying_ifc_debt
+
+		visible = {
+			has_idea = CEA_repaying_the_american_debt
+		}
+
+		available = {
+			has_civil_war = no
+		}
+
+		ai_will_do = {
+			base = 250
+		}
+
+		cost = 30
+
+		days_remove = 90
+
+		cancel_trigger = {
+			NOT = {
+				has_idea = CEA_repaying_the_american_debt
+			}
+		}
+
+		modifier = {
+			consumer_goods_factor = 0.05
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = CEA_15_debt_payed_off_tt
+			add_to_variable = {
+				CEA_debt_payed_off = 15
+			}
+			clamp_variable = {
+				var = CEA_debt_payed_off
+				min = 0
+				max = 100
+			}
+		}
+	}
+
+	CEA_repay_a_major_portion_of_the_debt = {
+		icon = gre_paying_ifc_debt
+
+		visible = {
+			has_idea = CEA_repaying_the_american_debt
+		}
+
+		available = {
+			has_civil_war = no
+		}
+
+		ai_will_do = {
+			base = 350
+		}
+
+		cost = 50
+
+		days_remove = 180
+
+		cancel_trigger = {
+			NOT = {
+				has_idea = CEA_repaying_the_american_debt
+			}
+		}
+
+		modifier = {
+			political_power_gain = -0.1
+			consumer_goods_factor = 0.2
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = CEA_50_debt_payed_off_tt
+			add_to_variable = {
+				CEA_debt_payed_off = 50
+			}
+			clamp_variable = {
+				var = CEA_debt_payed_off
+				min = 0
+				max = 100
+			}
+		}
+	}
+
+	CEA_dismantle_the_plantation_in_FROM = {
+		icon = generic_forestry
+
+		on_map_mode = map_and_decisions_view
+
+		state_target = yes
+		target_array = controlled_states
+		target_root_trigger = {
+			has_completed_focus = CEA_dismantle_the_plantation_monopoly
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+
+		visible = {
+			FROM = {
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 60
+
+		ai_will_do = {
+			base = 150
+		}
+
+		remove_effect = {
+			FROM = {
+				if = {
+					limit = {
+						has_dynamic_modifier = {
+							modifier = CEA_improved_banana_production
+						}
+					}
+					remove_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+				else = {
+					remove_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+				}
+			}
+			add_stability = 0.01
+		}
+	}
+
+	HON_transfer_ownership_of_FROM_to_sam_zemurray = {
+		icon = generic_confiscation
+
+		on_map_mode = map_and_decisions_view
+		state_target = yes
+
+		target_array = controlled_states
+		target_root_trigger = {
+			has_idea = HON_sam_zemurray_idea
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = CEA_recently_transferred_ownership_flag
+			}
+		}
+
+		visible = {
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = CEA_state_owned_by_sam_zemurray
+					}
+				}
+			}
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		ai_will_do = { ## TODO: Add modifier for easter egg ai path
+			base = 10
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_transfer_ownership_of_FROM_to_sam_zemurray|[From.GetName]"
+			set_country_flag = {
+				flag = CEA_recently_transferred_ownership_flag
+				days = 90
+				value = 1
+			}
+
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes 
+				}
+
+				custom_effect_tooltip = CHL_skip_one_line_tt
+
+				add_dynamic_modifier = {
+					modifier = CEA_state_owned_by_sam_zemurray
+				}
+			}
+		}
+	}
+}
+
+HON_el_cariato_cat = {
+	HON_re_election_of_tiburicio = {
+		priority = 20
+		icon = eng_trade_unions_support
+
+		activation = {
+			always = no 
+		}
+
+		available = {
+			NOT = {
+				has_country_leader = {
+					character = HON_tiburcio_carías_andino
+					ruling_only = yes 
+				}
+			}
+		}
+
+		days_mission_timeout = 85
+
+		cancel_trigger = {
+			OR = {
+				exists = no 
+				is_subject = yes 
+			}
+		}
+
+		is_good = yes 
+
+		timeout_effect = {
+			country_event = hon.1
+		}
+	}
+
+	HON_looming_revolt_against_tiburicio = {
+		allowed = { always = no } # Iron Dawn: old focus tree is gone ## this mission will also be used when going against tiburicio
+		priority = 20 
+		icon = revolt
+
+		activation = {
+			always = no 
+		}
+
+		available = {
+			OR = {
+				NOT = {
+					has_country_leader = {
+						character = HON_tiburcio_carías_andino
+						ruling_only = yes 
+					}
+				}
+				has_completed_focus = HON_silence_the_partido_liberal
+				custom_trigger_tooltip = {
+					tooltip = HON_control_over_nation_over_60_tt
+					check_variable = {
+						HON_control_over_nation_var > 60
+					}
+				}
+			}
+		}
+
+		is_good = no 
+
+		days_mission_timeout = 205
+
+		cancel_trigger = {
+			OR = {
+				exists = no 
+				is_subject = yes 
+				NOT = {
+					has_country_leader = { ## ...i dont gotta explain this bruh
+						character = HON_tiburcio_carías_andino
+						ruling_only = yes
+					}
+				}
+			}
+		}
+
+		timeout_effect = {
+			country_event = hon.6
+			hidden_effect = {
+				set_country_flag = HON_player_failed_to_stop_civil_war_flag
+			}
+		}
+
+		cancel_effect = {
+			if = {
+				limit = { ## fail safe
+					has_country_flag = HON_went_against_tiburicio_flag
+				}
+				country_event = hon.6 
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_looming_revolt_against_tiburicio|"
+			if = {
+				limit = { ## fail safe
+					has_country_flag = HON_went_against_tiburicio_flag
+				}
+				country_event = hon.6 
+			}
+			else = {
+				add_political_power = 10
+				custom_effect_tooltip = HON_protests_will_no_longer_be_active_tt
+				clr_country_flag = HON_active_protests_flag
+			}
+		}
+	}
+
+	HON_imprison_political_opponents = {
+		icon = generic_arrest
+
+		visible = {
+			has_country_flag = HON_went_with_tiburicio_flag
+		}
+
+		available = {
+			has_civil_war = no 
+		}
+
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 10
+				check_variable = {
+					HON_control_over_nation_var < 60
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					HON_control_over_nation_var < 99
+				}
+			}
+			modifier = {
+				factor = 0
+				check_variable = {
+					HON_control_over_nation_var > 99
+				}
+			}
+		}
+
+		cost = 20
+
+		days_remove = 35
+
+		remove_effect = {
+			HON_add_5_control_over_nation = yes 
+
+			if = {
+				limit = { has_government = fascism }
+				custom_effect_tooltip = CHL_skip_one_line_tt
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.02
+				}
+			}
+
+			random_owned_controlled_state = {
+				add_manpower = -317
+			}
+		}
+	}
+
+	HON_take_direct_control_of_the_armed_forces = {
+		icon = generic_army_support
+
+		visible = {
+			has_country_flag = HON_went_with_tiburicio_flag
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 35
+			modifier = {
+				factor = 10
+				check_variable = {
+					HON_control_over_nation_var < 60
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					HON_control_over_nation_var < 99
+				}
+			}
+			modifier = {
+				factor = 0
+				check_variable = {
+					HON_control_over_nation_var > 99
+				}
+			}
+		}
+
+		available = {
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes 
+			}
+			has_civil_war = no 
+		}
+
+		fire_only_once = yes
+
+		custom_cost_text = decision_cost_CP_15_ArmXP_15
+		custom_cost_trigger = {
+			has_army_experience > 14
+			command_power > 14
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_take_direct_control_of_the_armed_forces|"
+			hidden_effect = {
+				army_experience = -15
+			}
+			HON_add_10_control_over_nation = yes 
+			HON_tiburcio_carías_andino = {
+				add_field_marshal_role = {
+					traits = { old_guard politically_connected war_hero offensive_doctrine }
+					skill = 3
+					attack_skill = 3
+					defense_skill = 2
+					planning_skill = 3
+					logistics_skill = 2
+					visible = {
+						has_country_leader = {
+							character = HON_tiburcio_carías_andino
+							ruling_only = yes
+						}
+					}
+				}
+			}
+			set_country_flag = HON_took_control_of_armed_forces_flag
+		}
+	}
+
+	HON_arrest_the_protesters_in_FROM = {
+		icon = generic_brainwash
+
+		state_target = yes 
+
+		target_array = core_states
+		target_root_trigger = {
+			has_country_flag = HON_went_with_tiburicio_flag
+		}
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+		}
+
+		ai_will_do = { ## TODO: Add modifier for AI path
+			base = 5
+			modifier = {
+				factor = 10
+				check_variable = {
+					HON_control_over_nation_var < 60
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					HON_control_over_nation_var < 99
+				}
+			}
+			modifier = {
+				factor = 10
+				has_active_mission = HON_looming_coup
+			}
+		}
+
+		on_map_mode = map_only
+
+		visible = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = HON_dealing_with_protesters_flag
+			}
+			has_civil_war = no 
+		}
+
+		cancel_trigger = {
+			FROM = {
+				OR = {
+					controller = {
+						NOT = {
+							original_tag = ROOT 
+						}
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = BRA_protests
+						}
+					}
+				}
+			}
+			exists = no 
+		}
+
+		cost = 15
+
+		days_remove = 20
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_arrest_the_protesters_in_FROM|[From.GetName]"
+			set_country_flag = HON_dealing_with_protesters_flag
+		}
+
+		cancel_effect = {
+			clr_country_flag = HON_dealing_with_protesters_flag
+		}
+
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+			random_list = {
+				50 = {
+					HON_add_5_control_over_nation = yes 
+				}
+				50 = {
+
+				}
+			}
+			clr_country_flag = HON_dealing_with_protesters_flag
+		}
+	}
+
+	HON_repress_the_protestors_in_FROM = {
+		icon = oppression
+
+		state_target = yes 
+
+		target_array = core_states
+		target_root_trigger = {
+			has_country_flag = HON_went_with_tiburicio_flag
+		}
+		target_trigger = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+		}
+
+		ai_will_do = { ## TODO: Add modifier for AI path
+			base = 5
+			modifier = {
+				factor = 10
+				check_variable = {
+					HON_control_over_nation_var < 60
+				}
+			}
+			modifier = {
+				factor = 3
+				check_variable = {
+					HON_control_over_nation_var < 99
+				}
+			}
+			modifier = {
+				factor = 10
+				has_active_mission = HON_looming_coup
+			}
+			modifier = {
+				factor = 20
+				has_game_rule = {
+					rule = HON_ai_behavior 
+					option = HON_FASCISM
+				}
+			}
+		}
+
+		on_map_mode = map_only
+
+		visible = {
+			FROM = {
+				has_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				has_country_flag = HON_dealing_with_protesters_flag
+			}
+			has_civil_war = no 
+		}
+
+		cancel_trigger = {
+			FROM = {
+				OR = {
+					controller = {
+						NOT = {
+							original_tag = ROOT 
+						}
+					}
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = BRA_protests
+						}
+					}
+				}
+			}
+			exists = no 
+		}
+
+		cost = 15
+
+		days_remove = 20
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_repress_the_protestors_in_FROM|[From.GetName]"
+			set_country_flag = HON_dealing_with_protesters_flag
+		}
+
+		cancel_effect = {
+			clr_country_flag = HON_dealing_with_protesters_flag
+		}
+
+		remove_effect = {
+			FROM = {
+				remove_dynamic_modifier = {
+					modifier = BRA_protests
+				}
+				add_manpower = -1000
+			}
+			random_list = {
+				70 = {
+					HON_add_5_control_over_nation = yes 
+				}
+				30 = {
+					add_stability = -0.01
+				}
+			}
+			clr_country_flag = HON_dealing_with_protesters_flag
+			custom_effect_tooltip = HON_this_will_get_us_closer_to_a_totalitarian_dictatorship_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = HON_totalitarian_dictatorship_avail_flag
+						}
+					}
+					set_country_flag = HON_totalitarian_dictatorship_avail_flag
+				}
+			}
+		}
+	}
+
+	HON_persecute_the_communists = {
+		icon = generic_police_action
+
+		visible = {
+			has_country_flag = HON_went_with_tiburicio_flag
+		}
+
+		available = {
+			has_civil_war = no 
+			has_completed_focus = HON_initiate_an_anti_communist_campaign
+		}
+
+		ai_will_do = {
+			base = 50
+			modifier = {
+				factor = 0
+				check_variable = {
+					HON_control_over_nation_var > 99
+				}
+			}
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_re_enable = 60
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_persecute_the_communists|"
+			add_popularity = {
+				ideology = communism
+				popularity = -0.02
+			}
+			HON_add_5_control_over_nation = yes
+		}
+	}
+
+	HON_deploy_the_private_police_in_FROM = {
+		icon = generic_army_support
+
+		state_target = yes 
+		target_array = controlled_states
+		target_root_trigger = {
+			has_country_flag = HON_went_with_tiburicio_flag
+		}
+		target_trigger = {
+			FROM = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+			modifier = {
+				factor = 5
+				has_army_manpower = {
+					size < 99999
+				}
+			}
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		fire_only_once = yes
+
+		available = {
+			has_completed_focus = HON_establish_private_police
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes 
+			}
+			has_civil_war = no 
+			NOT = {
+				has_country_flag = HON_recently_deployed_private_police_flag
+			}
+		}
+
+		fire_only_once = yes
+
+		custom_cost_text = decision_cost_CP_5_pp_25
+		custom_cost_trigger = {
+			command_power > 4
+			has_political_power > 24
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_deploy_the_private_police_in_FROM|[From.GetName]"
+			set_country_flag = HON_recently_deployed_private_police_flag
+			hidden_effect = {
+				add_command_power = -5
+				add_political_power = -25
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Policia Privada"
+						}
+					}
+					division_template = { 
+						name = "Policia Privada" 
+						division_names_group = SPAN_INF_02 
+						template_counter = 90
+						is_locked = yes 
+						division_cap = 10
+						regiments = { 
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+						}
+						support = { 
+							artillery = { x = 0 y = 0 }
+						}
+					}		
+				}
+			}
+			HON_add_5_control_over_nation = yes
+			if = {
+				limit = {
+					check_variable = {
+						HON_num_of_private_police_var < 10
+					}
+				}
+				PREV.FROM = {
+					create_unit = {
+						division = "name = \"Policia Privada\" division_template = \"Policia Privada\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+					}
+				}
+				add_to_variable = {
+					HON_num_of_private_police_var = 1
+				}
+			}
+			else = {
+				add_manpower = 5000
+			}
+		}
+
+		days_remove = 90
+
+		remove_effect = {
+			clr_country_flag = HON_recently_deployed_private_police_flag
+		}
+	}
+
+	HON_place_pro_government_council_members_in_FROM = {
+		icon = generic_political_address
+
+		visible = {
+			has_completed_focus = HON_reform_article_197
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = HON_pro_government_council_members_present
+					}
+				}
+			}
+		}
+
+		ai_will_do = {
+			base = 35
+		}
+
+		state_target = yes 
+
+		target_array = core_states
+
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT 
+			}
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		available = {
+			has_civil_war = no 
+			FROM = {
+				NOT = {
+					has_dynamic_modifier = {
+						modifier = BRA_protests
+					}
+				}
+			}
+			NOT = {
+				has_country_flag = HON_recently_placed_pro_government_council_members_flag
+			}
+		}
+
+		cost = 40
+
+		fire_only_once = yes 
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_place_pro_government_council_members_in_FROM|[From.GetName]"
+			FROM = {
+				add_dynamic_modifier = {
+					modifier = HON_pro_government_council_members_present
+				}
+			}
+			set_country_flag = {
+				flag = HON_recently_placed_pro_government_council_members_flag
+				days = 90
+				value = 1
+			}
+		}
+	}
+	
+	## and now the decisions for going against tiburicio
+
+	HON_rally_support_in_FROM = {
+		icon = generic_civil_support
+
+		visible = {
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		state_target = yes 
+		target_array = core_states
+		target_root_trigger = {
+			has_country_flag = HON_went_against_tiburicio_flag
+		}
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT 
+			}
+		}
+
+		ai_will_do = {
+			base = 150
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		available = {
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		cost = 15
+
+		days_remove = 40
+
+		modifier = {
+			political_power_gain = -0.05
+		}
+
+		cancel_trigger = {
+			OR = {
+				NOT = {
+					has_country_leader = {
+						character = HON_tiburcio_carías_andino
+						ruling_only = yes 
+					}
+				}
+				NOT = {
+					has_full_control_of_state = FROM
+				}
+			}
+		}
+
+		remove_effect = {
+			HON_remove_5_control_over_nation = yes
+		}
+	}
+
+	HON_speak_out_against_tiburicio = {
+		icon = generic_nationalism
+
+		visible = {
+			has_country_flag = HON_went_against_tiburicio_flag
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 150
+		}
+
+		cost = 20 
+
+		available = {
+			has_civil_war = no 
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		days_re_enable = 90
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_speak_out_against_tiburicio|"
+			random_list = {
+				75 = {
+					HON_remove_5_control_over_nation = yes 
+				}
+				25 = {
+					HON_remove_10_control_over_nation = yes 
+				}
+			}
+
+			custom_effect_tooltip = EUYL_decision_will_reappear_in_90_days_tt
+		}
+	}
+
+	HON_smuggle_equipment = {
+		icon = generic_prepare_civil_war
+
+		visible = {
+			has_country_flag = HON_went_against_tiburicio_flag
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 150
+		}
+
+		cost = 25
+
+		fire_only_once = yes 
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_smuggle_equipment|"
+			custom_effect_tooltip = HON_start_with_500_extra_equipment_at_start_of_civil_war_tt
+			HON_remove_5_control_over_nation = yes 
+
+			hidden_effect = {
+				set_country_flag = HON_smuggle_equipment_flag
+			}
+		}
+	}
+}
+
+HON_revolution_in_the_tropics = {
+	HON_divulge_propaganda = {
+		icon = eng_propaganda_campaigns
+
+		ai_will_do = {
+			base = 150
+			modifier = {
+				factor = 0.5
+				communism > 0.5
+			}
+			modifier = {
+				factor = 0.01
+				communism > 0.8
+			}
+		}
+
+		available = {
+			has_government = communism
+		}
+
+		cost = 20
+
+		days_remove = 90
+
+		modifier = {
+			communism_drift = 0.2
+			political_power_gain = -0.05
+		}
+	}
+
+	HON_cleanse_political_opponents_in_FROM = {
+		icon = generic_arrest
+
+		state_target = yes 
+
+		target_array = core_states
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		ai_will_do = {
+			base = 140
+			modifier = {
+				factor = 0.5
+				communism > 0.6
+			}
+			modifier = {
+				factor = 0.01
+				communism > 0.8
+			}
+		}
+
+		available = {
+			has_government = communism
+			if = {
+				limit = {
+					is_ai = no 
+				}
+				divisions_in_state = {
+					size > 1
+					state = FROM
+				}
+			}
+		}
+
+		days_re_enable = 90
+
+		fire_only_once = yes
+
+		cost = 40
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_cleanse_political_opponents_in_FROM|[From.GetName]"
+			custom_effect_tooltip = EUYL_decision_will_reappear_in_90_days_tt
+
+			FROM = { ## wayyy too inefficient
+				#set_temp_variable = {
+				#	state_population_var = state_population_k
+				#}
+				#divide_temp_variable = {
+				#	state_population_var = 5
+				#}
+				#round_variable = state_population_var
+				#multiply_temp_variable = {
+				#	state_population_var = -1
+				#}
+
+				add_manpower = -34
+			}
+
+			random_list = {
+				5 = {
+					add_popularity = {
+						ideology = communism
+						popularity = 0.05
+					}
+					add_stability = 0.02
+				}
+				15 = {
+					add_popularity = {
+						ideology = communism
+						popularity = 0.03
+					}
+					add_stability = 0.01
+				}
+				35 = {
+					add_popularity = {
+						ideology = communism
+						popularity = 0.02
+					}
+				}
+				10 = {
+					add_popularity = {
+						ideology = communism
+						popularity = 0.01
+					}
+					add_stability = -0.01
+				}
+			}
+
+			if = {
+				limit = {
+					has_idea = CEA_post_civil_war_hardships
+				}
+				modify_timed_idea = {
+					idea = CEA_post_civil_war_hardships
+					days = -50
+				}
+			}
+		}
+	}
+
+	HON_promote_nationwide_land_reforms = {
+		icon = RAJ_decision_investment_infra_icon
+
+		ai_will_do = {
+			base = 250
+		}
+
+		cost = 50
+
+		fire_only_once = yes
+
+		days_remove = 90
+
+		modifier = {
+			consumer_goods_factor = 0.1
+		}
+
+		remove_effect = {
+			custom_effect_tooltip = HON_unlocks_national_focus_land_by_and_for_the_workers_tt
+
+			set_country_flag = HON_land_reforms_completed_flag
+
+			if = {
+				limit = {
+					has_active_mission = HON_dismantle_the_banana_plantations
+				}
+				add_days_mission_timeout = {
+					mission = HON_dismantle_the_banana_plantations
+					days = 90
+				}
+			}
+		}
+	}
+
+	HON_gain_the_support_of_the_workers = {
+		icon = GFX_EUYL_some_immigration
+
+		visible = {
+			has_completed_focus = HON_bolster_manuels_public_support
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 350
+		}
+
+		cost = 25
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 0
+			communism > 0.3
+		}
+
+		days_remove = 50
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		remove_effect = {
+			HON_manuel_calix_herrera = {
+				if = {
+					limit = {
+						has_trait = CEA_very_low_public_support
+					}
+					swap_country_leader_traits = {
+						remove = CEA_very_low_public_support
+						add = ECU_low_public_support
+					}
+				}
+				else = {
+					remove_country_leader_trait = ECU_low_public_support
+				}
+			}
+		}
+	}
+
+	HON_promote_and_improve_the_lives_of_the_peasants = {
+		icon = GFX_EUYL_attract_refugees
+
+		visible = {
+			has_completed_focus = HON_bolster_manuels_public_support
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 350
+		}
+
+		cost = 25
+
+		available = {
+			num_of_civilian_factories_available_for_projects > 0
+			communism > 0.6
+		}
+
+		days_remove = 50
+
+		modifier = {
+			civilian_factory_use = 1
+		}
+
+		remove_effect = {
+			HON_manuel_calix_herrera = {
+				if = {
+					limit = {
+						has_trait = CEA_very_low_public_support
+					}
+					swap_country_leader_traits = {
+						remove = CEA_very_low_public_support
+						add = ECU_low_public_support
+					}
+				}
+				else = {
+					remove_country_leader_trait = ECU_low_public_support
+				}
+			}
+		}
+	}
+
+	HON_divert_funds_to_imporve_the_revolutionary_army = {
+		icon = generic_army_support
+
+		visible = {
+			has_completed_focus = HON_formalize_the_honduran_revolutionary_army
+		}
+
+		cost = 50
+
+		ai_will_do = {
+			base = 250
+		}
+
+		fire_only_once = yes 
+
+		available = {
+			has_idea = HON_the_honduran_revolutionary_army_1
+			OR = {
+				communism > 0.74 
+				num_of_controlled_states > 9
+				num_of_factories > 14
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_divert_funds_to_imporve_the_revolutionary_army|"
+			swap_ideas = {
+				remove_idea = HON_the_honduran_revolutionary_army_1
+				add_idea = HON_the_honduran_revolutionary_army_2
+			}
+		}
+	}
+
+	HON_import_soviet_guns = {
+		icon = generic_industry
+
+		visible = {
+			is_in_faction_with = SOV 
+		}
+
+		targets = {
+			SOV
+		}
+
+		cost = 50
+
+		ai_will_do = {
+			base = 20
+			modifier = {
+				factor = 10
+				has_equipment = {
+					infantry_equipment < 0
+				}
+			}
+		}
+
+		available = {
+			has_war = yes 
+			SOV = {
+				exists = yes 
+				num_of_controlled_states > 0 ##they need to actually control something lmaooo
+			}
+		}
+
+		days_re_enable = 90
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_import_soviet_guns|[From.GetName]"
+			custom_effect_tooltip = EUYL_decision_will_reappear_in_90_days_tt
+
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 1500
+				producer = FROM
+			}
+		}
+	}
+
+	HON_agitate_guerillas_in_FROM = {
+		icon = generic_civil_support
+		target_root_trigger = {
+			has_completed_focus = HON_agitate_foreign_guerilla_groups
+		}
+		target_array = neighbors
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT 
+				exists = yes 
+				has_civil_war = no 
+			}
+		}
+
+		ai_will_do = {
+			base = 75
+			modifier = {
+				factor = 3
+				OR = {
+					has_completed_focus = HON_integrate_the_revolutionaries
+					# has_completed_focus = PAN_integrate_the_revolutionaries
+				}
+			}
+		}
+
+		visible = {
+			NOT = {
+				has_war_with = FROM
+			}
+		}
+
+		cost = 50
+
+		days_remove = 90
+
+		fire_only_once = yes 
+
+		modifier = {
+			political_power_gain = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_agitate_guerillas_in_FROM|[From.GetName]"
+			FROM = {
+				set_country_flag = HON_activate_guerillas_here_flag
+				add_popularity = {
+					ideology = communism
+					popularity = 0.05
+				}
+				add_stability = -0.02
+			}
+
+			custom_effect_tooltip = HON_upon_declaration_of_war_gain_active_guerilla_modifiers_in_states_tt
+		}
+	}
+
+	HON_integrate_the_revolutionaries_in_FROM = {
+		icon = generic_nationalism
+
+		state_target = yes 
+
+		target_array = controlled_states
+		target_root_trigger = {
+			has_completed_focus = HON_integrate_the_revolutionaries
+		}
+		target_trigger = {
+			FROM = {
+				NOT = { is_core_of = ROOT }
+				has_state_flag = HON_can_integrate_this_state_flag
+			}
+		}
+
+		ai_will_do = {
+			base = 200
+		}
+
+		available = {
+			FROM = {
+				compliance > 20
+				resistance < 20
+			}
+		}
+
+		cost = 25
+
+		days_remove = 70
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		cancel_trigger = {
+			NOT = {
+				FROM = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				add_core_of = ROOT 
+				clr_state_flag = HON_can_integrate_this_state_flag
+			}
+		}
+	}
+}
+
+HON_the_world_beyond_our_borders = {
+	HON_declare_the_greater_honduran_regime = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 312
+					state = 1087
+					state = 1088
+					# state = 1089
+					# state = 1090
+					state = 314
+					state = 313
+					# state = 1085
+				}
+			}
+		}
+
+		available = {
+			controls_state = 312
+			controls_state = 1087
+			controls_state = 1088
+			# controls_state = 1089
+			# controls_state = 1090
+			controls_state = 314
+			controls_state = 313
+			# controls_state = 1085
+		}
+
+		visible = {
+			has_completed_focus = HON_honduras_above_all
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_declare_the_greater_honduran_regime|"
+			set_cosmetic_tag = HON_GREATER
+			every_state = {
+				limit = {
+					OR = {
+						state = 312
+						state = 1087
+						state = 1088
+						# state = 1089
+						# state = 1090
+						state = 314
+						state = 313
+						# state = 1085
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	HON_integrate_the_yucatan_into_the_empire = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					# state = 1086
+					state = 311
+					state = 475
+					state = 474
+				}
+			}
+		}
+
+		available = {
+			# controls_state = 1086
+			controls_state = 311
+			controls_state = 475
+			controls_state = 474
+		}
+
+		visible = {
+			has_completed_focus = HON_honduras_above_all
+			has_cosmetic_tag = HON_GREATER
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_integrate_the_yucatan_into_the_empire|"
+			every_state = {
+				limit = {
+					OR = {
+						# state = 1086
+						state = 311
+						state = 475
+						state = 474
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	HON_integrate_southern_central_america_into_the_empire = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 317
+					# state = 1091
+					state = 316
+					# state = 1092
+				}
+			}
+		}
+
+		available = {
+			controls_state = 317
+			# controls_state = 1091
+			controls_state = 316
+			# controls_state = 1092
+		}
+
+		visible = {
+			has_completed_focus = HON_honduras_above_all
+			has_cosmetic_tag = HON_GREATER
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_integrate_southern_central_america_into_the_empire|"
+			every_state = {
+				limit = {
+					OR = {
+						state = 317
+						# state = 1091
+						state = 316
+						# state = 1092
+						state = 685
+						state = 304
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+
+	HON_declare_FROM_as_a_honduran_district = {
+		icon = generic_nationalism
+
+		visible = {
+			OR = {
+				has_completed_focus = HON_honduras_above_all
+				has_completed_focus = HON_decimate_the_league_of_central_american_dictators
+			}
+		}
+
+		state_target = yes 
+
+		target_array = controlled_states
+
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT 
+				NOT = { is_core_of = ROOT }
+			}
+		}
+
+		visible = {
+			FROM = {
+				NOT = {
+					is_core_of = ROOT
+					has_dynamic_modifier = {
+						modifier = HON_honduran_district
+					}
+				}
+			}
+		}
+
+		cost = 20
+
+		days_remove = 40
+
+		ai_will_do = {
+			base = 50
+		}
+
+		fire_only_once = yes
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		cancel_trigger = {
+			FROM = {
+				NOT = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				add_dynamic_modifier = {
+					modifier = HON_honduran_district
+				}
+			}
+		}
+	}
+
+	HON_focus_our_military_efforts_against_FROM = {
+		icon = generic_operation
+		
+		custom_cost_trigger = {
+			command_power > 24
+		}
+
+		custom_cost_text = decision_cost_CP_25
+
+		ai_will_do = {
+			base = 150
+		}
+		target_array = neighbors
+		target_root_trigger = {
+			OR = {
+				has_completed_focus = HON_honduras_above_all
+				has_completed_focus = HON_decimate_the_league_of_central_american_dictators
+			}
+		}
+		target_trigger = {
+			FROM = {
+				is_neighbor_of = ROOT 
+			}
+		}
+
+		available = {
+			exists = yes 
+			has_civil_war = no 
+			FROM = {
+				has_war_with = ROOT
+			}
+			hidden_trigger = { 
+				NOT = { has_country_flag = PAR_focusing_mil }
+			}
+		}
+
+		cancel_trigger = {
+			OR = {
+				FROM = {
+					NOT = { has_war_with = ROOT }
+				}
+				has_civil_war = yes 
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_focus_our_military_efforts_against_FROM|[From.GetName]" 
+			set_country_flag = PAR_focusing_mil
+			hidden_effect = {
+				add_command_power = -25
+			}
+		}
+
+		cancel_effect = {
+			clr_country_flag = PAR_focusing_mil
+		}
+
+		targeted_modifier = {
+			tag = FROM 
+			attack_bonus_against = 0.075
+			defense_bonus_against = 0.075
+		}
+
+		modifier = { political_power_factor = -0.05 }
+
+		days_remove = 60
+
+		remove_effect = { clr_country_flag = PAR_focusing_mil }
+	}
+
+	HON_integrate_311 = {
+		icon = generic_nationalism
+
+		state_target = yes 
+		targets = {
+			311
+		}
+
+		ai_will_do = {
+			base = 250
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		fire_only_once = yes 
+
+		available = {
+			311 = {
+				is_fully_controlled_by = ROOT 
+			}
+		}
+
+		visible = {
+			has_completed_focus = HON_ask_for_blz
+			311 = {
+				NOT = {
+					is_core_of = ROOT
+				}
+			}
+		}
+
+		cost = 50 
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_integrate_311|[From.GetName]"
+			311 = { add_core_of = ROOT }
+		}
+	}
+
+	HON_offer_FROM_to_subjegate_to_us_for_the_greater_good = {
+		icon = generic_form_nation
+		target_root_trigger = {
+			has_completed_focus = HON_unite_central_america
+		}
+		target_trigger = {
+			FROM = {
+				CEA_is_central_american = yes 
+				exists = yes 
+				NOT = { original_tag = PAN }
+			}
+		}
+
+		visible = {
+			FROM = {
+				is_in_faction_with = ROOT
+			}
+		}
+
+		available = {
+			strength_ratio = {
+				tag = FROM 
+				ratio > 1
+			}
+		}
+
+		ai_will_do = {
+			base = 250
+		}
+
+		cost = 50
+
+		days_remove = 90
+
+		fire_only_once = yes
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_offer_FROM_to_subjegate_to_us_for_the_greater_good|[From.GetName]"
+			FROM = {
+				country_event = {
+					id = venezuela.49
+					hours = 6
+					random_hours = 6
+				}
+			}
+			custom_effect_tooltip = ARG_iftheyaccept
+			effect_tooltip = {
+				annex_country = {
+					target = FROM
+				}
+			}
+		}
+	}
+}
+
+HON_administrating_the_democracy = {
+	HON_for_the_people_of_honduras = {
+		icon = generic_political_address
+
+		available = {
+			has_civil_war = no 
+		}
+
+		ai_will_do = {
+			base = 250
+			modifier = {
+				factor = 0.5
+				democratic > 0.6
+			}
+			modifier = {
+				factor = 0.2
+				democratic > 0.84
+			}
+		}
+
+		cost = 20
+
+		days_remove = 90
+
+		modifier = {
+			democratic_drift = 0.1
+			political_power_factor = 0.05
+			consumer_goods_factor = 0.05
+		}
+	}
+
+	HON_visit_the_province_of_FROM = {
+		icon = generic_motorized
+
+		cost = 35
+
+		days_remove = 60
+
+		state_target = yes 
+
+		target_array = core_states
+
+		ai_will_do = {
+			base = 200
+			modifier = {
+				factor = 0.5
+				democratic > 0.6
+			}
+			modifier = {
+				factor = 0.2
+				democratic > 0.84
+			}
+		}
+
+		fire_only_once = yes 
+
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+
+		available = {
+			has_civil_war = no 
+			is_subject = no 
+		}
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		remove_effect = {
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.04
+			}
+		}
+	}
+
+	HON_improve_worker_conditions = {
+		icon = gre_investment_decisions
+
+		cost = 50
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 50
+		}
+
+		visible = {
+			has_completed_focus = HON_open_up_our_commerce
+		}
+
+		available = {
+			num_of_controlled_states > 0
+		}
+
+		days_remove = 365
+
+		modifier = {
+			industrial_capacity_factory = 0.05
+			production_speed_buildings_factor = 0.05
+		}
+	}
+
+	HON_support_the_economy_of_FROM = {
+		icon = generic_fundraising
+
+		target_trigger = {
+			FROM = {
+				exists = yes 
+				capital_scope = {
+					OR = {
+						is_on_continent = south_america
+						is_on_continent = north_america
+					}
+				}
+				ic_ratio = { ## should be weaker
+					tag = ROOT
+					ratio < 0.9
+				}
+			}
+		}
+
+		available = {
+			NOT = {
+				has_war_with = FROM
+			}
+		}
+
+		visible = {
+			has_completed_focus = HON_ensure_the_security_of_the_region
+		}
+
+		fire_only_once = yes
+
+		cost = 25
+
+		days_remove = 90
+
+		ai_will_do = {
+			base = 25
+			modifier = {
+				factor = 5
+				FROM = { is_in_faction_with = ROOT }
+			}
+		}
+
+		modifier = {
+			political_power_factor = -0.15
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_support_the_economy_of_FROM|[From.GetName]"
+			FROM = {
+				EUYL_add_1_civilian = yes 
+				EUYL_add_1_military = yes 
+
+				country_event = {
+					id = cea.21 
+					hours = 3
+				}
+			}
+
+			random_list = {
+				50 = {
+					EUYL_add_1_civilian = yes 
+				}
+				50 = {
+					EUYL_add_1_military = yes 
+				}
+				35 = {
+
+				}
+			}
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			add_stability = 0.01
+		}
+	}
+}
+
+HON_the_kingdom_of_honduras_dec_cat = {
+	HON_kingdom_of_honduras_phase_1 = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 312
+					state = 1087
+					state = 1088
+					# state = 1089
+					# state = 1090
+					state = 314
+					state = 313
+				}
+			}
+		}
+
+		available = {
+			312 = { controls_or_subject_of = yes }
+			1087 = { controls_or_subject_of = yes }
+			1088 = { controls_or_subject_of = yes }
+			# 1089 = { controls_or_subject_of = yes }
+			# 1090 = { controls_or_subject_of = yes }
+			314 = { controls_or_subject_of = yes }
+			313 = { controls_or_subject_of = yes }
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_kingdom_of_honduras_phase_1|"
+			every_state = {
+				limit = {
+					OR = {
+						state = 312
+						state = 1087
+						state = 1088
+						# state = 1089
+						# state = 1090
+						state = 314
+						state = 313
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+				if = {
+					limit = {
+						NOT = {
+							is_controlled_by = ROOT 
+						}
+						ROOT = {
+							any_subject_country = {
+								controls_state = PREV.PREV
+							}
+						}
+					}
+					transfer_state_to = ROOT
+				}
+			}
+			custom_effect_tooltip = HON_modify_kingdom_of_honduras_by_tt
+			add_to_variable = {
+				HON_kingdom_stability_var = 0.05
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_pol_power_factor_var = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_war_support_var = 0.05
+				tooltip = war_support_factor_tt
+			}
+
+			set_country_flag = HON_phase_1_complete_flag
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			unlock_decision_tooltip = HON_kingdom_of_honduras_phase_2
+		}
+	}
+
+	HON_kingdom_of_honduras_phase_2 = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 312
+					state = 1087
+					state = 1088
+					# state = 1089
+					# state = 1090
+					state = 314
+					state = 313
+					# state = 1085
+					# state = 1086
+					state = 317
+					# state = 1091
+					state = 316
+					# state = 1092
+				}
+			}
+		}
+
+		available = {
+			312 = { controls_or_subject_of = yes }
+			1087 = { controls_or_subject_of = yes }
+			1088 = { controls_or_subject_of = yes }
+			# 1089 = { controls_or_subject_of = yes }
+			# 1090 = { controls_or_subject_of = yes }
+			314 = { controls_or_subject_of = yes }
+			313 = { controls_or_subject_of = yes }
+			# 1085 = { controls_or_subject_of = yes }
+			# 1086 = { controls_or_subject_of = yes }
+			317 = { controls_or_subject_of = yes }
+			# 1091 = { controls_or_subject_of = yes }
+			316 = { controls_or_subject_of = yes }
+			# 1092 = { controls_or_subject_of = yes }
+		}
+
+		visible = {
+			has_country_flag = HON_phase_1_complete_flag
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_kingdom_of_honduras_phase_2|"
+			every_state = {
+				limit = {
+					OR = {
+						# state = 1085
+						# state = 1086
+						state = 317
+						# state = 1091
+						state = 316
+						# state = 1092
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+				if = {
+					limit = {
+						NOT = {
+							is_controlled_by = ROOT 
+						}
+						ROOT = {
+							any_subject_country = {
+								controls_state = PREV.PREV
+							}
+						}
+					}
+					transfer_state_to = ROOT
+				}
+			}
+			custom_effect_tooltip = HON_modify_kingdom_of_honduras_by_tt
+			add_to_variable = {
+				HON_kingdom_stability_var = 0.05
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_pol_power_factor_var = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_war_support_var = 0.05
+				tooltip = war_support_factor_tt
+			}
+			set_country_flag = HON_phase_2_complete_flag
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			unlock_decision_tooltip = HON_kingdom_of_honduras_phase_3
+		}
+	}
+
+	HON_kingdom_of_honduras_phase_3 = {
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 312
+					state = 1087
+					state = 1088
+					# state = 1089
+					# state = 1090
+					state = 314
+					state = 313
+					# state = 1085
+					# state = 1086
+					state = 317
+					# state = 1091
+					state = 316
+					# state = 1092
+					state = 685
+					state = 304
+					# state = 1097
+					# state = 1092
+					state = 493
+					state = 475
+					state = 474
+					state = 311
+				}
+			}
+		}
+
+		available = {
+			312 = { controls_or_subject_of = yes }
+			1087 = { controls_or_subject_of = yes }
+			1088 = { controls_or_subject_of = yes }
+			# 1089 = { controls_or_subject_of = yes }
+			# 1090 = { controls_or_subject_of = yes }
+			314 = { controls_or_subject_of = yes }
+			313 = { controls_or_subject_of = yes }
+			# 1085 = { controls_or_subject_of = yes }
+			# 1086 = { controls_or_subject_of = yes }
+			317 = { controls_or_subject_of = yes }
+			# 1091 = { controls_or_subject_of = yes }
+			316 = { controls_or_subject_of = yes }
+			# 1092 = { controls_or_subject_of = yes }
+			304 = { controls_or_subject_of = yes }
+			# 1092 = { controls_or_subject_of = yes }
+			493 = { controls_or_subject_of = yes }
+			475 = { controls_or_subject_of = yes }
+			474 = { controls_or_subject_of = yes }
+		}
+
+		visible = {
+			has_country_flag = HON_phase_2_complete_flag
+		}
+
+		fire_only_once = yes 
+
+		ai_will_do = {
+			base = 250
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_kingdom_of_honduras_phase_3|"
+			every_state = {
+				limit = {
+					OR = {
+						# state = 1092
+						state = 685
+						state = 304
+						# state = 1097
+						# state = 1092
+						state = 493
+						state = 475
+						state = 474
+						state = 311
+					}
+					NOT = { is_core_of = ROOT }
+				}
+				add_core_of = ROOT
+				if = {
+					limit = {
+						NOT = {
+							is_controlled_by = ROOT 
+						}
+						ROOT = {
+							any_subject_country = {
+								controls_state = PREV.PREV
+							}
+						}
+					}
+					transfer_state_to = ROOT
+				}
+			}
+			custom_effect_tooltip = HON_modify_kingdom_of_honduras_by_tt
+			add_to_variable = {
+				HON_kingdom_stability_var = 0.05
+				tooltip = stability_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_pol_power_factor_var = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				HON_kingdom_war_support_var = 0.05
+				tooltip = war_support_factor_tt
+			}
+			set_country_flag = HON_phase_3_complete_flag
+		}
+	}
+
+	HON_establish_a_military_complex_in_FROM = {
+		icon = ger_military_buildup
+
+		state_target = yes 
+
+		target_array = core_states 
+
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT 
+				OR = { 
+					arms_factory > 4
+					industrial_complex > 4
+				}
+			}
+		}
+
+		cost = 50
+
+		days_remove = 70
+
+		fire_only_once = yes 
+
+		available = {
+			has_completed_focus = HON_the_imperial_military_industry
+		}
+
+		cancel_trigger = {
+			NOT = {
+				FROM = { is_controlled_by = ROOT }
+			}
+		}
+
+		remove_effect = {
+			FROM = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	HON_integrate_the_state_of_FROM = {
+		icon = generic_nationalism
+
+		state_target = yes 
+
+		target_array = controlled_states
+		target_root_trigger = {
+			has_completed_focus = HON_declare_the_viceroyalty_of_new_spain
+		}
+		target_trigger = {
+			FROM = {
+				is_fully_controlled_by = ROOT
+				any_neighbor_state = {
+					is_core_of = ROOT
+				}
+			}
+		}
+
+		on_map_mode = map_and_decisions_view
+
+		visible = {
+			FROM = {
+				NOT = {
+					is_core_of = ROOT
+				}
+				any_neighbor_state = {
+					is_core_of = ROOT
+				}
+			}
+		}
+
+		cost = 35
+
+		available = {
+			FROM = {
+				compliance > 30
+				resistance < 15
+			}
+		}
+
+		
+		days_remove = 60
+
+		fire_only_once = yes
+
+		modifier = {
+			political_power_factor = -0.1
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_integrate_the_state_of_FROM|[From.GetName]"
+			FROM = {
+				add_core_of = ROOT 
+			}
+		}
+	}
+
+	HON_move_the_capital_to_madrid = {
+		icon = generic_operation
+
+		state_target = yes 
+
+		targets = { 41 }
+
+		on_map_mode = map_and_decisions_view
+
+		fire_only_once = yes 
+
+		cost = 50
+
+		available = {
+			has_full_control_of_state = 41
+		}
+
+		visible = {
+			has_completed_focus = HON_declare_the_viceroyalty_of_new_spain
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|HON_move_the_capital_to_madrid|[From.GetName]"
+			add_stability = 0.1
+
+			custom_effect_tooltip = CHL_skip_one_line_tt
+
+			set_capital = {
+				state = 41
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+add_namespace = reborn_fra_eco
+
+# Iron Dawn: France's Inefficient Economy gets 10 percent weaker every 6 months and is gone in 1938
+country_event = {
+	id = reborn_fra_eco.1
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = { has_dynamic_modifier = { modifier = FRA_economy_dynamic_modifier } }
+			if = {
+				limit = { date > 1937.12.31 }
+				set_variable = { FPM_eco_consumer_goods_factor = 0 }
+				set_variable = { FPM_eco_industrial_capacity_factory = 0 }
+				set_variable = { FPM_eco_industrial_capacity_dockyard = 0 }
+				set_variable = { FPM_eco_consumer_goods_factory_display = 0 }
+				set_variable = { FPM_eco_industrial_capacity_factory_display = 0 }
+				set_variable = { FPM_eco_industrial_capacity_dockyard_display = 0 }
+				FRA_remove_bad_economy_effect = yes
+			}
+			else = {
+				multiply_variable = { FPM_eco_consumer_goods_factor = 0.9 }
+				multiply_variable = { FPM_eco_industrial_capacity_factory = 0.9 }
+				multiply_variable = { FPM_eco_industrial_capacity_dockyard = 0.9 }
+				multiply_variable = { FPM_eco_consumer_goods_factory_display = 0.9 }
+				multiply_variable = { FPM_eco_industrial_capacity_factory_display = 0.9 }
+				multiply_variable = { FPM_eco_industrial_capacity_dockyard_display = 0.9 }
+				country_event = { id = reborn_fra_eco.1 days = 182 }
+			}
+		}
+	}
+}

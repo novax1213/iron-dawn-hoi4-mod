@@ -1,0 +1,362 @@
+TUR_rsa_category = {
+
+	TUR_rsa_ignite_PER = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_uprisings
+			country_exists = PER
+			NOT = { has_country_flag = TUR_rsa_cool_PER }
+			PER = { NOT = { has_government = communism } }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_ignite_PER_req_tt
+				PER = { communism > 0.3 }
+			}
+			PER = { has_civil_war = no }
+			NOT = { has_war_with = PER }
+		}
+		cost = 100
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_ignite_PER|"
+			custom_effect_tooltip = TUR_rsa_ignite_PER_tt
+			hidden_effect = {
+				TUR_rsa_start_PER = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_ignite_IRQ = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_uprisings
+			country_exists = IRQ
+			NOT = { has_country_flag = TUR_rsa_cool_IRQ }
+			IRQ = { NOT = { has_government = communism } }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_ignite_IRQ_req_tt
+				IRQ = { communism > 0.3 }
+			}
+			IRQ = { has_civil_war = no }
+			NOT = { has_war_with = IRQ }
+		}
+		cost = 100
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_ignite_IRQ|"
+			custom_effect_tooltip = TUR_rsa_ignite_IRQ_tt
+			hidden_effect = {
+				TUR_rsa_start_IRQ = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_ignite_AFG = {
+		icon = GFX_decision_generic_ignite_civil_war
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_uprisings
+			country_exists = AFG
+			NOT = { has_country_flag = TUR_rsa_cool_AFG }
+			AFG = { NOT = { has_government = communism } }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_ignite_AFG_req_tt
+				AFG = { communism > 0.3 }
+			}
+			AFG = { has_civil_war = no }
+			NOT = { has_war_with = AFG }
+		}
+		cost = 100
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_ignite_AFG|"
+			custom_effect_tooltip = TUR_rsa_ignite_AFG_tt
+			hidden_effect = {
+				TUR_rsa_start_AFG = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_puppet_PER = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_protectorates
+			has_country_flag = TUR_rsa_red_PER
+			NOT = { has_country_flag = TUR_rsa_puppet_PER }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_one_at_a_time_tt
+				NOT = { has_country_flag = TUR_rsa_puppet_busy }
+			}
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_puppet_PER_req_tt
+				any_country = {
+					original_tag = PER
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		cost = 100
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_puppet_PER|"
+			custom_effect_tooltip = TUR_rsa_puppet_PER_tt
+			set_country_flag = { flag = TUR_rsa_puppet_busy days = 95 }
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_busy
+			every_country = {
+				limit = {
+					original_tag = PER
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = {
+					puppet = PREV
+					set_country_flag = TUR_rsa_puppet_PER
+					country_event = { id = reborn_tur_rsa.71 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_integrate_PER = {
+		icon = GFX_decision_generic_form_nation
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_one_red_east
+			has_country_flag = TUR_rsa_puppet_PER
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_integrate_PER_req_tt
+				any_country = {
+					original_tag = PER
+					is_subject_of = ROOT
+					has_civil_war = no
+				}
+			}
+		}
+		cost = 150
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_integrate_PER|"
+			custom_effect_tooltip = TUR_rsa_integrate_PER_tt
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_PER
+			clr_country_flag = TUR_rsa_red_PER
+			every_country = {
+				limit = {
+					original_tag = PER
+					is_subject_of = ROOT
+				}
+				ROOT = { country_event = { id = reborn_tur_rsa.81 days = 1 } }
+				TUR_rsa_absorb = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_puppet_IRQ = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_protectorates
+			has_country_flag = TUR_rsa_red_IRQ
+			NOT = { has_country_flag = TUR_rsa_puppet_IRQ }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_one_at_a_time_tt
+				NOT = { has_country_flag = TUR_rsa_puppet_busy }
+			}
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_puppet_IRQ_req_tt
+				any_country = {
+					original_tag = IRQ
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		cost = 100
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_puppet_IRQ|"
+			custom_effect_tooltip = TUR_rsa_puppet_IRQ_tt
+			set_country_flag = { flag = TUR_rsa_puppet_busy days = 95 }
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_busy
+			every_country = {
+				limit = {
+					original_tag = IRQ
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = {
+					puppet = PREV
+					set_country_flag = TUR_rsa_puppet_IRQ
+					country_event = { id = reborn_tur_rsa.72 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_integrate_IRQ = {
+		icon = GFX_decision_generic_form_nation
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_one_red_east
+			has_country_flag = TUR_rsa_puppet_IRQ
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_integrate_IRQ_req_tt
+				any_country = {
+					original_tag = IRQ
+					is_subject_of = ROOT
+					has_civil_war = no
+				}
+			}
+		}
+		cost = 150
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_integrate_IRQ|"
+			custom_effect_tooltip = TUR_rsa_integrate_IRQ_tt
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_IRQ
+			clr_country_flag = TUR_rsa_red_IRQ
+			every_country = {
+				limit = {
+					original_tag = IRQ
+					is_subject_of = ROOT
+				}
+				ROOT = { country_event = { id = reborn_tur_rsa.82 days = 1 } }
+				TUR_rsa_absorb = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_puppet_AFG = {
+		icon = GFX_decision_generic_political_discourse
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_protectorates
+			has_country_flag = TUR_rsa_red_AFG
+			NOT = { has_country_flag = TUR_rsa_puppet_AFG }
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_one_at_a_time_tt
+				NOT = { has_country_flag = TUR_rsa_puppet_busy }
+			}
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_puppet_AFG_req_tt
+				any_country = {
+					original_tag = AFG
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+			}
+		}
+		cost = 100
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_puppet_AFG|"
+			custom_effect_tooltip = TUR_rsa_puppet_AFG_tt
+			set_country_flag = { flag = TUR_rsa_puppet_busy days = 95 }
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_busy
+			every_country = {
+				limit = {
+					original_tag = AFG
+					has_government = communism
+					is_subject = no
+					has_civil_war = no
+					NOT = { has_war_with = ROOT }
+				}
+				ROOT = {
+					puppet = PREV
+					set_country_flag = TUR_rsa_puppet_AFG
+					country_event = { id = reborn_tur_rsa.73 days = 1 }
+				}
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	TUR_rsa_integrate_AFG = {
+		icon = GFX_decision_generic_form_nation
+		allowed = { original_tag = TUR }
+		visible = {
+			has_country_flag = TUR_rsa_one_red_east
+			has_country_flag = TUR_rsa_puppet_AFG
+		}
+		available = {
+			has_government = communism
+			custom_trigger_tooltip = {
+				tooltip = TUR_rsa_integrate_AFG_req_tt
+				any_country = {
+					original_tag = AFG
+					is_subject_of = ROOT
+					has_civil_war = no
+				}
+			}
+		}
+		cost = 150
+		days_remove = 90
+		fire_only_once = no
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_rsa_integrate_AFG|"
+			custom_effect_tooltip = TUR_rsa_integrate_AFG_tt
+		}
+		remove_effect = {
+			clr_country_flag = TUR_rsa_puppet_AFG
+			clr_country_flag = TUR_rsa_red_AFG
+			every_country = {
+				limit = {
+					original_tag = AFG
+					is_subject_of = ROOT
+				}
+				ROOT = { country_event = { id = reborn_tur_rsa.83 days = 1 } }
+				TUR_rsa_absorb = yes
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

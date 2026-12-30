@@ -1,0 +1,172 @@
+# HOI4TR odak kuyrugu (v9, 12.12.2026). Arayuz: interface/hoi4tr_odak_kuyrugu.gui
+# Agactaki + dugmeleri: common/scripted_guis/hoi4tr_odak_kuyrugu_agac_gui.txt (uretilmis).
+# Her dugme senkron komuttur; durum yalniz ulke degiskenlerinde tutulur.
+# player_context: national_focus_context'te [?degisken] bicimlendirmesi calismadi (13.12, ham metin gorundu); v8 de player_context'ti.
+scripted_gui = {
+	hoi4tr_oq_button_gui = {
+		context_type = player_context
+		window_name = "hoi4tr_oq_button_window"
+		parent_window_name = "nationalfocusview"
+		dirty = hoi4tr_oq_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			iron_dawn_use_imported_focus_queue = yes
+		}
+		triggers = {
+			hoi4tr_oq_btn_click_enabled = { hoi4tr_oq_tree_ok = yes }
+		}
+		effects = {
+			hoi4tr_oq_btn_click = {
+				hoi4tr_oq_open_toggle = yes
+			}
+		}
+	}
+
+	hoi4tr_oq_resume_gui = {
+		context_type = player_context
+		window_name = "hoi4tr_oq_resume_window"
+		parent_window_name = "nationalfocusview"
+		dirty = hoi4tr_oq_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			has_country_flag = hoi4tr_oq_paused
+			hoi4tr_oq_tree_ok = yes
+			iron_dawn_use_imported_focus_queue = yes
+		}
+		effects = {
+			hoi4tr_oq_resume_btn_click = {
+				clr_country_flag = hoi4tr_oq_paused
+				clr_country_flag = hoi4tr_oq_cancel_paused
+				hoi4tr_oq_after_change = yes
+			}
+		}
+	}
+
+	hoi4tr_oq_panel_gui = {
+		context_type = player_context
+		window_name = "hoi4tr_oq_panel_window"
+		parent_window_name = "nationalfocusview"
+		dirty = hoi4tr_oq_dirty
+		ai_enabled = { always = no }
+		visible = {
+			is_ai = no
+			has_country_flag = hoi4tr_oq_open
+			iron_dawn_use_imported_focus_queue = yes
+		}
+		properties = {
+			hoi4tr_oq_q_icon = { image = "[hoi4tr_oq_icon]" }
+			oqd_browser_icon = { image = "[hoi4tr_oq_icon]" }
+		}
+		triggers = {
+			hoi4tr_oq_queue_empty_visible = { NOT = { has_country_flag = iron_dawn_oq_browser_open } check_variable = { hoi4tr_oq_queue^num < 1 } }
+			hoi4tr_oq_queue_box_visible = { NOT = { has_country_flag = iron_dawn_oq_browser_open } }
+			oqd_browser_box_visible = { has_focus_tree = turkish_focus has_country_flag = iron_dawn_oq_browser_open }
+			oqd_browser_toggle_visible = { has_focus_tree = turkish_focus }
+			oqd_browser_empty_visible = { has_focus_tree = turkish_focus has_country_flag = iron_dawn_oq_browser_open check_variable = { iron_dawn_oq_browser^num = 0 } }
+			hoi4tr_oq_pause_btn_visible = { NOT = { has_country_flag = hoi4tr_oq_paused } }
+            hoi4tr_oq_continue_btn_visible = { has_country_flag = hoi4tr_oq_paused }
+            hoi4tr_oq_hide_btn_visible = {
+                NOT = { has_focus_tree = turkish_focus }
+                NOT = { has_country_flag = hoi4tr_oq_hide }
+            }
+            hoi4tr_oq_show_btn_visible = {
+                NOT = { has_focus_tree = turkish_focus }
+                has_country_flag = hoi4tr_oq_hide
+            }
+			hoi4tr_oq_unsupported_visible = { NOT = { hoi4tr_oq_tree_ok = yes } }
+			hoi4tr_oq_q_up_click_enabled = { check_variable = { hoi4tr_oq_i > 0 } }
+			hoi4tr_oq_q_front_click_enabled = { check_variable = { hoi4tr_oq_i > 0 } }
+			hoi4tr_oq_q_down_click_enabled = { check_variable = { hoi4tr_oq_i < hoi4tr_oq_qlast } }
+			hoi4tr_oq_sort_btn_click_enabled = { check_variable = { hoi4tr_oq_queue^num > 1 } }
+			hoi4tr_oq_clear_btn_click_enabled = { check_variable = { hoi4tr_oq_queue^num > 0 } }
+		}
+		effects = {
+			oqd_browser_toggle_click = {
+				if = {
+					limit = { has_country_flag = iron_dawn_oq_browser_open }
+					clr_country_flag = iron_dawn_oq_browser_open
+					clear_array = iron_dawn_oq_browser
+				}
+				else = {
+					set_country_flag = iron_dawn_oq_browser_open
+					iron_dawn_oq_refresh_reachable = yes
+					iron_dawn_oq_build_browser = yes
+				}
+				add_to_variable = { hoi4tr_oq_dirty = 1 }
+			}
+			oqd_browser_add_click = {
+				if = {
+					limit = {
+						is_in_array = { iron_dawn_oq_browser = hoi4tr_oq_v }
+						NOT = { is_in_array = { hoi4tr_oq_queue = hoi4tr_oq_v } }
+					}
+					set_temp_variable = { hoi4tr_oq_t = hoi4tr_oq_v }
+					hoi4tr_oq_toggle = yes
+				}
+			}
+			hoi4tr_oq_close_click = {
+				hoi4tr_oq_open_toggle = yes
+			}
+			hoi4tr_oq_sort_btn_click = { iron_dawn_oq_sort_prerequisites = yes }
+			hoi4tr_oq_clear_btn_click = {
+				hoi4tr_oq_clear = yes
+			}
+            hoi4tr_oq_pause_btn_click = {
+                set_country_flag = hoi4tr_oq_paused
+                hoi4tr_oq_after_change = yes
+            }
+            hoi4tr_oq_continue_btn_click = {
+                clr_country_flag = hoi4tr_oq_paused
+                clr_country_flag = hoi4tr_oq_cancel_paused
+                hoi4tr_oq_after_change = yes
+            }
+            hoi4tr_oq_hide_btn_click = {
+                set_country_flag = hoi4tr_oq_hide
+                add_to_variable = { hoi4tr_oq_dirty = 1 }
+            }
+            hoi4tr_oq_show_btn_click = {
+                clr_country_flag = hoi4tr_oq_hide
+                hoi4tr_oq_relayout = yes
+                add_to_variable = { hoi4tr_oq_dirty = 1 }
+            }
+			hoi4tr_oq_q_remove_click = {
+				set_temp_variable = { id_oq_selected = hoi4tr_oq_v }
+				set_temp_variable = { id_oq_action = 1 }
+				iron_dawn_oq_edit_row = yes
+			}
+			hoi4tr_oq_q_front_click = {
+				set_temp_variable = { id_oq_selected = hoi4tr_oq_v }
+				set_temp_variable = { id_oq_action = 2 }
+				iron_dawn_oq_edit_row = yes
+			}
+			hoi4tr_oq_q_up_click = {
+				set_temp_variable = { id_oq_selected = hoi4tr_oq_v }
+				set_temp_variable = { id_oq_action = 3 }
+				iron_dawn_oq_edit_row = yes
+			}
+			hoi4tr_oq_q_down_click = {
+				set_temp_variable = { id_oq_selected = hoi4tr_oq_v }
+				set_temp_variable = { id_oq_action = 4 }
+				iron_dawn_oq_edit_row = yes
+			}
+		}
+		dynamic_lists = {
+			oqd_browser_grid = {
+				array = iron_dawn_oq_browser
+				value = hoi4tr_oq_v
+				index = id_oq_browser_index
+				change_scope = no
+				entry_container = "oqd_browser_row"
+			}
+			hoi4tr_oq_queue_grid = {
+				array = hoi4tr_oq_queue
+				value = hoi4tr_oq_v
+				index = hoi4tr_oq_i
+				change_scope = no
+				entry_container = "hoi4tr_oq_q_entry"
+			}
+		}
+	}
+}

@@ -1,0 +1,66 @@
+# Iron Dawn: spirits of the Anatolian Revolution
+ideas = {
+	country = {
+		SOV_cw3_volunteers_ns = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				send_volunteer_size = 5
+			}
+		}
+		TUR_cw3_red_guards_ns = {
+			picture = citizen_militia_1
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				recruitable_population_factor = 0.05
+				army_core_defence_factor = 0.1
+				war_support_factor = 0.05
+			}
+		}
+		TUR_cw3_revolution_ns = {
+			picture = generic_morale_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.15
+				command_power_gain_mult = 0.1
+				army_org_factor = 0.03
+			}
+		}
+		TUR_cw3_red_republic_ns = {
+			picture = SOV_fourth_five_year_plan
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				industrial_capacity_factory = 0.05
+				political_power_gain = 0.1
+			}
+		}
+		TUR_cw3_kemalist_ns = {
+			picture = generic_research_bonus
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.15
+				army_core_defence_factor = 0.15
+				war_support_factor = 0.15
+				recruitable_population_factor = 0.15
+				army_attack_factor = 0.1
+				army_org_factor = 0.05
+			}
+		}
+		TUR_cw3_kurdish_ns = {
+			picture = citizen_militia_1
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.2
+				recruitable_population_factor = 0.15
+				army_org_factor = 0.05
+			}
+		}
+	}
+}

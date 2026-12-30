@@ -1,0 +1,11 @@
+on_actions = {
+    on_daily = {
+        effect = {
+            if = {
+                limit = { has_variable = selected_country_to_invest }
+                if = { limit = { NOT = { has_variable = idinv_amount } } set_variable = { idinv_amount = 1 } }
+                idinv_count = yes
+            }
+        }
+    }
+}

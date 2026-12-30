@@ -1,0 +1,141 @@
+# Iron Dawn: Ultimatom penceresi (gönderen) ve gelen ultimatom penceresi (alan)
+# Mantık: common/scripted_effects/reborn_ult_effects.txt
+scripted_gui = {
+	reborn_ult_screen = {
+		context_type = player_context
+		window_name = "reborn_ult_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			has_country_flag = reborn_ult_open
+			has_variable = reborn_ult_target
+		}
+
+		dynamic_lists = {
+			reborn_ult_grid = {
+				array = reborn_ult_list
+				change_scope = yes
+				state_scope_entry_container = "[GetRebornUltStateEntry]"
+			}
+		}
+
+		effects = {
+			reborn_ult_dem_claims_click = { set_country_flag = reborn_ult_d_claims clr_country_flag = reborn_ult_d_annex }
+			reborn_ult_dem_claims_sel_click = { clr_country_flag = reborn_ult_d_claims }
+			reborn_ult_dem_cores_click = { set_country_flag = reborn_ult_d_cores clr_country_flag = reborn_ult_d_annex }
+			reborn_ult_dem_cores_sel_click = { clr_country_flag = reborn_ult_d_cores }
+			reborn_ult_dem_states_click = { set_country_flag = reborn_ult_d_states clr_country_flag = reborn_ult_d_annex reborn_ult_list_fill = yes }
+			reborn_ult_dem_states_sel_click = { clr_country_flag = reborn_ult_d_states clear_array = id_ult_chosen clear_array = reborn_ult_list }
+			reborn_ult_dem_puppet_click = { set_country_flag = reborn_ult_d_puppet clr_country_flag = reborn_ult_d_annex }
+			reborn_ult_dem_puppet_sel_click = { clr_country_flag = reborn_ult_d_puppet }
+			# Tam fetih diğer taleplerin hepsini kapsar
+			reborn_ult_dem_annex_click = {
+				set_country_flag = reborn_ult_d_annex
+				clr_country_flag = reborn_ult_d_claims
+				clr_country_flag = reborn_ult_d_cores
+				clr_country_flag = reborn_ult_d_states
+				clr_country_flag = reborn_ult_d_puppet
+				clear_array = id_ult_chosen
+				clear_array = reborn_ult_list
+			}
+			reborn_ult_dem_annex_sel_click = { clr_country_flag = reborn_ult_d_annex }
+			# Listedeki eyalet satırı (kapsam: eyalet)
+			reborn_ult_state_btn_click = { ROOT = { add_to_array = { id_ult_chosen = PREV } } }
+			reborn_ult_state_btn_sel_click = { ROOT = { remove_from_array = { array = id_ult_chosen value = PREV } } }
+			reborn_ult_exit_click = { reborn_ult_close = yes }
+			reborn_ult_send_click = {
+				# Iron Dawn: Send is always clickable; only a gone or already-at-war target is ignored
+				if = {
+					limit = { var:reborn_ult_target = { exists = yes NOT = { tag = ROOT } NOT = { has_war_with = ROOT } } }
+					# a selection with nothing in it would be an empty ultimatum
+					if = {
+						limit = {
+							NOT = {
+								OR = {
+									has_country_flag = reborn_ult_d_annex
+									has_country_flag = reborn_ult_d_puppet
+									AND = { has_country_flag = reborn_ult_d_claims var:reborn_ult_target = { any_owned_state = { is_claimed_by = ROOT } } }
+									AND = { has_country_flag = reborn_ult_d_cores var:reborn_ult_target = { any_owned_state = { is_core_of = ROOT } } }
+									AND = { has_country_flag = reborn_ult_d_states var:reborn_ult_target = { any_owned_state = { is_in_array = { ROOT.id_ult_chosen = THIS } } } }
+								}
+							}
+						}
+						set_country_flag = reborn_ult_d_annex
+					}
+					reborn_ult_send = yes
+				}
+			}
+		}
+
+		triggers = {
+			reborn_ult_dem_claims_visible = { NOT = { has_country_flag = reborn_ult_d_claims } }
+			reborn_ult_dem_claims_sel_visible = { has_country_flag = reborn_ult_d_claims }
+			reborn_ult_dem_claims_click_enabled = { var:reborn_ult_target = { any_owned_state = { is_claimed_by = ROOT } } }
+			reborn_ult_dem_cores_visible = { NOT = { has_country_flag = reborn_ult_d_cores } }
+			reborn_ult_dem_cores_sel_visible = { has_country_flag = reborn_ult_d_cores }
+			reborn_ult_dem_cores_click_enabled = { var:reborn_ult_target = { any_owned_state = { is_core_of = ROOT } } }
+			reborn_ult_dem_states_visible = { NOT = { has_country_flag = reborn_ult_d_states } }
+			reborn_ult_dem_states_sel_visible = { has_country_flag = reborn_ult_d_states }
+			reborn_ult_dem_puppet_visible = { NOT = { has_country_flag = reborn_ult_d_puppet } }
+			reborn_ult_dem_puppet_sel_visible = { has_country_flag = reborn_ult_d_puppet }
+			reborn_ult_dem_annex_visible = { NOT = { has_country_flag = reborn_ult_d_annex } }
+			reborn_ult_dem_annex_sel_visible = { has_country_flag = reborn_ult_d_annex }
+
+			# Sağ panel: "Seçilen eyaletler" açıksa liste, değilse açıklama
+			reborn_ult_list_box_visible = { has_country_flag = reborn_ult_d_states }
+			reborn_ult_list_title_visible = { has_country_flag = reborn_ult_d_states }
+			reborn_ult_list_hint_visible = { NOT = { has_country_flag = reborn_ult_d_states } }
+
+			# Gönder butonunun üstündeki durum yazısı (en fazla biri görünür)
+			reborn_ult_pending_visible = { has_country_flag = reborn_ult_pending }
+			reborn_ult_already_visible = {
+				NOT = { has_country_flag = reborn_ult_pending }
+				var:reborn_ult_target = { reborn_just_against = yes }
+			}
+			reborn_ult_full_visible = {
+				NOT = { has_country_flag = reborn_ult_pending }
+				var:reborn_ult_target = { NOT = { reborn_just_against = yes } }
+				reborn_just_full = yes
+			}
+			reborn_ult_busy_visible = {
+				NOT = { has_country_flag = reborn_ult_pending }
+				NOT = { reborn_just_full = yes }
+				var:reborn_ult_target = {
+					NOT = { reborn_just_against = yes }
+					has_country_flag = reborn_ult_inbox
+				}
+			}
+		}
+	}
+
+	# Ultimatomu alan oyuncunun önüne açılan pencere
+	reborn_inbox_screen = {
+		context_type = player_context
+		window_name = "reborn_inbox_window"
+		ai_enabled = { always = no }
+
+		visible = {
+			has_country_flag = reborn_ult_inbox
+			has_variable = reborn_inbox_from
+		}
+
+		dynamic_lists = {
+			reborn_inbox_grid = {
+				array = reborn_inbox_states
+				change_scope = yes
+				entry_container = "reborn_inbox_state_entry"
+			}
+		}
+
+		effects = {
+			reborn_inbox_accept_click = { reborn_ult_accept = yes }
+			reborn_inbox_reject_click = { reborn_ult_reject = yes }
+		}
+
+		triggers = {
+			reborn_inbox_list_box_visible = { check_variable = { reborn_inbox_states^num > 0 } }
+			reborn_inbox_list_title_visible = { check_variable = { reborn_inbox_states^num > 0 } }
+			reborn_inbox_list_hint_visible = { check_variable = { reborn_inbox_states^num = 0 } }
+		}
+	}
+}

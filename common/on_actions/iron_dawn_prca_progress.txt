@@ -1,0 +1,29 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { original_tag = SOV }
+				set_variable = { iron_dawn_prca_pp_cost = 50 }
+			}
+			every_country = {
+				limit = { check_variable = { prop_count > 0 } }
+				iron_dawn_prca_sync_progress = yes
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = SOV
+					NOT = { has_variable = iron_dawn_prca_pp_cost }
+				}
+				set_variable = { iron_dawn_prca_pp_cost = 50 }
+			}
+			if = {
+				limit = { check_variable = { prop_count > 0 } }
+				iron_dawn_prca_sync_progress = yes
+			}
+		}
+	}
+}

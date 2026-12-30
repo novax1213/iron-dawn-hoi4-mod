@@ -1,0 +1,26 @@
+# Iron Dawn: realistic Fall Gelb (called once by on_daily_GER)
+reborn_ger_fall_gelb = {
+	set_global_flag = reborn_ger_fall_gelb_done
+	if = {
+		limit = {
+			country_exists = FRA
+			NOT = { has_war_with = FRA }
+			NOT = { is_in_faction_with = FRA }
+			FRA = { is_subject = no }
+		}
+		declare_war_on = { target = FRA type = annex_everything }
+	}
+	every_country = {
+		limit = {
+			OR = {
+				original_tag = HOL
+				original_tag = BEL
+				original_tag = LUX
+			}
+			is_subject = no
+			NOT = { has_war_with = GER }
+			NOT = { is_in_faction_with = GER }
+		}
+		GER = { declare_war_on = { target = PREV type = annex_everything } }
+	}
+}

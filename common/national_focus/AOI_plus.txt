@@ -1,0 +1,5398 @@
+focus_tree = {
+	id = yidali_de_dog_aoi
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			OR = {
+				tag = AOI
+				tag = IIY
+			}
+			has_dlc = "By Blood Alone"
+		}
+	}
+	default = no
+	continuous_focus_position = {
+		x = 50
+		y = 1100
+	}
+	##################################################################################################################################################################################################
+	shared_focus = kuilei_establish_the_anc
+	################################################################################################################################################################################################################################################################
+	focus = {
+		id = kuilei_ministry_of_italian_africa
+		icon = {
+			GFX_focus_ITA_ministry_of_italian_africa = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_kaiju_quebao_yibila = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ITA_ministry_of_italian_africa = yes
+		}
+		x = 12
+		y = 0
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			has_capitulated = no
+			is_subject_of = ITA
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_ministry_of_italian_africa|"
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				add_political_power = 75
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ITA_ministry_of_italian_africa_occupation_law_tt
+				show_ideas_tooltip = ITA_fake_colonial_police_law
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = kuilei_international_loan_decisions_tt
+				hidden_effect = {
+					set_occupation_law_where_available = colonial_police
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				add_political_power = 75
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = ITA_ministry_of_italian_africa_occupation_law_tt
+				show_ideas_tooltip = ITA_fake_colonial_police_law
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = libiya_international_loan_decisions_tt
+				hidden_effect = {
+					set_occupation_law_where_available = colonial_police
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_colonial_assimilation_policy
+		icon = GFX_focus_generic_military_academy
+		available = {
+		}
+		bypass = {
+		}
+		prerequisite = {
+			focus = kuilei_ministry_of_italian_africa
+		}
+		x = 1
+		y = 1
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = kuilei_ministry_of_italian_africa
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_colonial_assimilation_policy|"
+			add_ideas = kuilei_colonial_assimilation_policy_idea
+		}
+	}
+	focus = {
+		id = kuilei_restore_the_country
+		icon = GFX_goal_generic_construction2
+		prerequisite = {
+			focus = kuilei_ministry_of_italian_africa
+		}
+		x = -1
+		y = 1
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = kuilei_ministry_of_italian_africa
+		cost = 5
+		available = {
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_restore_the_country|"
+			add_stability = 0.05
+			if = {
+				limit = {
+					ITA = {
+						has_government = fascism
+					}
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+			}
+			if = {
+				limit = {
+					ITA = {
+						has_government = neutrality
+					}
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.1
+				}
+			}
+			add_timed_idea = {
+				idea = ETH_rebuilding_the_country_idea
+				days = 180
+			}
+		}
+	}
+	focus = {
+		id = kuilei_appeal_for_support
+		icon = GFX_focus_generic_industrialists
+		x = 7
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = kuilei_restore_the_country
+			focus = kuilei_colonial_assimilation_policy
+		}
+		relative_position_id = kuilei_restore_the_country
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_appeal_for_support|"
+			if = {
+				limit = {
+					tag = IIY
+				}
+				random_state = {
+					limit = {
+						OR = {
+							state = 448
+							state = 450
+							state = 449
+							state = 451
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = AOI
+				}
+				random_state = {
+					limit = {
+						OR = {
+							state = 271
+							state = 841
+							state = 840
+							state = 842
+							state = 841
+							state = 908
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = kuilei_appeal_for_support_tt
+		}
+	}
+	focus = {
+		id = kuilei_invite_italian_investors
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = {
+			focus = kuilei_appeal_for_support
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_appeal_for_support
+		cost = 10
+		available = {
+			is_subject_of = ITA
+			ITA = {
+				has_civil_war = no
+				OR = {
+					has_government = fascism
+					has_completed_focus = ITA_monarchia_d_italia
+					hidden_trigger = {
+						has_government = neutrality						# if ITA has been couped to be a monarchy
+					}
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invite_italian_investors|"
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+			custom_effect_tooltip = ARG_international_loan_decisions_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = kuilei_invite_italian_investors_tt
+		}
+	}
+	focus = {
+		id = kuilei_adopt_the_lira
+		icon = GFX_focus_ETH_adopt_the_lira
+		prerequisite = {
+			focus = kuilei_invite_italian_investors
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_invite_italian_investors
+		cost = 5
+		available = {
+			is_subject_of = ITA
+			ITA = {
+				has_civil_war = no
+				OR = {
+					has_government = fascism
+					has_completed_focus = ITA_monarchia_d_italia
+					hidden_trigger = {
+						has_government = neutrality						# if ITA has been couped to be a monarchy
+					}
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_adopt_the_lira|"
+			add_political_power = 120
+			add_offsite_building = {
+				type = industrial_complex
+				level = 2
+			}
+		}
+	}
+	focus = {
+		id = kuilei_adopt_minority_languages
+		icon = GFX_goal_generic_propaganda
+		x = 1
+		y = 1
+		relative_position_id = kuilei_adopt_the_lira
+		prerequisite = {
+			focus = kuilei_adopt_the_lira
+		}
+		mutually_exclusive = {
+			focus = kuilei_the_italian_language
+		}
+		cost = 10
+		ai_will_do = {
+			factor = 30
+		}
+		available = {
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_adopt_minority_languages|"
+			add_ideas = kuilei_guarani_in_the_army
+		}
+	}
+	focus = {
+		id = kuilei_empower_the_ras
+		icon = GFX_focus_ETH_empower_the_ras
+		prerequisite = {
+			focus = kuilei_adopt_minority_languages
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_adopt_minority_languages
+		cost = 10
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_empower_the_ras|"
+			add_stability = 0.15
+			add_war_support = 0.05
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = kuilei_french_aristocracy
+			add_popularity = {
+				popularity = 0.05
+				ideology = neutrality
+			}
+		}
+	}
+	focus = {
+		id = kuilei_the_italian_language
+		icon = GFX_focus_generic_italy_propaganda
+		prerequisite = {
+			focus = kuilei_adopt_the_lira
+		}
+		mutually_exclusive = {
+			focus = kuilei_adopt_minority_languages
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_adopt_the_lira
+		cost = 10
+		available = {
+			is_subject_of = ITA
+			ITA = {
+				has_civil_war = no
+				OR = {
+					has_government = fascism
+					has_completed_focus = ITA_monarchia_d_italia
+					hidden_trigger = {
+						has_government = neutrality						# if ITA has been couped to be a monarchy
+					}
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_the_italian_language|"
+			add_stability = 0.1
+			effect_tooltip = {
+				swap_ideas = {
+					remove_idea = ETH_victor_emanuel_of_ethiopia_idea_2
+					add_idea = ETH_victor_emanuel_of_ethiopia_idea_3
+				}
+			}
+			IF = {
+				limit = {
+					has_idea = ETH_victor_emanuel_of_ethiopia_idea_2
+				}
+				swap_ideas = {
+					remove_idea = ETH_victor_emanuel_of_ethiopia_idea_2
+					add_idea = ETH_victor_emanuel_of_ethiopia_idea_3
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_force_polish_upper_class
+		icon = GFX_focus_yidaliren_shangceng_jieji
+		prerequisite = {
+			focus = kuilei_the_italian_language
+		}
+		relative_position_id = kuilei_the_italian_language
+		x = 0
+		y = 1
+		cost = 10
+		ai_will_do = {
+			factor = 2.5
+		}
+		available_if_capitulated = yes
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_force_polish_upper_class|"
+			add_ideas = kuilei_polish_upper_class
+		}
+	}
+	focus = {
+		id = kuilei_italian_aircraft
+		icon = GFX_focus_BRA_italian_aircraft_development
+		prerequisite = {
+			focus = kuilei_invite_italian_investors
+		}
+		x = -2
+		y = 1
+		relative_position_id = kuilei_invite_italian_investors
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			ITA = {
+				exists = yes
+			}
+			has_civil_war = no
+			is_subject_of = ITA
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_italian_aircraft|"
+			air_experience = 15
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = kuilei_macchi_organization
+				show_mio_tooltip = kuilei_caproni_organization
+				show_mio_tooltip = kuilei_crda_cant_organization
+				custom_effect_tooltip = generic_skip_one_line_tt
+				mio:kuilei_macchi_organization = {
+					add_mio_size = 2
+				}
+				mio:kuilei_caproni_organization = {
+					add_mio_size = 2
+				}
+				mio:kuilei_crda_cant_organization = {
+					add_mio_size = 2
+				}
+			}
+			ELSE = {
+				IF = {
+					limit = {
+						NOT = {
+							has_idea = JUNO_license_air_idea
+						}
+					}
+					add_ideas = JUNO_license_air_idea
+				}
+				add_tech_bonus = {
+					name = BRA_Italian_plane_exchange
+					bonus = 0.5
+					uses = 2
+					category = light_air
+					category = medium_air
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					has_dlc = "By Blood Alone"
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_1
+					amount = 200
+					producer = ITA
+				}
+			}
+			else = {
+				add_equipment_to_stockpile = {
+					type = fighter_equipment_1
+					amount = 200
+					producer = ITA
+				}
+			}
+			random_core_state = {
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_italian_trucks
+		icon = GFX_focus_BRA_joint_italian_motor_development
+		prerequisite = {
+			focus = kuilei_invite_italian_investors
+		}
+		x = 2
+		y = 1
+		relative_position_id = kuilei_invite_italian_investors
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			ITA = {
+				exists = yes
+			}
+			has_civil_war = no
+			is_subject_of = ITA
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_italian_trucks|"
+			IF = {
+				limit = {
+					has_dlc = "Arms Against Tyranny"
+				}
+				custom_effect_tooltip = available_mio_tt
+				show_mio_tooltip = kuilei_fiat_organization
+				mio:kuilei_fiat_organization = {
+					add_mio_size = 2
+				}
+				random_core_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			ELSE = {
+				random_core_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 100
+				producer = ITA
+			}
+		}
+	}
+	focus = {
+		id = kuilei_sway_the_warlords
+		icon = GFX_focus_ETH_sway_the_warlords
+		prerequisite = {
+			focus = kuilei_restore_the_country
+			focus = kuilei_colonial_assimilation_policy
+		}
+		x = -5
+		y = 1
+		relative_position_id = kuilei_restore_the_country
+		cost = 5
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_sway_the_warlords|"
+			add_popularity = {
+				ideology = ROOT
+				popularity = 0.1
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					tag = AOI
+				}
+				ETH = {
+					ETH_random_general_1 = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+					ETH_random_general_2 = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+					ETH_random_general_3 = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+				}
+				hidden_effect = {
+					ETH_random_general_1 = {
+						set_character_flag = ETH_visible_random_general_flag
+					}
+					ETH_random_general_2 = {
+						set_character_flag = ETH_visible_random_general_flag
+					}
+					ETH_random_general_3 = {
+						set_character_flag = ETH_visible_random_general_flag
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				create_corps_commander = {
+					name = "Ala Salim Abdullah"
+					portrait_path = "GFX_portrait_Amin_al_Husseini"
+					traits = {
+						desert_fox
+						cavalry_officer
+						scavenger
+					}
+					skill = 2
+					attack_skill = 1
+					defense_skill = 2
+					planning_skill = 1
+					logistics_skill = 2
+				}
+				create_corps_commander = {
+					name = "Ala Adel Mustafa"
+					portrait_path = "GFX_portrait_Rami_Sarraff"
+					traits = {
+						irregulars_officer
+						ascari_officer
+						trait_mountaineer
+					}
+					skill = 2
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 1
+					logistics_skill = 2
+				}
+				create_corps_commander = {
+					name = "Abdul Hamid"
+					portrait_path = "GFX_portrait_Melick_Yarad"
+					traits = {
+						militias_officer
+						trait_engineer
+						hill_fighter
+					}
+					skill = 2
+					attack_skill = 2
+					defense_skill = 2
+					planning_skill = 2
+					logistics_skill = 2
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_ideas = lalong_zmindi_junfa
+			}
+		}
+	}
+	focus = {
+		id = kuilei_jiechu_aiji_guowang
+		icon = GFX_focus_jiechu_aiji_guowang
+		x = -3
+		y = 1
+		prerequisite = {
+			focus = kuilei_sway_the_warlords
+		}
+		relative_position_id = kuilei_sway_the_warlords
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		cost = 5
+		allow_branch = {
+			tag = IIY
+			NOT = {
+				country_exists = EGY
+			}
+		}
+		bypass = {
+		}
+		available = {
+			NOT = {
+				has_war_with = ENG
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_jiechu_aiji_guowang|"
+			add_timed_idea = {
+				idea = xunqiu_aiji_guowang_bangzhu
+				days = 180
+			}
+			custom_effect_tooltip = kuilei_jiechu_aiji_guowang_tt
+		}
+	}
+	focus = {
+		id = kuilei_aiji_baodong_kaiduan
+		icon = GFX_focus_yingguo_bei_aiji_baoluan
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = kuilei_jiechu_aiji_guowang
+		}
+		relative_position_id = kuilei_jiechu_aiji_guowang
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		cost = 5
+		bypass = {
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_aiji_baodong_kaiduan|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			ENG = {
+				add_timed_idea = {
+					idea = aiji_baoduan_yingguo
+					days = 180
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_attempt_to_centralize_the_state
+		icon = GFX_focus_generic_improve_the_administration
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = kuilei_sway_the_warlords
+		}
+		relative_position_id = kuilei_sway_the_warlords
+		mutually_exclusive = {
+			focus = kuilei_allow_local_autonomy
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_MANPOWER
+			FOCUS_FILTER_WAR_SUPPORT
+			FOCUS_FILTER_INDUSTRY
+		}
+		cost = 5
+		bypass = {
+		}
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_attempt_to_centralize_the_state|"
+			add_political_power = 50
+			add_ideas = kuilei_zhongyang_jiquan
+		}
+	}
+	focus = {
+		id = kuilei_allow_local_autonomy
+		icon = GFX_focus_generic_self_management
+		x = 1
+		y = 1
+		prerequisite = {
+			focus = kuilei_sway_the_warlords
+		}
+		relative_position_id = kuilei_sway_the_warlords
+		mutually_exclusive = {
+			focus = kuilei_attempt_to_centralize_the_state
+		}
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		cost = 5
+		bypass = {
+		}
+		available = {
+			#has_country_leader = {
+			#	ruling_only = yes
+			#	character = COG_pierre_ryckmans
+			#}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_allow_local_autonomy|"
+			add_stability = 0.05
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+			every_owned_state = {
+				limit = {
+					NOT = {
+						is_core_of = ROOT
+					}
+					is_controlled_by = ROOT
+				}
+				if = { limit = { has_resistance = yes } add_resistance = -5 add_compliance = 5 }
+			}
+		}
+	}
+	focus = {
+		id = kuilei_crackdown_on_civilian_life
+		icon = GFX_focus_eng_move_to_secure_the_dominions
+		prerequisite = {
+			focus = kuilei_attempt_to_centralize_the_state
+			focus = kuilei_allow_local_autonomy
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_attempt_to_centralize_the_state
+		cost = 10
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_crackdown_on_civilian_life|"
+			random_controlled_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_dynamic_modifier = {
+				modifier = kuilei_oppressed_civilians_dmod
+			}
+			set_country_flag = ITA_colonial_police_improved_flag
+			custom_effect_tooltip = ITA_regional_development_occupation_law_tt
+		}
+	}
+	focus = {
+		id = kuilei_radicalize_the_police
+		mutually_exclusive = {
+			focus = kuilei_secret_police
+		}
+		icon = GFX_focus_generic_fascist_troops
+		x = 1
+		y = 1
+		relative_position_id = kuilei_crackdown_on_civilian_life
+		prerequisite = {
+			focus = kuilei_crackdown_on_civilian_life
+		}
+		mutually_exclusive = {
+		}
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_radicalize_the_police|"
+			add_ideas = idea_PAR_radicalized_police_force
+		}
+	}
+	focus = {
+		id = kuilei_secret_police
+		icon = GFX_focus_generic_national_security
+		prerequisite = {
+			focus = kuilei_crackdown_on_civilian_life
+		}
+		mutually_exclusive = {
+			focus = kuilei_radicalize_the_police
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_crackdown_on_civilian_life
+		cost = 5
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_secret_police|"
+			add_stability = 0.05
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					has_dlc = "La Resistance"
+				}
+				if = {
+					limit = {
+						has_intelligence_agency = no
+					}
+					create_intelligence_agency = {
+						name = "State Protection Bureau"
+						icon = GFX_intelligence_agency_logo_NOR_fascism_intelligence
+					}
+				}
+			}
+			else = {
+				add_tech_bonus = {
+					name = kuilei_sikkerhedspolitiet
+					bonus = 0.25
+					uses = 2
+					category = encryption_tech
+					category = decryption_tech
+				}
+			}
+			custom_effect_tooltip = ITA_polizia_dell_africa_italiana_occupation_law_tt
+			set_country_flag = ITA_colonial_police_final_flag
+		}
+	}
+	focus = {
+		id = kuilei_invite_italian_settlers
+		icon = GFX_focus_ETH_invite_italian_settlers
+		prerequisite = {
+			focus = kuilei_restore_the_country
+		}
+		prerequisite = {
+			focus = kuilei_colonial_assimilation_policy
+		}
+		x = 1
+		y = 1
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = kuilei_restore_the_country
+		cost = 10
+		available = {
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invite_italian_settlers|"
+			add_ideas = ETH_italian_settlers_idea
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				custom_effect_tooltip = ETH_invite_italian_settlers_tt
+				hidden_effect = {
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				custom_effect_tooltip = kuilei_invite_italian_settlers_tt
+				hidden_effect = {
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							is_coastal = yes
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							is_coastal = yes
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							is_coastal = yes
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+					random_controlled_state = {
+						limit = {
+							OR = {
+								has_state_category = rural
+								has_state_category = pastoral
+							}
+							is_coastal = yes
+							NOT = {
+								has_state_flag = ETH_has_italian_settlers
+							}
+						}
+						ETH_upgrade_state_category = yes
+						set_state_flag = ETH_has_italian_settlers
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_la_battaglia_del_grano
+		icon = GFX_focus_SOV_breadbasket_of_the_union
+		prerequisite = {
+			focus = kuilei_invite_italian_settlers
+		}
+		mutually_exclusive = {
+			focus = kuilei_la_battaglia_per_la_terra
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_invite_italian_settlers
+		cost = 10
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_la_battaglia_del_grano|"
+			add_timed_idea = {
+				idea = ITA_battaglia_del_grano
+				days = 730
+			}
+		}
+	}
+	focus = {
+		id = kuilei_la_battaglia_per_la_terra
+		icon = GFX_focus_generic_land_reclamation
+		prerequisite = {
+			focus = kuilei_invite_italian_settlers
+		}
+		mutually_exclusive = {
+			focus = kuilei_la_battaglia_del_grano
+		}
+		x = 1
+		y = 1
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = kuilei_invite_italian_settlers
+		cost = 10
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_la_battaglia_per_la_terra|"
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+			}
+		}
+	}
+	focus = {
+		id = kuilei_the_capital_victory_parade
+		icon = GFX_goal_support_fascism
+		prerequisite = {
+			focus = kuilei_la_battaglia_del_grano
+			focus = kuilei_la_battaglia_per_la_terra
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_la_battaglia_del_grano
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_the_capital_victory_parade|"
+			add_stability = 0.05
+			if = {
+				limit = {
+					tag = AOI
+				}
+				add_country_leader_trait = viceroy_of_aoi
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				add_war_support = 0.05
+			}
+			add_popularity = {
+				ideology = ROOT
+				popularity = 0.1
+			}
+		}
+	}
+	focus = {
+		id = kuilei_desegregate_the_armed_forces
+		icon = GFX_goal_generic_small_arms
+		x = 3
+		y = 2
+		prerequisite = {
+			focus = kuilei_the_capital_victory_parade
+		}
+		relative_position_id = kuilei_the_capital_victory_parade
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+		}
+		bypass = {
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_desegregate_the_armed_forces|"
+			add_ideas = kuilei_armed_forces_desegregation
+		}
+	}
+	focus = {
+		id = kuilei_military_pensions
+		available = {
+		}
+		prerequisite = {
+			focus = kuilei_desegregate_the_armed_forces
+		}
+		mutually_exclusive = {
+		}
+		icon = GFX_focus_SWE_defense_act
+		relative_position_id = kuilei_desegregate_the_armed_forces
+		x = 0
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_military_pensions|"
+			add_stability = 0.05
+			add_war_support = 0.05
+			army_experience = 40
+			if = {
+				limit = {
+					ITA = {
+						has_government = fascism
+					}
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+			}
+			if = {
+				limit = {
+					ITA = {
+						has_government = neutrality
+					}
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.1
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_promote_the_war_heroes
+		icon = GFX_focus_generic_strike_at_democracy2
+		prerequisite = {
+			focus = kuilei_military_pensions
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_military_pensions
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_WAR_SUPPORT
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_promote_the_war_heroes|"
+			add_war_support = 0.1
+			add_stability = 0.1
+			every_army_leader = {
+				add_unit_leader_trait = kuilei_hero_of_ethiopia
+			}
+			every_country_division = {
+				add_divisional_commander_xp = 2000
+			}
+		}
+	}
+	focus = {
+		id = kuilei_controlled_education
+		icon = GFX_focus_generic_university_2
+		relative_position_id = kuilei_the_capital_victory_parade
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = kuilei_the_capital_victory_parade
+		}
+		mutually_exclusive = {
+		}
+		ai_will_do = {
+			base = 2
+		}
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_controlled_education|"
+			add_stability = 0.1
+			if = {
+				limit = {
+					ITA = {
+						has_government = fascism
+					}
+				}
+				add_popularity = {
+					ideology = fascism
+					popularity = 0.1
+				}
+			}
+			if = {
+				limit = {
+					ITA = {
+						has_government = neutrality
+					}
+				}
+				add_popularity = {
+					ideology = neutrality
+					popularity = 0.1
+				}
+			}
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = kuilei_patriotic_education
+		icon = GFX_focus_ITA_to_live_as_a_lion
+		prerequisite = {
+			focus = kuilei_controlled_education
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_controlled_education
+		cost = 5
+		ai_will_do = {
+			factor = 1
+		}
+		available = {
+		}
+		bypass = {
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_patriotic_education|"
+			add_ideas = kuilei_patriotic_education_idea
+			add_doctrine_cost_reduction = {
+				name = land_doc_bonus
+				cost_reduction = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = kuilei_replace_the_abuna_original
+		icon = {
+			GFX_focus_ETH_replace_the_abuna = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_chanhe_sainuxi_jiaotuan = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_replace_the_abuna = yes
+		}
+		prerequisite = {
+			focus = kuilei_patriotic_education
+		}
+		prerequisite = {
+			focus = kuilei_german_scientists
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_patriotic_education
+		cost = 5
+		available = {
+			OR = {
+				has_country_leader = {
+					character = IIY_italo_balbo
+					ruling_only = yes
+				}
+				tag = AOI
+			}
+		}
+		ai_will_do = {
+			base = 2
+		}
+		available_if_capitulated = yes
+		search_filters = {
+			FOCUS_FILTER_STABILITY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_replace_the_abuna_original|"
+			add_political_power = 100
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				custom_effect_tooltip = available_political_advisor
+				custom_effect_tooltip = kuilei_replace_the_abuna_original_tt
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				custom_effect_tooltip = available_political_advisor
+				custom_effect_tooltip = IIY_sainuxi_yidelisi_tt
+			}
+		}
+	}
+
+	focus = {
+		id = kuilei_german_scientists
+		icon = GFX_goal_tfv_generic_tech_sharing
+		prerequisite = {
+			focus = kuilei_controlled_education
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_controlled_education
+		available = {
+			is_subject_of = ITA
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 4
+		}
+		bypass = {
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_german_scientists|"
+			ITA = {
+				add_to_tech_sharing_group = ITA_program_for_scientific_cooperation
+			}
+			add_to_tech_sharing_group = ITA_program_for_scientific_cooperation
+		}
+	}
+
+	focus = {
+		id = kuilei_amedeos_feast_of_maskal
+		icon = {
+			GFX_focus_ETH_amedeos_feast_of_maskal = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_ITA_italo_balbo = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_amedeos_feast_of_maskal = yes
+		}
+		prerequisite = {
+			focus = kuilei_the_capital_victory_parade
+		}
+		x = -3
+		y = 2
+		relative_position_id = kuilei_the_capital_victory_parade
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			is_subject_of = ITA
+			ITA = {
+				has_civil_war = no
+				OR = {
+					has_government = fascism
+					has_completed_focus = ITA_monarchia_d_italia
+					hidden_trigger = {
+						has_government = neutrality						# if ITA has been couped to be a monarchy
+					}
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_amedeos_feast_of_maskal|"
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				ETH = {
+					ETH_ayalew_birru = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+					ETH_ras_kassa = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+					ETH_seyoum_mengesha = {
+						set_nationality = AOI
+						set_character_flag = eth_advisor_AOI
+					}
+				}
+				effect_tooltip = {
+					swap_ideas = {
+						remove_idea = ETH_victor_emanuel_of_ethiopia_idea
+						add_idea = ETH_victor_emanuel_of_ethiopia_idea_2
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+					IIY = {
+						has_country_leader = {
+							character = IIY_italo_balbo
+							ruling_only = yes
+						}
+					}
+				}
+				add_stability = 0.05
+				add_political_power = 100
+				custom_effect_tooltip = generic_skip_one_line_tt
+				add_ideas = baoerbo_libiya_jingjiqiji
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				add_stability = 0.1
+				add_political_power = 100
+			}
+		}
+	}
+	focus = {
+		id = kuilei_italian_general_staff
+		icon = GFX_focus_generic_military_mission
+		prerequisite = {
+			focus = kuilei_amedeos_feast_of_maskal
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_amedeos_feast_of_maskal
+		cost = 5
+		available = {
+			is_subject_of = ITA
+			ITA = {
+				has_civil_war = no
+				OR = {
+					has_government = fascism
+					has_completed_focus = ITA_monarchia_d_italia
+					hidden_trigger = {
+						has_government = neutrality						# if ITA has been couped to be a monarchy
+					}
+				}
+			}
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_italian_general_staff|"
+			if = {
+				limit = {
+					tag = AOI
+				}
+				custom_effect_tooltip = kuilei_italian_general_staff_1_tt
+				ITA = {
+					country_event = {
+						id = kuilei_a.0
+						hours = 12
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				add_ideas = IIY_yidali_zongcanmou_bu
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = kuilei_italian_general_staff_tt
+				hidden_effect = {
+					ITA = {
+						ITA_mario_berti = {
+							set_nationality = IIY
+							set_character_flag = ITA_advisor_IIY
+						}
+						ITA_annibale_bergonzoli = {
+							set_nationality = IIY
+							set_character_flag = ITA_advisor_IIY
+						}
+					}
+					IIY = {
+						complete_national_focus = ITA_army_leaders
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_military_integration
+		icon = GFX_focus_POL_beck_ribbentrop
+		prerequisite = {
+			focus = kuilei_italian_general_staff
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_italian_general_staff
+		cost = 10
+		available = {
+			is_subject_of = ITA
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_military_integration|"
+			army_experience = 30
+			navy_experience = 30
+			air_experience = 30
+			custom_effect_tooltip = generic_skip_one_line_tt
+			every_army_leader = {
+				random_list = {
+					20 = {
+						add_attack = 1
+					}
+					20 = {
+						add_defense = 1
+					}
+					20 = {
+						add_logistics = 1
+					}
+					20 = {
+						add_planning = 2
+					}
+					3 = {
+						add_attack = 2
+					}
+					3 = {
+						add_defense = 2
+					}
+					3 = {
+						add_logistics = 2
+					}
+					3 = {
+						add_planning = 3
+					}
+				}
+			}
+		}
+	}
+	##################################################################################################################################################################################################                   工业资源
+	focus = {
+		id = kuilei_yishudongfei_gongyeziyuan
+		icon = {
+			GFX_focus_yishu_dongfei_aisaiebiya_gongyexian = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_yishu_dongfei_gongyeziyuan_xian = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_yishu_dongfei_aisaiebiya_gongyexian = yes
+		}
+		text_icon = kuilei_dongfei_focus_tukuang
+		x = 33
+		y = 0
+		offset = {
+			x = 2
+			y = 0
+			trigger = {
+				tag = IIY
+			}
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		available_if_capitulated = no
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_yishudongfei_gongyeziyuan|"
+			add_political_power = 50
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_dynamic_modifier = {
+				modifier = dongfei_industrialization_dynamic_modifier
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				add_political_power = 50
+			}
+		}
+	}
+	focus = {
+		id = kuilei_develop_the_capital_region
+		icon = {
+			GFX_focus_ETH_develop_the_horn_of_africa = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_yidali_libiya_disian = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_develop_the_horn_of_africa = yes
+		}
+		text_icon = kuilei_dongfei_focus_tukuang
+		relative_position_id = kuilei_yishudongfei_gongyeziyuan
+		prerequisite = {
+			focus = kuilei_yishudongfei_gongyeziyuan
+		}
+		x = 0
+		y = 1
+		#relative_position_id =
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_develop_the_capital_region|"
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				ROOT.capital_scope = {
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 2
+					custom_effect_tooltip = ETH_develop_the_capital_region_tt
+					set_state_flag = kuilei_can_electrify_state_flag
+				}
+				add_dynamic_modifier = {
+					modifier = kuilei_mofan_zhimindi_dynamic_modifier
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				ROOT.capital_scope = {
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+				add_dynamic_modifier = {
+					modifier = kuilei_mofan_zhimindi_dynamic_modifier
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			IF = {
+				limit = {
+					ITA = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = ITA_yidali_congo_colonial_returns_dynamic_modifier
+							}
+						}
+					}
+				}
+				ITA = {
+					add_dynamic_modifier = {
+						modifier = ITA_yidali_congo_colonial_returns_dynamic_modifier
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_agip_gongsikaifa
+		icon = GFX_goal_generic_construction2
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		x = -2
+		y = 1
+		cost = 5
+		offset = {
+			x = -4
+			y = 0
+			trigger = {
+				tag = IIY
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_agip_gongsikaifa|"
+			add_tech_bonus = {
+				name = kuilei_agip_gongsikaifa
+				bonus = 1
+				uses = 1
+				category = excavation_tech
+			}
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			if = {
+				limit = {
+					tag = AOI
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_industrial_concern
+				show_ideas_tooltip = kuilei_agip
+				custom_effect_tooltip = generic_skip_one_line_tt
+				ITA = {
+					add_timed_idea = {
+						idea = kuilei_dongfei_gei_yidali_idea
+						days = 365
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = available_industrial_concern
+				show_ideas_tooltip = kuilei_danieli
+				custom_effect_tooltip = generic_skip_one_line_tt
+				ITA = {
+					add_timed_idea = {
+						idea = kuilei_dongfei_danieli_yidali_idea
+						days = 365
+					}
+				}
+			}
+			unlock_decision_tooltip = develop_tripoli_steel_deposits
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = modify_ITA_yidali_congo_colonial_returns_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_huibao_industrial_capacity_factory = 0.05
+					tooltip = industrial_capacity_factory_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_muerhege_mine
+		icon = GFX_focus_CONGO_bakwanga_mine
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_agip_gongsikaifa
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		relative_position_id = kuilei_agip_gongsikaifa
+		x = -1
+		y = 1
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_muerhege_mine|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = CONGO_bakwanga_mine_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = modify_ITA_yidali_congo_colonial_returns_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_huibao_resource_trade_cost_bonus_per_factory = 1
+					tooltip = resource_trade_cost_bonus_per_factory_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_high_quality_nitrate
+		icon = GFX_focus_CHL_high_quality_nitrate
+		text_icon = kuilei_dongfei_focus_tukuang
+		relative_position_id = kuilei_muerhege_mine
+		x = 0
+		y = 3
+		cost = 10
+		prerequisite = {
+			focus = kuilei_muerhege_mine
+		}
+		mutually_exclusive = {
+		}
+		ai_will_do = {
+			base = 1.5
+		}
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_high_quality_nitrate|"
+			add_ideas = CHL_high_quality_nitrate
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_zhimindi_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_jungle_industry
+		icon = GFX_focus_BRA_amazon_colonization
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_agip_gongsikaifa
+		}
+		relative_position_id = kuilei_agip_gongsikaifa
+		x = 1
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			838 = {
+				is_controlled_by = ROOT
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_jungle_industry|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				prioritize = {
+					838
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					state = 838
+				}
+				prioritize = {
+					838
+				}
+				add_resource = {
+					type = rubber
+					amount = 4
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_rubber_plantations
+		icon = GFX_focus_generic_rubber_plantations
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_jungle_industry
+		}
+		relative_position_id = kuilei_jungle_industry
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available = {
+			837 = {
+				is_controlled_by = ROOT
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_rubber_plantations|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				prioritize = {
+					837
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					state = 837
+				}
+				prioritize = {
+					837
+				}
+				add_resource = {
+					type = rubber
+					amount = 4
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_zhimindi_local_resources_factor = 0.05
+				tooltip = local_resources_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_yidali_maoyi_yu_ziyuan
+		icon = GFX_focus_CONGO_ccci
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		x = -6
+		y = 1
+		cost = 10
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_yidali_maoyi_yu_ziyuan|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = kuilei_danieli
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				random_state = {
+					limit = {
+						is_core_of = ITA
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_biji_leer_kuangchang
+		icon = GFX_focus_generic_mining_industry
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_yidali_maoyi_yu_ziyuan
+		}
+		relative_position_id = kuilei_yidali_maoyi_yu_ziyuan
+		x = 0
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			839 = {
+				is_controlled_by = ROOT
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_biji_leer_kuangchang|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				prioritize = {
+					839
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			random_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					state = 839
+				}
+				prioritize = {
+					839
+				}
+				add_resource = {
+					type = steel
+					amount = 8
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_societe_miniere_de_bakwanga
+		icon = GFX_goal_generic_production2
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_biji_leer_kuangchang
+		}
+		prerequisite = {
+			focus = kuilei_muerhege_mine
+		}
+		relative_position_id = kuilei_biji_leer_kuangchang
+		x = 1
+		y = 1
+		cost = 5
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_societe_miniere_de_bakwanga|"
+			AOI = {
+				custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_mofan_zhimindi_production_speed_industrial_complex_factor = 0.05
+					tooltip = production_speed_industrial_complex_factor_tt
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = modify_ITA_yidali_congo_colonial_returns_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_huibao_production_lack_of_resource_penalty_factor = -0.05
+					tooltip = production_lack_of_resource_penalty_factor_tt
+				}
+				add_to_variable = {
+					ITA_huibao_industrial_capacity_factory = 0.05
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ITA_huibao_industrial_capacity_dockyard = 0.1
+					tooltip = industrial_capacity_dockyard_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_gold_and_diamonds
+		icon = GFX_focus_CONGO_gold_and_diamonds
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_societe_miniere_de_bakwanga
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+		}
+		relative_position_id = kuilei_societe_miniere_de_bakwanga
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_gold_and_diamonds|"
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_zhimindi_political_power_factor = 0.15
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_cic_to_overlord_factor = 0.1
+				tooltip = cic_to_overlord_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_mic_to_overlord_factor = 0.1
+				tooltip = mic_to_overlord_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = CONGO_gold_and_diamonds_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_expand_metallurgical_industry
+		icon = GFX_focus_generic_steel
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_biji_leer_kuangchang
+		}
+		relative_position_id = kuilei_biji_leer_kuangchang
+		x = 0
+		y = 3
+		cost = 10
+		available = {
+			271 = {
+				is_controlled_by = ROOT
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_expand_metallurgical_industry|"
+			IF = {
+				limit = {
+					271 = {
+						is_controlled_by = AOI
+					}
+				}
+				271 = {
+					add_resource = {
+						type = steel
+						amount = 3
+					}
+				}
+			}
+			IF = {
+				limit = {
+					839 = {
+						is_controlled_by = AOI
+					}
+				}
+				839 = {
+					add_resource = {
+						type = steel
+						amount = 4
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_heat_resistant_cobalt
+		icon = GFX_focus_generic_chromium
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_expand_metallurgical_industry
+			focus = kuilei_high_quality_nitrate
+		}
+		relative_position_id = kuilei_expand_metallurgical_industry
+		x = -1
+		y = 1
+		cost = 10
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_heat_resistant_cobalt|"
+			AOI = {
+				add_ideas = COG_heat_resistant_cobalt_small_idea
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				add_ideas = COG_heat_resistant_cobalt_idea
+			}
+		}
+	}
+	focus = {
+		id = kuilei_copper_cartridges
+		icon = GFX_focus_CONGO_copper_cartridges
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_expand_metallurgical_industry
+			focus = kuilei_high_quality_nitrate
+		}
+		relative_position_id = kuilei_expand_metallurgical_industry
+		x = 1
+		y = 1
+		cost = 10
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_copper_cartridges|"
+			ITA = {
+				add_ideas = COG_copper_cartridges_idea
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			AOI = {
+				add_ideas = COG_copper_cartridges_small_idea
+			}
+		}
+	}
+	focus = {
+		id = kuilei_research_grants
+		icon = GFX_goal_generic_scientific_exchange
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_expand_metallurgical_industry
+			focus = kuilei_high_quality_nitrate
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		relative_position_id = kuilei_high_quality_nitrate
+		x = 1
+		y = 1
+		cost = 10
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_research_grants|"
+			add_research_slot = 1
+		}
+	}
+	focus = {
+		id = kuilei_office_des_transports_coloniaux
+		icon = GFX_goal_generic_construct_infrastructure
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		x = -9
+		y = 1
+		cost = 10
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		available = {
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_office_des_transports_coloniaux|"
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_zhimindi_production_speed_infrastructure_factor = 0.1
+				tooltip = production_speed_infrastructure_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_production_speed_supply_node_factor = 0.15
+				tooltip = production_speed_supply_node_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = kuilei_ferrovie_dello_stato_italiane
+		}
+	}
+
+	focus = {
+		id = kuilei_infrastructure_projects
+		icon = GFX_focus_generic_africa_infrastructure
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_office_des_transports_coloniaux
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_office_des_transports_coloniaux
+		cost = 10
+		available = {
+			any_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_infrastructure_projects|"
+			add_timed_idea = {
+				idea = ETH_infrastructure_projects
+				days = 360
+			}
+			every_owned_state = {
+				limit = {
+					is_controlled_by = ROOT
+					check_variable = {
+						ETH_state_development_production_speed < -0.2
+					}
+				}
+				custom_effect_tooltip = ETH_infrastructure_projects_tt
+				add_to_variable = {
+					ETH_state_development_production_speed = 0.1
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = kuilei_expanding_the_railway_network
+		icon = GFX_focus_POL_warsaw_main_station
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_infrastructure_projects
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_infrastructure_projects
+		cost = 10
+		available = {
+			all_owned_state = {
+				is_controlled_by = ROOT
+			}
+		}
+		ai_will_do = {
+			base = 1.5
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_expanding_the_railway_network|"
+			IF = {
+				limit = {
+					controls_state = 550
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					fallback = yes
+					start_province = 5010
+					target_province = 13250
+				}
+			}
+			IF = {
+				limit = {
+					controls_state = 835
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					fallback = yes
+					start_province = 5010
+					target_province = 12812
+				}
+			}
+			ELSE = {
+				random_controlled_state = {
+					limit = {
+						is_capital = yes
+					}
+					ROOT = {
+						build_railway = {
+							level = 1
+							build_only_on_allied = yes
+							fallback = yes
+							start_state = PREV
+							target_state = 271
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_connecting_the_south
+		icon = GFX_focus_generic_railroad
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_infrastructure_projects
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_infrastructure_projects
+		cost = 10
+		available = {
+			OR = {
+				836 = {
+					is_controlled_by = ROOT
+				}
+				837 = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		ai_will_do = {
+			base = 2
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_connecting_the_south|"
+			IF = {
+				limit = {
+					837 = {
+						is_controlled_by = ROOT
+					}
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					fallback = yes
+					start_province = 5010
+					target_province = 13247
+				}
+			}
+			IF = {
+				limit = {
+					838 = {
+						is_controlled_by = ROOT
+					}
+				}
+				838 = {
+					add_building_construction = {
+						type = supply_node
+						province = 13247
+						level = 1
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					fallback = yes
+					start_province = 5010
+					target_province = 7912
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					836 = {
+						is_controlled_by = ROOT
+					}
+				}
+				836 = {
+					add_building_construction = {
+						type = supply_node
+						province = 12812
+						level = 1
+						instant_build = yes
+					}
+				}
+				build_railway = {
+					level = 1
+					build_only_on_allied = yes
+					fallback = yes
+					start_province = 5010
+					target_province = 12812
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_state_owned_industry
+		icon = GFX_focus_generic_industry_1
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		mutually_exclusive = {
+			focus = kuilei_encourage_local_development
+		}
+		x = 3
+		y = 1
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				tag = IIY
+			}
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		cost = 10
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_BALANCE_OF_POWER
+		}
+		complete_tooltip = {
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				random_owned_controlled_state = {
+					limit = {
+						has_state_flag = state_industry_flag
+					}
+					prioritize = {
+						835
+					}
+					# Hararghe
+					ETH_upgrade_state_category = yes
+					ETH_upgrade_main_city = yes
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					custom_effect_tooltip = ETH_state_owned_industry_tt
+					add_to_variable = {
+						ETH_state_development_production_speed = 0.2
+					}
+					add_to_variable = {
+						ETH_state_development_local_building_slots_factor = 0.2
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+			}
+			IF = {
+				limit = {
+					271 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				271 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_state_owned_industry|"
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				random_owned_controlled_state = {
+					limit = {
+						not = {
+							state = 271
+						}
+					}
+					prioritize = {
+						835
+					}
+					# Hararghe
+					ETH_upgrade_state_category = yes
+					ETH_upgrade_main_city = yes
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 2
+					custom_effect_tooltip = ETH_state_owned_industry_tt
+					add_to_variable = {
+						ETH_state_development_production_speed = 0.2
+					}
+					add_to_variable = {
+						ETH_state_development_local_building_slots_factor = 0.2
+					}
+					set_state_flag = state_industry_flag
+				}
+			}
+			IF = {
+				limit = {
+					271 = {
+						is_controlled_by = ROOT
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				271 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				random_owned_controlled_state = {
+					add_building_construction = {
+						type = industrial_complex
+						level = 2
+						instant_build = yes
+					}
+					add_extra_state_shared_building_slots = 2
+				}
+				custom_effect_tooltip = generic_skip_one_line_tt
+				custom_effect_tooltip = dongfei_increased_factory_output_tt
+				add_to_variable = {
+					ITA_kuileigongye_production_factory_max_efficiency_factor = 0.1
+				}
+				add_to_variable = {
+					ITA_kuileigongye_consumer_goods_factor = -0.05
+					tooltip = consumer_goods_factor_tt
+				}
+				add_to_variable = {
+					ITA_kuileigongye_line_change_production_efficiency_factor = -0.05
+					tooltip = line_change_production_efficiency_factor_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_encourage_local_development
+		icon = GFX_goal_generic_construct_civilian
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		mutually_exclusive = {
+			focus = kuilei_state_owned_industry
+		}
+		x = 5
+		y = 1
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				tag = IIY
+			}
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_BALANCE_OF_POWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_encourage_local_development|"
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				every_owned_state = {
+					limit = {
+						check_variable = {
+							ETH_state_development_production_speed < -0.15
+						}
+						check_variable = {
+							ETH_state_development_local_building_slots_factor < -0.15
+						}
+						NOT = {
+							state = 271
+						}
+					}
+					custom_effect_tooltip = ETH_encourage_local_development_tt
+					add_to_variable = {
+						ETH_state_development_production_speed = 0.1
+					}
+					add_to_variable = {
+						ETH_state_development_local_building_slots_factor = 0.1
+					}
+				}
+				custom_effect_tooltip = ETH_encourage_local_development_2_tt
+				hidden_effect = {
+					country_event = {
+						id = BBA_ethiopia_industrial_financial_events.1
+						days = 5
+						random_days = 10
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				every_owned_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+				}
+				custom_effect_tooltip = modify_dongfei_industrialization_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_kuileigongye_industrial_capacity_factory = 0.1
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ITA_kuileigongye_line_change_production_efficiency_factor = 0.1
+					tooltip = line_change_production_efficiency_factor_tt
+				}
+				add_to_variable = {
+					ITA_kuileigongye_production_factory_max_efficiency_factor = -0.05
+					tooltip = production_factory_max_efficiency_factor_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_increased_factory_output
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_generic_industry_2
+		prerequisite = {
+			focus = kuilei_state_owned_industry
+			focus = kuilei_encourage_local_development
+		}
+		mutually_exclusive = {
+			focus = kuilei_adapt_and_improve
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_state_owned_industry
+		cost = 5
+		available = {
+		}
+		ai_will_do = {
+			base = 1.5
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_increased_factory_output|"
+			custom_effect_tooltip = modify_dongfei_industrialization_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_kuileigongye_production_factory_max_efficiency_factor = 0.05
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+			add_to_variable = {
+				ITA_kuileigongye_production_factory_efficiency_gain_factor = 0.1
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_adapt_and_improve
+		icon = GFX_focus_generic_license_production
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_encourage_local_development
+			focus = kuilei_state_owned_industry
+		}
+		mutually_exclusive = {
+			focus = kuilei_increased_factory_output
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_encourage_local_development
+		cost = 5
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		search_filters = {
+			FOCUS_FILTER_ARMY_XP
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_adapt_and_improve|"
+			army_experience = 10
+			air_experience = 10
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = dongfei_adapt_and_improve_tt
+			add_to_variable = {
+				ITA_kuileigongye_air_equipment_upgrade_xp_cost = -0.25
+			}
+			add_to_variable = {
+				ITA_kuileigongye_land_equipment_upgrade_xp_cost = -0.25
+			}
+			add_to_variable = {
+				ITA_kuileigongye_line_change_production_efficiency_factor = 0.1
+				tooltip = line_change_production_efficiency_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_bomb_proofing
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_goal_generic_occupy_start_war
+		prerequisite = {
+			focus = kuilei_increased_factory_output
+			focus = kuilei_adapt_and_improve
+		}
+		mutually_exclusive = {
+			focus = kuilei_rapid_industrial_expansion
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_increased_factory_output
+		cost = 5
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_bomb_proofing|"
+			custom_effect_tooltip = dongfei_bomb_proofing_tt
+			add_to_variable = {
+				ITA_kuileigongye_industry_air_damage_factor = -0.1
+			}
+			add_to_variable = {
+				ITA_kuileigongye_industry_repair_factor = 0.1
+			}
+			add_to_variable = {
+				ITA_kuileigongye_production_factory_max_efficiency_factor = 0.05
+			}
+		}
+	}
+	focus = {
+		id = kuilei_rapid_industrial_expansion
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_SOV_organize_wreckers
+		prerequisite = {
+			focus = kuilei_adapt_and_improve
+			focus = kuilei_increased_factory_output
+		}
+		mutually_exclusive = {
+			focus = kuilei_bomb_proofing
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_adapt_and_improve
+		cost = 5
+		available = {
+		}
+		ai_will_do = {
+			base = 1.5
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_rapid_industrial_expansion|"
+			custom_effect_tooltip = modify_dongfei_industrialization_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_kuileigongye_production_factory_efficiency_gain_factor = 0.05
+				tooltip = production_factory_efficiency_gain_factor_tt
+			}
+			add_to_variable = {
+				ITA_kuileigongye_production_speed_buildings_factor = 0.1
+				tooltip = production_speed_buildings_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_invest_in_the_north
+		icon = {
+			GFX_focus_ETH_invest_in_the_north = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_libiya_touzi_zhongbu = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_invest_in_the_north = yes
+		}
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_bomb_proofing
+			focus = kuilei_rapid_industrial_expansion
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_bomb_proofing
+		cost = 5
+		available = {
+			if = {
+				limit = {
+					tag = AOI
+				}
+				OR = {
+					842 = {
+						is_controlled_by = ROOT
+					}
+					841 = {
+						is_controlled_by = ROOT
+					}
+					840 = {
+						is_controlled_by = ROOT
+					}
+					908 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				OR = {
+					449 = {
+						is_controlled_by = ROOT
+					}
+					662 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 4
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invest_in_the_north|"
+			if = {
+				limit = {
+					tag = AOI
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 842
+							state = 841
+							state = 840
+							state = 908
+						}
+					}
+					custom_effect_tooltip = ETH_invest_tt
+					#set_state_flag = kuilei_can_electrify_state_flag
+					set_state_flag = AOI_investment_state_flag
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = kuilei_can_electrify_state_flag
+							}
+						}
+						set_state_flag = kuilei_can_electrify_state_flag
+					}
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = AOI_can_improve_communication_state_flag
+							}
+						}
+						set_state_flag = AOI_can_improve_communication_state_flag
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 842
+							state = 841
+							state = 840
+							state = 908
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 449
+							state = 662
+						}
+					}
+					if = {
+						limit = {
+							has_state_category = wasteland
+						}
+						set_state_category = rural
+					}
+					if = {
+						limit = {
+							has_state_category = town
+						}
+						set_state_category = large_town
+					}
+					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = libiya_kaifa_state_flag
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 449
+							state = 662
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_invest_in_the_east
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = {
+			GFX_focus_ETH_invest_in_the_east = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_libiya_touzi_dongbu = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_invest_in_the_east = yes
+		}
+		prerequisite = {
+			focus = kuilei_bomb_proofing
+			focus = kuilei_rapid_industrial_expansion
+		}
+		x = 3
+		y = 1
+		relative_position_id = kuilei_bomb_proofing
+		cost = 5
+		available = {
+			if = {
+				limit = {
+					tag = AOI
+				}
+				OR = {
+					836 = {
+						is_controlled_by = ROOT
+					}
+					835 = {
+						is_controlled_by = ROOT
+					}
+					843 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				OR = {
+					451 = {
+						is_controlled_by = ROOT
+					}
+					450 = {
+						is_controlled_by = ROOT
+					}
+					663 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 4
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invest_in_the_east|"
+			if = {
+				limit = {
+					tag = AOI
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 836
+							state = 835
+							state = 843
+						}
+					}
+					custom_effect_tooltip = ETH_invest_tt
+					set_state_flag = AOI_investment_state_flag					# Mark state as "invested in"
+					# Enable electrification
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = kuilei_can_electrify_state_flag
+							}
+						}
+						set_state_flag = kuilei_can_electrify_state_flag
+					}
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = AOI_can_improve_communication_state_flag
+							}
+						}
+						set_state_flag = AOI_can_improve_communication_state_flag
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 836
+							state = 835
+							state = 843
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 451
+							state = 450
+							state = 663
+						}
+					}
+					if = {
+						limit = {
+							has_state_category = wasteland
+						}
+						set_state_category = rural
+					}
+					if = {
+						limit = {
+							has_state_category = town
+						}
+						set_state_category = large_town
+					}
+					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = libiya_kaifa_state_flag
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 451
+							state = 450
+							state = 663
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_invest_in_the_west
+		icon = {
+			GFX_focus_ETH_invest_in_the_west = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_libiya_touzi_xibu = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_invest_in_the_west = yes
+		}
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_bomb_proofing
+			focus = kuilei_rapid_industrial_expansion
+		}
+		available = {
+			if = {
+				limit = {
+					tag = AOI
+				}
+				OR = {
+					837 = {
+						is_controlled_by = ROOT
+					}
+					838 = {
+						is_controlled_by = ROOT
+					}
+					839 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				OR = {
+					448 = {
+						is_controlled_by = ROOT
+					}
+					661 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_bomb_proofing
+		cost = 10
+		ai_will_do = {
+			base = 4
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invest_in_the_west|"
+			if = {
+				limit = {
+					tag = AOI
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 837
+							state = 838
+							state = 839
+						}
+					}
+					custom_effect_tooltip = ETH_invest_tt
+					set_state_flag = AOI_investment_state_flag
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = kuilei_can_electrify_state_flag
+							}
+						}
+						set_state_flag = kuilei_can_electrify_state_flag
+					}
+					IF = {
+						limit = {
+							NOT = {
+								has_state_flag = AOI_can_improve_communication_state_flag
+							}
+						}
+						set_state_flag = AOI_can_improve_communication_state_flag
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 837
+							state = 838
+							state = 839
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 448
+							state = 661
+						}
+					}
+					if = {
+						limit = {
+							has_state_category = wasteland
+						}
+						set_state_category = rural
+					}
+					if = {
+						limit = {
+							has_state_category = town
+						}
+						set_state_category = large_town
+					}
+					add_extra_state_shared_building_slots = 1
+					add_extra_state_shared_building_slots = 1
+					set_state_flag = libiya_kaifa_state_flag
+				}
+				random_controlled_state = {
+					limit = {
+						OR = {
+							state = 448
+							state = 661
+						}
+						is_controlled_by = ROOT
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_modernizing_the_industry
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_generic_industry_3
+		prerequisite = {
+			focus = kuilei_invest_in_the_west
+			focus = kuilei_invest_in_the_east
+			focus = kuilei_invest_in_the_north
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_invest_in_the_north
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			base = 2
+			modifier = {
+				factor = 0
+				OR = {
+					controls_state = 837
+					controls_state = 838
+					controls_state = 839
+				}
+				NOT = {
+					has_completed_focus = kuilei_invest_in_the_west
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					controls_state = 842
+					controls_state = 841
+					controls_state = 840
+				}
+				NOT = {
+					has_completed_focus = kuilei_invest_in_the_north
+				}
+			}
+			modifier = {
+				factor = 0
+				OR = {
+					controls_state = 836
+					controls_state = 835
+					controls_state = 843
+				}
+				NOT = {
+					has_completed_focus = kuilei_invest_in_the_east
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_modernizing_the_industry|"
+			custom_effect_tooltip = ETH_modernizing_the_industry_tt
+			if = {
+				limit = {
+					tag = AOI
+				}
+				hidden_effect = {
+					every_state = {
+						limit = {
+							has_state_flag = AOI_investment_state_flag
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+					IF = {
+						limit = {
+							OR = {
+								837 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								838 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								839 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 837
+									state = 838
+									state = 839
+								}
+								has_state_flag = AOI_investment_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+					IF = {
+						limit = {
+							OR = {
+								843 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								835 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								836 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 843
+									state = 835
+									state = 836
+								}
+								has_state_flag = AOI_investment_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+					IF = {
+						limit = {
+							OR = {
+								841 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								840 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+								842 = {
+									has_state_flag = AOI_investment_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 843
+									state = 835
+									state = 836
+								}
+								has_state_flag = AOI_investment_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				hidden_effect = {
+					every_state = {
+						limit = {
+							has_state_flag = libiya_kaifa_state_flag
+						}
+						add_extra_state_shared_building_slots = 1
+					}
+					IF = {
+						limit = {
+							OR = {
+								448 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+								661 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 448
+									state = 661
+								}
+								has_state_flag = libiya_kaifa_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+					IF = {
+						limit = {
+							OR = {
+								449 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+								662 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 449
+									state = 662
+								}
+								has_state_flag = libiya_kaifa_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+					IF = {
+						limit = {
+							OR = {
+								663 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+								450 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+								451 = {
+									has_state_flag = libiya_kaifa_state_flag
+								}
+							}
+						}
+						random_controlled_state = {
+							limit = {
+								OR = {
+									state = 663
+									state = 450
+									state = 451
+								}
+								has_state_flag = libiya_kaifa_state_flag
+							}
+							add_building_construction = {
+								type = industrial_complex
+								level = 1
+								instant_build = yes
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_invite_foreign_prospectors
+		icon = GFX_goal_generic_intelligence_exchange
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_modernizing_the_industry
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_modernizing_the_industry
+		cost = 10
+		allow_branch = {
+			tag = AOI
+		}
+		available = {
+			OR = {
+				835 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+				836 = {
+					is_controlled_by_ROOT_or_ally = yes
+				}
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 3
+				is_in_faction_with = USA
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invite_foreign_prospectors|"
+			# Add oil in the Ogaden
+			random_state = {
+				limit = {
+					OR = {
+						state = 835
+						state = 836
+					}
+				}
+				prioritize = {
+					835
+				}
+				add_resource = {
+					type = oil
+					amount = 10
+				}
+			}
+			custom_effect_tooltip = ETH_invite_foreign_prospectors_tt
+		}
+	}
+	focus = {
+		id = kuilei_expand_the_coffee_industry
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_generic_coffee
+		prerequisite = {
+			focus = kuilei_invest_in_the_west
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_invest_in_the_west
+		cost = 10
+		available = {
+			837 = {
+				is_controlled_by_ROOT_or_ally = yes
+			}
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		ai_will_do = {
+			base = 2
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_expand_the_coffee_industry|"
+			add_ideas = ETH_coffee_exports_idea
+			837 = {
+			}
+			IF = {
+				limit = {
+					837 = {
+						free_building_slots = {
+							building = arms_factory
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				837 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_animal_husbandry
+		icon = GFX_focus_generic_horse_studs
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_invest_in_the_east
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_invest_in_the_east
+		cost = 5
+		available = {
+		}
+		allow_branch = {
+			tag = AOI
+		}
+		ai_will_do = {
+			base = 2
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_animal_husbandry|"
+			add_stability = 0.1
+			add_ideas = ETH_national_studs_idea
+			set_technology = {
+				camelry = 1
+				popup = no
+			}
+		}
+	}
+	focus = {
+		id = kuilei_astaldi_improved_focus
+		icon = GFX_goal_generic_construction
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		offset = {
+			x = -1
+			y = 0
+			trigger = {
+				tag = IIY
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_HISTORICAL
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		x = 8
+		y = 1
+		cost = 5
+		available = {
+		}
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_astaldi_improved_focus|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = kuilei_astaldi_improved
+		}
+	}
+	focus = {
+		id = kuilei_secure_international_funding
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_goal_generic_intelligence_exchange
+		prerequisite = {
+			focus = kuilei_astaldi_improved_focus
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_INDUSTRY
+		}
+		relative_position_id = kuilei_astaldi_improved_focus
+		x = 0
+		y = 1
+		cost = 5
+		available = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_secure_international_funding|"
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = kuilei_secure_international_funding_tt
+		}
+	}
+	focus = {
+		id = kuilei_invest_in_urban_centers
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_generic_low_cost_housing
+		x = -1
+		y = 1
+		prerequisite = {
+			focus = kuilei_secure_international_funding
+		}
+		relative_position_id = kuilei_secure_international_funding
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+			FOCUS_FILTER_INDUSTRY
+		}
+		cost = 10
+		bypass = {
+		}
+		available = {
+			if = {
+				limit = {
+					tag = AOI
+				}
+				271 = {
+					is_controlled_by = ROOT
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				OR = {
+					448 = {
+						is_controlled_by = ROOT
+					}
+					450 = {
+						is_controlled_by = ROOT
+					}
+					451 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_invest_in_urban_centers|"
+			if = {
+				limit = {
+					tag = AOI
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 271
+							state = 835
+							state = 843
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = kuilei_urban_area_investments_modifier
+						scope = AOI
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 448
+							state = 450
+							state = 451
+						}
+					}
+					add_dynamic_modifier = {
+						modifier = kuilei_urban_area_investments_modifier
+						scope = AOI
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_construct_new_hydroelectric_stations
+		icon = GFX_focus_generic_hydroelectric_energy
+		text_icon = kuilei_dongfei_focus_tukuang
+		relative_position_id = kuilei_secure_international_funding
+		x = 1
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = kuilei_secure_international_funding
+		}
+		mutually_exclusive = {
+		}
+		ai_will_do = {
+			base = 1
+		}
+		available = {
+			if = {
+				limit = {
+					tag = AOI
+				}
+				840 = {
+					is_controlled_by = ROOT
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				OR = {
+					450 = {
+						is_controlled_by = ROOT
+					}
+					451 = {
+						is_controlled_by = ROOT
+					}
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_construct_new_hydroelectric_stations|"
+			add_ideas = kuilei_hydroelectric_power
+			custom_effect_tooltip = generic_skip_one_line_tt
+			if = {
+				limit = {
+					tag = AOI
+				}
+				random_controlled_state = {
+					limit = {
+						is_controlled_by = ROOT
+					}
+					prioritize = {
+						840
+					}
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+				840 = {
+					add_building_construction = {
+						type = dam
+						level = 1
+						instant_build = yes
+						province = {
+							id = 13242
+						}
+					}
+					custom_effect_tooltip = {
+						localization_key = building_state_modifier|dam
+						INDENT = ""
+					}
+				}
+			}
+			if = {
+				limit = {
+					tag = IIY
+				}
+				every_controlled_state = {
+					limit = {
+						OR = {
+							state = 450
+							state = 451
+						}
+					}
+					add_building_construction = {
+						type = dam
+						level = 1
+						instant_build = yes
+						province = {
+							id = 13242
+						}
+					}
+					custom_effect_tooltip = {
+						localization_key = building_state_modifier|dam
+						INDENT = ""
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_regional_specialization
+		icon = {
+			GFX_focus_ETH_compensation = {
+				ROOT = {
+					original_tag = AOI
+				}
+			}
+			GFX_focus_libiya_quyu_zhuanyehua = {
+				ROOT = {
+					original_tag = IIY
+				}
+			}
+			GFX_focus_ETH_compensation = yes
+		}
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_develop_the_capital_region
+		}
+		search_filters = {
+			FOCUS_FILTER_POLITICAL
+			FOCUS_FILTER_HISTORICAL
+			FOCUS_FILTER_MANPOWER
+		}
+		relative_position_id = kuilei_develop_the_capital_region
+		x = 0
+		y = 6
+		offset = {
+			x = -2
+			y = -5
+			trigger = {
+				tag = IIY
+			}
+		}
+		cost = 5
+		available = {
+			if = {
+				limit = {
+					TAG = AOI
+				}
+				AOI = {
+					is_subject_of = ITA
+				}
+			}
+			else_if = {
+				limit = {
+					TAG = IIY
+				}
+				IIY = {
+					is_subject_of = ITA
+				}
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_regional_specialization|"
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_zhimindi_political_power_factor = 0.05
+				tooltip = political_power_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_research_speed_factor = 0.05
+				tooltip = research_speed_factor_tt
+			}
+			add_to_variable = {
+				ITA_mofan_zhimindi_local_resources_factor = 0.05
+				tooltip = local_resources_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = modify_ITA_yidali_congo_colonial_returns_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_huibao_autonomy_manpower_share = 0.05
+					tooltip = autonomy_manpower_share_tt
+				}
+				add_to_variable = {
+					ITA_huibao_consumer_goods_factor = -0.05
+					tooltip = consumer_goods_factor_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_taxing_the_nobility
+		icon = GFX_focus_mex_privatisation
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_regional_specialization
+		}
+		mutually_exclusive = {
+			focus = kuilei_expand_tax_exemptions
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_regional_specialization
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			base = 1.5
+			modifier = {
+				factor = 2
+				has_government = communism
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_taxing_the_nobility|"
+			add_stability = -0.05
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_ideas = kuilei_taxed_nobility_idea
+		}
+	}
+	focus = {
+		id = kuilei_expand_tax_exemptions
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_generic_concessions
+		prerequisite = {
+			focus = kuilei_regional_specialization
+		}
+		mutually_exclusive = {
+			focus = kuilei_taxing_the_nobility
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_regional_specialization
+		cost = 5
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 2
+				has_government = fascism
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_expand_tax_exemptions|"
+			add_stability = 0.2
+			add_war_support = 0.1
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_dongfei_industrialization_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_kuileigongye_consumer_goods_factor = 0.1
+				tooltip = consumer_goods_factor_tt
+			}
+			add_to_variable = {
+				ITA_kuileigongye_industrial_capacity_factory = 0.1
+				tooltip = industrial_capacity_factory_tt
+			}
+			add_to_variable = {
+				ITA_kuileigongye_production_factory_max_efficiency_factor = 0.1
+				tooltip = production_factory_max_efficiency_factor_tt
+			}
+		}
+	}
+	focus = {
+		id = kuilei_reform_the_currency
+		text_icon = kuilei_dongfei_focus_tukuang
+		icon = GFX_focus_ITA_devaluate_the_lire
+		prerequisite = {
+			focus = kuilei_taxing_the_nobility
+			focus = kuilei_expand_tax_exemptions
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_expand_tax_exemptions
+		cost = 10
+		available = {
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 1.5
+				NOT = {
+					has_government = fascism
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_BALANCE_OF_POWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_reform_the_currency|"
+			add_stability = 0.05
+			add_timed_idea = {
+				idea = IIY_currency_reforms
+				days = 365
+			}
+		}
+	}
+	##########################################防线##############################################
+	focus = {
+		id = beifei_zz_focus
+		icon = GFX_focus_beifang_fangxian_fangyu
+		#prerequisite = { focus = }
+		x = 24
+		y = 0
+		#relative_position_id =
+		cost = 5
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				date > 1937.01.01
+				factor = 7
+			}
+		}
+		allow_branch = {
+			tag = IIY
+		}
+		available = {
+		}
+		bypass = {
+		}
+		search_filters = {
+			FOCUS_FILTER_MANPOWER
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_zz_focus|"
+			add_timed_idea = {
+				idea = beifei_jinji_dongyuan
+				days = 720
+			}
+			add_manpower = 10000
+		}
+	}
+	focus = {
+		id = beifei_tielu_lianjie
+		icon = GFX_focus_beifei_tielu_lianjie
+		prerequisite = {
+			focus = beifei_zz_focus
+		}
+		x = 0
+		y = 1
+		relative_position_id = beifei_zz_focus
+		cost = 5
+		available = {
+			448 = {
+				is_controlled_by = ROOT
+			}
+			449 = {
+				is_controlled_by = ROOT
+			}
+			450 = {
+				is_controlled_by = ROOT
+			}
+			451 = {
+				is_controlled_by = ROOT
+			}
+		}
+		ai_will_do = {
+			factor = 5
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_tielu_lianjie|"
+			IIY = {
+				if = {
+					limit = {
+						controls_state = 448
+						controls_state = 450
+						controls_state = 451
+					}
+					build_railway = {
+						#Mukden-Korean border
+						path = {
+							1149
+							4194
+							7209
+							9980
+							1118
+							1041
+							4047
+							10046
+							10117
+							12088
+							4057
+							1198
+							1127
+							4120
+							11954
+							10123
+							12094
+							4151
+							1204
+							7082
+							9992
+							1130
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						controls_state = 448
+						controls_state = 450
+					}
+					build_railway = {
+						#Mukden - Chinese border
+						path = {
+							1149
+							4194
+							7209
+							9980
+							1118
+							1041
+							4047
+							10046
+							10117
+							12088
+							4057
+							1198
+							1127
+							4120
+							11954
+						}
+					}
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = motorized_equipment
+				amount = 200
+				producer = ITA
+			}
+		}
+	}
+	focus = {
+		id = beifei_anti_air_support
+		icon = GFX_focus_generic_air_defense
+		prerequisite = {
+			focus = beifei_zz_focus
+		}
+		x = 2
+		y = 1
+		relative_position_id = beifei_zz_focus
+		cost = 5
+		available = {
+		}
+		search_filters = {
+			FOCUS_FILTER_RESEARCH
+		}
+		available_if_capitulated = yes
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_anti_air_support|"
+			add_tech_bonus = {
+				name = beifei_anti_air_support
+				bonus = 1
+				uses = 1
+				category = cat_anti_air
+			}
+			add_tech_bonus = {
+				name = beifei_anti_air_support
+				bonus = 1
+				uses = 1
+				category = radar_tech
+			}
+			IF = {
+				limit = {
+					451 = {
+						is_controlled_by = ROOT
+					}
+				}
+				451 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = air_base
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			IF = {
+				limit = {
+					450 = {
+						is_controlled_by = ROOT
+					}
+				}
+				450 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 1
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = air_base
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			IF = {
+				limit = {
+					448 = {
+						is_controlled_by = ROOT
+					}
+				}
+				448 = {
+					add_building_construction = {
+						type = anti_air_building
+						level = 2
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = air_base
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = beifei_aiqinhai_fangyu
+		icon = GFX_focus_generic_mediterranean_sea_focus
+		prerequisite = {
+			focus = beifei_tielu_lianjie
+		}
+		prerequisite = {
+			focus = beifei_hurtigruten
+		}
+		prerequisite = {
+			focus = beifei_anti_air_support
+		}
+		x = 0
+		y = 1
+		relative_position_id = beifei_tielu_lianjie
+		cost = 10
+		available = {
+			450 = {
+				is_controlled_by = ROOT
+			}
+			451 = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_aiqinhai_fangyu|"
+			450 = {
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 1130
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = 1130
+				}
+			}
+			451 = {
+				add_building_construction = {
+					type = naval_base
+					level = 3
+					instant_build = yes
+					province = 11954
+				}
+				add_building_construction = {
+					type = coastal_bunker
+					level = 2
+					instant_build = yes
+					province = 11954
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 150
+				producer = ITA
+			}
+		}
+	}
+
+	focus = {
+		id = beifei_diliboli_fangxian_fangwei
+		icon = GFX_focus_diliboli_fangxian_fangwei
+		prerequisite = {
+			focus = beifei_aiqinhai_fangyu
+		}
+		x = -1
+		y = 1
+		relative_position_id = beifei_aiqinhai_fangyu
+		cost = 10
+		available = {
+			448 = {
+				is_controlled_by = ROOT
+			}
+			661 = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_diliboli_fangxian_fangwei|"
+			448 = {
+				add_extra_state_shared_building_slots = 1
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 12039
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 12039
+					}
+				}
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 1149
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 1149
+					}
+				}
+			}
+			661 = {
+				add_extra_state_shared_building_slots = 1
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 7154
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 7154
+					}
+				}
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 10067
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 10067
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = beifei_hurtigruten
+		icon = GFX_focus_beifei_kuaisu_fangxian
+		prerequisite = {
+			focus = beifei_zz_focus
+		}
+		x = -2
+		y = 1
+		relative_position_id = beifei_zz_focus
+		cost = 5
+		available = {
+			448 = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+			FOCUS_FILTER_HISTORICAL
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_hurtigruten|"
+			448 = {
+				add_building_construction = {
+					type = naval_base
+					level = 4
+					instant_build = yes
+					province = 1149
+				}
+			}
+			448 = {
+				add_building_construction = {
+					type = coastal_bunker
+					level = 3
+					instant_build = yes
+					province = 1149
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = convoy
+				amount = 150
+				producer = ITA
+			}
+		}
+	}
+	focus = {
+		id = beifei_tuobuluke_fangxian
+		icon = GFX_focus_diliboli_fangxian_focus
+		prerequisite = {
+			focus = beifei_aiqinhai_fangyu
+		}
+		x = 1
+		y = 1
+		relative_position_id = beifei_aiqinhai_fangyu
+		cost = 10
+		available = {
+			451 = {
+				is_controlled_by = ROOT
+			}
+			663 = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_tuobuluke_fangxian|"
+			451 = {
+				add_extra_state_shared_building_slots = 1
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 10120
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 10120
+					}
+				}
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 1130
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 1130
+					}
+				}
+			}
+			663 = {
+				add_extra_state_shared_building_slots = 1
+				IF = {
+					limit = {
+						ROOT = {
+							controls_province = 4060
+						}
+					}
+					add_building_construction = {
+						type = bunker
+						level = 2
+						instant_build = yes
+						province = 4060
+					}
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = beifei_mubiao_tyunisi
+		icon = GFX_focus_beifei_tupo_tunisi
+		prerequisite = {
+			focus = beifei_diliboli_fangxian_fangwei
+		}
+		x = 0
+		y = 1
+		relative_position_id = beifei_diliboli_fangxian_fangwei
+		cost = 5
+		available = {
+			has_war_with = FRA
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_mubiao_tyunisi|"
+			every_state = {
+				limit = {
+					OR = {
+						state = 665
+						state = 661
+						state = 458
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = alaman_zhanyi_gongshi
+					scope = IIY
+					days = 50
+				}
+			}
+		}
+	}
+	focus = {
+		id = beifei_suyishi_yunhe_gongshi
+		icon = GFX_focus_mubiao_alaman_chongfeng
+		prerequisite = {
+			focus = beifei_tuobuluke_fangxian
+		}
+		x = 0
+		y = 1
+		relative_position_id = beifei_tuobuluke_fangxian
+		cost = 5
+		available = {
+			has_war_with = ENG
+		}
+		search_filters = {
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|beifei_suyishi_yunhe_gongshi|"
+			every_state = {
+				limit = {
+					OR = {
+						state = 451
+						state = 663
+						state = 452
+						state = 447
+					}
+				}
+				add_dynamic_modifier = {
+					modifier = alaman_zhanyi_gongshi
+					scope = IIY
+					days = 50
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_litoranea_balbo
+		icon = GFX_focus_generic_improve_roads
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_agip_gongsikaifa
+		}
+		x = -1
+		y = 1
+		relative_position_id = kuilei_agip_gongsikaifa
+		cost = 5
+		allow_branch = {
+			tag = IIY
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		available = {
+			OR = {
+				448 = {
+					is_controlled_by = ROOT
+				}
+				449 = {
+					is_controlled_by = ROOT
+				}
+				450 = {
+					is_controlled_by = ROOT
+				}
+				451 = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_litoranea_balbo|"
+			if = {
+				#TRIPOLI
+				limit = {
+					448 = {
+						is_controlled_by = ROOT
+					}
+				}
+				448 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			if = {
+				#EL AGHELIA
+				limit = {
+					449 = {
+						is_controlled_by = ROOT
+					}
+				}
+				449 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			if = {
+				#BENGHASI
+				limit = {
+					450 = {
+						is_controlled_by = ROOT
+					}
+				}
+				450 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			if = {
+				#DERNA
+				limit = {
+					451 = {
+						is_controlled_by = ROOT
+					}
+				}
+				451 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = modify_kuilei_mofan_zhimindi_dynamic_modifier_tt
+			add_to_variable = {
+				ITA_mofan_out_of_supply_factor = -0.1
+				tooltip = out_of_supply_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			ITA = {
+				custom_effect_tooltip = modify_ITA_yidali_congo_colonial_returns_dynamic_modifier_tt
+				add_to_variable = {
+					ITA_huibao_supply_consumption_factor = -0.05
+					tooltip = supply_consumption_factor_tt
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_via_della_vittoria
+		icon = GFX_goal_reichsautobahn
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_litoranea_balbo
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_litoranea_balbo
+		cost = 10
+		available = {
+			451 = {
+				is_controlled_by = ROOT
+			}
+			452 = {
+				is_controlled_by = ROOT
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_via_della_vittoria|"
+			451 = {
+				add_extra_state_shared_building_slots = 1
+				if = {
+					limit = {
+						has_resistance = yes
+					}
+					add_compliance = 5
+				}
+			}
+			452 = {
+				add_extra_state_shared_building_slots = 1
+				if = {
+					limit = {
+						has_resistance = yes
+					}
+					add_compliance = 5
+				}
+			}
+			# EXTRA STATES 
+			custom_effect_tooltip = ITA_via_della_vittoria_extra_states_tt
+			#LIBYA
+			if = {
+				limit = {
+					450 = {
+						#BENGHASI
+						is_controlled_by = ROOT
+					}
+				}
+				450 = {
+					#BENGHASI
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					449 = {
+						#EL AGHELIA
+						is_controlled_by = ROOT
+					}
+				}
+				449 = {
+					#EL AGHELIA
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					448 = {
+						#TRIPOLI
+						is_controlled_by = ROOT
+					}
+				}
+				448 = {
+					#TRIPOLI
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			#TUNISIA
+			if = {
+				limit = {
+					665 = {
+						#GABES
+						is_controlled_by = ROOT
+					}
+				}
+				665 = {
+					#GABES
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					458 = {
+						#TUNISIA
+						is_controlled_by = ROOT
+					}
+				}
+				458 = {
+					#TUNISIA
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			#ALGERIA
+			if = {
+				limit = {
+					460 = {
+						#CONSTANTINE
+						is_controlled_by = ROOT
+					}
+				}
+				460 = {
+					#CONSTANTINE
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					459 = {
+						#ALGIERS
+						is_controlled_by = ROOT
+					}
+				}
+				459 = {
+					#ALGIERS
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			#MOROCCO
+			if = {
+				limit = {
+					461 = {
+						#CASABLANCA
+						is_controlled_by = ROOT
+					}
+				}
+				461 = {
+					#CASABLANCA
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					290 = {
+						#SPANISH AFRICA (Mediterranean coast of Morocco)
+						is_controlled_by = ROOT
+					}
+				}
+				290 = {
+					#SPANISH AFRICA (Mediterranean coast of Morocco)
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			#EGYPT
+			if = {
+				limit = {
+					447 = {
+						#ALEXANDRIA
+						is_controlled_by = ROOT
+					}
+				}
+				447 = {
+					#ALEXANDRIA
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					446 = {
+						#CAIRO
+						is_controlled_by = ROOT
+					}
+				}
+				446 = {
+					#CAIRO
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+			if = {
+				limit = {
+					453 = {
+						#SINAI
+						is_controlled_by = ROOT
+					}
+				}
+				453 = {
+					#SINAI
+					add_extra_state_shared_building_slots = 1
+					if = {
+						limit = {
+							has_resistance = yes
+						}
+						add_compliance = 5
+					}
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_prospect_for_oil
+		icon = GFX_focus_libiya_shiyou_kance
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_agip_gongsikaifa
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_agip_gongsikaifa
+		cost = 5
+		allow_branch = {
+			tag = IIY
+		}
+		available = {
+			662 = {
+				is_controlled_by = ROOT
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_prospect_for_oil|"
+			add_resource = {
+				type = oil
+				amount = 8
+				state = 662
+			}
+			662 = {
+				ITA_check_for_cooperatives_and_add_dm = yes				#If appropriate, apply dm from Cooperatives for Intensive Exploitation 
+			}
+			if = {
+				limit = {
+					449 = {
+						is_controlled_by = ROOT
+					}
+				}
+				449 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = fuel_silo
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = available_industrial_concern
+			show_ideas_tooltip = kuilei_agip
+		}
+	}
+	focus = {
+		id = kuilei_libyan_refineries
+		icon = GFX_focus_generic_rubber
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_prospect_for_oil
+		}
+		x = 0
+		y = 1
+		relative_position_id = kuilei_prospect_for_oil
+		cost = 5
+		available = {
+			450 = {
+				is_controlled_by = ROOT
+				NOT = {
+					has_state_flag = benghazi_oil_developed
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_libyan_refineries|"
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = synth_oil_experiments
+					}
+				}
+				set_technology = {
+					synth_oil_experiments = 1
+				}
+			}
+			add_resource = {
+				type = oil
+				amount = 4
+				state = 450
+			}
+			450 = {
+				ITA_check_for_cooperatives_and_add_dm = yes				#If appropriate, apply dm from Cooperatives for Intensive Exploitation 
+				set_state_flag = benghazi_oil_developed
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+	focus = {
+		id = kuilei_libyan_railway
+		icon = GFX_focus_libiya_lianjie_tielu
+		text_icon = kuilei_dongfei_focus_tukuang
+		prerequisite = {
+			focus = kuilei_libyan_refineries
+		}
+		prerequisite = {
+			focus = kuilei_via_della_vittoria
+		}
+		x = 1
+		y = 1
+		relative_position_id = kuilei_via_della_vittoria
+		cost = 10
+		available = {
+			OR = {
+				448 = {
+					is_controlled_by = ROOT
+				}
+				449 = {
+					is_controlled_by = ROOT
+				}
+				450 = {
+					is_controlled_by = ROOT
+				}
+				451 = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		search_filters = {
+			FOCUS_FILTER_INDUSTRY
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_libyan_railway|"
+			if = {
+				limit = {
+					448 = {
+						#TRIPOLI
+						is_controlled_by = ROOT
+					}
+				}
+				448 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					449 = {
+						#EL AGHEILA
+						is_controlled_by = ROOT
+					}
+				}
+				449 = {
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			if = {
+				limit = {
+					450 = {
+						#BENGHASI
+						is_controlled_by = ROOT
+					}
+				}
+				450 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = arms_factory
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					451 = {
+						#DERNA
+						is_controlled_by = ROOT
+					}
+				}
+				451 = {
+					#TRIPOLI
+					add_extra_state_shared_building_slots = 1
+				}
+			}
+			every_state = {
+				limit = {
+					OR = {
+						#LIBYA
+						state = 448						#TRIPOLI
+						state = 449						#EL AGHELIA
+						state = 450						#BENGHASI
+						state = 451						#DERNA
+						state = 661						#GABES
+						state = 662
+						state = 663
+					}
+					is_controlled_by = ROOT
+				}
+				add_dynamic_modifier = {
+					modifier = ITA_novus_ordo_modifier
+				}
+			}
+		}
+	}
+	################################################################################################################################################################################################################################################################
+}

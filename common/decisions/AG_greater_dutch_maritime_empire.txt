@@ -1,0 +1,208 @@
+IRON_DAWN_greater_dutch_maritime_empire_category = {
+	IRON_DAWN_form_greater_dutch_maritime_empire = {
+		icon = formable_nations_benelux
+		on_map_mode = decision_view_only
+
+		ai_will_do = {
+			base = 1
+		}
+
+		allowed = {
+			original_tag = HOL
+		}
+
+		visible = {
+			original_tag = HOL
+			NOT = { has_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed }
+		}
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 6
+				state = 7
+				state = 8
+				state = 34
+				state = 35
+				state = 36
+				state = 275
+				state = 309
+				state = 310
+				state = 334
+				state = 335
+				state = 336
+				state = 422
+				state = 524
+				state = 667
+				state = 668
+				state = 669
+				state = 672
+				state = 673
+				state = 681
+				state = 687
+				state = 695
+				state = 719
+				state = 738
+				state = 977
+				state = 980
+				state = 1021
+				state = 1022
+				state = 1047
+				state = 1048
+				state = 1049
+				state = 1050
+				state = 1051
+				state = 1052
+				state = 1053
+				state = 1054
+				state = 1055
+				state = 1056
+				state = 1057
+				state = 1058
+				state = 1060
+				state = 1061
+				state = 1062
+				state = 1063
+				state = 1064
+				state = 1065
+				state = 1111
+				state = 1130   # Madras Presidency: Hollanda Malabari (Cochin) ve Koromandel kiyisi (Tuticorin, Negapatam)
+				state = 320   # French India: Pondicherry
+				state = 523   # Papua (AST)
+				state = 1073   # Interior Papua (AST)
+				state = 979   # New Guinea (AST)
+			}
+		}
+
+		available = {
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_dutch_maritime_required_states_tt
+				controls_state = 6
+				controls_state = 7
+				controls_state = 8
+				controls_state = 34
+				controls_state = 35
+				controls_state = 36
+				controls_state = 275
+				controls_state = 309
+				controls_state = 310
+				controls_state = 334
+				controls_state = 335
+				controls_state = 336
+				controls_state = 422
+				controls_state = 524
+				controls_state = 667
+				controls_state = 668
+				controls_state = 669
+				controls_state = 672
+				controls_state = 673
+				controls_state = 681
+				controls_state = 687
+				controls_state = 695
+				controls_state = 719
+				controls_state = 738
+				controls_state = 977
+				controls_state = 980
+				controls_state = 1021
+				controls_state = 1022
+				controls_state = 1047
+				controls_state = 1048
+				controls_state = 1049
+				controls_state = 1050
+				controls_state = 1051
+				controls_state = 1052
+				controls_state = 1053
+				controls_state = 1054
+				controls_state = 1055
+				controls_state = 1056
+				controls_state = 1057
+				controls_state = 1058
+				controls_state = 1060
+				controls_state = 1061
+				controls_state = 1062
+				controls_state = 1063
+				controls_state = 1064
+				controls_state = 1065
+				controls_state = 1111
+				controls_state = 1130   # Madras Presidency: Hollanda Malabari (Cochin) ve Koromandel kiyisi (Tuticorin, Negapatam)
+				controls_state = 320   # French India: Pondicherry
+				controls_state = 523   # Papua (AST)
+				controls_state = 1073   # Interior Papua (AST)
+				controls_state = 979   # New Guinea (AST)
+			}
+		}
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_form_greater_dutch_maritime_empire|"
+			set_cosmetic_tag = IRON_DAWN_GREATER_DUTCH_MARITIME_EMPIRE
+			set_capital = { state = 7 }
+			add_stability = 0.10
+			add_war_support = 0.10
+			custom_effect_tooltip = IRON_DAWN_dutch_maritime_cores_tt
+			custom_effect_tooltip = IRON_DAWN_HOL_rijkswerf_tt
+			custom_effect_tooltip = IRON_DAWN_HOL_colonial_unrest_tt
+
+			hidden_effect = {
+				sound_effect = complete_focus
+				set_country_flag = IRON_DAWN_greater_dutch_maritime_empire_formed
+				set_global_flag = IRON_DAWN_greater_dutch_maritime_empire_formed
+				set_global_flag = form_united_netherlands_flag
+				every_controlled_state = {
+					limit = { state_population > 5000000 }
+					add_dynamic_modifier = { modifier = IRON_DAWN_HOL_colonial_unrest }
+				}
+				add_state_core = 6
+				add_state_core = 7
+				add_state_core = 8
+				add_state_core = 34
+				add_state_core = 35
+				add_state_core = 36
+				add_state_core = 275
+				add_state_core = 309
+				add_state_core = 310
+				add_state_core = 334
+				add_state_core = 335
+				add_state_core = 336
+				add_state_core = 422
+				add_state_core = 524
+				add_state_core = 667
+				add_state_core = 668
+				add_state_core = 669
+				add_state_core = 672
+				add_state_core = 673
+				add_state_core = 681
+				add_state_core = 687
+				add_state_core = 695
+				add_state_core = 719
+				add_state_core = 738
+				add_state_core = 977
+				add_state_core = 980
+				add_state_core = 1021
+				add_state_core = 1022
+				add_state_core = 1047
+				add_state_core = 1048
+				add_state_core = 1049
+				add_state_core = 1050
+				add_state_core = 1051
+				add_state_core = 1052
+				add_state_core = 1053
+				add_state_core = 1054
+				add_state_core = 1055
+				add_state_core = 1056
+				add_state_core = 1057
+				add_state_core = 1058
+				add_state_core = 1060
+				add_state_core = 1061
+				add_state_core = 1062
+				add_state_core = 1063
+				add_state_core = 1064
+				add_state_core = 1065
+				add_state_core = 1111
+				add_state_core = 1130   # Madras Presidency: Hollanda Malabari (Cochin) ve Koromandel kiyisi (Tuticorin, Negapatam)
+				add_state_core = 320   # French India: Pondicherry
+				add_state_core = 523   # Papua (AST)
+				add_state_core = 1073   # Interior Papua (AST)
+				add_state_core = 979   # New Guinea (AST)
+			}
+		}
+	}
+}

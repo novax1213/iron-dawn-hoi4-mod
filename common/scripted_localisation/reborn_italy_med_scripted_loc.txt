@@ -1,0 +1,9 @@
+defined_text = {
+	name = GetRebornImStatus
+	text = { trigger = { exists = no } localization_key = REBORN_IM_S_GONE }
+	text = { trigger = { is_subject_of = ITA } localization_key = REBORN_IM_S_OURS }
+	text = { trigger = { has_war_with = ITA } localization_key = REBORN_IM_S_WAR }
+	text = { trigger = { is_subject = yes } localization_key = REBORN_IM_S_SUBJECT }
+	text = { trigger = { is_in_faction = yes NOT = { is_in_faction_with = ITA } } localization_key = REBORN_IM_S_BLOC }
+	text = { localization_key = REBORN_IM_S_FREE }
+}

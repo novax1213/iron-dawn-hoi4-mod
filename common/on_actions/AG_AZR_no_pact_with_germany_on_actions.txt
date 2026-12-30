@@ -1,0 +1,57 @@
+on_actions = {
+
+	on_join_faction = {
+		effect = {
+			if = {
+				limit = {
+					tag = AZR
+					has_idea = IRON_DAWN_AZR_no_pact_with_germany
+					is_in_faction_with = GER
+				}
+				leave_faction = yes
+			}
+			if = {
+				limit = {
+					tag = GER
+					AZR = {
+						has_idea = IRON_DAWN_AZR_no_pact_with_germany
+						is_in_faction_with = GER
+					}
+				}
+				AZR = {
+					if = {
+						limit = { is_faction_leader = yes }
+						remove_from_faction = GER
+					}
+					else = {
+						leave_faction = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_AZR = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_idea = IRON_DAWN_AZR_no_pact_with_germany }
+				}
+				add_ideas = IRON_DAWN_AZR_no_pact_with_germany
+			}
+			if = {
+				limit = {
+					has_idea = IRON_DAWN_AZR_no_pact_with_germany
+					is_in_faction_with = GER
+				}
+				if = {
+					limit = { is_faction_leader = yes }
+					remove_from_faction = GER
+				}
+				else = {
+					leave_faction = yes
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,22 @@
+defined_text = {
+	name = GetRebornFraWwState
+	text = { trigger = { has_war_with = GER } localization_key = REBORN_FRA_WW_STATE_WAR }
+	text = { trigger = { check_variable = { reborn_fra_ww_weeks > 0 } } localization_key = REBORN_FRA_WW_STATE_FADING }
+	text = { localization_key = REBORN_FRA_WW_STATE_NONE }
+}
+defined_text = {
+	name = GetRebornFraWwPenalty
+	text = { trigger = { check_variable = { reborn_fra_ww_months > 0 } } localization_key = REBORN_FRA_WW_PENALTY }
+	text = { localization_key = REBORN_FRA_WW_PENALTY_NONE }
+}
+defined_text = {
+	name = GetRebornFraWwRallyCd
+	text = { trigger = { check_variable = { reborn_fra_ww_cd_rally > 0 } } localization_key = REBORN_FRA_WW_RALLY_WAIT }
+	text = { localization_key = REBORN_FRA_WW_READY }
+}
+defined_text = {
+	name = GetRebornFraWwHomeCd
+	text = { trigger = { has_country_flag = reborn_fra_ww_home_active } localization_key = REBORN_FRA_WW_HOME_RUNNING }
+	text = { trigger = { check_variable = { reborn_fra_ww_cd_home > 0 } } localization_key = REBORN_FRA_WW_HOME_WAIT }
+	text = { localization_key = REBORN_FRA_WW_READY }
+}

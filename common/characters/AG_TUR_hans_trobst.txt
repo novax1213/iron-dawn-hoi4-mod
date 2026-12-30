@@ -1,0 +1,38 @@
+characters={
+
+	IRON_DAWN_TUR_hans_trobst={
+		name=IRON_DAWN_TUR_hans_trobst
+
+		portraits={
+			army={
+				large="GFX_portrait_IRON_DAWN_TUR_hans_trobst"
+				small="GFX_idea_IRON_DAWN_TUR_hans_trobst"
+			}
+		}
+
+		advisor={
+			slot = army_chief
+			idea_token = IRON_DAWN_TUR_hans_trobst
+			allowed = {
+				original_tag = TUR
+			}
+			traits = {
+				army_chief_morale_1
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+
+		corps_commander={
+			traits={ infantry_officer trait_mountaineer war_hero trait_TUR_kemalist_champion }
+			skill=4
+			attack_skill=4
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=-1
+		}
+	}
+}

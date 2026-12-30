@@ -1,0 +1,16 @@
+# Iron Dawn: keep the New Spain name and flag, and follow the ruling ideology
+on_actions = {
+	on_weekly_CUB = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = CUB
+					has_country_flag = iron_dawn_nsp_formed
+					is_subject = no
+					has_civil_war = no
+				}
+				iron_dawn_nsp_set_tag = yes
+			}
+		}
+	}
+}

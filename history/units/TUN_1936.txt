@@ -1,0 +1,62 @@
+##### Division Templates #####
+division_template = {
+	name = "Liwa' Mushaa"
+    is_locked = yes		
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+	}
+	support = {
+		
+	}
+}
+
+division_template = {
+	name = "Liwa' Almidfaeia"	
+    is_locked = yes	
+	regiments = {
+		artillery_brigade = { x = 0 y = 0 }
+		artillery_brigade = { x = 0 y = 1 }
+		artillery_brigade = { x = 1 y = 0 }
+		artillery_brigade = { x = 1 y = 1 }
+	}
+	support = {
+		
+	}
+}
+
+units = {
+    division= {
+		name = "4e Régiment de tirailleurs"
+		location = 11969
+		division_template = "Liwa' Mushaa"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+    division= {
+		name = "8e Régiment de tirailleurs"
+		location = 4163
+		division_template = "Liwa' Mushaa"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+    division= {
+		name = "4e Régiment de zouaves"
+		location = 7005
+		division_template = "Liwa' Mushaa"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+
+    division= {
+		name = "62e Régiment d'artillerie d'Afrique"
+		location = 11921
+		division_template = "Liwa' Almidfaeia"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+	}
+}

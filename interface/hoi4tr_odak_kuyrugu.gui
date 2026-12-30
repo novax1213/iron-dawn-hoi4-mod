@@ -1,0 +1,355 @@
+# HOI4TR odak kuyrugu (v9, 12.12.2026). Script: common/scripted_guis/hoi4tr_odak_kuyrugu_scripted_gui.txt
+# Agactaki + dugmeleri: interface/hoi4tr_odak_kuyrugu_agac.gui (uretilmis), sprite: interface/hoi4tr_odak_kuyrugu.gfx
+# Iron Dawn | Orders panel
+guiTypes = {
+	# Odak ekraninin sag ustundeki ac/kapa dugmesi
+	containerWindowType = {
+		name = "hoi4tr_oq_button_window"
+		position = { x = -188 y = 46 }
+		size = { width = 160 height = 40 }
+		orientation = UPPER_RIGHT
+		moveable = no
+		clipping = no
+
+		buttonType = {
+			name = "hoi4tr_oq_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_id_oq_open"
+			buttonText = "HOI4TR_OQ_BUTTON"
+			shortcut = "CTRL+G"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_BUTTON_TT"
+			clicksound = click_default
+		}
+	}
+
+	# Kuyruk durduruldugunda (iptal veya elle duraklatma) sag ustte gorunen ayri devam dugmesi
+	containerWindowType = {
+		name = "hoi4tr_oq_resume_window"
+		position = { x = -319 y = 46 }
+		size = { width = 125 height = 40 }
+		orientation = UPPER_RIGHT
+		moveable = no
+		clipping = no
+
+		buttonType = {
+			name = "hoi4tr_oq_resume_btn"
+			position = { x = 0 y = 0 }
+			spriteType = "GFX_id_oq_resume"
+			buttonText = "HOI4TR_OQ_RESUME"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_PAUSE_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "hoi4tr_oq_panel_window"
+		position = { x = -470 y = 84 }
+		size = { width = 450 height = 594 }
+		orientation = UPPER_RIGHT
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_id_oq_panel"
+		}
+
+		instantTextboxType = {
+			name = "hoi4tr_oq_title"
+			position = { x = 64 y = 15 }
+			font = "hoi_24header"
+			text = "HOI4TR_OQ_TITLE"
+			maxWidth = 230
+			maxHeight = 30
+			format = left
+			fixedsize = yes
+		}
+
+		buttonType = {
+			name = "hoi4tr_oq_close"
+			position = { x = -47 y = 15 }
+			spriteType = "GFX_id_oq_close"
+			orientation = UPPER_RIGHT
+			pdx_tooltip = "HOI4TR_OQ_CLOSE_TT"
+			clicksound = click_close
+		}
+
+		instantTextboxType = {
+			name = "hoi4tr_oq_help"
+			position = { x = 21 y = 56 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_HELP"
+			maxWidth = 400
+			maxHeight = 37
+			format = left
+			fixedsize = yes
+		}
+
+		instantTextboxType = {
+			name = "hoi4tr_oq_summary"
+			position = { x = 21 y = 106 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_SUMMARY"
+			maxWidth = 258
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+
+		buttonType = {
+			name = "hoi4tr_oq_sort_btn"
+			position = { x = 288 y = 99 }
+			spriteType = "GFX_id_oq_sort"
+			buttonText = "HOI4TR_OQ_SORT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_SORT_TT"
+			clicksound = click_default
+		}
+
+		containerWindowType = {
+			name = "oqd_browser_box"
+			position = { x = 16 y = 136 }
+			size = { width = 420 height = 382 }
+			verticalScrollbar = "id_oq_vertical"
+			scroll_wheel_factor = 40
+			clipping = yes
+			background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+			gridboxType = {
+				name = "oqd_browser_grid"
+				position = { x = 2 y = 2 }
+				size = { width = 396 height = 100%% }
+				slotsize = { width = 396 height = 46 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+		containerWindowType = {
+			name = "hoi4tr_oq_queue_box"
+			position = { x = 16 y = 136 }
+			size = { width = 420 height = 382 }
+			verticalScrollbar = "id_oq_vertical"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+			clipping = yes
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_window_transparent"
+			}
+			gridboxType = {
+				name = "hoi4tr_oq_queue_grid"
+				position = { x = 2 y = 2 }
+				size = { width = 396 height = 100%% }
+				slotsize = { width = 396 height = 54 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+		instantTextboxType = {
+			name = "oqd_browser_empty"
+			position = { x = 30 y = 158 }
+			font = "hoi_16mbs"
+			text = "IRON_DAWN_OQ_BROWSER_EMPTY"
+			maxWidth = 380
+			maxHeight = 60
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "oqd_browser_toggle"
+			position = { x = 153 y = 539 }
+			quadTextureSprite = "GFX_id_oq_browse"
+			buttonText = "IRON_DAWN_OQ_BROWSER"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "IRON_DAWN_OQ_BROWSER_TT"
+			clicksound = click_default
+		}
+
+		instantTextboxType = {
+			name = "hoi4tr_oq_queue_empty"
+			position = { x = 30 y = 158 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_QUEUE_EMPTY"
+			maxWidth = 390
+			maxHeight = 100
+			format = left
+			fixedsize = yes
+		}
+		instantTextboxType = {
+			name = "hoi4tr_oq_unsupported"
+			position = { x = 30 y = 250 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_UNSUPPORTED"
+			maxWidth = 390
+			maxHeight = 80
+			format = left
+			fixedsize = yes
+		}
+
+		buttonType = {
+			name = "hoi4tr_oq_pause_btn"
+			position = { x = 18 y = 539 }
+			spriteType = "GFX_id_oq_pause"
+			buttonText = "HOI4TR_OQ_PAUSE_TXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_PAUSE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_continue_btn"
+			position = { x = 18 y = 539 }
+			spriteType = "GFX_id_oq_pause"
+			buttonText = "HOI4TR_OQ_RESUME"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_PAUSE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_hide_btn"
+			position = { x = 153 y = 539 }
+			spriteType = "GFX_id_oq_browse"
+			buttonText = "HOI4TR_OQ_HIDE_TXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_HIDE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_show_btn"
+			position = { x = 153 y = 539 }
+			spriteType = "GFX_id_oq_browse"
+			buttonText = "HOI4TR_OQ_SHOW_TXT"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_HIDE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_clear_btn"
+			position = { x = 309 y = 539 }
+			spriteType = "GFX_id_oq_clear"
+			buttonText = "HOI4TR_OQ_CLEAR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "HOI4TR_OQ_CLEAR_TT"
+			clicksound = click_default
+		}
+	}
+
+	# Kuyruk satiri. Dinamik liste: hoi4tr_oq_v = odak indeksi, hoi4tr_oq_i = sira.
+	# [no] [simge] [ad / durum] [basa] [yukari/asagi] [sil]
+	containerWindowType = {
+		name = "hoi4tr_oq_q_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 396 height = 54 }
+		background = { name = "Background" quadTextureSprite = "GFX_id_oq_row" }
+		clipping = no
+		instantTextboxType = {
+			name = "hoi4tr_oq_q_no"
+			position = { x = 0 y = 17 }
+			font = "hoi_18mbs"
+			text = "HOI4TR_OQ_Q_NO"
+			maxWidth = 30
+			maxHeight = 20
+			format = centre
+			fixedsize = yes
+		}
+		iconType = {
+			name = "hoi4tr_oq_q_icon"
+			position = { x = 30 y = 4 }
+			spriteType = "GFX_goal_unknown"
+			scale = 0.5
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "hoi4tr_oq_q_name"
+			position = { x = 84 y = 8 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_NAME"
+			maxWidth = 210
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		instantTextboxType = {
+			name = "hoi4tr_oq_q_status"
+			position = { x = 84 y = 28 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_Q_STATUS"
+			maxWidth = 210
+			maxHeight = 20
+			format = left
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "hoi4tr_oq_q_front"
+			position = { x = 299 y = 13 }
+			spriteType = "GFX_id_oq_front"
+			pdx_tooltip = "HOI4TR_OQ_FRONT_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_q_up"
+			position = { x = 328 y = 3 }
+			spriteType = "GFX_id_oq_up"
+			pdx_tooltip = "HOI4TR_OQ_UP_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_q_down"
+			position = { x = 328 y = 28 }
+			spriteType = "GFX_id_oq_down"
+			pdx_tooltip = "HOI4TR_OQ_DOWN_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "hoi4tr_oq_q_remove"
+			position = { x = 358 y = 12 }
+			spriteType = "GFX_id_oq_bin"
+			pdx_tooltip = "HOI4TR_OQ_REMOVE_TT"
+			clicksound = click_default
+		}
+	}
+	containerWindowType = {
+		name = "oqd_browser_row"
+		size = { width = 396 height = 46 }
+		background = { name = "Background" quadTextureSprite = "GFX_id_oq_pick" }
+		iconType = {
+			name = "oqd_browser_icon"
+			position = { x = 8 y = 3 }
+			spriteType = "GFX_goal_unknown"
+			scale = 0.42
+			alwaystransparent = yes
+		}
+		instantTextboxType = {
+			name = "oqd_browser_name"
+			position = { x = 55 y = 10 }
+			font = "hoi_16mbs"
+			text = "HOI4TR_OQ_NAME"
+			maxWidth = 205
+			maxHeight = 30
+			fixedsize = yes
+		}
+		buttonType = {
+			name = "oqd_browser_add"
+			position = { x = 272 y = 6 }
+			quadTextureSprite = "GFX_id_oq_add"
+			buttonText = "IRON_DAWN_OQ_ADD"
+			buttonFont = "hoi_16mbs"
+			clicksound = click_default
+		}
+	}
+
+
+    extendedScrollbarType = {
+        name = "id_oq_vertical"
+        position = { x = -3 y = 0 }
+        size = { width = 18 height = 18 }
+        startValue = 0
+        orientation = upper_right
+        origo = upper_right
+        smooth_scrolling = 0.25
+        background = { name = "Background" quadTextureSprite = "GFX_scrollbar_vertical_bg" }
+        slider = { name = "Slider" quadTextureSprite = "GFX_id_oq_thumb" position = { x = 0 y = 0 } }
+        track = { name = "Track" quadTextureSprite = "GFX_scroll_track" position = { x = 3 y = 0 } alwaystransparent = yes }
+        decreaseButton = { name = "Decrease" quadTextureSprite = "GFX_id_oq_scrollup" position = { x = 2 y = 3 } }
+        increaseButton = { name = "Increase" quadTextureSprite = "GFX_id_oq_scrolldown" position = { x = -16 y = -18 } }
+    }
+}

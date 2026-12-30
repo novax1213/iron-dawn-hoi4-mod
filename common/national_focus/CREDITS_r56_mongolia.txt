@@ -1,0 +1,754 @@
+### ROAD TO 56 - MOGOLISTAN ICERIGI
+### Steam Workshop 820260968
+### Aktarim: 20 Eylul 2026
+###
+### Yalnizca MON (Dis Mogolistan) alindi.
+### MEN (Mengjiang / Ic Mogolistan) BILEREK ALINMADI - 86 dosya disarida.
+###
+###
+### KAPSAM
+###     R56'nin 28.644 dosyasi tarandi. Iki olcutle secildi:
+###       1. dosya adinda MON / mongol gecenler          -> 185 dosya
+###       2. icerigi agirlikli MON olanlar               -> incelendi, asagida
+###     Sonuc: 170 dosya oldugu gibi kopyalandi, 3 dosya birlestirildi,
+###     12 bayrak bilerek alinmadi, 2 dosya paylasimli kaynaklardan ayiklandi.
+###
+###     Aktarilan toplam: 190 dosya, 10,5 MB
+###         common/national_focus   3 dosya  282 KB  (297 odakli Mongolia_focus)
+###         common/decisions        2 dosya  239 KB
+###         events                  1 dosya  188 KB
+###         common/ideas            1 dosya   61 KB
+###         common/characters       1 dosya   43 KB  (birlestirildi)
+###         gfx/event_pictures     20 dosya  3,0 MB
+###         gfx/interface          73 dosya  2,9 MB
+###         gfx/leaders            27 dosya  2,4 MB  (portreler)
+###         gfx/flags              21 dosya  154 KB  (yeni kozmetik bayraklar)
+###         sound/mon              20 dosya  410 KB  (Mogolca birlik seslendirmesi)
+###         localisation            3 dosya  293 KB
+###
+###
+### ODAK AGACI
+###     common/national_focus/mongolia.txt - 12.393 satir, 297 odak,
+###     agac id: Mongolia_focus, MON icin oncelik 10.
+###     Vanilla'da Mogolistan'in kendi agaci yok (paylasimli SEA/genel agaci
+###     kullaniyordu), AGORA da MON agaci tanimlamiyor. Yani cakisma yok,
+###     bu agac dogrudan devreye giriyor.
+###
+###
+### KARAKTER BIRLESTIRME  (common/characters/MON.txt)
+###     Uc kaynak birlestirildi, dosya AGORA'nin ve vanilla'nin MON.txt'sini
+###     golgeliyor:
+###         Road to 56          45 karakter  (39 danisman, 9 lider,
+###                                           10 KOLORDU KOMUTANI)
+###         AGORA'ya ozel       19 karakter  (R56'da olmayanlar)
+###         agorasubmod          9 danisman  (bizim ekledigimiz)
+###         atlanan              3 karakter  (asagida)
+###         TOPLAM              73 karakter
+###
+###     Oncesinde Mogolistan'in TEK askeri vardi (Choibalsan, field marshal)
+###     ve hic kolordu komutani yoktu. R56 bu boslugu dolduruyor.
+###
+###     ATLANAN 3 KARAKTER - ayni tag iki kaynakta vardi, R56'ninki secildi:
+###         MON_jamsrang_tseren    bizim ekledigimiz danisman; R56'nin
+###                                surumu gercek tarihi kunye ve portre
+###                                tasiyor. Bizim icin kullanicinin cizdigi
+###                                "Jamsrang Tseren.png" artik kullanilmiyor.
+###         (diger ikisi AGORA ile R56 arasinda ayni tag)
+###
+###     Sonuc dogrulandi: 75 MON karakterinin HICBIRI cift tanimli degil,
+###     69 idea_token'in hicbiri cakismiyor. (Suudi Arabistan aktariminda
+###     yasadigimiz "Multiple character have the tag" hatasi burada yok.)
+###
+###
+### BAYRAKLAR
+###     R56'nin 21 yeni bayragi alindi: MON_BOGD_KHANATE, MON_GREATER,
+###     MON_ANCOM_COMMUNE, MON_SOV_REPUBLIC, MON_ONE_UNION, MON_CHI ve
+###     bunlarin ideoloji surumleri. Odak agacinin kozmetik tag'leri icin
+###     gerekliler.
+###
+###     AGORA'nin dort temel MON bayragi KORUNDU (democratic, fascism,
+###     neutrality, communism - buyuk/orta/kucuk, 12 dosya). AGORA bunlari
+###     bilerek yeniden cizmis ve arayuzun geri kalaniyla uyumlu; R56'ninkini
+###     almak onlari ezerdi.
+###
+###
+### PAYLASIMLI DOSYALARDAN AYIKLANANLAR
+###     R56'nin bazi Mogol icerigi butun oyunu kapsayan dosyalarin icinde.
+###     O dosyalari komple almak diger ulkeleri de ezerdi, o yuzden yalniz
+###     Mogol kismi cikarilip kendi dosyamiza yazildi:
+###
+###     common/countries/AGORA_R56_MON_cosmetic.txt
+###         R56'nin cosmetic.txt dosyasindan 6 Mogol kozmetik tag'i.
+###     interface/AGORA_R56_MON_portraits.gfx
+###         r56_ideas_advisors.gfx, _leader_portraits.gfx ve
+###         _r56_leader_portraits.gfx dosyalarindan 21 sprite tanimi.
+###
+###
+### KAYNAKTAKI UC HATA - DUZELTILDI
+###     Aktarim sirasinda cikan uc eksik sprite referansi bizim degil,
+###     kaynagin hatasiydi:
+###
+###     1. R56 kendi sprite'ini GFX_portrait_mon_bat_ochiryn_eldev_ochir
+###        diye tanimlayip GFX_Portrait_... diye cagiriyor. Buyuk harf.
+###        HOI4 sprite adlari buyuk/kucuk harfe duyarli.
+###        -> dogru ad yazildi, tanim .gfx dosyamiza eklendi.
+###
+###     2. Iki R56 karakteri (MON_khas_ochiryn_luvsandorj, MON_dashiin_damba)
+###        GFX_kr_portrait_asia_generic_1/2 istiyor. "kr" oneki KaiserreduX
+###        modundan; o mod kurulu degil, sprite hicbir yerde tanimli degil.
+###        -> vanilla karsiliklariyla degistirildi:
+###           GFX_Portrait_Asia_Generic_1 / _2
+###           GFX_idea_generic_communist_revolutionary_asian_2d
+###           GFX_idea_generic_democratic_reformer_asian_2d
+###
+###     3. AGORA'nin MON_mingzhu_zhanshan karakteri
+###        GFX_portrait_Mingzhu_Zhanshan istiyor ama AGORA o sprite'i hic
+###        tanimlamamis.
+###        -> GFX_Portrait_Asia_Generic_3 ile degistirildi.
+###
+###     Sonuc: MON.txt'nin istedigi 52 sprite'in 52'si de tanimli.
+###
+###
+### EYALET BOLUNMESI KORUNDU
+###     R56 de history/states/330-Mongolia.txt gonderiyor ve o dosya
+###     eyaleti 14 vilayetlik haliyle tanimliyor. Alsaydik ayni gun
+###     yaptigimiz 5 -> 12 eyalet bolunmesi geri alinirdi.
+###     -> BIZIM surumumuz korundu. R56'nin tek anlamli eklentisi olan
+###        add_claim_by = CHI satiri bizimkine tasindi.
+###     Dogrulandi: 330 Tov 4 vilayet, 1123 Zavkhan 5, 1127 Dornogovi 7,
+###     1129 Dornod 9 - bolunme yerinde.
+###
+###
+### TARIH DOSYASI
+###     history/countries/MON - Mongolia.txt
+###     R56'nin dosyasi temel alindi (42 recruit_character), uzerine
+###     MON.txt'de olup R56'da kayitli olmayan 31 karakterin kaydi eklendi.
+###     Toplam 73 karakter kayitli. recruit_character olmadan karakterler
+###     oyunda gorunmuyor - bu hatayi bir kez yasadik.
+###
+###
+### ALINMAYANLAR
+###     MEN / Mengjiang - 86 dosya
+###         Kullanici "sadece Mogol" dedi. Ic Mogolistan ayri bir tag ve
+###         AGORA'nin Cin icerigine dokunur.
+###
+###     common/on_actions/r56_on_actions.txt icindeki 20 MON atifi
+###         5000+ satirlik paylasimli dosya; Mogol kisimlari genel
+###         on_action'larin icine gomulu, temiz ayiklanamiyor. Dosyayi
+###         komple almak butun oyunun on_action'larini ezerdi.
+###         Sonuc: R56'nin bazi Mogol olaylari tetiklenmeyebilir.
+###         Oyun turunda error.log'a bakilmali.
+###
+###     events/SEA_Japan.txt, common/decisions/JAP.txt,
+###     common/achievements, common/bookmarks, common/game_rules
+###         Icinde MON gecen ama agirligi baska ulkelere ait dosyalar.
+###         Alinmadi.
+###
+###
+### BAKIM NOTU
+###     common/characters/MON.txt ve history/countries/MON - Mongolia.txt
+###     uc kaynagin birlesimi. R56 veya AGORA guncellenirse elden gecmeli.
+###     Uretim betikleri: scratchpad/r56_mon_al.py, r56_mon_onar.py
+###
+###
+### ILK OYUN TURUNDAN SONRA - EKSIK BAGIMLILIKLAR TAMAMLANDI
+###     Aktarimdan sonraki ilk turda error.log ~290 satir verdi. Hepsi ayni
+###     kokten geliyordu: R56'nin Mogol icerigi, butun oyunu kapsayan
+###     paylasimli dosyalarda tanimli seylere dayaniyor ve o dosyalari
+###     komple almak diger ulkeleri ezerdi. Gereken parcalar tek tek
+###     ayiklandi.
+###
+###     ~250 satir  "Missing icon for focus: MON_*" ve "Missing icon shine"
+###         Odak agaci 264 ikon istiyor, sprite tanimlari R56'nin
+###         r56_goals.gfx ve r56_goals_shine.gfx dosyalarinda.
+###         -> interface/AGORA_R56_MON_goals.gfx  (404 tanim)
+###         -> 183 ikon dokusu ayrica kopyalandi
+###         Sonuc: 264 ikonun 264'u tanimli, shine'lari da tam, 807 doku
+###         referansinin hicbiri eksik degil.
+###
+###      16 satir  "Unknown effect-type: r56_state_category_level_up"
+###         -> common/scripted_effects/AGORA_R56_MON_effects.txt
+###
+###      12 satir  "Unknown trigger-type: is_core_or_compliance_30"
+###         -> common/scripted_triggers/AGORA_R56_MON_triggers.txt
+###
+###       4 satir  "Unknown technology category cat_r56_guerilla_warfare"
+###         -> common/technology_tags/AGORA_R56_MON_tech_category.txt
+###
+###       1 satir  "Malformed token: MON_imperialist_ambitions"
+###         Bir gorus degistiricisi.
+###         -> common/opinion_modifiers/AGORA_R56_MON_opinion.txt
+###
+###       2 satir  gecersiz ideoloji
+###         R56 the_peoples_tutelage ve monarchical_theocracy adinda iki
+###         ozel ideoloji tanimliyor, ama bunlar butun oyunun ideoloji
+###         dosyasinin (common/ideologies/00_ideologies.txt) icinde. O
+###         dosyayi golgelemek her ulkenin ideolojilerini etkilerdi.
+###         -> iki karakterin ideolojisi vanilla karsiliklariyla degistirildi:
+###            the_peoples_tutelage  -> despotism
+###            monarchical_theocracy -> oligarchism
+###
+###       2 satir  eksik doku r56_generic_pilot_asia_8.dds
+###         MON adini tasimadigi icin ilk taramaya girmemisti.
+###         -> gfx/interface/ideas/generic/advisors/ altina kopyalandi
+###
+###       3 satir  elephantry cift tanimli + destek birimi degil
+###         AGORA cavalry.txt'de elephantry'yi SUVARI birimi olarak
+###         tanimliyor; vanilla ise recon.txt'de DESTEK birimi olarak.
+###         AGORA recon.txt'yi elephantry'siz golgeledigi icin destek
+###         surumu kayboluyordu; onceki turda geri koymustuk ama AGORA'nin
+###         cavalry.txt'si alfabetik olarak sonra yuklenip uzerine yaziyordu.
+###         Ikisi ust uste binince motor hem "duplicate subunit definition"
+###         hem "Duplicate subunit category" veriyordu.
+###         -> AGORA'nin cavalry.txt'si golgelendi, elephantry blogu
+###            cikarildi. Artik tek tanim var ve destek birimi.
+###            Bu ayni zamanda afghanistan.txt'deki
+###            "Subunit is not of support type" hatasini da bitiriyor.
+###
+###
+### DUZELTILMEYENLER
+###     9 satir  sahip olunmayan DLC - modla ilgisi yok
+###     5 satir  ugc_*.mod gecersiz supported_version
+###              Steam bu dosyalari kendi uretiyor, duzeltsek de geri
+###              donuyorlar. Bes mod da playsette degil, yuklenmiyorlar.
+###     r56_on_actions.txt icindeki 20 MON atifi - hala alinmadi
+###
+###
+### IKINCI OYUN TURU - BAGIMLILIK KUYRUGU KAPATILDI
+###     Ilk turda ~250 ikon hatasi cozuldu, geriye R56'nin paylasimli
+###     dosyalarinda tanimli 38 sembol kaldi. Hepsi dogru sarmaliyla
+###     ayiklandi; hicbir paylasimli dosya komple alinmadi.
+###
+###     common/opinion_modifiers/AGORA_R56_MON_opinion.txt      4 tanim
+###         MON_imperialist_ambitions, MON_forced_aid,
+###         MON_administrative_cooperation, LIT_close_ties
+###         NOT: ilk denememde sarmali (opinion_modifiers = { })
+###         unutmustum, motor "Unexpected token" verdi. Duzeltildi.
+###     common/modifiers/AGORA_R56_MON_static.txt               2 tanim
+###         MON_central_asian_self_determination, JAP_pro_mongol_propaganda
+###     common/country_leader/AGORA_R56_MON_traits.txt         11 tanim
+###         strongman, sick, out_of_office_trait, stalin_of_mongolia,
+###         chairwoman, army_connections, great_council, provisional_regime,
+###         r56_trait_opposed_to_democracy / _fascism / _communism
+###     common/dynamic_modifiers/AGORA_R56_MON_dynamic.txt      2 tanim
+###         r56_military_exercises, r56_local_development
+###     common/technology_tags/AGORA_R56_MON_tech_category.txt  9 tanim
+###         cat_r56_guerilla_warfare, armored_cars_tech,
+###         r56_mountain_infantry_tech, winter_clothing_tech,
+###         r56_desert_infantry_tech, summer_clothing_tech,
+###         torpedo_equipment, cl_tech, steel_tech
+###     common/state_category/developed_rural.txt               1 tanim
+###     common/decisions/AGORA_R56_MON_decision.txt             1 tanim
+###         cite_an_airborne_unit
+###     common/technologies/AGORA_R56_MON_techs.txt             6 tanim
+###         improved_militia, good_old_new_ways,
+###         optimized_infantry_formations, specialized_crews,
+###         etax_doctrine, camo
+###         Hepsi gizli teknoloji (research_cost 0, folder yok); odak agaci
+###         yalnizca tamamlanma kontrolu icin kullaniyor. Dayandiklari
+###         "militia" alt birimi zaten tanimli, kontrol edildi.
+###     common/ideologies/AGORA_R56_MON_ideologies.txt          2 tanim
+###         social_nationalism ve monarchical_theocracy, ikisi de
+###         neutrality grubunun alt tipi. Butun oyunun ideoloji dosyasi
+###         ezilmedi, yalniz bu iki tip eklendi.
+###
+###
+### ELEPHANTRY - GERI ALINDI
+###     Onceki turda AGORA'nin cavalry.txt'sini golgeleyip elephantry'yi
+###     DESTEK birimi yapmistim. Bu, Afganistan odak agacindaki 1 hatayi
+###     cozdu ama Suudi Arabistan (8) ve Hindistan (8) odak agaclarinda
+###     "Subunit is of support type: elephantry" diye 16 YENI hata acti -
+###     o iki agac onu normal tabur olarak istiyor.
+###     -> Golge kaldirildi, AGORA'nin suvari surumu gecerli.
+###        16 hata yerine 1 hata. Net kazanc.
+###     Dosyalar .geri_alindi_ ekiyle duruyor, silinmedi.
+###
+###
+### MENGJIANG ARTIKLARI
+###     common/decisions/MON.txt icinde Ic Mogolistan odaklarini soran
+###     9 satir vardi (has_completed_focus = MEN_*). MEN'i almadigimiz
+###     icin motor "Invalid focus scripted in trigger" veriyordu.
+###     O 9 satir kaldirildi. Ilgili kararlar artik MEN sarti aramiyor.
+###
+###
+### HALA ACIK
+###     r56_on_actions.txt icindeki 20 MON atifi (5000+ satirlik paylasimli
+###     dosya, temiz ayiklanamiyor).
+###     R56'nin the_peoples_tutelage ve monarchical_theocracy ideolojilerini
+###     kullanan iki KARAKTER despotism/oligarchism'e cevrilmisti; ideoloji
+###     artik tanimli oldugu icin istenirse geri alinabilir.
+###
+###
+### UCUNCU TUR - KENDI AYIKLAMA HATALARIM
+###     Onceki turda 38 sembolu aldim ama uc tanesini yanlis sarmaladim.
+###     Uctan ikisi tek satir hata verdi, ucuncusu yuzlerce.
+###
+###     1. Ideolojiler - "Duplicate database id neutrality"
+###        Iki alt tipi AYRI AYRI neutrality bloguna koymusum:
+###            ideologies = { neutrality = { types = { A } }
+###                           neutrality = { types = { B } } }
+###        Motor ayni kimligi iki kez gorunce hata verdi.
+###        -> tek neutrality blogunda birlestirildi.
+###
+###     2. Karar - "Unknown category: cite_an_airborne_unit"
+###        HOI4 kararlari kategori icinde olmali:
+###            <kategori> = { <karar> = { ... } }
+###        Ben karari kategorisiz yazmisim. Kaynakta ABC_army_effort
+###        kategorisinin icindeymis.
+###        -> sarmal eklendi, kategori tanimi da R56'dan alindi.
+###
+###     3. Teknolojiler - yuzlerce satir
+###        etax_doctrine ve camo, bizde olmayan kategori ve klasorlere
+###        dayaniyor: r56_special_research_division, etax_folder, camo_tech.
+###        Ikisi de yalnizca birer "invalid database object" uyarisini
+###        kapatmak icin alinmisti; karsiliginda yuzlerce satir hata
+###        urettiler. Kotu takas.
+###        -> ikisi cikarildi. Kalan dort teknoloji (improved_militia,
+###           good_old_new_ways, optimized_infantry_formations,
+###           specialized_crews) klasorsuz ve sorunsuz.
+###        BEDEL: etax_doctrine ve camo icin ikiser satir "invalid database
+###        object" uyarisi geri geliyor. Yuzlerce yerine iki satir.
+###
+###
+### BEKLENEN SON DURUM
+###     Modla ilgili kalan hatalar:
+###         1 satir  elephantry (Afganistan agaci destek birimi istiyor;
+###                  Suudi ve Hint agaclarindaki 16 hata yerine bu 1)
+###         2 satir  recruit_character (onceki turlarda bilerek birakildi)
+###         2 satir  etax_doctrine / camo invalid database object
+###     Modla ilgisi olmayanlar:
+###         9 satir  sahip olunmayan DLC
+###         5 satir  ugc_*.mod supported_version (Steam uretiyor)
+###         1 satir  loc anahtar cakismasi ozeti
+###
+###
+### DORDUNCU TUR
+###
+###     1. YEDEK DOSYALAR MODUN ICINDE OKUNUYORDU  <-- en onemli bulgu
+###        HOI4'un bazi common/ klasorleri dosya uzantisina BAKMADAN her
+###        seyi ayristiriyor. Oturum boyunca birakilan 45 adet .bak_ dosyasi
+###        modun icindeydi ve common/ideologies'teki biri acikca hata verdi:
+###            "Duplicate database id neutrality ... in file:
+###             AGORA_R56_MON_ideologies.txt.bak_20260920_230417"
+###        Digerleri de sessizce ayristiriliyor olabilirdi.
+###        -> 45 yedegin hepsi mod klasorunun DISINA tasindi:
+###           Documents/Paradox Interactive/Hearts of Iron IV/agorasubmod_yedekler/
+###        BUNDAN SONRA: bu modda yedek dosyalar asla mod klasorunun icinde
+###        birakilmamali.
+###
+###     2. IDEOLOJI EKLEMEK MUMKUN DEGILMIS
+###        HOI4 ideoloji gruplarini BIRLESTIRMIYOR. Ayri bir dosyada
+###        `ideologies = { neutrality = { types = { ... } } }` yazmak,
+###        vanilla'nin neutrality tanimiyla cakisiyor: "Duplicate database id".
+###        Bir gruba alt tip eklemenin tek yolu butun 00_ideologies.txt'yi
+###        ezmek, o da her ulkeyi etkiler.
+###        -> dosya kaldirildi. Uc referans gecerli ideolojilerle degistirildi:
+###             monarchical_theocracy -> despotism
+###             social_nationalism    -> oligarchism
+###           (secilen adlar oyundaki neutrality alt tipleri arasindan
+###            dogrulanarak alindi)
+###
+###     3. map/buildings.txt sonunda fazladan bos satir
+###        AGORA'nin dosyasi satir sonu KARAKTERI OLMADAN bitiyor; benim
+###        uretimim sonuna satir sonu koyuyordu; motor o bos son satiri
+###        "invalid arguments count" diye okuyordu. Kaldirildi.
+###
+###     4. influence_icon texticon'u - yuzlerce satir
+###        R56'nin Mogol metinleri bu simgeyi kullaniyor, tanimi
+###        r56_texticons.gfx ve r56e_texticons.gfx icinde.
+###        -> interface/AGORA_R56_MON_texticons.gfx (2 tanim)
+###           gfx/texticons/influence_icon.dds kopyalandi
+###
+###     5. MON tarih dosyasinda set_technology
+###        Onceki turda cikardigim etax_doctrine ve camo teknolojilerini
+###        istiyordu. Iki satir kaldirildi.
+###
+###
+### ==========================================================================
+### IKINCI OYUN TURUNDAN SONRA - AGORA UYARLAMASI
+### 21 Eylul 2026
+### ==========================================================================
+###
+### Kullanici: "cok focuslar mogolda sovieti annexlemek gibi bunlari duzelt
+### abi entegre et modu dedigim sekilde."
+###
+### Sikayet dogruydu ama sebep annexleme degildi. Kok sebep su:
+###
+###     ROAD TO 56 HARITAYI FARKLI KESIYOR.
+###     R56 Tibet'i, Qinghai'yi, Mancurya'yi ve Nepal'i vanilla'dan farkli
+###     boluyor ve kendi yeni eyaletlerini AGORA'nin BASKA yerler icin
+###     kullandigi numaralarla numaraliyor. Mogol odak agaci, olaylari ve
+###     kararlari bu numaralari sabit yaziyor. AGORA'da ayni numara bambaska
+###     bir kitayi gosteriyor.
+###
+###
+### BULUNAN CAKISMALAR  (isimle degil, VILAYET ortusmesiyle olculdu)
+###
+###     numara   R56 bunu kastediyor      AGORA'da bu               dogru karsilik
+###     946      West Xing'an             Paysandu, URUGUAY         715 Liaobei + 610 Jehol
+###     947      Jinzhou                  Tacna-Moquegua, PERU      610 Jehol + 716 Liaoning
+###     1075     Golog                    West Queensland, AVUS.    754 Golog
+###     1091     Gandaki                  Adana, TURKIYE            323 Nepal
+###     1119     Ejin                     Shirvan, AZERBAYCAN       1040 Alxa
+###     1122     Pailingmiao              Mil-Mughan, AZERBAYCAN    1043 Pailingmiao
+###     584      butun Turkmenistan       yalniz Ashkhabad          584 + 832 Tashauz
+###
+###     1119 ve 1122 ozellikle sinsiydi: o numaralari ayni gun Azerbaycan
+###     bolunmesinde biz uretmistik. R56 de ayni numaralari Ic Mogolistan
+###     icin kullaniyordu. Cakisma bizim bolunmemizle dogdu.
+###
+###
+### EN GORUNUR SONUC
+###     common/decisions/MON.txt - "Buyuk Mogolistan kur" karari
+###     sunlari kontrol etmeyi sart kosuyordu:
+###         controls_state = 946    -> Paysandu (Uruguay)
+###         controls_state = 1122   -> Mil-Mughan (Azerbaycan)
+###         controls_state = 1119   -> Shirvan (Azerbaycan)
+###     Yani Buyuk Mogolistan HIC KURULAMIYORDU. Simdi sart listesi
+###     gercek Ic Mogolistan: 616, 746, 621, 611, 612, 761, 715, 610,
+###     1043 Pailingmiao, 1040 Alxa.
+###
+###
+### NASIL ESLESTIRILDI
+###     Isim benzerligine bakilmadi - R56'nin "Golog"u ile AGORA'nin
+###     "Golog"u farkli numaralar tasiyor, isme guvenmek yanlis eslesme
+###     uretirdi. Bunun yerine R56 eyaletinin VILAYET listesi alinip her
+###     vilayetin AGORA'da hangi eyalette oldugu sayildi. Vilayet numaralari
+###     vanilla tabanli oldugu icin iki mod arasinda karsilastirilabilir.
+###     Ortusme oranlari: 584 %100, 1075 %100, 1119 %100, 1122 %100,
+###     946 ve 947 iki eyalete bolunuyor, 1091 %43 (kalani AGORA'da yok).
+###
+###
+### UYGULAMA SIRASI - onemli
+###     Uc dosya bolunme yamasindan ONCEKI yedekten yeniden kuruldu:
+###         1. R56 kimlikleri AGORA karsiliklariyla degistirildi
+###         2. sonra eyalet bolunmesi yamasi uygulandi
+###     Tersi olsaydi R56'nin 1119'u (Ejin) ile bizim 1119'umuz (Shirvan)
+###     birbirine karisirdi - ayni dosyada ikisi de geciyor.
+###
+###     mongolia.txt   7 kimlik cevrildi, 33 bolunme satiri
+###     Mongolia.txt   3 kimlik cevrildi, 28 bolunme satiri
+###     MON.txt       11 kimlik cevrildi, 35 bolunme satiri
+###
+###     Not: 1075 ve 1091'in gectigi listelerde dogru eyalet (754, 323)
+###     zaten yazili oldugu icin yanlis numara silindi, tekrar eklenmedi.
+###
+###
+### TANIMSIZ SOS TAG'I - 14 atif
+###     R56'nin Mogol "Sovyet ic savasina mudahale" kararlari SOS diye bir
+###     tag'e dayaniyor. O tag hicbir yerde tanimli degil: ne vanilla'da,
+###     ne AGORA'da, ne R56'nin kendisinde. R56'nin kendi hatasi.
+###
+###     Vanilla NSB ve AGORA kopan Sovyet tarafini sabit tag'le degil
+###     SOV_breakaway_country_flag bayragiyla isaretler - R56'nin kendi
+###     Mogol odagi da zaten o bayragi kullaniyor. Uc kalipta cevrildi:
+###         AND = { original_tag = SOV  has_war_with = SOS }
+###             -> SOV + bayrakli bir ulkeyle savasta
+###         AND = { original_tag = SOS  has_war_with = SOV }
+###             -> bayrakli + SOV ile savasta
+###         create_wargoal = { target = SOS }
+###             -> bayrakli ulke uzerinde dongu, hedef PREV
+###     Etkilenen kararlar: MON_support_the_sov_leader_loyalists,
+###     MON_allow_volunteer_work ve kardesleri. Onceden hicbiri
+###     acilamiyordu.
+###
+###
+### EKSIK FIKIRLER - 20 tanim
+###     Odaklar ve kararlar tanimsiz fikirlere dokunuyordu.
+###
+###     18 kanun fikri (r56i_laws_social / _gender / _war / _leadership)
+###         Alti odak bunlari veriyor: MON_arm_civil_militia,
+###         MON_limited_research_cooperation,
+###         MON_democratic_foundation_of_mongolia, MON_full_social_equality,
+###         MON_remove_hierarchical_structures, MON_finalize_state_reforms.
+###
+###         R56'da bu fikirler kendi idea slot'larinda duruyor ve o slotlar
+###         butun oyunu kapsayan common/idea_tags/00_idea.txt icinde tanimli.
+###         O dosya AGORA'nin; golgelemek AGORA'nin BUTUN fikir
+###         kategorilerini bizim kopyamizda dondururdu. Alinmadi.
+###         -> 18 kanun vanilla'nin `country` grubuna kondu
+###            (common/ideas/AGORA_R56_MON_laws.txt). add_ideas, has_idea ve
+###            show_ideas_tooltip calisiyor; fikirler kanun yuvasi yerine
+###            ulusal ruh olarak gorunuyor. on_add/on_remove bloklari
+###            original_tag = AFG ile korumali, Mogolistan'da tetiklenmiyor.
+###
+###     ROOT_diplomatic_effort, MEN_mongol_raids
+###         -> common/ideas/AGORA_R56_MON_extra.txt (ikisi de R56'da zaten
+###            `country` grubundaydi, sarmal aynen korundu)
+###         -> GFX_idea_MEN_mongol_raids sprite'i ve dokusu alindi
+###
+###     MON_soviet_nkvd_agents
+###         R56 bu fikri hic tanimlamiyor ama bes yerde remove_ideas /
+###         has_idea ile cagiriyor. Olu atif; bes satir kaldirildi.
+###
+###     31 metin anahtari R56'dan alindi
+###         localisation/english/AGORA_R56_MON_laws_l_english.yml
+###         Yalniz yuklenme sirasinda karsiligi olmayanlar.
+###
+###
+### DOGRULANDI  (mon_odak_denetim.py)
+###     eyalet atifi      92 / 92 tanimli
+###     olay atifi       167 / 167 tanimli
+###     kozmetik tag       6 / 6 tanimli
+###     ulke tag'i        21 / 21 tanimli   (SOS gitti)
+###     fikir            128 / 141 tanimli; kalan 13'u common/characters
+###                      icindeki idea_token'lar, dosyada mevcut
+###     modun tamami     373 .txt, parantez dengesi hepsinde tam
+###
+###
+### DOKUNULMAYAN
+###     MON_one_union_government ve MON_join_the_big_brother odaklari
+###     (Sovyetler'i ilhak / Sovyetler'e katilma) OLDUGU GIBI BIRAKILDI.
+###     Incelendi: bozuk degiller ve bedava degiller.
+###         one_union     komunist + bagimsiz + 250'den fazla fabrika +
+###                       SOV ile ayni ittifakta + SOV savasta ve teslim
+###                       olma orani %60'in uzerinde. Ustelik ilhak
+###                       effect_tooltip icinde, gercek etki SOV'un olayi
+###                       kabul etmesine bagli.
+###         big_brother   Tsedenbal liderken Mogolistan SSCB'ye katilir,
+###                       oyun biter. O da olay onayina bagli.
+###     Bunlar R56'nin bilincli alternatif tarih dallari, hata degil.
+###     AGORA'nin Sovyet icerigini sessizce silmiyorlar cunku SSCB'nin
+###     zaten yenilmis olmasi gerekiyor.
+###
+###     common/national_focus/mongolia.txt icindeki dort
+###     r56_state_category_level_up blogu genisletilmedi - bkz.
+###     CREDITS_eyalet_bolunmesi_yamalari.txt
+###
+###
+### URETIM BETIKLERI
+###     scratchpad/mon_odak_denetim.py     bagimlilik denetimi
+###     scratchpad/r56_id_cakisma.py       kimlik cakismasi tespiti
+###     scratchpad/mon_agora_uyarla.py     kimlik cevirisi + bolunme yamasi
+###     scratchpad/mon_fikir_tamamla.py    eksik fikir ve metinler
+###     scratchpad/mon_sos_duzelt.py       SOS tag'i
+###
+###
+### ==========================================================================
+### ONE UNION GOVERNMENT DENGELENDI
+### 21 Eylul 2026
+### ==========================================================================
+###
+### Kullanici: "bunu duzelt cok op bunu daha guzel sey yaz."
+###
+### ODAK
+###     MON_one_union_government - R56 Mogol agacinin komunist dalinin son
+###     odagi. Zincir: Hold Plenum of Central Committee -> Deal with Genden
+###     -> Invite Frinovsky -> Prepare Leftist Takeover -> Invite Political
+###     Exiles -> Seize Power -> End Political Opportunism -> Example of
+###     Communist Paradise -> Support the Red Army -> Improve Railway
+###     Network -> New Comintern Beacon -> One Union Government
+###
+###     Olay zinciri: odak mongol_soviet_puppet.17'yi SSCB'ye gonderir.
+###     SSCB kabul ederse .18 Mogolistan'a doner. Gercek etki .18'in
+###     icindedir; odakta ve .17'de yalniz effect_tooltip vardir.
+###
+###
+### ONCEKI ODUL  (R56'nin orijinali)
+###     SSCB'nin core'u olan HER eyalet Mogolistan'a core  - 165 eyalet
+###     SSCB'nin talebi olan her eyalet Mogolistan'a talep
+###     SSCB'nin butun kuklalari Mogolistan'in kuklasi     - Tuva dahil
+###     SSCB'nin butun komutanlari Mogolistan'a            - 46 general
+###     annex_country = SOV                                - ulke siliniyor
+###     Oyunu bitiren, AGORA'nin butun Sovyet icerigini tek tiklamada
+###     haritadan silen bir odul.
+###
+###
+### YENI ODUL - iki baskentli federasyon
+###     SSCB YASAMAYA DEVAM EDIYOR. Mogolistan birligin Asya yarisinin
+###     merkezi oluyor.
+###
+###     Topraklar - dordu de tarihsel Mogol/Buryat/Oyrat yurdu ve
+###     Mogolistan'a bitisik:
+###         564  Buryatia        core + devir     370.893 nufus
+###         563  Chita           core + devir   1.044.310 nufus
+###         566  Irkutsk         core + devir     755.237 nufus
+###         654  Oyrot Region    core + devir     153.510 nufus
+###         329  Tannu Tuva      Mogol kuklasi
+###     Toplam yaklasik 2,3 milyon nufus, dort eyalet. Oncekinin yerine
+###     165 eyalet degil.
+###
+###     Bilerek DISARIDA birakilanlar: Krasnoyarsk, Hakasya, Bodaybo,
+###     Omsk. Nufuslari buyuk ama Mogol/Buryat yurdu degiller; almak
+###     odulu yine sismanlatirdi.
+###
+###     Ulusal ruhlar - ikisi de yeni, common/ideas/AGORA_R56_MON_extra.txt
+###         MON_one_union_spirit          (Mogolistan)
+###             siyasi guc +0.25, istikrar +%10, arastirma +%8,
+###             sanayi +%10, tersane +%10, altyapi insa hizi +%15,
+###             askerlik +%1, tumen orgutlenmesi +%5, ordu tecrubesi +%10
+###             ceza: tuketim mallari +%5 - birligin Avrupa yarisi hala
+###             Moskova'dan yonetiliyor, federal butceye katki var
+###         MON_one_union_partner_spirit  (SSCB)
+###             plan hizi +%15, azami plan +%5, moral +%10,
+###             haftalik insan gucu +500, ikmal tuketimi -%5,
+###             savas destegi +%5
+###         Iki taraf da birbirine gecis hakki veriyor.
+###
+###     Ortak genelkurmay
+###         ordu tecrubesi +50
+###         kara doktrini arastirma bonusu %50, iki kullanim
+###         (MON_one_union_bonus)
+###
+###     set_cosmetic_tag = MON_ONE_UNION korundu - birligin adi degisiyor.
+###     set_country_flag = MON_one_union_formed eklendi.
+###
+###
+### UC YERDE AYNI ANDA
+###     Gercek etki .18'de ama odakta ve .17'de birer effect_tooltip var.
+###     Uclesi de ayni sekilde yazildi, yoksa ipucu yalan soylerdi:
+###         common/national_focus/mongolia.txt   odak effect_tooltip
+###         events/Mongolia.txt  .17            SSCB'nin gordugu ipucu
+###         events/Mongolia.txt  .18            GERCEK ETKI
+###     Dogrulandi: iki dosyada da SSCB'yi ilhak eden satir kalmadi.
+###
+###
+### METINLER  (localisation/english/MON_l_english.yml)
+###     mongol_soviet_puppet.18.d      yeniden yazildi - artik ilhaki degil
+###                                    iki baskentli birligi anlatiyor,
+###                                    alinan dort eyaleti sayiyor
+###     mongol_soviet_puppet.18.a      "Two capitals, one Union."
+###     MON_one_union_government_desc  yeniden yazildi - Choibalsan artik
+###                                    "ulkeni bana ver" demiyor,
+###                                    "ulkeni paylas" diyor
+###     MON_one_union_spirit           + _desc
+###     MON_one_union_partner_spirit   + _desc
+###     MON_one_union_bonus
+###
+###
+### DOKUNULMAYAN
+###     Odagin acilma sarti oldugu gibi kaldi: komunist, bagimsiz,
+###     250'den fazla fabrika, SSCB ayni ittifakta ve savasta,
+###     teslim olma orani %60 uzeri. SSCB'nin kabul sansi teslim
+###     oranina gore artiyor. Odagin zaten zor olan kapisi degil,
+###     ardindaki odul asiriydi.
+###
+###     MON_join_the_big_brother (Mogolistan SSCB'ye katilir, oyun biter)
+###     dokunulmadan duruyor - o oyuncunun kendi ulkesini feda etmesi,
+###     asiri bir kazanc degil.
+###
+###
+### URETIM BETIKLERI
+###     scratchpad/mon_one_union.py      odak + iki olay
+###     scratchpad/mon_one_union_2.py    ulusal ruhlar + metinler
+###     scratchpad/mon_loc_kacis2.py     metin kacis duzeltmesi
+###
+###
+### ==========================================================================
+### UCUNCU OYUN TURU - LOG TEMIZLIGI
+### 21 Eylul 2026
+### ==========================================================================
+###
+### KANUNLAR - onceki turdaki karar geri alindi
+###     Gecen tur R56'nin 18 kanun fikrini ayri bir dosyayla vanilla'nin
+###     `country` grubuna kopyalamistim, cunku R56'nin kendi idea slot'lari
+###     butun oyunu kapsayan common/idea_tags/00_idea.txt icindeydi.
+###
+###     Bu turda AGORA'nin idea_tags dosyasina bakinca su cikti:
+###         AGORA ZATEN AYNI KANUN SISTEMINE SAHIP.
+###         slot = ef_laws_social / ef_laws_war / ef_laws_leadership /
+###                ef_laws_category_gender / ef_laws_category_security
+###         common/ideas/_laws_social.txt, _laws_gender.txt, _laws_war.txt,
+###         _laws_leadership.txt
+###
+###     Isimler birebir ayni, yalniz onek farkli:
+###         r56i_laws_social_hierarchy   ->  ef_laws_social_hierarchy
+###         r56i_laws_gender_equality    ->  ef_laws_gender_equality
+###         ... 18/18 tam karsilik
+###
+###     Yani dogru entegrasyon kopyalamak degil AD CEVIRMEKTI. Kopyalamak
+###     ikinci, paralel bir kanun sistemi uretiyordu.
+###     -> common/ideas/AGORA_R56_MON_laws.txt KALDIRILDI
+###     -> mongolia.txt icinde 38 atif r56i_laws_ -> ef_laws_
+###     -> 18 olu metin anahtari temizlendi
+###     Artik Mogol odaklari AGORA'nin gercek kanun yuvalarini degistiriyor,
+###     ulusal ruh taklidi yapmiyor.
+###
+###
+### GECERSIZ FIKIRLER - denetim desenimdeki hata
+###     Onceki denetim betiginde desen `add_idea` yaziyordu. HOI4'un cogul
+###     hali `add_ideas`; desen `add_idea` + `\s*=` aradigi icin `add_ideas`
+###     ile eslesmiyordu. Bes fikir bu yuzden gozden kacti ve oyun turunda
+###     "Invalid idea" olarak cikti. Desen duzeltildi, besi de R56'dan
+###     `country` sarmaliyla alindi:
+###         generic_recent_political_unification   MON.txt:7422
+###         generic_recent_army_unification        MON.txt:7423
+###         generic_recent_economic_unification    MON.txt:7424
+###         r56_clandestine_propaganda_techniques  mongolia.txt:4848
+###         SOV_civil_war_ignited                  MON.txt:8647, 8664
+###     -> common/ideas/AGORA_R56_MON_extra.txt
+###     Yeni denetim: 0 gecersiz fikir atifi.
+###
+###
+### is_ai1 - AGORA'nin kendi hatasi, 15 satir
+###     AGORA `allowed = { is_ai1 = yes }` yaziyor. is_ai1 tanimli bir
+###     scripted trigger (_eif_scripted_triggers.txt: is_ai = no) ama
+###     `allowed` blogu oyun basinda bir kez okunuyor ve is_ai'yi
+###     desteklemiyor. Motor her birinde soyle diyor:
+###         "Token is_ai is not supported within the allowed trigger"
+###
+###     Kontrol `visible` blogunun basina tasindi - anlam ayni, hata yok.
+###         common/decisions/_eif_formable_nation_decisions.txt  10 yer
+###         common/decisions/NWO_press_decisions.txt              5 yer
+###           (bu dosya bu tur golgelendi, 349 satir, tek degisiklik bu)
+###
+###
+### supported_version - bes mod dosyasi
+###     Steam bu dosyalari launcher-v2.sqlite'tan yeniden uretiyor, o
+###     yuzden dosya ve veritabani satiri ayni anda guncellendi:
+###         ugc_3423474015  SPOT OPTIMIZATION MOD UPDATED      1.*      -> 1.19.*
+###         ugc_3550328795  theopposition                      *        -> 1.19.*
+###         ugc_3711359350  ParadoxArt                         1.*      -> 1.19.*
+###         ugc_3792095495  Experience to Doctrine Mastery     1.*      -> 1.19.*
+###         ugc_3792413299  Practical Equipment Icons +        *        -> 1.19.*
+###     launcher-v2.sqlite yedegi: agorasubmod_yedekler/_mod_dosyalari/
+###
+###
+### CREDITS satir 354
+###     Bu dosyanin kendi icinde bir yorum satiri ikiye bolunmustu; ikinci
+###     parca ### almadigi icin motor onu kod saniyordu. Log'daki
+###     "Unexpected token: koyuyordu / motor / son" satirlari bundandi.
+###     Onceki turun sonunda duzeltildi; log'daki son gorulme 18:34:06,
+###     duzeltme 18:45. Dogrulandi: dosyada 0 kod satiri.
+###
+###
+### LOG'DAKI DIGER SATIRLAR - dokunulmadi, sebepleri
+###     "Reloading Database: common/ideas" sonrasi ~150 Unexpected token
+###         Bu bir SICAK YENIDEN YUKLEME artifakti. Oyun ici reload
+###         common/idea_tags'i yeniden okumuyor, dolayisiyla butun kanun
+###         ve grup duzeyi anahtarlari (law, use_list_view) tanimsiz
+###         gorunuyor. Hatalar vanilla'nin ve AGORA'nin kendi
+###         dosyalarinda: _economic.txt, _manpower.txt, _laws_*.txt,
+###         CEA_shared_ideas.txt, congo.txt...
+###         Kanit: 07:59-08:00 arasindaki GERCEK oyun yuklemesi hicbir
+###         fikir hatasi vermedi. Yine de bu turda kendi kanun
+###         dosyamizi kaldirdik, bir sonraki log'da tekrar bakilmali.
+###
+###     "Subunit is not of support type: elephantry" (1)
+###         Bilincli tercih. Bkz. CREDITS_error_log_temizligi.txt -
+###         destek tipi yapmak Suudi ve Hint agaclarinda 16 hata uretiyor.
+###
+###     "recruit_character should only happen in game/history files" (2)
+###         AGORA_JIC_events.txt ve 00_Saudi_on_actions.txt. Bilincli.
+###
+###     "Could not find DLC ... in store backend" (9)
+###         Kullanicinin sahip olmadigi DLC'ler. Mod ile ilgisi yok.
+###
+###     "loc key collisions"
+###         Bilincli loc ezme. HOI4 her ezmeyi text.log'a yaziyor.
+###
+###     DEN.txt is_ai1 (3 satir)
+###         Ayni AGORA hatasi ama DEN.txt 7869 satir ve bizim degil.
+###         Uc log satirini susturmak icin o kadar iceriği dondurmak
+###         kotu takas - AGORA guncellenirse hepsi eskir. Birakildi.
+###
+###     "production_speed_land_facility_factor is a dynamic token"
+###         AGORA/vanilla kaynakli, yalniz cok oyunculu OOS uyarisi.
+###
+###     "Failed allocate data buffer" (gamelobby)
+###         Bellek; mod hatasi degil.
+###
+###
+### URETIM BETIKLERI
+###     scratchpad/fikir_denetim2.py   duzeltilmis fikir deseni
+###     scratchpad/tur5_onar.py        kanun cevirisi + fikirler + is_ai1

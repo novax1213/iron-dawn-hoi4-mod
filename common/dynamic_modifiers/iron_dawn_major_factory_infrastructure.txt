@@ -1,0 +1,10 @@
+iron_dawn_minor_infrastructure_construction = {
+    enable = { controller = { is_major = no } }
+    state_production_speed_industrial_complex_factor = iron_dawn_local_infrastructure_bonus
+    state_production_speed_arms_factory_factor = iron_dawn_local_infrastructure_bonus
+}
+
+# Disabled on load so saves from the previous implementation lose its factory-specific offsets.
+iron_dawn_major_factory_infrastructure = {
+    enable = { always = no }
+}

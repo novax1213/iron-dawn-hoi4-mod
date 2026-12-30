@@ -1,0 +1,21 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			ITA = {
+				if = {
+					limit = {
+						is_ai = yes
+						158 = { is_owned_and_controlled_by = ITA }
+					}
+					158 = {
+						add_building_construction = {
+							type = land_facility
+							level = 1
+							province = 3772
+						}
+					}
+				}
+			}
+		}
+	}
+}

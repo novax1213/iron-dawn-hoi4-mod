@@ -1,0 +1,13 @@
+on_actions = {
+	on_weekly_RNG = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = iron_dawn_rng_cores_done }
+					is_subject_of = JAP
+				}
+				iron_dawn_rng_all_china_cores = yes
+			}
+		}
+	}
+}

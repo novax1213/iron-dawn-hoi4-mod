@@ -1,0 +1,755 @@
+# ============================================================================
+# Division Template Manager - dynamic text for the redesigned browser UI:
+# list-row icons and meta, the detail composition preview, and the Designer
+# brush chip. Icon sprite keys (DTM_ICO*/DTM_SICO*) live in the export loc.
+# ============================================================================
+
+# Detail stat strip: real numbers when a template is selected, hint otherwise.
+defined_text = {
+	name = DTM_GetDetStats
+	text = { trigger = { check_variable = { dtm_sel_id > 0 } } localization_key = DTM_DETAIL_STATS_FULL }
+	text = { localization_key = DTM_DETAIL_STATS_EMPTY }
+}
+
+# Stage tag shown in the right-hand meta column of each list row.
+defined_text = {
+	name = DTM_GetRowStage
+	text = { trigger = { check_variable = { dtm_rowstage^i = 1 } } localization_key = DTM_STAGE_1 }
+	text = { trigger = { check_variable = { dtm_rowstage^i = 2 } } localization_key = DTM_STAGE_2 }
+	text = { trigger = { check_variable = { dtm_rowstage^i = 3 } } localization_key = DTM_STAGE_3 }
+	text = { localization_key = DTM_DASH }
+}
+
+# ===== detail-panel composition preview (read-only designer matrix) =====
+# dtm_det_cell / dtm_det_sup hold type ids or -1; icons are hidden on -1 via
+# per-entry _visible triggers, so the fallbacks below never actually render.
+
+defined_text = {
+	name = DTM_GetDetCellIcon
+	text = { trigger = { check_variable = { dtm_det_cell^i = 0 } } localization_key = DTM_ICO_0 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 1 } } localization_key = DTM_ICO_1 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 2 } } localization_key = DTM_ICO_2 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 3 } } localization_key = DTM_ICO_3 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 4 } } localization_key = DTM_ICO_4 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 5 } } localization_key = DTM_ICO_5 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 6 } } localization_key = DTM_ICO_6 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 7 } } localization_key = DTM_ICO_7 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 8 } } localization_key = DTM_ICO_8 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 9 } } localization_key = DTM_ICO_9 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 10 } } localization_key = DTM_ICO_10 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 11 } } localization_key = DTM_ICO_11 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 12 } } localization_key = DTM_ICO_12 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 13 } } localization_key = DTM_ICO_13 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 14 } } localization_key = DTM_ICO_14 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 15 } } localization_key = DTM_ICO_15 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 16 } } localization_key = DTM_ICO_16 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 17 } } localization_key = DTM_ICO_17 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 18 } } localization_key = DTM_ICO_18 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 19 } } localization_key = DTM_ICO_19 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 20 } } localization_key = DTM_ICO_20 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 21 } } localization_key = DTM_ICO_21 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 22 } } localization_key = DTM_ICO_22 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 23 } } localization_key = DTM_ICO_23 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 24 } } localization_key = DTM_ICO_24 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 25 } } localization_key = DTM_ICO_25 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 26 } } localization_key = DTM_ICO_26 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 27 } } localization_key = DTM_ICO_27 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 28 } } localization_key = DTM_ICO_28 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 29 } } localization_key = DTM_ICO_29 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 30 } } localization_key = DTM_ICO_30 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 31 } } localization_key = DTM_ICO_31 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 32 } } localization_key = DTM_ICO_32 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 33 } } localization_key = DTM_ICO_33 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 34 } } localization_key = DTM_ICO_34 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 35 } } localization_key = DTM_ICO_35 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 36 } } localization_key = DTM_ICO_36 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 37 } } localization_key = DTM_ICO_37 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 38 } } localization_key = DTM_ICO_38 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 39 } } localization_key = DTM_ICO_39 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 40 } } localization_key = DTM_ICO_40 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 41 } } localization_key = DTM_ICO_41 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 42 } } localization_key = DTM_ICO_42 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 43 } } localization_key = DTM_ICO_43 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 44 } } localization_key = DTM_ICO_44 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 45 } } localization_key = DTM_ICO_45 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 46 } } localization_key = DTM_ICO_46 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 47 } } localization_key = DTM_ICO_47 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 48 } } localization_key = DTM_ICO_48 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 49 } } localization_key = DTM_ICO_49 }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 50 } } localization_key = DTM_ICO_50 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+defined_text = {
+	name = DTM_GetDetCellName
+	text = { trigger = { check_variable = { dtm_det_cell^i = 0 } } localization_key = infantry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 1 } } localization_key = cavalry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 2 } } localization_key = motorized }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 3 } } localization_key = mechanized }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 4 } } localization_key = marine }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 5 } } localization_key = mountaineers }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 6 } } localization_key = paratrooper }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 7 } } localization_key = artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 8 } } localization_key = rocket_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 9 } } localization_key = anti_tank_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 10 } } localization_key = anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 11 } } localization_key = light_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 12 } } localization_key = medium_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 13 } } localization_key = heavy_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 14 } } localization_key = modern_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 15 } } localization_key = medium_sp_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 16 } } localization_key = medium_tank_destroyer_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 17 } } localization_key = mot_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 18 } } localization_key = mot_rocket_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 19 } } localization_key = mot_anti_tank_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 20 } } localization_key = mot_anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 21 } } localization_key = amphibious_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 22 } } localization_key = amphibious_light_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 23 } } localization_key = amphibious_medium_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 24 } } localization_key = amphibious_heavy_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 25 } } localization_key = amphibious_mechanized }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 26 } } localization_key = armored_car }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 27 } } localization_key = camelry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 28 } } localization_key = elephantry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 29 } } localization_key = bicycle_battalion }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 30 } } localization_key = marine_commando }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 31 } } localization_key = ranger_battalion }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 32 } } localization_key = penal_battalion }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 33 } } localization_key = irregular_infantry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 34 } } localization_key = militia }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 35 } } localization_key = light_sp_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 36 } } localization_key = heavy_sp_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 37 } } localization_key = modern_sp_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 38 } } localization_key = light_tank_destroyer_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 39 } } localization_key = heavy_tank_destroyer_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 40 } } localization_key = modern_tank_destroyer_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 41 } } localization_key = light_sp_anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 42 } } localization_key = medium_sp_anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 43 } } localization_key = heavy_sp_anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 44 } } localization_key = modern_sp_anti_air_brigade }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 45 } } localization_key = hq_infantry }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 46 } } localization_key = hq_motorized }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 47 } } localization_key = hq_paratrooper }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 48 } } localization_key = hq_light_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 49 } } localization_key = hq_medium_armor }
+	text = { trigger = { check_variable = { dtm_det_cell^i = 50 } } localization_key = hq_heavy_armor }
+	text = { localization_key = DTM_MATRIX_EMPTY }
+}
+
+defined_text = {
+	name = DTM_GetDetSupIcon
+	text = { trigger = { check_variable = { dtm_det_sup^i = 0 } } localization_key = DTM_SICO_0 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 1 } } localization_key = DTM_SICO_1 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 2 } } localization_key = DTM_SICO_2 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 3 } } localization_key = DTM_SICO_3 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 4 } } localization_key = DTM_SICO_4 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 5 } } localization_key = DTM_SICO_5 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 6 } } localization_key = DTM_SICO_6 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 7 } } localization_key = DTM_SICO_7 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 8 } } localization_key = DTM_SICO_8 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 9 } } localization_key = DTM_SICO_9 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 10 } } localization_key = DTM_SICO_10 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 11 } } localization_key = DTM_SICO_11 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 12 } } localization_key = DTM_SICO_12 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 13 } } localization_key = DTM_SICO_13 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 14 } } localization_key = DTM_SICO_14 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 15 } } localization_key = DTM_SICO_15 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 16 } } localization_key = DTM_SICO_16 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 17 } } localization_key = DTM_SICO_17 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 18 } } localization_key = DTM_SICO_18 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 19 } } localization_key = DTM_SICO_19 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 20 } } localization_key = DTM_SICO_20 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 21 } } localization_key = DTM_SICO_21 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 22 } } localization_key = DTM_SICO_22 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 23 } } localization_key = DTM_SICO_23 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 24 } } localization_key = DTM_SICO_24 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 25 } } localization_key = DTM_SICO_25 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 26 } } localization_key = DTM_SICO_26 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 27 } } localization_key = DTM_SICO_27 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 28 } } localization_key = DTM_SICO_28 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 29 } } localization_key = DTM_SICO_29 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 30 } } localization_key = DTM_SICO_30 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 31 } } localization_key = DTM_SICO_31 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 32 } } localization_key = DTM_SICO_32 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 33 } } localization_key = DTM_SICO_33 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 34 } } localization_key = DTM_SICO_34 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 35 } } localization_key = DTM_SICO_35 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 36 } } localization_key = DTM_SICO_36 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 37 } } localization_key = DTM_SICO_37 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 38 } } localization_key = DTM_SICO_38 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 39 } } localization_key = DTM_SICO_39 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 40 } } localization_key = DTM_SICO_40 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 41 } } localization_key = DTM_SICO_41 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 42 } } localization_key = DTM_SICO_42 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 43 } } localization_key = DTM_SICO_43 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 44 } } localization_key = DTM_SICO_44 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 45 } } localization_key = DTM_SICO_45 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 46 } } localization_key = DTM_SICO_46 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 47 } } localization_key = DTM_SICO_47 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 48 } } localization_key = DTM_SICO_48 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 49 } } localization_key = DTM_SICO_49 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 50 } } localization_key = DTM_SICO_50 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 51 } } localization_key = DTM_SICO_51 }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 52 } } localization_key = DTM_SICO_52 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+defined_text = {
+	name = DTM_GetDetSupName
+	text = { trigger = { check_variable = { dtm_det_sup^i = 0 } } localization_key = engineer }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 1 } } localization_key = recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 2 } } localization_key = artillery }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 3 } } localization_key = rocket_artillery }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 4 } } localization_key = anti_air }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 5 } } localization_key = anti_tank }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 6 } } localization_key = logistics_company }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 7 } } localization_key = signal_company }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 8 } } localization_key = maintenance_company }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 9 } } localization_key = military_police }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 10 } } localization_key = field_hospital }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 11 } } localization_key = mot_recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 12 } } localization_key = armored_car_recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 13 } } localization_key = light_tank_recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 14 } } localization_key = airborne_light_armor }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 15 } } localization_key = rangers_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 16 } } localization_key = northern_territory_recon_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 17 } } localization_key = winter_logistics_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 18 } } localization_key = long_range_patrol_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 19 } } localization_key = helicopter_recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 20 } } localization_key = light_flame_tank }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 21 } } localization_key = medium_flame_tank }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 22 } } localization_key = heavy_flame_tank }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 23 } } localization_key = pioneer_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 24 } } localization_key = jungle_pioneers_support }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 25 } } localization_key = assault_engineer }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 26 } } localization_key = armored_engineer }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 27 } } localization_key = helicopter_field_hospital }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 28 } } localization_key = helicopter_transport }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 29 } } localization_key = helicopter_brigade }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 30 } } localization_key = armored_maintenance }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 31 } } localization_key = armored_signal }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 32 } } localization_key = motorized_military_police }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 33 } } localization_key = blackshirt_assault_battalion }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 34 } } localization_key = sturmtruppe_battalion }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 35 } } localization_key = hq_support_company }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 36 } } localization_key = hq_engineer }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 37 } } localization_key = hq_recon }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 38 } } localization_key = hq_military_police }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 39 } } localization_key = hq_maintenance }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 40 } } localization_key = hq_field_hospital }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 41 } } localization_key = hq_logistics }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 42 } } localization_key = hq_signal }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 43 } } localization_key = hq_naval_liaison }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 44 } } localization_key = hq_air_liaison }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 45 } } localization_key = hq_specops }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 46 } } localization_key = land_cruiser }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 47 } } localization_key = super_heavy_armor }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 48 } } localization_key = super_heavy_artillery }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 49 } } localization_key = self_propelled_super_heavy_artillery }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 50 } } localization_key = super_heavy_sp_artillery_brigade }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 51 } } localization_key = super_heavy_tank_destroyer_brigade }
+	text = { trigger = { check_variable = { dtm_det_sup^i = 52 } } localization_key = super_heavy_sp_anti_air_brigade }
+	text = { localization_key = DTM_MATRIX_EMPTY }
+}
+
+# Regimental-support row of the read-only composition preview (dtm_det_reg,
+# type id or -1; icons hidden on -1 via a per-entry _visible trigger).
+defined_text = {
+	name = DTM_GetDetRegIcon
+	text = { trigger = { check_variable = { dtm_det_reg^i = 0 } } localization_key = DTM_RICO_0 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 1 } } localization_key = DTM_RICO_1 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 2 } } localization_key = DTM_RICO_2 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 3 } } localization_key = DTM_RICO_3 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 4 } } localization_key = DTM_RICO_4 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 5 } } localization_key = DTM_RICO_5 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 6 } } localization_key = DTM_RICO_6 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 7 } } localization_key = DTM_RICO_7 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 8 } } localization_key = DTM_RICO_8 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 9 } } localization_key = DTM_RICO_9 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 10 } } localization_key = DTM_RICO_10 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 11 } } localization_key = DTM_RICO_11 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 12 } } localization_key = DTM_RICO_12 }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 13 } } localization_key = DTM_RICO_13 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+defined_text = {
+	name = DTM_GetDetRegName
+	text = { trigger = { check_variable = { dtm_det_reg^i = 0 } } localization_key = fire_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 1 } } localization_key = mot_fire_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 2 } } localization_key = field_guns }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 3 } } localization_key = rocket_battery }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 4 } } localization_key = anti_air_battery }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 5 } } localization_key = anti_tank_battery }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 6 } } localization_key = light_tank_destroyer_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 7 } } localization_key = medium_tank_destroyer_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 8 } } localization_key = heavy_tank_destroyer_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 9 } } localization_key = modern_tank_destroyer_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 10 } } localization_key = light_sp_anti_air_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 11 } } localization_key = medium_sp_anti_air_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 12 } } localization_key = heavy_sp_anti_air_support }
+	text = { trigger = { check_variable = { dtm_det_reg^i = 13 } } localization_key = modern_sp_anti_air_support }
+	text = { localization_key = DTM_MATRIX_EMPTY }
+}
+
+# Uniform medium icon for the Designer's brush chip (kind 0 = line, 1 = support, 2 = regimental support).
+defined_text = {
+	name = DTM_GetBrushIcon
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 0 } } localization_key = DTM_ICO_0 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 1 } } localization_key = DTM_ICO_1 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 2 } } localization_key = DTM_ICO_2 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 3 } } localization_key = DTM_ICO_3 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 4 } } localization_key = DTM_ICO_4 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 5 } } localization_key = DTM_ICO_5 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 6 } } localization_key = DTM_ICO_6 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 7 } } localization_key = DTM_ICO_7 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 8 } } localization_key = DTM_ICO_8 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 9 } } localization_key = DTM_ICO_9 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 10 } } localization_key = DTM_ICO_10 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 11 } } localization_key = DTM_ICO_11 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 12 } } localization_key = DTM_ICO_12 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 13 } } localization_key = DTM_ICO_13 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 14 } } localization_key = DTM_ICO_14 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 15 } } localization_key = DTM_ICO_15 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 16 } } localization_key = DTM_ICO_16 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 17 } } localization_key = DTM_ICO_17 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 18 } } localization_key = DTM_ICO_18 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 19 } } localization_key = DTM_ICO_19 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 20 } } localization_key = DTM_ICO_20 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 21 } } localization_key = DTM_ICO_21 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 22 } } localization_key = DTM_ICO_22 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 23 } } localization_key = DTM_ICO_23 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 24 } } localization_key = DTM_ICO_24 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 25 } } localization_key = DTM_ICO_25 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 26 } } localization_key = DTM_ICO_26 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 27 } } localization_key = DTM_ICO_27 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 28 } } localization_key = DTM_ICO_28 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 29 } } localization_key = DTM_ICO_29 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 30 } } localization_key = DTM_ICO_30 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 31 } } localization_key = DTM_ICO_31 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 32 } } localization_key = DTM_ICO_32 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 33 } } localization_key = DTM_ICO_33 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 34 } } localization_key = DTM_ICO_34 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 35 } } localization_key = DTM_ICO_35 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 36 } } localization_key = DTM_ICO_36 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 37 } } localization_key = DTM_ICO_37 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 38 } } localization_key = DTM_ICO_38 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 39 } } localization_key = DTM_ICO_39 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 40 } } localization_key = DTM_ICO_40 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 41 } } localization_key = DTM_ICO_41 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 42 } } localization_key = DTM_ICO_42 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 43 } } localization_key = DTM_ICO_43 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 44 } } localization_key = DTM_ICO_44 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 45 } } localization_key = DTM_ICO_45 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 46 } } localization_key = DTM_ICO_46 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 47 } } localization_key = DTM_ICO_47 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 48 } } localization_key = DTM_ICO_48 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 49 } } localization_key = DTM_ICO_49 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 0 } check_variable = { dtm_exp_brush = 50 } } localization_key = DTM_ICO_50 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 0 } } localization_key = DTM_SICO_0 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 1 } } localization_key = DTM_SICO_1 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 2 } } localization_key = DTM_SICO_2 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 3 } } localization_key = DTM_SICO_3 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 4 } } localization_key = DTM_SICO_4 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 5 } } localization_key = DTM_SICO_5 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 6 } } localization_key = DTM_SICO_6 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 7 } } localization_key = DTM_SICO_7 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 8 } } localization_key = DTM_SICO_8 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 9 } } localization_key = DTM_SICO_9 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 10 } } localization_key = DTM_SICO_10 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 11 } } localization_key = DTM_SICO_11 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 12 } } localization_key = DTM_SICO_12 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 13 } } localization_key = DTM_SICO_13 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 14 } } localization_key = DTM_SICO_14 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 15 } } localization_key = DTM_SICO_15 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 16 } } localization_key = DTM_SICO_16 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 17 } } localization_key = DTM_SICO_17 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 18 } } localization_key = DTM_SICO_18 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 19 } } localization_key = DTM_SICO_19 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 20 } } localization_key = DTM_SICO_20 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 21 } } localization_key = DTM_SICO_21 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 22 } } localization_key = DTM_SICO_22 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 23 } } localization_key = DTM_SICO_23 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 24 } } localization_key = DTM_SICO_24 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 25 } } localization_key = DTM_SICO_25 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 26 } } localization_key = DTM_SICO_26 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 27 } } localization_key = DTM_SICO_27 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 28 } } localization_key = DTM_SICO_28 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 29 } } localization_key = DTM_SICO_29 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 30 } } localization_key = DTM_SICO_30 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 31 } } localization_key = DTM_SICO_31 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 32 } } localization_key = DTM_SICO_32 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 33 } } localization_key = DTM_SICO_33 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 34 } } localization_key = DTM_SICO_34 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 35 } } localization_key = DTM_SICO_35 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 36 } } localization_key = DTM_SICO_36 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 37 } } localization_key = DTM_SICO_37 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 38 } } localization_key = DTM_SICO_38 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 39 } } localization_key = DTM_SICO_39 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 40 } } localization_key = DTM_SICO_40 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 41 } } localization_key = DTM_SICO_41 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 42 } } localization_key = DTM_SICO_42 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 43 } } localization_key = DTM_SICO_43 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 44 } } localization_key = DTM_SICO_44 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 45 } } localization_key = DTM_SICO_45 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 46 } } localization_key = DTM_SICO_46 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 47 } } localization_key = DTM_SICO_47 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 48 } } localization_key = DTM_SICO_48 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 49 } } localization_key = DTM_SICO_49 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 50 } } localization_key = DTM_SICO_50 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 51 } } localization_key = DTM_SICO_51 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 1 } check_variable = { dtm_exp_brush = 52 } } localization_key = DTM_SICO_52 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 0 } } localization_key = DTM_RICO_0 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 1 } } localization_key = DTM_RICO_1 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 2 } } localization_key = DTM_RICO_2 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 3 } } localization_key = DTM_RICO_3 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 4 } } localization_key = DTM_RICO_4 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 5 } } localization_key = DTM_RICO_5 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 6 } } localization_key = DTM_RICO_6 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 7 } } localization_key = DTM_RICO_7 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 8 } } localization_key = DTM_RICO_8 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 9 } } localization_key = DTM_RICO_9 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 10 } } localization_key = DTM_RICO_10 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 11 } } localization_key = DTM_RICO_11 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 12 } } localization_key = DTM_RICO_12 }
+	text = { trigger = { check_variable = { dtm_exp_brush_kind = 2 } check_variable = { dtm_exp_brush = 13 } } localization_key = DTM_RICO_13 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+# Template emblem shown at the left edge of each list row (dtm_rowicon is
+# built alongside dtm_list from global.dtm_icon; 0 = vanilla default star).
+defined_text = {
+	name = DTM_GetRowTemplateIcon
+	text = { trigger = { check_variable = { dtm_rowicon^i = 0 } } localization_key = DTM_TEMPLATE_ICON_0 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 1 } } localization_key = DTM_TEMPLATE_ICON_1 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 2 } } localization_key = DTM_TEMPLATE_ICON_2 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 3 } } localization_key = DTM_TEMPLATE_ICON_3 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 4 } } localization_key = DTM_TEMPLATE_ICON_4 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 5 } } localization_key = DTM_TEMPLATE_ICON_5 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 6 } } localization_key = DTM_TEMPLATE_ICON_6 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 7 } } localization_key = DTM_TEMPLATE_ICON_7 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 8 } } localization_key = DTM_TEMPLATE_ICON_8 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 9 } } localization_key = DTM_TEMPLATE_ICON_9 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 10 } } localization_key = DTM_TEMPLATE_ICON_10 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 11 } } localization_key = DTM_TEMPLATE_ICON_11 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 12 } } localization_key = DTM_TEMPLATE_ICON_12 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 13 } } localization_key = DTM_TEMPLATE_ICON_13 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 14 } } localization_key = DTM_TEMPLATE_ICON_14 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 15 } } localization_key = DTM_TEMPLATE_ICON_15 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 16 } } localization_key = DTM_TEMPLATE_ICON_16 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 17 } } localization_key = DTM_TEMPLATE_ICON_17 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 18 } } localization_key = DTM_TEMPLATE_ICON_18 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 19 } } localization_key = DTM_TEMPLATE_ICON_19 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 20 } } localization_key = DTM_TEMPLATE_ICON_20 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 21 } } localization_key = DTM_TEMPLATE_ICON_21 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 22 } } localization_key = DTM_TEMPLATE_ICON_22 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 23 } } localization_key = DTM_TEMPLATE_ICON_23 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 24 } } localization_key = DTM_TEMPLATE_ICON_24 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 25 } } localization_key = DTM_TEMPLATE_ICON_25 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 26 } } localization_key = DTM_TEMPLATE_ICON_26 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 27 } } localization_key = DTM_TEMPLATE_ICON_27 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 28 } } localization_key = DTM_TEMPLATE_ICON_28 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 29 } } localization_key = DTM_TEMPLATE_ICON_29 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 30 } } localization_key = DTM_TEMPLATE_ICON_30 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 31 } } localization_key = DTM_TEMPLATE_ICON_31 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 32 } } localization_key = DTM_TEMPLATE_ICON_32 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 33 } } localization_key = DTM_TEMPLATE_ICON_33 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 34 } } localization_key = DTM_TEMPLATE_ICON_34 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 35 } } localization_key = DTM_TEMPLATE_ICON_35 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 36 } } localization_key = DTM_TEMPLATE_ICON_36 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 37 } } localization_key = DTM_TEMPLATE_ICON_37 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 38 } } localization_key = DTM_TEMPLATE_ICON_38 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 39 } } localization_key = DTM_TEMPLATE_ICON_39 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 40 } } localization_key = DTM_TEMPLATE_ICON_40 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 41 } } localization_key = DTM_TEMPLATE_ICON_41 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 42 } } localization_key = DTM_TEMPLATE_ICON_42 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 43 } } localization_key = DTM_TEMPLATE_ICON_43 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 65 } } localization_key = DTM_TEMPLATE_ICON_65 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 66 } } localization_key = DTM_TEMPLATE_ICON_66 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 67 } } localization_key = DTM_TEMPLATE_ICON_67 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 68 } } localization_key = DTM_TEMPLATE_ICON_68 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 69 } } localization_key = DTM_TEMPLATE_ICON_69 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 70 } } localization_key = DTM_TEMPLATE_ICON_70 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 71 } } localization_key = DTM_TEMPLATE_ICON_71 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 72 } } localization_key = DTM_TEMPLATE_ICON_72 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 73 } } localization_key = DTM_TEMPLATE_ICON_73 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 74 } } localization_key = DTM_TEMPLATE_ICON_74 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 75 } } localization_key = DTM_TEMPLATE_ICON_75 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 76 } } localization_key = DTM_TEMPLATE_ICON_76 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 77 } } localization_key = DTM_TEMPLATE_ICON_77 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 78 } } localization_key = DTM_TEMPLATE_ICON_78 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 79 } } localization_key = DTM_TEMPLATE_ICON_79 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 80 } } localization_key = DTM_TEMPLATE_ICON_80 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 81 } } localization_key = DTM_TEMPLATE_ICON_81 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 82 } } localization_key = DTM_TEMPLATE_ICON_82 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 83 } } localization_key = DTM_TEMPLATE_ICON_83 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 84 } } localization_key = DTM_TEMPLATE_ICON_84 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 85 } } localization_key = DTM_TEMPLATE_ICON_85 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 86 } } localization_key = DTM_TEMPLATE_ICON_86 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 87 } } localization_key = DTM_TEMPLATE_ICON_87 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 88 } } localization_key = DTM_TEMPLATE_ICON_88 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 89 } } localization_key = DTM_TEMPLATE_ICON_89 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 90 } } localization_key = DTM_TEMPLATE_ICON_90 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 91 } } localization_key = DTM_TEMPLATE_ICON_91 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 92 } } localization_key = DTM_TEMPLATE_ICON_92 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 93 } } localization_key = DTM_TEMPLATE_ICON_93 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 94 } } localization_key = DTM_TEMPLATE_ICON_94 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 95 } } localization_key = DTM_TEMPLATE_ICON_95 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 96 } } localization_key = DTM_TEMPLATE_ICON_96 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 97 } } localization_key = DTM_TEMPLATE_ICON_97 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 98 } } localization_key = DTM_TEMPLATE_ICON_98 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 99 } } localization_key = DTM_TEMPLATE_ICON_99 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 100 } } localization_key = DTM_TEMPLATE_ICON_100 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 101 } } localization_key = DTM_TEMPLATE_ICON_101 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 102 } } localization_key = DTM_TEMPLATE_ICON_102 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 103 } } localization_key = DTM_TEMPLATE_ICON_103 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 104 } } localization_key = DTM_TEMPLATE_ICON_104 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 105 } } localization_key = DTM_TEMPLATE_ICON_105 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 106 } } localization_key = DTM_TEMPLATE_ICON_106 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 107 } } localization_key = DTM_TEMPLATE_ICON_107 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 108 } } localization_key = DTM_TEMPLATE_ICON_108 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 109 } } localization_key = DTM_TEMPLATE_ICON_109 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 110 } } localization_key = DTM_TEMPLATE_ICON_110 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 111 } } localization_key = DTM_TEMPLATE_ICON_111 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 112 } } localization_key = DTM_TEMPLATE_ICON_112 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 113 } } localization_key = DTM_TEMPLATE_ICON_113 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 114 } } localization_key = DTM_TEMPLATE_ICON_114 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 115 } } localization_key = DTM_TEMPLATE_ICON_115 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 116 } } localization_key = DTM_TEMPLATE_ICON_116 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 117 } } localization_key = DTM_TEMPLATE_ICON_117 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 118 } } localization_key = DTM_TEMPLATE_ICON_118 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 119 } } localization_key = DTM_TEMPLATE_ICON_119 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 120 } } localization_key = DTM_TEMPLATE_ICON_120 }
+	text = { trigger = { check_variable = { dtm_rowicon^i = 121 } } localization_key = DTM_TEMPLATE_ICON_121 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+# Selected template emblem for the designer-style detail header
+# (dtm_det_icon is set by DTM_detail_load; -1 when nothing is selected).
+# Emblem picker rows in the export settings form.
+defined_text = {
+	name = DTM_GetExpfIconRow
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 0 } } localization_key = DTM_TEMPLATE_ICON_0 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 1 } } localization_key = DTM_TEMPLATE_ICON_1 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 2 } } localization_key = DTM_TEMPLATE_ICON_2 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 3 } } localization_key = DTM_TEMPLATE_ICON_3 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 4 } } localization_key = DTM_TEMPLATE_ICON_4 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 5 } } localization_key = DTM_TEMPLATE_ICON_5 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 6 } } localization_key = DTM_TEMPLATE_ICON_6 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 7 } } localization_key = DTM_TEMPLATE_ICON_7 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 8 } } localization_key = DTM_TEMPLATE_ICON_8 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 9 } } localization_key = DTM_TEMPLATE_ICON_9 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 10 } } localization_key = DTM_TEMPLATE_ICON_10 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 11 } } localization_key = DTM_TEMPLATE_ICON_11 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 12 } } localization_key = DTM_TEMPLATE_ICON_12 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 13 } } localization_key = DTM_TEMPLATE_ICON_13 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 14 } } localization_key = DTM_TEMPLATE_ICON_14 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 15 } } localization_key = DTM_TEMPLATE_ICON_15 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 16 } } localization_key = DTM_TEMPLATE_ICON_16 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 17 } } localization_key = DTM_TEMPLATE_ICON_17 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 18 } } localization_key = DTM_TEMPLATE_ICON_18 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 19 } } localization_key = DTM_TEMPLATE_ICON_19 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 20 } } localization_key = DTM_TEMPLATE_ICON_20 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 21 } } localization_key = DTM_TEMPLATE_ICON_21 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 22 } } localization_key = DTM_TEMPLATE_ICON_22 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 23 } } localization_key = DTM_TEMPLATE_ICON_23 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 24 } } localization_key = DTM_TEMPLATE_ICON_24 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 25 } } localization_key = DTM_TEMPLATE_ICON_25 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 26 } } localization_key = DTM_TEMPLATE_ICON_26 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 27 } } localization_key = DTM_TEMPLATE_ICON_27 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 28 } } localization_key = DTM_TEMPLATE_ICON_28 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 29 } } localization_key = DTM_TEMPLATE_ICON_29 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 30 } } localization_key = DTM_TEMPLATE_ICON_30 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 31 } } localization_key = DTM_TEMPLATE_ICON_31 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 32 } } localization_key = DTM_TEMPLATE_ICON_32 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 33 } } localization_key = DTM_TEMPLATE_ICON_33 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 34 } } localization_key = DTM_TEMPLATE_ICON_34 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 35 } } localization_key = DTM_TEMPLATE_ICON_35 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 36 } } localization_key = DTM_TEMPLATE_ICON_36 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 37 } } localization_key = DTM_TEMPLATE_ICON_37 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 38 } } localization_key = DTM_TEMPLATE_ICON_38 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 39 } } localization_key = DTM_TEMPLATE_ICON_39 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 40 } } localization_key = DTM_TEMPLATE_ICON_40 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 41 } } localization_key = DTM_TEMPLATE_ICON_41 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 42 } } localization_key = DTM_TEMPLATE_ICON_42 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 43 } } localization_key = DTM_TEMPLATE_ICON_43 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 65 } } localization_key = DTM_TEMPLATE_ICON_65 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 66 } } localization_key = DTM_TEMPLATE_ICON_66 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 67 } } localization_key = DTM_TEMPLATE_ICON_67 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 68 } } localization_key = DTM_TEMPLATE_ICON_68 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 69 } } localization_key = DTM_TEMPLATE_ICON_69 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 70 } } localization_key = DTM_TEMPLATE_ICON_70 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 71 } } localization_key = DTM_TEMPLATE_ICON_71 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 72 } } localization_key = DTM_TEMPLATE_ICON_72 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 73 } } localization_key = DTM_TEMPLATE_ICON_73 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 74 } } localization_key = DTM_TEMPLATE_ICON_74 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 75 } } localization_key = DTM_TEMPLATE_ICON_75 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 76 } } localization_key = DTM_TEMPLATE_ICON_76 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 77 } } localization_key = DTM_TEMPLATE_ICON_77 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 78 } } localization_key = DTM_TEMPLATE_ICON_78 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 79 } } localization_key = DTM_TEMPLATE_ICON_79 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 80 } } localization_key = DTM_TEMPLATE_ICON_80 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 81 } } localization_key = DTM_TEMPLATE_ICON_81 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 82 } } localization_key = DTM_TEMPLATE_ICON_82 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 83 } } localization_key = DTM_TEMPLATE_ICON_83 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 84 } } localization_key = DTM_TEMPLATE_ICON_84 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 85 } } localization_key = DTM_TEMPLATE_ICON_85 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 86 } } localization_key = DTM_TEMPLATE_ICON_86 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 87 } } localization_key = DTM_TEMPLATE_ICON_87 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 88 } } localization_key = DTM_TEMPLATE_ICON_88 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 89 } } localization_key = DTM_TEMPLATE_ICON_89 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 90 } } localization_key = DTM_TEMPLATE_ICON_90 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 91 } } localization_key = DTM_TEMPLATE_ICON_91 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 92 } } localization_key = DTM_TEMPLATE_ICON_92 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 93 } } localization_key = DTM_TEMPLATE_ICON_93 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 94 } } localization_key = DTM_TEMPLATE_ICON_94 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 95 } } localization_key = DTM_TEMPLATE_ICON_95 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 96 } } localization_key = DTM_TEMPLATE_ICON_96 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 97 } } localization_key = DTM_TEMPLATE_ICON_97 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 98 } } localization_key = DTM_TEMPLATE_ICON_98 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 99 } } localization_key = DTM_TEMPLATE_ICON_99 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 100 } } localization_key = DTM_TEMPLATE_ICON_100 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 101 } } localization_key = DTM_TEMPLATE_ICON_101 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 102 } } localization_key = DTM_TEMPLATE_ICON_102 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 103 } } localization_key = DTM_TEMPLATE_ICON_103 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 104 } } localization_key = DTM_TEMPLATE_ICON_104 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 105 } } localization_key = DTM_TEMPLATE_ICON_105 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 106 } } localization_key = DTM_TEMPLATE_ICON_106 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 107 } } localization_key = DTM_TEMPLATE_ICON_107 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 108 } } localization_key = DTM_TEMPLATE_ICON_108 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 109 } } localization_key = DTM_TEMPLATE_ICON_109 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 110 } } localization_key = DTM_TEMPLATE_ICON_110 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 111 } } localization_key = DTM_TEMPLATE_ICON_111 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 112 } } localization_key = DTM_TEMPLATE_ICON_112 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 113 } } localization_key = DTM_TEMPLATE_ICON_113 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 114 } } localization_key = DTM_TEMPLATE_ICON_114 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 115 } } localization_key = DTM_TEMPLATE_ICON_115 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 116 } } localization_key = DTM_TEMPLATE_ICON_116 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 117 } } localization_key = DTM_TEMPLATE_ICON_117 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 118 } } localization_key = DTM_TEMPLATE_ICON_118 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 119 } } localization_key = DTM_TEMPLATE_ICON_119 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 120 } } localization_key = DTM_TEMPLATE_ICON_120 }
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = 121 } } localization_key = DTM_TEMPLATE_ICON_121 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+# Currently selected emblem, previewed next to the picker label.
+defined_text = {
+	name = DTM_GetExpfIconSel
+	text = { trigger = { check_variable = { dtm_exp_icon = 0 } } localization_key = DTM_TEMPLATE_ICON_0 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 1 } } localization_key = DTM_TEMPLATE_ICON_1 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 2 } } localization_key = DTM_TEMPLATE_ICON_2 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 3 } } localization_key = DTM_TEMPLATE_ICON_3 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 4 } } localization_key = DTM_TEMPLATE_ICON_4 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 5 } } localization_key = DTM_TEMPLATE_ICON_5 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 6 } } localization_key = DTM_TEMPLATE_ICON_6 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 7 } } localization_key = DTM_TEMPLATE_ICON_7 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 8 } } localization_key = DTM_TEMPLATE_ICON_8 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 9 } } localization_key = DTM_TEMPLATE_ICON_9 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 10 } } localization_key = DTM_TEMPLATE_ICON_10 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 11 } } localization_key = DTM_TEMPLATE_ICON_11 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 12 } } localization_key = DTM_TEMPLATE_ICON_12 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 13 } } localization_key = DTM_TEMPLATE_ICON_13 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 14 } } localization_key = DTM_TEMPLATE_ICON_14 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 15 } } localization_key = DTM_TEMPLATE_ICON_15 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 16 } } localization_key = DTM_TEMPLATE_ICON_16 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 17 } } localization_key = DTM_TEMPLATE_ICON_17 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 18 } } localization_key = DTM_TEMPLATE_ICON_18 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 19 } } localization_key = DTM_TEMPLATE_ICON_19 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 20 } } localization_key = DTM_TEMPLATE_ICON_20 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 21 } } localization_key = DTM_TEMPLATE_ICON_21 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 22 } } localization_key = DTM_TEMPLATE_ICON_22 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 23 } } localization_key = DTM_TEMPLATE_ICON_23 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 24 } } localization_key = DTM_TEMPLATE_ICON_24 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 25 } } localization_key = DTM_TEMPLATE_ICON_25 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 26 } } localization_key = DTM_TEMPLATE_ICON_26 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 27 } } localization_key = DTM_TEMPLATE_ICON_27 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 28 } } localization_key = DTM_TEMPLATE_ICON_28 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 29 } } localization_key = DTM_TEMPLATE_ICON_29 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 30 } } localization_key = DTM_TEMPLATE_ICON_30 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 31 } } localization_key = DTM_TEMPLATE_ICON_31 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 32 } } localization_key = DTM_TEMPLATE_ICON_32 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 33 } } localization_key = DTM_TEMPLATE_ICON_33 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 34 } } localization_key = DTM_TEMPLATE_ICON_34 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 35 } } localization_key = DTM_TEMPLATE_ICON_35 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 36 } } localization_key = DTM_TEMPLATE_ICON_36 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 37 } } localization_key = DTM_TEMPLATE_ICON_37 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 38 } } localization_key = DTM_TEMPLATE_ICON_38 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 39 } } localization_key = DTM_TEMPLATE_ICON_39 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 40 } } localization_key = DTM_TEMPLATE_ICON_40 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 41 } } localization_key = DTM_TEMPLATE_ICON_41 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 42 } } localization_key = DTM_TEMPLATE_ICON_42 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 43 } } localization_key = DTM_TEMPLATE_ICON_43 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 65 } } localization_key = DTM_TEMPLATE_ICON_65 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 66 } } localization_key = DTM_TEMPLATE_ICON_66 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 67 } } localization_key = DTM_TEMPLATE_ICON_67 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 68 } } localization_key = DTM_TEMPLATE_ICON_68 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 69 } } localization_key = DTM_TEMPLATE_ICON_69 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 70 } } localization_key = DTM_TEMPLATE_ICON_70 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 71 } } localization_key = DTM_TEMPLATE_ICON_71 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 72 } } localization_key = DTM_TEMPLATE_ICON_72 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 73 } } localization_key = DTM_TEMPLATE_ICON_73 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 74 } } localization_key = DTM_TEMPLATE_ICON_74 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 75 } } localization_key = DTM_TEMPLATE_ICON_75 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 76 } } localization_key = DTM_TEMPLATE_ICON_76 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 77 } } localization_key = DTM_TEMPLATE_ICON_77 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 78 } } localization_key = DTM_TEMPLATE_ICON_78 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 79 } } localization_key = DTM_TEMPLATE_ICON_79 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 80 } } localization_key = DTM_TEMPLATE_ICON_80 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 81 } } localization_key = DTM_TEMPLATE_ICON_81 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 82 } } localization_key = DTM_TEMPLATE_ICON_82 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 83 } } localization_key = DTM_TEMPLATE_ICON_83 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 84 } } localization_key = DTM_TEMPLATE_ICON_84 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 85 } } localization_key = DTM_TEMPLATE_ICON_85 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 86 } } localization_key = DTM_TEMPLATE_ICON_86 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 87 } } localization_key = DTM_TEMPLATE_ICON_87 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 88 } } localization_key = DTM_TEMPLATE_ICON_88 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 89 } } localization_key = DTM_TEMPLATE_ICON_89 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 90 } } localization_key = DTM_TEMPLATE_ICON_90 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 91 } } localization_key = DTM_TEMPLATE_ICON_91 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 92 } } localization_key = DTM_TEMPLATE_ICON_92 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 93 } } localization_key = DTM_TEMPLATE_ICON_93 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 94 } } localization_key = DTM_TEMPLATE_ICON_94 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 95 } } localization_key = DTM_TEMPLATE_ICON_95 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 96 } } localization_key = DTM_TEMPLATE_ICON_96 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 97 } } localization_key = DTM_TEMPLATE_ICON_97 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 98 } } localization_key = DTM_TEMPLATE_ICON_98 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 99 } } localization_key = DTM_TEMPLATE_ICON_99 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 100 } } localization_key = DTM_TEMPLATE_ICON_100 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 101 } } localization_key = DTM_TEMPLATE_ICON_101 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 102 } } localization_key = DTM_TEMPLATE_ICON_102 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 103 } } localization_key = DTM_TEMPLATE_ICON_103 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 104 } } localization_key = DTM_TEMPLATE_ICON_104 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 105 } } localization_key = DTM_TEMPLATE_ICON_105 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 106 } } localization_key = DTM_TEMPLATE_ICON_106 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 107 } } localization_key = DTM_TEMPLATE_ICON_107 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 108 } } localization_key = DTM_TEMPLATE_ICON_108 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 109 } } localization_key = DTM_TEMPLATE_ICON_109 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 110 } } localization_key = DTM_TEMPLATE_ICON_110 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 111 } } localization_key = DTM_TEMPLATE_ICON_111 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 112 } } localization_key = DTM_TEMPLATE_ICON_112 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 113 } } localization_key = DTM_TEMPLATE_ICON_113 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 114 } } localization_key = DTM_TEMPLATE_ICON_114 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 115 } } localization_key = DTM_TEMPLATE_ICON_115 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 116 } } localization_key = DTM_TEMPLATE_ICON_116 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 117 } } localization_key = DTM_TEMPLATE_ICON_117 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 118 } } localization_key = DTM_TEMPLATE_ICON_118 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 119 } } localization_key = DTM_TEMPLATE_ICON_119 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 120 } } localization_key = DTM_TEMPLATE_ICON_120 }
+	text = { trigger = { check_variable = { dtm_exp_icon = 121 } } localization_key = DTM_TEMPLATE_ICON_121 }
+	text = { localization_key = DTM_ICO_EMPTY }
+}
+
+# "Default" text shown on the picker cell / next to the preview when the
+# Default emblem (-1) is involved; empty for real emblems.
+defined_text = {
+	name = DTM_GetExpfIconRowText
+	text = { trigger = { check_variable = { global.dtm_exp_icon_ids^i = -1 } } localization_key = DEFAULT }
+	text = { localization_key = DTM_EMPTY }
+}
+
+defined_text = {
+	name = DTM_GetExpfIconSelText
+	text = { trigger = { check_variable = { dtm_exp_icon = -1 } } localization_key = DEFAULT }
+	text = { localization_key = DTM_EMPTY }
+}

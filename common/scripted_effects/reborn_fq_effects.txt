@@ -1,0 +1,69 @@
+# Iron Dawn: Odak Sirasi (focus queue)
+# Oyuncu odak ekranindaki "Focus Queue" penceresinden odaklari sirayla secer.
+# Oyuncu elle bir odak yurutmuyorken siradaki odak arka planda kendi suresi kadar sayilir
+# ve sure dolunca complete_national_focus ile tamamlanir. Elle odak yurutulurken sayac durur.
+# Uretilen parcalar: reborn_fq_gen_effects.txt / reborn_fq_gen_triggers.txt (gen_fq.py)
+
+# Her gun (on_daily), yalnizca sirasi olan ulkelerde
+reborn_fq_tick = {
+	# Iron Dawn: the queue always runs (a cancelled focus keeps its progress and used to stall it)
+	if = {
+		limit = { check_variable = { reborn_fq_cur > 0 } }
+		subtract_from_variable = { reborn_fq_days = 1 }
+		if = {
+			limit = { check_variable = { reborn_fq_days < 1 } }
+			reborn_fq_check_cur = yes
+			if = {
+				limit = { check_variable = { reborn_fq_ok = 1 } }
+				reborn_fq_complete_cur = yes
+				set_variable = { reborn_fq_last = reborn_fq_cur }
+				# Iron Dawn: no "Queued Focus Completed" popup any more
+			}
+			else = {
+				set_variable = { reborn_fq_last = reborn_fq_cur }
+				country_event = { id = reborn_fq.2 }
+			}
+			set_variable = { reborn_fq_cur = 0 }
+			reborn_fq_refresh = yes
+		}
+	}
+	else_if = {
+		limit = { check_variable = { reborn_fq_queue^num > 0 } }
+		reborn_fq_start_next = yes
+	}
+	else = {
+		clr_country_flag = reborn_fq_active
+	}
+	if = { limit = { has_country_flag = reborn_fq_ui_open } reborn_fq_ui_days = yes }	# Iron Dawn: keep end days current
+	add_to_variable = { reborn_fq_dirty = 1 }
+}
+
+# Siranin basindakini baslat (alinamiyorsa atla, sonraki gun bir sonrakine gecer)
+reborn_fq_start_next = {
+	set_variable = { reborn_fq_cur = reborn_fq_queue^0 }
+	remove_from_array = { array = reborn_fq_queue index = 0 }
+	reborn_fq_check_cur = yes
+	if = {
+		limit = { check_variable = { reborn_fq_ok = 1 } }
+		reborn_fq_set_days = yes
+		if = {
+			limit = { check_variable = { reborn_fq_days < 1 } }
+			set_variable = { reborn_fq_days = 1 }
+		}
+	}
+	else = {
+		set_variable = { reborn_fq_last = reborn_fq_cur }
+		set_variable = { reborn_fq_cur = 0 }
+		country_event = { id = reborn_fq.2 }
+	}
+	reborn_fq_refresh = yes
+}
+
+# Sirayi tamamen temizle (yurutulen odak da iptal)
+reborn_fq_clear = {
+	clear_array = reborn_fq_queue
+	set_variable = { reborn_fq_cur = 0 }
+	set_variable = { reborn_fq_days = 0 }
+	clr_country_flag = reborn_fq_active
+	reborn_fq_refresh = yes
+}

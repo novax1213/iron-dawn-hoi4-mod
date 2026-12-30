@@ -1,0 +1,783 @@
+####
+###
+####
+ideas = {
+	##################################
+	### 顾问 ###
+	##################################
+	hidden_ideas = {
+		IIY_italo_balbo_traits = {
+			#HIDDEN ITALO BALBO LEADER AIR RESEARCH TRAIT
+			name = IIY_italo_balbo
+			picture = ITA_italo_balbo
+			removal_cost = -1
+			allowed = {
+				original_tag = ITA
+			}
+			visible = {
+				OR = {
+					NOT = {
+						ITA = {
+							has_country_flag = ITA_balbo_accident_flag
+						}
+					}
+					NOT = {
+						ITA = {
+							has_completed_focus = ITA_italo_balbo_focus
+						}
+					}
+				}
+			}
+			research_bonus = {
+				air_equipment = 0.05
+			}
+		}
+	}
+	################################## 
+	### 民族精神 ###
+	##################################
+	country = {
+		IIY_generic_artillery_regiments = {
+			allowed = {
+				always = no
+			}
+			picture = generic_artillery_regiments
+			removal_cost = -1
+			modifier = {
+				unit_artillery_design_cost_factor = -1
+				army_artillery_attack_factor = 0.1
+				army_artillery_defence_factor = 0.1
+			}
+			equipment_bonus = {
+				artillery_equipment = {
+					build_cost_ic = -0.15
+					instant = yes
+				}
+			}
+		}
+		IIY_sahala_shamoshiyinzghe = {
+			allowed = {
+				always = no
+			}
+			picture = ITA_hardened_irregular_bands
+			removal_cost = -1
+			modifier = {
+				heat_attrition_factor = -0.15
+				acclimatization_hot_climate_gain_factor = 0.15
+			}
+		}
+		IIY_yidali_zongcanmou_bu = {
+			name = ETH_italian_general_staff
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = SIA_military_full_support
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.1
+				max_command_power = 30
+			}
+		}
+		IIY_currency_reforms = {
+			name = GER_currency_reforms
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = AST_liberty_loans
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.05
+				consumer_goods_factor = -0.1
+			}
+		}
+		ITA_ziyuan_luoduo = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			picture = generic_exploit_mines
+			removal_cost = -1
+			modifier = {
+				local_resources_factor = -0.15
+				resistance_growth = 0.05
+			}
+		}
+		ITA_qiangpo_laodong = {
+			picture = generic_production_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				resistance_growth = 0.1
+			}
+		}
+		ITA_hosting_american_soldiers = {
+			picture = generic_infantry_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			cancel = {
+				NOT = {
+					OR = {
+						is_subject_of = ITA
+						is_in_faction_with = ITA
+					}
+					OR = {
+						has_government = democratic
+						has_government = neutrality
+					}
+				}
+			}
+			removal_cost = -1
+			modifier = {
+				weekly_manpower = 100
+			}
+		}
+		libiya_buwending_de_jushi_idea = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			available = {
+			}
+			removal_cost = -1
+			picture = libiya_buwending_de_jushi
+			modifier = {
+				stability_factor = -0.1
+				war_support_factor = -0.1
+				compliance_growth = -0.05
+				army_org_factor = -0.1
+				army_morale_factor = -0.1
+				air_mission_efficiency = -0.1
+				production_speed_buildings_factor = -0.1
+				political_power_factor = -0.1
+				line_change_production_efficiency_factor = -0.1
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+				production_factory_efficiency_gain_factor = -0.1
+			}
+		}
+		ITA_governor_commissariats = {
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			available = {
+			}
+			removal_cost = -1
+			picture = generic_war_preparation
+			modifier = {
+				war_stability_factor = 0.05
+				conscription_factor = 0.1
+				resistance_target = -0.05
+				required_garrison_factor = -0.05
+				industry_free_repair_factor = 0.05
+				cic_to_overlord_factor = -0.1
+				mic_to_overlord_factor = -0.1
+				research_speed_factor = -0.25
+			}
+		}
+		aiji_baoduan_yingguo = {
+			allowed = {
+			}
+			available = {
+			}
+			picture = ARG_subdue_dissension
+			targeted_modifier = {
+				tag = EGY
+				compliance_growth = -0.05
+				resistance_growth = 0.1
+				resistance_decay = -0.05
+				required_garrison_factor = 0.1
+			}
+		}
+		xunqiu_aiji_guowang_bangzhu = {
+			allowed = {
+			}
+			removal_cost = -1
+			picture = generic_disjointed_gov
+			modifier = {
+				political_power_factor = -0.15
+			}
+		}
+		beifei_jinji_dongyuan = {
+			allowed = {
+			}
+			removal_cost = -1
+			picture = SOV_third_five_year_plan_military
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_dockyard_factor = 0.1
+				production_speed_rail_way_factor = 0.2
+				production_speed_bunker_factor = 0.2
+				production_speed_coastal_bunker_factor = 0.2
+				production_speed_anti_air_building_factor = 0.15
+				production_speed_supply_node_factor = 0.2
+			}
+		}
+		hezuo_de_sainuxijiaotuan = {
+			allowed = {
+			}
+			available = {
+				has_country_leader = {
+					character = IIY_italo_balbo
+					ruling_only = yes
+				}
+			}
+			picture = hezuo_de_sainuxi_jiaotuan
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.1
+				consumer_goods_factor = 0.1
+			}
+			targeted_modifier = {
+				tag = LBA
+				compliance_growth = 0.1
+				resistance_growth = -0.1
+				required_garrison_factor = -0.1
+				non_core_manpower = 0.1
+			}
+		}
+		kuilei_dongfei_danieli_yidali_idea = {
+			allowed = {
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = SPR_relocate_the_gold_reserves
+			modifier = {
+				production_speed_buildings_factor = 0.1
+			}
+		}
+		kuilei_dongfei_gei_yidali_idea = {
+			allowed = {
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = SPR_relocate_the_gold_reserves
+			modifier = {
+				production_speed_buildings_factor = 0.1
+			}
+		}
+		kuilei_zhongyang_jiquan = {
+			picture = ARG_rapid_militarization
+			allowed = {
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.05
+				conscription_factor = 0.05
+				consumer_goods_factor = -0.05
+				war_support_factor = 0.05
+				resistance_target = 0.05
+			}
+		}
+		kuilei_polish_upper_class = {
+			allowed = {
+			}
+			removal_cost = -1
+			picture = generic_intel_bonus
+			modifier = {
+				stability_factor = 0.1
+				global_building_slots_factor = 0.2
+				resistance_growth = 0.1
+			}
+		}
+		kuilei_guarani_in_the_army = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = generic_reserve_divisions
+			modifier = {
+				civilian_intel_to_others = -0.25
+				army_intel_to_others = -25
+				airforce_intel_to_others = -25
+				navy_intel_to_others = -25
+				army_morale_factor = 0.1
+				army_org_factor = 0.05
+			}
+		}
+		kuilei_french_aristocracy = {
+			allowed = {
+				always = yes
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			picture = CHL_french_aristocracy
+			modifier = {
+				conscription_factor = -0.05
+				production_factory_max_efficiency_factor = 0.1
+				fascism_drift = 0.01
+				consumer_goods_factor = -0.05
+			}
+		}
+		ITA_cog_gold_investment_into_infrastructure = {
+			allowed = {
+			}
+			picture = generic_build_infrastructure
+			modifier = {
+				production_speed_infrastructure_factor = 0.15
+				production_speed_rail_way_factor = 0.1
+			}
+		}
+		ITA_cog_gold_investment_into_welfare = {
+			allowed = {
+			}
+			picture = ARG_social_welfare_fund_ns
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+		ITA_cog_diamond_investment_into_construction = {
+			allowed = {
+			}
+			picture = ARG_civilian_economy_boost
+			modifier = {
+				production_speed_industrial_complex_factor = 0.1
+				production_speed_arms_factory_factor = 0.1
+				production_speed_dockyard_factor = 0.1
+			}
+		}
+		kuilei_hydroelectric_power = {
+			picture = por_hydroelectric_power
+			allowed = {
+			}
+			allowed_civil_war = {
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				consumer_goods_factor = -0.05
+			}
+		}
+		kuilei_taxed_nobility_idea = {
+			picture = ETH_taxed_nobility
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.1
+				defensive_war_stability_factor = -0.1
+			}
+		}
+		kuilei_colonial_assimilation_policy_idea = {
+			picture = por_colonial_assimilation
+			allowed = {
+			}
+			allowed_civil_war = {
+			}
+			removal_cost = -1
+			modifier = {
+				non_core_manpower = 0.15
+			}
+		}
+		kuilei_redirected_resources_to_food_production = {
+			allowed = {
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = generic_agrarian_society
+			modifier = {
+				stability_factor = 0.05
+				local_resources_factor = -0.1
+				consumer_goods_factor = 0.1
+				compliance_growth = 0.05
+			}
+		}
+		kuilei_patriotic_education_idea = {
+			picture = jap_supremacy_of_technology
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.1
+				conscription_factor = 0.1
+				resistance_growth = -0.05
+				compliance_growth = 0.05
+			}
+		}
+		kuilei_armed_forces_desegregation = {
+			picture = usa_desegregation_1
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+			}
+			removal_cost = -1
+			modifier = {
+				conscription = 0.02
+				compliance_growth = 0.1
+			}
+		}
+		lujun_brown_water_navy_idea = {
+			picture = eng_preparing_the_second_front
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			modifier = {
+				custom_modifier_tooltip = BRA_brown_water_navy_idea_bonus_tt
+			}
+		}
+		lujun_civil_defence_organization = {
+			picture = YUG_federal_defense_council
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			available = {
+			}
+			removal_cost = -1
+			modifier = {
+				spotting_chance = 0.05
+				air_detection = 0.1
+				static_anti_air_hit_chance_factor = 0.2
+				tech_air_damage_factor = -0.02
+				conscription_factor = 0.1
+				industry_repair_factor = 0.15
+			}
+		}
+		haijun_coastal_batteries_effort = {
+			picture = FIN_coastal_batteries_effort
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				production_speed_coastal_bunker_factor = 0.1
+				railway_gun_bombardment_factor = -0.15
+			}
+			equipment_bonus = {
+				railway_gun_equipment_1 = {
+					instant = yes
+					build_cost_ic = -0.25
+				}
+			}
+		}
+		baoerbo_libiya_jingjiqiji = {
+			picture = baerbo_jingjiqiji_idea
+			allowed = {
+				always = no
+			}
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.1
+				stability_factor = 0.05
+				compliance_growth = 0.05
+				production_speed_infrastructure_factor = 0.15
+				production_speed_industrial_complex_factor = 0.15
+				line_change_production_efficiency_factor = 0.1
+				industrial_capacity_factory = 0.1
+				industrial_capacity_dockyard = 0.1
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_efficiency_gain_factor = 0.1
+				custom_modifier_tooltip = baoerbo_libiya_jingjiqiji_tt
+			}
+		}
+		lalong_zmindi_junfa = {
+			picture = lalong_junfa_idea
+			allowed = {
+				always = no
+			}
+			available = {
+				has_country_leader = {
+					character = IIY_italo_balbo
+					ruling_only = yes
+				}
+			}
+			removal_cost = -1
+			modifier = {
+				modifier_army_sub_unit_irregular_infantry_attack_factor = 0.01
+				modifier_army_sub_unit_irregular_infantry_defence_factor = 0.01
+				modifier_army_sub_unit_irregular_infantry_max_org_factor = 0.01
+				modifier_army_sub_unit_irregular_infantry_speed_factor = 0.01
+				consumer_goods_factor = 0.05
+				political_power_factor = -0.05
+				resistance_growth = -0.05
+			}
+		}
+	}
+	################################## 
+	### 工业企业 ###
+	################################## 
+	industrial_concern = {
+		kuilei_ferrovie_dello_stato_italiane = {
+			name = ITA_ferrovie_dello_stato_italiane
+			picture = ITA_ferrovie_dello_stato_italiane
+			allowed = {
+				always = yes
+			}
+			visible = {
+				OR = {
+					tag = AOI
+					tag = IIY
+				}
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = AOI
+					}
+					has_completed_focus = kuilei_office_des_transports_coloniaux
+				}
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			cost = 75
+			research_bonus = {
+				train_tech = 0.15
+			}
+			equipment_bonus = {
+				train_equipment = {
+					instant = yes
+					build_cost_ic = -0.25
+					reliability = 0.15
+				}
+			}
+			modifier = {
+				production_speed_rail_way_factor = 0.2
+				production_speed_supply_node_factor = 0.2
+			}
+			traits = {
+				yidali_industrial_concern
+			}
+		}
+		kuilei_danieli = {
+			name = kuilei_danieli
+			picture = danieli
+			allowed = {
+				always = yes
+			}
+			visible = {
+				OR = {
+					tag = AOI
+					tag = IIY
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = AOI
+					}
+					has_completed_focus = kuilei_yidali_maoyi_yu_ziyuan
+				}
+				else_if = {
+					limit = {
+						tag = IIY
+					}
+					has_completed_focus = kuilei_agip_gongsikaifa
+				}
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = {
+				yidali_danieli_industrial_concern
+			}
+		}
+		kuilei_agip = {
+			name = kuilei_agip
+			picture = ITA_agip
+			allowed = {
+				always = yes
+			}
+			visible = {
+				OR = {
+					tag = AOI
+					tag = IIY
+				}
+			}
+			available = {
+				if = {
+					limit = {
+						tag = AOI
+					}
+					has_completed_focus = kuilei_agip_gongsikaifa
+				}
+				else_if = {
+					limit = {
+						tag = IIY
+					}
+					has_completed_focus = kuilei_prospect_for_oil
+				}
+			}
+			research_bonus = {
+				synth_resources = 0.1
+				industry = 0.05
+			}
+			traits = {
+				yidali_industrial_kuangye_gongsi
+			}
+		}
+		kuilei_astaldi_improved = {
+			#SOUTH
+			name = kuilei_astaldi_improved
+			picture = ITA_astaldi
+			allowed = {
+				always = yes
+			}
+			visible = {
+				OR = {
+					tag = AOI
+					tag = IIY
+				}
+			}
+			available = {
+				has_completed_focus = kuilei_astaldi_improved_focus
+			}
+			traits = {
+				yidali_construction_company
+			}
+			research_bonus = {
+				electronics = 0.1
+			}
+			modifier = {
+			}
+		}
+		IIY_danieli_improved = {
+			#NORTH
+			name = danieli
+			picture = danieli
+			allowed = {
+				OR = {
+					tag = IIY
+					tag = AOI
+				}
+			}
+			visible = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			available = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			research_bonus = {
+				industry = 0.15
+			}
+			traits = {
+				industrial_concern
+			}
+			modifier = {
+				industrial_capacity_factory = 0.03
+				industrial_capacity_dockyard = 0.03
+			}
+		}
+		IIY_ducati_energia_improved = {
+			#NORTH
+			name = ITA_ducati_energia
+			picture = ITA_ducati_energia
+			allowed = {
+				OR = {
+					tag = IIY
+					tag = AOI
+				}
+			}
+			visible = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			available = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			research_bonus = {
+				electronics = 0.2
+			}
+			traits = {
+				electronics_concern
+			}
+			modifier = {
+				recon_factor = 0.05
+				coordination_bonus = 0.1
+			}
+		}
+		IIY_zhimin_kaifaju = {
+			picture = CZE_industrialists_veto
+			allowed = {
+				OR = {
+					tag = IIY
+					tag = AOI
+				}
+			}
+			visible = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+			}
+			available = {
+				OR = {
+					is_subject_of = ITA
+					is_in_faction_with = ITA
+				}
+				has_completed_focus = kuilei_yishudongfei_gongyeziyuan
+			}
+			traits = {
+				resource_development_company_2
+			}
+			modifier = {
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+	}
+}

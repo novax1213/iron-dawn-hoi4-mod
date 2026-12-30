@@ -1,0 +1,15 @@
+# Iron Dawn: keep the Germanic Union name, and switch its flag and map color with the ruling ideology
+on_actions = {
+	on_weekly_GER = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = GER
+					has_country_flag = GER_reborn_germanic_union_formed
+					has_civil_war = no
+				}
+				reborn_germanic_set_tag = yes
+			}
+		}
+	}
+}

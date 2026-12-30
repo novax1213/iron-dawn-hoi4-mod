@@ -1,0 +1,36 @@
+on_actions = {
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1936.12.31
+					country_exists = ETH
+					has_war_with = ETH
+					ETH = { is_ai = yes }
+				}
+				annex_country = {
+					target = ETH
+					transfer_troops = no
+				}
+				if = {
+					limit = { has_global_flag = second_italo_ethiopian_war_flag }
+					ITA_end_the_italo_ethiopian_war = yes
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1937.11.30
+					date < 1939.1.1
+					country_exists = GRE
+					NOT = { has_war_with = GRE }
+					NOT = { has_completed_focus = ITA_italian_irredentism }
+					NOT = { has_completed_focus = ITA_befriend_greece }
+					NOT = { is_in_faction_with = GRE }
+				}
+				unlock_national_focus = ITA_italian_irredentism
+			}
+		}
+	}
+}

@@ -1,0 +1,769 @@
+# Iron Dawn: başbakan bonusunu güncel tut (gen_pm.py)
+reborn_pm_update = {
+	if = { limit = { original_tag = GER }
+		if = { limit = { reborn_pm_GER_ss = yes NOT = { has_idea = reborn_pm_idea_GER_ss } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_ss
+		}
+		if = { limit = { reborn_pm_GER_communist = yes NOT = { has_idea = reborn_pm_idea_GER_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_communist
+		}
+		if = { limit = { reborn_pm_GER_federal = yes NOT = { has_idea = reborn_pm_idea_GER_federal } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_federal
+		}
+		if = { limit = { reborn_pm_GER_monarchy_liberal = yes NOT = { has_idea = reborn_pm_idea_GER_monarchy_liberal } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_monarchy_liberal
+		}
+		if = { limit = { reborn_pm_GER_monarchy = yes NOT = { has_idea = reborn_pm_idea_GER_monarchy } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_monarchy
+		}
+		if = { limit = { reborn_pm_GER_kaiser = yes NOT = { has_idea = reborn_pm_idea_GER_kaiser } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_kaiser
+		}
+		if = { limit = { reborn_pm_GER_democratic = yes NOT = { has_idea = reborn_pm_idea_GER_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_democratic
+		}
+		if = { limit = { reborn_pm_GER_neutral = yes NOT = { has_idea = reborn_pm_idea_GER_neutral } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+			add_ideas = reborn_pm_idea_GER_neutral
+		}
+		if = { limit = { reborn_pm_GER_nazi = yes NOT = { has_idea = reborn_pm_idea_GER_nazi } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			add_ideas = reborn_pm_idea_GER_nazi
+		}
+	}
+	if = { limit = { original_tag = SOV }
+		if = { limit = { reborn_pm_SOV_fascist_tsar = yes NOT = { has_idea = reborn_pm_idea_SOV_fascist_tsar } }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_tsar } remove_ideas = reborn_pm_idea_SOV_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_republic } remove_ideas = reborn_pm_idea_SOV_republic }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_communist } remove_ideas = reborn_pm_idea_SOV_communist }
+			add_ideas = reborn_pm_idea_SOV_fascist_tsar
+		}
+		if = { limit = { reborn_pm_SOV_tsar = yes NOT = { has_idea = reborn_pm_idea_SOV_tsar } }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_fascist_tsar } remove_ideas = reborn_pm_idea_SOV_fascist_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_republic } remove_ideas = reborn_pm_idea_SOV_republic }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_communist } remove_ideas = reborn_pm_idea_SOV_communist }
+			add_ideas = reborn_pm_idea_SOV_tsar
+		}
+		if = { limit = { reborn_pm_SOV_republic = yes NOT = { has_idea = reborn_pm_idea_SOV_republic } }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_fascist_tsar } remove_ideas = reborn_pm_idea_SOV_fascist_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_tsar } remove_ideas = reborn_pm_idea_SOV_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_communist } remove_ideas = reborn_pm_idea_SOV_communist }
+			add_ideas = reborn_pm_idea_SOV_republic
+		}
+		if = { limit = { reborn_pm_SOV_communist = yes NOT = { has_idea = reborn_pm_idea_SOV_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_fascist_tsar } remove_ideas = reborn_pm_idea_SOV_fascist_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_tsar } remove_ideas = reborn_pm_idea_SOV_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_republic } remove_ideas = reborn_pm_idea_SOV_republic }
+			add_ideas = reborn_pm_idea_SOV_communist
+		}
+	}
+	if = { limit = { original_tag = ENG }
+		if = { limit = { reborn_pm_ENG_german_crown = yes NOT = { has_idea = reborn_pm_idea_ENG_german_crown } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_german_crown
+		}
+		if = { limit = { reborn_pm_ENG_highland_crown = yes NOT = { has_idea = reborn_pm_idea_ENG_highland_crown } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_highland_crown
+		}
+		if = { limit = { reborn_pm_ENG_kings_party = yes NOT = { has_idea = reborn_pm_idea_ENG_kings_party } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_kings_party
+		}
+		if = { limit = { reborn_pm_ENG_communist_alt = yes NOT = { has_idea = reborn_pm_idea_ENG_communist_alt } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_communist_alt
+		}
+		if = { limit = { reborn_pm_ENG_communist = yes NOT = { has_idea = reborn_pm_idea_ENG_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_communist
+		}
+		if = { limit = { reborn_pm_ENG_fascist = yes NOT = { has_idea = reborn_pm_idea_ENG_fascist } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_fascist
+		}
+		if = { limit = { reborn_pm_ENG_neutral = yes NOT = { has_idea = reborn_pm_idea_ENG_neutral } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+			add_ideas = reborn_pm_idea_ENG_neutral
+		}
+		if = { limit = { reborn_pm_ENG_democratic = yes NOT = { has_idea = reborn_pm_idea_ENG_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			add_ideas = reborn_pm_idea_ENG_democratic
+		}
+	}
+	if = { limit = { original_tag = ITA }
+		if = { limit = { reborn_pm_ITA_rsi = yes NOT = { has_idea = reborn_pm_idea_ITA_rsi } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_rsi
+		}
+		if = { limit = { reborn_pm_ITA_balbo = yes NOT = { has_idea = reborn_pm_idea_ITA_balbo } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_balbo
+		}
+		if = { limit = { reborn_pm_ITA_grandi = yes NOT = { has_idea = reborn_pm_idea_ITA_grandi } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_grandi
+		}
+		if = { limit = { reborn_pm_ITA_monarchy = yes NOT = { has_idea = reborn_pm_idea_ITA_monarchy } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_monarchy
+		}
+		if = { limit = { reborn_pm_ITA_communist = yes NOT = { has_idea = reborn_pm_idea_ITA_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_communist
+		}
+		if = { limit = { reborn_pm_ITA_christian_dem = yes NOT = { has_idea = reborn_pm_idea_ITA_christian_dem } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_christian_dem
+		}
+		if = { limit = { reborn_pm_ITA_democratic = yes NOT = { has_idea = reborn_pm_idea_ITA_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+			add_ideas = reborn_pm_idea_ITA_democratic
+		}
+		if = { limit = { reborn_pm_ITA_fascist = yes NOT = { has_idea = reborn_pm_idea_ITA_fascist } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			add_ideas = reborn_pm_idea_ITA_fascist
+		}
+	}
+	if = { limit = { original_tag = JAP }
+		if = { limit = { reborn_pm_JAP_communist = yes NOT = { has_idea = reborn_pm_idea_JAP_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_communist
+		}
+		if = { limit = { reborn_pm_JAP_democratic = yes NOT = { has_idea = reborn_pm_idea_JAP_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_democratic
+		}
+		if = { limit = { reborn_pm_JAP_tojo = yes NOT = { has_idea = reborn_pm_idea_JAP_tojo } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_tojo
+		}
+		if = { limit = { reborn_pm_JAP_yamamoto = yes NOT = { has_idea = reborn_pm_idea_JAP_yamamoto } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_yamamoto
+		}
+		if = { limit = { reborn_pm_JAP_kodoha = yes NOT = { has_idea = reborn_pm_idea_JAP_kodoha } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_kodoha
+		}
+		if = { limit = { reborn_pm_JAP_konoe = yes NOT = { has_idea = reborn_pm_idea_JAP_konoe } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_konoe
+		}
+		if = { limit = { reborn_pm_JAP_hirota = yes NOT = { has_idea = reborn_pm_idea_JAP_hirota } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+			add_ideas = reborn_pm_idea_JAP_hirota
+		}
+		if = { limit = { reborn_pm_JAP_okada = yes NOT = { has_idea = reborn_pm_idea_JAP_okada } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			add_ideas = reborn_pm_idea_JAP_okada
+		}
+	}
+	if = { limit = { original_tag = USA }
+		if = { limit = { reborn_pm_USA_junta = yes NOT = { has_idea = reborn_pm_idea_USA_junta } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+			add_ideas = reborn_pm_idea_USA_junta
+		}
+		if = { limit = { reborn_pm_USA_patton = yes NOT = { has_idea = reborn_pm_idea_USA_patton } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+			add_ideas = reborn_pm_idea_USA_patton
+		}
+		if = { limit = { reborn_pm_USA_communist = yes NOT = { has_idea = reborn_pm_idea_USA_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+			add_ideas = reborn_pm_idea_USA_communist
+		}
+		if = { limit = { reborn_pm_USA_fascist = yes NOT = { has_idea = reborn_pm_idea_USA_fascist } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+			add_ideas = reborn_pm_idea_USA_fascist
+		}
+		if = { limit = { reborn_pm_USA_neutral = yes NOT = { has_idea = reborn_pm_idea_USA_neutral } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+			add_ideas = reborn_pm_idea_USA_neutral
+		}
+		if = { limit = { reborn_pm_USA_democratic = yes NOT = { has_idea = reborn_pm_idea_USA_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			add_ideas = reborn_pm_idea_USA_democratic
+		}
+	}
+	if = { limit = { original_tag = TUR }
+		if = { limit = { reborn_pm_TUR_gokturk = yes NOT = { has_idea = reborn_pm_idea_TUR_gokturk } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_gokturk
+		}
+		if = { limit = { reborn_pm_TUR_grey_wolf = yes NOT = { has_idea = reborn_pm_idea_TUR_grey_wolf } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_grey_wolf
+		}
+		if = { limit = { reborn_pm_TUR_ottoman = yes NOT = { has_idea = reborn_pm_idea_TUR_ottoman } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_ottoman
+		}
+		if = { limit = { reborn_pm_TUR_iron_dawn_saracoglu = yes NOT = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu
+		}
+		if = { limit = { reborn_pm_TUR_iron_dawn_demirag = yes NOT = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_iron_dawn_demirag
+		}
+		if = { limit = { reborn_pm_TUR_iron_dawn_cakmak = yes NOT = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak
+		}
+		if = { limit = { reborn_pm_TUR_iron_dawn_inonu = yes NOT = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_iron_dawn_inonu
+		}
+		if = { limit = { reborn_pm_TUR_peker_leader = yes NOT = { has_idea = reborn_pm_idea_TUR_peker_leader } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_peker_leader
+		}
+		if = { limit = { reborn_pm_TUR_fascist = yes NOT = { has_idea = reborn_pm_idea_TUR_fascist } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_fascist
+		}
+		if = { limit = { reborn_pm_TUR_communist_red = yes NOT = { has_idea = reborn_pm_idea_TUR_communist_red } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_communist_red
+		}
+		if = { limit = { reborn_pm_TUR_communist = yes NOT = { has_idea = reborn_pm_idea_TUR_communist } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			add_ideas = reborn_pm_idea_TUR_communist
+		}
+		if = { limit = { reborn_pm_TUR_democratic = yes NOT = { has_idea = reborn_pm_idea_TUR_democratic } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_democratic
+		}
+		if = { limit = { reborn_pm_TUR_kadro = yes NOT = { has_idea = reborn_pm_idea_TUR_kadro } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_kadro
+		}
+		if = { limit = { reborn_pm_TUR_inonu_president = yes NOT = { has_idea = reborn_pm_idea_TUR_inonu_president } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+			add_ideas = reborn_pm_idea_TUR_inonu_president
+		}
+		if = { limit = { reborn_pm_TUR_kemalist = yes NOT = { has_idea = reborn_pm_idea_TUR_kemalist } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			add_ideas = reborn_pm_idea_TUR_kemalist
+		}
+	}
+	if = { limit = { original_tag = GER }
+		if = { limit = { original_tag = GER NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_GER_ss } remove_ideas = reborn_pm_idea_GER_ss }
+			if = { limit = { has_idea = reborn_pm_idea_GER_communist } remove_ideas = reborn_pm_idea_GER_communist }
+			if = { limit = { has_idea = reborn_pm_idea_GER_federal } remove_ideas = reborn_pm_idea_GER_federal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy_liberal } remove_ideas = reborn_pm_idea_GER_monarchy_liberal }
+			if = { limit = { has_idea = reborn_pm_idea_GER_monarchy } remove_ideas = reborn_pm_idea_GER_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_GER_kaiser } remove_ideas = reborn_pm_idea_GER_kaiser }
+			if = { limit = { has_idea = reborn_pm_idea_GER_democratic } remove_ideas = reborn_pm_idea_GER_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_GER_neutral } remove_ideas = reborn_pm_idea_GER_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_GER_nazi } remove_ideas = reborn_pm_idea_GER_nazi }
+		}
+	}
+	if = { limit = { original_tag = SOV }
+		if = { limit = { original_tag = SOV NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_fascist_tsar } remove_ideas = reborn_pm_idea_SOV_fascist_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_tsar } remove_ideas = reborn_pm_idea_SOV_tsar }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_republic } remove_ideas = reborn_pm_idea_SOV_republic }
+			if = { limit = { has_idea = reborn_pm_idea_SOV_communist } remove_ideas = reborn_pm_idea_SOV_communist }
+		}
+	}
+	if = { limit = { original_tag = ENG }
+		if = { limit = { original_tag = ENG NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_german_crown } remove_ideas = reborn_pm_idea_ENG_german_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_highland_crown } remove_ideas = reborn_pm_idea_ENG_highland_crown }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_kings_party } remove_ideas = reborn_pm_idea_ENG_kings_party }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist_alt } remove_ideas = reborn_pm_idea_ENG_communist_alt }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_communist } remove_ideas = reborn_pm_idea_ENG_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_fascist } remove_ideas = reborn_pm_idea_ENG_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_neutral } remove_ideas = reborn_pm_idea_ENG_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_ENG_democratic } remove_ideas = reborn_pm_idea_ENG_democratic }
+		}
+	}
+	if = { limit = { original_tag = ITA }
+		if = { limit = { original_tag = ITA NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_rsi } remove_ideas = reborn_pm_idea_ITA_rsi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_balbo } remove_ideas = reborn_pm_idea_ITA_balbo }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_grandi } remove_ideas = reborn_pm_idea_ITA_grandi }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_monarchy } remove_ideas = reborn_pm_idea_ITA_monarchy }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_communist } remove_ideas = reborn_pm_idea_ITA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_christian_dem } remove_ideas = reborn_pm_idea_ITA_christian_dem }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_democratic } remove_ideas = reborn_pm_idea_ITA_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_ITA_fascist } remove_ideas = reborn_pm_idea_ITA_fascist }
+		}
+	}
+	if = { limit = { original_tag = JAP }
+		if = { limit = { original_tag = JAP NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_communist } remove_ideas = reborn_pm_idea_JAP_communist }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_democratic } remove_ideas = reborn_pm_idea_JAP_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_tojo } remove_ideas = reborn_pm_idea_JAP_tojo }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_yamamoto } remove_ideas = reborn_pm_idea_JAP_yamamoto }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_kodoha } remove_ideas = reborn_pm_idea_JAP_kodoha }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_konoe } remove_ideas = reborn_pm_idea_JAP_konoe }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_hirota } remove_ideas = reborn_pm_idea_JAP_hirota }
+			if = { limit = { has_idea = reborn_pm_idea_JAP_okada } remove_ideas = reborn_pm_idea_JAP_okada }
+		}
+	}
+	if = { limit = { original_tag = USA }
+		if = { limit = { original_tag = USA NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_USA_junta } remove_ideas = reborn_pm_idea_USA_junta }
+			if = { limit = { has_idea = reborn_pm_idea_USA_patton } remove_ideas = reborn_pm_idea_USA_patton }
+			if = { limit = { has_idea = reborn_pm_idea_USA_communist } remove_ideas = reborn_pm_idea_USA_communist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_fascist } remove_ideas = reborn_pm_idea_USA_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_USA_neutral } remove_ideas = reborn_pm_idea_USA_neutral }
+			if = { limit = { has_idea = reborn_pm_idea_USA_democratic } remove_ideas = reborn_pm_idea_USA_democratic }
+		}
+	}
+	if = { limit = { original_tag = TUR }
+		if = { limit = { original_tag = TUR NOT = { reborn_pm_has = yes } }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_gokturk } remove_ideas = reborn_pm_idea_TUR_gokturk }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_grey_wolf } remove_ideas = reborn_pm_idea_TUR_grey_wolf }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_ottoman } remove_ideas = reborn_pm_idea_TUR_ottoman }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_saracoglu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_saracoglu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_demirag } remove_ideas = reborn_pm_idea_TUR_iron_dawn_demirag }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_cakmak } remove_ideas = reborn_pm_idea_TUR_iron_dawn_cakmak }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_iron_dawn_inonu } remove_ideas = reborn_pm_idea_TUR_iron_dawn_inonu }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_peker_leader } remove_ideas = reborn_pm_idea_TUR_peker_leader }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_fascist } remove_ideas = reborn_pm_idea_TUR_fascist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist } remove_ideas = reborn_pm_idea_TUR_communist }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_communist_red } remove_ideas = reborn_pm_idea_TUR_communist_red }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_democratic } remove_ideas = reborn_pm_idea_TUR_democratic }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kadro } remove_ideas = reborn_pm_idea_TUR_kadro }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_inonu_president } remove_ideas = reborn_pm_idea_TUR_inonu_president }
+			if = { limit = { has_idea = reborn_pm_idea_TUR_kemalist } remove_ideas = reborn_pm_idea_TUR_kemalist }
+		}
+	}
+}

@@ -1,0 +1,72 @@
+# Iron Dawn: AI Chinese warlords take factory focuses first, then the focuses that give troops.
+# GDC and GXC finish their union branch first (their own beeline plans).
+reborn_warlord_economy_plan = {
+	name = "Warlord factories then army"
+	desc = "AI warlords build industry, then raise troops"
+
+	allowed = {
+		OR = {
+			original_tag = GXC
+			original_tag = YUN
+			original_tag = SHX
+			original_tag = XSM
+			original_tag = SIK
+			original_tag = GDC
+			original_tag = SND
+			original_tag = SIC
+			original_tag = NXM
+			original_tag = GSM
+			original_tag = KHM
+			original_tag = KUM
+			original_tag = HBC
+			original_tag = TNG
+		}
+	}
+	enable = {
+		OR = {
+			NOT = { OR = { original_tag = GDC original_tag = GXC } }
+			has_completed_focus = GXC_declare_opposition
+			date > 1938.1.1
+		}
+	}
+
+	ai_national_focuses = {
+		CHI_sea_develop_capital
+		CHI_sea_further_industrial_investment
+		CHI_sea_develop_capital_arsenal
+		CHI_sea_small_arms_production
+		SIK_cooperate_with_the_ussr
+		SIK_utilize_asperovs_contacts
+		SIC_the_sichuan_clique
+		SIC_the_domain_of_liu_wenhui
+		SIC_develop_xikang
+		CHI_industrial_investment
+		CHI_local_arms_production
+		CHI_long_term_economic_planning
+		GXC_the_guangxi_arsenals
+		SIK_military_cooperation
+		XIC_northwest_bandit_suppression_headquarters
+		CHI_sea_strenghten_warlord_authority
+		SIK_office_of_sinkiang_border_commissioner
+		KHM_undermine_kmt_rule
+		KHM_indian_expeditionary_forces_plan
+	}
+
+	focus_factors = {
+		# the AI must not start the war on Communist China
+		XIC_sixth_encirclement_campaign = 0
+	}
+
+	research = {
+	}
+
+	ideas = {
+	}
+
+	traits = {
+	}
+
+	weight = {
+		factor = 50.0
+	}
+}

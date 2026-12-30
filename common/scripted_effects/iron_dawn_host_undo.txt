@@ -1,0 +1,259 @@
+# Iron Dawn: "Undo" of the host tool. The Annex button calls id_undo_save first; the Undo button calls id_undo_do.
+# Every host annexation is kept on the capital state of the annexed country; the clicked state picks which one is undone.
+# shortcut: the engine cannot mark single divisions, so the army goes back by share.
+# Not restored: wars and front lines.
+
+# THIS = country about to be annexed, event_target:id_undo_ta = the annexing country
+id_undo_save = {
+	set_variable = { global.id_undo_v = THIS }
+	event_target:id_undo_ta = { set_variable = { global.id_undo_a = THIS } }
+	clear_array = global.id_undo_states
+	clear_array = global.id_undo_subs
+	capital_scope = { set_variable = { global.id_undo_home = THIS } }
+	every_owned_state = {
+		add_to_array = { global.id_undo_states = THIS }
+		set_variable = { id_undo_comp = compliance }
+		set_variable = { id_undo_v = global.id_undo_v }
+		set_variable = { id_undo_a = global.id_undo_a }
+		set_variable = { id_undo_home = global.id_undo_home }
+	}
+	every_subject_country = { add_to_array = { global.id_undo_subs = THIS } }
+	capital_scope = { set_variable = { global.id_undo_cap = THIS.id } }
+	set_variable = { global.id_undo_div = num_divisions }
+	set_variable = { global.id_undo_shp = num_ships }
+	set_variable = { global.id_undo_pln = num_deployed_planes }
+	set_variable = { global.id_undo_eqp = num_equipment@infantry_equipment }
+	set_variable = { global.id_undo_sta = stability }
+	set_variable = { global.id_undo_wsu = has_war_support }
+	set_variable = { global.id_undo_pow = political_power }
+	set_variable = { global.id_undo_gov = 0 }
+	clear_variable = global.id_undo_ovl
+	clear_variable = global.id_undo_fac
+	if = {
+		limit = { is_subject = yes }
+		overlord = { set_variable = { global.id_undo_ovl = THIS } }
+	}
+	else_if = {
+		limit = { is_in_faction = yes is_faction_leader = no }
+		faction_leader = { set_variable = { global.id_undo_fac = THIS } }
+	}
+	set_variable = { global.id_undo_p1 = party_popularity@democratic }
+	if = { limit = { has_government = democratic } set_variable = { global.id_undo_gov = 1 } }
+	set_variable = { global.id_undo_p2 = party_popularity@communism }
+	if = { limit = { has_government = communism } set_variable = { global.id_undo_gov = 2 } }
+	set_variable = { global.id_undo_p3 = party_popularity@fascism }
+	if = { limit = { has_government = fascism } set_variable = { global.id_undo_gov = 3 } }
+	set_variable = { global.id_undo_p4 = party_popularity@neutrality }
+	if = { limit = { has_government = neutrality } set_variable = { global.id_undo_gov = 4 } }
+	set_variable = { global.id_undo_p5 = party_popularity@nationalist }
+	if = { limit = { has_government = nationalist } set_variable = { global.id_undo_gov = 5 } }
+	set_variable = { global.id_undo_p6 = party_popularity@islamic }
+	if = { limit = { has_government = islamic } set_variable = { global.id_undo_gov = 6 } }
+	set_variable = { global.id_undo_p7 = party_popularity@hindutva }
+	if = { limit = { has_government = hindutva } set_variable = { global.id_undo_gov = 7 } }
+	set_variable = { global.id_undo_p8 = party_popularity@paganism }
+	if = { limit = { has_government = paganism } set_variable = { global.id_undo_gov = 8 } }
+	meta_effect = {
+		text = { every_unit_leader = { include_invisible = yes set_character_flag = id_undo_l_[TAG] } }
+		TAG = "[?global.id_undo_v.GetTag]"
+	}
+	id_undo_save_data = yes
+	capital_scope = { id_undo_keep = yes }
+	event_target:id_undo_ta = {
+		set_variable = { id_undo_last = global.id_undo_home }
+		set_variable = { id_undo_last_v = global.id_undo_v }
+	}
+	log = "IRON_DAWN_HOST ilhak_kaydi [?global.id_undo_v.GetTag] -> [?global.id_undo_a.GetTag] eyalet [?global.id_undo_states^num|0]"
+}
+
+# temp id_undo_x = amount before, temp id_undo_y = amount the annexing country has now -> temp id_undo_x = share 0-1
+id_undo_share = {
+	if = {
+		limit = { check_variable = { id_undo_y > 0 } }
+		divide_temp_variable = { id_undo_x = id_undo_y }
+		clamp_temp_variable = { var = id_undo_x min = 0 max = 1 }
+	}
+	else = { set_temp_variable = { id_undo_x = 0 } }
+}
+
+id_undo_pops = {
+	set_temp_variable = { id_undo_d = global.id_undo_p1 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@democratic }
+	add_popularity = { ideology = democratic popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p2 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@communism }
+	add_popularity = { ideology = communism popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p3 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@fascism }
+	add_popularity = { ideology = fascism popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p4 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@neutrality }
+	add_popularity = { ideology = neutrality popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p5 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@nationalist }
+	add_popularity = { ideology = nationalist popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p6 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@islamic }
+	add_popularity = { ideology = islamic popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p7 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@hindutva }
+	add_popularity = { ideology = hindutva popularity = id_undo_d }
+	set_temp_variable = { id_undo_d = global.id_undo_p8 }
+	subtract_from_temp_variable = { id_undo_d = party_popularity@paganism }
+	add_popularity = { ideology = paganism popularity = id_undo_d }
+}
+
+id_undo_clear_leaders = {
+	meta_effect = {
+		text = { every_unit_leader = { include_invisible = yes clr_character_flag = id_undo_l_[TAG] } }
+		TAG = "[?global.id_undo_v.GetTag]"
+	}
+}
+
+# THIS = a state of the annexed country
+id_undo_state = {
+	var:id_undo_home = { id_undo_take = yes }
+	id_undo_do = yes
+}
+
+# THIS = clicked state. Order: the clicked state, the first marked state, the newest annexation of the clicked state's owner
+id_undo_click = {
+	if = {
+		limit = { id_undo_possible = yes }
+		id_undo_state = yes
+	}
+	else_if = {
+		limit = { id_undo_marked = yes }
+		var:ROOT.host_marked_states^0 = { id_undo_state = yes }
+	}
+	else_if = {
+		limit = { owner = { id_undo_owner = yes } }
+		owner = { var:id_undo_last = { id_undo_state = yes } }
+	}
+}
+
+id_undo_do = {
+	var:global.id_undo_v = { save_event_target_as = id_undo_tv }
+	var:global.id_undo_a = { save_event_target_as = id_undo_ta }
+	log = "IRON_DAWN_HOST geri_al [?global.id_undo_v.GetTag] <- [?global.id_undo_a.GetTag]"
+	for_each_scope_loop = {
+		array = global.id_undo_states
+		transfer_state_to = event_target:id_undo_tv
+		if = {
+			limit = { NOT = { is_core_of = event_target:id_undo_tv } }
+			set_compliance = id_undo_comp
+		}
+		clear_variable = id_undo_comp
+		clear_variable = id_undo_v
+		clear_variable = id_undo_a
+		clear_variable = id_undo_home
+	}
+	event_target:id_undo_tv = {
+		meta_effect = {
+			text = { set_capital = { state = [CAP] remember_old_capital = no } }
+			CAP = "[?global.id_undo_cap|0]"
+		}
+	}
+	# army, navy, planes, stored weapons and commanders
+	if = {
+		limit = { event_target:id_undo_ta = { exists = yes } }
+		event_target:id_undo_ta = {
+			set_temp_variable = { id_undo_x = global.id_undo_div }
+			set_temp_variable = { id_undo_y = num_divisions }
+			id_undo_share = yes
+			set_temp_variable = { id_undo_rdiv = id_undo_x }
+			set_temp_variable = { id_undo_x = global.id_undo_shp }
+			set_temp_variable = { id_undo_y = num_ships }
+			id_undo_share = yes
+			set_temp_variable = { id_undo_rshp = id_undo_x }
+			set_temp_variable = { id_undo_x = global.id_undo_pln }
+			set_temp_variable = { id_undo_y = num_deployed_planes }
+			id_undo_share = yes
+			set_temp_variable = { id_undo_rpln = id_undo_x }
+			set_temp_variable = { id_undo_x = global.id_undo_eqp }
+			set_temp_variable = { id_undo_y = num_equipment@infantry_equipment }
+			id_undo_share = yes
+			set_temp_variable = { id_undo_reqp = id_undo_x }
+		}
+		event_target:id_undo_tv = {
+			event_target:id_undo_ta = {
+				meta_effect = {
+					text = {
+						transfer_units_fraction = {
+							target = PREV
+							size = 0
+							stockpile_ratio = [RE]
+							army_ratio = [RD]
+							navy_ratio = [RS]
+							air_ratio = [RP]
+							keep_unit_leaders_trigger = { NOT = { has_character_flag = id_undo_l_[TAG] } }
+						}
+					}
+					TAG = "[?global.id_undo_v.GetTag]"
+					RE = "[?id_undo_reqp|3]"
+					RD = "[?id_undo_rdiv|3]"
+					RS = "[?id_undo_rshp|3]"
+					RP = "[?id_undo_rpln|3]"
+				}
+				id_undo_clear_leaders = yes
+			}
+			id_undo_clear_leaders = yes
+		}
+	}
+	event_target:id_undo_tv = {
+		if = { limit = { check_variable = { global.id_undo_gov = 1 } NOT = { has_government = democratic } } set_politics = { ruling_party = democratic } }
+		if = { limit = { check_variable = { global.id_undo_gov = 2 } NOT = { has_government = communism } } set_politics = { ruling_party = communism } }
+		if = { limit = { check_variable = { global.id_undo_gov = 3 } NOT = { has_government = fascism } } set_politics = { ruling_party = fascism } }
+		if = { limit = { check_variable = { global.id_undo_gov = 4 } NOT = { has_government = neutrality } } set_politics = { ruling_party = neutrality } }
+		if = { limit = { check_variable = { global.id_undo_gov = 5 } NOT = { has_government = nationalist } } set_politics = { ruling_party = nationalist } }
+		if = { limit = { check_variable = { global.id_undo_gov = 6 } NOT = { has_government = islamic } } set_politics = { ruling_party = islamic } }
+		if = { limit = { check_variable = { global.id_undo_gov = 7 } NOT = { has_government = hindutva } } set_politics = { ruling_party = hindutva } }
+		if = { limit = { check_variable = { global.id_undo_gov = 8 } NOT = { has_government = paganism } } set_politics = { ruling_party = paganism } }
+		id_undo_load_data = yes
+		id_undo_pops = yes
+		id_undo_pops = yes	# each party moves the others, the second pass settles them
+		set_temp_variable = { id_undo_d = global.id_undo_sta }
+		subtract_from_temp_variable = { id_undo_d = stability }
+		add_stability = id_undo_d
+		set_temp_variable = { id_undo_d = global.id_undo_wsu }
+		subtract_from_temp_variable = { id_undo_d = has_war_support }
+		add_war_support = id_undo_d
+		set_temp_variable = { id_undo_d = global.id_undo_pow }
+		subtract_from_temp_variable = { id_undo_d = political_power }
+		add_political_power = id_undo_d
+	}
+	for_each_scope_loop = {
+		array = global.id_undo_subs
+		if = {
+			limit = { exists = yes NOT = { is_subject_of = event_target:id_undo_tv } }
+			save_event_target_as = id_undo_ts
+			event_target:id_undo_tv = { puppet = event_target:id_undo_ts }
+		}
+	}
+	if = {
+		limit = { has_variable = global.id_undo_ovl var:global.id_undo_ovl = { exists = yes } }
+		var:global.id_undo_ovl = { puppet = event_target:id_undo_tv }
+	}
+	else_if = {
+		limit = {
+			has_variable = global.id_undo_fac
+			var:global.id_undo_fac = { exists = yes is_faction_leader = yes }
+			event_target:id_undo_tv = { is_in_faction = no }
+		}
+		var:global.id_undo_fac = { add_to_faction = event_target:id_undo_tv }
+	}
+	clear_array = global.id_undo_states
+	clear_array = global.id_undo_subs
+	# the receiver's own states now point to another annexation it still holds
+	event_target:id_undo_ta = {
+		clear_variable = id_undo_last
+		clear_variable = id_undo_last_v
+		random_owned_state = {
+			limit = { id_undo_possible = yes }
+			PREV = {
+				set_variable = { id_undo_last = PREV.id_undo_home }
+				set_variable = { id_undo_last_v = PREV.id_undo_v }
+			}
+		}
+	}
+}

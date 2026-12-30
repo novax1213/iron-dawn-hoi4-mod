@@ -1,0 +1,36 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/ideas/congo.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+ideas = {
+country = {
+		COG_the_invisible_roof = {
+			allowed = {
+				original_tag = COG
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			picture = COG_the_invisible_roof
+
+			modifier = {
+				stability_factor = -0.1
+				autonomy_gain = 0.2
+				research_speed_factor = -0.15
+			}
+		}
+		COG_rich_in_uranium = {
+			picture = generic_research_bonus
+			allowed = {
+				always = no
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+			removal_cost = -1
+			
+			modifier = {
+				specialization_nuclear_speed_factor = 0.1
+			}
+		}
+}
+}

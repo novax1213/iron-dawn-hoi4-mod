@@ -1,0 +1,42 @@
+leader_traits = {
+
+	KMT_cks_generalissimo = {
+		type = field_marshal
+		trait_type = personality_trait
+		allowed = {
+			FROM = {
+				original_tag = CHI
+			}
+		}
+		gain_xp = {
+			always = no
+		}
+
+		non_shared_modifier = {
+			wounded_chance_factor = -1
+		}
+
+		modifier = {
+			reassignment_duration_factor = -0.5
+			shore_bombardment_bonus = 0.2
+		}
+
+		field_marshal_modifier = {
+			max_army_group_size = 2
+		}
+
+		new_commander_weight = {
+			factor = 0
+		}
+	}
+
+	#KMT_sickly = {
+		#	type = all
+		#	trait_type = personality_trait
+		#
+		#	modifier = {
+			#		sickness_chance = 0.5
+			#	}
+		#}
+
+}

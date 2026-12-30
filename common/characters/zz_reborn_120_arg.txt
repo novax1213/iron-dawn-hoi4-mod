@@ -1,0 +1,518 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/arg.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	ARG_agustin_pedro_justo = {
+	instance = {
+		allowed = {
+			has_dlc = "Trial of Allegiance"
+		}
+		name = ARG_agustin_pedro_justo
+		portraits={
+			civilian={
+				large = GFX_reborn_photo_ARG_agustin_pedro_justo
+			}
+		army={
+				small="GFX_portrait_ARG_augustin_pedro_justo_military_small"
+			}
+		}
+		country_leader = {
+			ideology = moderatism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {
+				ARG_fraudulent_industrialist
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = ARG_augustin_pedro_justo
+			allowed  = {
+					original_tag  = ARG
+				}
+				traits  = {
+					SWI_nationalistic_industrialist 
+				}
+
+				visible = {
+					has_government = neutrality
+				}
+
+			available = {
+				has_government = neutrality
+			NOT = {
+				has_country_leader = {
+					ruling_only = yes
+					character = ARG_agustin_pedro_justo
+					}
+				}
+			}
+		}
+		corps_commander = {
+				traits = { politically_connected harsh_leader }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+				legacy_id = -1 
+				visible = {
+					NOT = {
+						has_government = communism
+					}
+				}
+			}
+	}
+	instance = {
+		allowed = {
+			NOT = {
+				has_dlc = "Trial of Allegiance"
+			}		
+		}
+		name = ARG_agustin_pedro_justo
+		portraits={
+			civilian={
+				large=GFX_reborn_photo_ARG_agustin_pedro_justo
+			}
+			army={
+				small="GFX_idea_generic_army_south_america_5"
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+		advisor={
+			cost = 100
+			
+			slot = theorist
+			idea_token = ARG_agustin_pedro_justo
+			ledger = army
+				allowed = {
+					original_tag = ARG
+				}
+				
+				traits = {
+					military_theorist
+				}
+			}
+		}
+	}
+	ARG_fanny_edelman = {
+	instance = {
+		allowed = {
+			has_dlc = "Trial of Allegiance"
+		}
+
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_ARG_fanny_edelman
+			}
+		army = {
+				small="GFX_portrait_ARG_fanny_edelman_02_military_small"
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {
+				ARG_feminist_revolutionary
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = ARG_fanny_edelman
+			allowed  = {
+					original_tag  = ARG
+				}
+				traits  = {
+					ARG_socialist_feminist 
+				}
+				visible = {
+					has_government = communism
+				}
+				available = {
+					has_government = communism
+				NOT = {
+					has_country_leader = {
+						ruling_only = yes
+						character = ARG_fanny_edelman
+					}
+				}
+			}
+		}
+		corps_commander = {
+				traits = { war_hero }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+				legacy_id = -1 
+				visible = {
+					NOT = {
+						has_government = democratic
+						has_government = fascism
+						has_government = neutrality
+					}
+				}
+			}
+		}
+	instance = {
+		allowed = {
+			NOT = {
+				has_dlc = "Trial of Allegiance"
+			}		
+		}
+
+		portraits = {
+			civilian = {
+				large = GFX_reborn_photo_ARG_fanny_edelman
+			}
+		}
+		country_leader = {
+			ideology = marxism
+			expire = "1965.1.1.1"
+			id = -1
+			traits = {
+				ARG_feminist_revolutionary
+			}
+		}
+	}
+}
+	ARG_senor_hitler={ #Empty Senor H. 
+		name=ARG_senor_hitler
+		portraits={
+			civilian={
+				large="GFX_portrait_south_america_generic_leader_1"
+			}
+		}
+	}
+	ARG_arturo_rawson = {
+		instance = {
+			allowed = { has_dlc = "Trial of Allegiance" }
+			
+			portraits = {
+				army = {
+					large=GFX_reborn_photo_ARG_arturo_rawson
+					small=GFX_portrait_ARG_arturo_rawson_small
+				}
+			}
+			field_marshal = {
+				traits = { defensive_doctrine }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 2
+				legacy_id = -1
+				visible = {
+					NOT = {
+						has_government = communism
+					}
+				}
+			}
+			
+		}
+
+		instance = {
+			allowed = { NOT = { has_dlc = "Trial of Allegiance" }}
+			
+			portraits = {
+				army = {
+					large=GFX_reborn_photo_ARG_arturo_rawson
+					small=GFX_portrait_ARG_arturo_rawson_small
+				}
+			}
+			field_marshal = {
+				traits = { defensive_doctrine }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 2
+				legacy_id = -1
+				visible = {
+					NOT = {
+						has_government = communism
+					}
+				}
+			}
+			
+		}
+	}
+	ARG_eduardo_avalos = {
+		
+		portraits = {
+			army = {
+				large=GFX_portrait_ARG_eduardo_avalos
+				small=GFX_portrait_ARG_eduardo_avalos_small
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = ARG_eduardo_avalos
+			ledger = army
+				allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					army_logistics_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+
+		corps_commander = {
+			traits = { politically_connected }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			planning_skill = 4
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	ARG_juan_peron = {
+		
+		portraits = {
+			army = {
+				large = "gfx/leaders/reborn_cmd/ARG_juan_peron.dds"
+				small = "gfx/leaders/reborn_cmd/ARG_juan_peron_small.dds"
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = ARG_juan_peron
+			ledger = army
+				allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					army_regrouping_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+
+		corps_commander = {
+			traits = { career_officer harsh_leader }
+			skill = 3
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+			visible = {
+				NOT = {
+					has_government = communism
+				}
+			}
+		}
+	}
+	ARG_alberto_teisaire = {
+		
+		portraits = {
+			army = {
+				large=GFX_reborn_photo_ARG_alberto_teisaire
+				small=GFX_portrait_ARG_alberto_teisaire_small
+			}
+		}
+		navy_leader = {
+			traits = { chief_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 3
+			legacy_id = -1
+		}
+	}
+	ARG_eleazar_videla = {
+	instance = {
+		allowed = {
+			has_dlc = "Trial of Allegiance"
+		}
+		portraits = {
+			army = {
+				large=GFX_portrait_ARG_eleazar_videla
+				small=GFX_portrait_ARG_eleazar_videla_small
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = ARG_eleazar_videla
+			ledger = army
+				allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					navy_capital_ship_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+
+		navy_leader = {
+			traits = { cuts_corners }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 1
+			legacy_id = -1
+		}
+	}
+	instance = {
+		allowed = {
+			NOT = {
+				has_dlc = "Trial of Allegiance"
+			}		
+		}
+		portraits = {
+			army = {
+				large=GFX_portrait_ARG_eduardo_avalos
+				small=GFX_portrait_ARG_eduardo_avalos_small
+			}
+		}
+
+		advisor = {
+			slot = high_command
+			idea_token = ARG_eduardo_avalos
+			ledger = army
+				allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					navy_capital_ship_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+	}
+}
+	ARG_uribaldi_diaz_brittenberg = {
+		advisor = {
+			slot = high_command
+			idea_token = ARG_uribaldi_diaz_brittenberg
+			ledger = air
+				allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					air_close_air_support_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+		portraits = {
+			army = {
+				small="GFX_idea_generic_air_south_america_1"
+			}
+		}
+	}
+	ARG_hortensio_quijano = {
+		advisor = {
+			cost = 100
+			
+			slot = theorist
+			idea_token = ARG_hortensio_quijano
+			ledger = air
+				allowed = {
+					original_tag = ARG
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+			}
+		name = "Hortensio Quijano"
+		portraits = {
+			army = {
+				small=GFX_reborn_idea_ARG_hortensio_quijano
+			}
+		}
+	}
+	ARG_antonio_parodi = {
+		
+		advisor = {
+			slot = air_chief
+			idea_token = ARG_antonio_parodi
+			allowed = {
+					original_tag = ARG
+					has_dlc = "Trial of Allegiance"
+				}
+				traits = {
+					air_chief_ground_support_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+		name = "Antonio Parodi"
+		portraits = {
+			army = {
+				small = "GFX_portrait_ARG_antonio_parodi_small"
+			}
+		}
+	}
+	ARG_heriberto_la_galine = {
+		advisor = {
+			slot = navy_chief
+			idea_token = ARG_heriberto_la_galine
+			allowed = {
+					original_tag = ARG
+				}
+				traits = {
+					navy_chief_commerce_raiding_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+			}
+
+		name = "Heriberto La Galíne"
+		portraits = {
+			army = {
+				small=GFX_reborn_idea_ARG_heriberto_la_galine
+			}
+		}
+	}
+	ARG_honorio_pueyrredon = {
+		
+		advisor = {
+			slot = political_advisor
+			idea_token = ARG_honorio_pueyrredon
+			allowed  = {
+					original_tag  = ARG
+				}
+				traits  = {
+					compassionate_gentleman
+				}
+		}
+
+		name ="Honorio Pueyrredón"
+		portraits = {
+			army = {
+				small="GFX_portrait_ARG_honorio_pueyrredon_small"
+			}
+		}
+	}
+}

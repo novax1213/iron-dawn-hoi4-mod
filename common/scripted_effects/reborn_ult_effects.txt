@@ -1,0 +1,232 @@
+# Iron Dawn: Ultimatom (savaş ilanının yerine geçen talep menüsü)
+# Akış:
+#   1) Diplomasi ekranının Actions listesinde, Justify War goal'un yerindeki "Ultimatum" satırı
+#      (common/scripted_guis/reborn_ultrow_scripted_gui.txt) -> reborn_ult_open (THIS = hedef, ROOT = oyuncu)
+#   2) Oyuncu talepleri seçer, "Send" -> reborn_ult_send (ROOT = gönderen)
+#   3) Hedef insan ise önüne ekran açılır (reborn_inbox_screen), yapay zeka ise reborn_war.4 olayı
+#   4) Kabul -> reborn_ult_accept, Red -> reborn_ult_reject (ROOT = hedef), ikisi de gönderene haber verir
+#   5) Red -> savaş hazırlığı sayacı başlar (common/scripted_effects/reborn_just_effects.txt), bitince gönderen
+#      savaş hedeflerini alır ve vanilla "Declare war" ile savaş açabilir
+# Gönderen ülkedeki değişkenler:
+#   reborn_ult_target       : hedef ülke
+#   reborn_ult_list         : hedefin eyaletleri (seçim listesi)
+#   reborn_ult_d_*          : seçili talepler (bayrak): claims, cores, states, puppet, annex
+#   reborn_ult_pending      : cevap bekleniyor (30 gün)
+#   reborn_ult_days         : reddedilirse savaş hazırlığının kaç gün süreceği
+# Hedef ülkedeki değişkenler (gönderilince doldurulur):
+#   reborn_inbox_from       : ultimatomu gönderen
+#   reborn_inbox_states     : istenen eyaletler
+#   reborn_in_puppet / reborn_in_annex : bayraklar
+#   reborn_ult_inbox        : cevap bekleyen ultimatom var (bayrak)
+#   reborn_inbox_days       : reddedilirse savaş hazırlığı süresi (gün)
+# State selections belong to the sender.
+
+# THIS = hedef ülke, ROOT = menüyü açan oyuncu
+reborn_ult_open = {
+	ROOT = {
+		# Iron Dawn: the caller sets reborn_ult_target inline (id_demand_row_click). Set here from an event target it was stored empty and the ultimatum went to its own sender
+		clear_array = id_ult_chosen
+		clr_country_flag = reborn_ult_d_claims
+		clr_country_flag = reborn_ult_d_cores
+		clr_country_flag = reborn_ult_d_states
+		clr_country_flag = reborn_ult_d_puppet
+		clr_country_flag = reborn_ult_d_annex
+		clear_array = reborn_ult_list
+		clr_country_flag = reborn_peace_open
+		set_country_flag = reborn_ult_open
+		# Iron Dawn: a demand is picked by default so Send works at once (claims if we have any, else full annexation)
+		if = {
+			limit = { var:reborn_ult_target = { any_owned_state = { is_claimed_by = ROOT } } }
+			set_country_flag = reborn_ult_d_claims
+		}
+		else = { set_country_flag = reborn_ult_d_annex }
+	}
+	reborn_just_calc_days = yes
+	ROOT = { set_variable = { reborn_ult_days = reborn_days } }
+	# the state list is filled only when "Chosen States" is picked (reborn_ult_list_fill), so it never covers the hint text
+}
+
+# ROOT = the player; fills the right panel with the target's states
+reborn_ult_list_fill = {
+	clear_array = reborn_ult_list
+	var:reborn_ult_target = {
+		every_owned_state = {
+			ROOT = { add_to_array = { reborn_ult_list = PREV } }
+		}
+	}
+}
+
+reborn_ult_close = {
+	clr_country_flag = reborn_ult_open
+	clear_array = id_ult_chosen
+	clear_array = reborn_ult_list
+}
+
+# ROOT = gönderen
+reborn_ult_send = {
+	var:reborn_ult_target = { save_event_target_as = reborn_ult_t }
+	event_target:reborn_ult_t = {
+		clear_array = reborn_inbox_states
+		clr_country_flag = reborn_in_puppet
+		clr_country_flag = reborn_in_annex
+		set_variable = { reborn_inbox_from = ROOT }
+		set_variable = { reborn_inbox_days = ROOT.reborn_ult_days }
+		if = {
+			limit = { ROOT = { has_country_flag = reborn_ult_d_annex } }
+			set_country_flag = reborn_in_annex
+		}
+		else = {
+			every_owned_state = {
+				limit = {
+					OR = {
+						AND = {
+							is_in_array = { ROOT.id_ult_chosen = THIS }
+							ROOT = { has_country_flag = reborn_ult_d_states }
+						}
+						AND = {
+							is_claimed_by = ROOT
+							ROOT = { has_country_flag = reborn_ult_d_claims }
+						}
+						AND = {
+							is_core_of = ROOT
+							ROOT = { has_country_flag = reborn_ult_d_cores }
+						}
+					}
+				}
+				event_target:reborn_ult_t = { add_to_array = { reborn_inbox_states = PREV } }
+			}
+			if = {
+				limit = { ROOT = { has_country_flag = reborn_ult_d_puppet } }
+				set_country_flag = reborn_in_puppet
+			}
+		}
+		set_country_flag = reborn_ult_inbox
+		# Iron Dawn: 30-day deadline; no answer by then counts as a refusal (event reborn_war.9)
+		set_variable = { reborn_inbox_left = 30 }
+		add_to_variable = { reborn_inbox_serial = 1 }
+		if = { limit = { is_ai = no } country_event = { id = reborn_war.9 days = 1 } }
+	}
+	clear_array = id_ult_chosen
+	set_country_flag = { flag = reborn_ult_pending days = 30 value = 1 }
+	clr_country_flag = reborn_ult_open
+	clear_array = reborn_ult_list
+	# Yapay zeka ekranı göremez: ona olayla sorulur (FROM = gönderen)
+	event_target:reborn_ult_t = {
+		if = {
+			limit = { is_ai = yes }
+			country_event = { id = reborn_war.4 }
+		}
+	}
+}
+
+# Kabul (ROOT = ultimatomu alan ülke)
+reborn_ult_accept = {
+	clr_country_flag = reborn_ult_inbox
+	if = {
+		limit = {
+			has_variable = reborn_inbox_from
+			var:reborn_inbox_from = { exists = yes }
+		}
+		var:reborn_inbox_from = {
+			save_event_target_as = reborn_ult_s
+			clr_country_flag = reborn_ult_pending
+		}
+		if = {
+			limit = { NOT = { has_war_with = event_target:reborn_ult_s } }
+			event_target:reborn_ult_s = { country_event = { id = reborn_war.2 } }
+			if = {
+				limit = { has_country_flag = reborn_in_annex }
+				clr_country_flag = reborn_in_annex
+				clear_variable = reborn_inbox_from
+				event_target:reborn_ult_s = { annex_country = { target = ROOT transfer_troops = yes } }
+			}
+			else = {
+				for_each_scope_loop = {
+					array = reborn_inbox_states
+					if = {
+						limit = { is_owned_by = ROOT }
+						transfer_state_to = event_target:reborn_ult_s
+					}
+				}
+				if = {
+					limit = { has_country_flag = reborn_in_puppet }
+					event_target:reborn_ult_s = { set_autonomy = { target = ROOT autonomy_state = autonomy_puppet } }
+				}
+			}
+		}
+	}
+	reborn_ult_inbox_cleanup = yes
+}
+
+# Red (ROOT = ultimatomu alan ülke): gönderende savaş hazırlığı sayacı başlar, bitince savaş hedefleri verilir
+# (common/scripted_effects/reborn_just_effects.txt). Gönderen zaten savaş ilan edebiliyorsa hedefler hemen verilir.
+reborn_ult_reject = {
+	clr_country_flag = reborn_ult_inbox
+	if = {
+		limit = {
+			has_variable = reborn_inbox_from
+			var:reborn_inbox_from = { exists = yes }
+		}
+		var:reborn_inbox_from = {
+			save_event_target_as = reborn_ult_s
+			clr_country_flag = reborn_ult_pending
+		}
+		if = {
+			limit = {
+				NOT = { has_war_with = event_target:reborn_ult_s }
+				NOT = { is_subject_of = event_target:reborn_ult_s }
+				event_target:reborn_ult_s = { is_subject = no }
+			}
+			# Iron Dawn: an ally that refuses is thrown out by the leader, otherwise the sender leaves the faction
+			if = {
+				limit = { is_in_faction_with = event_target:reborn_ult_s }
+				save_event_target_as = reborn_ult_r
+				event_target:reborn_ult_s = {
+					if = { limit = { is_faction_leader = yes } remove_from_faction = event_target:reborn_ult_r }
+					else = { leave_faction = yes }
+				}
+			}
+			event_target:reborn_ult_s = { reborn_just_now = yes }	# Iron Dawn: refusal gives the sender the war goals at once
+		}
+	}
+	reborn_ult_inbox_cleanup = yes
+}
+
+reborn_ult_inbox_cleanup = {
+	clr_country_flag = reborn_in_puppet
+	clr_country_flag = reborn_in_annex
+	clear_array = reborn_inbox_states
+	clear_variable = reborn_inbox_from
+	clear_variable = reborn_inbox_days
+	clear_variable = reborn_inbox_left
+}
+
+# Oyuncunun "Declare war" satırı (common/scripted_guis/reborn_dwar_scripted_gui.txt). THIS = hedef, ROOT = oyuncu
+# Elimizdeki tüm savaş hedefleri savaşa girer; declare_war_on için tür: tam fetih talebi verildiyse annex_everything,
+# değilse hak iddia ettiğimiz / çekirdeğimiz olan eyaletleri alma, o da yoksa kukla.
+reborn_dwar_declare = {
+	save_event_target_as = reborn_dwar_tg	# THIS = target; PREV inside ROOT points back at us in a scripted GUI effect, so no PREV here
+	if = {
+		limit = {
+			NOT = { has_war_with = ROOT }
+			reborn_war_can_declare = yes
+			ROOT = { has_wargoal_against = event_target:reborn_dwar_tg }
+		}
+		if = {
+			limit = { is_in_array = { array = ROOT.reborn_wg_annex_list value = THIS } }
+			ROOT = { declare_war_on = { target = event_target:reborn_dwar_tg type = annex_everything } }
+		}
+		else_if = {
+			limit = { any_owned_state = { is_claimed_by = ROOT } }
+			ROOT = { declare_war_on = { target = event_target:reborn_dwar_tg type = take_claimed_state } }
+		}
+		else_if = {
+			limit = { any_owned_state = { is_core_of = ROOT } }
+			ROOT = { declare_war_on = { target = event_target:reborn_dwar_tg type = take_core_state } }
+		}
+		else = {
+			ROOT = { declare_war_on = { target = event_target:reborn_dwar_tg type = puppet_wargoal_focus } }
+		}
+		ROOT = { remove_from_array = { reborn_wg_annex_list = event_target:reborn_dwar_tg } }
+	}
+}

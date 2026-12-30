@@ -1,0 +1,34 @@
+# Iron Dawn: special forces cap, see scripted_effects/iron_dawn_sf_cap.txt
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = { iron_dawn_sf_direct = yes }
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no }
+				iron_dawn_sf_slow = yes
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+				iron_dawn_sf_direct = yes
+				clear_variable = iron_dawn_sf_with_yesterday
+			}
+		}
+	}
+	# divisions taken over honestly: no special forces check for 3 days
+	# ROOT = winner, FROM = annexed
+	on_annex = {
+		effect = { set_country_flag = { flag = iron_dawn_sf_skip days = 3 value = 1 } }
+	}
+	# ROOT = subject, FROM = overlord
+	on_subject_annexed = {
+		effect = { FROM = { set_country_flag = { flag = iron_dawn_sf_skip days = 3 value = 1 } } }
+	}
+}

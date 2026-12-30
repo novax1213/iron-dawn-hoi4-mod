@@ -1,0 +1,107 @@
+# LSM meta: Germany's armor makes a central push through the Ardennes and Sedan (Wallonie, Champagne) instead of running along the coast.
+# Belgium (Vlaanderen, Antwerpen) is pushed hard too, so the supply line to the center is secured; Nord-Pas-de-Calais is held more carefully.
+# The vanilla rules give Champagne -100 and -60 (to avoid the Maginot line) and Nord-Pas-de-Calais +80, so the weights below are large on purpose.
+LSM_GER_france_central_push = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_ai = yes
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+		date < 1941.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 18 # Champagne (Sedan)
+		value = 300
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 34 # Wallonie (Ardennes)
+		value = 120
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 785 # Picardy
+		value = 40
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 29 # Nord-Pas-de-Calais
+		value = 40
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 6 # Vlaanderen
+		value = 150
+	}
+
+	ai_strategy = {
+		type = force_concentration_target_weight
+		state = 977 # Antwerpen
+		value = 150
+	}
+
+	# center: push hard
+	ai_strategy = {
+		type = front_control
+		state = 18
+		ratio = 0.5
+		priority = 300
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	# northern flank: hold, do not chase to the sea
+	ai_strategy = {
+		type = front_control
+		state = 29
+		ratio = 0.25
+		priority = 260
+		ordertype = front
+		execution_type = careful
+		execute_order = yes
+	}
+
+	ai_strategy = {
+		type = front_control
+		state = 6
+		ratio = 0.35
+		priority = 280
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	# more divisions to the center, enough on the flanks to keep the pocket from closing
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				state = 18
+				state = 34
+			}
+		}
+		value = 50
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state_trigger = {
+			OR = {
+				state = 29
+				state = 6
+				state = 977
+			}
+		}
+		value = 60
+	}
+}

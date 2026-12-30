@@ -1,0 +1,2140 @@
+
+guiTypes = {
+	containerWindowType = {
+		name = "nat_ideas_container"
+		position = { x=765 y=35 }
+		
+		buttonType ={
+			name ="nat_ideas_open_button"
+			spriteType = "GFX_nat_ideas_open_button"
+			position = { x=4 y=0 }
+			clicksound = click_close
+			oversound = ui_menu_over
+			pdx_tooltip = "NATIDEAS_TOOLTIP"
+		}
+		
+		#buttonType ={
+		#	name ="nat_ideas_open_button_max"
+		#	spriteType = "GFX_nat_ideas_open_button_max"
+		#	position = { x=0 y=0 }
+		#	clicksound = click_close
+		#	oversound = ui_menu_over
+		#	pdx_tooltip = "NATIDEAS_TOOLTIP"
+		#}
+		
+		#iconType = {
+		#	name ="nat_ideas_open_button_bg"
+		#	spriteType = "GFX_nat_ideas_open_button_bg"
+		#	position = { x= 0 y = 0 }
+		#	Orientation = "CENTER"
+		#}
+		
+		# buttonType ={
+		# 	name ="nat_ideas_open_button_no_lar"
+		# 	spriteType = "GFX_nat_ideas_open_button"
+		# 	position = { x=-59 y=0 }
+		# 	clicksound = click_close
+		# 	oversound = ui_menu_over
+		# 	pdx_tooltip = "NATIDEAS_TOOLTIP"
+		# }
+		
+		#buttonType ={
+		#	name ="nat_ideas_open_button_max_no_lar"
+		#	spriteType = "GFX_nat_ideas_open_button_max"
+		#	position = { x=-53 y=0 }
+		#	clicksound = click_close
+		#	oversound = ui_menu_over
+		#	pdx_tooltip = "NATIDEAS_TOOLTIP"
+		#}
+		
+		#iconType = {
+		#	name ="nat_ideas_open_button_bg_no_lar"
+		#	spriteType = "GFX_nat_ideas_open_button_bg"
+		#	position = { x= -56 y = 0 }
+		#	Orientation = "CENTER"
+		#}
+	}
+	
+	### Main Window ###
+	containerWindowType = {	# Iron Dawn: Nation Options as a compact table (vanilla look); element names nat_ideas_* are bound to scripted gui nat_ideas_main
+		name = "nat_ideas_main_window_container"
+		position = { x = -550 y = -338 }
+		size = { width = 1100 height = 676 }
+		orientation = center
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			quadTextureSprite = "GFX_tiled_window2_1b_border"
+		}
+
+		instantTextboxType = {
+			name = "nat_ideas_main_window_title"
+			position = { x = 28 y = 22 }
+			font = "hoi_36header"
+			borderSize = { x = 0 y = 0 }
+			text = "NATTBL_TITLE"
+			maxWidth = 700
+			maxHeight = 36
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+
+		buttonType = {
+			name = "nat_ideas_main_close"
+			position = { x = 1052 y = 14 }
+			quadTextureSprite = "GFX_closebutton"
+			clicksound = click_close
+			pdx_tooltip = "NATIDEASCLOSE_TOOLTIP"
+			shortcut = "ESCAPE"
+		}
+
+		containerWindowType = {
+			name = "nat_tbl_panel"
+			position = { x = 20 y = 70 }
+			size = { width = 1060 height = 586 }
+			clipping = no
+			background = {
+				name = "Background"
+				quadTextureSprite = "GFX_tiled_window"
+			}
+
+			instantTextboxType = {
+				name = "nat_tbl_tier_1"
+				position = { x = 288 y = 8 }
+				font = "hoi_20bs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_T1"
+				maxWidth = 100
+				maxHeight = 24
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_cost_1"
+				position = { x = 288 y = 32 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_C1"
+				maxWidth = 100
+				maxHeight = 20
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_tier_2"
+				position = { x = 408 y = 8 }
+				font = "hoi_20bs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_T2"
+				maxWidth = 100
+				maxHeight = 24
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_cost_2"
+				position = { x = 408 y = 32 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_C2"
+				maxWidth = 100
+				maxHeight = 20
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_tier_3"
+				position = { x = 528 y = 8 }
+				font = "hoi_20bs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_T3"
+				maxWidth = 100
+				maxHeight = 24
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_cost_3"
+				position = { x = 528 y = 32 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_C3"
+				maxWidth = 100
+				maxHeight = 20
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_tier_4"
+				position = { x = 648 y = 8 }
+				font = "hoi_20bs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_T4"
+				maxWidth = 100
+				maxHeight = 24
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_cost_4"
+				position = { x = 648 y = 32 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_C4"
+				maxWidth = 100
+				maxHeight = 20
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_tier_5"
+				position = { x = 768 y = 8 }
+				font = "hoi_20bs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_T5"
+				maxWidth = 100
+				maxHeight = 24
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_cost_5"
+				position = { x = 768 y = 32 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_C5"
+				maxWidth = 100
+				maxHeight = 20
+				format = centre
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_group_0"
+				position = { x = 20 y = 62 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_CHOOSE_ONE"
+				maxWidth = 300
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_group_line_0"
+				position = { x = 20 y = 86 }
+				spriteType = "GFX_reborn_natopt_hline"
+				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "nat_ideas_reset_ecodip_unvailable"
+				position = { x = 890 y = 54 }
+				spriteType = "GFX_button_148x34"
+				buttonText = "NATTBL_RESET_OFF"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "nat_ideas_reset_ecodip_tt"
+				pdx_tooltip_delayed = "nat_ideas_reset_no_tt"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "nat_ideas_reset_ecodip_available"
+				position = { x = 890 y = 54 }
+				spriteType = "GFX_button_148x34"
+				buttonText = "NATTBL_RESET"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "nat_ideas_reset_ecodip_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_tbl_economic_icon"
+				position = { x = 60 y = 103 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_economic_name"
+				position = { x = 104 y = 100 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_ECONOMIC"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_economic_prog"
+				position = { x = 104 y = 123 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_ECONOMIC"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_1_off"
+				position = { x = 366 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_2_off"
+				position = { x = 486 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_3_off"
+				position = { x = 606 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_4_off"
+				position = { x = 726 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_1_on"
+				position = { x = 366 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_2_on"
+				position = { x = 486 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_3_on"
+				position = { x = 606 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_line_4_on"
+				position = { x = 726 y = 119 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_economic_1_pic"
+				position = { x = 316 y = 98 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_economic_1_disable"
+				position = { x = 310 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_economic_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_1_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_economic_1_unavailable"
+				position = { x = 310 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_economic_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_1_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_economic_1_available"
+				position = { x = 310 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_economic_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_1_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_economic_1_completed"
+				position = { x = 310 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_economic_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_1_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_economic_2_pic"
+				position = { x = 436 y = 98 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_economic_2_disable"
+				position = { x = 430 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_economic_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_2_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_economic_2_unavailable"
+				position = { x = 430 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_economic_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_2_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_economic_2_available"
+				position = { x = 430 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_economic_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_2_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_economic_2_completed"
+				position = { x = 430 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_economic_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_2_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_economic_3_pic"
+				position = { x = 556 y = 98 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_economic_3_disable"
+				position = { x = 550 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_economic_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_3_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_economic_3_unavailable"
+				position = { x = 550 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_economic_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_3_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_economic_3_available"
+				position = { x = 550 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_economic_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_3_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_economic_3_completed"
+				position = { x = 550 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_economic_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_3_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_economic_4_pic"
+				position = { x = 676 y = 98 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_economic_4_disable"
+				position = { x = 670 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_economic_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_4_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_economic_4_unavailable"
+				position = { x = 670 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_economic_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_4_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_economic_4_available"
+				position = { x = 670 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_economic_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_4_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_economic_4_completed"
+				position = { x = 670 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_economic_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_4_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_economic_5_pic"
+				position = { x = 796 y = 98 }
+				spriteType = "GFX_nat_ideas_economic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_economic_5_disable"
+				position = { x = 790 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_economic_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_5_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_economic_5_unavailable"
+				position = { x = 790 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_economic_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_5_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_economic_5_available"
+				position = { x = 790 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_economic_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_5_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_economic_5_completed"
+				position = { x = 790 y = 92 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_economic_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_economic_5_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_economic_strike"
+				position = { x = 300 y = 119 }
+				spriteType = "GFX_reborn_natopt_strike"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_economic_note"
+				position = { x = 930 y = 111 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NOTE_ECONOMIC"
+				maxWidth = 120
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_icon"
+				position = { x = 60 y = 161 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_production_name"
+				position = { x = 104 y = 158 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_PRODUCTION"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_production_prog"
+				position = { x = 104 y = 181 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_PRODUCTION"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_1_off"
+				position = { x = 366 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_2_off"
+				position = { x = 486 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_3_off"
+				position = { x = 606 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_4_off"
+				position = { x = 726 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_1_on"
+				position = { x = 366 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_2_on"
+				position = { x = 486 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_3_on"
+				position = { x = 606 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_line_4_on"
+				position = { x = 726 y = 177 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_production_1_pic"
+				position = { x = 316 y = 156 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_production_1_disable"
+				position = { x = 310 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_production_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_1_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_production_1_unavailable"
+				position = { x = 310 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_production_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_1_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_production_1_available"
+				position = { x = 310 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_production_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_1_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_production_1_completed"
+				position = { x = 310 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_production_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_1_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_production_2_pic"
+				position = { x = 436 y = 156 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_production_2_disable"
+				position = { x = 430 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_production_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_2_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_production_2_unavailable"
+				position = { x = 430 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_production_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_2_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_production_2_available"
+				position = { x = 430 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_production_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_2_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_production_2_completed"
+				position = { x = 430 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_production_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_2_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_production_3_pic"
+				position = { x = 556 y = 156 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_production_3_disable"
+				position = { x = 550 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_production_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_3_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_production_3_unavailable"
+				position = { x = 550 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_production_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_3_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_production_3_available"
+				position = { x = 550 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_production_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_3_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_production_3_completed"
+				position = { x = 550 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_production_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_3_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_production_4_pic"
+				position = { x = 676 y = 156 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_production_4_disable"
+				position = { x = 670 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_production_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_4_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_production_4_unavailable"
+				position = { x = 670 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_production_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_4_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_production_4_available"
+				position = { x = 670 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_production_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_4_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_production_4_completed"
+				position = { x = 670 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_production_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_4_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_production_5_pic"
+				position = { x = 796 y = 156 }
+				spriteType = "GFX_nat_ideas_production_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_production_5_disable"
+				position = { x = 790 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_production_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_5_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_production_5_unavailable"
+				position = { x = 790 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_production_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_5_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_production_5_available"
+				position = { x = 790 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_production_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_5_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_production_5_completed"
+				position = { x = 790 y = 150 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_production_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_production_5_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_production_strike"
+				position = { x = 300 y = 177 }
+				spriteType = "GFX_reborn_natopt_strike"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_production_note"
+				position = { x = 930 y = 169 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NOTE_PRODUCTION"
+				maxWidth = 120
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_or_bar_0"
+				position = { x = 42 y = 98 }
+				spriteType = "GFX_reborn_natopt_or_bar"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_or_badge_0"
+				position = { x = 32 y = 138 }
+				spriteType = "GFX_reborn_natopt_or_badge"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_group_1"
+				position = { x = 20 y = 214 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_FREE"
+				maxWidth = 300
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_group_line_1"
+				position = { x = 20 y = 238 }
+				spriteType = "GFX_reborn_natopt_hline"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_icon"
+				position = { x = 60 y = 255 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_diplomatic_name"
+				position = { x = 104 y = 252 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_DIPLOMATIC"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_diplomatic_prog"
+				position = { x = 104 y = 275 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_DIPLOMATIC"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_1_off"
+				position = { x = 366 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_2_off"
+				position = { x = 486 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_3_off"
+				position = { x = 606 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_4_off"
+				position = { x = 726 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_1_on"
+				position = { x = 366 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_2_on"
+				position = { x = 486 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_3_on"
+				position = { x = 606 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_line_4_on"
+				position = { x = 726 y = 271 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_1_pic"
+				position = { x = 316 y = 250 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_1_disable"
+				position = { x = 310 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_diplomatic_1_tt"
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_1_unavailable"
+				position = { x = 310 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_diplomatic_1_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_diplomatic_1_available"
+				position = { x = 310 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_diplomatic_1_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_1_completed"
+				position = { x = 310 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_diplomatic_1_tt"
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_2_pic"
+				position = { x = 436 y = 250 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_2_disable"
+				position = { x = 430 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_diplomatic_2_tt"
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_2_unavailable"
+				position = { x = 430 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_diplomatic_2_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_diplomatic_2_available"
+				position = { x = 430 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_diplomatic_2_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_2_completed"
+				position = { x = 430 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_diplomatic_2_tt"
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_3_pic"
+				position = { x = 556 y = 250 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_3_disable"
+				position = { x = 550 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_diplomatic_3_tt"
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_3_unavailable"
+				position = { x = 550 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_diplomatic_3_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_diplomatic_3_available"
+				position = { x = 550 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_diplomatic_3_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_3_completed"
+				position = { x = 550 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_diplomatic_3_tt"
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_4_pic"
+				position = { x = 676 y = 250 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_4_disable"
+				position = { x = 670 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_diplomatic_4_tt"
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_4_unavailable"
+				position = { x = 670 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_diplomatic_4_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_diplomatic_4_available"
+				position = { x = 670 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_diplomatic_4_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_4_completed"
+				position = { x = 670 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_diplomatic_4_tt"
+			}
+			iconType = {
+				name = "nat_tbl_diplomatic_5_pic"
+				position = { x = 796 y = 250 }
+				spriteType = "GFX_nat_ideas_diplomatic_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_5_disable"
+				position = { x = 790 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_diplomatic_5_tt"
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_5_unavailable"
+				position = { x = 790 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_diplomatic_5_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_diplomatic_5_available"
+				position = { x = 790 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_diplomatic_5_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_diplomatic_5_completed"
+				position = { x = 790 y = 244 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_diplomatic_5_tt"
+			}
+			iconType = {
+				name = "nat_tbl_occupation_icon"
+				position = { x = 60 y = 313 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_occupation_name"
+				position = { x = 104 y = 310 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_OCCUPATION"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_occupation_prog"
+				position = { x = 104 y = 333 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_OCCUPATION"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_1_off"
+				position = { x = 366 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_2_off"
+				position = { x = 486 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_3_off"
+				position = { x = 606 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_4_off"
+				position = { x = 726 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_1_on"
+				position = { x = 366 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_2_on"
+				position = { x = 486 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_3_on"
+				position = { x = 606 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_line_4_on"
+				position = { x = 726 y = 329 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_occupation_1_pic"
+				position = { x = 316 y = 308 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_occupation_1_disable"
+				position = { x = 310 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_occupation_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_1_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_occupation_1_unavailable"
+				position = { x = 310 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_occupation_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_1_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_occupation_1_available"
+				position = { x = 310 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_occupation_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_1_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_occupation_1_completed"
+				position = { x = 310 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_occupation_1_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_1_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_occupation_2_pic"
+				position = { x = 436 y = 308 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_occupation_2_disable"
+				position = { x = 430 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_occupation_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_2_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_occupation_2_unavailable"
+				position = { x = 430 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_occupation_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_2_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_occupation_2_available"
+				position = { x = 430 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_occupation_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_2_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_occupation_2_completed"
+				position = { x = 430 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_occupation_2_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_2_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_occupation_3_pic"
+				position = { x = 556 y = 308 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_occupation_3_disable"
+				position = { x = 550 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_occupation_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_3_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_occupation_3_unavailable"
+				position = { x = 550 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_occupation_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_3_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_occupation_3_available"
+				position = { x = 550 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_occupation_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_3_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_occupation_3_completed"
+				position = { x = 550 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_occupation_3_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_3_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_occupation_4_pic"
+				position = { x = 676 y = 308 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_occupation_4_disable"
+				position = { x = 670 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_occupation_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_4_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_occupation_4_unavailable"
+				position = { x = 670 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_occupation_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_4_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_occupation_4_available"
+				position = { x = 670 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_occupation_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_4_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_occupation_4_completed"
+				position = { x = 670 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_occupation_4_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_4_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_occupation_5_pic"
+				position = { x = 796 y = 308 }
+				spriteType = "GFX_nat_ideas_expansion_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_occupation_5_disable"
+				position = { x = 790 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_occupation_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_5_tt_del"
+			}
+			iconType = {
+				name = "nat_ideas_occupation_5_unavailable"
+				position = { x = 790 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_occupation_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_5_tt_del"
+			}
+			buttonType = {
+				name = "nat_ideas_occupation_5_available"
+				position = { x = 790 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_occupation_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_5_tt_del"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_occupation_5_completed"
+				position = { x = 790 y = 302 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_occupation_5_tt"
+				pdx_tooltip_delayed = "nat_ideas_occupation_5_tt_del"
+			}
+			iconType = {
+				name = "nat_tbl_innovation_icon"
+				position = { x = 60 y = 371 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_innovation_name"
+				position = { x = 104 y = 368 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_INNOVATION"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_innovation_prog"
+				position = { x = 104 y = 391 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_INNOVATION"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_1_off"
+				position = { x = 366 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_2_off"
+				position = { x = 486 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_3_off"
+				position = { x = 606 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_4_off"
+				position = { x = 726 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_1_on"
+				position = { x = 366 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_2_on"
+				position = { x = 486 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_3_on"
+				position = { x = 606 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_line_4_on"
+				position = { x = 726 y = 387 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_innovation_1_pic"
+				position = { x = 316 y = 366 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_innovation_1_disable"
+				position = { x = 310 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_innovation_1_tt"
+			}
+			iconType = {
+				name = "nat_ideas_innovation_1_unavailable"
+				position = { x = 310 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_innovation_1_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_innovation_1_available"
+				position = { x = 310 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_innovation_1_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_innovation_1_completed"
+				position = { x = 310 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_innovation_1_tt"
+			}
+			iconType = {
+				name = "nat_tbl_innovation_2_pic"
+				position = { x = 436 y = 366 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_innovation_2_disable"
+				position = { x = 430 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_innovation_2_tt"
+			}
+			iconType = {
+				name = "nat_ideas_innovation_2_unavailable"
+				position = { x = 430 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_innovation_2_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_innovation_2_available"
+				position = { x = 430 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_innovation_2_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_innovation_2_completed"
+				position = { x = 430 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_innovation_2_tt"
+			}
+			iconType = {
+				name = "nat_tbl_innovation_3_pic"
+				position = { x = 556 y = 366 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_innovation_3_disable"
+				position = { x = 550 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_innovation_3_tt"
+			}
+			iconType = {
+				name = "nat_ideas_innovation_3_unavailable"
+				position = { x = 550 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_innovation_3_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_innovation_3_available"
+				position = { x = 550 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_innovation_3_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_innovation_3_completed"
+				position = { x = 550 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_innovation_3_tt"
+			}
+			iconType = {
+				name = "nat_tbl_innovation_4_pic"
+				position = { x = 676 y = 366 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_innovation_4_disable"
+				position = { x = 670 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_innovation_4_tt"
+			}
+			iconType = {
+				name = "nat_ideas_innovation_4_unavailable"
+				position = { x = 670 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_innovation_4_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_innovation_4_available"
+				position = { x = 670 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_innovation_4_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_innovation_4_completed"
+				position = { x = 670 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_innovation_4_tt"
+			}
+			iconType = {
+				name = "nat_tbl_innovation_5_pic"
+				position = { x = 796 y = 366 }
+				spriteType = "GFX_nat_ideas_innovation_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_innovation_5_disable"
+				position = { x = 790 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_innovation_5_tt"
+			}
+			iconType = {
+				name = "nat_ideas_innovation_5_unavailable"
+				position = { x = 790 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_innovation_5_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_innovation_5_available"
+				position = { x = 790 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_innovation_5_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_innovation_5_completed"
+				position = { x = 790 y = 360 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_innovation_5_tt"
+			}
+			instantTextboxType = {
+				name = "nat_tbl_group_2"
+				position = { x = 20 y = 424 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_CHOOSE_ONE"
+				maxWidth = 300
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_group_line_2"
+				position = { x = 20 y = 448 }
+				spriteType = "GFX_reborn_natopt_hline"
+				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "nat_ideas_reset_army_unvailable"
+				position = { x = 890 y = 416 }
+				spriteType = "GFX_button_148x34"
+				buttonText = "NATTBL_RESET_OFF"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "nat_ideas_reset_army_tt"
+				pdx_tooltip_delayed = "nat_ideas_reset_no_tt"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "nat_ideas_reset_army_available"
+				position = { x = 890 y = 416 }
+				spriteType = "GFX_button_148x34"
+				buttonText = "NATTBL_RESET"
+				buttonFont = "hoi_16mbs"
+				pdx_tooltip = "nat_ideas_reset_army_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_tbl_quality_icon"
+				position = { x = 60 y = 465 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quality_name"
+				position = { x = 104 y = 462 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_QUALITY"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quality_prog"
+				position = { x = 104 y = 485 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_QUALITY"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_1_off"
+				position = { x = 366 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_2_off"
+				position = { x = 486 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_3_off"
+				position = { x = 606 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_4_off"
+				position = { x = 726 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_1_on"
+				position = { x = 366 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_2_on"
+				position = { x = 486 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_3_on"
+				position = { x = 606 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_line_4_on"
+				position = { x = 726 y = 481 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quality_1_pic"
+				position = { x = 316 y = 460 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quality_1_disable"
+				position = { x = 310 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quality_1_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quality_1_unavailable"
+				position = { x = 310 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quality_1_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quality_1_available"
+				position = { x = 310 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quality_1_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quality_1_completed"
+				position = { x = 310 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quality_1_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quality_2_pic"
+				position = { x = 436 y = 460 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quality_2_disable"
+				position = { x = 430 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quality_2_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quality_2_unavailable"
+				position = { x = 430 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quality_2_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quality_2_available"
+				position = { x = 430 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quality_2_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quality_2_completed"
+				position = { x = 430 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quality_2_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quality_3_pic"
+				position = { x = 556 y = 460 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quality_3_disable"
+				position = { x = 550 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quality_3_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quality_3_unavailable"
+				position = { x = 550 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quality_3_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quality_3_available"
+				position = { x = 550 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quality_3_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quality_3_completed"
+				position = { x = 550 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quality_3_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quality_4_pic"
+				position = { x = 676 y = 460 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quality_4_disable"
+				position = { x = 670 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quality_4_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quality_4_unavailable"
+				position = { x = 670 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quality_4_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quality_4_available"
+				position = { x = 670 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quality_4_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quality_4_completed"
+				position = { x = 670 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quality_4_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quality_5_pic"
+				position = { x = 796 y = 460 }
+				spriteType = "GFX_nat_ideas_quality_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quality_5_disable"
+				position = { x = 790 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quality_5_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quality_5_unavailable"
+				position = { x = 790 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quality_5_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quality_5_available"
+				position = { x = 790 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quality_5_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quality_5_completed"
+				position = { x = 790 y = 454 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quality_5_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quality_strike"
+				position = { x = 300 y = 481 }
+				spriteType = "GFX_reborn_natopt_strike"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quality_note"
+				position = { x = 930 y = 473 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NOTE_QUALITY"
+				maxWidth = 120
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_icon"
+				position = { x = 60 y = 523 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quantity_name"
+				position = { x = 104 y = 520 }
+				font = "hoi_18mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NAME_QUANTITY"
+				maxWidth = 190
+				maxHeight = 24
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quantity_prog"
+				position = { x = 104 y = 543 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_PROG_QUANTITY"
+				maxWidth = 190
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_1_off"
+				position = { x = 366 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_2_off"
+				position = { x = 486 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_3_off"
+				position = { x = 606 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_4_off"
+				position = { x = 726 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_off"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_1_on"
+				position = { x = 366 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_2_on"
+				position = { x = 486 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_3_on"
+				position = { x = 606 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_line_4_on"
+				position = { x = 726 y = 539 }
+				spriteType = "GFX_reborn_natopt_line_on"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_quantity_1_pic"
+				position = { x = 316 y = 518 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quantity_1_disable"
+				position = { x = 310 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quantity_1_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quantity_1_unavailable"
+				position = { x = 310 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quantity_1_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quantity_1_available"
+				position = { x = 310 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quantity_1_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quantity_1_completed"
+				position = { x = 310 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quantity_1_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quantity_2_pic"
+				position = { x = 436 y = 518 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quantity_2_disable"
+				position = { x = 430 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quantity_2_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quantity_2_unavailable"
+				position = { x = 430 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quantity_2_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quantity_2_available"
+				position = { x = 430 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quantity_2_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quantity_2_completed"
+				position = { x = 430 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quantity_2_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quantity_3_pic"
+				position = { x = 556 y = 518 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quantity_3_disable"
+				position = { x = 550 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quantity_3_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quantity_3_unavailable"
+				position = { x = 550 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quantity_3_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quantity_3_available"
+				position = { x = 550 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quantity_3_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quantity_3_completed"
+				position = { x = 550 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quantity_3_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quantity_4_pic"
+				position = { x = 676 y = 518 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quantity_4_disable"
+				position = { x = 670 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quantity_4_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quantity_4_unavailable"
+				position = { x = 670 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quantity_4_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quantity_4_available"
+				position = { x = 670 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quantity_4_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quantity_4_completed"
+				position = { x = 670 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quantity_4_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quantity_5_pic"
+				position = { x = 796 y = 518 }
+				spriteType = "GFX_nat_ideas_quantity_icon"
+				scale = 1.3
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_ideas_quantity_5_disable"
+				position = { x = 790 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_closed"
+				pdx_tooltip = "nat_ideas_quantity_5_tt"
+			}
+			iconType = {
+				name = "nat_ideas_quantity_5_unavailable"
+				position = { x = 790 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_unavailable"
+				pdx_tooltip = "nat_ideas_quantity_5_tt"
+			}
+			buttonType = {
+				name = "nat_ideas_quantity_5_available"
+				position = { x = 790 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_available"
+				pdx_tooltip = "nat_ideas_quantity_5_tt"
+				clicksound = click_default
+			}
+			iconType = {
+				name = "nat_ideas_quantity_5_completed"
+				position = { x = 790 y = 512 }
+				spriteType = "GFX_reborn_natopt_cell_completed"
+				pdx_tooltip = "nat_ideas_quantity_5_tt"
+			}
+			iconType = {
+				name = "nat_tbl_quantity_strike"
+				position = { x = 300 y = 539 }
+				spriteType = "GFX_reborn_natopt_strike"
+				alwaystransparent = yes
+			}
+			instantTextboxType = {
+				name = "nat_tbl_quantity_note"
+				position = { x = 930 y = 531 }
+				font = "hoi_16mbs"
+				borderSize = { x = 0 y = 0 }
+				text = "NATTBL_NOTE_QUANTITY"
+				maxWidth = 120
+				maxHeight = 20
+				format = left
+				fixedsize = yes
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_or_bar_2"
+				position = { x = 42 y = 460 }
+				spriteType = "GFX_reborn_natopt_or_bar"
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "nat_tbl_or_badge_2"
+				position = { x = 32 y = 500 }
+				spriteType = "GFX_reborn_natopt_or_badge"
+				alwaystransparent = yes
+			}
+		}
+	}
+}

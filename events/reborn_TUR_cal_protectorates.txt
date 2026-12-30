@@ -1,0 +1,139 @@
+add_namespace = reborn_tur_cal
+
+# An independent country receives the Caliph's demand
+country_event = {
+	id = reborn_tur_cal.1
+	title = reborn_tur_cal.1.t
+	desc = reborn_tur_cal.1.d
+	picture = GFX_report_event_gre_greece_and_turkey_relations
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_tur_cal.1.a
+		ai_chance = {
+			base = 15
+			modifier = { factor = 3 num_divisions < 12 }
+			modifier = { factor = 2 event_target:tur_cal_caliph = { num_divisions > 40 } }
+			modifier = { factor = 0 is_major = yes }
+			modifier = { factor = 0 is_in_faction = yes }
+		}
+		event_target:tur_cal_caliph = { puppet = ROOT }
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.2 days = 1 } }
+	}
+	option = {
+		name = reborn_tur_cal.1.b
+		ai_chance = { base = 50 }
+		event_target:tur_cal_caliph = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.3 days = 1 } }
+	}
+}
+
+# The Caliph learns they accepted
+country_event = {
+	id = reborn_tur_cal.2
+	title = reborn_tur_cal.2.t
+	desc = reborn_tur_cal.2.d
+	picture = GFX_report_event_gre_greece_and_turkey_relations
+	is_triggered_only = yes
+	option = { name = reborn_tur_cal.2.a }
+}
+
+# The Caliph learns they refused
+country_event = {
+	id = reborn_tur_cal.3
+	title = reborn_tur_cal.3.t
+	desc = reborn_tur_cal.3.d
+	picture = GFX_report_event_gre_greece_and_turkey_relations
+	is_triggered_only = yes
+	option = { name = reborn_tur_cal.3.a }
+}
+
+# The overlord (or the owner of a country that does not exist yet) is asked to hand it over
+country_event = {
+	id = reborn_tur_cal.4
+	title = reborn_tur_cal.4.t
+	desc = {
+		text = reborn_tur_cal.4.d_subject
+		trigger = { event_target:tur_cal_req = { exists = yes } }
+	}
+	desc = {
+		text = reborn_tur_cal.4.d_release
+		trigger = { event_target:tur_cal_req = { exists = no } }
+	}
+	picture = GFX_report_event_gre_greece_and_turkey_relations
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_tur_cal.4.a
+		ai_chance = {
+			base = 15
+			modifier = { factor = 0.3 is_major = yes }
+			modifier = { factor = 2 has_war = yes }
+			modifier = { factor = 2 event_target:tur_cal_caliph = { num_divisions > 60 } }
+		}
+		if = {
+			limit = { event_target:tur_cal_req = { exists = no } }
+			release = event_target:tur_cal_req
+		}
+		if = {
+			limit = { event_target:tur_cal_req = { is_subject_of = ROOT } }
+			end_puppet = event_target:tur_cal_req
+		}
+		event_target:tur_cal_caliph = { puppet = event_target:tur_cal_req }
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.2 days = 1 } }
+	}
+	option = {
+		name = reborn_tur_cal.4.b
+		ai_chance = { base = 60 }
+		if = {
+			limit = { event_target:tur_cal_req = { exists = yes } }
+			event_target:tur_cal_caliph = { create_wargoal = { type = puppet_wargoal_focus target = event_target:tur_cal_req } }
+		}
+		else = {
+			every_owned_state = {
+				limit = { is_core_of = event_target:tur_cal_req }
+				add_claim_by = event_target:tur_cal_caliph
+			}
+			event_target:tur_cal_caliph = { create_wargoal = { type = take_state_focus target = ROOT } }
+		}
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.3 days = 1 } }
+	}
+}
+
+# the Saadabad Pact members become vilayets of the Caliphate (sent to each new subject)
+country_event = {
+	id = reborn_tur_cal.5
+	title = reborn_tur_cal.5.t
+	desc = reborn_tur_cal.5.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+	option = { name = reborn_tur_cal.5.a }
+}
+
+# Bulgaria is asked to become a vilayet of the Caliphate (FROM / tur_cal_caliph = Turkey)
+country_event = {
+	id = reborn_tur_cal.20
+	title = reborn_tur_cal.20.t
+	desc = reborn_tur_cal.20.d
+	picture = GFX_report_event_gre_greece_and_turkey_relations
+	is_triggered_only = yes
+
+	option = {
+		name = reborn_tur_cal.20.a
+		ai_chance = {
+			base = 0
+			modifier = { add = 100 event_target:tur_cal_caliph = { has_army_manpower = { size > 399999 } } }
+		}
+		event_target:tur_cal_caliph = { puppet = ROOT }
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.2 days = 1 } }
+	}
+	option = {
+		name = reborn_tur_cal.20.b
+		ai_chance = {
+			base = 100
+			modifier = { factor = 0 event_target:tur_cal_caliph = { has_army_manpower = { size > 399999 } } }
+		}
+		event_target:tur_cal_caliph = { create_wargoal = { type = puppet_wargoal_focus target = ROOT } }
+		event_target:tur_cal_caliph = { country_event = { id = reborn_tur_cal.3 days = 1 } }
+	}
+}

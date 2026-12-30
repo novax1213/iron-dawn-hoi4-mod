@@ -1,0 +1,75 @@
+add_namespace = LBA_balbo
+
+country_event = {
+	id = LBA_balbo.1
+	title = LBA_balbo.1.t
+	desc = LBA_balbo.1.d
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	option = {
+		name = LBA_balbo.1.bastico
+		ai_chance = { factor = 25 }
+		retire_ideology_leader = fascism
+		promote_character = {
+			character = LBA_ettore_bastico
+			ideology = fascism_ideology
+		}
+		add_political_power = 30
+	}
+
+	option = {
+		name = LBA_balbo.1.bottai
+		ai_chance = { factor = 20 }
+		retire_ideology_leader = fascism
+		promote_character = {
+			character = LBA_giuseppe_bottai
+			ideology = fascism_ideology
+		}
+		add_stability = 0.05
+	}
+
+	option = {
+		name = LBA_balbo.1.rommel
+		ai_chance = { factor = 15 }
+		retire_ideology_leader = fascism
+		promote_character = {
+			character = LBA_erwin_rommel
+			ideology = fascism_ideology
+		}
+		if = {
+			limit = { GER = { exists = yes } }
+			add_opinion_modifier = { target = GER modifier = LBA_gratitude_to_germany }
+			GER = { add_opinion_modifier = { target = LBA modifier = LBA_gratitude_to_germany } }
+		}
+		ITA = {
+			set_autonomy = {
+				target = LBA
+				autonomous_state = autonomy_dominion
+				freedom_level = 0.6
+			}
+		}
+	}
+
+	option = {
+		name = LBA_balbo.1.pirzio_biroli
+		ai_chance = { factor = 20 }
+		retire_ideology_leader = fascism
+		promote_character = {
+			character = LBA_alessandro_pirzio_biroli
+			ideology = fascism_ideology
+		}
+	}
+
+	option = {
+		name = LBA_balbo.1.graziani
+		ai_chance = { factor = 20 }
+		retire_ideology_leader = fascism
+		promote_character = {
+			character = LBA_rodolfo_graziani
+			ideology = fascism_ideology
+		}
+		add_political_power = 20
+	}
+}

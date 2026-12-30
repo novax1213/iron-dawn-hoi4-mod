@@ -1,0 +1,793 @@
+focus_tree = {
+	id = JIC_focus
+
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = JIC
+		}
+	}
+
+	default = no
+
+	continuous_focus_position = { x = 600 y = 1650 }
+
+	initial_show_position = {
+		focus = JIC_colonial_administration
+	}
+
+	focus = {
+		id = JIC_colonial_administration
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = 5
+		y = 0
+		cost = 5
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_colonial_administration|"
+			add_stability = 0.05
+			add_political_power = 50
+			hidden_effect = {
+				country_event = { id = IRON_DAWN_JIC.1 hours = 6 }
+			}
+		}
+	}
+
+	##### Ekonomi kolu (14 focus) #####
+
+	focus = {
+		id = JIC_develop_local_industry
+		icon = GFX_goal_generic_construct_civilian
+		prerequisite = { focus = JIC_colonial_administration }
+		x = 1
+		y = 1
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_develop_local_industry|"
+			671 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			1017 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 25
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_political_power = 20
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_export_rubber_and_tin
+		icon = GFX_focus_generic_rubber_plantations
+		prerequisite = { focus = JIC_develop_local_industry }
+		x = 0
+		y = 2
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_export_rubber_and_tin|"
+			286 = {
+				add_resource = {
+					type = rubber
+					amount = 10
+				}
+			}
+			1066 = {
+				add_resource = {
+					type = rubber
+					amount = 10
+				}
+			}
+			add_tech_bonus = {
+				name = industry_bonus
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_modernize_saigon_docks
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = JIC_develop_local_industry }
+		x = 2
+		y = 2
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_modernize_saigon_docks|"
+			1066 = {
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 2
+					instant_build = yes
+					province = 4401
+				}
+			}
+			navy_experience = 50
+		}
+	}
+
+	focus = {
+		id = JIC_prospect_coal_and_ore
+		icon = GFX_focus_generic_mineral_prospecting
+		prerequisite = { focus = JIC_export_rubber_and_tin focus = JIC_modernize_saigon_docks }
+		x = 1
+		y = 3
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_prospect_coal_and_ore|"
+			1069 = {
+				add_resource = {
+					type = steel
+					amount = 5
+				}
+			}
+			670 = {
+				add_resource = {
+					type = tungsten
+					amount = 5
+				}
+			}
+			add_ideas = JIC_mining_concerns_idea
+		}
+	}
+
+	focus = {
+		id = JIC_expand_the_railway_network
+		icon = GFX_goal_generic_construct_infrastructure
+		prerequisite = { focus = JIC_prospect_coal_and_ore }
+		x = 0
+		y = 4
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_expand_the_railway_network|"
+			671 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			741 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			1017 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_build_the_hanoi_arms_works
+		icon = GFX_goal_generic_construct_mil_factory
+		prerequisite = { focus = JIC_prospect_coal_and_ore }
+		x = 2
+		y = 4
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_build_the_hanoi_arms_works|"
+			1017 = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 3000
+			}
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = JIC_attract_japanese_capital
+		icon = GFX_focus_generic_industry_investment
+		prerequisite = { focus = JIC_expand_the_railway_network focus = JIC_build_the_hanoi_arms_works }
+		x = 1
+		y = 5
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_attract_japanese_capital|"
+			add_political_power = 50
+			add_tech_bonus = {
+				name = industry_bonus_2
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_political_power = -20
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_modernize_agriculture
+		icon = GFX_focus_generic_modernizing_agriculture
+		prerequisite = { focus = JIC_attract_japanese_capital }
+		x = 0
+		y = 6
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_modernize_agriculture|"
+			add_manpower = 10000
+			add_stability = 0.02
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JIC_currency_reforms
+		icon = GFX_focus_generic_currency_reforms
+		prerequisite = { focus = JIC_attract_japanese_capital }
+		x = 2
+		y = 6
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_currency_reforms|"
+			add_stability = 0.03
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = JIC_electrify_the_delta
+		icon = GFX_focus_generic_electrification
+		prerequisite = { focus = JIC_modernize_agriculture focus = JIC_currency_reforms }
+		x = 1
+		y = 7
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_electrify_the_delta|"
+			1066 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = JIC_enlarge_textile_industries
+		icon = GFX_focus_CHL_enlarge_the_textile_industries
+		prerequisite = { focus = JIC_electrify_the_delta }
+		x = 0
+		y = 8
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_enlarge_textile_industries|"
+			671 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			1017 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = JIC_build_camranh_naval_station
+		icon = GFX_goal_generic_construct_naval_dockyard
+		prerequisite = { focus = JIC_electrify_the_delta }
+		x = 2
+		y = 8
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_build_camranh_naval_station|"
+			741 = {
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+					province = 7432
+				}
+			}
+			navy_experience = 30
+		}
+	}
+
+	focus = {
+		id = JIC_joint_industrial_survey_with_japan
+		icon = GFX_focus_JAP_the_shuilikeng_power_plant
+		prerequisite = { focus = JIC_enlarge_textile_industries focus = JIC_build_camranh_naval_station }
+		x = 1
+		y = 9
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_joint_industrial_survey_with_japan|"
+			add_tech_bonus = {
+				name = industry_bonus_3
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_tech_bonus = {
+					name = JIC_industry_bonus_for_japan_2
+					bonus = 0.5
+					uses = 1
+					category = industry
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_five_year_plan
+		icon = GFX_goal_generic_construction2
+		prerequisite = { focus = JIC_joint_industrial_survey_with_japan }
+		x = 1
+		y = 10
+		cost = 15
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_five_year_plan|"
+			286 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			1066 = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_stability = 0.05
+			add_political_power = 50
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_tech_bonus = {
+					name = JIC_industry_bonus_for_japan
+					bonus = 1.0
+					uses = 1
+					category = industry
+				}
+			}
+		}
+	}
+
+	##### Ordu kolu (15 focus) #####
+
+	focus = {
+		id = JIC_raise_the_colonial_guard
+		icon = GFX_focus_generic_manpower
+		prerequisite = { focus = JIC_colonial_administration }
+		x = 9
+		y = 1
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_raise_the_colonial_guard|"
+			add_manpower = 20000
+			add_equipment_to_stockpile = {
+				type = infantry_equipment_1
+				amount = 5000
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_political_power = 20
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_japanese_military_advisors
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = JIC_raise_the_colonial_guard }
+		x = 8
+		y = 2
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_japanese_military_advisors|"
+			army_experience = 50
+			add_tech_bonus = {
+				name = land_doctrine_bonus
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_coastal_defense_works
+		icon = GFX_goal_generic_defence
+		prerequisite = { focus = JIC_raise_the_colonial_guard }
+		x = 10
+		y = 2
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_coastal_defense_works|"
+			741 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+			1066 = {
+				add_building_construction = {
+					type = anti_air_building
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = JIC_officer_training_academy
+		icon = GFX_focus_generic_military_academy
+		prerequisite = { focus = JIC_japanese_military_advisors focus = JIC_coastal_defense_works }
+		x = 9
+		y = 3
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_officer_training_academy|"
+			army_experience = 50
+			add_tech_bonus = {
+				name = land_doctrine_bonus_2
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+			add_ideas = JIC_officer_corps_idea
+		}
+	}
+
+	focus = {
+		id = JIC_fortify_the_cambodian_border
+		icon = GFX_goal_generic_fortify_city
+		prerequisite = { focus = JIC_officer_training_academy }
+		x = 8
+		y = 4
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_fortify_the_cambodian_border|"
+			741 = {
+				add_building_construction = {
+					type = land_fort
+					level = 1
+					instant_build = yes
+				}
+			}
+			1067 = {
+				add_building_construction = {
+					type = land_fort
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_expand_the_garrison
+		icon = GFX_focus_generic_jungle_troops
+		prerequisite = { focus = JIC_officer_training_academy }
+		x = 10
+		y = 4
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_expand_the_garrison|"
+			add_manpower = 15000
+			add_war_support = 0.03
+			add_tech_bonus = {
+				name = land_doctrine_bonus_jungle
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_modernize_equipment_standards
+		icon = GFX_focus_generic_money_for_equipment
+		prerequisite = { focus = JIC_fortify_the_cambodian_border focus = JIC_expand_the_garrison }
+		x = 9
+		y = 5
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_modernize_equipment_standards|"
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 3000
+			}
+			add_tech_bonus = {
+				name = infantry_weapons_bonus
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_form_the_auxiliary_police
+		icon = GFX_focus_JAP_the_national_police_reserve
+		prerequisite = { focus = JIC_modernize_equipment_standards }
+		x = 8
+		y = 6
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_form_the_auxiliary_police|"
+			add_war_support = 0.03
+			add_stability = 0.03
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = JIC_mountain_warfare_training
+		icon = GFX_focus_generic_mountain_training
+		prerequisite = { focus = JIC_modernize_equipment_standards }
+		x = 10
+		y = 6
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_mountain_warfare_training|"
+			army_experience = 30
+			add_manpower = 5000
+			add_tech_bonus = {
+				name = land_doctrine_bonus_4
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_establish_signal_corps
+		icon = GFX_focus_generic_radio_communication
+		prerequisite = { focus = JIC_form_the_auxiliary_police focus = JIC_mountain_warfare_training }
+		x = 9
+		y = 7
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_establish_signal_corps|"
+			add_political_power = 20
+			army_experience = 20
+		}
+	}
+
+	focus = {
+		id = JIC_field_medical_corps
+		icon = GFX_focus_generic_bad_medical
+		prerequisite = { focus = JIC_establish_signal_corps }
+		x = 8
+		y = 8
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_field_medical_corps|"
+			add_manpower = 10000
+			add_war_support = 0.02
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = JIC_expand_supply_depots
+		icon = GFX_focus_CHI_combined_logistics_command
+		prerequisite = { focus = JIC_establish_signal_corps }
+		x = 10
+		y = 8
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_expand_supply_depots|"
+			add_equipment_to_stockpile = {
+				type = support_equipment_1
+				amount = 2000
+			}
+			741 = {
+				IRON_DAWN_focus_infra_room_1 = yes
+				add_building_construction = {
+					type = infrastructure
+					level = 1
+					instant_build = yes
+				}
+			}
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JIC_veterans_association
+		icon = GFX_focus_AST_riling_veterans
+		prerequisite = { focus = JIC_field_medical_corps focus = JIC_expand_supply_depots }
+		x = 9
+		y = 9
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_veterans_association|"
+			add_stability = 0.03
+			add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = JIC_reserve_officer_program
+		icon = GFX_goal_generic_army_doctrines
+		prerequisite = { focus = JIC_veterans_association }
+		x = 9
+		y = 10
+		cost = 10
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_reserve_officer_program|"
+			army_experience = 30
+			add_political_power = 20
+			add_tech_bonus = {
+				name = land_doctrine_bonus_5
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+	}
+
+	focus = {
+		id = JIC_loyal_army_of_the_governor_general
+		icon = GFX_focus_CHI_utmost_loyalty
+		prerequisite = { focus = JIC_reserve_officer_program }
+		x = 9
+		y = 11
+		cost = 15
+		available = {}
+		ai_will_do = {
+			base = 10
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|JIC_loyal_army_of_the_governor_general|"
+			army_experience = 50
+			add_war_support = 0.05
+			add_political_power = 50
+			custom_effect_tooltip = generic_skip_one_line_tt
+			JAP = {
+				add_tech_bonus = {
+					name = JIC_land_doctrine_bonus_for_japan
+					bonus = 1.0
+					uses = 1
+					category = land_doctrine
+				}
+			}
+		}
+	}
+}

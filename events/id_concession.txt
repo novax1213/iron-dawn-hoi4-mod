@@ -1,0 +1,26 @@
+add_namespace = id_concession
+country_event = {
+ id = id_concession.1
+ title = IDC_EVENT_1
+ desc = IDC_DESC_1
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ option = { name = IDC_DECLINE idc_decline = yes ai_chance = { factor = 1 } }
+ option = { name = IDC_ACCEPT trigger = { idc_waiting = yes var:idc_partner = { idc_terms_valid = yes } } idc_accept = yes ai_chance = { factor = 0 } }
+}
+country_event = {
+ id = id_concession.2
+ title = IDC_EVENT_2
+ desc = IDC_DESC_2
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ option = { name = IDC_OK }
+}
+country_event = {
+ id = id_concession.3
+ title = IDC_EVENT_3
+ desc = IDC_DESC_3
+ picture = GFX_report_event_generic_read_write
+ is_triggered_only = yes
+ option = { name = IDC_OK }
+}

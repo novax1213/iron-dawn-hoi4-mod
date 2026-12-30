@@ -1,0 +1,9 @@
+# Iron Dawn: African state victory points follow the owner (see iron_dawn_afr_vp.txt)
+on_actions = {
+	on_startup = {
+		effect = { every_country = { iron_dawn_afr_vp_country = yes } }
+	}
+	on_state_control_changed = {
+		effect = { iron_dawn_afr_vp_country = yes }
+	}
+}

@@ -1,0 +1,28 @@
+iron_dawn_tur_kurdish_integration = {
+    iron_dawn_tur_integrate_kurdish_state = {
+        icon = faction_tur_kurdish
+        state_target = yes
+        targets = { 350 352 353 800 }
+        target_trigger = {
+            FROM = {
+                is_owned_by = TUR
+                NOT = { is_core_of = TUR }
+            }
+        }
+        available = {
+            FROM = {
+                is_controlled_by = TUR
+                compliance > 70
+                resistance < 30
+            }
+        }
+        cost = 100
+        fire_only_once = no
+        on_map_mode = map_and_decisions_view
+        complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_tur_integrate_kurdish_state|[From.GetName]"
+            FROM = { add_core_of = TUR }
+            hidden_effect = { iron_dawn_tur_sync_radical_laws = yes }
+        }
+        ai_will_do = { base = 10 }
+    }
+}

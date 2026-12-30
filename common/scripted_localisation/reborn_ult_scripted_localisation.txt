@@ -1,0 +1,81 @@
+# Iron Dawn: Ultimatom metinleri
+
+# Eyalet satırı: seçiliyse vurgulu kap (kapsam: eyalet)
+defined_text = {
+	name = GetRebornUltStateEntry
+	text = { trigger = { is_in_array = { ROOT.id_ult_chosen = THIS } } localization_key = "reborn_ult_state_entry_sel" }
+	text = { localization_key = "reborn_ult_state_entry" }
+}
+
+# Gönderen penceresindeki özet (kapsam: gönderen)
+defined_text = {
+	name = GetRebornUltSelNone
+	text = {
+		trigger = {
+			NOT = { has_country_flag = reborn_ult_d_claims }
+			NOT = { has_country_flag = reborn_ult_d_cores }
+			NOT = { has_country_flag = reborn_ult_d_states }
+			NOT = { has_country_flag = reborn_ult_d_puppet }
+			NOT = { has_country_flag = reborn_ult_d_annex }
+		}
+		localization_key = REBORN_ULT_SEL_NONE
+	}
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornUltSelClaims
+	text = { trigger = { has_country_flag = reborn_ult_d_claims } localization_key = REBORN_ULT_SEL_CLAIMS }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornUltSelCores
+	text = { trigger = { has_country_flag = reborn_ult_d_cores } localization_key = REBORN_ULT_SEL_CORES }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornUltSelStates
+	text = { trigger = { has_country_flag = reborn_ult_d_states } localization_key = REBORN_ULT_SEL_STATES }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornUltSelPuppet
+	text = { trigger = { has_country_flag = reborn_ult_d_puppet } localization_key = REBORN_ULT_SEL_PUPPET }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornUltSelAnnex
+	text = { trigger = { has_country_flag = reborn_ult_d_annex } localization_key = REBORN_ULT_SEL_ANNEX }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+
+# Gelen ultimatomun satırları (kapsam: alan ülke)
+defined_text = {
+	name = GetRebornInboxLineAnnex
+	text = { trigger = { has_country_flag = reborn_in_annex } localization_key = REBORN_INBOX_LINE_ANNEX }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornInboxLineStates
+	text = { trigger = { check_variable = { reborn_inbox_states^num > 0 } } localization_key = REBORN_INBOX_LINE_STATES }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornInboxLinePuppet
+	text = { trigger = { has_country_flag = reborn_in_puppet } localization_key = REBORN_INBOX_LINE_PUPPET }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+
+defined_text = {
+	name = IronDawnUltSendReason
+	text = { trigger = { id_ult_can_send = yes var:reborn_ult_target = { is_in_faction_with = ROOT } } localization_key = ID_ULT_FACTION }
+	text = { trigger = { id_ult_can_send = yes NOT = { var:reborn_ult_target = { reborn_war_can_declare = yes } } } localization_key = ID_ULT_SUBJECT }
+	text = { trigger = { id_ult_can_send = yes } localization_key = REBORN_ULT_SEND_TT }
+	text = { trigger = { has_country_flag = reborn_ult_pending } localization_key = ID_ULT_WAIT }
+	text = { trigger = { reborn_just_full = yes } localization_key = REBORN_ULT_FULL }
+	text = { trigger = { var:reborn_ult_target = { has_country_flag = reborn_ult_inbox } } localization_key = REBORN_ULT_BUSY }
+	text = { trigger = { var:reborn_ult_target = { reborn_just_against = yes } } localization_key = REBORN_ULT_ALREADY }
+	text = { trigger = { var:reborn_ult_target = { has_war_with = ROOT } } localization_key = ID_ULT_WAR }
+	text = { trigger = { NOT = { var:reborn_ult_target = { reborn_war_can_declare = yes } } } localization_key = REBORN_WAR_OFF_TT }
+	text = { trigger = { has_country_flag = reborn_ult_d_states } localization_key = ID_ULT_PICK_STATE }
+	text = { localization_key = ID_ULT_PICK }
+}

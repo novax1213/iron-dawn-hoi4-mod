@@ -1,0 +1,39 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_country = { id_hd_prepare_country = yes }
+            every_country = { id_hd_sync_controlled_states = yes }
+        }
+    }
+	on_state_control_changed = {
+		effect = {
+			id_hd_prepare_country = yes
+			FROM.FROM = {
+                id_rt_wartime_control = yes
+                controller = { id_hd_prepare_country = yes }
+                iron_dawn_heritage_sync_occupation = yes
+            }
+			if = {
+				limit = { has_country_flag = iron_dawn_heritage_overview_open }
+				iron_dawn_heritage_refresh_overview = yes
+			}
+		}
+	}
+
+	# Recover existing saves and re-evaluate ownership, cores and newly released countries.
+	# Weekly: control changes already sync at once above.
+	on_weekly = {
+		effect = {
+			id_hd_prepare_country = yes
+			id_hd_sync_controlled_states = yes
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no has_country_flag = iron_dawn_heritage_overview_open }
+				iron_dawn_heritage_refresh_overview = yes
+			}
+		}
+	}
+}

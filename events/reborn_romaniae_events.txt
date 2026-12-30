@@ -1,0 +1,19 @@
+add_namespace = reborn_romaniae
+
+# Iron Dawn: news event when Romania proclaims the Imperium Romaniae
+news_event = {
+	id = reborn_romaniae.1
+	title = reborn_romaniae.1.t
+	desc = reborn_romaniae.1.d
+	picture = GFX_news_event_generic_rally
+	major = yes
+	is_triggered_only = yes
+	option = {
+		name = reborn_romaniae.1.a
+		trigger = { original_tag = ROM }
+	}
+	option = {
+		name = reborn_romaniae.1.b
+		trigger = { NOT = { original_tag = ROM } }
+	}
+}

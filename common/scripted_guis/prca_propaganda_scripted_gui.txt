@@ -1,0 +1,76 @@
+scripted_gui = {
+
+	prca_propaganda_ui = {
+		context_type = decision_category
+		window_name = "prca_propaganda_ui_window"
+		dirty = iron_dawn_prca_dirty
+
+		# CAMPAIGNS
+		triggers = {
+			prca_progress_days_1_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_1 > 0 }
+			}
+			prca_progress_bar_1_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_1 > 0 }
+			}
+			prca_progress_days_2_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_2 > 0 }
+			}
+			prca_progress_bar_2_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_2 > 0 }
+			}
+			prca_progress_days_3_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_3 > 0 }
+			}
+			prca_progress_bar_3_visible = {
+				NOT = { has_country_flag = show_leaflets }
+				check_variable = { iron_dawn_prca_days_3 > 0 }
+			}
+		}
+
+		properties = {
+			prca_progress_bar_1 = { frame = ROOT.iron_dawn_prca_bar_1 }
+			prca_progress_bar_2 = { frame = ROOT.iron_dawn_prca_bar_2 }
+			prca_progress_bar_3 = { frame = ROOT.iron_dawn_prca_bar_3 }
+			propaganda_slot_1 = {
+				image = "[prca_tileset]"
+				frame = THIS.slot_1_frame
+			}
+			propaganda_slot_2 = {
+				image = "[prca_tileset]"
+				frame = THIS.slot_2_frame
+			}
+			propaganda_slot_3 = {
+				image = "[prca_tileset]"
+				frame = THIS.slot_3_frame
+			}
+		}
+
+		# DEPARTMENTS
+
+		# BUTTONS
+
+		effects = {
+			btn_show_campaigns_click = {
+				clr_country_flag = show_leaflets
+				THIS_update_tileset = yes
+				iron_dawn_prca_sync_progress = yes
+			}
+			btn_show_leaflets_click = {
+				set_country_flag = show_leaflets
+				THIS_update_tileset = yes
+				iron_dawn_prca_sync_progress = yes
+			}
+		}
+
+		ai_enabled = { prca_enabled_trigger = yes }
+		ai_test_interval = 168
+		ai_max_weight_taken_per_test = 1
+
+	}
+}

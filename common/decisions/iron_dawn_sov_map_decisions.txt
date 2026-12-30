@@ -1,0 +1,55 @@
+iron_dawn_sov_map_cat = {
+	iron_dawn_sov_map_open = {
+		icon = GFX_decision_iron_dawn_sov_map
+		allowed = { original_tag = SOV }
+		visible = { original_tag = SOV }
+		available = { always = yes }
+		days_re_enable = 1
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_sov_map_open|"
+			set_country_flag = iron_dawn_sov_map_open
+			iron_dawn_sov_pct_refresh = yes
+		}
+	}
+	iron_dawn_sov_nkvd = {
+		icon = GFX_decision_generic_civil_support
+		allowed = { original_tag = SOV }
+		visible = { original_tag = SOV has_war_with = GER }
+		available = { has_war_with = GER }
+		cost = 100
+		days_re_enable = 60
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_sov_nkvd|"
+			custom_effect_tooltip = IDSOV_EFF_NKVD
+			hidden_effect = {
+				add_stability = -0.05
+				iron_dawn_sov_unrest_cut_all = yes
+			}
+		}
+		ai_will_do = { base = 8 }
+	}
+	iron_dawn_sov_counterintel = {
+		icon = GFX_decision_generic_operation
+		allowed = { original_tag = SOV }
+		visible = { original_tag = SOV has_war_with = GER }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = IDSOV_REQ_CI
+				OR = {
+					has_country_flag = iron_dawn_gersup_ca
+					has_country_flag = iron_dawn_gersup_sib
+					has_country_flag = iron_dawn_gersab
+				}
+			}
+		}
+		cost = 70
+		days_re_enable = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_sov_counterintel|"
+			custom_effect_tooltip = IDSOV_EFF_CI
+			hidden_effect = {
+				clr_country_flag = iron_dawn_gersup_ca
+				clr_country_flag = iron_dawn_gersup_sib
+				clr_country_flag = iron_dawn_gersab
+			}
+		}
+		ai_will_do = { base = 15 }
+	}
+}

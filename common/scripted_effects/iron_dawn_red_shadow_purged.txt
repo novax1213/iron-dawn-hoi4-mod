@@ -1,0 +1,2031 @@
+# Iron Dawn: the Red Shadow. The purge retires its victims, so they are attached again; the role lines only act if the game does not give the old command back.
+iron_dawn_ks_free_the_purged = {
+	if = {
+		limit = { SOV_metropolitan_meletius = { has_character_flag = SOV_character_purged_flag } }
+		SOV_metropolitan_meletius = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_metropolitan_meletius" }
+	}
+	if = {
+		limit = { SOV_metropolitan_meletius = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_metropolitan_meletius = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_georgy_zhukov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_georgy_zhukov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_georgy_zhukov" }
+		if = {
+			limit = { SOV_georgy_zhukov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_georgy_zhukov
+				traits = { media_personality armor_officer war_hero winter_specialist }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 5
+			}
+		}
+	}
+	if = {
+		limit = { SOV_georgy_zhukov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_georgy_zhukov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_konstantin_rokossovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_konstantin_rokossovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_konstantin_rokossovsky" }
+		if = {
+			limit = { SOV_konstantin_rokossovsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_konstantin_rokossovsky
+				traits = { brilliant_strategist trait_cautious armor_officer }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 2
+				logistics_skill = 4
+			}
+		}
+	}
+	if = {
+		limit = { SOV_konstantin_rokossovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_konstantin_rokossovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_vasilevsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_vasilevsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_vasilevsky" }
+		if = {
+			limit = { SOV_aleksandr_vasilevsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_aleksandr_vasilevsky
+				traits = { armor_officer politically_connected }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_aleksandr_vasilevsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_vasilevsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_boris_shaposhnikov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_boris_shaposhnikov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_boris_shaposhnikov" }
+		if = {
+			limit = { SOV_boris_shaposhnikov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_boris_shaposhnikov
+				traits = { career_officer trait_cautious }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_boris_shaposhnikov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_boris_shaposhnikov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_vatutin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_vatutin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_vatutin" }
+		if = {
+			limit = { SOV_nikolay_vatutin = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_nikolay_vatutin
+				traits = { trait_reckless infantry_officer }
+				skill = 3
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_nikolay_vatutin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_vatutin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_konev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_konev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_konev" }
+		if = {
+			limit = { SOV_ivan_konev = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_ivan_konev
+				traits = { harsh_leader armor_officer politically_connected }
+				skill = 5
+				attack_skill = 4
+				defense_skill = 5
+				planning_skill = 2
+				logistics_skill = 5
+			}
+		}
+	}
+	if = {
+		limit = { SOV_ivan_konev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_konev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_semyon_timoshenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_semyon_timoshenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_semyon_timoshenko" }
+		if = {
+			limit = { SOV_semyon_timoshenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_semyon_timoshenko
+				traits = { career_officer cavalry_officer politically_connected }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_semyon_timoshenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_semyon_timoshenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_kliment_voroshilov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_kliment_voroshilov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_kliment_voroshilov" }
+		if = {
+			limit = { SOV_kliment_voroshilov = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_kliment_voroshilov
+				traits = { old_guard inflexible_strategist politically_connected }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_kliment_voroshilov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_kliment_voroshilov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mikhail_tukhachevsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mikhail_tukhachevsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mikhail_tukhachevsky" }
+		if = {
+			limit = { SOV_mikhail_tukhachevsky = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_mikhail_tukhachevsky
+				traits = { brilliant_strategist career_officer trait_reckless infantry_officer offensive_doctrine }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_mikhail_tukhachevsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mikhail_tukhachevsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_semyon_budyonny = { has_character_flag = SOV_character_purged_flag } }
+		SOV_semyon_budyonny = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_semyon_budyonny" }
+		if = {
+			limit = { SOV_semyon_budyonny = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_semyon_budyonny
+				traits = { old_guard inflexible_strategist politically_connected }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_semyon_budyonny = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_semyon_budyonny = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_chernyakhovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_chernyakhovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_chernyakhovsky" }
+		if = {
+			limit = { SOV_ivan_chernyakhovsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_ivan_chernyakhovsky
+				traits = { armor_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_ivan_chernyakhovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_chernyakhovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_issa_pliyev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_issa_pliyev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_issa_pliyev" }
+		if = {
+			limit = { SOV_issa_pliyev = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_issa_pliyev
+				traits = { cavalry_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_issa_pliyev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_issa_pliyev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_leonid_govorov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_leonid_govorov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_leonid_govorov" }
+		if = {
+			limit = { SOV_leonid_govorov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_leonid_govorov
+				traits = {  }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_leonid_govorov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_leonid_govorov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_grigory_kulik = { has_character_flag = SOV_character_purged_flag } }
+		SOV_grigory_kulik = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_grigory_kulik" }
+		if = {
+			limit = { SOV_grigory_kulik = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_grigory_kulik
+				traits = { old_guard inflexible_strategist career_officer politically_connected }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_grigory_kulik = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_grigory_kulik = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_kirill_meretskov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_kirill_meretskov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_kirill_meretskov" }
+		if = {
+			limit = { SOV_kirill_meretskov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_kirill_meretskov
+				traits = { trait_reckless infantry_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_kirill_meretskov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_kirill_meretskov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_filipp_golikov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_filipp_golikov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_filipp_golikov" }
+		if = {
+			limit = { SOV_filipp_golikov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_filipp_golikov
+				traits = { career_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_filipp_golikov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_filipp_golikov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_andrey_yeryomenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_andrey_yeryomenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_andrey_yeryomenko" }
+		if = {
+			limit = { SOV_andrey_yeryomenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_andrey_yeryomenko
+				traits = { trait_reckless cavalry_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_andrey_yeryomenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_andrey_yeryomenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_georgy_zakharov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_georgy_zakharov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_georgy_zakharov" }
+		if = {
+			limit = { SOV_georgy_zakharov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_georgy_zakharov
+				traits = { career_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_georgy_zakharov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_georgy_zakharov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_yakov_cherevichenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_yakov_cherevichenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_yakov_cherevichenko" }
+		if = {
+			limit = { SOV_yakov_cherevichenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_yakov_cherevichenko
+				traits = { cavalry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_yakov_cherevichenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_yakov_cherevichenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_maks_reyter = { has_character_flag = SOV_character_purged_flag } }
+		SOV_maks_reyter = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_maks_reyter" }
+		if = {
+			limit = { SOV_maks_reyter = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_maks_reyter
+				traits = { career_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_maks_reyter = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_maks_reyter = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikandr_chibisov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikandr_chibisov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikandr_chibisov" }
+		if = {
+			limit = { SOV_nikandr_chibisov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_nikandr_chibisov
+				traits = { trickster }
+				skill = 3
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_nikandr_chibisov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikandr_chibisov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_kuznetsov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_kuznetsov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_kuznetsov" }
+		if = {
+			limit = { SOV_vasily_kuznetsov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_vasily_kuznetsov
+				traits = { infantry_officer commando }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vasily_kuznetsov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_kuznetsov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_andrey_vlasov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_andrey_vlasov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_andrey_vlasov" }
+		if = {
+			limit = { SOV_andrey_vlasov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_andrey_vlasov
+				traits = { infantry_officer winter_specialist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 1
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_andrey_vlasov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_andrey_vlasov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_bronislav_kaminski = { has_character_flag = SOV_character_purged_flag } }
+		SOV_bronislav_kaminski = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_bronislav_kaminski" }
+		if = {
+			limit = { SOV_bronislav_kaminski = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_bronislav_kaminski
+				traits = { politically_connected militias_officer organizer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_bronislav_kaminski = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_bronislav_kaminski = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_konstantin_voskoboinik = { has_character_flag = SOV_character_purged_flag } }
+		SOV_konstantin_voskoboinik = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_konstantin_voskoboinik" }
+		if = {
+			limit = { SOV_konstantin_voskoboinik = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_konstantin_voskoboinik
+				traits = { politically_connected militias_officer urban_assault_specialist }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_konstantin_voskoboinik = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_konstantin_voskoboinik = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_fedyuninsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_fedyuninsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_fedyuninsky" }
+		if = {
+			limit = { SOV_ivan_fedyuninsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_ivan_fedyuninsky
+				traits = { infantry_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_ivan_fedyuninsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_fedyuninsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_maksim_purkayev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_maksim_purkayev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_maksim_purkayev" }
+		if = {
+			limit = { SOV_maksim_purkayev = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_maksim_purkayev
+				traits = { career_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_maksim_purkayev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_maksim_purkayev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_kuzma_galitsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_kuzma_galitsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_kuzma_galitsky" }
+		if = {
+			limit = { SOV_kuzma_galitsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_kuzma_galitsky
+				traits = { infantry_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_kuzma_galitsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_kuzma_galitsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_markian_popov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_markian_popov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_markian_popov" }
+		if = {
+			limit = { SOV_markian_popov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_markian_popov
+				traits = { brilliant_strategist infantry_officer winter_specialist }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_markian_popov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_markian_popov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_berzarin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_berzarin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_berzarin" }
+		if = {
+			limit = { SOV_nikolay_berzarin = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_nikolay_berzarin
+				traits = { infantry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_nikolay_berzarin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_berzarin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_gorbatov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_gorbatov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_gorbatov" }
+		if = {
+			limit = { SOV_aleksandr_gorbatov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_aleksandr_gorbatov
+				traits = { career_officer cavalry_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_aleksandr_gorbatov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_gorbatov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_kirill_moskalenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_kirill_moskalenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_kirill_moskalenko" }
+		if = {
+			limit = { SOV_kirill_moskalenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_kirill_moskalenko
+				traits = {  }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_kirill_moskalenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_kirill_moskalenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_dmitry_lelyushenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_dmitry_lelyushenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_dmitry_lelyushenko" }
+		if = {
+			limit = { SOV_dmitry_lelyushenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_dmitry_lelyushenko
+				traits = { trait_reckless armor_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_dmitry_lelyushenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_dmitry_lelyushenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_andrey_grechko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_andrey_grechko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_andrey_grechko" }
+		if = {
+			limit = { SOV_andrey_grechko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_andrey_grechko
+				traits = { cavalry_officer }
+				skill = 3
+				attack_skill = 1
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_andrey_grechko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_andrey_grechko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_rodion_malinovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_rodion_malinovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_rodion_malinovsky" }
+		if = {
+			limit = { SOV_rodion_malinovsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_rodion_malinovsky
+				traits = { old_guard career_officer trait_cautious politically_connected }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_rodion_malinovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_rodion_malinovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_chuykov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_chuykov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_chuykov" }
+		if = {
+			limit = { SOV_vasily_chuykov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_vasily_chuykov
+				traits = { brilliant_strategist career_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vasily_chuykov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_chuykov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_cherepanov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_cherepanov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_cherepanov" }
+		if = {
+			limit = { SOV_aleksandr_cherepanov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_aleksandr_cherepanov
+				traits = { infantry_officer career_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_aleksandr_cherepanov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_cherepanov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_filipp_oktyabrsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_filipp_oktyabrsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_filipp_oktyabrsky" }
+		if = {
+			limit = { SOV_filipp_oktyabrsky = { NOT = { is_unit_leader = yes } } }
+			add_naval_commander_role = {
+				character = SOV_filipp_oktyabrsky
+				traits = { ironside ground_pounder }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 2
+				maneuvering_skill = 1
+				coordination_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_filipp_oktyabrsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_filipp_oktyabrsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergey_gorshkov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergey_gorshkov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergey_gorshkov" }
+		if = {
+			limit = { SOV_sergey_gorshkov = { NOT = { is_unit_leader = yes } } }
+			add_naval_commander_role = {
+				character = SOV_sergey_gorshkov
+				traits = { bold navy_career_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				maneuvering_skill = 3
+				coordination_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_sergey_gorshkov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergey_gorshkov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_gordey_levchenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_gordey_levchenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_gordey_levchenko" }
+		if = {
+			limit = { SOV_gordey_levchenko = { NOT = { is_unit_leader = yes } } }
+			add_naval_commander_role = {
+				character = SOV_gordey_levchenko
+				traits = { green_water_expert }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				maneuvering_skill = 1
+				coordination_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_gordey_levchenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_gordey_levchenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_arseny_golovko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_arseny_golovko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_arseny_golovko" }
+		if = {
+			limit = { SOV_arseny_golovko = { NOT = { is_unit_leader = yes } } }
+			add_naval_commander_role = {
+				character = SOV_arseny_golovko
+				traits = { spotter arctic_water_expert }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 4
+				maneuvering_skill = 3
+				coordination_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_arseny_golovko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_arseny_golovko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vladimir_kasatonov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vladimir_kasatonov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vladimir_kasatonov" }
+		if = {
+			limit = { SOV_vladimir_kasatonov = { NOT = { is_unit_leader = yes } } }
+			add_naval_commander_role = {
+				character = SOV_vladimir_kasatonov
+				traits = { seawolf }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 2
+				maneuvering_skill = 2
+				coordination_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vladimir_kasatonov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vladimir_kasatonov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_stepan_krasovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_stepan_krasovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_stepan_krasovsky" }
+	}
+	if = {
+		limit = { SOV_stepan_krasovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_stepan_krasovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vladimir_tributs = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vladimir_tributs = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vladimir_tributs" }
+	}
+	if = {
+		limit = { SOV_vladimir_tributs = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vladimir_tributs = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergey_khudyakov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergey_khudyakov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergey_khudyakov" }
+	}
+	if = {
+		limit = { SOV_sergey_khudyakov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergey_khudyakov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_konstantin_vershinin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_konstantin_vershinin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_konstantin_vershinin" }
+	}
+	if = {
+		limit = { SOV_konstantin_vershinin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_konstantin_vershinin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergey_rudenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergey_rudenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergey_rudenko" }
+	}
+	if = {
+		limit = { SOV_sergey_rudenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergey_rudenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_yumashev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_yumashev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_yumashev" }
+	}
+	if = {
+		limit = { SOV_ivan_yumashev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_yumashev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_kuznetsov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_kuznetsov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_kuznetsov" }
+	}
+	if = {
+		limit = { SOV_nikolay_kuznetsov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_kuznetsov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_yakov_smushkevich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_yakov_smushkevich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_yakov_smushkevich" }
+	}
+	if = {
+		limit = { SOV_yakov_smushkevich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_yakov_smushkevich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pavel_rychagov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pavel_rychagov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pavel_rychagov" }
+	}
+	if = {
+		limit = { SOV_pavel_rychagov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pavel_rychagov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_golovanov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_golovanov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_golovanov" }
+	}
+	if = {
+		limit = { SOV_aleksandr_golovanov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_golovanov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mikhail_frinovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mikhail_frinovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mikhail_frinovsky" }
+	}
+	if = {
+		limit = { SOV_mikhail_frinovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mikhail_frinovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pavel_zhigarev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pavel_zhigarev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pavel_zhigarev" }
+	}
+	if = {
+		limit = { SOV_pavel_zhigarev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pavel_zhigarev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pyotr_smirnov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pyotr_smirnov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pyotr_smirnov" }
+	}
+	if = {
+		limit = { SOV_pyotr_smirnov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pyotr_smirnov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_yegorov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_yegorov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_yegorov" }
+		if = {
+			limit = { SOV_aleksandr_yegorov = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_aleksandr_yegorov
+				traits = { career_officer inflexible_strategist trait_reckless }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_aleksandr_yegorov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_yegorov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_blyukher = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_blyukher = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_blyukher" }
+		if = {
+			limit = { SOV_vasily_blyukher = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_vasily_blyukher
+				traits = { old_guard career_officer infantry_officer organizer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 3
+				logistics_skill = 4
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vasily_blyukher = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_blyukher = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_novikov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_novikov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_novikov" }
+	}
+	if = {
+		limit = { SOV_aleksandr_novikov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_novikov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vitaly_primakov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vitaly_primakov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vitaly_primakov" }
+		if = {
+			limit = { SOV_vitaly_primakov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_vitaly_primakov
+				traits = { cavalry_officer trait_reckless war_hero cavalry_leader }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vitaly_primakov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vitaly_primakov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_korzh = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_korzh = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_korzh" }
+		if = {
+			limit = { SOV_vasily_korzh = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_vasily_korzh
+				traits = { trait_cautious war_hero trickster }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vasily_korzh = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_korzh = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sidor_kovpak = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sidor_kovpak = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sidor_kovpak" }
+		if = {
+			limit = { SOV_sidor_kovpak = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_sidor_kovpak
+				traits = { trait_reckless war_hero commando }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_sidor_kovpak = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sidor_kovpak = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_lev_dovator = { has_character_flag = SOV_character_purged_flag } }
+		SOV_lev_dovator = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_lev_dovator" }
+		if = {
+			limit = { SOV_lev_dovator = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_lev_dovator
+				traits = { cavalry_officer trait_reckless cavalry_leader ranger trickster }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_lev_dovator = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_lev_dovator = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pavel_rybalko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pavel_rybalko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pavel_rybalko" }
+		if = {
+			limit = { SOV_pavel_rybalko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_pavel_rybalko
+				traits = { cavalry_officer armor_officer panzer_leader panzer_expert }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_pavel_rybalko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pavel_rybalko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_Vasily_Danilovich_Sokolovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_Vasily_Danilovich_Sokolovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_Vasily_Danilovich_Sokolovsky" }
+		if = {
+			limit = { SOV_Vasily_Danilovich_Sokolovsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_Vasily_Danilovich_Sokolovsky
+				traits = { career_officer organizer winter_specialist armor_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_Vasily_Danilovich_Sokolovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_Vasily_Danilovich_Sokolovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mihail_katukov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mihail_katukov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mihail_katukov" }
+		if = {
+			limit = { SOV_mihail_katukov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_mihail_katukov
+				traits = { career_officer armor_officer panzer_leader }
+				skill = 3
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_mihail_katukov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mihail_katukov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pavel_rotmistrov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pavel_rotmistrov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pavel_rotmistrov" }
+		if = {
+			limit = { SOV_pavel_rotmistrov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_pavel_rotmistrov
+				traits = { career_officer armor_officer }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_pavel_rotmistrov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pavel_rotmistrov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_fyodor_tolbukhin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_fyodor_tolbukhin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_fyodor_tolbukhin" }
+		if = {
+			limit = { SOV_fyodor_tolbukhin = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_fyodor_tolbukhin
+				traits = { infantry_officer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_fyodor_tolbukhin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_fyodor_tolbukhin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_franz_perkhorovich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_franz_perkhorovich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_franz_perkhorovich" }
+		if = {
+			limit = { SOV_franz_perkhorovich = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_franz_perkhorovich
+				traits = { infantry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_franz_perkhorovich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_franz_perkhorovich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mikhail_tikhonov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mikhail_tikhonov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mikhail_tikhonov" }
+		if = {
+			limit = { SOV_mikhail_tikhonov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_mikhail_tikhonov
+				traits = { commando winter_specialist cavalry_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_mikhail_tikhonov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mikhail_tikhonov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_iona_yakir = { has_character_flag = SOV_character_purged_flag } }
+		SOV_iona_yakir = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_iona_yakir" }
+		if = {
+			limit = { SOV_iona_yakir = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_iona_yakir
+				traits = { brilliant_strategist war_hero trait_reckless harsh_leader }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_iona_yakir = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_iona_yakir = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_august_kork = { has_character_flag = SOV_character_purged_flag } }
+		SOV_august_kork = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_august_kork" }
+		if = {
+			limit = { SOV_august_kork = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_august_kork
+				traits = { infantry_officer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_august_kork = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_august_kork = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ieronim_uborevich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ieronim_uborevich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ieronim_uborevich" }
+		if = {
+			limit = { SOV_ieronim_uborevich = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_ieronim_uborevich
+				traits = { inflexible_strategist artillery_commander }
+				skill = 4
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_ieronim_uborevich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ieronim_uborevich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_anton_denikin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_anton_denikin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_anton_denikin" }
+		if = {
+			limit = { SOV_anton_denikin = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_anton_denikin
+				traits = { old_guard inflexible_strategist }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_anton_denikin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_anton_denikin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_yevgeny_miller = { has_character_flag = SOV_character_purged_flag } }
+		SOV_yevgeny_miller = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_yevgeny_miller" }
+		if = {
+			limit = { SOV_yevgeny_miller = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_yevgeny_miller
+				traits = { old_guard war_hero infantry_officer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_yevgeny_miller = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_yevgeny_miller = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pavel_chatilov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pavel_chatilov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pavel_chatilov" }
+		if = {
+			limit = { SOV_pavel_chatilov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_pavel_chatilov
+				traits = { old_guard inflexible_strategist }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_pavel_chatilov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pavel_chatilov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergei_wojciechowski = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergei_wojciechowski = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergei_wojciechowski" }
+		if = {
+			limit = { SOV_sergei_wojciechowski = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_sergei_wojciechowski
+				traits = { engineer_officer armor_officer brilliant_strategist }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_sergei_wojciechowski = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergei_wojciechowski = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vladimir_vitkovsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vladimir_vitkovsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vladimir_vitkovsky" }
+	}
+	if = {
+		limit = { SOV_vladimir_vitkovsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vladimir_vitkovsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_fyodor_abramov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_fyodor_abramov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_fyodor_abramov" }
+		if = {
+			limit = { SOV_fyodor_abramov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_fyodor_abramov
+				traits = { old_guard winter_expert }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_fyodor_abramov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_fyodor_abramov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vyacheslav_naumenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vyacheslav_naumenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vyacheslav_naumenko" }
+		if = {
+			limit = { SOV_vyacheslav_naumenko = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_vyacheslav_naumenko
+				traits = { old_guard infantry_officer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vyacheslav_naumenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vyacheslav_naumenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_barbovich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_barbovich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_barbovich" }
+		if = {
+			limit = { SOV_ivan_barbovich = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_ivan_barbovich
+				traits = { harsh_leader infantry_officer organizer }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 1
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_ivan_barbovich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_barbovich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_anatoly_pepelyaev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_anatoly_pepelyaev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_anatoly_pepelyaev" }
+		if = {
+			limit = { SOV_anatoly_pepelyaev = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_anatoly_pepelyaev
+				traits = { old_guard inflexible_strategist }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_anatoly_pepelyaev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_anatoly_pepelyaev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_isaac_bykadorov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_isaac_bykadorov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_isaac_bykadorov" }
+		if = {
+			limit = { SOV_isaac_bykadorov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_isaac_bykadorov
+				traits = { career_officer trait_reckless }
+				skill = 2
+				attack_skill = 1
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_isaac_bykadorov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_isaac_bykadorov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_bronislav_kaminsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_bronislav_kaminsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_bronislav_kaminsky" }
+		if = {
+			limit = { SOV_bronislav_kaminsky = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_bronislav_kaminsky
+				traits = { career_officer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_bronislav_kaminsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_bronislav_kaminsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pyotr_krasnov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pyotr_krasnov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pyotr_krasnov" }
+		if = {
+			limit = { SOV_pyotr_krasnov = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_pyotr_krasnov
+				traits = { cavalry_leader }
+				skill = 2
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_pyotr_krasnov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pyotr_krasnov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_konstantin_nechayev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_konstantin_nechayev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_konstantin_nechayev" }
+		if = {
+			limit = { SOV_konstantin_nechayev = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_konstantin_nechayev
+				traits = { infantry_officer war_hero }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 2
+				logistics_skill = 3
+			}
+		}
+	}
+	if = {
+		limit = { SOV_konstantin_nechayev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_konstantin_nechayev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vladimir_kosmin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vladimir_kosmin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vladimir_kosmin" }
+		if = {
+			limit = { SOV_vladimir_kosmin = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_vladimir_kosmin
+				traits = { winter_expert trait_mountaineer }
+				skill = 1
+				attack_skill = 1
+				defense_skill = 1
+				planning_skill = 1
+				logistics_skill = 1
+			}
+		}
+	}
+	if = {
+		limit = { SOV_vladimir_kosmin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vladimir_kosmin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_rodzyanko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_rodzyanko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_rodzyanko" }
+		if = {
+			limit = { SOV_aleksandr_rodzyanko = { NOT = { is_unit_leader = yes } } }
+			add_field_marshal_role = {
+				character = SOV_aleksandr_rodzyanko
+				traits = { cavalry_officer }
+				skill = 2
+				attack_skill = 2
+				defense_skill = 2
+				planning_skill = 1
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_aleksandr_rodzyanko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_rodzyanko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_andrey_shkuro = { has_character_flag = SOV_character_purged_flag } }
+		SOV_andrey_shkuro = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_andrey_shkuro" }
+		if = {
+			limit = { SOV_andrey_shkuro = { NOT = { is_unit_leader = yes } } }
+			add_corps_commander_role = {
+				character = SOV_andrey_shkuro
+				traits = { trait_reckless cavalry_officer }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 4
+				logistics_skill = 2
+			}
+		}
+	}
+	if = {
+		limit = { SOV_andrey_shkuro = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_andrey_shkuro = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mikhail_kalinin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mikhail_kalinin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mikhail_kalinin" }
+	}
+	if = {
+		limit = { SOV_mikhail_kalinin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mikhail_kalinin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikita_khrushchyov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikita_khrushchyov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikita_khrushchyov" }
+	}
+	if = {
+		limit = { SOV_nikita_khrushchyov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikita_khrushchyov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_voznesensky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_voznesensky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_voznesensky" }
+	}
+	if = {
+		limit = { SOV_nikolay_voznesensky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_voznesensky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_maksim_litvinov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_maksim_litvinov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_maksim_litvinov" }
+	}
+	if = {
+		limit = { SOV_maksim_litvinov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_maksim_litvinov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_lev_trotsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_lev_trotsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_lev_trotsky" }
+	}
+	if = {
+		limit = { SOV_lev_trotsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_lev_trotsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivan_smirnov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivan_smirnov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivan_smirnov" }
+	}
+	if = {
+		limit = { SOV_ivan_smirnov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivan_smirnov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ivar_smilga = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ivar_smilga = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ivar_smilga" }
+	}
+	if = {
+		limit = { SOV_ivar_smilga = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ivar_smilga = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_karl_radek = { has_character_flag = SOV_character_purged_flag } }
+		SOV_karl_radek = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_karl_radek" }
+	}
+	if = {
+		limit = { SOV_karl_radek = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_karl_radek = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_yevgeny_preobrazhensky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_yevgeny_preobrazhensky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_yevgeny_preobrazhensky" }
+	}
+	if = {
+		limit = { SOV_yevgeny_preobrazhensky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_yevgeny_preobrazhensky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_shlyapnikov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_shlyapnikov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_shlyapnikov" }
+	}
+	if = {
+		limit = { SOV_aleksandr_shlyapnikov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_shlyapnikov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_bukharin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_bukharin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_bukharin" }
+	}
+	if = {
+		limit = { SOV_nikolay_bukharin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_bukharin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksey_rykov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksey_rykov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksey_rykov" }
+	}
+	if = {
+		limit = { SOV_aleksey_rykov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksey_rykov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_mikhail_tomsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_mikhail_tomsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_mikhail_tomsky" }
+	}
+	if = {
+		limit = { SOV_mikhail_tomsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_mikhail_tomsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_grigory_sokolnikov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_grigory_sokolnikov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_grigory_sokolnikov" }
+	}
+	if = {
+		limit = { SOV_grigory_sokolnikov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_grigory_sokolnikov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_grigory_zinovyev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_grigory_zinovyev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_grigory_zinovyev" }
+	}
+	if = {
+		limit = { SOV_grigory_zinovyev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_grigory_zinovyev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_lev_kamenev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_lev_kamenev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_lev_kamenev" }
+	}
+	if = {
+		limit = { SOV_lev_kamenev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_lev_kamenev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_martemyan_ryutin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_martemyan_ryutin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_martemyan_ryutin" }
+	}
+	if = {
+		limit = { SOV_martemyan_ryutin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_martemyan_ryutin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_patriarch_sergy = { has_character_flag = SOV_character_purged_flag } }
+		SOV_patriarch_sergy = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_patriarch_sergy" }
+	}
+	if = {
+		limit = { SOV_patriarch_sergy = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_patriarch_sergy = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_metropolitan_anastasy = { has_character_flag = SOV_character_purged_flag } }
+		SOV_metropolitan_anastasy = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_metropolitan_anastasy" }
+	}
+	if = {
+		limit = { SOV_metropolitan_anastasy = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_metropolitan_anastasy = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_metropolitan_nikolay = { has_character_flag = SOV_character_purged_flag } }
+		SOV_metropolitan_nikolay = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_metropolitan_nikolay" }
+	}
+	if = {
+		limit = { SOV_metropolitan_nikolay = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_metropolitan_nikolay = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_metropolitan_aleksy = { has_character_flag = SOV_character_purged_flag } }
+		SOV_metropolitan_aleksy = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_metropolitan_aleksy" }
+	}
+	if = {
+		limit = { SOV_metropolitan_aleksy = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_metropolitan_aleksy = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_anastasy_vonsyatsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_anastasy_vonsyatsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_anastasy_vonsyatsky" }
+	}
+	if = {
+		limit = { SOV_anastasy_vonsyatsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_anastasy_vonsyatsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolay_ustryalov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolay_ustryalov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolay_ustryalov" }
+	}
+	if = {
+		limit = { SOV_nikolay_ustryalov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolay_ustryalov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_kazembek = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_kazembek = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_kazembek" }
+	}
+	if = {
+		limit = { SOV_aleksandr_kazembek = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_kazembek = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_nikolai_kondratiev = { has_character_flag = SOV_character_purged_flag } }
+		SOV_nikolai_kondratiev = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_nikolai_kondratiev" }
+	}
+	if = {
+		limit = { SOV_nikolai_kondratiev = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_nikolai_kondratiev = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_elyashevich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_elyashevich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_elyashevich" }
+	}
+	if = {
+		limit = { SOV_aleksandr_elyashevich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_elyashevich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_ilya_fondaminsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_ilya_fondaminsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_ilya_fondaminsky" }
+	}
+	if = {
+		limit = { SOV_ilya_fondaminsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_ilya_fondaminsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_maklakov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_maklakov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_maklakov" }
+	}
+	if = {
+		limit = { SOV_vasily_maklakov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_maklakov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pyotr_dolgorukov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pyotr_dolgorukov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pyotr_dolgorukov" }
+	}
+	if = {
+		limit = { SOV_pyotr_dolgorukov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pyotr_dolgorukov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pyotr_struve = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pyotr_struve = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pyotr_struve" }
+	}
+	if = {
+		limit = { SOV_pyotr_struve = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pyotr_struve = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_pitirim_sorokin = { has_character_flag = SOV_character_purged_flag } }
+		SOV_pitirim_sorokin = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_pitirim_sorokin" }
+	}
+	if = {
+		limit = { SOV_pitirim_sorokin = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_pitirim_sorokin = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergey_melgunov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergey_melgunov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergey_melgunov" }
+	}
+	if = {
+		limit = { SOV_sergey_melgunov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergey_melgunov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_sergei_prokopovich = { has_character_flag = SOV_character_purged_flag } }
+		SOV_sergei_prokopovich = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_sergei_prokopovich" }
+	}
+	if = {
+		limit = { SOV_sergei_prokopovich = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_sergei_prokopovich = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_prokofyev_seversky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_prokofyev_seversky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_prokofyev_seversky" }
+	}
+	if = {
+		limit = { SOV_aleksandr_prokofyev_seversky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_prokofyev_seversky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vyacheslav_tkachyov = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vyacheslav_tkachyov = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vyacheslav_tkachyov" }
+	}
+	if = {
+		limit = { SOV_vyacheslav_tkachyov = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vyacheslav_tkachyov = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_yan_nagursky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_yan_nagursky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_yan_nagursky" }
+	}
+	if = {
+		limit = { SOV_yan_nagursky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_yan_nagursky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_vasily_yanchenko = { has_character_flag = SOV_character_purged_flag } }
+		SOV_vasily_yanchenko = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_vasily_yanchenko" }
+	}
+	if = {
+		limit = { SOV_vasily_yanchenko = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_vasily_yanchenko = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_konstantin_rodzayevsky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_konstantin_rodzayevsky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_konstantin_rodzayevsky" }
+	}
+	if = {
+		limit = { SOV_konstantin_rodzayevsky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_konstantin_rodzayevsky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+	if = {
+		limit = { SOV_aleksandr_kerensky = { has_character_flag = SOV_character_purged_flag } }
+		SOV_aleksandr_kerensky = { clr_character_flag = SOV_character_purged_flag }
+		meta_effect = { text = { recruit_character = [WHO] } WHO = "SOV_aleksandr_kerensky" }
+	}
+	if = {
+		limit = { SOV_aleksandr_kerensky = { has_character_flag = SOV_imprisoned_flag } }
+		SOV_aleksandr_kerensky = { clr_character_flag = SOV_imprisoned_flag }
+	}
+}

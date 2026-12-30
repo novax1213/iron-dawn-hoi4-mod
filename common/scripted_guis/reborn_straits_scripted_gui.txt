@@ -1,0 +1,107 @@
+# Iron Dawn: Turkish Straits
+scripted_gui = {
+
+
+
+	reborn_st_tur_screen = {
+		context_type = player_context
+		window_name = "reborn_st_tur_window"
+		ai_enabled = { always = no }
+		dirty = global.reborn_st_dirty
+		visible = {
+			has_country_flag = reborn_st_holder
+			has_country_flag = reborn_st_tur_open
+		}
+		dynamic_lists = {
+			reborn_st_list_grid = {
+				array = global.reborn_st_list
+				change_scope = yes
+				entry_container = "reborn_st_entry"
+			}
+		}
+		properties = {
+			reborn_st_entry_flag = {
+				image = "[THIS.GetFlag]"
+			}
+		}
+		effects = {
+			reborn_st_tur_close_button_click = { ROOT = { clr_country_flag = reborn_st_tur_open } }
+			# Tek ücret: herkes için geçerli, pencerenin üstünden ayarlanır (0-2 sivil fabrika)
+			reborn_st_fee_minus_button_click = {
+				subtract_from_variable = { global.reborn_st_fee = 1 }
+				clamp_variable = { var = global.reborn_st_fee min = 0 max = 2 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			reborn_st_fee_plus_button_click = {
+				add_to_variable = { global.reborn_st_fee = 1 }
+				clamp_variable = { var = global.reborn_st_fee min = 0 max = 2 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			# özel fiyat: sadece bu ülke için (0-2 sivil fabrika)
+			reborn_st_cfee_minus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_st_custom_fee } } set_country_flag = reborn_st_custom_fee set_variable = { reborn_st_cfee = global.reborn_st_fee } }
+				subtract_from_variable = { reborn_st_cfee = 1 }
+				clamp_variable = { var = reborn_st_cfee min = 0 max = 2 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			reborn_st_cfee_plus_button_click = {
+				if = { limit = { NOT = { has_country_flag = reborn_st_custom_fee } } set_country_flag = reborn_st_custom_fee set_variable = { reborn_st_cfee = global.reborn_st_fee } }
+				add_to_variable = { reborn_st_cfee = 1 }
+				clamp_variable = { var = reborn_st_cfee min = 0 max = 2 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			reborn_st_allow_button_click = {
+				reborn_st_set_allowed = yes
+				country_event = { id = reborn_straits.1 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			reborn_st_close_button_click = {
+				# Barışta kapatılırsa kapatılan ülke hemen savaş sebebi kazanır
+				reborn_st_close_cb = yes
+				reborn_st_set_closed = yes
+				save_global_event_target_as = reborn_ww_closed
+				news_event = { id = reborn_waterways.1 }
+				ROOT = { reborn_st_pay = yes }
+			}
+			reborn_st_default_button_click = {
+				reborn_st_set_default = yes
+				ROOT = { reborn_st_pay = yes }
+			}
+		}
+		triggers = {
+			reborn_st_allow_button_visible = { NOT = { has_country_flag = reborn_st_permit } }
+			reborn_st_close_button_visible = { NOT = { has_country_flag = reborn_st_closed } }
+			reborn_st_default_button_visible = {
+				OR = {
+					has_country_flag = reborn_st_permit
+					has_country_flag = reborn_st_closed
+					has_country_flag = reborn_st_custom_fee
+				}
+			}
+			# Montrö Sözleşmesi odağı bitmeden kapatılamaz (dünya savaşı başladıysa serbest)
+			reborn_st_close_button_click_enabled = {
+				exists = yes
+				reborn_st_can_close = yes
+			}
+			reborn_st_allow_button_click_enabled = {
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
+	}
+
+
+
+	reborn_st_info_screen = {
+		context_type = player_context
+		window_name = "reborn_st_info_window"
+		ai_enabled = { always = no }
+		visible = {
+			NOT = { has_country_flag = reborn_st_holder }
+			has_country_flag = reborn_st_info_open
+		}
+		effects = {
+			reborn_st_info_close_button_click = { clr_country_flag = reborn_st_info_open }
+		}
+	}
+}

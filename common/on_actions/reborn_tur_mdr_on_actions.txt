@@ -1,0 +1,13 @@
+on_actions = {
+	on_monthly_TUR = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = TUR_mdr_path
+					NOT = { has_country_flag = TUR_cw3_player }
+				}
+				TUR_mdr_unrest_tick = yes
+			}
+		}
+	}
+}

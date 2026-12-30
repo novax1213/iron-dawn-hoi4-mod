@@ -1,0 +1,52 @@
+add_namespace = reborn_tur_mdr
+
+# the generals present a memorandum
+country_event = {
+	id = reborn_tur_mdr.1
+	title = reborn_tur_mdr.1.t
+	desc = reborn_tur_mdr.1.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_mdr.1.a
+		add_political_power = -100
+		add_stability = -0.05
+		set_variable = { TUR_mdr_unrest = 30 }
+		clr_country_flag = TUR_mdr_memo_pending
+	}
+	option = {
+		name = reborn_tur_mdr.1.b
+		add_stability = -0.1
+		add_war_support = -0.05
+		set_variable = { TUR_mdr_unrest = 45 }
+		clr_country_flag = TUR_mdr_memo_pending
+	}
+}
+
+# Moscow wants the Straits
+country_event = {
+	id = reborn_tur_mdr.2
+	title = reborn_tur_mdr.2.t
+	desc = reborn_tur_mdr.2.d
+	picture = GFX_report_event_spain_civil_war_soldiers
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_mdr.2.a
+		add_war_support = 0.05
+		add_political_power = -25
+		add_named_threat = { threat = 1 name = TUR_mdr_threat_name }
+	}
+	option = {
+		name = reborn_tur_mdr.2.b
+		add_political_power = -50
+		add_stability = -0.05
+		add_to_variable = { TUR_mdr_unrest = 5 }
+		clamp_variable = { var = TUR_mdr_unrest min = 0 max = 100 }
+	}
+	option = {
+		name = reborn_tur_mdr.2.c
+		trigger = { has_country_flag = TUR_mdr_us_ties }
+		add_stability = 0.03
+		add_war_support = 0.05
+	}
+}

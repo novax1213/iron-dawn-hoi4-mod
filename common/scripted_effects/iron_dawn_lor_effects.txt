@@ -1,0 +1,131 @@
+ROM_coup_support = {
+    add_to_variable = {
+        var = ROM_coup_support_bul
+        value = 0
+    }
+    clamp_variable = {
+        var = ROM_coup_support_bul
+        min = 0
+        max = 100
+    }
+}
+
+
+ROM_legionary_rebelion_support = {
+    add_to_variable = {
+        var = ROM_support_for_antonescu
+        value = 0
+    }
+    add_to_variable = {
+        var = ROM_support_for_the_iron_guard
+        value = 0
+    }
+    clamp_variable = {
+        var = ROM_support_for_the_iron_guard
+        min = 0
+        max = 100
+    }
+    clamp_variable = {
+        var = ROM_support_for_antonescu
+        min = 0
+        max = 100
+    }
+}
+
+ROM_roman_support_clamp = {
+    clamp_variable = {
+        var = ROM_roman_support_percent
+        min = 0
+        max = 100
+    }
+}
+
+ROM_roman_support = {
+    add_to_variable = {
+        var = ROM_roman_support_percent
+        value = amount
+    }
+    ROM_roman_support_clamp = yes
+}
+
+ROM_carol_influence_mechanic_clamp = {
+    clamp_variable = {
+        var = ROM_carol_influence_mechanic_percent
+        min = 0
+        max = 100
+    }
+}
+
+ROM_carol_influence_mechanic = {
+    ROM_carol_influence_mechanic_clamp = yes
+}
+
+ROM_camarilla_influence_mechanic_clamp = {
+    clamp_variable = {
+        var = ROM_camarilla_influence_mechanic_percent
+        min = 0
+        max = 100
+    }
+}
+
+ROM_camarilla_influence_mechanic = {
+    ROM_camarilla_influence_mechanic_clamp = yes
+}
+
+
+ROM_lupescu_influence_mechanic_clamp = {
+    clamp_variable = {
+        var = ROM_lupescu_influence_mechanic_percent
+        min = 0
+        max = 100
+    }
+}
+
+ROM_lupescu_influence_mechanic = {
+    ROM_lupescu_influence_mechanic_clamp = yes
+}
+
+
+ROM_carol_popularity_clamp = {
+    clamp_variable = {
+        var = ROM_carol_popularity_percent
+        min = 0
+        max = 100
+    }
+}
+
+ROM_carol_popularity_mechanic = {
+    ROM_carol_popularity_clamp = yes
+}
+
+ROM_update_carol_cult = {
+    if = {
+        limit = {
+            check_variable = { var = ROM_carol_popularity_percent value = 30 compare = less_than }
+        }
+        if = { limit = { has_idea = ROM_carol_cult_rising } remove_ideas = ROM_carol_cult_rising }
+        if = { limit = { has_idea = ROM_carol_cult_established } remove_ideas = ROM_carol_cult_established }
+        if = { limit = { has_idea = ROM_carol_cult_supreme } remove_ideas = ROM_carol_cult_supreme }
+    }
+    else_if = {
+        limit = {
+            check_variable = { var = ROM_carol_popularity_percent value = 60 compare = less_than }
+        }
+        if = { limit = { NOT = { has_idea = ROM_carol_cult_rising } } add_ideas = ROM_carol_cult_rising }
+        if = { limit = { has_idea = ROM_carol_cult_established } remove_ideas = ROM_carol_cult_established }
+        if = { limit = { has_idea = ROM_carol_cult_supreme } remove_ideas = ROM_carol_cult_supreme }
+    }
+    else_if = {
+        limit = {
+            check_variable = { var = ROM_carol_popularity_percent value = 80 compare = less_than }
+        }
+        if = { limit = { has_idea = ROM_carol_cult_rising } remove_ideas = ROM_carol_cult_rising }
+        if = { limit = { NOT = { has_idea = ROM_carol_cult_established } } add_ideas = ROM_carol_cult_established }
+        if = { limit = { has_idea = ROM_carol_cult_supreme } remove_ideas = ROM_carol_cult_supreme }
+    }
+    else = {
+        if = { limit = { has_idea = ROM_carol_cult_rising } remove_ideas = ROM_carol_cult_rising }
+        if = { limit = { has_idea = ROM_carol_cult_established } remove_ideas = ROM_carol_cult_established }
+        if = { limit = { NOT = { has_idea = ROM_carol_cult_supreme } } add_ideas = ROM_carol_cult_supreme }
+    }
+}

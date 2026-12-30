@@ -1,0 +1,891 @@
+ideas = {
+
+	hidden_ideas = {
+
+		EUYL_ai_political_help = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				is_ai = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				political_power_factor = 0.15
+			}
+		}
+
+		EUYL_south_american_dreadnought_race = {
+			picture = EUYL_south_american_dreadnought_race
+			allowed = { always = no }
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			research_bonus = {
+				naval_equipment = 0.3
+			}
+		}
+		
+		EUYL_focus_on_army = { ## DO THE OPPOSITE
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				ai_badass_factor = -0.1
+				ai_desired_divisions_factor = -0.15
+			}
+		}
+
+		EUYL_dont_spam_divisions_ffs = { ## I'M LOOKING AT YOU LATE GAME EL SALVADOR
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				ai_badass_factor = -0.2
+				ai_desired_divisions_factor = -0.35
+			}
+		}
+		
+		EUYL_dont_join_goddamn_factions = {
+			allowed = {
+				always = no 	
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				ai_get_ally_desire_factor = -1079
+				ai_join_ally_desire_factor = -1079
+			}
+		}
+
+		EUYL_chaos = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				ai_badass_factor = 0.5
+				ai_desired_divisions_factor = 0.4
+				ai_focus_aggressive_factor = 0.5
+			}
+		}
+
+		EUYL_chaos_civil_war_help = {
+			allowed = {
+				always = no
+			}
+
+			available = {
+				has_civil_war = yes 
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			on_remove = {
+				add_ideas = EUYL_chaos_lil_help
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.8
+				army_defence_factor = 0.8
+			}
+		}
+
+		EUYL_chaos_lil_help = {
+			allowed = {
+				always = no
+			}
+
+			
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+
+			modifier = {
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+			}
+		}
+
+		EUYL_expansionist_path = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				ai_badass_factor = 0.2
+				ai_desired_divisions_factor = 0.25
+			}
+		}
+
+		PAR_expansionist_path = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				ai_badass_factor = 0.35
+				ai_desired_divisions_factor = 0.4
+			}
+		}
+	}
+	
+	country = {
+
+		EUYL_payment_for_newly_acquired_land = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			available = {
+				num_of_factories < 40
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.15
+				production_speed_buildings_factor = -0.05
+			}
+		}
+
+		EUYL_payments_for_transferred_land = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			available = {
+				num_of_factories < 40
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.15
+				production_speed_buildings_factor = 0.05
+			}
+		}
+
+		EUYL_lackluster_industrial_complex = {
+			picture = EUYL_lackluster_industrial_complex_icon
+
+			allowed = {
+				always = no 
+			}
+
+			available = {
+				num_of_factories < 40
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				custom_modifier_tooltip = EUYL_this_national_spirit_will_be_removed_when_you_have_more_than_40_factories_tt
+			}
+
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = 0.2 instant = yes
+				}
+			}
+		}
+
+		EUYL_war_of_survival = {
+			picture = war_of_survival
+			allowed = {
+				always = no 
+			}
+
+			available = {
+				has_war = yes 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.1
+				army_core_attack_factor = 0.05
+				army_core_defence_factor = 0.07
+				weekly_manpower = 500
+			}
+		}
+
+		EUYL_generic_repayment = {
+			picture = generic_goods_red_bonus
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.25
+				production_speed_buildings_factor = -0.15
+				industrial_capacity_factory = -0.1
+				industrial_capacity_dockyard = -0.1
+			}
+		}
+
+		EUYL_crippled_army = {
+			picture = ARG_burnt_out_army
+			allowed = { always = no }
+			available = {
+				has_war = yes 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.25
+				army_attack_factor = -0.1
+				army_defence_factor = -0.15
+				army_morale_factor = -0.2
+				army_speed_factor = -0.1
+				weekly_manpower = -650
+			}
+		}
+
+		EUYL_defeated_by_PBC = {
+			picture = ARG_burnt_out_army
+			allowed = { always = no } 
+
+			allowed_civil_war = { 
+				always = yes 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				ai_join_ally_desire_factor = -1079
+				ai_get_ally_desire_factor = -1079
+				stability_factor = -0.05
+			}
+		}
+
+		EUYL_rebelling_army = {
+			picture = ARG_burnt_out_army
+			allowed = { always = no }
+
+			available = {
+				has_war = yes 
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.1
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+				army_morale_factor = -0.2
+				army_speed_factor = -0.1
+				weekly_manpower = -650
+			}
+		}
+
+		EUYL_rebelling_army_1 = {
+			name = EUYL_rebelling_army
+			picture = ARG_burnt_out_army
+			allowed = { always = no }
+			
+			available = {
+				has_civil_war = no
+			}
+
+			allowed_civil_war = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = -0.1
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+				army_morale_factor = -0.2
+				army_speed_factor = -0.1
+				weekly_manpower = -650
+			}
+		}
+		
+		conference1 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				land_doctrine_cost_factor = -0.2
+				research_speed_factor = 0.08
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.10
+				artillery = 0.10
+			}
+		}
+	
+		conference2 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				land_doctrine_cost_factor = -0.2
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+				artillery = 0.10
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+	
+		conference3 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				naval_doctrine_cost_factor = -0.2
+				production_speed_dockyard_factor = 0.1
+				research_speed_factor = 0.08
+			}
+
+			research_bonus = {
+				naval_equipment = 0.20
+			}
+		}
+	
+		conference4 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				naval_doctrine_cost_factor = -0.2
+				production_speed_dockyard_factor = 0.1
+			}
+
+			research_bonus = {
+				naval_equipment = 0.20
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+	
+		conference5 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				air_doctrine_cost_factor = -0.2
+				production_speed_air_base_factor = 0.1
+				research_speed_factor = 0.08
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+			}
+		}
+	
+		conference6 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				consumer_goods_factor = -0.08
+				production_speed_industrial_complex_factor = 0.2
+				production_speed_infrastructure_factor = 0.05
+				air_doctrine_cost_factor = -0.2
+				production_speed_air_base_factor = 0.1
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+	
+		conference7 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.15
+				land_doctrine_cost_factor = -0.2
+				research_speed_factor = 0.08
+			}
+			
+			research_bonus = {
+				infantry_weapons = 0.10
+				artillery = 0.10
+			}
+		}
+	
+		conference8 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.15
+				land_doctrine_cost_factor = -0.2
+			}
+
+			research_bonus = {
+				infantry_weapons = 0.10
+				artillery = 0.10
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+	
+		conference9 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.15
+				naval_doctrine_cost_factor = -0.2
+				production_speed_dockyard_factor = 0.1
+				research_speed_factor = 0.08
+			}
+
+			research_bonus = {
+				naval_equipment = 0.20
+			}
+		}
+	
+		conference10 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.15
+				naval_doctrine_cost_factor = -0.2
+				production_speed_dockyard_factor = 0.1
+			}
+
+			research_bonus = {
+				naval_equipment = 0.20
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+	
+		conference11 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.15
+				air_doctrine_cost_factor = -0.2
+				production_speed_air_base_factor = 0.1
+				research_speed_factor = 0.08
+			}
+		}
+	
+		conference12 = {
+				
+			picture = conf_inter
+
+			name = conf_inter_final
+
+			allowed = {
+				always = no
+			}
+			
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes
+			}
+			
+			modifier = {
+				production_speed_arms_factory_factor = 0.1
+				production_factory_efficiency_gain_factor = 0.05
+				production_lack_of_resource_penalty_factor = -0.15
+				air_doctrine_cost_factor = -0.2
+				production_speed_air_base_factor = 0.1
+			}
+
+			research_bonus = {
+				air_equipment = 0.15
+				electronics = 0.15
+				industry = 0.15
+			}
+		}
+
+		EUYL_defense_pact = {
+
+			picture = EUYL_protected_by_PBC
+
+			allowed = {
+				always = no 
+			}
+
+			removal_cost = -1
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			modifier = {
+				war_support_factor = 0.03
+			}
+		}
+
+		EUYL_anarchist_ethos = {
+			picture = EUYL_anarchist_ethos_icon
+
+			allowed = {
+				always = no 
+			}
+
+			removal_cost = -1 
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			modifier = {
+				compliance_growth_on_our_occupied_states = -0.05
+				compliance_growth = 0.01
+				democratic_acceptance = -100
+				fascism_acceptance = -100
+				communism_acceptance = -100
+				ai_get_ally_desire_factor = -1000
+				ai_join_ally_desire_factor = -1000
+			}
+		}
+		
+		the_great_south_american_war = {
+			picture = great_south_american_war
+			
+			name = great_south_american_war_name
+		
+			allowed = {		
+				always = no		
+			}
+
+			
+			available = {
+				OR = {
+					has_war_with = ARG 
+					has_war_with = BOL 
+					has_war_with = CHL 
+					has_war_with = BOL 
+					has_war_with = URG 
+					has_war_with = BRA 
+					has_war_with = PRU 
+				}
+			}
+			
+			allowed_civil_war = {
+				always = yes 
+			}
+			
+			removal_cost = -1
+			
+			modifier = {
+				war_support_factor = 0.1
+				conscription = 0.01
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+			}
+		}
+
+		EUYL_latin_american_isolationism = {
+			picture = EUYL_latin_american_isolationism_icon
+
+			allowed = {
+				always = no
+			}
+
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				NOT = {
+					has_country_flag = EUYL_opened_up_foreign_policy_flag
+				}
+				is_in_faction = no
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				ai_get_ally_desire_factor = -200
+				ai_join_ally_desire_factor = -200
+				join_faction_tension = 0.5
+
+				custom_modifier_tooltip = EUYL_opening_up_our_foreign_policy_or_joining_a_faction_will_remove_this_national_spirit_tt
+			}
+		}
+
+		EUYL_strengthened_coastal_defences = {
+			picture = FIN_coastal_batteries_effort
+
+			allowed = {
+				always = no 
+			}
+
+			allowed_civil_war = {
+				always = yes 
+			}
+
+			removal_cost = -1 
+
+			modifier = {
+				spotting_chance = 0.05
+				experience_gain_navy_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+				naval_equipment_upgrade_xp_cost = -0.05
+			}
+		}
+	}
+	
+	
+}

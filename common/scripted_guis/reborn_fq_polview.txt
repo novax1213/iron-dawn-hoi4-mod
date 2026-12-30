@@ -1,0 +1,13 @@
+scripted_gui = {
+	# Iron Dawn: focus queue status in the politics view focus box
+	reborn_fq_polview = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "reborn_fq_polview_window"
+		ai_enabled = { always = no }
+		dirty = reborn_fq_dirty
+		visible = {
+			check_variable = { reborn_fq_cur > 0 }
+		}
+	}
+}

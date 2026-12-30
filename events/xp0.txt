@@ -1,0 +1,20 @@
+
+add_namespace = my_mod
+
+country_event = {
+	id = my_mod.1
+	title = my_mod.1.t
+	desc = my_mod.1.d
+	picture = GFX_report_event_generic_read_write
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		set_variable = { var = xp_spent value = 0 }
+	}
+
+	option = {
+		name = my_mod.1.a
+	}
+}

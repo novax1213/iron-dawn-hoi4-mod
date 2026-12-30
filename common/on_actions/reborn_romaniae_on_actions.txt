@@ -1,0 +1,14 @@
+# Iron Dawn: keep the Imperium Romaniae name, and switch its flag, name and map color with the ruling ideology
+on_actions = {
+	on_weekly_ROM = {
+		effect = {
+			if = {
+				limit = {
+					has_country_flag = reborn_romaniae_formed
+					has_civil_war = no
+				}
+				reborn_romaniae_set_tag = yes
+			}
+		}
+	}
+}

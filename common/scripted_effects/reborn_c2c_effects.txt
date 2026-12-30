@@ -1,0 +1,135 @@
+# Iron Dawn: Claim to Core. Claimed states become cores of their controller once compliance reaches the game-rule value.
+reborn_c2c_run = {
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_40 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 39.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_45 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 44.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_50 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 49.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_55 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 54.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_60 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 59.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_65 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 64.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_70 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 69.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_75 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 74.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_80 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 79.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_85 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 84.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_90 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 89.99
+			}
+			add_core_of = PREV
+		}
+	}
+	if = {
+		limit = { has_game_rule = { rule = reborn_c2c_required option = PCT_95 } }
+		every_controlled_state = {
+			limit = {
+				is_claimed_by = PREV
+				NOT = { is_core_of = PREV }
+				compliance > 94.99
+			}
+			add_core_of = PREV
+		}
+	}
+}

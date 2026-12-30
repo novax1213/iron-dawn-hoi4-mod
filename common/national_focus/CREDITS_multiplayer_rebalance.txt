@@ -1,0 +1,116 @@
+### ==========================================================================
+### MULTIPLAYER REBALANCE ENTEGRASYONU
+### Steam Workshop 3780051175 - "Multiplayer Rebalance"
+### 25 Eylul 2026
+### ==========================================================================
+###
+### MODUN ICERIGI
+###     Dort dosya, hepsi VANILLA kopyasi + kucuk duzenleme:
+###         common/decisions/ITA.txt          159 KB  (vanilla 159 KB)
+###         common/national_focus/germany.txt 847 KB  (vanilla 847 KB)
+###         events/Germany.txt                261 KB  (vanilla 258 KB)
+###         events/BFTB_Bulgaria.txt          231 KB  (vanilla 231 KB)
+###     Localisation yok, gfx yok, yeni icerik yok. Sadece denge yamalari.
+###
+###
+### NEDEN DOSYALARI DOGRUDAN KOPYALAMADIK
+###     Uc dosyanin AGORA'da cok daha buyuk surumu var:
+###         ITA.txt          AGORA 168 KB
+###         germany.txt      AGORA 1.2 MB
+###         Germany.txt      AGORA 507 KB
+###     MR'in vanilla tabanli dosyalarini oldugu gibi almak AGORA'nin tum
+###     Alman ve Italyan icerigini gizlerdi - France Expanded turunda
+###     ogrenilen golge kaybi tuzaginin aynisi.
+###
+###     Bu yuzden AGORA'nin dosyalari TABAN alindi ve MR'in vanilla'ya gore
+###     farklari oraya tek tek uygulandi. Dogrulandi: her dosyada AGORA'nin
+###     tanimladigi kimlik sayisi degismedi (131, 807, 379).
+###
+###
+### UYGULANAN YAMALAR
+###
+###     A  common/decisions/ITA.txt
+###        ITA_send_ultimatum_to_country_balkan -> visible
+###        Karar artik ancak Italya 103 ve 105'i kontrol ediyorsa gorunur.
+###        Vanilla'da visible bostu.
+###
+###     B  common/decisions/ITA.txt
+###        Ayni kararin remove_effect'i TAMAMEN degisti.
+###        Vanilla: FROM'a ultimatom olayi (NSB_soviet_foreign_politics.200)
+###        MR     : dogrudan sonuc, olay yok -
+###                   HUN <- 45, 764
+###                   BUL <- 803, 106
+###                   YUG ilhak
+###                   BUL Italyan uydusu (autonomy_satellite)
+###        Amac: cok oyunculuda karsi tarafin reddetmesi veya olayi
+###        bekletmesi ihtimalini kaldirmak.
+###
+###     A ve B GERI ALINDI (kullanici istegi): karar yine AGORA'daki gibi
+###        her zaman gorunur ve ultimatom olayini gonderir (kabul = kukla).
+###        Bulgaristan uydusu ve dogrudan ilhak yok.
+###
+###     C  common/decisions/ITA.txt
+###        ITA_demand_dalmatia -> visible = has_country_flag =
+###        ITA_appeased_hungary. Once Macaristan yatistirilmadan Dalmacya
+###        talep edilemiyor.
+###
+###     D  common/national_focus/germany.txt
+###        wuw_GER_diplomacy.111 gonderen odagin completion_reward'ina
+###        GER = { set_autonomy = { target = ROM autonomy_satellite } }
+###        eklendi. Romanya olayi kabul etmeyi beklemeden uydu oluyor.
+###
+###     E  events/Germany.txt
+###        germany.55 (Munih) seceneklerinden UCU kaldirildi:
+###            germany.55.a  Cekoslovakya'yi tam ilhak
+###            germany.55.c  Cekoslovakya + Slovakya ilhak
+###            germany.55.e  a ile ayni + Bohemya kuklasi
+###        Kalan secenekler: germany.55.b (Macaristan'la paylasim) ve
+###        germany.55.do. MR bunlari yoruma almisti; biz temiz sildik ve
+###        olayin basina ne kaldirildigini yazan bir not koyduk.
+###
+###        Yan etki incelendi: silinen seceneklerin kurdugu uc bayraktan
+###            GER_slovakia_doesn_not_exist      -> artik kuran yok, OKUYAN DA YOK
+###            GER_slovakia_was_a_puppet_of_cze  -> artik kuran yok, OKUYAN DA YOK
+###            CZE_pfot_rut_war_news_event_flag  -> baska bir dosya hala kuruyor
+###        Yani kirilan bagimlilik yok.
+###
+###     F  events/BFTB_Bulgaria.txt
+###        MR'in dosyasi DOGRUDAN alindi. Bu dosyanin AGORA veya RPT
+###        surumu yok, MR'inki vanilla + tek degisiklik:
+###        bftb_bulgarian_claims.1 olayindaki "NOPE" secenegi kaldirildi -
+###        Almanya Bulgar Balkan taleplerini artik reddedemiyor.
+###        Vanilla'ya gore fark: 34 satir, hepsi o tek secenek.
+###
+###
+### UYGULANMAYAN - GEREKCELI
+###
+###     MR germany.56'nin HER IKI secenegini de yoruma almis.
+###     Ama germany.56 hala germany.55.b uzerinden Macaristan'a gonderiliyor
+###     ve MR germany.55.b'yi birakmis. Iki secenek de kapatilinca Macaristan
+###     SECENEKSIZ bir popup aliyor - kapatilamaz, motor hata veriyor.
+###     Bu MR'in kendi hatasi. germany.56 oldugu gibi birakildi
+###     (germany.56.a kabul, germany.56.b ret).
+###
+###     MR'in germany.txt'deki ikinci degisikligi
+###     (GER_sign_the_second_treaty_of_berlin available blogundan OR'un
+###     kaldirilmasi) AGORA'nin dosyasinda ZATEN var. Yapacak sey yoktu.
+###     Not: o duzenleme
+###         NOT = { has_war_with = SOV  SOV = { neutrality  fascism } }
+###     seklinde; bir ulke ayni anda hem neutrality hem fascism olamayacagi
+###     icin ic kosul her zaman yanlis, NOT her zaman dogru. Yani kisit
+###     fiilen kalkmis durumda. Sonuc istenen sey ama yazimi hatali.
+###
+###
+### ONEMLI - OYUN LISTESI
+###     "Multiplayer Rebalance" modu artik AKTIF OLMAMALI. Icerigi buraya
+###     alindi. Acik kalirsa ve bizden SONRA yuklenirse vanilla tabanli
+###     dort dosyasi AGORA'nin Alman/Italyan icerigini siler.
+###     descriptor.mod'a bagimlilik EKLENMEDI - bilerek.
+###
+###
+### DOGRULAMA
+###     dort dosyada da parantez dengesi 0
+###     AGORA kimlikleri: ITA 131/131, germany.txt 807/807, Germany.txt 379/379
+###     BFTB_Bulgaria.txt vanilla kimlikleri 154/154
+###     germany.55 kalan secenek: b, do   |   germany.56: a, b (dokunulmadi)
+###     yedekler: Hearts of Iron IV/agorasubmod_yedekler/_mp_rebalance/

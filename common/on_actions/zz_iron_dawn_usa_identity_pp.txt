@@ -1,0 +1,12 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			USA = { iron_dawn_usa_identity_pp_update = yes }
+		}
+	}
+	on_monthly = {
+		effect = {
+			if = { limit = { tag = USA } iron_dawn_usa_identity_pp_update = yes }
+		}
+	}
+}

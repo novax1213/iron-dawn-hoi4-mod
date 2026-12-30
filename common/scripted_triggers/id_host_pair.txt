@@ -1,0 +1,22 @@
+id_ht_has_marks = {
+    ROOT = { check_variable = { host_marked_states^num > 0 } }
+}
+id_ht_distinct_pair = {
+    id_ht_has_marks = yes
+    owner = {
+        exists = yes
+        var:ROOT.host_marked_states^0 = { NOT = { is_owned_by = PREV } }
+    }
+}
+id_ht_world_pair = {
+    ROOT = {
+        has_country_flag = host
+        has_country_flag = hosttool_enabled
+        check_variable = { reborn_ht_tab = 2 }
+        has_variable = global.id_ht_actor
+        has_variable = global.id_ht_target
+        NOT = { check_variable = { global.id_ht_actor = global.id_ht_target } }
+        var:global.id_ht_actor = { exists = yes }
+        var:global.id_ht_target = { exists = yes }
+    }
+}

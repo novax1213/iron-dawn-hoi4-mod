@@ -1,0 +1,18 @@
+# LSM meta: Germany keeps a strong garrison on the Moselland front while at war with France.
+LSM_GER_defend_moselland = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+		42 = { is_owned_by = GER }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 42
+		value = 60
+	}
+}

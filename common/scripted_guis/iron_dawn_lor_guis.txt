@@ -1,0 +1,26 @@
+scripted_gui = {
+    ROM_romanian_states_added = {
+        window_name = "romanian_states"
+        context_type = decision_category
+
+        visible = {
+            always = yes
+        }
+    }
+    ROM_monarchist_internal_problem_GUI = {
+        window_name = "monarchist_internal_problem"
+        context_type = decision_category
+        visible = {
+            ROM_court_pressure_active = yes
+        }
+
+        effects = {
+            view_mechanic_info_click = {
+                ROOT = {
+                    country_event = LOR.9999
+                }
+            }
+        }
+    }
+}
+

@@ -1,0 +1,11 @@
+on_actions = {
+	# Iron Dawn: Odak Sirasi gunluk sayaci (yalnizca sirasi olan ulkeler)
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_country_flag = reborn_fq_active iron_dawn_show_legacy_focus_queue = yes }
+				reborn_fq_tick = yes
+			}
+		}
+	}
+}

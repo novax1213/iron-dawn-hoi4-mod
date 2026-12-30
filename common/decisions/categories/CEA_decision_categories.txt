@@ -1,0 +1,169 @@
+######### CENTRAL AMERICA #########
+
+CEA_managing_the_banana_republic = {
+	priority = 135
+	icon = GFX_CEA_managing_banana_republic_icon
+
+	allowed = {
+		OR = {
+			original_tag = HON
+			original_tag = GUA
+			original_tag = NIC
+			original_tag = COS
+			original_tag = ELS
+		}
+	}
+
+	picture = GFX_CEA_managing_banana_republic_img
+
+	visible = {
+		OR = {
+			has_idea = CEA_the_banana_republic
+			has_idea = CEA_repaying_the_american_debt
+			any_controlled_state = {
+				OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+	}
+
+	visible_when_empty = yes
+
+	on_map_area = {
+		target_array = controlled_states
+		target_trigger = {
+			FROM = {
+                OR = {
+					has_dynamic_modifier = {
+						modifier = CEA_local_banana_production
+					}
+					has_dynamic_modifier = {
+						modifier = CEA_improved_banana_production
+					}
+				}
+			}
+		}
+		name = CEA_banana_plantations_tt
+		zoom = 150
+	}
+}
+
+HON_el_cariato_cat = {
+	priority = 25
+	icon = GFX_HON_el_cariato_cat_icon
+	#picture = GFX_HON_el_cariato_cat_img
+
+	allowed = {
+		original_tag = HON 
+	}
+
+	scripted_gui = HON_el_cariato_ui
+
+	visible = {
+		OR = {
+			has_country_leader = {
+				character = HON_abraham_williams_calderon ## too lazy to make a new system lowkey
+				ruling_only = yes 
+			}
+			has_country_leader = {
+				character = HON_tiburcio_carías_andino
+				ruling_only = yes 
+			}
+		}
+	}
+}
+
+HON_revolution_in_the_tropics = {
+	priority = 30
+	icon = GFX_HON_revolution_in_tropics_icon
+
+	picture = GFX_HON_revolution_in_tropics_img
+
+	allowed = {
+		OR = {
+			original_tag = HON 
+			original_tag = PAN
+		}
+	}
+
+	visible = {
+		has_government = communism
+		OR = {
+			has_completed_focus = HON_communism_to_the_masses
+			# has_completed_focus = PAN_embrace_communism
+		}
+	}
+}
+
+HON_the_world_beyond_our_borders = {
+	priority = 30
+	icon = GFX_decision_category_saf_anti_colonialist_crusade
+
+	picture = GFX_HON_beyond_our_borders_pic
+
+	allowed = {
+		original_tag = HON 
+	}
+
+	visible = { has_completed_focus = HON_restructure_our_foreign_policy }
+
+	visible_when_empty = yes
+}
+
+HON_administrating_the_democracy = {
+	priority = 30
+	icon = GFX_HON_demo_honduras_dec_cat
+
+	picture = GFX_decision_cat_picture_soviet_national_academy_of_sciences
+
+	allowed = {
+		original_tag = HON 
+	}
+
+	visible = { has_completed_focus = HON_gain_quorom_in_congress }
+}
+
+HON_the_kingdom_of_honduras_dec_cat = {
+	priority = 31
+	icon = GFX_decision_category_NOR_monarchist_prep
+
+	picture = GFX_HON_beyond_our_borders_pic
+
+	allowed = {
+		original_tag = HON 
+	}
+
+	visible = {
+		has_completed_focus = HON_the_kingdom_of_honduras
+	}
+
+	on_map_area = {
+		targets = {
+			1087 1088 312 314 313 #TODO Needs Checking
+		}
+		name = HON_kingdom_of_honduras_phase_1_tt
+		zoom = 150
+	}
+
+	on_map_area = {
+		targets = {
+			1087 1088 312 314 313 317 316 #TODO Needs Checking
+		}
+		name = HON_kingdom_of_honduras_phase_2_tt
+		zoom = 150
+	}
+
+	on_map_area = {
+		targets = {
+			1087 1088 312 314 313 317 316 685 304 493 475 474 311 #TODO Needs Checking
+		}
+		name = HON_kingdom_of_honduras_phase_3_tt
+		zoom = 150
+	}
+}

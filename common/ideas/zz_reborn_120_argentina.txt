@@ -1,0 +1,85 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/ideas/argentina.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+ideas = {
+country = {
+		ARG_infamous_decade_idea = {
+
+			allowed = {
+				always = no
+				tag = ARG
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			picture = ARG_infamous_decade
+			modifier = {
+				stability_factor = -0.1
+				neutrality_drift = 0.02
+				political_advisor_cost_factor = 0.25
+				war_support_factor = -0.1
+
+			}
+
+		}
+		ARG_resource_extration_focus = {
+
+			allowed = {
+				always = no
+				tag = ARG
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+			picture = ARG_resource_extration_focus
+			modifier = {
+				local_resources_factor = 0.15
+			}
+
+		}
+		ARG_social_welfare_fund_ns = {
+
+			picture = ARG_social_welfare_fund_ns
+			allowed = {
+				original_tag = ARG
+				always = no # Iron Dawn: odak yok (ARG_social_welfare_fund)
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			modifier = {
+				stability_factor = 0.05
+				democratic_drift = 0.03
+				consumer_goods_factor = 0.02
+			}
+
+		}
+		ARG_monroe_doctrine_idea = {
+			allowed = {
+				always = no
+				tag = ARG
+			}
+
+			allowed_civil_war = {
+				always = no
+			}
+
+			removal_cost = -1
+			picture = ARG_monroe_doctrine_idea
+			modifier = {
+				army_core_defence_factor = 0.2
+				conscription_factor = 0.1
+				production_speed_arms_factory_factor = 0.05
+				production_speed_industrial_complex_factor = 0.05
+			}
+		}
+}
+}

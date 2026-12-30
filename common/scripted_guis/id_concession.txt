@@ -1,0 +1,121 @@
+scripted_gui = {
+ idc_diplomacy = {
+  context_type = selected_country_context
+  parent_window_name = "countrydiplomacyview"
+  window_name = "idc_start"
+  ai_enabled = { always = no }
+  visible = { NOT = { has_global_flag = EF_multiplayer_tools_available_flag } NOT = { tag = ROOT } ROOT = { is_ai = no NOT = { has_country_flag = idc_open } } }
+  triggers = { idc_launch_click_enabled = { idc_free = yes NOT = { has_war_with = ROOT } ROOT = { idc_free = yes } } }
+  effects = {
+   idc_launch_click = {
+    ROOT = {
+     set_variable = { idc_target = PREV }
+     set_variable = { idc_fee = 1 } set_variable = { idc_qty = 8 }
+     set_variable = { idc_years = 5 }
+     set_variable = { idc_kind = 0 }
+     idc_find = yes
+     if = {
+      limit = { check_variable = { idc_has = 1 } }
+      set_variable = { idc_kind = idc_old_kind }
+      set_variable = { idc_qty = idc_old_qty }
+      set_variable = { idc_fee = idc_old_fee }
+      set_variable = { idc_years = idc_c_years^idc_idx }
+     }
+     idc_price = yes
+     idc_read_exporter = yes
+     set_country_flag = idc_open
+    }
+   }
+  }
+ }
+ idc_screen = {
+  context_type = player_context
+  window_name = "idc_offer"
+  ai_enabled = { always = no }
+  visible = { has_country_flag = idc_open has_variable = idc_target idc_free = yes }
+  properties = { idc_flag = { image = "[?idc_target.GetFlag]" } }
+  effects = {
+   idc_get_oil_click = { set_variable = { idc_kind = 1 } idc_update_qty_limit = yes }
+   idc_get_steel_click = { set_variable = { idc_kind = 2 } idc_update_qty_limit = yes }
+   idc_get_aluminium_click = { set_variable = { idc_kind = 3 } idc_update_qty_limit = yes }
+   idc_get_rubber_click = { set_variable = { idc_kind = 4 } idc_update_qty_limit = yes }
+   idc_get_tungsten_click = { set_variable = { idc_kind = 5 } idc_update_qty_limit = yes }
+   idc_get_chromium_click = { set_variable = { idc_kind = 6 } idc_update_qty_limit = yes }
+   idc_get_coal_click = { set_variable = { idc_kind = 7 } idc_update_qty_limit = yes }
+   idc_term_1_click = { set_variable = { idc_years = 1 } idc_price = yes }
+   idc_term_2_click = { set_variable = { idc_years = 2 } idc_price = yes }
+   idc_term_4_click = { set_variable = { idc_years = 4 } idc_price = yes }
+   idc_term_3_click = { set_variable = { idc_years = 3 } idc_price = yes }
+   idc_term_5_click = { set_variable = { idc_years = 5 } idc_price = yes }
+   idc_term_10_click = { set_variable = { idc_years = 10 } idc_price = yes }
+   idc_term_15_click = { set_variable = { idc_years = 15 } idc_price = yes }
+   idc_term_20_click = { set_variable = { idc_years = 20 } idc_price = yes }
+   idc_low_click = { add_to_variable = { idc_fee = -2 } clamp_variable = { var = idc_fee min = 1 max = 5 } }
+   idc_less_click = { add_to_variable = { idc_fee = -1 } clamp_variable = { var = idc_fee min = 1 max = 5 } }
+   idc_more_click = { add_to_variable = { idc_fee = 1 } clamp_variable = { var = idc_fee min = 1 max = 5 } }
+   idc_high_click = { add_to_variable = { idc_fee = 2 } clamp_variable = { var = idc_fee min = 1 max = 5 } }
+   idc_qty_step0_click = { add_to_variable = { idc_qty = -8 } idc_update_qty_limit = yes }
+   idc_qty_step1_click = { add_to_variable = { idc_qty = -1 } idc_update_qty_limit = yes }
+   idc_qty_step2_click = { add_to_variable = { idc_qty = 1 } idc_update_qty_limit = yes }
+   idc_qty_step3_click = { add_to_variable = { idc_qty = 8 } idc_update_qty_limit = yes }
+   idc_close_click = { clr_country_flag = idc_open }
+   idc_cancel_click = { clr_country_flag = idc_open }
+   idc_send_click = { idc_find = yes idc_read_exporter = yes if = { limit = { idc_can_offer = yes } idc_submit = yes } }
+  }
+  triggers = {
+   idc_sel_oil_visible = { check_variable = { idc_kind = 1 } }
+   idc_get_oil_click_enabled = { var:idc_target = { check_variable = { resource_produced@oil > 0 } } }
+   idc_sel_steel_visible = { check_variable = { idc_kind = 2 } }
+   idc_get_steel_click_enabled = { var:idc_target = { check_variable = { resource_produced@steel > 0 } } }
+   idc_sel_aluminium_visible = { check_variable = { idc_kind = 3 } }
+   idc_get_aluminium_click_enabled = { var:idc_target = { check_variable = { resource_produced@aluminium > 0 } } }
+   idc_sel_rubber_visible = { check_variable = { idc_kind = 4 } }
+   idc_get_rubber_click_enabled = { var:idc_target = { check_variable = { resource_produced@rubber > 0 } } }
+   idc_sel_tungsten_visible = { check_variable = { idc_kind = 5 } }
+   idc_get_tungsten_click_enabled = { var:idc_target = { check_variable = { resource_produced@tungsten > 0 } } }
+   idc_sel_chromium_visible = { check_variable = { idc_kind = 6 } }
+   idc_get_chromium_click_enabled = { var:idc_target = { check_variable = { resource_produced@chromium > 0 } } }
+   idc_sel_coal_visible = { check_variable = { idc_kind = 7 } }
+   idc_get_coal_click_enabled = { var:idc_target = { check_variable = { resource_produced@coal > 0 } } }
+   idc_sel_1_visible = { check_variable = { idc_years = 1 } }
+   idc_sel_2_visible = { check_variable = { idc_years = 2 } }
+   idc_sel_4_visible = { check_variable = { idc_years = 4 } }
+   idc_sel_3_visible = { check_variable = { idc_years = 3 } }
+   idc_sel_5_visible = { check_variable = { idc_years = 5 } }
+   idc_sel_10_visible = { check_variable = { idc_years = 10 } }
+   idc_sel_15_visible = { check_variable = { idc_years = 15 } }
+   idc_sel_20_visible = { check_variable = { idc_years = 20 } }
+   idc_low_click_enabled = { check_variable = { idc_fee > 1 } }
+   idc_less_click_enabled = { check_variable = { idc_fee > 1 } }
+   idc_more_click_enabled = { check_variable = { idc_fee < 5 } }
+   idc_high_click_enabled = { check_variable = { idc_fee < 5 } }
+   idc_qty_step0_click_enabled = { check_variable = { idc_kind > 0 } check_variable = { idc_qty > 1 } }
+   idc_qty_step1_click_enabled = { check_variable = { idc_kind > 0 } check_variable = { idc_qty > 1 } }
+   idc_qty_step2_click_enabled = { check_variable = { idc_kind > 0 } check_variable = { idc_qty < idc_qty_limit } }
+   idc_qty_step3_click_enabled = { check_variable = { idc_kind > 0 } check_variable = { idc_qty < idc_qty_limit } }
+   idc_send_click_enabled = { idc_can_offer = yes }
+  }
+ }
+
+ idc_answer = {
+  context_type = player_context
+  window_name = "idc_inbox"
+  ai_enabled = { always = no }
+  visible = { is_ai = no idc_waiting = yes }
+  properties = { idc_buyer_flag = { image = "[?idc_partner.GetFlag]" } }
+  effects = {
+   idc_reject_click = { if = { limit = { idc_waiting = yes } idc_decline = yes } }
+   idc_approve_click = { if = { limit = { idc_waiting = yes } idc_accept = yes } }
+  }
+  triggers = {
+   idc_approve_click_enabled = { idc_waiting = yes var:idc_partner = { idc_terms_valid = yes } }
+   idc_out_oil_visible = { check_variable = { idc_kind = 1 } }
+   idc_out_steel_visible = { check_variable = { idc_kind = 2 } }
+   idc_out_aluminium_visible = { check_variable = { idc_kind = 3 } }
+   idc_out_rubber_visible = { check_variable = { idc_kind = 4 } }
+   idc_out_tungsten_visible = { check_variable = { idc_kind = 5 } }
+   idc_out_chromium_visible = { check_variable = { idc_kind = 6 } }
+   idc_out_coal_visible = { check_variable = { idc_kind = 7 } }
+  }
+ }
+}

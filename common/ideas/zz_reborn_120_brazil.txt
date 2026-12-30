@@ -1,0 +1,41 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/ideas/brazil.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+ideas = {
+country = {
+		BRA_us_of_south_america = {
+			picture = BRA_us_of_south_america
+
+			allowed = {
+				original_tag = BRA
+				has_government = democratic
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			modifier = {
+				drift_defence_factor = 0.2
+				army_morale_factor = 0.1
+				compliance_growth = 0.1
+			}
+		}
+		BRA_commonwealth_idea = {
+			picture = BRA_lusaphon_commonwealth
+			allowed = {
+				OR = {
+					original_tag = BRA
+					original_tag = BRA
+					original_tag = ANG
+					original_tag = GNB
+					original_tag = MZB
+					original_tag = EQG
+				}
+			}
+			allowed_civil_war = {
+				always = yes
+			}
+		}
+}
+}

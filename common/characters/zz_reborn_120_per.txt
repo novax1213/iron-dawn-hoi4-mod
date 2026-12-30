@@ -1,0 +1,162 @@
+# Iron Dawn: HoI4 1.20 icin vanilla common/characters/per.txt dosyasindan eksik kalan tanimlar.
+# Iron Dawn / Reborn bu dosyanin eski (1.19) kopyasini kullandigi icin bunlar kayboluyordu.
+
+characters = {
+	PER_abdolsamad_kambakhsh = {
+		name = PER_abdolsamad_kambakhsh
+		portraits = {
+			civilian = {
+				small = GFX_portrait_PER_abdolsamad_kambakhsh_small
+			}
+		}
+
+		advisor = {
+			slot = political_advisor
+			idea_token = PER_abdolsamad_kambakhsh
+
+			allowed = {
+				original_tag = PER
+			}
+
+			visible = {
+				always = no # Iron Dawn: odak yok (PER_strengthen_the_tudeh)
+			}
+
+			available = {
+				
+			}
+
+			traits = {
+				patriotic_socialist
+			}
+		}
+	}
+	PER_ghulam_yahya_daneshian ={
+		name=PER_ghulam_yahya_daneshian
+		portraits={
+			army={
+				large = GFX_portrait_PER_ghulam_yahya_daneshian
+				small = GFX_portrait_PER_ghulam_yahya_daneshian_small
+			}
+		}
+		corps_commander={
+			skill=2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 1
+			legacy_id=-1
+			visible = {
+				always = no # Iron Dawn: odak yok (PER_united_progressive_parties)
+				has_government = communism
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = PER_ghulam_yahya_daneshian
+			ledger = army
+			allowed = {
+				original_tag = PER
+			}
+			available = {
+				always = no # Iron Dawn: odak yok (PER_united_progressive_parties)
+				has_government = communism
+			}
+			traits = {
+				army_regrouping_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+	PER_jafar_kavian ={
+		name=PER_jafar_kavian
+		portraits={
+			army={
+				large = "gfx/leaders/reborn_cmd/PER_jafar_kavian.dds"
+				small = "gfx/leaders/reborn_cmd/PER_jafar_kavian_small.dds"
+			}
+		}
+		corps_commander={
+			skill=2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id=-1
+			visible = {
+				always = no # Iron Dawn: odak yok (PER_united_progressive_parties)
+				has_government = communism
+			}
+		}
+	}
+	PER_ahmad_khan_nakhjaavan={
+		advisor={
+			
+			
+			slot = navy_chief
+			idea_token = PER_ahmad_khan_nakhjaavan
+			allowed = {
+					original_tag = PER
+				}
+				traits = {
+					navy_chief_decisive_battle_2
+				}
+				cost = 100
+				ai_will_do = {
+					factor = 1.000
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name=PER_ahmad_khan_nakhjaavan
+		portraits={
+			army={
+				small=GFX_reborn_idea_PER_ahmad_khan_nakhjaavan
+			}
+		}
+	}
+	PER_ali_akbar_deiva={
+		advisor={
+			cost = 100
+			
+			slot = theorist
+			idea_token = PER_ali_akbar_deiva
+			ledger = air
+				allowed = {
+					original_tag = PER
+				}
+				
+				traits = {
+					air_warfare_theorist
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name=PER_ali_akbar_deiva
+		portraits={
+			army={
+				small=GFX_reborn_idea_PER_ali_akbar_deiva
+			}
+		}
+	}
+	PER_ali_khan_mansour={
+		advisor={
+			slot = political_advisor
+			idea_token = PER_ali_khan_mansour
+			allowed  = {
+					original_tag  = PER
+				}
+				traits  = {
+					quartermaster_general 
+				}
+		}
+# TODO[ PORTRAIT LARGE ]: Missing large portrait please check!
+		name=PER_ali_khan_mansour
+		portraits={
+			army={
+				small=GFX_reborn_idea_PER_ali_khan_mansour
+			}
+		}
+	}
+}

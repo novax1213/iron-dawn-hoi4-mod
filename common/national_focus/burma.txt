@@ -1,0 +1,4172 @@
+focus_tree = {
+	id = burma_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 20
+			tag = BRM
+			
+		}
+
+		#modifier = {
+		#	add = 10
+		#	original_tag = RAJ
+		#	has_dlc = "Together for Victory"
+		#}
+	}
+	
+	default = no
+
+continuous_focus_position = { x = 0 y = 1800 }
+initial_show_position = { focus = BUR_eco }
+
+# ================================= Interim =====================================
+
+focus = {
+		id = BUR_bba
+		icon = GFX_burma_rifles
+		x = 22
+		y = 0
+		cost = 5
+		text_icon = imp_01_focus_style
+		available = { is_puppet_of = ENG }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bba|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+
+			create_corps_commander = {
+				name = "William Slim"
+				gfx = "GFX_BRM_Gen_Slim"
+				traits = { war_hero SL_firangi SL_greatwarvet }
+				skill = 5
+				attack_skill = 5
+				defense_skill = 4
+				planning_skill = 3
+				logistics_skill = 4
+			}
+
+			custom_effect_tooltip = BRM_Burmarifles_tt
+					
+			hidden_effect = { 
+							
+				
+							random_owned_controlled_state = {
+								prioritize = { 288 }
+								create_unit = {
+									division = "name = \"Burma Rifles\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+						}
+
+		}
+	}
+focus = {
+		id = BUR_bba1
+		icon = GFX_goal_generic_construct_mil_factory
+		relative_position_id = BUR_bba
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_bba }		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bba1|"
+		random_owned_controlled_state = {
+			prioritize = { 288 }
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+		}
+	}
+focus = {
+		id = BUR_bba2
+		icon = GFX_goal_generic_military_sphere
+		relative_position_id = BUR_bba
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_bba }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bba2|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+		add_manpower = 5000
+		custom_effect_tooltip = BRM_Burmarifles_tt
+		random_owned_controlled_state = {
+								prioritize = { 640 }
+								create_unit = {
+									division = "name = \"2nd Burma Rifles\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+		}
+	}
+focus = {
+		id = BUR_bba3
+		icon = GFX_goal_generic_construction2
+		relative_position_id = BUR_bba
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_bba }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bba3|"
+		add_tech_bonus = {
+				name = RAJ_the_bangalore_torpedo
+				bonus = 1.0
+				uses = 2
+				category = engineers_tech
+			}
+		}
+	}
+
+focus = {
+		id = BUR_eco
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 10
+		y = 0
+		cost = 5
+		text_icon = imp_01_focus_style
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_eco|"
+		random_owned_controlled_state = {
+			prioritize = { 288 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+		}
+	}
+focus = {
+		id = BUR_eco1
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_buddhist_book
+		x = 8
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_eco }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_eco1|"
+		add_ideas = BUR_eco1
+		}
+	}
+focus = {
+		id = BUR_eco2
+		icon = GFX_lumber_02
+		x = 10
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_eco }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_eco2|"
+		random_owned_controlled_state = {
+			prioritize = { 640 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+		}
+	}
+focus = {
+		id = BUR_eco3
+		icon = GFX_goal_generic_build_navy
+		x = 12
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_eco }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_eco3|"
+		random_owned_controlled_state = {
+			prioritize = { 288 }
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+	}
+
+focus = {
+		id = BUR_uni_strike
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_goal_generic_alliance
+		x = 6
+		y = 2
+		cost = 10
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_eco1 }
+		mutually_exclusive = { focus = BUR_rangoon_riots }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_uni_strike|"
+		add_stability = -0.10
+		add_popularity = {
+				ideology = nationalist
+				popularity = 0.05
+				}
+		add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+				}
+		add_popularity = {
+				ideology = communism
+				popularity = 0.05
+				}
+		add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+				}
+		}
+		}
+
+# ================================= YMBA Political Tree ===============================================
+
+focus = {
+		id = BUR_Ymba
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_ymba
+		x = 2
+		y = 3
+		cost = 10
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_uni_strike }
+		mutually_exclusive = { focus = BUR_thakin }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Ymba|"
+		add_political_power = -200
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.05
+				}
+			add_popularity = {
+				ideology = democratic
+				popularity = 0.05
+				}
+	
+			
+	}
+}
+
+focus = {
+		id = BUR_golden_valley
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_focus_generic_self_management
+		x = 0
+		y = 4
+		cost = 10
+		text_icon = imp_01_focus_style
+		available = { is_puppet_of = ENG }
+		prerequisite = { focus = BUR_Ymba }
+		mutually_exclusive = { focus = BUR_gcba }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_golden_valley|"
+		add_ideas = PAK_neutrality_influence
+			
+			}
+		}
+focus = {
+		id = BUR_golden_valley2
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_focus_mex_privatisation
+		x = 0
+		y = 5
+		cost = 10
+		text_icon = imp_01_focus_style
+		available = { is_puppet_of = ENG }
+		prerequisite = { focus = BUR_golden_valley }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_golden_valley2|"
+		random_owned_controlled_state = {
+			prioritize = { 640 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = industrial_complex
+					level = 3
+					instant_build = yes
+				}
+				
+			}
+			}
+		}
+focus = {
+		id = BUR_Brit3
+		ai_will_do = {
+			base = 1000
+		}
+		icon = GFX_burma_cochrane_01
+		x = 0
+		y = 6
+		cost = 10
+		text_icon = imp_01_focus_style
+		available = { is_puppet_of = ENG }
+		prerequisite = { focus = BUR_golden_valley2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Brit3|"
+		add_ideas = SL_dominion_status
+		add_popularity = {
+				ideology = neutrality
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = large_increase } 	}
+			}
+		}
+focus = {
+		id = BUR_gcba
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_gcba
+		x = 3
+		y = 4
+		cost = 10
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_Ymba }
+		mutually_exclusive = { focus = BUR_golden_valley }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_gcba|"
+		add_ideas = democratic_influence
+		}
+			}
+focus = {
+		id = BUR_hlaing1
+		icon = improve_relations_orange
+		x = 2
+		y = 5
+		cost = 5
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_gcba }
+		mutually_exclusive = { focus = BUR_poorman1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_hlaing1|"
+		
+		set_party_name = { 
+   		ideology = democratic 
+   		long_name = BUR_hlaing1 
+    	name = BUR_hlaing1 
+				}
+		add_stability = 0.10
+			}
+		}
+		
+focus = {
+		id = BUR_hlaing2
+		icon = GFX_burma_chit_01
+		x = 2
+		y = 6
+		cost = 10
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_hlaing1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_hlaing2|"
+		BRM = { set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			}
+		add_popularity = {
+				ideology = democratic
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = medium_increase } 	}
+		}
+			}
+			
+focus = {
+		id = BUR_poorman1
+		icon = improve_relations_green
+		x = 4
+		y = 5
+		cost = 10
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_gcba }
+		mutually_exclusive = { focus = BUR_hlaing1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_poorman1|"
+		set_party_name = { 
+   		ideology = democratic 
+   		long_name = BUR_poorman1 
+    	name = BUR_poorman1 
+				}
+		add_manpower = 30000
+			}
+		}
+focus = {
+		id = BUR_bamaw
+		icon = GFX_burma_bamaw_01
+		x = 4
+		y = 6
+		cost = 10
+		text_icon = demo_01_focus_style
+		prerequisite = { focus = BUR_poorman1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bamaw|"
+		
+		BRM = { set_politics = {
+				ruling_party = democratic
+				elections_allowed = yes
+			}
+			}
+		create_country_leader = {
+		name = "Ba Maw"
+		picture = "gfx/leaders/BRM/Portrait_BRM_Bamaw.dds"
+		expire = "1970.1.1"
+		ideology = socialism
+		traits = { 	SL_majoritarian	}
+		}
+		add_popularity = {
+				ideology = democratic
+				popularity = 0.10
+				}
+		add_ideas = nationalist_influence
+			}
+		}	
+
+# ================================= Thakins Political Tree =====================================
+
+focus = {
+		id = BUR_thakin
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_goal_generic_demand_territory
+		x = 9
+		y = 3
+		cost = 10
+		text_icon = nat_01_focus_style
+		prerequisite = { focus = BUR_uni_strike }
+		mutually_exclusive = { focus = BUR_Ymba }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_thakin|"
+		add_stability = -0.20
+			add_popularity = {
+				ideology = nationalist
+				popularity = 0.05
+				}
+	
+			add_popularity = {
+				ideology = communism
+				popularity = 0.05
+				}
+		}
+	}
+
+focus = {
+		id = BUR_daa
+		icon = GFX_burma_peacock
+		x = 7
+		y = 4
+		cost = 10
+		text_icon = nat_01_focus_style
+		mutually_exclusive = { focus = BUR_cpb }
+		prerequisite = { focus = BUR_thakin }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_daa|"
+		
+		add_ideas = nationalist_influence
+	}
+}
+
+focus = {
+		id = BUR_kka
+		icon = GFX_burma_peacock_02
+		x = 7
+		y = 5
+		cost = 10
+		text_icon = nat_01_focus_style
+		prerequisite = { focus = BUR_daa }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_kka|"
+		add_war_support = 0.1
+	}
+}
+
+focus = {
+		id = BUR_nu
+		icon = GFX_burma_nu_01
+		x = 8
+		y = 6
+		cost = 10
+		text_icon = nat_01_focus_style
+		prerequisite = { focus = BUR_kka }
+		mutually_exclusive = { focus = BUR_aungsan }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_nu|"
+		BRM = { set_politics = {
+				ruling_party = nationalist
+				elections_allowed = no
+			}
+			}
+		create_country_leader = {
+		name = "Thakin Nu"
+		picture = "gfx/leaders/BRM/Portrait_BRM_Nu.dds"
+		expire = "1970.1.1"
+		ideology = nationalist
+		traits = { 	SL_majoritarian	}
+		}
+		add_popularity = {
+				ideology = nationalist
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = medium_decrease } 	}
+		}
+	}
+
+focus = {
+		id = BUR_aungsan
+		icon = GFX_burma_aungsan_01
+		x = 6
+		y = 6
+		cost = 10
+		text_icon = nat_01_focus_style
+		prerequisite = { focus = BUR_kka }
+		mutually_exclusive = { focus = BUR_nu }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_aungsan|"
+		BRM = { set_politics = {
+				ruling_party = nationalist
+				elections_allowed = yes
+			}
+			}
+		add_popularity = {
+				ideology = nationalist
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = medium_decrease } 	}
+		}
+	}
+
+focus = {
+		id = BUR_cpb
+		icon = GFX_focus_prc_agrarian_socialism
+		x = 11
+		y = 4
+		cost = 10
+		text_icon = comm_01_focus_style
+		mutually_exclusive = { focus = BUR_daa }
+		prerequisite = { focus = BUR_thakin }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_cpb|"
+		add_ideas = communist_influence
+	}
+}
+
+focus = {
+		id = BUR_whiteflag
+		icon = GFX_focus_generic_soviet_politics
+		x = 10
+		y = 5
+		cost = 10
+		text_icon = comm_01_focus_style
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_cpb }
+		mutually_exclusive = { focus = BUR_redflag }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_whiteflag|"
+		set_party_name = { 
+   		ideology = communism 
+   		long_name = BUR_whiteflag 
+    	name = BUR_whiteflag 
+				}
+		add_ideas = BUR_whiteflag
+	}
+}
+
+focus = {
+		id = BUR_thantun
+		icon = GFX_burma_thantun_01
+		x = 10
+		y = 6
+		cost = 10
+		text_icon = comm_01_focus_style
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_whiteflag }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_thantun|"
+		BRM = { set_politics = {
+				ruling_party = communism
+				elections_allowed = yes
+			}
+			}
+		add_popularity = {
+				ideology = communism
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = medium_increase } 	}
+		SOV = { add_opinion_modifier = { target = BRM modifier = medium_increase } 	}
+		}
+	}
+
+focus = {
+		id = BUR_redflag
+		icon = GFX_focus_generic_join_comintern
+		x = 12
+		y = 5
+		cost = 10
+		text_icon = comm_01_focus_style
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_cpb }
+		mutually_exclusive = { focus = BUR_whiteflag }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_redflag|"
+		set_party_name = { 
+   		ideology = communism 
+   		long_name = BUR_redflag 
+    	name = BUR_redflag 
+				}
+		add_ideas = BUR_redflag
+	}
+}
+focus = {
+		id = BUR_soe
+		icon = GFX_burma_soe_01
+		x = 12
+		y = 6
+		cost = 10
+		text_icon = comm_01_focus_style
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_redflag }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_soe|"
+		BRM = { set_politics = {
+				ruling_party = communism
+				elections_allowed = no
+			}
+			}
+		create_country_leader = {
+		name = "Thakin Soe"
+		picture = "gfx/leaders/BRM/Portrait_BRM_Soe.dds"
+		expire = "1970.1.1"
+		ideology = stalinism
+		traits = { 	SL_communistrevolutionary	}
+		}
+		add_popularity = {
+				ideology = communism
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = small_decrease } 	}
+		SOV = { add_opinion_modifier = { target = BRM modifier = medium_increase } 	}
+		}
+	}
+
+# ================================= Religious Political Tree =====================================
+
+focus = {
+		id = BUR_rangoon_riots
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_goal_generic_attack_allies
+		x = 15
+		y = 2
+		cost = 10
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_eco3 }
+		mutually_exclusive = { focus = BUR_uni_strike }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_rangoon_riots|"
+		add_stability = -0.30
+		add_popularity = {
+				ideology = hindutva
+				popularity = 0.05
+				}
+		add_popularity = {
+				ideology = islamic
+				popularity = 0.05
+				}
+		}
+		}
+
+focus = {
+		id = BUR_monks
+		icon = GFX_buddhist_02
+		x = 14
+		y = 3
+		cost = 10
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BUR_rangoon_riots }
+		mutually_exclusive = { focus = BUR_muslim }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_monks|"
+		add_stability = -0.10
+		add_political_power = 100
+		}
+		}
+focus = {
+		id = BUR_monks_dharmic
+		icon = GFX_dharmic_alliance_01
+		x = 14
+		y = 4
+		cost = 10
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BUR_monks }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_monks_dharmic|"
+		add_ideas = hindutva_influence
+		}
+		}
+focus = {
+		id = BUR_monks2
+		icon = GFX_buddhist_building2
+		x = 14
+		y = 5
+		cost = 10
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BUR_monks_dharmic }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_monks2|"
+		add_ideas = BUR_monks2
+			}
+		}
+focus = {
+		id = BUR_ottama
+		icon = GFX_burma_ottama_01
+		x = 14
+		y = 6
+		cost = 10
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BUR_monks2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_ottama|"
+		BRM = { set_politics = {
+				ruling_party = hindutva
+				elections_allowed = yes
+			}
+			}
+		add_popularity = {
+				ideology = hindutva
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = small_decrease } 	}
+			}
+		}
+
+focus = {
+		id = BUR_muslim
+		icon = GFX_muslim_uprising_02
+		x = 16
+		y = 3
+		cost = 10
+		text_icon = isl_01_focus_style
+		prerequisite = { focus = BUR_rangoon_riots }
+		mutually_exclusive = { focus = BUR_monks }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_muslim|"
+		add_stability = -0.10
+		add_political_power = 100
+			}
+	}
+
+focus = {
+		id = BUR_rangoon_uni
+		icon = GFX_nawab_01
+		x = 16
+		y = 4
+		cost = 10
+		text_icon = isl_01_focus_style
+		prerequisite = { focus = BUR_muslim }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_rangoon_uni|"
+		add_ideas = islamic_influence
+		
+				}
+		}
+focus = {
+		id = BUR_bmc
+		icon = sunni_government
+		x = 16
+		y = 5
+		cost = 10
+		text_icon = isl_01_focus_style
+		prerequisite = { focus = BUR_rangoon_uni }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bmc|"
+		add_ideas = BUR_bmc
+
+			}
+		}
+focus = {
+		id = BUR_razak
+		icon = GFX_burma_razak_01
+		x = 16
+		y = 6
+		cost = 10
+		text_icon = isl_01_focus_style
+		prerequisite = { focus = BUR_bmc }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_razak|"
+		BRM = { set_politics = {
+				ruling_party = islamic
+				elections_allowed = yes
+			}
+			}
+		add_popularity = {
+				ideology = islamic
+				popularity = 0.10
+				}
+		ENG = { add_opinion_modifier = { target = BRM modifier = small_decrease } 	}
+			}
+		}
+
+# ================================= Mil - Pro-Brit =====================================
+
+focus = {
+		id = BUR_dominion
+		ai_will_do = {
+			base = 1000
+		}
+		icon = align_to_britain
+		x = 38
+		y = 0
+		cost = 10
+		text_icon = imp_01_focus_style
+		available = { has_completed_focus  = BUR_Brit3 }
+		mutually_exclusive = { focus = BUR_afpfl }
+		mutually_exclusive = { focus = BUR_freedombloc }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_dominion|"
+			random_owned_controlled_state = {
+			prioritize = { 288 }
+				
+				add_extra_state_shared_building_slots = 2
+				
+				
+			}
+		OVERLORD = {
+				set_autonomy = {
+					target = BRM
+					autonomy_state = autonomy_dominion
+				}
+			}
+		add_research_slot = 1
+		}
+	}
+
+focus = {
+		id = BUR_afpfl
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_focus_attack_britain
+		relative_position_id = BUR_dominion
+		x = 2
+		y = 0
+		cost = 10
+		text_icon = demo_01_focus_style
+		available = { OR = { 
+		has_completed_focus  = BUR_hlaing2 
+		has_completed_focus  = BUR_bamaw
+		has_completed_focus  = BUR_nu
+		has_completed_focus  = BUR_aungsan
+		has_completed_focus  = BUR_thantun
+		has_completed_focus  = BUR_razak  
+		 } 
+		 }
+		mutually_exclusive = { focus = BUR_dominion }
+		mutually_exclusive = { focus = BUR_freedombloc }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_afpfl|"
+			random_owned_controlled_state = {
+			prioritize = { 288 }
+				
+				add_extra_state_shared_building_slots = 2
+				
+				
+			}
+		OVERLORD = {
+				set_autonomy = {
+					target = BRM
+					autonomy_state = autonomy_free
+				}
+				}
+		JAP = { declare_war_on = {
+   		target = BRM
+    	type = puppet_wargoal_focus
+}
+		}
+	add_research_slot = 1
+	}
+}
+
+focus = {
+		id = BUR_pbf
+		icon = GFX_burma_blue_rifles
+		relative_position_id = BUR_dominion
+		x = 1
+		y = 1
+		cost = 10
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_afpfl 
+		focus = BUR_dominion }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_pbf|"
+
+		add_manpower = 9000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = ENG }
+		
+		create_corps_commander = {
+				name = "Kyaw Zaw"
+				gfx = "GFX_BRM_Gen_KyawZaw"
+				traits = { panzer_leader }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 4
+			}
+		create_corps_commander = {
+				name = "Ne Win"
+				gfx = "GFX_BRM_Gen_NeWin"
+				traits = { politically_connected }
+				skill = 3
+				attack_skill = 2
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 3
+			}
+		create_corps_commander = {
+				name = "Ye Htut"
+				gfx = "GFX_BRM_Gen_YeHtut"
+				traits = { jungle_rat  }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 4
+				logistics_skill = 4
+			}	
+		}
+	}
+
+focus = {
+		id = BUR_Allied1
+		icon = GFX_goal_generic_fortify_city
+		relative_position_id = BUR_pbf
+		x = -5
+		y = 1
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_pbf }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied1|"
+		640 = { set_building_level  = {
+    type = bunker
+    level = 8
+    instant_build = yes
+    province = 4318
+}
+			} 
+			}
+		}
+	
+
+focus = {
+		id = BUR_Allied2
+		icon = GFX_goal_generic_build_navy
+		relative_position_id = BUR_pbf
+		x = -5
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied2|"
+		army_experience = 10
+			add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 1.0
+				uses = 2
+				category = tp_tech
+			}
+	}
+}
+
+focus = {
+		id = BUR_Allied3
+		icon = GFX_burma_oil_01
+		relative_position_id = BUR_pbf
+		x = -5
+		y = 3
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied3|"
+		random_owned_controlled_state = {
+			prioritize = { 288 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+		add_ideas = BUR_Allied3
+	}
+}
+
+focus = {
+		id = BUR_Allied4
+		icon = GFX_focus_generic_rubber
+		relative_position_id = BUR_pbf
+		x = -5
+		y = 4
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied3 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied4|"
+		288 = { #burma
+			IRON_DAWN_focus_infra_room_3 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 3
+			instant_build = yes
+			}
+			}
+		640 = { #mandalay
+			IRON_DAWN_focus_infra_room_3 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 3
+			instant_build = yes
+			}
+			}
+	}
+}
+
+focus = {
+		id = BUR_Allied5
+		icon = GFX_radio_burma_01
+		relative_position_id = BUR_pbf
+		x = -5
+		y = 5
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied4 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied5|"
+				add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 1.0
+				uses = 2
+				category = electronics
+				category = radar_tech
+			}
+	}
+	}
+focus = {
+		id = BUR_Allied_seac
+		icon = GFX_force136
+		relative_position_id = BUR_pbf
+		x = -10
+		y = 1
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_pbf }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied_seac|"
+		add_timed_idea = {
+    idea = BUR_Allied_seac
+    days = 720
+}
+}
+}
+
+focus = {
+		id = BUR_Allied7
+		icon = GFX_focus_RAJ_indianisation_of_army
+		relative_position_id = BUR_pbf
+		x = -8
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied7|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 288 }
+								create_unit = {
+									division = "name = \"Black Cats Division\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_Allied8
+		icon = GFX_goal_generic_small_arms
+		relative_position_id = BUR_pbf
+		x = -8
+		y = 3
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied8|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+
+				
+							random_owned_controlled_state = {
+								prioritize = { 288 }
+								create_unit = {
+									division = "name = \"Royal West African Frontier Force\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_Allied9
+		icon = GFX_goal_generic_army_tanks
+		relative_position_id = BUR_pbf
+		x = -8
+		y = 4
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied9|"
+		army_experience = 100
+			add_tech_bonus = {
+				name = RAJ_indian_armor
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+	}
+}
+
+focus = {
+		id = BUR_Allied10
+		icon = GFX_aux_medic
+		relative_position_id = BUR_pbf
+		x = -8
+		y = 5
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied10|"
+		add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 2.0
+				uses = 2
+				category = hospital_tech
+			}
+		}
+	}
+
+focus = {
+		id = BUR_Allied12
+		icon = GFX_joe_01
+		relative_position_id = BUR_pbf
+		x = -12
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied12|"
+
+add_timed_idea = {
+    idea = SL_infantry_bonus
+    days = 720
+
+		}
+
+		create_corps_commander = {
+	name = "Joseph Stilwell"
+	gfx = "GFX_BRM_Gen_Stilwell"
+	traits = { SL_firangi SL_greatwarvet }
+	skill = 3
+	attack_skill = 2
+	defense_skill = 2
+	planning_skill = 3
+	logistics_skill = 3
+}
+
+	}
+}
+
+focus = {
+		id = BUR_Allied14a
+		icon = GFX_xforce
+		relative_position_id = BUR_pbf
+		x = -12
+		y = 3
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied14a|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 288 }
+								create_unit = {
+									division = "name = \"X Force\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_Allied14
+		icon = GFX_yforce
+		relative_position_id = BUR_pbf
+		x = -12
+		y = 4
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied14a }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied14|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 288 }
+								create_unit = {
+									division = "name = \"X Force\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_Allied15
+		icon = GFX_flying_tigers_01
+		relative_position_id = BUR_pbf
+		x = -12
+		y = 5
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied15|"
+		air_experience = 100
+		add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 1.0
+				uses = 2
+				category = light_air
+			}
+}
+}
+
+##############
+
+focus = {
+		id = BUR_Allied13
+		icon = GFX_merrill_01
+		relative_position_id = BUR_pbf
+		x = -10
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = BUR_Allied_seac }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied13|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+		
+			create_corps_commander = {
+				name = "Frank Merrill"
+				gfx = "GFX_BRM_Gen_Merrill"
+				traits = { SL_firangi jungle_rat trait_reckless }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 4
+				logistics_skill = 4
+			}
+
+			custom_effect_tooltip = BRM_Merill_tt
+					
+			hidden_effect = { 
+						
+				
+							random_owned_controlled_state = {
+								prioritize = { 640 }
+								create_unit = {
+									division = "name = \"Merrill's Marauders\" division_template = \"Infantry Division\" start_experience_factor = 0.5" 
+									owner = ROOT
+								}	
+							}
+						}
+
+	}
+}
+
+focus = {
+		id = BUR_jungle1
+		icon = GFX_jungle_warfare
+		relative_position_id = BUR_pbf
+		x = -10
+		y = 3
+		cost = 5
+		text_icon = allied_01_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = BUR_Allied13 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_jungle1|"
+			
+		add_ideas = BUR_jungle1
+	}
+}
+
+focus = {
+		id = BUR_jungle2
+		icon = GFX_jungle_warfare_02
+		relative_position_id = BUR_pbf
+		x = -10
+		y = 4
+		cost = 8
+		text_icon = allied_01_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = BUR_jungle1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_jungle2|"
+
+		remove_ideas = BUR_jungle1
+		add_ideas = BUR_jungle2
+
+	}
+}
+
+focus = {
+		id = BUR_jungle3
+		icon = GFX_jungle_warfare_03
+		relative_position_id = BUR_pbf
+		x = -10
+		y = 5
+		cost = 12
+		text_icon = allied_01_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { focus = BUR_jungle2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_jungle3|"
+
+		remove_ideas = BUR_jungle2
+		add_ideas = BUR_jungle3
+	}
+}
+
+####################
+
+focus = {
+		id = BRM_allied_disaster
+		icon = GFX_crocodile_disaster
+		relative_position_id = BUR_pbf
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = graveyard_02_focus_style
+		available = { is_in_faction_with = USA }
+		prerequisite = { 
+			focus = BUR_pbf
+		 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_allied_disaster|"
+
+			custom_effect_tooltip = BRM_allied_disaster_tt
+
+			damage_units = {
+							region = 295
+							limit = { tag = JAP } 
+							org_damage = 0.25
+ 							str_damage = 0.25
+							ratio = yes
+							army = yes
+							
+						}	
+	}
+}
+
+####################
+
+focus = {
+		id = BUR_Allied17
+		icon = GFX_raw
+		relative_position_id = BUR_pbf
+		x = -3
+		y = 1
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_pbf }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied17|"
+		add_ideas = intelligence_ops
+		}
+	}
+
+focus = {
+		id = BUR_Allied18
+		icon = GFX_focus_secret_rearmament
+		relative_position_id = BUR_pbf
+		x = -3
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied17 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied18|"
+
+		add_tech_bonus = {
+				name = RAJ_commieguns
+				bonus = 2.0
+				uses = 1
+				category = infantry_weapons
+			} 
+	}
+	}
+
+focus = {
+		id = BUR_Allied19
+		icon = GFX_goal_generic_demand_territory
+		relative_position_id = BUR_pbf
+		x = -3
+		y = 3
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied18 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied19|"
+		add_ideas = BUR_Allied19
+	}
+}
+
+focus = {
+		id = BUR_Allied20
+		icon = GFX_burma_star
+		relative_position_id = BUR_pbf
+		x = -3
+		y = 4
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_Allied19 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_Allied20|"
+		add_ideas = military_legacy
+	}
+}
+
+# ================================= Mil - Bogyoke =====================================
+
+focus = {
+		id = BUR_bogyoke
+		icon = GFX_burma_aungsan_bogyoke
+		relative_position_id = BUR_pbf
+		x = 4
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BUR_pbf 
+		 				 focus = BUR_bia }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bogyoke|"
+		
+		create_corps_commander = {
+	name = "Aung San"
+	gfx = "GFX_BRM_Gen_Aungsan"
+	traits = { SL_bogyoke }
+	skill = 4
+	attack_skill = 5
+	defense_skill = 3
+	planning_skill = 4
+	logistics_skill = 3
+}
+	}
+}
+
+# ================================= Mil - Pro-Jap =====================================
+
+focus = {
+		id = BUR_freedombloc
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_focus_attack_japan
+		relative_position_id = BUR_dominion
+		x = 9
+		y = 0
+		cost = 10
+		text_icon = axis_01_focus_style
+		available = { OR = { 
+		has_completed_focus  = BUR_bamaw
+		has_completed_focus  = BUR_nu
+		has_completed_focus  = BUR_aungsan
+		has_completed_focus  = BUR_thantun
+		has_completed_focus  = BUR_ottama  
+		 } }
+		mutually_exclusive = { focus = BUR_afpfl }
+		mutually_exclusive = { focus = BUR_dominion }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_freedombloc|"
+			random_owned_controlled_state = {
+			prioritize = { 288 }
+				
+				add_extra_state_shared_building_slots = 2
+				
+				
+			}
+		OVERLORD = {
+				set_autonomy = {
+					target = BRM
+					autonomy_state = autonomy_free
+				}
+				}
+		leave_faction = yes
+		ENG = { declare_war_on = {
+   		target = BRM
+    	type = puppet_wargoal_focus
+}
+		}
+	add_research_slot = 1
+	}
+}
+
+focus = {
+		id = BUR_bia
+		icon = GFX_burma_red_rifles
+		relative_position_id = BUR_dominion
+		x = 9
+		y = 1
+		cost = 10
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_freedombloc }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_bia|"
+		add_manpower = 9000
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 900 producer = JAP }
+		create_corps_commander = {
+				name = "Kyaw Htin"
+				gfx = "GFX_BRM_Gen_KyawHtin"
+				traits = { commando jungle_rat }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 3
+				planning_skill = 4
+				logistics_skill = 4
+			}
+		create_corps_commander = {
+				name = "Sek Kya"
+				gfx = "GFX_BRM_Gen_SekKya"
+				traits = { SL_sonofthesoil }
+				skill = 4
+				attack_skill = 4
+				defense_skill = 2
+				planning_skill = 4
+				logistics_skill = 3
+			}
+		create_corps_commander = {
+				name = "Let Ya"
+				gfx = "GFX_BRM_Gen_LetYa"
+				traits = { hill_fighter }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 4
+				planning_skill = 4
+				logistics_skill = 4
+			}
+		
+		}
+	}
+
+focus = {
+		id = BRM_axis_disaster
+		icon = GFX_bridge_disaster
+		relative_position_id = BUR_bia
+
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = graveyard_02_focus_style
+		
+		prerequisite = { 
+			focus = BUR_bia
+		 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_axis_disaster|"
+
+			custom_effect_tooltip = BRM_axis_disaster_tt
+
+			damage_units = {
+							region = 295
+							limit = { OR = { tag = JAP
+						tag = RAJ } }
+							org_damage = 0.25
+ 							str_damage = 0.25
+							ratio = yes
+							army = yes
+							
+						}	
+	}
+}
+
+focus = {
+		id = BUR_axis1
+		icon = GFX_focus_generic_japanese_imperial_glory
+		relative_position_id = BUR_bia
+		x = 3
+		y = 1
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_bia }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis1|"
+		
+		create_corps_commander = {
+	name = "Keiji Suzuki"
+	gfx = "GFX_BRM_Gen_Suzuki"
+	traits = { SL_japaani SL_bomogyo }
+	skill = 3
+	attack_skill = 3
+	defense_skill = 1
+	planning_skill = 3
+	logistics_skill = 3
+}
+	}
+}
+
+focus = {
+		id = BUR_axis2
+		icon = GFX_goal_generic_dangerous_deal
+		relative_position_id = BUR_bia
+		x = 3
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis2|"
+		add_ideas = war_for_independence
+	}
+}
+
+focus = {
+		id = BUR_axis3
+		icon = GFX_goal_generic_alliance
+		relative_position_id = BUR_bia
+		x = 3
+		y = 3
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis3|"
+		add_war_support = 0.1
+	}
+}
+focus = {
+		id = BUR_axis4
+		icon = GFX_burma_state
+		relative_position_id = BUR_bia
+		x = 3
+		y = 4
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis3 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis4|"
+		add_ideas = BUR_axis4
+	}
+}
+
+focus = {
+		id = BUR_axis6
+		icon = GFX_focus_AST_war_japan
+		
+		relative_position_id = BUR_bia
+		x = 8
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis6|"
+		add_ideas = BUR_axis6
+		create_corps_commander = {
+				name = "Shinichi Tanaka"
+				gfx = "GFX_BRM_Gen_Tanaka"
+				traits = { SL_japaani }
+				skill = 4
+				attack_skill = 5
+				defense_skill = 3
+				planning_skill = 3
+				logistics_skill = 3
+			}
+	}
+}
+focus = {
+		id = BUR_axis7
+		icon = GFX_goal_generic_navy_carrier
+		relative_position_id = BUR_bia
+		x = 8
+		y = 3
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis7|"
+		add_tech_bonus = {
+				name = RAJ_waffen_tech
+				bonus = 1.0
+				uses = 2
+				category = naval_doctrine
+			}
+	}
+}
+
+focus = {
+		id = BUR_axis8
+		icon = GFX_goal_generic_wolf_pack
+		relative_position_id = BUR_bia
+		x = 8
+		y = 4
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis8|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 640 }
+								create_unit = {
+									division = "name = \"Wolf Division\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_axis9
+		icon = GFX_goal_generic_army_artillery2
+		relative_position_id = BUR_bia
+		x = 8
+		y = 5
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis9|"
+		add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 1.00
+				uses = 2
+				category = artillery
+			}
+	}
+}
+
+focus = {
+		id = BUR_axis11
+		icon = GFX_focus_chi_collaboration_with_the_japanese 
+		relative_position_id = BUR_bia
+		x = 10
+		y = 1
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_bia }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis11|"
+		add_tech_bonus = {
+				name = RAJ_british_pilot_training
+				bonus = 1.0
+				uses = 1
+				category = land_doctrine
+			}
+		create_corps_commander = {
+				name = "Masakazu Kawabe"
+				gfx = "GFX_BRM_Gen_Kawabe"
+				traits = { career_officer }
+				skill = 4
+				attack_skill = 3
+				defense_skill = 5
+				planning_skill = 5
+				logistics_skill = 3
+			}	
+	}
+}
+
+focus = {
+		id = BUR_axis12
+		icon = GFX_india_tiger_01
+		relative_position_id = BUR_axis11
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis12|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 640 }
+								create_unit = {
+									division = "name = \"Azad Hind Fauj\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+	}
+}
+
+focus = {
+		id = BUR_axis13
+		icon = GFX_focus_generic_army_tanks2
+		relative_position_id = BUR_axis11
+		x = 2
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis13|"
+		army_experience = 100
+			add_tech_bonus = {
+				name = RAJ_indian_armor
+				bonus = 1.0
+				uses = 2
+				category = armor
+			}
+	}
+}
+
+focus = {
+		id = BUR_axis14
+		icon = GFX_thai_forces
+		relative_position_id = BUR_axis11
+		x = 2
+		y = 3
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis14|"
+            if = {
+                limit = { NOT = { has_template = "Infantry Division" } }
+                division_template = {
+                    name = "Infantry Division"
+                    regiments = {
+                        infantry = { x = 0 y = 0 }
+                        infantry = { x = 0 y = 1 }
+                        infantry = { x = 0 y = 2 }
+                        infantry = { x = 1 y = 0 }
+                        infantry = { x = 1 y = 1 }
+                        infantry = { x = 1 y = 2 }
+                    }
+                }
+            }
+            
+	
+				
+							random_owned_controlled_state = {
+								prioritize = { 640 }
+								create_unit = {
+									division = "name = \"Thai Phayap Army\" division_template = \"Infantry Division\" start_experience_factor = 0.75" 
+									owner = ROOT
+								}	
+							}
+		}
+	}
+
+focus = {
+		id = BUR_axis15
+		icon = GFX_goal_generic_defence
+		relative_position_id = BUR_axis11
+		x = 2
+		y = 4
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis15|"
+		add_ideas = BUR_axis15
+	}
+}
+
+focus = {
+		id = BUR_axis_air_00
+		icon = "GFX_tokyo_boys"
+		relative_position_id = BUR_axis11
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis11 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis_air_00|"
+		
+		add_doctrine_cost_reduction = {
+	cost_reduction = 0.5
+	uses = 2
+	category = air_doctrine
+}
+	}
+}
+
+focus = {
+		id = BUR_axis_air_01
+		icon = GFX_air_01
+		relative_position_id = BUR_axis11
+		x = 0
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis_air_00 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis_air_01|"
+			add_tech_bonus = {
+    bonus = 0.50
+    uses = 2
+    category = cas_bomber
+}
+		add_timed_idea = {
+			idea = SL_air_bonus
+			days = 720
+		}
+	}
+}
+
+focus = {
+		id = BUR_axis_air_02
+		icon = GFX_air_02
+		relative_position_id = BUR_axis11
+		x = 0
+		y = 3
+		cost = 10
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis_air_01 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis_air_02|"
+				add_tech_bonus = {
+    bonus = 0.50
+    uses = 2
+    category = light_fighter
+}
+		add_timed_idea = {
+			idea = SL_air_bonus2
+			days = 720
+		}
+	}
+}
+
+focus = {
+		id = BUR_axis_air_03
+		icon = GFX_air_03
+		relative_position_id = BUR_axis11
+		x = 0
+		y = 4
+		cost = 15
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis_air_02 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis_air_03|"
+			add_tech_bonus = {
+    bonus = 0.50
+    uses = 2
+    category = cat_strategic_bomber
+}
+		add_timed_idea = {
+			idea = SL_air_bonus3
+			days = 720
+		}
+	}
+}
+
+focus = {
+		id = BUR_axis16
+		icon = GFX_goal_generic_construct_infrastructure
+		relative_position_id = BUR_bia
+		x = 5
+		y = 1
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_bia }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis16|"
+		288 = { #burma
+			IRON_DAWN_focus_infra_room_4 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 4
+			instant_build = yes
+			}
+			}
+		640 = { #mandalay
+			IRON_DAWN_focus_infra_room_4 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 4
+			instant_build = yes
+			}
+			}
+	}
+}
+focus = {
+		id = BUR_axis17
+		icon = GFX_goal_generic_air_fighter
+		relative_position_id = BUR_bia
+		x = 5
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis16 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis17|"
+		random_owned_controlled_state = {
+			prioritize = { 640 }
+				limit = {
+					free_building_slots = {
+						building = air_base
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = air_base
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+		air_experience = 50
+		add_tech_bonus = {
+				name = RAJ_royal_indian_artillery
+				bonus = 1.0
+				uses = 1
+				category = light_air
+			}
+	}
+}
+
+focus = {
+		id = BUR_axis18
+		icon = GFX_raw
+		relative_position_id = BUR_bia
+		x = 5
+		y = 3
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis17 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis18|"
+		add_ideas = intelligence_ops
+		}
+}
+
+focus = {
+		id = BUR_axis19
+		icon = GFX_goal_generic_oil_refinery
+		relative_position_id = BUR_bia
+		x = 5
+		y = 4
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis18 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis19|"
+		random_owned_controlled_state = {
+			prioritize = { 640 }
+				add_extra_state_shared_building_slots = 3
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 3
+					instant_build = yes
+				}
+			}
+	}
+}
+focus = {
+		id = BUR_axis20
+		icon = GFX_focus_research
+		relative_position_id = BUR_bia
+		x = 5
+		y = 5
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_axis19 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_axis20|"
+		add_tech_bonus = {
+				name = RAJ_nuclear
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+		add_ideas = BUR_jap_tech
+	}
+}
+
+# ================================= Shan States =====================================
+
+focus = {
+		id = BUR_shan_states
+		icon = GFX_goal_generic_national_unity
+		relative_position_id = BUR_pbf
+		x = 2
+		y = 2
+		cost = 5
+		text_icon = allied_01_focus_style
+		prerequisite = { focus = BUR_pbf }
+		mutually_exclusive = { focus = BUR_saharat_thai }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_shan_states|"
+		random_owned_controlled_state = {
+			prioritize = { 640 }
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 5
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+				
+			}
+	}
+}
+
+focus = {
+		id = BUR_saharat_thai
+		icon = GFX_goal_generic_army_doctrines
+		relative_position_id = BUR_bia
+		x = -2
+		y = 2
+		cost = 5
+		text_icon = axis_01_focus_style
+		prerequisite = { focus = BUR_bia }
+		mutually_exclusive = { focus = BUR_shan_states }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_saharat_thai|"
+		add_stability = -0.05
+		add_war_support = -0.05
+		add_tech_bonus = {
+				name = RAJ_british_pilot_training
+				bonus = 2.0
+				uses = 2
+				category = air_doctrine
+			}
+		add_ideas = royal_thai_airforce
+	}
+}
+
+# ================================= Mil - Ref Flag =====================================
+
+focus = {
+		id = BUR_communist_mil
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				is_subject = yes
+			}
+		}
+		icon = GFX_focus_generic_join_comintern
+		x = 43
+		y = 5
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_government= communism }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil|"
+			OVERLORD = {
+				set_autonomy = {
+					target = BRM
+					autonomy_state = autonomy_free
+				}
+				}
+			add_manpower = 9000
+			
+			
+			
+	}
+}
+
+####################################
+
+focus = {
+		id = BUR_communist_mil_white
+		icon = GFX_communist_army_04
+		relative_position_id = BUR_communist_mil
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_government= communism }
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		available = { has_completed_focus  = BUR_thantun }
+		prerequisite = { focus = BUR_communist_mil }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_white|"
+		
+			add_timed_idea = {
+    idea = SL_command_bonus
+    days = 720
+}
+			
+		create_corps_commander = {
+				name = "Than Tun"
+				gfx = "GFX_BRM_Gen_ThanTun"
+				traits = { commando jungle_rat }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 4
+				logistics_skill = 4
+			}	
+
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_white1
+		icon = GFX_communist_tank
+		relative_position_id = BUR_communist_mil_white
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_government= communism }
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_communist_mil_white }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_white1|"
+		add_doctrine_cost_reduction = {
+	cost_reduction = 0.5
+	uses = 2
+	category = land_doctrine
+}
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_white2
+		icon = GFX_communist_plane
+		relative_position_id = BUR_communist_mil_white
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_government= communism }
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_communist_mil_white }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_white2|"
+		add_doctrine_cost_reduction = {
+	cost_reduction = 0.5
+	uses = 2
+	category = air_doctrine
+}
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_white3
+		icon = GFX_communist_ship
+		relative_position_id = BUR_communist_mil_white
+		x = -4
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_government= communism }
+		available = { NOT = { has_war_with = ENG } }
+		available = { NOT = { has_war_with = SOV } }
+		prerequisite = { focus = BUR_communist_mil_white }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_white3|"
+		add_doctrine_cost_reduction = {
+	cost_reduction = 0.5
+	uses = 2
+	category = naval_doctrine
+}
+	}
+}
+
+####################################
+
+focus = {
+		id = BUR_communist_mil_red
+		icon = GFX_communist_army_05
+		relative_position_id = BUR_communist_mil
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		available = { has_completed_focus  = BUR_soe }
+		prerequisite = { focus = BUR_communist_mil }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_red|"
+			
+			
+add_timed_idea = {
+    idea = SL_infantry_bonus
+    days = 720
+
+		}
+
+			create_corps_commander = {
+				name = "Thakin Soe"
+				gfx = "GFX_BRM_Gen_Soe"
+				traits = { SL_redtiger }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 2
+				planning_skill = 3
+				logistics_skill = 3
+			}
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_red1
+		icon = GFX_communist_raid
+		relative_position_id = BUR_communist_mil_red
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_red }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_red1|"
+		add_ideas = comm_raider 
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_red2
+		icon = GFX_communist_army_03
+		relative_position_id = BUR_communist_mil_red
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_red }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_red2|"
+		add_ideas = sl_tractor_force 
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_red3
+		icon = GFX_red_panther
+		relative_position_id = BUR_communist_mil_red
+		x = 4
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_red }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_red3|" add_tech_bonus = {
+				name = special_forces_bonus
+				bonus = 2.0
+				uses = 2
+				technology = tech_special_forces
+			
+			}  }	
+}
+
+####################################
+
+focus = {
+		id = BUR_communist_mil_united
+		icon = GFX_goal_generic_dangerous_deal
+		relative_position_id = BUR_communist_mil_red
+		x = -2
+		y = 2
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_red 
+		focus = BUR_communist_mil_white }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_united|"
+		add_manpower = 9000
+
+		create_corps_commander = {
+				name = "Tin Mya"
+				gfx = "GFX_BRM_Gen_TinMya"
+				traits = { hill_fighter }
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				planning_skill = 4
+				logistics_skill = 4
+			}
+
+	}
+}
+
+focus = {
+		id = BUR_communist_mil3
+		icon = GFX_focus_prc_infiltration
+		relative_position_id = BUR_communist_mil_united
+		x = 1
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_united }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil3|"
+		add_tech_bonus = {
+				name = RAJ_lessons_of_the_great_war
+				bonus = 2.0
+				uses = 1
+				category = land_doctrine
+			}
+	}
+}
+focus = {
+		id = BUR_communist_mil4
+		icon = communist_army
+		relative_position_id = BUR_communist_mil_united
+		x = 1
+		y = 2
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil3 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil4|"
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 1000 producer = SOV }
+		add_tech_bonus = {
+				name = RAJ_commieguns
+				bonus = 1.0
+				uses = 2
+				category = infantry_weapons
+			} 
+	}
+}
+
+focus = {
+		id = BUR_communist_mil5
+		icon = GFX_focus_generic_provoke_border_clashes
+		relative_position_id = BUR_communist_mil_united
+		x = -1
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_united }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil5|"
+		add_tech_bonus = {
+				name = RAJ_army_motorization
+				bonus = 2.0
+				uses = 1
+				category = motorized_equipment
+			}
+	}
+}
+
+focus = {
+		id = BUR_communist_mil6
+		icon = GFX_focus_prc_agrarian_socialism
+		relative_position_id = BUR_communist_mil_united
+		x = -1
+		y = 2
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil5 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil6|"
+		add_ideas = RAJ_peoples_war
+	}
+}
+focus = {
+		id = BUR_communist_mil7
+		icon = GFX_goal_generic_attack_allies
+		relative_position_id = BUR_communist_mil_united
+		x = 0
+		y = 3
+		cost = 5
+		text_icon = comm_01_focus_style
+		
+		prerequisite = { focus = BUR_communist_mil6 
+		focus = BUR_communist_mil4 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil7|"
+		add_ideas = RAJ_no_retreat
+	}
+}
+
+focus = {
+		id = BUR_communist_troops_01
+		icon = GFX_communist_troops_01
+		relative_position_id = BUR_communist_mil_united
+		x = 3
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_united
+		 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_troops_01|"
+		add_ideas = SL_comm_troops_01
+	}
+}
+
+focus = {
+		id = BUR_communist_troops_02
+		icon = GFX_communist_troops_02
+		relative_position_id = BUR_communist_mil_united
+		x = 3
+		y = 2
+		cost = 10
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_troops_01
+			 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_troops_02|"
+		remove_ideas = SL_comm_troops_01
+		add_ideas = SL_comm_troops_02
+	}
+}
+
+focus = {
+		id = BUR_communist_troops_03
+		icon = GFX_communist_troops_03
+		relative_position_id = BUR_communist_mil_united
+		x = 3
+		y = 3
+		cost = 15
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_troops_02
+			 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_troops_03|"
+		remove_ideas = SL_comm_troops_02
+		add_ideas = SL_comm_troops_03
+	}
+}
+
+focus = {
+		id = BUR_communist_officers_01
+		icon = GFX_communist_officers_01
+		relative_position_id = BUR_communist_mil_united
+		x = -3
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_mil_united
+		 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_officers_01|"
+		add_ideas = SL_comm_officers_01
+	}
+}
+
+focus = {
+		id = BUR_communist_officers_02
+		icon = GFX_communist_officers_02
+		relative_position_id = BUR_communist_mil_united
+		x = -3
+		y = 2
+		cost = 10
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_officers_01
+			 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_officers_02|"
+		remove_ideas = SL_comm_officers_01
+		add_ideas = SL_comm_officers_02
+	}
+}
+
+focus = {
+		id = BUR_communist_officers_03
+		icon = GFX_communist_officers_03
+		relative_position_id = BUR_communist_mil_united
+		x = -3
+		y = 3
+		cost = 15
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_officers_02
+			 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_officers_03|"
+		remove_ideas = SL_comm_officers_02
+		add_ideas = SL_comm_officers_03
+	}
+}
+
+focus = {
+		id = BUR_communist_mil_plus
+		icon = GFX_red_peacock
+		relative_position_id = BUR_communist_mil_united
+		x = 0
+		y = 4
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BUR_communist_officers_03
+		focus = BUR_communist_mil7
+		focus = BUR_communist_troops_03
+		 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BUR_communist_mil_plus|"
+		add_ideas = BUR_communist_mil_plus
+	}
+}
+####################################################################
+####################################################################
+# ========== ECO  ============##################################
+####################################################################
+####################################################################
+
+focus = {
+		id = BRM_eco_reform
+		icon = GFX_focus_generic_treaty
+		text_icon = steel_01_focus_style
+		x = 5
+		y = 8
+		cost = 10
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_eco_reform|"
+	
+		add_ideas = WIH_eco_reform
+
+		random_owned_controlled_state = {
+			prioritize = { 422 }
+				
+				add_extra_state_shared_building_slots = 2
+				
+				
+			}
+		}
+	}
+
+focus = {
+		id = BRM_civ_inf1
+		icon = GFX_goal_generic_construction2
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 5
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_eco_reform }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_civ_inf1|"
+		422 = { 
+			IRON_DAWN_focus_infra_room_2 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 2
+			instant_build = yes
+			}
+			}
+		
+		}
+	}
+focus = {
+		id = BRM_civ_inf2
+		icon = GFX_goal_generic_construct_infrastructure
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_civ_inf1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_civ_inf2|"
+		422 = { 
+			IRON_DAWN_focus_infra_room_2 = yes
+			add_building_construction = {
+			type = infrastructure
+			level = 2
+			instant_build = yes
+			}
+			}	
+		}
+	}
+
+focus = {
+		id = BRM_lib_eco1
+		icon = GFX_focus_mex_privatisation
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = -3
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_eco_reform }
+		mutually_exclusive = { focus = BRM_nat_eco1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_lib_eco1|"
+		add_ideas = RAJ_foreign_investment
+		}
+	}
+
+focus = {
+		id = BRM_lib_eco2
+		icon = oil_trade
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = -3
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_lib_eco1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_lib_eco2|"
+		add_ideas = RAJ_market_oil
+		}
+	}
+
+focus = {
+		id = BRM_nat_eco1
+		icon = GFX_goal_generic_construct_civ_factory
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = -1
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_eco_reform }	
+		mutually_exclusive = { focus = BRM_lib_eco1 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_nat_eco1|"
+		add_ideas = RAJ_nationalize_industry
+		}
+	}
+
+focus = {
+		id = BRM_nat_eco2
+		icon = GFX_goal_generic_oil_refinery
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = -1
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_nat_eco1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_nat_eco2|"
+		add_ideas = RAJ_subz_oil 
+		}
+	}
+
+focus = {
+		id = BRM_mil_focus1
+		icon = GFX_goal_generic_construct_mil_factory
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 1
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_eco_reform }
+		mutually_exclusive = { focus = BRM_eco_focus1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_mil_focus1|"
+		random_owned_controlled_state = {
+			prioritize = { 422 }
+				limit = {
+					free_building_slots = {
+						building = arms_factory
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = arms_factory
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+		}
+	}
+focus = {
+		id = BRM_mil_focus2
+		icon = GFX_focus_research
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 1
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_mil_focus1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_mil_focus2|"
+		add_ideas = RAJ_govt_defco
+		}
+	}
+
+focus = {
+		id = BRM_eco_focus1
+		icon = GFX_goal_generic_construct_civ_factory
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 3
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_eco_reform }	
+		mutually_exclusive = { focus = BRM_mil_focus1 } 
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_eco_focus1|"
+		random_owned_controlled_state = {
+			prioritize = { 422 }
+				limit = {
+					free_building_slots = {
+						building = industrial_complex
+						size > 0
+						include_locked = yes
+					}
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = industrial_complex
+					level = 2
+					instant_build = yes
+				}
+				
+			}
+
+		}
+	}
+focus = {
+		id = BRM_eco_focus2
+		icon = GFX_goal_continuous_reduce_training_time
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_eco_focus1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_eco_focus2|"
+			add_ideas = RAJ_ppd
+
+		}
+	}
+
+#  ============ Enhance! ===========
+
+focus = {
+		id = BRM_research1
+		icon = GFX_focus_research2
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = -2
+		y = 3
+		cost = 10
+		prerequisite = { focus = BRM_lib_eco2
+			focus = BRM_nat_eco2 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_research1|"
+		add_research_slot = 1
+		}
+	}
+
+focus = {
+		id = BRM_research2
+		icon = GFX_focus_research2
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 3
+		y = 3
+		cost = 10
+		prerequisite = { focus = BRM_eco_focus2 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_research2|"
+		add_research_slot = 1
+		}
+	}
+
+focus = {
+		id = BRM_nuke
+		icon = nuclear_bomb
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = BRM_mil_focus2 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_nuke|"
+		add_tech_bonus = {
+				name = RAJ_nuclear
+				bonus = 1.0
+				uses = 1
+				category = nuclear
+			}
+		}
+	}
+# ============================== industrial ==================================
+
+focus = {
+		id = BRM_industrial_01
+		icon = GFX_industry_01
+		relative_position_id = BRM_eco_reform
+		x = -5
+		y = 1
+		cost = 5
+text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_eco_reform }
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_industrial_01|" 
+		add_ideas = SL_industrial_01
+		 }		
+	}
+focus = {
+		id = BRM_industrial_02
+		icon = GFX_industry_02
+		relative_position_id = BRM_eco_reform
+		x = -5
+		y = 2
+		cost = 10
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_industrial_01 }
+			
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_industrial_02|" 
+			
+		remove_ideas = SL_industrial_01
+		add_ideas = SL_industrial_02
+		 }		
+	}
+
+	focus = {
+		id = BRM_industrial_03
+		icon = GFX_industry_03
+		relative_position_id = BRM_eco_reform
+		x = -5
+		y = 3
+		cost = 20
+text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_industrial_02 }
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_industrial_03|" 
+		remove_ideas = SL_industrial_02	
+		add_ideas = SL_industrial_03
+			}	
+	}
+
+# ===============================================
+
+# ========== SOC REFORM  ============
+
+focus = {
+		id = BRM_soc_reform
+		icon = GFX_goal_generic_neutrality_focus
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_eco_reform
+		x = 12
+		y = 0
+		cost = 10
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_reform|"
+			add_ideas = WIH_soc_reform
+			random_owned_controlled_state = {
+			prioritize = { 996 }
+				
+				add_extra_state_shared_building_slots = 2
+				
+				
+			}
+		}
+	}
+
+focus = {
+		id = BRM_admin_01
+		icon = GFX_admin_01
+		relative_position_id = BRM_soc_reform
+		x = 4
+		y = 1
+		cost = 5
+text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_soc_reform }
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_admin_01|" 
+		add_ideas = SL_admin_01
+		 }		
+	}
+focus = {
+		id = BRM_admin_02
+		icon = GFX_admin_02
+		relative_position_id = BRM_soc_reform
+		x = 4
+		y = 2
+		cost = 10
+text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_admin_01 }
+			
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_admin_02|" 
+			
+		remove_ideas = SL_admin_01
+		add_ideas = SL_admin_02
+		 }		
+	}
+
+	focus = {
+		id = BRM_admin_03
+		icon = GFX_admin_03
+		relative_position_id = BRM_soc_reform
+		x = 4
+		y = 3
+		cost = 20
+text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_admin_02 }
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_admin_03|" 
+		remove_ideas = SL_admin_02	
+		add_ideas = SL_admin_03
+			}	
+	}
+
+focus = {
+		id = BRM_soc_1
+		icon = GFX_focus_generic_industry_3
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = -4
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_soc_reform }
+		mutually_exclusive = { focus = BRM_soc_3 } 	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_1|"
+			add_ideas = RAJ_women_factories
+
+		}
+	}
+focus = {
+		id = BRM_soc_2
+		icon = GFX_family_planning
+		relative_position_id = BRM_soc_reform
+		x = -4
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_soc_1 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_2|"
+			add_ideas = RAJ_pop_control
+
+		}
+	}
+
+focus = {
+		id = BRM_soc_3
+		icon = GFX_focus_generic_industry_2
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_soc_reform }
+		mutually_exclusive = { focus = BRM_soc_1 } 	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_3|"
+			add_ideas = RAJ_male_workforce
+
+		}
+	}
+focus = {
+		id = BRM_soc_4
+		icon = GFX_goal_generic_defence
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = -2
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_soc_3 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_4|"
+		add_ideas = RAJ_traditional
+
+		}
+	}
+
+focus = {
+		id = BRM_soc_5
+		icon = GFX_focus_hol_the_foundations_of_defense
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_soc_reform }	
+		mutually_exclusive = { focus = BRM_soc_7 } 
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_5|"
+			add_ideas = RAJ_free_press
+
+		}
+	}
+focus = {
+		id = BRM_soc_6
+		icon = treaty4
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_soc_5 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_6|"
+			add_stability = 0.1 
+
+		}
+	}
+
+focus = {
+		id = BRM_soc_7
+		icon = GFX_goal_generic_propaganda
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = BRM_soc_reform }	
+		mutually_exclusive = { focus = BRM_soc_5 } 
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_7|"
+			add_ideas = RAJ_govt_propaganda
+
+		}
+	}
+focus = {
+		id = BRM_soc_8
+		icon = GFX_secrets_act
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = BRM_soc_7 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_soc_8|"
+			add_ideas = RAJ_official_secrets_act
+
+		}
+	}
+############ Enhance2! ##############
+
+focus = {
+		id = BRM_egalitarian
+		icon = GFX_goal_continuous_boost_freedom
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = -3
+		y = 3
+		cost = 10
+		prerequisite = { focus = BRM_soc_2 }
+		prerequisite = {  focus = BRM_soc_6 }	
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_egalitarian|"
+			add_ideas = RAJ_egalitarian
+
+		}
+	}
+focus = {
+		id = BRM_total_war
+		icon = GFX_focus_generic_combined_arms
+		text_icon = steel_01_focus_style
+		relative_position_id = BRM_soc_reform
+		x = 1
+		y = 3
+		cost = 10
+		prerequisite = { focus = BRM_soc_4 }
+		prerequisite = { focus = BRM_soc_8 }
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_total_war|"
+			add_ideas = RAJ_total_war
+
+		}
+	}
+
+# ============================================================
+# ============================== expansion ==================================
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_expansion
+		icon = GFX_burma_rifles
+		
+		x = 73
+		y = 0
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = {  }
+		available = {
+		is_subject = no 		
+			}
+						
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_expansion|" 
+
+		set_rule = { can_create_factions = yes }
+		add_ideas = SL_geo_ambition }		
+	}
+
+focus = {
+		id = BRM_attack_andaman
+		icon = GFX_india_arrest
+		relative_position_id = BRM_expansion
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_expansion }
+
+		available = {
+		733 = {
+    owner = {
+        has_war_with = ROOT
+    }
+}
+		
+	
+	ships_in_area = { area = 101 size > 4 } 
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_andaman|" 
+		transfer_state = 733 	
+	}		
+	}	
+
+focus = {
+		id = BRM_attack_bangladesh
+		icon = GFX_bangladesh
+		relative_position_id = BRM_expansion
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_expansion }
+
+		available = {
+		is_subject = no
+		PAK = { owns_state = 430 } 
+		NOT = { country_exists = BAN }
+		has_completed_focus = BRM_expansion		
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		strength_ratio = {
+   			tag = PAK
+    		ratio > 3
+			}
+		always = no
+		}	
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_bangladesh|" 
+		PAK = { release = BAN	}
+			BAN = { transfer_state = 430 }
+			BAN = {
+				add_opinion_modifier = { target = BRM modifier = our_liberators }
+			}
+			PAK = {
+				add_opinion_modifier = { target = BRM modifier = large_decrease }
+			}
+			PAK = 
+			{ create_wargoal = {
+   			type = take_claimed_state
+    		target = BRM
+			} }
+			PAK = 
+			{ create_wargoal = {
+   			type = take_claimed_state
+    		target = BAN
+			} }
+	}		
+	}
+
+focus = {
+		id = BRM_attack_maldives
+		icon = GFX_maldives_icon_02
+		relative_position_id = BRM_expansion
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_expansion }
+
+		available = {
+		is_subject = no
+		ships_in_area = { area = 60 size > 4 } 
+		naval_strength_ratio = {
+    	tag = MLD
+    	ratio > 3
+		}
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = MLD
+    		ratio > 3
+			}	
+		}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_maldives|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = MLD
+			}
+		create_wargoal = {
+   			type = annex_everything
+    		target = MLD
+			}
+	}		
+	}
+
+focus = {
+		id = BRM_attack_lanka
+		icon = GFX_tiger_guns_01
+		relative_position_id = BRM_expansion
+		x = -4
+		y = 1
+		cost = 5
+		text_icon = steel_01_focus_style
+		prerequisite = { focus = BRM_expansion }
+
+		available = {
+		is_subject = no
+		
+		naval_strength_ratio = {
+    	tag = SRL
+    	ratio > 3
+		}
+		has_navy_size = {
+ 		   size > 9
+   		}		
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = SRL
+    		ratio > 3
+			}	
+		}	
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_lanka|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = SRL
+			}
+		create_wargoal = {
+   			type = annex_everything
+    		target = SRL
+			}	
+	}		
+	}
+
+focus = {
+		id = BRM_island_hopper
+		icon = GFX_trident_navy_02
+		relative_position_id = BRM_expansion
+		x = -1
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BRM_attack_lanka
+		focus = BRM_attack_maldives }
+		text_icon = steel_01_focus_style
+		available = { is_subject = no }
+		available = { ships_in_area = { area = 60 size > 2 } }
+		available = { ships_in_area = { area = 101 size > 2 } }
+		available = { ships_in_area = { area = 104 size > 2 } }
+		available = { OR = {
+				
+				controls_state = 422
+				controls_state = 281 
+				controls_state = 733 
+				SRL = { is_puppet_of = ROOT }
+				MLD = { is_puppet_of = ROOT }
+
+		}
+	}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_island_hopper|" 
+		
+			add_ideas = RAJ_island_hopper
+
+	}		
+	}
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_bay_of_bengal
+		icon = GFX_bay_of_bengal_01
+		relative_position_id = BRM_expansion
+		x = 1
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 40 }
+		prerequisite = { 
+		focus = BRM_attack_andaman
+	
+	}
+		text_icon = steel_01_focus_style
+		available = {
+			count_triggers = {
+				amount = 2
+				controls_state = 430
+				controls_state = 995
+				controls_state = 997
+				controls_state = 733
+				BAN = { is_puppet_of = ROOT }
+				BRM = { is_puppet_of = ROOT }
+				
+			}
+		}
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_bay_of_bengal|" 
+		
+		add_ideas = RAJ_bay_of_bengal
+		
+	}		
+	}
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_south_east_asia
+		icon = GFX_asean_01
+		relative_position_id = BRM_expansion
+		x = 6
+		y = 3
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_expansion }
+
+		available = {
+		
+		has_navy_size = {
+    size > 9
+    
+}
+
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_south_east_asia|" 
+	
+
+			add_timed_idea = {
+    idea = SL_se_campaign
+    days = 720
+
+		}
+
+	}		
+	}	
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_attack_siam
+		icon = GFX_attack_siam
+		relative_position_id = BRM_south_east_asia
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_south_east_asia }
+
+		available = {
+		is_subject = no
+		OR ={
+			is_neighbor_of = SIA 
+			ships_in_area = { area = 72 size > 9 }
+			ships_in_area = { area = 73 size > 9 } 
+   		}	
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = SIA
+    		ratio > 3
+			}	
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_siam|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = SIA
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = SIA
+			}	
+	}		
+	}	
+
+focus = {
+		id = BRM_break_indochina
+		icon = GFX_indochina_01
+		relative_position_id = BRM_south_east_asia
+		x = 0
+		y = 2
+		cost = 10
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_attack_siam }
+
+		available = {
+		has_political_power > 299
+		has_war_with = FRA
+		NOT = { country_exists = CAM }
+		NOT = { country_exists = LAO }
+		NOT = { country_exists = VIN }
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = FRA
+    		ratio > 3
+			}	
+		}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_break_indochina|" 
+		add_political_power = -300
+		FRA = {
+				add_opinion_modifier = { target = ROOT modifier = large_decrease }
+			}
+		FRA = { release = CAM }
+		FRA = { release = LAO }
+		FRA = { release = VIN }
+		
+
+	}		
+	}
+
+focus = {
+		id = BRM_attack_cambodia
+		icon = GFX_temple_speech_02
+		relative_position_id = BRM_break_indochina
+		x = 0
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_break_indochina }
+
+		available = {
+		is_subject = no
+		country_exists = CAM
+		OR ={
+			is_neighbor_of = CAM 
+			ships_in_area = { area = 73 size > 9 }
+   		}	
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = CAM
+    		ratio > 3
+			}	
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_cambodia|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = CAM
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = CAM
+			}	
+	}		
+	}
+
+focus = {
+		id = BRM_attack_laos
+		icon = GFX_riots_icon
+		relative_position_id = BRM_break_indochina
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_break_indochina }
+
+		available = {
+		is_subject = no
+		country_exists = LAO
+		is_neighbor_of = LAO 
+			
+   		
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = LAO
+    		ratio > 3
+			}	
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_laos|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = LAO
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = LAO
+			}	
+	}		
+	}
+
+focus = {
+		id = BRM_attack_viet
+		icon = GFX_champa_01
+		relative_position_id = BRM_break_indochina
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_break_indochina }
+
+		available = {
+		is_subject = no
+		country_exists = VIN
+		OR ={
+			is_neighbor_of = VIN 
+			ships_in_area = { area = 75 size > 9 }
+   		}	
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = VIN
+    		ratio > 3
+			}	
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_viet|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = VIN
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = VIN
+			}	
+	}		
+	}
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_attack_malay
+		icon = GFX_mic_gold
+		relative_position_id = BRM_south_east_asia
+		x = 2
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_south_east_asia }
+
+		available = {
+		is_subject = no
+		OR ={
+			is_neighbor_of = MAL 
+			ships_in_area = { area = 72 size > 9 }
+			ships_in_area = { area = 75 size > 9 } 
+   		}	
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		has_idea_with_trait = SL_subterfuge_specialist
+		strength_ratio = {
+   			tag = MAL
+    		ratio > 3
+			}	
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_malay|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = MAL
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = MAL
+			}	
+	}		
+	}
+
+focus = {
+		id = BRM_attack_east_indies
+		icon = GFX_lumber_02
+		relative_position_id = BRM_south_east_asia
+		x = -2
+		y = 1
+		cost = 5
+		text_icon = dharm_01_focus_style
+		prerequisite = { focus = BRM_south_east_asia }
+
+		available = {
+		is_subject = no
+		OR ={
+			ships_in_area = { area = 93 size > 9 }
+			ships_in_area = { area = 99 size > 9 } 
+			ships_in_area = { area = 92 size > 9 } 
+   		}
+   		naval_strength_ratio = {
+    	tag = INS
+    	ratio > 3
+		}	
+		OR ={
+		has_idea_with_trait = SL_warmonger
+		strength_ratio = {
+   			tag = INS
+    		ratio > 3
+			}
+
+		}
+		
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_attack_east_indies|" 
+		create_wargoal = {
+   			type = annex_everything
+    		target = INS
+			}
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = INS
+			}	
+	}		
+	}
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+# ============================================================ 
+##############################################################
+# ============================================================
+
+focus = {
+		id = BRM_taming_the_dragon
+		icon = GFX_chinese_dragon_02
+		relative_position_id = BRM_expansion
+		x = -6
+		y = 3
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BRM_expansion 
+			
+			}
+
+		available = {
+		
+		OR = {
+			is_neighbor_of = CHI
+			is_neighbor_of = PRC
+			is_neighbor_of = YUN
+			is_neighbor_of = SIK
+			is_neighbor_of = XSM
+			is_neighbor_of = GXC
+		}	
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = CHI
+    		ratio > 2
+			}
+			strength_ratio = { 
+   			tag = PRC
+    		ratio > 2
+			}
+		}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_taming_the_dragon|" 
+		add_timed_idea = {
+		idea = BRM_taming_the_dragon
+		days = 720
+		}
+	}		
+	}
+
+focus = {
+		id = BRM_china_01
+		icon = GFX_chinese_yunnan
+		relative_position_id = BRM_taming_the_dragon
+		x = -3
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BRM_taming_the_dragon 
+			
+			}
+
+		available = {
+			
+		is_neighbor_of = YUN
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = YUN
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_01|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = YUN
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = YUN
+			}
+	}		
+	}
+
+focus = {
+		id = BRM_china_02
+		icon = GFX_chinese_coins_02
+		relative_position_id = BRM_taming_the_dragon
+		x = -1
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BRM_taming_the_dragon 
+			
+			}
+
+		available = {
+			
+		is_neighbor_of = GXC
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = GXC
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_02|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = GXC
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = GXC
+			}
+	}		
+	}
+
+focus = {
+		id = BRM_china_03
+		icon = GFX_chinese_sinkiang
+		relative_position_id = BRM_taming_the_dragon
+		x = 1
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BRM_taming_the_dragon 
+			
+			}
+
+		available = {
+			
+		is_neighbor_of = SIK
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = SIK
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_03|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = SIK
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = SIK
+			}
+	}			
+	}	
+
+focus = {
+		id = BRM_china_04
+		icon = GFX_chinese_ma_clique
+		relative_position_id = BRM_taming_the_dragon
+		x = 3
+		y = 1
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { focus = BRM_taming_the_dragon 
+			
+			}
+
+		available = {
+			
+		is_neighbor_of = XSM
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = XSM
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_04|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = XSM
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = XSM
+			}
+	}		
+	}
+
+focus = {
+		id = BRM_china_05
+		icon = GFX_chinese_nat
+		relative_position_id = BRM_taming_the_dragon
+		x = -2
+		y = 2
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { 
+		
+		
+			
+			focus = BRM_china_01
+			focus = BRM_china_02
+		
+			}
+
+		available = {
+			
+		is_neighbor_of = CHI
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = CHI
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_05|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = CHI
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = CHI
+			}
+	}	
+	}
+
+focus = {
+		id = BRM_china_06
+		icon = GFX_chinese_ccp
+		relative_position_id = BRM_taming_the_dragon
+		x = 2
+		y = 2
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = { 
+			focus = BRM_china_03
+			focus = BRM_china_04
+			}
+
+		available = {
+			
+		is_neighbor_of = PRC
+		OR = {
+			has_idea_with_trait = SL_warmonger
+			has_idea_with_trait = SL_subterfuge_specialist
+			strength_ratio = { 
+   			tag = PRC
+    		ratio > 3
+			}
+		}
+	}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_china_06|" 
+		create_wargoal = {
+   			type = puppet_wargoal_focus
+    		target = PRC
+			}
+			
+		create_wargoal = {
+   			type = annex_everything
+    		target = PRC
+			}
+	}	
+	}
+
+focus = {
+		id = BRM_mandate_of_heaven
+		icon = GFX_mandate_of_heaven
+		relative_position_id = BRM_taming_the_dragon
+		x = 0
+		y = 3
+		cost = 5
+		text_icon = comm_01_focus_style
+		prerequisite = {
+		
+			
+			focus = BRM_china_05
+			focus = BRM_china_06
+		}
+		available = {
+			
+		count_triggers = {
+		amount = 6
+		controls_state = 613
+		controls_state = 592
+		controls_state = 622
+		controls_state = 617
+		controls_state = 754
+		controls_state = 608
+		controls_state = 605
+		controls_state = 615
+		controls_state = 594
+		controls_state = 595
+		controls_state = 325
+	
+		}
+		}
+		
+		completion_reward = { log = "IDW|F|[Root.GetTag]|BRM_mandate_of_heaven|" 
+			add_unit_bonus = {
+  infantry = {
+    soft_attack = 0.05
+    hard_attack = 0.05
+  }
+
+}
+			add_timed_idea = {
+    idea = political_advantage
+    days = 720
+
+		}
+		
+	}		
+	}
+
+	
+# ================================= End =====================================
+
+}

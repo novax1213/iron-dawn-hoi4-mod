@@ -1,0 +1,2916 @@
+focus_tree = {
+	id = iron_dawn_cuba_tree
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			original_tag = CUB
+		}
+	}
+	continuous_focus_position = { x = 100 y = 2100 }
+
+	focus = {
+		id = CUB_the_foreign_refugees_act
+		icon = GFX_focus_id_CUB_the_foreign_refugees_act
+		x = 23
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_foreign_refugees_act|"
+			add_stability = 0.1 add_war_support = 0.1 add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_american_sleeper_cells
+		icon = GFX_focus_id_CUB_american_sleeper_cells
+		x = 45
+		y = 17
+		cost = 10
+		prerequisite = { focus = CUB_propose_axis_expansions_into_the_caribbean }
+		prerequisite = { focus = CUB_expand_airports }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_american_sleeper_cells|"
+			USA = { add_timed_idea = { idea = CUB_id_foreign_sleeper_cells days = 425 } }
+		}
+	}
+
+	focus = {
+		id = CUB_expand_airports
+		icon = GFX_goal_generic_air_bomber
+		x = 43
+		y = 16
+		cost = 10
+		prerequisite = { focus = CUB_honorarium_for_large_families }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_expand_airports|"
+			add_ideas = CUB_id_expansion_of_air_travel
+		}
+	}
+
+	focus = {
+		id = CUB_propose_axis_expansions_into_the_caribbean
+		icon = GFX_focus_id_CUB_propose_axis_expansions_into_the_caribbean
+		x = 47
+		y = 16
+		cost = 10
+		prerequisite = { focus = CUB_honorarium_for_large_families }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_propose_axis_expansions_into_the_caribbean|"
+			if = { limit = { HAI = { exists = yes is_subject = no } } HAI = { country_event = { id = iron_dawn_cuba.3 days = 1 } } } if = { limit = { DOM = { exists = yes is_subject = no } } DOM = { country_event = { id = iron_dawn_cuba.3 days = 1 } } } if = { limit = { GER = { is_faction_leader = yes } ELS = { exists = yes is_ai = yes is_in_faction = no is_subject = no } } GER = { add_to_faction = ELS } } if = { limit = { GER = { is_faction_leader = yes } VEN = { exists = yes is_ai = yes is_in_faction = no is_subject = no } } GER = { add_to_faction = VEN } }
+		}
+	}
+
+	focus = {
+		id = CUB_honorarium_for_large_families
+		icon = GFX_focus_id_CUB_honorarium_for_large_families
+		x = 45
+		y = 15
+		cost = 10
+		prerequisite = { focus = CUB_enlarge_weapon_caches }
+		prerequisite = { focus = CUB_prepare_for_a_blockade }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_honorarium_for_large_families|"
+			add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_the_central_american_spring
+		icon = GFX_focus_id_CUB_the_central_american_spring
+		x = 40
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_therevolutionelsewhere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_central_american_spring|"
+			GUA = { add_timed_idea = { idea = internationalism days = 180 } } HON = { add_timed_idea = { idea = internationalism days = 720 } } ELS = { add_timed_idea = { idea = internationalism days = 720 } } NIC = { add_timed_idea = { idea = internationalism days = 720 } } COS = { add_timed_idea = { idea = internationalism days = 720 } } PAN = { add_timed_idea = { idea = internationalism days = 720 } }
+		}
+	}
+
+	focus = {
+		id = CUB_temporary_government_shutdown
+		icon = GFX_focus_id_CUB_temporary_government_shutdown
+		x = 2
+		y = 5
+		cost = 10
+		prerequisite = { focus = CUB_cuban_new_deal }
+		mutually_exclusive = { focus = CUB_thepostgomezliberalscene }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_temporary_government_shutdown|"
+			add_timed_idea = { idea = CUB_id_temporary_government_closure days = 70 } news_event = { id = political_turmoil_in_cuba.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_ultranationalist_takeover
+		icon = GFX_focus_id_CUB_ultranationalist_takeover
+		x = 45
+		y = 11
+		cost = 3
+		prerequisite = { focus = CUB_diplomaticvisittoasuncion }
+		prerequisite = { focus = CUB_open_up_to_german_trade }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_ultranationalist_takeover|"
+			promote_character = CUB_wenceslao_carmona
+		}
+	}
+
+	focus = {
+		id = CUB_1936_cuban_election
+		icon = GFX_focus_id_CUB_1936_cuban_election
+		x = 23
+		y = 0
+		cost = 1
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_1936_cuban_election|"
+			country_event = { id = election_of_1936.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_liberal_victory
+		icon = GFX_focus_id_CUB_liberal_victory
+		x = 5
+		y = 1
+		cost = 4
+		prerequisite = { focus = CUB_1936_cuban_election }
+		mutually_exclusive = { focus = CUB_establish_an_electoral_commission focus = CUB_national_conservative_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_liberal_victory|"
+			promote_character = CUB_miguel_mariano_gomez
+		}
+	}
+
+	focus = {
+		id = CUB_national_conservative_victory
+		icon = GFX_focus_id_CUB_national_conservative_victory
+		x = 23
+		y = 1
+		cost = 4
+		prerequisite = { focus = CUB_1936_cuban_election }
+		mutually_exclusive = { focus = CUB_establish_an_electoral_commission focus = CUB_liberal_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_national_conservative_victory|"
+			promote_character = CUB_mario_garcia_menocal
+		}
+	}
+
+	focus = {
+		id = CUB_establish_an_electoral_commission
+		icon = GFX_focus_id_CUB_establish_an_electoral_commission
+		x = 42
+		y = 1
+		cost = 5
+		prerequisite = { focus = CUB_1936_cuban_election }
+		mutually_exclusive = { focus = CUB_liberal_victory focus = CUB_national_conservative_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_establish_an_electoral_commission|"
+			add_political_power = 50
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_support_republican_spain
+		icon = GFX_focus_spr_war_of_independence
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_liberal_victory focus = CUB_national_conservative_victory }
+		mutually_exclusive = { focus = CUB_support_the_franco_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SPR = { exists = yes has_war = yes } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_support_republican_spain|"
+			add_popularity = { ideology = democratic popularity = 0.05 } add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_support_the_franco_regime
+		icon = GFX_focus_spa_caudillo_of_spain
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_liberal_victory focus = CUB_national_conservative_victory }
+		mutually_exclusive = { focus = CUB_support_republican_spain }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SPA = { exists = yes } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_support_the_franco_regime|"
+			add_popularity = { ideology = fascism popularity = 0.05 } add_popularity = { ideology = neutrality popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_house_spanish_riches
+		icon = GFX_focus_intervention_spain_republic
+		x = 13
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_support_republican_spain }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_house_spanish_riches|"
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_adjust_military_tactics
+		icon = GFX_goal_generic_navy_doctrines_tactics
+		x = 17
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_support_the_franco_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_adjust_military_tactics|"
+			army_experience = 35 navy_experience = 35 air_experience = 35 add_command_power = 100 SPA = { army_experience = 35 navy_experience = 35 air_experience = 35 add_command_power = 100 }
+		}
+	}
+
+	focus = {
+		id = CUB_formally_back_francoist_spain
+		icon = GFX_focus_id_CUB_formally_back_francoist_spain
+		x = 17
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_adjust_military_tactics }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_formally_back_francoist_spain|"
+			add_stability = 0.03 SPA = { add_stability = 0.1 add_war_support = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_panhispanic_enlistment_act
+		icon = GFX_focus_id_CUB_panhispanic_enlistment_act
+		x = 13
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_house_spanish_riches }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_panhispanic_enlistment_act|"
+			SPR = { add_manpower = 20000 }
+		}
+	}
+
+	focus = {
+		id = CUB_state_messaging_in_emergencies_act
+		icon = GFX_focus_TUR_ratify_the_six_arrows
+		x = 21
+		y = 2
+		cost = 10
+		prerequisite = { focus = CUB_national_conservative_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_state_messaging_in_emergencies_act|"
+			add_stability = 0.01 add_political_power = 200
+		}
+	}
+
+	focus = {
+		id = CUB_limitbatistasinfluence
+		icon = GFX_focus_id_CUB_limitbatistasinfluence
+		x = 25
+		y = 2
+		cost = 10
+		prerequisite = { focus = CUB_national_conservative_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_limitbatistasinfluence|"
+			remove_ideas = CUB_id_leftaligned_batista
+		}
+	}
+
+	focus = {
+		id = CUB_crackdown_on_progressivism
+		icon = GFX_focus_id_CUB_crackdown_on_progressivism
+		x = 21
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_state_messaging_in_emergencies_act }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_crackdown_on_progressivism|"
+			add_stability = -0.04 add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_power_to_the_people
+		icon = GFX_focus_id_CUB_power_to_the_people
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_liberal_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_power_to_the_people|"
+			add_ideas = CUB_id_promises_to_the_people
+		}
+	}
+
+	focus = {
+		id = CUB_demilitarization_program
+		icon = GFX_focus_id_CUB_demilitarization_program
+		x = 3
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_liberal_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_demilitarization_program|"
+			add_ideas = CUB_id_demilitarization
+		}
+	}
+
+	focus = {
+		id = CUB_reach_out_to_batista
+		icon = GFX_focus_id_CUB_reach_out_to_batista
+		x = 7
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_liberal_victory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_reach_out_to_batista|"
+			add_stability = 0.03 add_war_support = 0.02
+		}
+	}
+
+	focus = {
+		id = CUB_officially_side_with_ethiopia
+		icon = GFX_focus_id_CUB_officially_side_with_ethiopia
+		x = 3
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_demilitarization_program }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_officially_side_with_ethiopia|"
+			add_popularity = { ideology = democratic popularity = 0.05 } ETH = { add_popularity = { ideology = democratic popularity = 0.05 } add_war_support = 0.03 }
+		}
+	}
+
+	focus = {
+		id = CUB_trip_to_washington
+		icon = GFX_focus_id_CUB_trip_to_washington
+		x = 5
+		y = 3
+		cost = 10
+		prerequisite = { focus = CUB_power_to_the_people }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_trip_to_washington|"
+			add_stability = 0.05 add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_cabinet_reshuffling
+		icon = GFX_focus_id_CUB_cabinet_reshuffling
+		x = 7
+		y = 3
+		cost = 10
+		prerequisite = { focus = CUB_reach_out_to_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_cabinet_reshuffling|"
+			add_ideas = CUB_id_bipartisan_government_efforts
+		}
+	}
+
+	focus = {
+		id = CUB_cuban_new_deal
+		icon = GFX_focus_id_CUB_cuban_new_deal
+		x = 5
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_officially_side_with_ethiopia }
+		prerequisite = { focus = CUB_trip_to_washington }
+		prerequisite = { focus = CUB_cabinet_reshuffling }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_cuban_new_deal|"
+			add_ideas = CUB_id_the_cuban_new_deal
+		}
+	}
+
+	focus = {
+		id = CUB_thepostgomezliberalscene
+		icon = GFX_focus_id_CUB_thepostgomezliberalscene
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_cuban_new_deal }
+		mutually_exclusive = { focus = CUB_temporary_government_shutdown }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_thepostgomezliberalscene|"
+			promote_character = CUB_federico_laredo_bru
+		}
+	}
+
+	focus = {
+		id = CUB_deal_with_batista
+		icon = GFX_focus_id_CUB_deal_with_batista
+		x = 2
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_temporary_government_shutdown }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_deal_with_batista|"
+			country_event = { id = dealing_with_mr_batista.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_incorporate_the_red_cross
+		icon = GFX_focus_id_CUB_incorporate_the_red_cross
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_support_republican_spain focus = CUB_support_the_franco_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_incorporate_the_red_cross|"
+			add_stability = 0.03 add_war_support = 0.05 army_experience = 55
+		}
+	}
+
+	focus = {
+		id = CUB_farmruralprograms
+		icon = GFX_focus_id_CUB_farmruralprograms
+		x = 0
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_deal_with_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_farmruralprograms|"
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CUB_continued_electrification
+		icon = GFX_focus_id_CUB_continued_electrification
+		x = 0
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_farmruralprograms }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_continued_electrification|"
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CUB_open_loan_offices
+		icon = GFX_focus_id_CUB_open_loan_offices
+		x = 0
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_continued_electrification }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_open_loan_offices|"
+			add_stability = 0.04
+		}
+	}
+
+	focus = {
+		id = CUB_cool_the_leftist_rhetoric
+		icon = GFX_focus_spr_crush_the_revolution
+		x = 10
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_thepostgomezliberalscene }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_cool_the_leftist_rhetoric|"
+			add_ideas = CUB_id_backtrack_from_radicalism
+		}
+	}
+
+	focus = {
+		id = CUB_appease_the_united_states
+		icon = GFX_focus_id_CUB_appease_the_united_states
+		x = 12
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_cool_the_leftist_rhetoric }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_appease_the_united_states|"
+			add_stability = 0.03 add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CUB_join_america
+		icon = GFX_focus_attack_germany
+		x = 12
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_appease_the_united_states }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { USA = { has_war_with = GER } }
+		bypass = { USA = { has_war = no } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_join_america|"
+			USA = { country_event = { id = cuba_offers_to_join_our_cause.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_the_caribbean_economic_union
+		icon = GFX_focus_fra_devalue_the_franc
+		x = 2
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_remove_restrictions_on_communist_groups }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_caribbean_economic_union|"
+			add_ideas = CUB_id_caribbean_economic_union DOM = { country_event = { id = cuba_invites_us_to_a_regional_trade_offer.1 days = 1 } } HAI = { country_event = { id = cuba_invites_us_to_a_regional_trade_offer.1 days = 1 } } VEN = { country_event = { id = cuba_invites_us_to_a_regional_trade_offer.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_cuban_neutrality
+		icon = GFX_goal_generic_neutrality_focus
+		x = 2
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_deal_with_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_cuban_neutrality|"
+			add_war_support = -0.1
+		}
+	}
+
+	focus = {
+		id = CUB_back_caribbean_independence_efforts
+		icon = GFX_focus_id_CUB_back_caribbean_independence_efforts
+		x = 4
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_deal_with_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_back_caribbean_independence_efforts|"
+			ENG = { country_event = { id = cuba_pleads_for_caribbean_self_rule.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_the_end_of_segregation
+		icon = GFX_focus_id_CUB_the_end_of_segregation
+		x = 2
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_cuban_neutrality }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_end_of_segregation|"
+			remove_ideas = CUB_id_segregated_nation
+		}
+	}
+
+	focus = {
+		id = CUB_corporate_regulation
+		icon = GFX_focus_id_CUB_corporate_regulation
+		x = 2
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_the_end_of_segregation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_corporate_regulation|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_accept_refugees
+		icon = GFX_focus_id_CUB_accept_refugees
+		x = 4
+		y = 9
+		cost = 5
+		prerequisite = { focus = CUB_back_caribbean_independence_efforts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_accept_refugees|"
+			add_ideas = CUB_id_refugee_arrivals
+		}
+	}
+
+	focus = {
+		id = CUB_remove_restrictions_on_communist_groups
+		icon = GFX_focus_id_CUB_remove_restrictions_on_communist_groups
+		x = 2
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_open_loan_offices }
+		prerequisite = { focus = CUB_corporate_regulation }
+		prerequisite = { focus = CUB_accept_refugees }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_remove_restrictions_on_communist_groups|"
+			add_popularity = { ideology = communism popularity = 0.12 } add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = CUB_the_havana_defensive_treaty
+		icon = GFX_focus_id_CUB_the_havana_defensive_treaty
+		x = 2
+		y = 12
+		cost = 10
+		prerequisite = { focus = CUB_the_caribbean_economic_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { is_in_faction = no }
+		bypass = { is_in_faction = yes }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_havana_defensive_treaty|"
+			set_rule = { can_create_factions = yes } create_faction_from_template = { template = faction_template_defensive_democratic name = CUB_havana_defensive_treaty } DOM = { country_event = { id = cuba_invites_us_to_a_defensive_treaty.1 days = 1 } } HAI = { country_event = { id = cuba_invites_us_to_a_defensive_treaty.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_propose_an_invasion_of_spain
+		icon = GFX_focus_id_CUB_propose_an_invasion_of_spain
+		x = 12
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_join_america }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		bypass = { OR = { NOT = { country_exists = SPA } SPA = { has_government = democratic } } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_propose_an_invasion_of_spain|"
+			if = { limit = { country_exists = SPA NOT = { is_in_faction_with = SPA } } create_wargoal = { type = puppet_wargoal_focus target = SPA } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_foreign_wartime_industries
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 10
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_wartime_occupation_of_caribbean_colonies }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_foreign_wartime_industries|"
+			add_offsite_building = { type = arms_factory level = 1 } add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_wartime_occupation_of_caribbean_colonies
+		icon = GFX_goal_generic_improve_relations
+		x = 10
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_cool_the_leftist_rhetoric }
+		prerequisite = { focus = CUB_social_welfare_acts }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		available = { ENG = { has_war = yes } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_wartime_occupation_of_caribbean_colonies|"
+			ENG = { country_event = { id = wartime_transfer_of_british_colonies.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_limited_working_hours
+		icon = GFX_focus_id_CUB_limited_working_hours
+		x = 6
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_social_welfare_acts focus = CUB_deal_with_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_limited_working_hours|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_social_welfare_acts
+		icon = GFX_focus_mex_privatisation
+		x = 8
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_cool_the_leftist_rhetoric focus = CUB_deal_with_batista }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_social_welfare_acts|"
+			add_ideas = CUB_id_social_welfare
+		}
+	}
+
+	focus = {
+		id = CUB_depose_the_dominican_republic
+		icon = GFX_focus_id_CUB_depose_the_dominican_republic
+		x = 8
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_wartime_occupation_of_caribbean_colonies }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_depose_the_dominican_republic|"
+			if = { limit = { HAI = { exists = yes is_subject = no } } HAI = { country_event = { id = iron_dawn_cuba.3 days = 1 } } } if = { limit = { DOM = { exists = yes is_subject = no } } DOM = { country_event = { id = iron_dawn_cuba.3 days = 1 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_depose_el_salvador
+		icon = GFX_focus_id_CUB_depose_el_salvador
+		x = 8
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_depose_the_dominican_republic }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_depose_el_salvador|"
+			if = { limit = { country_exists = ELS NOT = { is_in_faction_with = ELS } } create_wargoal = { type = puppet_wargoal_focus target = ELS } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_the_transfer_to_batista
+		icon = GFX_focus_id_CUB_the_transfer_to_batista
+		x = 10
+		y = 12
+		cost = 10
+		prerequisite = { focus = CUB_1940_constitutional_convention }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_transfer_to_batista|"
+			country_event = { id = batista_wins_the_1940_election.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_havana_state_radio
+		icon = GFX_focus_id_CUB_havana_state_radio
+		x = 19
+		y = 3
+		cost = 10
+		prerequisite = { focus = CUB_state_messaging_in_emergencies_act }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_havana_state_radio|"
+			add_ideas = CUB_id_havana_state_radio
+		}
+	}
+
+	focus = {
+		id = CUB_1940_constitutional_convention
+		icon = GFX_focus_id_CUB_1940_constitutional_convention
+		x = 10
+		y = 11
+		cost = 20
+		prerequisite = { focus = CUB_propose_an_invasion_of_spain }
+		prerequisite = { focus = CUB_foreign_wartime_industries }
+		prerequisite = { focus = CUB_depose_el_salvador }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { date > 1940.1.1 }
+		select_effect = { add_timed_idea = { idea = CUB_id_1940_convention days = 140 } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_1940_constitutional_convention|"
+			
+		}
+	}
+
+	focus = {
+		id = CUB_the_batista_regime
+		icon = GFX_focus_id_CUB_the_batista_regime
+		x = 49
+		y = 3
+		cost = 2
+		prerequisite = { focus = CUB_military_coup }
+		mutually_exclusive = { focus = CUB_request_international_mediation }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_batista_regime|"
+			if = { limit = { NOT = { has_government = fascism } } set_politics = { ruling_party = fascism elections_allowed = no } promote_character = CUB_fulgencio_batista } if = { limit = { has_idea = CUB_id_leftaligned_batista } remove_ideas = CUB_id_leftaligned_batista } add_war_support = 0.03 add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_caribbean_allies
+		icon = GFX_goal_generic_alliance
+		x = 23
+		y = 3
+		cost = 10
+		prerequisite = { focus = CUB_state_messaging_in_emergencies_act }
+		prerequisite = { focus = CUB_limitbatistasinfluence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_caribbean_allies|"
+			ELS = { country_event = { id = cuban_el_salvador_pact.1 days = 1 } } VEN = { country_event = { id = cuban_venezuelan_pact.1 days = 1 } } DOM = { country_event = { id = cuban_dominican_pact.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_fill_the_military_roles
+		icon = GFX_focus_generic_military_academy
+		x = 25
+		y = 3
+		cost = 10
+		prerequisite = { focus = CUB_limitbatistasinfluence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_fill_the_military_roles|"
+			add_political_power = 220 add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = CUB_anticommunist_militias
+		icon = GFX_focus_id_CUB_anticommunist_militias
+		x = 20
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_havana_state_radio }
+		prerequisite = { focus = CUB_caribbean_allies }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_anticommunist_militias|"
+			add_popularity = { ideology = communism popularity = -0.2 } add_manpower = 15000 add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_american_guarantees
+		icon = GFX_focus_id_CUB_american_guarantees
+		x = 23
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_caribbean_allies }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_american_guarantees|"
+			if = { limit = { USA = { exists = yes } } USA = { give_guarantee = ROOT } }
+		}
+	}
+
+	focus = {
+		id = CUB_ban_progressive_parties
+		icon = GFX_focus_id_CUB_ban_progressive_parties
+		x = 22
+		y = 5
+		cost = 10
+		prerequisite = { focus = CUB_anticommunist_militias }
+		prerequisite = { focus = CUB_american_guarantees }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_ban_progressive_parties|"
+			add_stability = -0.15
+		}
+	}
+
+	focus = {
+		id = CUB_ultimatum_to_haiti
+		icon = GFX_focus_id_CUB_ultimatum_to_haiti
+		x = 22
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_ultimatum_to_haiti|"
+			if = { limit = { HAI = { exists = yes is_subject = no } } HAI = { country_event = { id = iron_dawn_cuba.3 days = 1 } } } if = { limit = { DOM = { exists = yes is_subject = no } } DOM = { country_event = { id = iron_dawn_cuba.3 days = 1 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_purchase_belize
+		icon = GFX_focus_eng_the_sun_never_sets
+		x = 26
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		mutually_exclusive = { focus = CUB_seize_belize }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_purchase_belize|"
+			ENG = { country_event = { id = cuba_wants_to_buy_belize.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_seize_belize
+		icon = GFX_focus_attack_britain
+		x = 28
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		mutually_exclusive = { focus = CUB_purchase_belize }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		will_lead_to_war_with = ENG
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_seize_belize|"
+			if = { limit = { country_exists = ENG NOT = { is_in_faction_with = ENG } } create_wargoal = { type = puppet_wargoal_focus target = ENG } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_purchase_the_bahamas
+		icon = GFX_focus_id_CUB_purchase_the_bahamas
+		x = 25
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_purchase_belize }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_purchase_the_bahamas|"
+			ENG = { country_event = { id = cuba_wants_to_buy_the_bahamas.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_purchase_jamaica
+		icon = GFX_focus_id_CUB_purchase_jamaica
+		x = 27
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_purchase_belize }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_purchase_jamaica|"
+			ENG = { country_event = { id = cuba_wants_to_buy_jamaica.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_purchase_puerto_rico
+		icon = GFX_focus_id_CUB_purchase_puerto_rico
+		x = 20
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_purchase_puerto_rico|"
+			USA = { country_event = { id = cuba_wants_to_buy_puerto_rico.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_emergency_service_act
+		icon = GFX_focus_generic_manpower
+		x = 25
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_fill_the_military_roles }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { has_war = yes }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_emergency_service_act|"
+			add_stability = -0.1 add_manpower = 200000
+		}
+	}
+
+	focus = {
+		id = CUB_popular_revolution
+		icon = GFX_focus_por_workers_of_iberia
+		x = 35
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_establish_an_electoral_commission }
+		mutually_exclusive = { focus = CUB_military_coup }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_popular_revolution|"
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_military_coup
+		icon = GFX_goal_generic_political_pressure
+		x = 49
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_establish_an_electoral_commission }
+		mutually_exclusive = { focus = CUB_popular_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_military_coup|"
+			set_politics = { ruling_party = fascism elections_allowed = no } promote_character = CUB_fulgencio_batista remove_ideas = CUB_id_leftaligned_batista add_ideas = CUB_id_militaristic_batista
+		}
+	}
+
+	focus = {
+		id = CUB_suspend_the_1940_constitution
+		icon = GFX_focus_id_CUB_suspend_the_1940_constitution
+		x = 47
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_the_batista_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_completed_focus = CUB_1940_constitutional_convention }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_suspend_the_1940_constitution|"
+			add_stability = -0.05 add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_dissolve_the_cuban_congress
+		icon = GFX_focus_id_CUB_dissolve_the_cuban_congress
+		x = 49
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_the_batista_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_dissolve_the_cuban_congress|"
+			add_stability = -0.05 add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_martial_law
+		icon = GFX_focus_id_CUB_martial_law
+		x = 51
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_the_batista_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_martial_law|"
+			add_popularity = { ideology = fascism popularity = 0.05 } add_stability = -0.1
+		}
+	}
+
+	focus = {
+		id = CUB_lobby_for_international_support
+		icon = GFX_focus_id_CUB_lobby_for_international_support
+		x = 50
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_dissolve_the_cuban_congress }
+		prerequisite = { focus = CUB_martial_law }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_lobby_for_international_support|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_issue_bans_on_the_opposition
+		icon = GFX_focus_spr_crush_the_revolution
+		x = 48
+		y = 5
+		cost = 10
+		prerequisite = { focus = CUB_suspend_the_1940_constitution focus = CUB_dissolve_the_cuban_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_issue_bans_on_the_opposition|"
+			add_stability = -0.05 add_popularity = { ideology = fascism popularity = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_focus_on_union_busting
+		icon = GFX_focus_id_CUB_focus_on_union_busting
+		x = 49
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_lobby_for_international_support }
+		prerequisite = { focus = CUB_issue_bans_on_the_opposition }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_focus_on_union_busting|"
+			add_stability = -0.1 add_popularity = { ideology = fascism popularity = 0.15 }
+		}
+	}
+
+	focus = {
+		id = CUB_control_the_radio_waves
+		icon = GFX_focus_id_CUB_control_the_radio_waves
+		x = 46
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_focus_on_union_busting }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_control_the_radio_waves|"
+			add_stability = 0.1 add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_loopholes_for_american_businesses
+		icon = GFX_focus_usa_reestablish_the_gold_standard
+		x = 52
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_focus_on_union_busting }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_loopholes_for_american_businesses|"
+			add_stability = 0.01 add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_open_up_to_german_trade
+		icon = GFX_focus_id_CUB_open_up_to_german_trade
+		x = 53
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_loopholes_for_american_businesses }
+		mutually_exclusive = { focus = CUB_american_supremacy_in_our_economy }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_open_up_to_german_trade|"
+			add_popularity = { ideology = fascism popularity = 0.05 } add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_reach_out_to_the_ussr
+		icon = GFX_focus_chi_mission_to_the_soviet_union
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_popular_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_reach_out_to_the_ussr|"
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_contain_the_stalinists
+		icon = GFX_goal_generic_neutrality_focus
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_reach_out_to_the_ussr }
+		mutually_exclusive = { focus = CUB_concessions_to_stalin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_contain_the_stalinists|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_concessions_to_stalin
+		icon = GFX_focus_fra_loyalty_stalin
+		x = 38
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_reach_out_to_the_ussr }
+		mutually_exclusive = { focus = CUB_contain_the_stalinists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_concessions_to_stalin|"
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_contact_spanish_socialists
+		icon = GFX_focus_spr_war_of_independence
+		x = 31
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_contain_the_stalinists }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_contact_spanish_socialists|"
+			add_popularity = { ideology = communism popularity = 0.1 } SPR = { add_popularity = { ideology = communism popularity = 0.1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_socialist_scientist_safehaven
+		icon = GFX_focus_generic_socialist_science
+		x = 33
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_contain_the_stalinists }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_socialist_scientist_safehaven|"
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CUB_organized_strikes
+		icon = GFX_focus_id_CUB_organized_strikes
+		x = 32
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_contact_spanish_socialists }
+		prerequisite = { focus = CUB_socialist_scientist_safehaven }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_organized_strikes|"
+			add_popularity = { ideology = communism popularity = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_ideas_of_mass_industrializing
+		icon = GFX_focus_id_CUB_ideas_of_mass_industrializing
+		x = 37
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_concessions_to_stalin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_ideas_of_mass_industrializing|"
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_underground_radio
+		icon = GFX_focus_id_CUB_underground_radio
+		x = 39
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_concessions_to_stalin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_underground_radio|"
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_limit_anarchist_input
+		icon = GFX_focus_spr_anarchism_knows_no_borders
+		x = 38
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_ideas_of_mass_industrializing }
+		prerequisite = { focus = CUB_underground_radio }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_limit_anarchist_input|"
+			add_popularity = { ideology = communism popularity = -0.03 } add_stability = -0.1
+		}
+	}
+
+	focus = {
+		id = CUB_war_for_all_cubans
+		icon = GFX_focus_id_CUB_war_for_all_cubans
+		x = 35
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_contain_the_stalinists focus = CUB_concessions_to_stalin }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_war_for_all_cubans|"
+			add_manpower = 25000 add_war_support = 0.1 add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_antifascist_united_front
+		icon = GFX_focus_spr_the_anti_fascist_workers_revolution
+		x = 35
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_war_for_all_cubans }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_antifascist_united_front|"
+			add_popularity = { ideology = fascism popularity = -0.15 } add_stability = 0.01
+		}
+	}
+
+	focus = {
+		id = CUB_march_on_havana
+		icon = GFX_focus_id_CUB_march_on_havana
+		x = 35
+		y = 7
+		cost = 3
+		prerequisite = { focus = CUB_organized_strikes }
+		prerequisite = { focus = CUB_antifascist_united_front focus = CUB_limit_anarchist_input }
+		prerequisite = { focus = CUB_antifascist_united_front }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_march_on_havana|"
+			country_event = { id = popular_revolution_in_cuba.1 days = 1 } set_politics = { ruling_party = communism elections_allowed = no } promote_character = CUB_leftist_socialist_council remove_ideas = CUB_id_segregated_nation
+		}
+	}
+
+	focus = {
+		id = CUB_the_textbook_definition_of_communism
+		icon = GFX_focus_id_CUB_the_textbook_definition_of_communism
+		x = 29
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_march_on_havana }
+		mutually_exclusive = { focus = CUB_a_proletariat_republic focus = CUB_left_nationalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_completed_focus = CUB_contain_the_stalinists }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_textbook_definition_of_communism|"
+			add_popularity = { ideology = communism popularity = 0.05 } add_stability = -0.5
+		}
+	}
+
+	focus = {
+		id = CUB_a_proletariat_republic
+		icon = GFX_focus_id_CUB_a_proletariat_republic
+		x = 35
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_march_on_havana }
+		mutually_exclusive = { focus = CUB_left_nationalism focus = CUB_the_textbook_definition_of_communism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_completed_focus = CUB_contain_the_stalinists }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_a_proletariat_republic|"
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_left_nationalism
+		icon = GFX_focus_id_CUB_left_nationalism
+		x = 41
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_march_on_havana }
+		mutually_exclusive = { focus = CUB_a_proletariat_republic focus = CUB_the_textbook_definition_of_communism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_left_nationalism|"
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_leftist_theology
+		icon = GFX_focus_id_CUB_leftist_theology
+		x = 32
+		y = 9
+		cost = 5
+		prerequisite = { focus = CUB_the_textbook_definition_of_communism focus = CUB_a_proletariat_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_leftist_theology|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_introduce_atheistic_reforms
+		icon = GFX_focus_id_CUB_introduce_atheistic_reforms
+		x = 38
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_left_nationalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_introduce_atheistic_reforms|"
+			add_stability = -0.1 add_political_power = 200
+		}
+	}
+
+	focus = {
+		id = CUB_revived_syndicalism
+		icon = GFX_focus_por_workers_of_iberia
+		x = 35
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_a_proletariat_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_revived_syndicalism|"
+			add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_the_hammer
+		icon = GFX_focus_id_CUB_the_hammer
+		x = 34
+		y = 10
+		cost = 4
+		prerequisite = { focus = CUB_revived_syndicalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_hammer|"
+			add_stability = 0.05 add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_the_sickle
+		icon = GFX_focus_id_CUB_the_sickle
+		x = 36
+		y = 10
+		cost = 4
+		prerequisite = { focus = CUB_revived_syndicalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_sickle|"
+			add_stability = 0.05 add_popularity = { ideology = communism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_student_politicians
+		icon = GFX_focus_id_CUB_student_politicians
+		x = 35
+		y = 11
+		cost = 5
+		prerequisite = { focus = CUB_the_hammer }
+		prerequisite = { focus = CUB_the_sickle }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_student_politicians|"
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_every_man_a_gun
+		icon = GFX_focus_id_CUB_every_man_a_gun
+		x = 28
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_the_textbook_definition_of_communism }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_every_man_a_gun|"
+			add_stability = -0.1 add_manpower = 15000
+		}
+	}
+
+	focus = {
+		id = CUB_expand_the_armies
+		icon = GFX_focus_id_CUB_expand_the_armies
+		x = 43
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_request_to_join_the_axis }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_expand_the_armies|"
+			add_ideas = CUB_id_expansion_of_military_service
+		}
+	}
+
+	focus = {
+		id = CUB_nationwide_public_transport
+		icon = GFX_focus_id_CUB_nationwide_public_transport
+		x = 30
+		y = 9
+		cost = 5
+		prerequisite = { focus = CUB_the_textbook_definition_of_communism }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_nationwide_public_transport|"
+			add_stability = 0.05 add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_government_subsistence
+		icon = GFX_focus_id_CUB_government_subsistence
+		x = 29
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_every_man_a_gun }
+		prerequisite = { focus = CUB_nationwide_public_transport }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_government_subsistence|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_empowerment_of_women
+		icon = GFX_focus_id_CUB_empowerment_of_women
+		x = 37
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_march_on_havana }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_empowerment_of_women|"
+			add_stability = 0.1 add_war_support = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_one_of_a_kind
+		icon = GFX_focus_spr_torchbearers_of_tomorrow
+		x = 29
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_government_subsistence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_one_of_a_kind|"
+			add_popularity = { ideology = communism popularity = 0.15 } add_war_support = 0.25
+		}
+	}
+
+	focus = {
+		id = CUB_organized_state_intelligence
+		icon = GFX_focus_id_CUB_organized_state_intelligence
+		x = 41
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_left_nationalism }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_government = communism }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_organized_state_intelligence|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_seize_mexican_trotskyites
+		icon = GFX_focus_id_CUB_seize_mexican_trotskyites
+		x = 41
+		y = 10
+		cost = 5
+		prerequisite = { focus = CUB_organized_state_intelligence }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_seize_mexican_trotskyites|"
+			add_popularity = { ideology = communism popularity = 0.05 } MEX = { add_popularity = { ideology = communism popularity = -0.03 } }
+		}
+	}
+
+	focus = {
+		id = CUB_seize_foreign_assets
+		icon = GFX_focus_mex_privatisation
+		x = 40
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_seize_mexican_trotskyites }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_seize_foreign_assets|"
+			add_stability = -0.05 add_offsite_building = { type = industrial_complex level = 1 } add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_apply_to_join_the_comintern
+		icon = GFX_focus_id_CUB_apply_to_join_the_comintern
+		x = 42
+		y = 11
+		cost = 5
+		prerequisite = { focus = CUB_seize_mexican_trotskyites }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SOV = { is_faction_leader = yes } }
+		bypass = { is_in_faction = yes }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_apply_to_join_the_comintern|"
+			SOV = { country_event = { id = iron_dawn_cuba.2 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_therevolutionelsewhere
+		icon = GFX_focus_id_CUB_therevolutionelsewhere
+		x = 35
+		y = 12
+		cost = 5
+		prerequisite = { focus = CUB_apply_to_join_the_comintern focus = CUB_one_of_a_kind focus = CUB_student_politicians }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_therevolutionelsewhere|"
+			add_war_support = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_spirit_of_the_haitian_revolution
+		icon = GFX_focus_id_CUB_spirit_of_the_haitian_revolution
+		x = 35
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_therevolutionelsewhere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_spirit_of_the_haitian_revolution|"
+			HAI = { add_popularity = { ideology = communism popularity = 0.25 } add_timed_idea = { idea = internationalism days = 720 } } if = { limit = { HAI = { exists = yes is_subject = no } } HAI = { country_event = { id = iron_dawn_cuba.3 days = 1 } } }
+		}
+	}
+
+	focus = {
+		id = CUB_american_socialist_assembly
+		icon = GFX_focus_id_CUB_american_socialist_assembly
+		x = 32
+		y = 13
+		cost = 5
+		prerequisite = { focus = CUB_therevolutionelsewhere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { is_in_faction = no }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_american_socialist_assembly|"
+			set_rule = { can_create_factions = yes } create_faction_from_template = { template = faction_template_generic name = CUB_american_socialist_assembly }
+		}
+	}
+
+	focus = {
+		id = CUB_depose_the_tyrant_trujillo
+		icon = GFX_focus_id_CUB_depose_the_tyrant_trujillo
+		x = 34
+		y = 14
+		cost = 5
+		prerequisite = { focus = CUB_spirit_of_the_haitian_revolution }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_depose_the_tyrant_trujillo|"
+			if = { limit = { DOM = { exists = yes is_subject = no } } DOM = { country_event = { id = iron_dawn_cuba.3 days = 1 } } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_aid_brazillian_leftists
+		icon = GFX_focus_id_CUB_aid_brazillian_leftists
+		x = 30
+		y = 13
+		cost = 5
+		prerequisite = { focus = CUB_therevolutionelsewhere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_aid_brazillian_leftists|"
+			BRA = { add_timed_idea = { idea = internationalism days = 720 } }
+		}
+	}
+
+	focus = {
+		id = CUB_unrest_in_the_west_indies
+		icon = GFX_focus_AST_never_gallipoli
+		x = 36
+		y = 14
+		cost = 5
+		prerequisite = { focus = CUB_spirit_of_the_haitian_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		will_lead_to_war_with = ENG
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_unrest_in_the_west_indies|"
+			if = { limit = { country_exists = ENG NOT = { is_in_faction_with = ENG } } create_wargoal = { type = puppet_wargoal_focus target = ENG } } if = { limit = { country_exists = FRA NOT = { is_in_faction_with = FRA } } create_wargoal = { type = puppet_wargoal_focus target = FRA } } if = { limit = { country_exists = USA NOT = { is_in_faction_with = USA } } create_wargoal = { type = puppet_wargoal_focus target = USA } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_send_revolutionaries_to_mexico
+		icon = GFX_focus_mex_caudillo_private_armies
+		x = 38
+		y = 13
+		cost = 5
+		prerequisite = { focus = CUB_therevolutionelsewhere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_send_revolutionaries_to_mexico|"
+			MEX = { add_timed_idea = { idea = internationalism days = 720 } }
+		}
+	}
+
+	focus = {
+		id = CUB_americancuban_defense_charter
+		icon = GFX_focus_usa_recruit_the_free_corps
+		x = 21
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_americancuban_defense_charter|"
+			add_ideas = CUB_id_americuba_defense_charter
+		}
+	}
+
+	focus = {
+		id = CUB_american_supremacy_in_our_economy
+		icon = GFX_focus_RAJ_clamp_down_on_corruption
+		x = 51
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_loopholes_for_american_businesses }
+		mutually_exclusive = { focus = CUB_open_up_to_german_trade }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_american_supremacy_in_our_economy|"
+			add_popularity = { ideology = democratic popularity = 0.05 } add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_the_line_of_succession
+		icon = GFX_focus_id_CUB_the_line_of_succession
+		x = 49
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_focus_on_union_busting }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_line_of_succession|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_urge_the_us_to_isolate_paraguay
+		icon = GFX_focus_id_CUB_urge_the_us_to_isolate_paraguay
+		x = 49
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_the_line_of_succession }
+		mutually_exclusive = { focus = CUB_diplomaticvisittoasuncion }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_urge_the_us_to_isolate_paraguay|"
+			add_political_power = 75
+		}
+	}
+
+	focus = {
+		id = CUB_diplomaticvisittoasuncion
+		icon = GFX_goal_generic_intelligence_exchange
+		x = 47
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_the_line_of_succession }
+		mutually_exclusive = { focus = CUB_urge_the_us_to_isolate_paraguay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_diplomaticvisittoasuncion|"
+			country_event = { id = batista_assassinated.1 days = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_maintain_the_administration
+		icon = GFX_focus_generic_strike_at_democracy2
+		x = 48
+		y = 10
+		cost = 5
+		prerequisite = { focus = CUB_urge_the_us_to_isolate_paraguay }
+		mutually_exclusive = { focus = CUB_restore_the_old_republic }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_maintain_the_administration|"
+			add_popularity = { ideology = fascism popularity = 0.15 }
+		}
+	}
+
+	focus = {
+		id = CUB_restore_the_old_republic
+		icon = GFX_focus_id_CUB_restore_the_old_republic
+		x = 50
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_urge_the_us_to_isolate_paraguay }
+		mutually_exclusive = { focus = CUB_maintain_the_administration }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_restore_the_old_republic|"
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+		}
+	}
+
+	focus = {
+		id = CUB_request_to_join_the_axis
+		icon = GFX_focus_chi_mission_to_germany
+		x = 45
+		y = 12
+		cost = 10
+		prerequisite = { focus = CUB_ultranationalist_takeover }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GER = { has_government = fascism is_faction_leader = yes } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_request_to_join_the_axis|"
+			GER = { country_event = { id = cuba_requests_to_join_the_axis.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_never_surrender
+		icon = GFX_focus_id_CUB_never_surrender
+		x = 47
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_request_to_join_the_axis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_never_surrender|"
+			add_war_support = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_rapid_fort_construction
+		icon = GFX_focus_generic_provoke_border_clashes
+		x = 45
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_request_to_join_the_axis }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_rapid_fort_construction|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_enlarge_weapon_caches
+		icon = GFX_focus_id_CUB_enlarge_weapon_caches
+		x = 44
+		y = 14
+		cost = 10
+		prerequisite = { focus = CUB_request_to_join_the_axis }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_enlarge_weapon_caches|"
+			add_ideas = CUB_id_enlarged_weapon_production
+		}
+	}
+
+	focus = {
+		id = CUB_prepare_for_a_blockade
+		icon = GFX_goal_generic_navy_cruiser
+		x = 46
+		y = 14
+		cost = 10
+		prerequisite = { focus = CUB_request_to_join_the_axis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_prepare_for_a_blockade|"
+			add_war_support = 0.05 add_popularity = { ideology = fascism popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_introduce_protective_tariffs
+		icon = GFX_focus_id_CUB_introduce_protective_tariffs
+		x = 22
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_the_foreign_refugees_act }
+		prerequisite = { focus = CUB_americancuban_defense_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_introduce_protective_tariffs|"
+			add_ideas = CUB_id_protective_tariffs
+		}
+	}
+
+	focus = {
+		id = CUB_the_ribbentrop_telegram
+		icon = GFX_focus_id_CUB_the_ribbentrop_telegram
+		x = 48
+		y = 17
+		cost = 10
+		prerequisite = { focus = CUB_propose_axis_expansions_into_the_caribbean }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GER = { has_government = fascism } }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_ribbentrop_telegram|"
+			GER = { country_event = { id = ribbentrop_proposes_a_familiar_idea.1 days = 1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_the_red_scare
+		icon = GFX_focus_ger_great_red_menace
+		x = 24
+		y = 6
+		cost = 5
+		prerequisite = { focus = CUB_ban_progressive_parties }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_red_scare|"
+			add_stability = -0.1 add_popularity = { ideology = communism popularity = -0.25 }
+		}
+	}
+
+	focus = {
+		id = CUB_widespread_apartments
+		icon = GFX_focus_id_CUB_widespread_apartments
+		x = 33
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_march_on_havana }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_widespread_apartments|"
+			add_stability = 0.1 random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_italian_business_opportunities
+		icon = GFX_focus_id_CUB_italian_business_opportunities
+		x = 42
+		y = 17
+		cost = 10
+		prerequisite = { focus = CUB_expand_airports }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_italian_business_opportunities|"
+			add_offsite_building = { type = arms_factory level = 1 } add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_the_push_into_central_america
+		icon = GFX_focus_id_CUB_the_push_into_central_america
+		x = 45
+		y = 18
+		cost = 10
+		prerequisite = { focus = CUB_american_sleeper_cells }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_push_into_central_america|"
+			if = { limit = { country_exists = GUA NOT = { is_in_faction_with = GUA } } create_wargoal = { type = puppet_wargoal_focus target = GUA } } if = { limit = { country_exists = HON NOT = { is_in_faction_with = HON } } create_wargoal = { type = puppet_wargoal_focus target = HON } } if = { limit = { country_exists = NIC NOT = { is_in_faction_with = NIC } } create_wargoal = { type = puppet_wargoal_focus target = NIC } } if = { limit = { country_exists = COS NOT = { is_in_faction_with = COS } } create_wargoal = { type = puppet_wargoal_focus target = COS } } if = { limit = { country_exists = PAN NOT = { is_in_faction_with = PAN } } create_wargoal = { type = puppet_wargoal_focus target = PAN } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_request_international_mediation
+		icon = GFX_focus_id_CUB_request_international_mediation
+		x = 64
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_military_coup }
+		mutually_exclusive = { focus = CUB_the_batista_regime }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_request_international_mediation|"
+			add_political_power = 100 remove_ideas = CUB_id_militaristic_batista
+		}
+	}
+
+	focus = {
+		id = CUB_the_monarchist_compromise
+		icon = GFX_focus_generic_monarchy_2
+		x = 69
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_request_international_mediation }
+		mutually_exclusive = { focus = CUB_request_american_help }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_monarchist_compromise|"
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_request_american_help
+		icon = GFX_focus_id_CUB_request_american_help
+		x = 58
+		y = 4
+		cost = 10
+		prerequisite = { focus = CUB_request_international_mediation }
+		mutually_exclusive = { focus = CUB_the_monarchist_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_request_american_help|"
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+		}
+	}
+
+	focus = {
+		id = CUB_lift_economic_restrictions
+		icon = GFX_goal_continuous_boost_freedom
+		x = 58
+		y = 5
+		cost = 10
+		prerequisite = { focus = CUB_request_american_help }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_lift_economic_restrictions|"
+			add_offsite_building = { type = industrial_complex level = 1 } add_popularity = { ideology = democratic popularity = 0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_utilize_our_resources
+		icon = GFX_focus_id_CUB_utilize_our_resources
+		x = 55
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_lift_economic_restrictions }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_utilize_our_resources|"
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = CUB_the_antiunion_war
+		icon = GFX_focus_mex_caudillo_private_armies
+		x = 61
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_lift_economic_restrictions }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_antiunion_war|"
+			add_stability = -0.15 add_popularity = { ideology = communism popularity = -0.05 }
+		}
+	}
+
+	focus = {
+		id = CUB_prevent_an_uprising
+		icon = GFX_focus_id_CUB_prevent_an_uprising
+		x = 58
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_utilize_our_resources }
+		prerequisite = { focus = CUB_the_antiunion_war }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_prevent_an_uprising|"
+			add_popularity = { ideology = communism popularity = -0.35 } add_stability = -0.1
+		}
+	}
+
+	focus = {
+		id = CUB_ban_congressmembers_from_politics
+		icon = GFX_focus_generic_strike_at_democracy3
+		x = 58
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_prevent_an_uprising }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_ban_congressmembers_from_politics|"
+			add_stability = -0.05
+		}
+	}
+
+	focus = {
+		id = CUB_corporate_armies
+		icon = GFX_focus_id_CUB_corporate_armies
+		x = 58
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_ban_congressmembers_from_politics }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_corporate_armies|"
+			add_stability = -0.1 add_manpower = 50000
+		}
+	}
+
+	focus = {
+		id = CUB_keep_worker_rights
+		icon = GFX_focus_generic_support_the_left_right
+		x = 62
+		y = 7
+		cost = 5
+		prerequisite = { focus = CUB_the_antiunion_war }
+		mutually_exclusive = { focus = CUB_productivity_is_first }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_keep_worker_rights|"
+			add_stability = 0.1 add_popularity = { ideology = democratic popularity = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_productivity_is_first
+		icon = GFX_focus_id_CUB_productivity_is_first
+		x = 60
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_the_antiunion_war }
+		mutually_exclusive = { focus = CUB_keep_worker_rights }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_productivity_is_first|"
+			random_owned_controlled_state = { limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_attracttheinvestorsscientists
+		icon = GFX_focus_research
+		x = 61
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_productivity_is_first focus = CUB_keep_worker_rights }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_attracttheinvestorsscientists|"
+			add_tech_bonus = { name = CUB_attracttheinvestorsscientists bonus = 0.5 uses = 2 category = industry }
+		}
+	}
+
+	focus = {
+		id = CUB_american_continental_aid
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 55
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_utilize_our_resources }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_american_continental_aid|"
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_incentivize_companies
+		icon = GFX_focus_mex_privatisation
+		x = 55
+		y = 9
+		cost = 10
+		prerequisite = { focus = CUB_american_continental_aid }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_incentivize_companies|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_join_the_union
+		icon = GFX_focus_usa_guarantee_the_american_dream
+		x = 56
+		y = 10
+		cost = 5
+		prerequisite = { focus = CUB_corporate_armies }
+		prerequisite = { focus = CUB_attracttheinvestorsscientists }
+		prerequisite = { focus = CUB_incentivize_companies }
+		mutually_exclusive = { focus = CUB_save_the_banana_republics }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_join_the_union|"
+			USA = { annex_country = { target = CUB transfer_troops = yes } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_save_the_banana_republics
+		icon = GFX_focus_id_CUB_save_the_banana_republics
+		x = 60
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_corporate_armies }
+		prerequisite = { focus = CUB_attracttheinvestorsscientists }
+		prerequisite = { focus = CUB_incentivize_companies }
+		mutually_exclusive = { focus = CUB_join_the_union }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_save_the_banana_republics|"
+			USA = { country_event = { id = cuba_proposes_a_central_american_operation.1 days = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_the_mexico_issue
+		icon = GFX_focus_mex_jefe_maximo
+		x = 60
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_save_the_banana_republics }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_mexico_issue|"
+			USA = { country_event = { id = cuba_proposes_military_operation_in_mexico.1 days = 1 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_mr_barnet_goes_to_washignton
+		icon = GFX_focus_id_CUB_mr_barnet_goes_to_washignton
+		x = 70
+		y = 5
+		cost = 5
+		prerequisite = { focus = CUB_the_monarchist_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_mr_barnet_goes_to_washignton|"
+			add_popularity = { ideology = neutrality popularity = 0.1 }
+		}
+	}
+
+	focus = {
+		id = CUB_plead_to_spain
+		icon = GFX_focus_id_CUB_plead_to_spain
+		x = 68
+		y = 5
+		cost = 2
+		prerequisite = { focus = CUB_the_monarchist_compromise }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_plead_to_spain|"
+			add_popularity = { ideology = neutrality popularity = 0.1 } add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_coronation_day
+		icon = GFX_focus_hun_elect_a_king
+		x = 69
+		y = 6
+		cost = 3
+		prerequisite = { focus = CUB_mr_barnet_goes_to_washignton }
+		prerequisite = { focus = CUB_plead_to_spain }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_coronation_day|"
+			set_politics = { ruling_party = neutrality elections_allowed = no } promote_character = CUB_queen_beatriz remove_ideas = CUB_id_militaristic_batista
+		}
+	}
+
+	focus = {
+		id = CUB_empowering_cuba
+		icon = GFX_focus_id_CUB_empowering_cuba
+		x = 81
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_empowering_cuba|"
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CUB_university_of_havana
+		icon = GFX_focus_research
+		x = 75
+		y = 1
+		cost = 10
+		prerequisite = { focus = CUB_empowering_cuba }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_university_of_havana|"
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = CUB_the_cuban_air_force
+		icon = GFX_focus_id_CUB_the_cuban_air_force
+		x = 87
+		y = 1
+		cost = 10
+		prerequisite = { focus = CUB_empowering_cuba }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_the_cuban_air_force|"
+			air_experience = 50
+		}
+	}
+
+	focus = {
+		id = CUB_adopt_foreign_designs
+		icon = GFX_focus_id_CUB_adopt_foreign_designs
+		x = 86
+		y = 2
+		cost = 10
+		prerequisite = { focus = CUB_the_cuban_air_force }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_adopt_foreign_designs|"
+			add_ideas = CUB_id_foreign_design_adoption
+		}
+	}
+
+	focus = {
+		id = CUB_dockyard_maintenance
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 78
+		y = 1
+		cost = 10
+		prerequisite = { focus = CUB_empowering_cuba }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_dockyard_maintenance|"
+			random_owned_controlled_state = { limit = { free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_watertight_compartments
+		icon = GFX_focus_generic_navy_battleship2
+		x = 76
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_university_of_havana }
+		prerequisite = { focus = CUB_dockyard_maintenance }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_watertight_compartments|"
+			navy_experience = 50
+		}
+	}
+
+	focus = {
+		id = CUB_enact_price_controls
+		icon = GFX_focus_id_CUB_enact_price_controls
+		x = 81
+		y = 1
+		cost = 10
+		prerequisite = { focus = CUB_empowering_cuba }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_enact_price_controls|"
+			remove_ideas = CUB_id_damaged_economy add_timed_idea = { idea = CUB_id_recovering_economy days = 200 }
+		}
+	}
+
+	focus = {
+		id = CUB_increase_tropical_fruit_exports
+		icon = GFX_focus_id_CUB_increase_tropical_fruit_exports
+		x = 84
+		y = 1
+		cost = 5
+		prerequisite = { focus = CUB_empowering_cuba }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_increase_tropical_fruit_exports|"
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_foreign_civilian_markets
+		icon = GFX_focus_id_CUB_foreign_civilian_markets
+		x = 80
+		y = 2
+		cost = 10
+		prerequisite = { focus = CUB_enact_price_controls }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_foreign_civilian_markets|"
+			add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_foreign_military_industries
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 82
+		y = 2
+		cost = 10
+		prerequisite = { focus = CUB_enact_price_controls }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_foreign_military_industries|"
+			add_offsite_building = { type = arms_factory level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_widen_road_coverage
+		icon = GFX_focus_id_CUB_widen_road_coverage
+		x = 81
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_foreign_civilian_markets }
+		prerequisite = { focus = CUB_foreign_military_industries }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_widen_road_coverage|"
+			add_stability = 0.05
+		}
+	}
+
+	focus = {
+		id = CUB_hermajestysplan
+		icon = GFX_focus_id_CUB_hermajestysplan
+		x = 69
+		y = 7
+		cost = 10
+		prerequisite = { focus = CUB_coronation_day }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_hermajestysplan|"
+			add_political_power = 100
+		}
+	}
+
+	focus = {
+		id = CUB_combinechurchstate
+		icon = GFX_focus_id_CUB_combinechurchstate
+		x = 66
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_hermajestysplan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_combinechurchstate|"
+			remove_ideas = CUB_id_segregated_nation
+		}
+	}
+
+	focus = {
+		id = CUB_centralize_the_chief_magistracy
+		icon = GFX_focus_id_CUB_centralize_the_chief_magistracy
+		x = 68
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_hermajestysplan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_centralize_the_chief_magistracy|"
+			add_stability = 0.1
+		}
+	}
+
+	focus = {
+		id = CUB_open_relations_with_the_holy_see
+		icon = GFX_focus_id_CUB_open_relations_with_the_holy_see
+		x = 70
+		y = 8
+		cost = 5
+		prerequisite = { focus = CUB_hermajestysplan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_open_relations_with_the_holy_see|"
+			add_popularity = { ideology = neutrality popularity = 0.1 } ITA = { add_popularity = { ideology = neutrality popularity = 0.1 } }
+		}
+	}
+
+	focus = {
+		id = CUB_aid_for_the_poor
+		icon = GFX_focus_id_CUB_aid_for_the_poor
+		x = 72
+		y = 8
+		cost = 10
+		prerequisite = { focus = CUB_hermajestysplan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_aid_for_the_poor|"
+			add_popularity = { ideology = neutrality popularity = 0.15 }
+		}
+	}
+
+	focus = {
+		id = CUB_claim_occupied_hispanic_america
+		icon = GFX_focus_id_CUB_claim_occupied_hispanic_america
+		x = 69
+		y = 9
+		cost = 5
+		prerequisite = { focus = CUB_combinechurchstate }
+		prerequisite = { focus = CUB_centralize_the_chief_magistracy }
+		prerequisite = { focus = CUB_open_relations_with_the_holy_see }
+		prerequisite = { focus = CUB_aid_for_the_poor }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_claim_occupied_hispanic_america|"
+			add_state_claim = 686 add_state_claim = 689 add_state_claim = 690 add_state_claim = 693 add_state_claim = 311
+		}
+	}
+
+	focus = {
+		id = CUB_save_mexico
+		icon = GFX_focus_mex_jefe_maximo
+		x = 67
+		y = 10
+		cost = 10
+		prerequisite = { focus = CUB_claim_occupied_hispanic_america }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_save_mexico|"
+			if = { limit = { MEX = { exists = yes is_subject = no } } MEX = { country_event = { id = iron_dawn_cuba.1 days = 1 } } }
+		}
+	}
+
+	focus = {
+		id = CUB_form_the_hispanosphere
+		icon = GFX_focus_id_CUB_form_the_hispanosphere
+		x = 71
+		y = 10
+		cost = 5
+		prerequisite = { focus = CUB_claim_occupied_hispanic_america }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { is_in_faction = no }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_form_the_hispanosphere|"
+			set_rule = { can_create_factions = yes } create_faction_from_template = { template = faction_template_generic name = CUB_the_hispanosphere }
+		}
+	}
+
+	focus = {
+		id = CUB_fuel_filipino_resistance
+		icon = GFX_goal_generic_improve_relations
+		x = 67
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_save_mexico }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_fuel_filipino_resistance|"
+			PHI = { add_popularity = { ideology = neutrality popularity = 0.25 } }
+		}
+	}
+
+	focus = {
+		id = CUB_reach_out_to_central_america
+		icon = GFX_focus_id_CUB_reach_out_to_central_america
+		x = 71
+		y = 11
+		cost = 10
+		prerequisite = { focus = CUB_form_the_hispanosphere }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_reach_out_to_central_america|"
+			if = { limit = { GUA = { exists = yes is_subject = no } } GUA = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { HON = { exists = yes is_subject = no } } HON = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { ELS = { exists = yes is_subject = no } } ELS = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { NIC = { exists = yes is_subject = no } } NIC = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { COS = { exists = yes is_subject = no } } COS = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { PAN = { exists = yes is_subject = no } } PAN = { country_event = { id = iron_dawn_cuba.1 days = 1 } } } if = { limit = { HAI = { exists = yes is_subject = no } } HAI = { country_event = { id = iron_dawn_cuba.3 days = 1 } } } if = { limit = { DOM = { exists = yes is_subject = no } } DOM = { country_event = { id = iron_dawn_cuba.3 days = 1 } } }
+		}
+	}
+
+	focus = {
+		id = CUB_a_united_hispanosphere
+		icon = GFX_focus_id_CUB_a_united_hispanosphere
+		x = 69
+		y = 12
+		cost = 10
+		prerequisite = { focus = CUB_fuel_filipino_resistance }
+		prerequisite = { focus = CUB_reach_out_to_central_america }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_a_united_hispanosphere|"
+			custom_effect_tooltip = iron_dawn_cuba_hispanosphere_tt
+			hidden_effect = {
+				if = { limit = { MEX = { is_subject_of = ROOT } } MEX = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { GUA = { is_subject_of = ROOT } } GUA = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { HON = { is_subject_of = ROOT } } HON = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { ELS = { is_subject_of = ROOT } } ELS = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { NIC = { is_subject_of = ROOT } } NIC = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { COS = { is_subject_of = ROOT } } COS = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { PAN = { is_subject_of = ROOT } } PAN = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { HAI = { is_subject_of = ROOT } } HAI = { iron_dawn_cuba_absorb = yes } }
+				if = { limit = { DOM = { is_subject_of = ROOT } } DOM = { iron_dawn_cuba_absorb = yes } }
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_reclaimtexasthemexicancession
+		icon = GFX_focus_id_CUB_reclaimtexasthemexicancession
+		x = 69
+		y = 13
+		cost = 10
+		prerequisite = { focus = CUB_a_united_hispanosphere }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		will_lead_to_war_with = USA
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_reclaimtexasthemexicancession|"
+			if = { limit = { country_exists = USA NOT = { is_in_faction_with = USA } } create_wargoal = { type = puppet_wargoal_focus target = USA } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_cross_the_bering_strait
+		icon = GFX_focus_attack_soviet
+		x = 69
+		y = 14
+		cost = 10
+		prerequisite = { focus = CUB_reclaimtexasthemexicancession }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_cross_the_bering_strait|"
+			if = { limit = { country_exists = SOV NOT = { is_in_faction_with = SOV } } create_wargoal = { type = puppet_wargoal_focus target = SOV } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_mormon_legions
+		icon = GFX_focus_mex_caudillo_private_armies
+		x = 67
+		y = 14
+		cost = 5
+		prerequisite = { focus = CUB_reclaimtexasthemexicancession }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { owns_state = 380 }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_mormon_legions|"
+			add_war_support = 0.1 add_manpower = 150000
+		}
+	}
+
+	focus = {
+		id = CUB_demand_the_british_corridor
+		icon = GFX_focus_attack_canada
+		x = 71
+		y = 14
+		cost = 5
+		prerequisite = { focus = CUB_reclaimtexasthemexicancession }
+		search_filters = { FOCUS_FILTER_ANNEXATION }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_demand_the_british_corridor|"
+			if = { limit = { country_exists = CAN NOT = { is_in_faction_with = CAN } } create_wargoal = { type = puppet_wargoal_focus target = CAN } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = CUB_rural_schools
+		icon = GFX_focus_INS_expand_batavia_med_school
+		x = 74
+		y = 2
+		cost = 5
+		prerequisite = { focus = CUB_university_of_havana }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_rural_schools|"
+			add_stability = 0.03 add_tech_bonus = { name = CUB_rural_schools bonus = 0.5 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = CUB_port_of_mariel
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 78
+		y = 2
+		cost = 8
+		prerequisite = { focus = CUB_dockyard_maintenance }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_port_of_mariel|"
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_modern_sugar_mills
+		icon = GFX_focus_AFG_sugar_factory
+		x = 84
+		y = 2
+		cost = 8
+		prerequisite = { focus = CUB_increase_tropical_fruit_exports }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_modern_sugar_mills|"
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_san_antonio_airfields
+		icon = GFX_goal_generic_build_airforce
+		x = 88
+		y = 2
+		cost = 8
+		prerequisite = { focus = CUB_the_cuban_air_force }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_san_antonio_airfields|"
+			if = { limit = { owns_state = 315 } 315 = { add_building_construction = { type = air_base level = 2 instant_build = yes } } } air_experience = 15
+		}
+	}
+
+	focus = {
+		id = CUB_finlay_institute
+		icon = GFX_focus_generic_bad_medical
+		x = 75
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_rural_schools }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_finlay_institute|"
+			add_tech_bonus = { name = CUB_finlay_institute bonus = 0.5 uses = 2 category = support_tech }
+		}
+	}
+
+	focus = {
+		id = CUB_caribbean_patrol
+		icon = GFX_goal_generic_navy_anti_submarine
+		x = 77
+		y = 3
+		cost = 8
+		prerequisite = { focus = CUB_watertight_compartments }
+		prerequisite = { focus = CUB_port_of_mariel }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_caribbean_patrol|"
+			navy_experience = 25 random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = dockyard size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = dockyard level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_tobacco_and_rum
+		icon = GFX_goal_generic_positive_trade_relations
+		x = 83
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_modern_sugar_mills }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_tobacco_and_rum|"
+			add_political_power = 75 add_offsite_building = { type = industrial_complex level = 1 }
+		}
+	}
+
+	focus = {
+		id = CUB_sugar_alcohol_fuel
+		icon = GFX_goal_generic_oil_refinery
+		x = 85
+		y = 3
+		cost = 8
+		prerequisite = { focus = CUB_modern_sugar_mills }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_sugar_alcohol_fuel|"
+			if = { limit = { owns_state = 1113 } add_resource = { type = oil amount = 5 state = 1113 } }
+		}
+	}
+
+	focus = {
+		id = CUB_training_squadrons
+		icon = GFX_goal_generic_air_fighter
+		x = 87
+		y = 3
+		cost = 5
+		prerequisite = { focus = CUB_adopt_foreign_designs }
+		prerequisite = { focus = CUB_san_antonio_airfields }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_training_squadrons|"
+			air_experience = 25 add_tech_bonus = { name = CUB_training_squadrons bonus = 0.5 uses = 1 category = light_air }
+		}
+	}
+
+	focus = {
+		id = CUB_field_hospitals
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 76
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_finlay_institute }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_field_hospitals|"
+			add_manpower = 10000 add_war_support = 0.03
+		}
+	}
+
+	focus = {
+		id = CUB_merchant_marine
+		icon = GFX_focus_generic_merchant_fleet
+		x = 78
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_caribbean_patrol }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_merchant_marine|"
+			add_equipment_to_stockpile = { type = convoy_1 amount = 25 }
+		}
+	}
+
+	focus = {
+		id = CUB_central_railway
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 80
+		y = 4
+		cost = 8
+		prerequisite = { focus = CUB_widen_road_coverage }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_central_railway|"
+			if = { limit = { owns_state = 315 } 315 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } } if = { limit = { owns_state = 1113 } 1113 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } } }
+		}
+	}
+
+	focus = {
+		id = CUB_oriente_mines
+		icon = GFX_focus_generic_steel
+		x = 82
+		y = 4
+		cost = 8
+		prerequisite = { focus = CUB_widen_road_coverage }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_oriente_mines|"
+			if = { limit = { owns_state = 1113 } add_resource = { type = chromium amount = 15 state = 1113 } } if = { limit = { owns_state = 1113 } add_resource = { type = steel amount = 6 state = 1113 } }
+		}
+	}
+
+	focus = {
+		id = CUB_diversified_exports
+		icon = GFX_focus_RAJ_special_economic_zones
+		x = 84
+		y = 4
+		cost = 8
+		prerequisite = { focus = CUB_tobacco_and_rum }
+		prerequisite = { focus = CUB_sugar_alcohol_fuel }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_diversified_exports|"
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_coastal_aviation
+		icon = GFX_goal_generic_air_naval_bomber
+		x = 86
+		y = 4
+		cost = 5
+		prerequisite = { focus = CUB_training_squadrons }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_coastal_aviation|"
+			add_tech_bonus = { name = CUB_coastal_aviation bonus = 0.5 uses = 2 category = naval_air } navy_experience = 15
+		}
+	}
+
+	focus = {
+		id = CUB_free_port_of_havana
+		icon = GFX_goal_generic_trade
+		x = 79
+		y = 5
+		cost = 8
+		prerequisite = { focus = CUB_merchant_marine }
+		prerequisite = { focus = CUB_central_railway }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_free_port_of_havana|"
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = CUB_antillana_steelworks
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 83
+		y = 5
+		cost = 8
+		prerequisite = { focus = CUB_oriente_mines }
+		prerequisite = { focus = CUB_diversified_exports }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_antillana_steelworks|"
+			random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = CUB_pearl_of_the_antilles
+		icon = GFX_focus_PHI_pearl_of_the_orient_seas
+		x = 81
+		y = 6
+		cost = 10
+		prerequisite = { focus = CUB_free_port_of_havana }
+		prerequisite = { focus = CUB_antillana_steelworks }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			log = "IDW|F|[Root.GetTag]|CUB_pearl_of_the_antilles|"
+			add_stability = 0.05 random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = industrial_complex size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = industrial_complex level = 1 instant_build = yes } } random_owned_controlled_state = { limit = { is_core_of = ROOT free_building_slots = { building = arms_factory size > 0 include_locked = yes } } add_extra_state_shared_building_slots = 1 add_building_construction = { type = arms_factory level = 1 instant_build = yes } } add_research_slot = 1
+		}
+	}
+}

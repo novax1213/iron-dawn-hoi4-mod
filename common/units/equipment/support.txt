@@ -1,0 +1,76 @@
+equipments = {
+
+	support_equipment = {
+		year = 1918
+
+		is_archetype = yes
+		picture = archetype_support_equipment
+		is_buildable = no
+		type = {
+			infantry
+			motorized
+			support
+		}
+		group_by = archetype
+
+		interface_category = interface_category_land
+
+		reliability = 0.8
+
+		#Space taken in convoy
+		lend_lease_cost = 1
+
+		build_cost_ic = 4
+		resources = { # no steel here: every level inherits it, level 3 must not
+			aluminium = 1
+		}
+	}
+
+	support_equipment_1 = {
+		year = 1918
+
+		archetype = support_equipment
+		resources = {
+			aluminium = 1
+			steel = 2
+		}
+		priority = 20
+	}
+
+	support_equipment_2 = {
+		year = 1936
+		build_cost_ic = 5
+
+		archetype = support_equipment
+		parent = support_equipment_1
+		visual_level = 1
+
+		reliability = 0.85
+		build_cost_ic = 3
+		defense = 1
+		#recon = 1
+		resources = {
+			aluminium = 1
+			steel = 2
+		}
+		priority = 20
+	}
+
+	support_equipment_3 = {
+		year = 1940
+
+		archetype = support_equipment
+		parent = support_equipment_2
+		picture = archetype_support_equipment_3
+		visual_level = 2
+
+		reliability = 0.9
+		build_cost_ic = 2
+		resources = {
+			aluminium = 1
+		}
+		defense = 3
+		priority = 20
+	}
+
+}

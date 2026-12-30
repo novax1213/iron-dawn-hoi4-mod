@@ -1,0 +1,16 @@
+add_namespace = BMCR_ev
+
+country_event = {
+    id = BMCR_ev.1
+    hidden = yes
+    is_triggered_only = yes
+    immediate = {
+        if = {
+            limit = {
+				tag = GER
+				is_ai = no
+			}
+            BMCR_se_update_all = yes
+        }
+    }
+}

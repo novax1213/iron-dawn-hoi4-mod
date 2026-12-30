@@ -1,0 +1,37 @@
+add_namespace = reborn_tur_ic
+
+country_event = {
+	id = reborn_tur_ic.1
+	title = reborn_tur_ic.1.t
+	desc = reborn_tur_ic.1.desc
+	picture = GFX_report_event_tur_ataturk_determined
+	is_triggered_only = yes
+	option = {
+		name = reborn_tur_ic.1.a
+		TUR_ic_replace_slot_1 = yes
+	}
+	option = {
+		name = reborn_tur_ic.1.b
+		TUR_ic_replace_slot_2 = yes
+	}
+	option = {
+		name = reborn_tur_ic.1.c
+		TUR_ic_replace_slot_3 = yes
+	}
+	option = {
+		name = reborn_tur_ic.1.d
+		TUR_ic_replace_slot_4 = yes
+	}
+	option = {
+		name = reborn_tur_ic.1.e
+		clr_country_flag = TUR_ic_pending
+	}
+}
+
+# Compatibility with delayed events already queued in older saves.
+country_event = {
+	id = reborn_tur_ic.2
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { clr_country_flag = TUR_ic_auto_scheduled }
+}

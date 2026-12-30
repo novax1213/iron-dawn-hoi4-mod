@@ -1,0 +1,409 @@
+guiTypes = {
+	containerWindowType = {
+		name = "reborn_tur_ic_window"
+		position = { x = 0 y = 0 }
+		size = { width = 600 height = 550 }
+		orientation = upper_left
+		moveable = no
+		clipping = no
+
+		background = {
+			name = "background"
+			quadTextureSprite = "GFX_tur_ic_republic_panel"
+		}
+
+		iconType = {
+			name = "ic_leader_portrait"
+			spriteType = "GFX_tur_ic_ataturk"
+			position = { x = 25 y = 35 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ic_title"
+			position = { x = 166 y = 57 }
+			font = "hoi_30header"
+			text = "TUR_IC_TITLE"
+			format = left
+			maxWidth = 426
+			maxHeight = 39
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ic_leader_name"
+			position = { x = 167 y = 107 }
+			font = "hoi_20b"
+			text = "TUR_IC_LEADER_NAME"
+			format = left
+			maxWidth = 248
+			maxHeight = 25
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ic_leader_title"
+			position = { x = 167 y = 134 }
+			font = "hoi_16mbs"
+			text = "TUR_IC_LEADER_TITLE"
+			format = left
+			maxWidth = 200
+			maxHeight = 22
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "ic_seats_heading"
+			position = { x = 20 y = 200 }
+			font = "hoi_18mbs"
+			text = "TUR_IC_SEATS_HEADING"
+			format = left
+			maxWidth = 520
+			maxHeight = 22
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "ic_slot_1_container"
+			position = { x = 20 y = 231 }
+			size = { width = 134 height = 184 }
+			clipping = no
+
+			iconType = {
+				name = "ic_slot_1_frame"
+				spriteType = "GFX_tur_ic_republic_vacant_seat"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ic_slot_1_portrait"
+				spriteType = "GFX_tur_ic_blank"
+				position = { x = 28 y = 13 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_1_name"
+				position = { x = 4 y = 130 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcName1]
+				format = center
+				maxWidth = 126
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_1_trait"
+				position = { x = 5 y = 150 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcTitle1]
+				format = center
+				maxWidth = 124
+				maxHeight = 33
+				multiline = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ic_slot_2_container"
+			position = { x = 162 y = 231 }
+			size = { width = 134 height = 184 }
+			clipping = no
+
+			iconType = {
+				name = "ic_slot_2_frame"
+				spriteType = "GFX_tur_ic_republic_vacant_seat"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ic_slot_2_portrait"
+				spriteType = "GFX_tur_ic_blank"
+				position = { x = 28 y = 13 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_2_name"
+				position = { x = 4 y = 130 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcName2]
+				format = center
+				maxWidth = 126
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_2_trait"
+				position = { x = 5 y = 150 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcTitle2]
+				format = center
+				maxWidth = 124
+				maxHeight = 33
+				multiline = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ic_slot_3_container"
+			position = { x = 304 y = 231 }
+			size = { width = 134 height = 184 }
+			clipping = no
+
+			iconType = {
+				name = "ic_slot_3_frame"
+				spriteType = "GFX_tur_ic_republic_vacant_seat"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ic_slot_3_portrait"
+				spriteType = "GFX_tur_ic_blank"
+				position = { x = 28 y = 13 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_3_name"
+				position = { x = 4 y = 130 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcName3]
+				format = center
+				maxWidth = 126
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_3_trait"
+				position = { x = 5 y = 150 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcTitle3]
+				format = center
+				maxWidth = 124
+				maxHeight = 33
+				multiline = yes
+				alwaystransparent = yes
+			}
+		}
+
+		containerWindowType = {
+			name = "ic_slot_4_container"
+			position = { x = 446 y = 231 }
+			size = { width = 134 height = 184 }
+			clipping = no
+
+			iconType = {
+				name = "ic_slot_4_frame"
+				spriteType = "GFX_tur_ic_republic_vacant_seat"
+				position = { x = 0 y = 0 }
+				alwaystransparent = yes
+			}
+
+			iconType = {
+				name = "ic_slot_4_portrait"
+				spriteType = "GFX_tur_ic_blank"
+				position = { x = 28 y = 13 }
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_4_name"
+				position = { x = 4 y = 130 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcName4]
+				format = center
+				maxWidth = 126
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			instantTextBoxType = {
+				name = "ic_slot_4_trait"
+				position = { x = 5 y = 150 }
+				font = "hoi_16mbs"
+				context_aware_text = [GetTurIcTitle4]
+				format = center
+				maxWidth = 124
+				maxHeight = 33
+				multiline = yes
+				alwaystransparent = yes
+			}
+		}
+
+		instantTextBoxType = {
+			name = "ic_roster_heading"
+			position = { x = 20 y = 427 }
+			font = "hoi_18mbs"
+			text = "TUR_IC_ROSTER_HEADING"
+			format = left
+			maxWidth = 540
+			maxHeight = 24
+			multiline = no
+			alwaystransparent = yes
+		}
+
+		containerWindowType = {
+			name = "ic_advisors_container"
+			position = { x = 17 y = 453 }
+			size = { width = 566 height = 85 }
+			clipping = no
+
+			buttonType = {
+				name = "ic_small_1"
+				spriteType = "GFX_tur_ic_s_1_av"
+				clicksound = click_default
+				position = { x = 23 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_inonu_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_1_caption"
+				position = { x = 14 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_INONU"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_2"
+				spriteType = "GFX_tur_ic_s_2_av"
+				clicksound = click_default
+				position = { x = 100 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_cakmak_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_2_caption"
+				position = { x = 91 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_CAKMAK"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_3"
+				spriteType = "GFX_tur_ic_s_3_av"
+				clicksound = click_default
+				position = { x = 177 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_bayar_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_3_caption"
+				position = { x = 168 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_BAYAR"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_4"
+				spriteType = "GFX_tur_ic_s_4_av"
+				clicksound = click_default
+				position = { x = 254 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_saracoglu_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_4_caption"
+				position = { x = 245 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_SARACOGLU"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_5"
+				spriteType = "GFX_tur_ic_s_5_av"
+				clicksound = click_default
+				position = { x = 331 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_peker_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_5_caption"
+				position = { x = 322 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_PEKER"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_6"
+				spriteType = "GFX_tur_ic_s_6_av"
+				clicksound = click_default
+				position = { x = 408 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_ozalp_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_6_caption"
+				position = { x = 399 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_OZALP"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+
+			buttonType = {
+				name = "ic_small_7"
+				spriteType = "GFX_tur_ic_s_7_av"
+				clicksound = click_default
+				position = { x = 485 y = 4 }
+				pdx_tooltip = "TUR_ic_pick_okyar_tt"
+			}
+
+			instantTextBoxType = {
+				name = "ic_small_7_caption"
+				position = { x = 476 y = 64 }
+				font = "hoi_16mbs"
+				text = "TUR_IC_ROSTER_OKYAR"
+				format = center
+				maxWidth = 76
+				maxHeight = 20
+				multiline = no
+				alwaystransparent = yes
+			}
+		}
+	}
+}

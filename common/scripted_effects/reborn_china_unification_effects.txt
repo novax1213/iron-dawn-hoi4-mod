@@ -1,0 +1,281 @@
+# Iron Dawn: China Unification list (ROOT: China)
+# reborn_cu_rows = our subjects first, then the warlords in our faction; annexed ones drop out
+reborn_cu_layout = {
+	# saves from the old screen kept the progress on China; move it to the warlords once
+	if = {
+		limit = { NOT = { has_country_flag = reborn_cu_moved } }
+		set_country_flag = reborn_cu_moved
+		GXC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_GXC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_GXC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_GXC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		YUN = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_YUN }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_YUN }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_YUN }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		SHX = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_SHX }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_SHX }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_SHX }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		XSM = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_XSM }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_XSM }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_XSM }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		SIK = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_SIK }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_SIK }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_SIK }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		GDC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_GDC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_GDC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_GDC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		SIC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_SIC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_SIC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_SIC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		XIC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_XIC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_XIC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_XIC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		SND = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_SND }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_SND }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_SND }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		HBC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_HBC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_HBC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_HBC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		NXM = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_NXM }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_NXM }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_NXM }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		GSM = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_GSM }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_GSM }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_GSM }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		KHM = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_KHM }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_KHM }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_KHM }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		KUM = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_KUM }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_KUM }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_KUM }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+		PRC = {
+			if = {
+				limit = { exists = yes }
+				set_variable = { reborn_cu_press = ROOT.reborn_cu_press_PRC }
+				set_variable = { reborn_cu_ideo = ROOT.reborn_cu_ideo_PRC }
+				set_variable = { reborn_cu_integ = ROOT.reborn_cu_integ_PRC }
+				if = {
+					limit = { check_variable = { reborn_cu_integ > 0 } }
+					set_country_flag = reborn_cu_integrating
+				}
+			}
+		}
+	}
+	clear_array = reborn_cu_rows
+	GXC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	YUN = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	SHX = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	XSM = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	SIK = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	GDC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	SIC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	XIC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	SND = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	HBC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	NXM = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	GSM = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	KHM = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	KUM = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	PRC = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	TIB = { if = { limit = { exists = yes is_subject_of = ROOT } reborn_cu_add_row = yes } }
+	GXC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	YUN = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	SHX = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	XSM = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	SIK = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	GDC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	SIC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	XIC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	SND = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	HBC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	NXM = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	GSM = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	KHM = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	KUM = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	PRC = { if = { limit = { exists = yes is_in_faction_with = ROOT NOT = { is_subject_of = ROOT } } reborn_cu_add_row = yes } }
+	add_to_variable = { reborn_cu_dirty = 1 }
+}
+
+# scope: warlord, ROOT: China
+reborn_cu_add_row = {
+	ROOT = { add_to_array = { reborn_cu_rows = PREV } }
+	# the Tour the North/West/South and Affirm Civilian Primacy focuses lower
+	# press_warlord_to_become_puppet_political_power_cost (base 125) and
+	# CHI_warlord_integration_pp_cost (base 50); our costs scale with them
+	set_variable = { reborn_cu_cost_press = 75 }
+	# only shown in the Pressure tooltip; the button adds the same amount
+	set_variable = { reborn_cu_step = 20 }
+	if = {
+		limit = { ROOT = { has_country_flag = iron_dawn_chi_double_press } }
+		set_variable = { reborn_cu_step = 40 }
+	}
+	if = {
+		limit = { has_variable = press_warlord_to_become_puppet_political_power_cost }
+		set_temp_variable = { reborn_cu_f = press_warlord_to_become_puppet_political_power_cost }
+		divide_temp_variable = { reborn_cu_f = 125 }
+		clamp_temp_variable = { var = reborn_cu_f min = 0.4 max = 1 }
+		multiply_variable = { reborn_cu_cost_press = reborn_cu_f }
+		round_variable = reborn_cu_cost_press
+	}
+	set_variable = { reborn_cu_cost_integ = 100 }
+	if = {
+		limit = { has_variable = CHI_warlord_integration_pp_cost }
+		set_temp_variable = { reborn_cu_f = CHI_warlord_integration_pp_cost }
+		divide_temp_variable = { reborn_cu_f = 100 }
+		add_to_temp_variable = { reborn_cu_f = 0.5 }
+		clamp_temp_variable = { var = reborn_cu_f min = 0.5 max = 1 }
+		multiply_variable = { reborn_cu_cost_integ = reborn_cu_f }
+		round_variable = reborn_cu_cost_integ
+	}
+}
+
+# once a day for a warlord whose integration was started (scope: warlord, ROOT: China)
+reborn_cu_integrate_day = {
+	if = {
+		limit = { NOT = { is_subject_of = ROOT } }
+		clr_country_flag = reborn_cu_integrating
+		set_variable = { reborn_cu_integ = 0 }
+	}
+	else_if = {
+		limit = { is_ai = yes }
+		add_to_variable = { reborn_cu_integ = 3 }
+		if = {
+			limit = { check_variable = { reborn_cu_integ > 99 } }
+			clr_country_flag = reborn_cu_integrating
+			set_variable = { reborn_cu_integ = 0 }
+			every_unit_leader = { set_nationality = ROOT }
+			ROOT = {
+				if = {
+					limit = { is_in_array = { warlord_subjects = PREV } }
+					remove_from_array = { array = warlord_subjects value = PREV }
+				}
+				annex_country = { target = PREV transfer_troops = yes }
+			}
+		}
+	}
+}

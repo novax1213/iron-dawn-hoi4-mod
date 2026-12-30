@@ -1,0 +1,44 @@
+IRON_DAWN_ENG_home_air_defense = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_war_with = GER
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 1 value = 15000 }
+	ai_strategy = { type = strategic_air_importance id = 18 value = 5000 }
+}
+
+IRON_DAWN_ENG_north_africa_push = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_war_with = ITA
+		surrender_progress < 0.2
+		OR = {
+			ITA = { surrender_progress > 0.1 }
+			enemies_naval_strength_ratio < 0.7
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		area = north_africa
+		ratio = 0.2
+		priority = 60
+		ordertype = front
+		execution_type = balanced
+		manual_attack = yes
+	}
+	ai_strategy = { type = front_unit_request area = north_africa value = 20 }
+	ai_strategy = { type = strategic_air_importance id = 225 value = 6000 }
+}
+
+IRON_DAWN_ENG_dont_overstock_guns = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_equipment = { infantry_equipment > 25000 }
+	}
+	abort = {
+		has_equipment = { infantry_equipment < 6000 }
+	}
+	ai_strategy = { type = equipment_production_factor id = infantry value = -50 }
+}

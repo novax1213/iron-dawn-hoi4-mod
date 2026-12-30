@@ -1,0 +1,38 @@
+idinv_count = {
+    set_variable = { idinv_limit = 0 }
+    every_owned_state = {
+        limit = { is_controlled_by = ROOT industrial_complex > 0 }
+        add_to_variable = { ROOT.idinv_limit = industrial_complex_level }
+    }
+}
+idinv_bound = {
+    idinv_count = yes
+    if = { limit = { check_variable = { idinv_amount > idinv_limit } } set_variable = { idinv_amount = idinv_limit } }
+    clamp_variable = { var = idinv_amount min = 1 }
+}
+idinv_reset = {
+    clear_variable = selected_country_to_invest
+    clear_variable = idinv_amount
+    clear_variable = idinv_limit
+}
+idinv_transfer = {
+    set_temp_variable = { idinv_left = idinv_amount }
+    set_temp_variable = { idinv_paid = 0 }
+    while_loop_effect = {
+        limit = { check_variable = { idinv_left > 0 } }
+        subtract_from_temp_variable = { idinv_left = 1 }
+        random_owned_controlled_state = {
+            limit = { industrial_complex > 0 }
+            set_temp_variable = { idinv_before = industrial_complex_level }
+            remove_building = { type = industrial_complex level = 1 }
+            if = {
+                limit = { check_variable = { industrial_complex_level < idinv_before } }
+                add_to_temp_variable = { idinv_paid = 1 }
+            }
+        }
+    }
+    var:selected_country_to_invest = {
+        add_to_variable = { var = invesment_points value = idinv_paid }
+    }
+    idinv_reset = yes
+}

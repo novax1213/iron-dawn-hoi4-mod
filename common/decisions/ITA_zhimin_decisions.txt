@@ -1,0 +1,6524 @@
+###巴尔干战略##
+# ==========================================================
+
+yidali_zhimin_xiaqu = {
+	DEBUG_ceshi = {
+		priority = 999
+		allowed = {
+			tag = ITA
+		}
+		visible = {
+			is_debug = yes
+		}
+		available = {
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|DEBUG_ceshi|"
+		}
+	}
+	xiang_kuilei_song_renli = {
+		priority = 999
+		allowed = {
+			tag = ITA
+		}
+		cost = 20
+		ai_will_do = {
+			base = 3
+		}
+		fire_only_once = no
+		days_remove = 90
+		days_re_enable = 90
+		visible = {
+			OR = {
+				country_exists = IIY
+				country_exists = IAE
+				country_exists = IAJ
+				country_exists = IBF
+				country_exists = IEL
+				country_exists = IFT
+				country_exists = IJY
+				country_exists = IJL
+				country_exists = ISE
+				country_exists = ISG
+				country_exists = IXY
+				country_exists = IAL
+				country_exists = IGE
+				country_exists = IMB
+				country_exists = IKD
+				country_exists = ILI
+				country_exists = IAK
+				country_exists = IFR
+				country_exists = IXB
+				country_exists = IBL
+				country_exists = IBD
+				country_exists = IUD
+				country_exists = AOI
+			}
+		}
+		available = {
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|xiang_kuilei_song_renli|"
+			every_other_country = {
+				limit = {
+					is_subject_of = ITA
+				}
+				add_timed_idea = {
+					idea = ITA_hosting_american_soldiers
+					days = 90
+				}
+			}
+		}
+	}
+	xiang_kuilei_song_wuqi = {
+		cost = 15
+		priority = 998
+		icon = GFX_decision_generic_prepare_civil_war
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		available = {
+		}
+		days_remove = 90
+		days_re_enable = 90
+		visible = {
+			OR = {
+				country_exists = IIY
+				country_exists = IAE
+				country_exists = IAJ
+				country_exists = IBF
+				country_exists = IEL
+				country_exists = IFT
+				country_exists = IJY
+				country_exists = IJL
+				country_exists = ISE
+				country_exists = ISG
+				country_exists = IXY
+				country_exists = IAL
+				country_exists = IGE
+				country_exists = IMB
+				country_exists = IKD
+				country_exists = ILI
+				country_exists = IAK
+				country_exists = IFR
+				country_exists = IXB
+				country_exists = IBL
+				country_exists = IBD
+				country_exists = IUD
+				country_exists = AOI
+			}
+		}
+		remove_effect = {
+			every_country = {
+				limit = {
+					OR = {
+						tag = IIY
+						tag = IAE
+						tag = IAJ
+						tag = IBF
+						tag = IEL
+						tag = IFT
+						tag = IJY
+						tag = IJL
+						tag = ISE
+						tag = ISG
+						tag = IXY
+						tag = IAL
+						tag = IGE
+						tag = IMB
+						tag = IKD
+						tag = ILI
+						tag = IAK
+						tag = IFR
+						tag = IXB
+						tag = IBL
+						tag = IBD
+						tag = IUD
+						tag = AOI
+					}
+				}
+				add_equipment_to_stockpile = {
+					type = infantry_equipment_0
+					amount = 1000
+					producer = ITA
+				}
+			}
+			every_state = {
+				limit = {
+					has_resistance = yes
+					OR = {
+						is_owned_and_controlled_by = IIY
+						is_owned_and_controlled_by = IAE
+						is_owned_and_controlled_by = IAJ
+						is_owned_and_controlled_by = IBF
+						is_owned_and_controlled_by = IEL
+						is_owned_and_controlled_by = IFT
+						is_owned_and_controlled_by = IJY
+						is_owned_and_controlled_by = IJL
+						is_owned_and_controlled_by = ISE
+						is_owned_and_controlled_by = ISG
+						is_owned_and_controlled_by = IXY
+						is_owned_and_controlled_by = IAL
+						is_owned_and_controlled_by = IGE
+						is_owned_and_controlled_by = IMB
+						is_owned_and_controlled_by = IKD
+						is_owned_and_controlled_by = ILI
+						is_owned_and_controlled_by = IAK
+						is_owned_and_controlled_by = IFR
+						is_owned_and_controlled_by = IXB
+						is_owned_and_controlled_by = IBL
+						is_owned_and_controlled_by = IBD
+						is_owned_and_controlled_by = IUD
+						is_owned_and_controlled_by = AOI
+					}
+				}
+				add_resistance = -5
+			}
+			hidden_effect = {
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 10
+				OR = {
+					ITA = {
+						has_equipment = {
+							infantry_equipment_1 > 5000
+						}
+					}
+					ITA = {
+						has_equipment = {
+							infantry_equipment_0 > 5000
+						}
+					}
+					ITA = {
+						has_equipment = {
+							infantry_equipment_2 > 5000
+						}
+					}
+				}
+			}
+		}
+	}
+	xiang_kuilei_laodong = {
+		priority = 997
+		icon = generic_civil_support
+		allowed = {
+			tag = ITA
+		}
+		cost = 20
+		ai_will_do = {
+			base = 1
+		}
+		fire_only_once = no
+		days_remove = 90
+		days_re_enable = 90
+		visible = {
+			OR = {
+				country_exists = IIY
+				country_exists = IAE
+				country_exists = IAJ
+				country_exists = IBF
+				country_exists = IEL
+				country_exists = IFT
+				country_exists = IJY
+				country_exists = IJL
+				country_exists = ISE
+				country_exists = ISG
+				country_exists = IXY
+				country_exists = IAL
+				country_exists = IGE
+				country_exists = IMB
+				country_exists = IKD
+				country_exists = ILI
+				country_exists = IAK
+				country_exists = IFR
+				country_exists = IXB
+				country_exists = IBL
+				country_exists = IBD
+				country_exists = IUD
+				country_exists = AOI
+			}
+		}
+		available = {
+		}
+		modifier = {
+			production_speed_arms_factory_factor = 0.1
+			production_speed_industrial_complex_factor = 0.1
+			industrial_capacity_factory = 0.1
+			industrial_capacity_dockyard = 0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|xiang_kuilei_laodong|"
+			every_other_country = {
+				limit = {
+					is_subject_of = ITA
+				}
+				add_timed_idea = {
+					idea = ITA_qiangpo_laodong
+					days = 90
+				}
+			}
+		}
+	}
+	xiang_kuilei_luoduo_ziyuan = {
+		priority = 999
+		icon = GFX_decision_generic_construction
+		allowed = {
+			tag = ITA
+		}
+		ai_will_do = {
+			base = 1
+		}
+		cost = 10
+		fire_only_once = no
+		days_remove = 90
+		days_re_enable = 180
+		visible = {
+			OR = {
+				country_exists = IIY
+				country_exists = IAE
+				country_exists = IAJ
+				country_exists = IBF
+				country_exists = IEL
+				country_exists = IFT
+				country_exists = IJY
+				country_exists = IJL
+				country_exists = ISE
+				country_exists = ISG
+				country_exists = IXY
+				country_exists = IAL
+				country_exists = IGE
+				country_exists = IMB
+				country_exists = IKD
+				country_exists = ILI
+				country_exists = IAK
+				country_exists = IFR
+				country_exists = IXB
+				country_exists = IBL
+				country_exists = IBD
+				country_exists = IUD
+				country_exists = AOI
+			}
+		}
+		available = {
+		}
+		modifier = {
+			local_resources_factor = 0.25
+			consumer_goods_factor = -0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|xiang_kuilei_luoduo_ziyuan|"
+			every_other_country = {
+				limit = {
+					is_subject_of = ITA
+				}
+				add_timed_idea = {
+					idea = ITA_ziyuan_luoduo
+					days = 90
+				}
+			}
+		}
+	}
+	jianli_yidali_shu_dongfei = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			271 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			OR = {
+				NOT = { country_exists = ETH }
+				NOT = { has_war_with = ETH }
+			}
+			custom_trigger_tooltip = {
+				tooltip = aoi_required_ethiopian_states
+				271 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				843 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				908 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				842 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				841 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				840 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				839 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				838 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				837 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				836 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				835 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+			OR = {
+				ITA = {
+					controls_state = 550					# Eritrea
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 550					# Eritrea
+				}
+			}
+			OR = {
+				ITA = {
+					controls_state = 559					# Somaliland
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 559					# Somaliland
+				}
+			}
+			OR = {
+				ITA = {
+					controls_state = 844					# Jubaland
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 844					# Jubaland
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = AOI
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_dongfei|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = aoi_founded_tt
+			hidden_effect = {
+				set_global_flag = italian_east_africa_flag
+				271 = {
+					transfer_state_to = AOI
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 843
+							state = 908
+							state = 842
+							state = 841
+							state = 550
+							state = 840
+							state = 839
+							state = 838
+							state = 837
+							state = 836
+							state = 835
+							state = 559
+							state = 844
+						}
+						NOT = {
+							state = 271
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = AOI
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 843
+							state = 908
+							state = 842
+							state = 841
+							state = 550
+							state = 840
+							state = 839
+							state = 838
+							state = 837
+							state = 836
+							state = 835
+							state = 559
+							state = 844
+						}
+						NOT = {
+							state = 271
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = AOI
+					set_state_controller_to = AOI
+					add_claim_by = AOI
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = AOI
+					autonomy_state = ITA_colonial_province
+				}
+				AOI = {
+					add_manpower = 100000
+					add_ideas = {
+						AOI_enrico_cerulli
+						AOI_africa_orientale_italiana_idea
+						ETH_victor_emanuel_of_ethiopia_idea
+					}
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 1000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = AOI_Italian
+					country_event = yishu_libiya_shijian.0
+				}
+			}
+			if = {
+				limit = {
+					AOI = {
+						NOT = {
+							has_idea = ITA_governor_commissariats
+						}
+					}
+				}
+				AOI = {
+					add_ideas = ITA_governor_commissariats
+				}
+			}
+			AOI = {
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+			}
+		}
+		ai_will_do = {
+			base = 200
+			modifier = {
+				factor = 0
+				ETH = {
+					has_completed_focus = ETH_declare_for_italy
+				}
+			}
+		}
+	}
+	jianli_yidali_shu_aerjiliya = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			458 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_aerjiliya_tt
+				665 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				458 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				460 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				513 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				459 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				461 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				462 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				514 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IAE
+			}
+			OR = {
+				ITA = {
+					controls_state = 459					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 459					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 665
+				state = 458
+				state = 460
+				state = 513
+				state = 459
+				state = 461
+				state = 462
+				state = 514
+				state = 458
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_aerjiliya|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = yidali_shu_aerjiliya_founded_tt
+			hidden_effect = {
+				458 = {
+					transfer_state_to = IAE
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 665
+							state = 458
+							state = 460
+							state = 513
+							state = 459
+							state = 461
+							state = 462
+							state = 514
+						}
+						NOT = {
+							state = 458
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IAE
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 665
+							state = 458
+							state = 460
+							state = 513
+							state = 459
+							state = 461
+							state = 462
+							state = 514
+						}
+						NOT = {
+							state = 458
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IAE
+					set_state_controller_to = IAE
+					add_claim_by = IAE
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IAE
+					autonomy_state = ITA_colonial_province
+				}
+				IAE = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 2500
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IAE_Italian
+				}
+			}
+			country_event = jianli_yidali_zhimindi.2
+			IAE = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	jianli_yidali_shu_aiji = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			447 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_aiji_tt
+				452 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				552 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				447 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				907 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				457 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				456 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				446 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				453 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IAJ
+			}
+			OR = {
+				ITA = {
+					controls_state = 907					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 907					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 452
+				state = 552
+				state = 447
+				state = 907
+				state = 457
+				state = 456
+				state = 446
+				state = 453
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_aiji|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = yidali_shu_libiliya_aiji_tt
+			hidden_effect = {
+				447 = {
+					transfer_state_to = IAJ
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 452
+							state = 552
+							state = 447
+							state = 907
+							state = 457
+							state = 456
+							state = 446
+							state = 453
+						}
+						NOT = {
+							state = 447
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IAJ
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 452
+							state = 552
+							state = 447
+							state = 907
+							state = 457
+							state = 456
+							state = 446
+							state = 453
+						}
+						NOT = {
+							state = 447
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IAJ
+					set_state_controller_to = IAJ
+					add_claim_by = IAJ
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IAJ
+					autonomy_state = ITA_colonial_province
+				}
+				IAJ = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 2500
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IAJ_Italian
+				}
+			}
+			country_event = jianli_yidali_zhimindi.3
+			IAJ = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	jianli_yidali_shu_xuliya = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			554 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_xuliya_tt
+				454 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				455 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				553 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				554 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				677 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				799 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IXY
+			}
+			OR = {
+				ITA = {
+					controls_state = 554					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 554					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 454
+				state = 455
+				state = 553
+				state = 554
+				state = 677
+				state = 799
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_xuliya|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = yidali_shu_libiliya_xuliya_tt
+			hidden_effect = {
+				554 = {
+					transfer_state_to = IXY
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 454
+							state = 455
+							state = 553
+							state = 554
+							state = 677
+							state = 799
+						}
+						NOT = {
+							state = 554
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IXY
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 454
+							state = 455
+							state = 553
+							state = 554
+							state = 677
+							state = 799
+						}
+						NOT = {
+							state = 554
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IXY
+					set_state_controller_to = IXY
+					add_claim_by = IXY
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IXY
+					autonomy_state = ITA_colonial_province
+				}
+				IXY = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 2500
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IXY_Italian
+				}
+			}
+			country_event = jianli_yidali_zhimindi.10
+			IXY = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	jianli_yidali_shu_meisuobudamiya = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		cost = 25
+		fire_only_once = yes
+		available = {
+			291 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_meisuobudamiya_tt
+				680 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				680 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1010 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				675 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1011 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				656 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				676 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				800 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				350 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				352 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				353 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				291 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IMB
+			}
+			OR = {
+				ITA = {
+					controls_state = 291					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 291					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 454				# Shewa
+				state = 680				# Shewa
+				state = 680				# Shewa
+				state = 1010				# Shewa
+				state = 675				# Shewa
+				state = 1011				# Shewa
+				state = 656				# Shewa
+				state = 676				# Shewa
+				state = 800				# Shewa
+				state = 350				# Shewa
+				state = 352				# Shewa
+				state = 353
+				state = 291
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_meisuobudamiya|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = yidali_shu_libiliya_meisuobudamiya_tt
+			hidden_effect = {
+				291 = {
+					transfer_state_to = IMB
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 680							# Shewa
+							state = 680							# Shewa
+							state = 1010							# Shewa
+							state = 675							# Shewa
+							state = 1011							# Shewa
+							state = 656							# Shewa
+							state = 676							# Shewa
+							state = 800							# Shewa
+							state = 350							# Shewa
+							state = 352							# Shewa
+							state = 353
+						}
+						NOT = {
+							state = 291
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IMB
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 680							# Shewa
+							state = 680							# Shewa
+							state = 1010							# Shewa
+							state = 675							# Shewa
+							state = 1011							# Shewa
+							state = 656							# Shewa
+							state = 676							# Shewa
+							state = 800							# Shewa
+							state = 350							# Shewa
+							state = 352							# Shewa
+							state = 353
+						}
+						NOT = {
+							state = 291
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IMB
+					set_state_controller_to = IMB
+					add_claim_by = IMB
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IMB
+					autonomy_state = ITA_colonial_province
+				}
+				IMB = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 2500
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IMB_Italian
+				}
+			}
+			country_event = jianli_yidali_zhimindi.11
+			IMB = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	jianli_yidali_shu_tuerqi = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			797 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_tuerqi_tt
+				341 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				797 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				347 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				340 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1146 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				339 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				343 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1147 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				49 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1145 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				342 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				356 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1150 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				346 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1148 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				345 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				355 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				344 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				798 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				348 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				349 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				354 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				1149 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IKD
+			}
+			OR = {
+				ITA = {
+					controls_state = 49					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 49					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 341
+				state = 797
+				state = 347
+				state = 340
+				state = 1146
+				state = 339
+				state = 343
+				state = 1147
+				state = 49
+				state = 1145
+				state = 342
+				state = 356
+				state = 1150
+				state = 346
+				state = 1148
+				state = 345
+				state = 355
+				state = 344
+				state = 798
+				state = 348
+				state = 349
+				state = 354
+				state = 1149
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_tuerqi|"
+			ita_zhimindi_gonglue = yes
+			hidden_effect = {
+				797 = {
+					transfer_state_to = IKD
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 341
+							state = 347
+							state = 340
+							state = 1146
+							state = 339
+							state = 343
+							state = 1147
+							state = 49
+							state = 1145
+							state = 342
+							state = 356
+							state = 1150
+							state = 346
+							state = 1148
+							state = 345
+							state = 355
+							state = 344
+							state = 798
+							state = 348
+							state = 349
+							state = 354
+							state = 1149
+						}
+						NOT = {
+							state = 797
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IKD
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 341
+							state = 347
+							state = 340
+							state = 1146
+							state = 339
+							state = 343
+							state = 1147
+							state = 49
+							state = 1145
+							state = 342
+							state = 356
+							state = 1150
+							state = 346
+							state = 1148
+							state = 345
+							state = 355
+							state = 344
+							state = 798
+							state = 348
+							state = 349
+							state = 354
+							state = 1149
+						}
+						NOT = {
+							state = 797
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IKD
+					set_state_controller_to = IKD
+					add_claim_by = IKD
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IKD
+					autonomy_state = ITA_colonial_province
+				}
+				IKD = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 1000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IKD_Italian
+				}
+			}
+			custom_effect_tooltip = yidali_shu_libiliya_tuerqi_tt
+			country_event = jianli_yidali_zhimindi.13
+			IKD = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	jianli_yidali_shu_nubiya = {
+		icon = GFX_decision_generic_colonial_administration
+		allowed = {
+			original_tag = ITA			# Italy
+		}
+		fire_only_once = yes
+		cost = 25
+		available = {
+			551 = {
+				OR = {
+					is_owned_by = ROOT
+					owner = { is_subject_of = ROOT }
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = jianli_yidali_shu_nubiya_tt
+				551 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				883 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				886 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				549 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				884 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				885 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				887 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				660 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				774 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+				767 = {
+					is_controlled_by_ROOT_or_subject = yes
+				}
+			}
+		}
+		visible = {
+			original_tag = ITA
+			NOT = {
+				country_exists = IUD
+			}
+			OR = {
+				ITA = {
+					controls_state = 551					# Welega
+				}
+				any_country = {
+					is_subject_of = ITA
+					controls_state = 551					# Welega
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 551
+				state = 883
+				state = 886
+				state = 549
+				state = 884
+				state = 885
+				state = 887
+				state = 660
+				state = 774
+				state = 767
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|jianli_yidali_shu_nubiya|"
+			ita_zhimindi_gonglue = yes
+			custom_effect_tooltip = yidali_shu_libiliya_nubiya_tt
+			hidden_effect = {
+				551 = {
+					transfer_state_to = IUD
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 883
+							state = 886
+							state = 549
+							state = 884
+							state = 885
+							state = 887
+							state = 660
+							state = 774
+							state = 767
+						}
+						NOT = {
+							state = 551
+						}
+						OR = {
+							is_owned_by = ROOT
+							owner = {
+								is_subject_of = ROOT
+							}
+						}
+					}
+					transfer_state_to = IUD
+					add_compliance = 25
+				}
+				every_state = {
+					limit = {
+						OR = {
+							state = 883
+							state = 886
+							state = 549
+							state = 884
+							state = 885
+							state = 887
+							state = 660
+							state = 774
+							state = 767
+						}
+						NOT = {
+							state = 551
+						}
+						NOT = {
+							OR = {
+								is_owned_by = ROOT
+								any_country = {
+									is_subject_of = ROOT
+									owns_state = PREV
+								}
+							}
+						}
+					}
+					add_contested_owner = IUD
+					set_state_controller_to = IUD
+					add_claim_by = IUD
+					add_compliance = 25
+				}
+				set_autonomy = {
+					target = IUD
+					autonomy_state = ITA_colonial_province
+				}
+				IUD = {
+					add_manpower = 100000
+					add_offsite_building = {
+						type = industrial_complex
+						level = 4
+					}
+					add_offsite_building = {
+						type = arms_factory
+						level = 4
+					}
+					add_equipment_to_stockpile = {
+						type = infantry_equipment
+						amount = 7000
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = support_equipment
+						amount = 2500
+						producer = ITA
+					}
+					add_equipment_to_stockpile = {
+						type = artillery_equipment
+						amount = 1000
+						producer = ITA
+					}
+					if = {
+						limit = {
+							has_dlc = "La Resistance"
+						}
+						create_intelligence_agency = yes
+					}
+					set_cosmetic_tag = IUD_Italian
+				}
+			}
+			country_event = jianli_yidali_zhimindi.21
+			IUD = {
+				add_ideas = ITA_governor_commissariats
+				set_country_flag = ITA_reichskommissariats_puppet_flag
+				country_event = kuilei_a.4
+			}
+		}
+		ai_will_do = {
+			factor = 10
+		}
+	}
+	yidali_invest_congo_gold_into_infrastructure_decision = {
+		priority = 8
+		icon = GFX_decision_generic_construction
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		available = {
+			AOI = {
+				is_subject_of = ITA
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		visible = {
+			AOI = {
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		#days_remove = 70
+		days_re_enable = 180
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|yidali_invest_congo_gold_into_infrastructure_decision|"
+			every_country = {
+				limit = {
+					original_tag = AOI
+					is_subject_of = ROOT
+				}
+				add_autonomy_score = {
+					value = 25
+					localization = CONGO_used_congolese_gold
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ITA_cog_gold_investment_into_infrastructure
+				days = 180
+			}
+		}
+	}
+	yidali_invest_congo_gold_into_welfare_decision = {
+		priority = 7
+		icon = GFX_decision_generic_welfare
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		available = {
+			AOI = {
+				is_subject_of = ITA
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		visible = {
+			AOI = {
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		#days_remove = 70
+		days_re_enable = 180
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|yidali_invest_congo_gold_into_welfare_decision|"
+			every_country = {
+				limit = {
+					original_tag = AOI
+					is_subject_of = ROOT
+				}
+				add_autonomy_score = {
+					value = 25
+					localization = CONGO_used_congolese_gold
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ITA_cog_gold_investment_into_welfare
+				days = 180
+			}
+		}
+	}
+	yidali_invest_congo_diamonds_into_construction_decision = {
+		priority = 6
+		icon = GFX_decision_hol_attract_foreign_investors
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		available = {
+			AOI = {
+				is_subject_of = ITA
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		visible = {
+			AOI = {
+				has_completed_focus = kuilei_gold_and_diamonds
+			}
+		}
+		#days_remove = 70
+		days_re_enable = 180
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|yidali_invest_congo_diamonds_into_construction_decision|"
+			every_country = {
+				limit = {
+					original_tag = AOI
+					is_subject_of = ROOT
+				}
+				add_autonomy_score = {
+					value = 50
+					localization = CONGO_used_congolese_diamonds
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			add_timed_idea = {
+				idea = ITA_cog_diamond_investment_into_construction
+				days = 180
+			}
+		}
+	}
+}
+
+###意属东非殖民地管理##
+kuilei_international_loan_decisions = {
+	kuilei_land_owners_finding_funding_1 = {
+		name = kuilei_land_owners_finding_funding
+		icon = GFX_decision_gre_paying_ifc_debt
+		allowed = {
+			tag = AOI
+		}
+		visible = {
+			always = yes
+		}
+		is_good = yes
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		activation = {
+			has_completed_focus = kuilei_appeal_for_support
+		}
+		days_mission_timeout = 180
+		timeout_effect = {
+			custom_effect_tooltip = GUAY_laissez_faire_stats
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				random_list = {
+					seed = random
+					1.5 = {
+						modifier = {
+							free_building_slots = {
+								building = industrial_complex
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						modifier = {
+							has_variable = ROOT.is_literally_not_a_factory
+							add = var:ROOT.is_literally_not_a_factory
+						}
+						if = {
+							limit = {
+								has_variable = ROOT.is_literally_not_a_factory
+							}
+							clear_variable = ROOT.is_literally_not_a_factory
+						}
+						add_building_construction = {
+							type = industrial_complex
+							level = 1
+							instant_build = yes
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_civ = 1
+							}
+						}
+					}
+					1.5 = {
+						modifier = {
+							free_building_slots = {
+								building = arms_factory
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						modifier = {
+							has_variable = ROOT.is_literally_not_a_factory
+							add = var:ROOT.is_literally_not_a_factory
+						}
+						if = {
+							limit = {
+								has_variable = ROOT.is_literally_not_a_factory
+							}
+							clear_variable = ROOT.is_literally_not_a_factory
+						}
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_mil = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							free_building_slots = {
+								building = dockyard
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								any_core_state = {
+									is_coastal = no
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = dockyard
+							level = 1
+							instant_build = yes
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.1
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_dockyard = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							infrastructure > 4
+							factor = 0
+						}
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.15
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_infra = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							air_base > 9
+							factor = 0
+						}
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.25
+						}
+						ROOT = {
+							add_to_variable = {
+								built_an_airbase = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							anti_air_building > 4
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								NOT = {
+									has_tech = interwar_antiair
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.2
+						}
+						ROOT = {
+							add_to_variable = {
+								built_an_aa = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							radar_station > 4
+							factor = 0
+						}
+						modifier = {
+							#level 1
+							ROOT = {
+								NOT = {
+									has_tech = radio_detection
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 2
+							radar_station > 0
+							ROOT = {
+								NOT = {
+									has_tech = cavity_magnatron
+								}
+							}
+							factor = 0
+						}
+						#modifier = { #level 3
+						#	radar_station > 2
+						#	ROOT = { NOT = {  has_tech = improved_cavity_magnatron } }
+						#	factor = 0
+						#}
+						modifier = {
+							#level 4
+							radar_station > 3
+							ROOT = {
+								NOT = {
+									has_tech = centimetric_radar
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 5
+							radar_station > 4
+							ROOT = {
+								NOT = {
+									has_tech = phased_array
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 6
+							radar_station > 4
+							ROOT = {
+								NOT = {
+									has_tech = monopulse_radar
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = radar_station
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.25
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_radar = 1
+							}
+						}
+					}
+					0.1 = {
+						add_building_construction = {
+							type = supply_node
+							province = {
+								all_provinces = yes
+							}
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.2
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_hub = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							free_building_slots = {
+								building = industrial_complex
+								size < 1
+							}
+							factor = 2
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						add_extra_state_shared_building_slots = 1
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.1
+						}
+						ROOT = {
+							add_to_variable = {
+								added_slot = 1
+							}
+						}
+					}
+				}
+			}
+			activate_mission = kuilei_land_owners_finding_funding
+		}
+	}
+	kuilei_loan_from_italy = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		ai_will_do = {
+			base = 40
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = kuilei_invite_italian_investors
+			ITA = {
+				has_opinion = {
+					target = ROOT
+					value > 49
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = kuilei_invite_italian_investors
+			NOT = {
+				has_country_flag = ARG_italy_loan_flag
+			}
+		}
+		cost = 75
+		days_remove = 70
+		modifier = {
+			consumer_goods_factor = 0.15
+			political_power_factor = -0.1
+		}
+		remove_effect = {
+			IF = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ARG_international_loan_modifier
+						}
+					}
+				}
+				custom_effect_tooltip = ARG_international_loan_tt
+				hidden_effect = {
+					add_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+					set_variable = {
+						ARG_loan_political_power_cost = 0.2
+					}
+					set_variable = {
+						ARG_loan_local_resources_factor = 0.05
+					}
+					set_variable = {
+						ARG_loan_production_speed_buildings_factor = 0.02
+					}
+					set_variable = {
+						ARG_loan_industrial_capacity_factory = 0.03
+					}
+					set_variable = {
+						ARG_loan_industrial_capacity_dockyard = 0.03
+					}
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+				}
+				custom_effect_tooltip = ARG_modify_international_loan_intro
+				add_to_variable = {
+					ARG_loan_political_power_cost = 0.2
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = {
+					ARG_loan_local_resources_factor = 0.05
+					tooltip = local_resources_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_production_speed_buildings_factor = 0.02
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_factory = 0.03
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_dockyard = 0.03
+					tooltip = industrial_capacity_dockyard_tt
+				}
+			}
+			hidden_effect = {
+				set_country_flag = ARG_italy_loan_flag
+			}
+		}
+	}
+	kuilei_pay_back_italy = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		ai_will_do = {
+			base = 40
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = kuilei_invite_italian_investors
+		}
+		visible = {
+			has_completed_focus = kuilei_invite_italian_investors
+			has_country_flag = ARG_italy_loan_flag
+			NOT = {
+				has_country_flag = ARG_italy_loan_repaid_flag
+			}
+		}
+		cost = 75
+		days_remove = 70
+		modifier = {
+			consumer_goods_factor = 0.15
+			political_power_factor = -0.1
+		}
+		remove_effect = {
+			IF = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+				}
+				custom_effect_tooltip = ARG_modify_international_loan_intro
+				add_to_variable = {
+					ARG_loan_political_power_cost = -0.2
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = {
+					ARG_loan_local_resources_factor = -0.05
+					tooltip = local_resources_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_production_speed_buildings_factor = -0.02
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_factory = -0.03
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_dockyard = -0.03
+					tooltip = industrial_capacity_dockyard_tt
+				}
+			}
+			hidden_effect = {
+				set_country_flag = ARG_italy_loan_repaid_flag
+			}
+		}
+	}
+	kuilei_electrify_state = {
+		icon = decision_generic_electricity
+		target_trigger = {
+			FROM = {
+				has_state_flag = kuilei_can_electrify_state_flag
+				NOT = {
+					has_state_flag = ETH_state_is_electrified_flag
+				}
+				is_fully_controlled_by = ROOT
+			}
+		}
+		target_root_trigger = {
+			tag = AOI
+		}
+		# For now - change if making it generic
+		state_target = yes
+		on_map_mode = map_only
+		fire_only_once = yes		# Only once per State
+		available = {
+			#NOT = { has_country_flag = ETH_investments_in_progress_flag }
+		}
+		visible = {
+		}
+		cancel_trigger = {
+			NOT = {
+				FROM = {
+					is_fully_controlled_by = ROOT
+				}
+			}
+		}
+		cancel_effect = {
+			#clr_country_flag = ETH_investments_in_progress_flag
+		}
+		days_remove = 30
+		cost = 25
+		modifier = {
+			consumer_goods_factor = 0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_electrify_state|[From.GetName]"
+			#set_country_flag = ETH_investments_in_progress_flag
+		}
+		remove_effect = {
+			ETH_electrify_state_remove_effect = yes			#Used both in ETH and ITA decisions
+		}
+		ai_will_do = {
+			base = 125
+			modifier = {
+				factor = 2
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				surrender_progress > 0.2
+			}
+		}
+	}
+	kuilei_improve_communications_in_state = {
+		icon = GFX_decision_SOV_academy_of_sciences
+		target_trigger = {
+			FROM = {
+				has_state_flag = AOI_investment_state_flag
+				has_state_flag = AOI_can_improve_communication_state_flag
+				is_controlled_by = ROOT
+			}
+		}
+		target_root_trigger = {
+			tag = AOI
+		}
+		# For now - change if making it generic
+		state_target = yes
+		on_map_mode = map_only
+		# fire_only_once = yes # Only once per State
+		available = {
+			#NOT = { has_country_flag = ETH_investments_in_progress_flag }
+		}
+		visible = {
+		}
+		days_remove = 30
+		cost = 15
+		modifier = {
+			consumer_goods_factor = 0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_improve_communications_in_state|[From.GetName]"
+			#set_country_flag = ETH_investments_in_progress_flag
+		}
+		remove_effect = {
+			#clr_country_flag = ETH_investments_in_progress_flag
+			FROM = {
+				clr_state_flag = AOI_can_improve_communication_state_flag
+			}
+			custom_effect_tooltip = ETH_improve_communications_in_state_tt
+			FROM = {
+				add_to_variable = {
+					ETH_state_development_production_speed = 0.15
+				}
+			}
+		}
+		ai_will_do = {
+			base = 110
+			modifier = {
+				factor = 2
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				surrender_progress > 0.2
+			}
+		}
+	}
+	kuilei_invest_in_state_industry = {
+		icon = GFX_decision_generic_factory
+		target_trigger = {
+			FROM = {
+				has_state_flag = AOI_investment_state_flag
+				has_state_flag = ETH_can_invest_local_industry_state_flag
+				is_controlled_by = ROOT
+			}
+		}
+		target_root_trigger = {
+			tag = AOI
+		}
+		# For now - change if making it generic
+		state_target = yes
+		on_map_mode = map_only
+		fire_only_once = yes		# Only once per State
+		available = {
+			#NOT = { has_country_flag = ETH_investments_in_progress_flag }
+		}
+		visible = {
+		}
+		days_remove = 30
+		cost = 15
+		modifier = {
+			consumer_goods_factor = 0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_invest_in_state_industry|[From.GetName]"
+			#set_country_flag = ETH_investments_in_progress_flag
+		}
+		remove_effect = {
+			#clr_country_flag = ETH_investments_in_progress_flag
+			FROM = {
+				clr_state_flag = ETH_can_invest_local_industry_state_flag
+			}
+			custom_effect_tooltip = ETH_invest_in_state_industry_tt
+			FROM = {
+				add_to_variable = {
+					ETH_state_development_local_building_slots_factor = 0.2
+				}
+			}
+		}
+		ai_will_do = {
+			base = 150
+			modifier = {
+				factor = 2
+				has_war = no
+			}
+			modifier = {
+				factor = 0
+				surrender_progress > 0.2
+			}
+		}
+	}
+	kuilei_kuojian_kuangjing_mine = {
+		priority = 10
+		icon = GFX_decision_generic_construction
+		ai_will_do = {
+			base = 100
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 839
+			}
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = kuilei_muerhege_mine
+			has_tech = excavation2
+			839 = {
+				is_fully_controlled_by = ROOT
+			}
+		}
+		visible = {
+			has_completed_focus = kuilei_muerhege_mine
+			NOT = {
+				has_country_flag = COG_used_kimberite_pipes_flag
+			}
+		}
+		days_remove = 35
+		#days_re_enable = 180
+		cost = 50
+		cancel_trigger = {
+			839 = {
+				NOT = {
+					is_fully_controlled_by = ROOT
+				}
+			}
+		}
+		cancel_effect = {
+		}
+		modifier = {
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_kuojian_kuangjing_mine|"
+		}
+		remove_effect = {
+			custom_effect_tooltip = kuilei_mofan_zhimindi_dynamic_modifier
+			add_to_variable = {
+				ITA_mofan_zhimindi_consumer_goods_factor = -0.05
+				tooltip = consumer_goods_factor_tt
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					839 = {
+						free_building_slots = {
+							building = industrial_complex
+							size > 0
+							include_locked = yes
+						}
+					}
+				}
+				839 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = {
+						type = industrial_complex
+						level = 1
+						instant_build = yes
+					}
+				}
+			}
+			hidden_effect = {
+				set_country_flag = COG_used_kimberite_pipes_flag
+			}
+		}
+	}
+	kuilei_develop_katanga_cobalt_deposits = {
+		#889
+		icon = chromium
+		allowed = {
+		}
+		available = {
+			controls_state = 839
+			num_of_civilian_factories_available_for_projects > 3
+			has_tech = excavation3
+			IF = {
+				limit = {
+					tag = AOI
+					has_dlc = "Gotterdammerung"
+				}
+				has_completed_focus = kuilei_heat_resistant_cobalt
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 839
+			}
+		}
+		visible = {
+			owns_state = 839
+			controls_state = 839
+			839 = {
+				NOT = {
+					has_state_flag = katana_cobalt_developed
+				}
+			}
+		}
+		fire_only_once = yes
+		cost = 25
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 5
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 0
+				AND = {
+					#Too low MP we need to save PP for the laws
+					has_manpower < 10000
+					NOT = {
+						has_idea = scraping_the_barrel
+					}
+				}
+			}
+			modifier = {
+				# Too low PP
+				factor = 0.5
+				has_political_power < 80
+			}
+			modifier = {
+				#We have plenty of PP, avanti!
+				factor = 3
+				has_political_power > 200
+			}
+			modifier = {
+				#Running out of the stuff, need more!
+				factor = 5
+				has_resources_in_country = {
+					resource = chromium
+					amount < 1
+				}
+			}
+		}
+		remove_effect = {
+			839 = {
+				set_state_flag = katana_cobalt_developed
+			}
+			839 = {
+				add_resource = {
+					type = chromium
+					amount = 6
+				}
+			}
+		}
+	}
+	kuilei_local_development_state_grows_mission = {
+		icon = GFX_decision_generic_operation		# TODO_TA set correct icon   
+		allowed = {
+		}
+		available = {
+			NOT = {
+				var:ETH.ETH_local_state = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		activation = {
+			always = no
+		}
+		visible = {
+		}
+		cancel_if_not_visible = yes
+		is_good = yes
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			var:ETH.ETH_local_state = {
+				ETH_upgrade_state_category = yes
+				ETH_upgrade_main_city = yes
+				set_state_flag = ETH_state_grown_flag
+			}
+		}
+	}
+	kuilei_local_development_industry_grows_mission = {
+		icon = GFX_decision_generic_operation		# TODO_TA set correct icon   
+		allowed = {
+		}
+		available = {
+			NOT = {
+				var:ETH.ETH_local_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			var:ETH.ETH_local_state = {
+				free_building_slots = {
+					building = industrial_complex
+					size < 1
+					include_locked = no
+				}
+			}
+		}
+		activation = {
+			always = no
+		}
+		visible = {
+		}
+		cancel_if_not_visible = yes
+		is_good = yes
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			var:ETH.ETH_local_state = {
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ETH_industry_grown_flag
+			}
+		}
+	}
+	kuilei_local_development_arms_industry_grows_mission = {
+		icon = GFX_decision_generic_operation		# TODO_TA set correct icon   
+		allowed = {
+		}
+		available = {
+			NOT = {
+				var:ETH.ETH_local_state = {
+					is_controlled_by = ROOT
+				}
+			}
+			var:ETH.ETH_local_state = {
+				free_building_slots = {
+					building = arms_factory
+					size < 1
+					include_locked = no
+				}
+			}
+		}
+		activation = {
+			always = no
+		}
+		visible = {
+		}
+		cancel_if_not_visible = yes
+		is_good = yes
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			var:ETH.ETH_local_state = {
+				add_building_construction = {
+					type = arms_factory
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = ETH_industry_grown_flag
+			}
+		}
+	}
+	kuilei_local_development_improved_production_mission = {
+		icon = GFX_decision_generic_operation		# TODO_TA set correct icon   
+		allowed = {
+		}
+		available = {
+			NOT = {
+				var:ETH.ETH_local_state = {
+					is_controlled_by = ROOT
+				}
+			}
+		}
+		activation = {
+			always = no
+		}
+		visible = {
+		}
+		cancel_if_not_visible = yes
+		is_good = yes
+		fire_only_once = no
+		selectable_mission = no
+		days_mission_timeout = 90
+		timeout_effect = {
+			var:ETH.ETH_local_state = {
+				custom_effect_tooltip = ETH_local_development_improved_production_mission_tt
+				add_to_variable = {
+					THIS.ETH_state_development_production_speed = 0.1
+				}
+				# add_to_variable = { THIS.ETH_state_development_local_factories = 0.1 }
+				add_to_variable = {
+					THIS.ETH_state_development_state_resources_factor = 0.2
+				}
+				set_state_flag = ETH_production_increased_flag
+			}
+		}
+	}
+	kuilei_prospect_for_resources = {
+		icon = GFX_decision_generic_construction
+		target_trigger = {
+			FROM = {
+				OR = {
+					state = 841
+					state = 842
+					state = 840
+					state = 843
+				}
+			}
+		}
+		target_root_trigger = {
+			has_completed_focus = kuilei_invite_foreign_prospectors
+		}
+		state_target = yes
+		on_map_mode = map_only
+		fire_only_once = yes		# Only once per State
+		allowed = {
+		}
+		visible = {
+		}
+		available = {
+			has_tech = excavation2
+			num_of_civilian_factories_available_for_projects > 2
+			FROM = {
+				is_controlled_by = ROOT
+			}
+			NOT = {
+				has_country_flag = prospecting_ongoing_flag
+			}
+		}
+		cost = 25
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 3
+		}
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_prospect_for_resources|[From.GetName]"
+			set_country_flag = prospecting_ongoing_flag
+		}
+		remove_effect = {
+			clr_country_flag = prospecting_ongoing_flag
+			random_list = {
+				20 = {
+					FROM = {
+						add_resource = {
+							type = oil
+							amount = 4
+						}
+					}
+				}
+				20 = {
+					FROM = {
+						add_resource = {
+							type = steel
+							amount = 10
+						}
+					}
+				}
+				20 = {
+					FROM = {
+						add_resource = {
+							type = chromium
+							amount = 6
+						}
+					}
+				}
+				20 = {
+					FROM = {
+						add_resource = {
+							type = aluminium
+							amount = 6
+						}
+					}
+				}
+			}
+		}
+	}
+	kuilei_investments_into_civ_factory = {
+		priority = 15
+		icon = GFX_decision_gre_investment_decisions
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		visible = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_owned_state = {
+				is_core_of = ROOT
+				NOT = {
+					has_state_flag = {
+						flag = COG_invested_into_industry_in_state_flag
+					}
+				}
+			}
+		}
+		available = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_other_country = {
+				is_major = yes
+				has_opinion = {
+					target = ROOT
+					value > 50
+				}
+			}
+		}
+		days_remove = 70
+		days_re_enable = 360
+		cost = 50
+		modifier = {
+			consumer_goods_factor = 0.1
+			political_power_factor = -0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_investments_into_civ_factory|"
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = ROOT
+					NOT = {
+						has_state_flag = {
+							flag = COG_invested_into_industry_in_state_flag
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = COG_invested_into_industry_in_state_flag
+			}
+			custom_effect_tooltip = COG_investments_into_civ_factory_tt
+		}
+	}
+	kuilei_investments_into_villages = {
+		priority = 20
+		icon = GFX_decision_generic_welfare
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		visible = {
+			has_completed_focus = kuilei_secure_international_funding
+		}
+		available = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_other_country = {
+				is_major = yes
+				has_opinion = {
+					target = ROOT
+					value > 50
+				}
+			}
+		}
+		days_remove = 70
+		cost = 50
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_investments_into_villages|"
+		}
+		remove_effect = {
+			add_timed_idea = {
+				idea = COG_economic_surplus
+				days = 365
+			}
+		}
+	}
+	kuilei_aisaiebiya_jiaoyu = {
+		visible = {
+			core_compliance = {
+				occupied_country_tag = ETH
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 40
+		fixed_random_seed = no
+		days_remove = 50
+		ai_will_do = {
+			base = 3
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_aisaiebiya_jiaoyu|"
+		}
+		modifier = {
+		}
+		remove_effect = {
+			random_list = {
+				40 = {
+					country_event = pingding_aisaiebiya_sj.1
+				}
+				60 = {
+					country_event = pingding_aisaiebiya_sj.2
+				}
+				20 = {
+					country_event = pingding_aisaiebiya_sj.3
+				}
+			}
+		}
+	}
+	kuilei_rendaozhuyu_yuanzhu = {
+		visible = {
+			core_compliance = {
+				occupied_country_tag = ETH
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 40
+		fixed_random_seed = no
+		days_remove = 60
+		days_re_enable = 120
+		ai_will_do = {
+			base = 3
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_rendaozhuyu_yuanzhu|"
+			add_ideas = kuilei_redirected_resources_to_food_production
+		}
+		modifier = {
+		}
+		remove_effect = {
+			remove_ideas = kuilei_redirected_resources_to_food_production
+		}
+	}
+	kuilei_bangzhu_aisai_anquanfa = {
+		icon = eng_trade_unions_support
+		visible = {
+			core_compliance = {
+				occupied_country_tag = ETH
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 30
+		fixed_random_seed = no
+		days_remove = 40
+		days_re_enable = 100
+		ai_will_do = {
+			base = 3
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|kuilei_bangzhu_aisai_anquanfa|"
+		}
+		modifier = {
+			industrial_capacity_factory = -0.07
+			industrial_capacity_dockyard = -0.07
+			production_factory_efficiency_gain_factor = -0.07
+			compliance_growth = 0.05
+		}
+		remove_effect = {
+		}
+	}
+	zhenghe_aisaiebiya = {
+		icon = infiltrate_state
+		available = {
+		}
+		cost = 10
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			political_power_gain = -0.2
+		}
+		visible = {
+			has_completed_focus = kuilei_ministry_of_italian_africa
+			OR = {
+				842 = {
+					compliance > 60
+				}
+				841 = {
+					compliance > 60
+				}
+				843 = {
+					compliance > 60
+				}
+				840 = {
+					compliance > 60
+				}
+				839 = {
+					compliance > 60
+				}
+				838 = {
+					compliance > 60
+				}
+				837 = {
+					compliance > 60
+				}
+				836 = {
+					compliance > 60
+				}
+				835 = {
+					compliance > 60
+				}
+				271 = {
+					compliance > 60
+				}
+				550 = {
+					compliance > 60
+				}
+				559 = {
+					compliance > 60
+				}
+				844 = {
+					compliance > 60
+				}
+			}
+		}
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					compliance > 60
+					is_controlled_by = ROOT
+					OR = {
+						state = 842
+						state = 841
+						state = 843
+						state = 840
+						state = 839
+						state = 838
+						state = 837
+						state = 836
+						state = 835
+						state = 271
+						state = 550
+						state = 559
+						state = 844
+					}
+				}
+				if = {
+					limit = { NOT = { is_owned_by = ROOT } }
+					transfer_state_to = ROOT
+				}
+				add_core_of = ROOT
+			}
+		}
+	}
+	zhengzhao_tuzhu_minbing = {
+		icon = GFX_decision_ETH_chitet
+		available = {
+			NOT = {
+				has_country_flag = yijing_zhengbingle
+			}
+		}
+		cost = 0
+		days_remove = 10
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		visible = {
+			core_compliance = {
+				occupied_country_tag = ETH
+				value > 35
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = zhengzhao_tuzhu_minbing_tt
+			country_event = pingding_aisaiebiya_sj.4
+			set_country_flag = {
+				flag = yijing_zhengbingle
+				days = 90
+			}
+		}
+	}
+}
+
+###意属利比亚殖民地管理##
+kuilei_yishulibiya_decisions = {
+	IIY_chaijie_libiyahao = {
+		icon = GFX_decision_generic_merge_plant_ship
+		ai_will_do = {
+			base = 60
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		allowed = {
+			tag = IIY
+		}
+		available = {
+		}
+		visible = {
+			#date > 1937.01.01
+			has_navy_size = {
+				unit = light_cruiser
+				size > 0
+			}
+		}
+		cost = 10
+		days_remove = 60
+		modifier = {
+			consumer_goods_factor = 0.01
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IIY_chaijie_libiyahao|"
+			destroy_ships = {
+				type = ship_hull_cruiser
+				count = 1
+			}
+		}
+		remove_effect = {
+			navy_experience = 15			#海军经验
+			add_political_power = 200			#添加政治点数
+		}
+	}
+	kuilei_land_owners_finding_funding = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		allowed = {
+			tag = IIY
+		}
+		visible = {
+			always = yes
+		}
+		is_good = yes
+		available = {
+			hidden_trigger = {
+				always = no
+			}
+		}
+		activation = {
+			has_completed_focus = kuilei_appeal_for_support
+		}
+		days_mission_timeout = 180
+		timeout_effect = {
+			custom_effect_tooltip = GUAY_laissez_faire_stats
+			random_state = {
+				limit = {
+					is_controlled_by = ROOT
+					impassable = no
+				}
+				random_list = {
+					seed = random
+					1.5 = {
+						modifier = {
+							free_building_slots = {
+								building = industrial_complex
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						modifier = {
+							has_variable = ROOT.is_literally_not_a_factory
+							add = var:ROOT.is_literally_not_a_factory
+						}
+						if = {
+							limit = {
+								has_variable = ROOT.is_literally_not_a_factory
+							}
+							clear_variable = ROOT.is_literally_not_a_factory
+						}
+						add_building_construction = {
+							type = industrial_complex
+							level = 1
+							instant_build = yes
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_civ = 1
+							}
+						}
+					}
+					1.5 = {
+						modifier = {
+							free_building_slots = {
+								building = arms_factory
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						modifier = {
+							has_variable = ROOT.is_literally_not_a_factory
+							add = var:ROOT.is_literally_not_a_factory
+						}
+						if = {
+							limit = {
+								has_variable = ROOT.is_literally_not_a_factory
+							}
+							clear_variable = ROOT.is_literally_not_a_factory
+						}
+						add_building_construction = {
+							type = arms_factory
+							level = 1
+							instant_build = yes
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_mil = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							free_building_slots = {
+								building = dockyard
+								size < 1
+							}
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								any_core_state = {
+									is_coastal = no
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = dockyard
+							level = 1
+							instant_build = yes
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.1
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_dockyard = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							infrastructure > 4
+							factor = 0
+						}
+						add_building_construction = {
+							type = infrastructure
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.15
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_infra = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							air_base > 9
+							factor = 0
+						}
+						add_building_construction = {
+							type = air_base
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.25
+						}
+						ROOT = {
+							add_to_variable = {
+								built_an_airbase = 1
+							}
+						}
+					}
+					3 = {
+						modifier = {
+							anti_air_building > 4
+							factor = 0
+						}
+						modifier = {
+							ROOT = {
+								NOT = {
+									has_tech = interwar_antiair
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = anti_air_building
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.2
+						}
+						ROOT = {
+							add_to_variable = {
+								built_an_aa = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							radar_station > 4
+							factor = 0
+						}
+						modifier = {
+							#level 1
+							ROOT = {
+								NOT = {
+									has_tech = radio_detection
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 2
+							radar_station > 0
+							ROOT = {
+								NOT = {
+									has_tech = cavity_magnatron
+								}
+							}
+							factor = 0
+						}
+						#modifier = { #level 3
+						#	radar_station > 2
+						#	ROOT = { NOT = {  has_tech = improved_cavity_magnatron } }
+						#	factor = 0
+						#}
+						modifier = {
+							#level 4
+							radar_station > 3
+							ROOT = {
+								NOT = {
+									has_tech = centimetric_radar
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 5
+							radar_station > 4
+							ROOT = {
+								NOT = {
+									has_tech = phased_array
+								}
+							}
+							factor = 0
+						}
+						modifier = {
+							#level 6
+							radar_station > 4
+							ROOT = {
+								NOT = {
+									has_tech = monopulse_radar
+								}
+							}
+							factor = 0
+						}
+						add_building_construction = {
+							type = radar_station
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.25
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_radar = 1
+							}
+						}
+					}
+					0.1 = {
+						add_building_construction = {
+							type = supply_node
+							province = {
+								all_provinces = yes
+							}
+							level = 1
+							instant_build = yes
+						}
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.2
+						}
+						ROOT = {
+							add_to_variable = {
+								built_a_hub = 1
+							}
+						}
+					}
+					2 = {
+						modifier = {
+							free_building_slots = {
+								building = industrial_complex
+								size < 1
+							}
+							factor = 2
+						}
+						modifier = {
+							ROOT = {
+								has_completed_focus = kuilei_invite_italian_investors
+							}
+							factor = 2.5
+						}
+						add_extra_state_shared_building_slots = 1
+						add_to_variable = {
+							ROOT.is_literally_not_a_factory = 0.1
+						}
+						ROOT = {
+							add_to_variable = {
+								added_slot = 1
+							}
+						}
+					}
+				}
+			}
+			activate_mission = kuilei_land_owners_finding_funding
+		}
+	}
+	IIY_develop_tripoli_steel_deposits = {
+		#448
+		name = develop_tripoli_steel_deposits
+		icon = steel
+		allowed = {
+			original_tag = IIY
+		}
+		available = {
+			has_tech = excavation2
+			num_of_civilian_factories_available_for_projects > 2
+			OR = {
+				has_full_control_of_state = 448
+				any_subject_country = {
+					#FOR PUPPETS
+					has_full_control_of_state = 448
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 448
+			}
+		}
+		visible = {
+			has_completed_focus = kuilei_agip_gongsikaifa
+			448 = {
+				NOT = {
+					has_state_flag = {
+						flag = tripoli_steel_developed_flag
+						value = 2
+					}
+				}
+			}
+		}
+		cost = 25
+		days_remove = 60
+		modifier = {
+			civilian_factory_use = 2
+		}
+		ai_will_do = {
+			base = 0.5
+			modifier = {
+				# Too low PP
+				factor = 0.5
+				has_political_power < 80
+			}
+			modifier = {
+				#We have plenty of PP, avanti!
+				factor = 3
+				has_political_power > 200
+			}
+			modifier = {
+				#Running out of the stuff, need more!
+				factor = 5
+				has_resources_in_country = {
+					resource = steel
+					amount < 1
+				}
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = repeatable_decision_tt
+			448 = {
+				if = {
+					limit = {
+						NOT = {
+							has_state_flag = tripoli_steel_developed_flag
+						}
+					}
+					set_state_flag = {
+						flag = tripoli_steel_developed_flag
+						value = 1
+					}
+				}
+				else = {
+					modify_state_flag = {
+						flag = tripoli_steel_developed_flag
+						value = 1
+					}
+				}
+			}
+			448 = {
+				add_resource = {
+					type = steel
+					amount = 4
+				}
+			}
+		}
+	}
+	libiya_loan_from_italy = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		ai_will_do = {
+			base = 40
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = kuilei_invite_italian_investors
+			ITA = {
+				has_opinion = {
+					target = ROOT
+					value > 49
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = kuilei_invite_italian_investors
+			NOT = {
+				has_country_flag = ARG_italy_loan_flag
+			}
+		}
+		cost = 75
+		days_remove = 70
+		modifier = {
+			consumer_goods_factor = 0.15
+			political_power_factor = -0.1
+		}
+		remove_effect = {
+			IF = {
+				limit = {
+					NOT = {
+						has_dynamic_modifier = {
+							modifier = ARG_international_loan_modifier
+						}
+					}
+				}
+				custom_effect_tooltip = ARG_international_loan_tt
+				hidden_effect = {
+					add_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+					set_variable = {
+						ARG_loan_political_power_cost = 0.2
+					}
+					set_variable = {
+						ARG_loan_local_resources_factor = 0.05
+					}
+					set_variable = {
+						ARG_loan_production_speed_buildings_factor = 0.02
+					}
+					set_variable = {
+						ARG_loan_industrial_capacity_factory = 0.03
+					}
+					set_variable = {
+						ARG_loan_industrial_capacity_dockyard = 0.03
+					}
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+				}
+				custom_effect_tooltip = ARG_modify_international_loan_intro
+				add_to_variable = {
+					ARG_loan_political_power_cost = 0.2
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = {
+					ARG_loan_local_resources_factor = 0.05
+					tooltip = local_resources_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_production_speed_buildings_factor = 0.02
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_factory = 0.03
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_dockyard = 0.03
+					tooltip = industrial_capacity_dockyard_tt
+				}
+			}
+			hidden_effect = {
+				set_country_flag = ARG_italy_loan_flag
+			}
+		}
+	}
+	libiya_pay_back_italy = {
+		icon = GFX_decision_gre_paying_ifc_debt
+		ai_will_do = {
+			base = 40
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = kuilei_invite_italian_investors
+		}
+		visible = {
+			has_completed_focus = kuilei_invite_italian_investors
+			has_country_flag = ARG_italy_loan_flag
+			NOT = {
+				has_country_flag = ARG_italy_loan_repaid_flag
+			}
+		}
+		cost = 75
+		days_remove = 70
+		modifier = {
+			consumer_goods_factor = 0.15
+			political_power_factor = -0.1
+		}
+		remove_effect = {
+			IF = {
+				limit = {
+					has_dynamic_modifier = {
+						modifier = ARG_international_loan_modifier
+					}
+				}
+				custom_effect_tooltip = ARG_modify_international_loan_intro
+				add_to_variable = {
+					ARG_loan_political_power_cost = -0.2
+					tooltip = political_power_cost_tt
+				}
+				add_to_variable = {
+					ARG_loan_local_resources_factor = -0.05
+					tooltip = local_resources_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_production_speed_buildings_factor = -0.02
+					tooltip = production_speed_buildings_factor_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_factory = -0.03
+					tooltip = industrial_capacity_factory_tt
+				}
+				add_to_variable = {
+					ARG_loan_industrial_capacity_dockyard = -0.03
+					tooltip = industrial_capacity_dockyard_tt
+				}
+			}
+			hidden_effect = {
+				set_country_flag = ARG_italy_loan_repaid_flag
+			}
+		}
+	}
+	libiya_promote_immigration_in_state_ITA = {
+		icon = GFX_decision_SWI_support_humanitarian_efforts
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 10
+				has_political_power > 300
+			}
+		}
+		cost = 150
+		fire_only_once = yes
+		allowed = {
+		}
+		available = {
+			has_country_flag = JUNO_promote_immigration_flag
+			NOT = {
+				has_country_flag = JUNO_promote_immigration_ongoing
+				has_country_flag = JUNO_ITA_immigration_completed
+			}
+		}
+		visible = {
+			has_country_flag = JUNO_promote_immigration_flag
+			NOT = {
+				has_country_flag = JUNO_ITA_immigration_completed
+			}
+			has_completed_focus = kuilei_invite_italian_settlers
+		}
+		on_map_mode = decision_view_only
+		state_target = yes
+		target_trigger = {
+			FROM = {
+				is_controlled_by = ROOT
+				NOT = {
+					has_state_flag = JUNO_promote_immigration_complete
+				}
+				state = 448
+				state = 449
+				state = 450
+				state = 451
+			}
+		}
+		days_remove = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_promote_immigration_in_state_ITA|[From.GetName]"
+			set_country_flag = JUNO_promote_immigration_ongoing
+			set_country_flag = JUNO_ITA_immigration_completed
+			ITA = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = JUNO_promoted_immigration
+				}
+			}
+			custom_effect_tooltip = JUNO_promote_immigration_in_state_tt
+		}
+		remove_effect = {
+			clr_country_flag = JUNO_promote_immigration_ongoing
+			FROM = {
+				add_dynamic_modifier = {
+					modifier = JUNO_immigration_promoted
+				}
+				set_state_flag = JUNO_promote_immigration_complete
+			}
+		}
+	}
+	libiya_investments_into_civ_factory = {
+		priority = 15
+		icon = GFX_decision_gre_investment_decisions
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		visible = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_owned_state = {
+				is_core_of = ROOT
+				NOT = {
+					has_state_flag = {
+						flag = COG_invested_into_industry_in_state_flag
+					}
+				}
+			}
+		}
+		available = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_other_country = {
+				is_major = yes
+				has_opinion = {
+					target = ROOT
+					value > 50
+				}
+			}
+		}
+		days_remove = 70
+		days_re_enable = 360
+		cost = 50
+		modifier = {
+			consumer_goods_factor = 0.1
+			political_power_factor = -0.1
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_investments_into_civ_factory|"
+		}
+		remove_effect = {
+			random_owned_controlled_state = {
+				limit = {
+					is_controlled_by = ROOT
+					NOT = {
+						has_state_flag = {
+							flag = COG_invested_into_industry_in_state_flag
+						}
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = industrial_complex
+					level = 1
+					instant_build = yes
+				}
+				set_state_flag = COG_invested_into_industry_in_state_flag
+			}
+			custom_effect_tooltip = COG_investments_into_civ_factory_tt
+		}
+	}
+	libiya_investments_into_villages = {
+		priority = 20
+		icon = GFX_decision_generic_welfare
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		visible = {
+			has_completed_focus = kuilei_secure_international_funding
+		}
+		available = {
+			has_completed_focus = kuilei_secure_international_funding
+			any_other_country = {
+				is_major = yes
+				has_opinion = {
+					target = ROOT
+					value > 50
+				}
+			}
+		}
+		days_remove = 70
+		cost = 50
+		modifier = {
+			consumer_goods_factor = 0.15
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_investments_into_villages|"
+		}
+		remove_effect = {
+			add_timed_idea = {
+				idea = COG_economic_surplus
+				days = 365
+			}
+		}
+	}
+	libiya_aisaiebiya_jiaoyu = {
+		visible = {
+			core_compliance = {
+				occupied_country_tag = LBA
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 50
+		fixed_random_seed = no
+		days_remove = 60
+		ai_will_do = {
+			base = 15
+			modifier = {
+				factor = 0
+				has_political_power < 100
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_aisaiebiya_jiaoyu|"
+		}
+		modifier = {
+		}
+		remove_effect = {
+			random_list = {
+				45 = {
+					random_controlled_state = {
+						limit = {
+							OR = {
+								state = 663
+								state = 451
+								state = 450
+								state = 449
+								state = 662
+								state = 661
+								state = 448
+							}
+						}
+						if = { limit = { has_resistance = yes } add_resistance = -5 add_compliance = 5 }
+					}
+				}
+				60 = {
+				}
+				15 = {
+					random_controlled_state = {
+						limit = {
+							OR = {
+								state = 663
+								state = 451
+								state = 450
+								state = 449
+								state = 662
+								state = 661
+								state = 448
+							}
+						}
+						if = { limit = { has_resistance = yes } add_resistance = 5 add_compliance = -5 }
+					}
+				}
+			}
+		}
+	}
+	libiya_rendaozhuyu_yuanzhu = {
+		visible = {
+			core_compliance = {
+				occupied_country_tag = LBA
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 40
+		fixed_random_seed = no
+		days_remove = 60
+		days_re_enable = 120
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 2
+				has_stability < 0.5
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_rendaozhuyu_yuanzhu|"
+			add_ideas = kuilei_redirected_resources_to_food_production
+		}
+		modifier = {
+		}
+		remove_effect = {
+			remove_ideas = kuilei_redirected_resources_to_food_production
+		}
+	}
+	libiya_bangzhu_aisai_anquanfa = {
+		icon = eng_trade_unions_support
+		visible = {
+			core_compliance = {
+				occupied_country_tag = LBA
+				value < 60
+			}
+			has_completed_focus = kuilei_ministry_of_italian_africa
+		}
+		available = {
+		}
+		allowed = {
+		}
+		cost = 30
+		fixed_random_seed = no
+		days_remove = 40
+		days_re_enable = 120
+		ai_will_do = {
+			base = 30
+			modifier = {
+				factor = 0
+				has_war = yes
+			}
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_bangzhu_aisai_anquanfa|"
+		}
+		modifier = {
+			industrial_capacity_factory = -0.07
+			industrial_capacity_dockyard = -0.07
+			production_factory_efficiency_gain_factor = -0.07
+			compliance_growth = 0.05
+			resistance_decay = 0.05
+			resistance_growth = -0.05
+		}
+		remove_effect = {
+		}
+	}
+	libiya_zhenghe_libiya = {
+		icon = infiltrate_state
+		available = {
+		}
+		cost = 10
+		fire_only_once = no
+		days_remove = 30
+		ai_will_do = {
+			base = 100
+		}
+		modifier = {
+			political_power_gain = -0.2
+		}
+		visible = {
+			has_completed_focus = kuilei_ministry_of_italian_africa
+			any_controlled_state = {
+				compliance > 60
+				NOT = { is_core_of = ROOT }
+				OR = {
+					state = 663
+					state = 451
+					state = 450
+					state = 449
+					state = 662
+					state = 661
+					state = 448
+				}
+			}
+		}
+		remove_effect = {
+			every_controlled_state = {
+				limit = {
+					compliance > 60
+					is_controlled_by = ROOT
+					OR = {
+						state = 663
+						state = 451
+						state = 450
+						state = 449
+						state = 662
+						state = 661
+						state = 448
+					}
+				}
+				transfer_state_to = ROOT
+				add_core_of = ROOT
+			}
+		}
+	}
+	yijing_zhengzhao_tuzhu_minbing = {
+		icon = GFX_decision_ETH_chitet
+		available = {
+			NOT = {
+				has_country_flag = yijing_zhengbingle
+			}
+		}
+		cost = 0
+		days_remove = 10
+		ai_will_do = {
+			factor = 2
+		}
+		modifier = {
+			political_power_factor = -0.05
+		}
+		visible = {
+			core_compliance = {
+				occupied_country_tag = LBA
+				value > 35
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = zhengzhao_tuzhu_minbing_tt
+			country_event = pingding_aisaiebiya_sj.4
+			set_country_flag = {
+				flag = yijing_zhengbingle
+				days = 90
+			}
+		}
+	}
+	libiya_shentou_matelu = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			452 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 452
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		fire_only_once = yes
+		days_remove = 30
+		days_re_enable = 0
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_matelu|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			452 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.0
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_ualishanda = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			447 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 447
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		days_re_enable = 0
+		fire_only_once = yes
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_ualishanda|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			447 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.2
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_kailuo = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			907 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 907
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		days_re_enable = 0
+		fire_only_once = yes
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_kailuo|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			907 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.3
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_suyishi = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			446 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 446
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		fire_only_once = yes
+		days_re_enable = 0
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_suyishi|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			446 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.4
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_xiani = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			453 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 453
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		fire_only_once = yes
+		days_re_enable = 0
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_xiani|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			453 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.5
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_asiwang = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			456 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 456
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		fire_only_once = yes
+		days_re_enable = 0
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_asiwang|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			456 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.6
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_shentou_dongbusmo = {
+		icon = generic_nationalism
+		visible = {
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			457 = {
+				CONTROLLER = {
+					original_tag = ENG
+				}
+				NOT = {
+					has_state_flag = yjing_shentou_flag
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 457
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 499
+			}
+			NOT = {
+				has_war_with = ENG
+			}
+			NOT = {
+				has_country_flag = zhengzai_shentou_zhegediqu_flag
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 30
+		fire_only_once = yes
+		days_re_enable = 0
+		cost = 25
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_shentou_dongbusmo|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -500
+			}
+			457 = {
+				set_state_flag = yjing_shentou_flag
+			}
+			set_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+		remove_effect = {
+			ENG = {
+				country_event = yishu_libiya_aijibangmang.7
+			}
+			clr_country_flag = zhengzai_shentou_zhegediqu_flag
+		}
+	}
+	libiya_tuxi_yalisda = {
+		icon = generic_prepare_civil_war
+		visible = {
+			controls_state = 452
+			447 = {
+				has_state_flag = yjing_shentou_flag
+			}
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			447 = {
+				owner = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				EGY = {
+					controls_state = 447
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 447
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 10
+		fire_only_once = yes
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_tuxi_yalisda|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+		}
+		remove_effect = {
+			447 = {
+				damage_building = {
+					type = rail_way
+					damage = 2
+				}
+			}
+		}
+	}
+	libiya_tuxi_kailuo = {
+		icon = generic_prepare_civil_war
+		visible = {
+			OR = {
+				controls_state = 447
+				controls_state = 452
+			}
+			907 = {
+				has_state_flag = yjing_shentou_flag
+			}
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			907 = {
+				owner = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				EGY = {
+					controls_state = 907
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 907
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 10
+		fire_only_once = yes
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_tuxi_kailuo|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+		}
+		remove_effect = {
+			907 = {
+				damage_building = {
+					type = rail_way
+					damage = 2
+				}
+			}
+		}
+	}
+	libiya_tuxi_suyishi = {
+		icon = generic_prepare_civil_war
+		visible = {
+			OR = {
+				controls_state = 447
+				controls_state = 907
+			}
+			446 = {
+				has_state_flag = yjing_shentou_flag
+			}
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			446 = {
+				owner = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				EGY = {
+					controls_state = 446
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 446
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 10
+		fire_only_once = yes
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_tuxi_suyishi|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+		}
+		remove_effect = {
+			446 = {
+				damage_building = {
+					type = rail_way
+					damage = 2
+				}
+			}
+		}
+	}
+	libiya_tuxi_asiwang = {
+		icon = generic_prepare_civil_war
+		visible = {
+			OR = {
+				controls_state = 457
+				controls_state = 907
+			}
+			456 = {
+				has_state_flag = yjing_shentou_flag
+			}
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			456 = {
+				owner = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				EGY = {
+					controls_state = 456
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 456
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 10
+		fire_only_once = yes
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_tuxi_asiwang|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+		}
+		remove_effect = {
+			456 = {
+				damage_building = {
+					type = rail_way
+					damage = 2
+				}
+			}
+		}
+	}
+	libiya_tuxi_xinai = {
+		icon = generic_prepare_civil_war
+		visible = {
+			controls_state = 446
+			453 = {
+				has_state_flag = yjing_shentou_flag
+			}
+			has_completed_focus = kuilei_jiechu_aiji_guowang
+			453 = {
+				owner = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				EGY = {
+					controls_state = 453
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 453
+			}
+		}
+		available = {
+			has_equipment = {
+				infantry_equipment > 99
+			}
+		}
+		modifier = {
+			command_power_gain = -0.2
+		}
+		ai_will_do = {
+			base = 50
+		}
+		days_remove = 10
+		fire_only_once = yes
+		cost = 10
+		complete_effect = { log = "IDW|D|[Root.GetTag]|libiya_tuxi_xinai|"
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = -100
+			}
+		}
+		remove_effect = {
+			453 = {
+				damage_building = {
+					type = rail_way
+					damage = 2
+				}
+			}
+		}
+	}
+}
+
+################军事################################################################################################################################################
+lujun_improving_our_army_category = {
+	lujun_specialize_in_infantry_tanks = {
+		priority = 10
+		icon = GFX_decision_generic_tank
+		ai_will_do = {
+			base = 80
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = lujun_tank_warfare_default
+			NOT = {
+				has_country_flag = JUNO_already_specialized_in_tanks_dummy
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 39
+		}
+		custom_cost_text = decision_cost_CP_40
+		visible = {
+			has_completed_focus = lujun_tank_warfare_default
+			NOT = {
+				has_country_flag = JUNO_already_specialized_in_tanks
+			}
+		}
+		days_remove = 35
+		#cost = 75
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_specialize_in_infantry_tanks|"
+			hidden_effect = {
+				add_command_power = -40
+				set_country_flag = JUNO_already_specialized_in_tanks_dummy
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+			add_to_variable = {
+				lujun_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				lujun_army_org_factor = 0.04
+				tooltip = army_org_factor_tt
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_specialized_in_tanks
+			}
+		}
+	}
+	lujun_specialize_in_breakthrough_tanks = {
+		priority = 9
+		icon = GFX_decision_generic_tank
+		ai_will_do = {
+			base = 80
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = lujun_tank_warfare_default
+			NOT = {
+				has_country_flag = JUNO_already_specialized_in_tanks_dummy
+			}
+		}
+		custom_cost_trigger = {
+			command_power > 39
+		}
+		custom_cost_text = decision_cost_CP_40
+		visible = {
+			has_completed_focus = lujun_tank_warfare_default
+			NOT = {
+				has_country_flag = JUNO_already_specialized_in_tanks
+			}
+		}
+		days_remove = 35
+		#cost = 75
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_specialize_in_breakthrough_tanks|"
+			hidden_effect = {
+				add_command_power = -40
+				set_country_flag = JUNO_already_specialized_in_tanks_dummy
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+			add_to_variable = {
+				lujun_army_armor_attack_factor = 0.035
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_to_variable = {
+				lujun_army_attack_speed_factor = 0.05
+				tooltip = army_attack_speed_factor_tt
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_specialized_in_tanks
+			}
+		}
+	}
+	lujun_invite_japanese_army_advisors = {
+		priority = 20
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = lujun_foreign_advisors_default
+			any_country = {
+				original_tag = JAP
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_japanese_advisors_completed
+					has_country_flag = JUNO_already_invited_american_advisors_completed
+					has_country_flag = JUNO_already_invited_soviet_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_japanese_ideology
+				OR = {
+					AND = {
+						JAP = {
+							has_government = fascism
+						}
+						ROOT = {
+							NOT = {
+								has_government = communism
+							}
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = lujun_foreign_advisors_default
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_japanese_advisors_removed
+					has_country_flag = JUNO_already_invited_american_advisors_removed
+					has_country_flag = JUNO_already_invited_soviet_advisors_removed
+				}
+			}
+		}
+		days_remove = 70
+		cost = 75
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_invite_japanese_army_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_japanese_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+			add_to_variable = {
+				lujun_army_org_factor = 0.05
+				tooltip = army_org_factor_tt
+			}
+			add_to_variable = {
+				lujun_army_attack_speed_factor = 0.05
+				tooltip = army_attack_speed_factor_tt
+			}
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_grand_battle_plan
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_japanese_advisors_removed
+			}
+		}
+	}
+	lujun_invite_german_army_advisors = {
+		priority = 17
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = lujun_foreign_advisors_default
+			any_country = {
+				original_tag = GER
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_german_advisors_completed
+					has_country_flag = JUNO_already_invited_british_advisors_completed
+					has_country_flag = JUNO_already_invited_soviet_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_german_ideology
+				OR = {
+					AND = {
+						GER = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+						}
+					}
+					AND = {
+						GER = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					AND = {
+						GER = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						GER = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+							has_government = democratic
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = lujun_foreign_advisors_default
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_german_advisors_removed
+					has_country_flag = JUNO_already_invited_british_advisors_removed
+					has_country_flag = JUNO_already_invited_soviet_advisors_removed
+				}
+			}
+		}
+		days_remove = 70
+		cost = 75
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_invite_german_army_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_german_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+			add_to_variable = {
+				lujun_army_armor_defence_factor = 0.05
+				tooltip = army_armor_defence_factor_tt
+			}
+			add_to_variable = {
+				lujun_army_armor_attack_factor = 0.05
+				tooltip = army_armor_attack_factor_tt
+			}
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_mobile_warfare
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_german_advisors_removed
+			}
+		}
+	}
+	lujun_invite_italian_army_advisors = {
+		priority = 16
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = lujun_foreign_advisors_default
+			any_country = {
+				original_tag = ITA
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_italian_advisors_completed
+					has_country_flag = JUNO_already_invited_american_advisors_completed
+					has_country_flag = JUNO_already_invited_british_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_italian_ideology
+				OR = {
+					AND = {
+						ITA = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = fascism
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = lujun_foreign_advisors_default
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_italian_advisors_removed
+					has_country_flag = JUNO_already_invited_american_advisors_removed
+					has_country_flag = JUNO_already_invited_british_advisors_removed
+				}
+			}
+		}
+		days_remove = 70
+		cost = 75
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_invite_italian_army_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_italian_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+			add_to_variable = {
+				lujun_army_attack_speed_factor = 0.05
+				tooltip = army_attack_speed_factor_tt
+			}
+			add_to_variable = {
+				lujun_army_core_defence_factor = 0.1
+				tooltip = army_core_defence_factor_tt
+			}
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_grand_battle_plan
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_italian_advisors_removed
+			}
+		}
+	}
+	lujun_reorganize_ascari = {
+		icon = GFX_decision_ITA_reorganize_ascari
+		allowed = {
+		}
+		visible = {
+			has_completed_focus = lujun_strengthen_ascari_corps
+			NOT = {
+				has_country_flag = ITA_improved_ascari_templates_flag
+			}
+		}
+		available = {
+			has_tech = tech_recon
+		}
+		ai_hint_pp_cost = 50
+		custom_cost_trigger = {
+			command_power > 49
+			has_political_power > 49
+			has_army_experience > 14
+		}
+		custom_cost_text = decision_cost_CP_50_pp_50_ArmXP_15
+		days_remove = ITA_reorganize_ascari_days
+		complete_effect = { log = "IDW|D|[Root.GetTag]|lujun_reorganize_ascari|"
+			hidden_effect = {
+				add_command_power = -50
+				add_political_power = -50
+				army_experience = -15
+			}
+		}
+		remove_effect = {
+			set_country_flag = ITA_improved_ascari_templates_flag
+			custom_effect_tooltip = lujun_reorganize_ascari_tt
+			hidden_effect = {
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Colonial Garrison"
+						}
+					}
+					division_template = {
+						name = "Colonial Garrison"
+						division_names_group = ITA_COL_01
+						template_counter = 67
+						# Represents lesser-equipped colonial units
+						regiments = {
+							infantry = {
+								x = 0
+								y = 0
+							}
+							infantry = {
+								x = 0
+								y = 1
+							}
+							infantry = {
+								x = 0
+								y = 2
+							}
+							infantry = {
+								x = 1
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					add_units_to_division_template = {
+						template_name = "Colonial Garrison"
+						support = {
+							armored_car_recon = 0
+							artillery = 0
+						}
+					}
+				}
+				else = {
+					add_units_to_division_template = {
+						template_name = "Colonial Garrison"
+						support = {
+							artillery = 0
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Colonial Cavalry"
+						}
+					}
+					division_template = {
+						name = "Colonial Cavalry"
+						division_names_group = ITA_CAV_03
+						override_model = ITA_cavalry_alt_1_entity
+						is_locked = yes
+						# Represents lesser-equipped colonial units
+						regiments = {
+							cavalry = {
+								x = 0
+								y = 0
+							}
+							cavalry = {
+								x = 0
+								y = 1
+							}
+							cavalry = {
+								x = 1
+								y = 0
+							}
+							cavalry = {
+								x = 1
+								y = 1
+							}
+						}
+						priority = 0
+					}
+				}
+				add_units_to_division_template = {
+					template_name = "Colonial Cavalry"
+					regiments = {
+						cavalry = 0
+						cavalry = 1
+					}
+					support = {
+						recon = 0
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Libyan Militia Division"
+						}
+					}
+					division_template = {
+						name = "Libyan Militia Division"
+						division_names_group = ITA_COL_01
+						override_model = ITA_infantry_alt_0_entity
+						template_counter = 67
+						#is_locked = yes
+						obsolete = yes
+						# Represents lesser-equipped colonial units
+						regiments = {
+							infantry = {
+								x = 0
+								y = 0
+							}
+							infantry = {
+								x = 0
+								y = 1
+							}
+							infantry = {
+								x = 0
+								y = 2
+							}
+							infantry = {
+								x = 1
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					add_units_to_division_template = {
+						template_name = "Libyan Militia Division"
+						support = {
+							armored_car_recon = 0
+							artillery = 0
+						}
+					}
+				}
+				else = {
+					add_units_to_division_template = {
+						template_name = "Libyan Militia Division"
+						support = {
+							artillery = 0
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Eritrean Militia Division"
+						}
+					}
+					division_template = {
+						name = "Eritrean Militia Division"
+						division_names_group = ITA_COL_01
+						template_counter = 67
+						#is_locked = yes
+						obsolete = yes
+						# Represents lesser-equipped colonial units
+						regiments = {
+							infantry = {
+								x = 0
+								y = 0
+							}
+							infantry = {
+								x = 0
+								y = 1
+							}
+							infantry = {
+								x = 0
+								y = 2
+							}
+							infantry = {
+								x = 1
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					add_units_to_division_template = {
+						template_name = "Eritrean Militia Division"
+						support = {
+							armored_car_recon = 0
+							artillery = 0
+						}
+					}
+				}
+				else = {
+					add_units_to_division_template = {
+						template_name = "Eritrean Militia Division"
+						support = {
+							artillery = 0
+						}
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_template = "Somali Militia Division"
+						}
+					}
+					division_template = {
+						name = "Somali Militia Division"
+						division_names_group = ITA_COL_01
+						override_model = ITA_infantry_alt_1_entity
+						template_counter = 67
+						#is_locked = yes
+						obsolete = yes
+						# Represents lesser-equipped colonial units
+						regiments = {
+							infantry = {
+								x = 0
+								y = 0
+							}
+							infantry = {
+								x = 0
+								y = 1
+							}
+							infantry = {
+								x = 0
+								y = 2
+							}
+							infantry = {
+								x = 1
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+				if = {
+					limit = {
+						has_dlc = "La Resistance"
+					}
+					add_units_to_division_template = {
+						template_name = "Somali Militia Division"
+						support = {
+							armored_car_recon = 0
+							artillery = 0
+						}
+					}
+				}
+				else = {
+					add_units_to_division_template = {
+						template_name = "Somali Militia Division"
+						support = {
+							artillery = 0
+						}
+					}
+				}
+			}
+		}
+		ai_will_do = {
+			base = 1
+			modifier = {
+				factor = 3
+				OR = {
+					has_completed_focus = ITA_strengthen_ascari_corps
+					has_completed_focus = ITA_ascari
+				}
+			}
+		}
+	}
+	haijun_purchase_ships_ger = {
+		cost = 50
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_old_ships_flag
+			GER = {
+				NOT = {
+					has_country_flag = sold_ships_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
+			}
+			NOT = {
+				has_war_with = GER
+			}
+		}
+		available = {
+			NOT = {
+				GER = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 30
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			GER = {
+				country_event = {
+					id = generic_purchase_ships_events.01
+					hours = 1
+				}
+				set_country_flag = negotiating_ship_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_purchase_ships_ita = {
+		cost = 50
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_old_ships_flag
+			ITA = {
+				NOT = {
+					has_country_flag = sold_ships_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
+			}
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		available = {
+			NOT = {
+				ITA = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 30
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			ITA = {
+				country_event = {
+					id = generic_purchase_ships_events.01
+					hours = 1
+				}
+				set_country_flag = negotiating_ship_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_purchase_ships_jap = {
+		cost = 50
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_old_ships_flag
+			JAP = {
+				has_country_flag = sold_ships_to_us@ROOT
+				has_country_flag = negotiating_ship_purchase_flag@ROOT
+			}
+			NOT = {
+				has_war_with = JAP
+			}
+		}
+		available = {
+			NOT = {
+				JAP = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 30
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			JAP = {
+				country_event = {
+					id = generic_purchase_ships_events.01
+					hours = 1
+				}
+				set_country_flag = negotiating_ship_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_purchase_dreadnoughts_ITA = {
+		cost = 100
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_dreadnoughts_flag
+			ITA = {
+				NOT = {
+					has_country_flag = sold_dreadnoughts_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
+			}
+			NOT = {
+				has_war_with = ITA
+			}
+		}
+		available = {
+			NOT = {
+				ITA = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 50
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			SMB_purchase_dreadnoughts_tt_gen = yes
+			ITA = {
+				country_event = {
+					id = generic_purchase_ships_events.04
+					hours = 1
+				}
+				set_country_flag = negotiating_dreadnought_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_purchase_dreadnoughts_GER = {
+		cost = 100
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_dreadnoughts_flag
+			GER = {
+				NOT = {
+					has_country_flag = sold_dreadnoughts_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
+			}
+			NOT = {
+				has_war_with = GER
+			}
+		}
+		available = {
+			NOT = {
+				GER = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 50
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			SMB_purchase_dreadnoughts_tt_gen = yes
+			GER = {
+				country_event = {
+					id = generic_purchase_ships_events.04
+					hours = 1
+				}
+				set_country_flag = negotiating_dreadnought_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_purchase_dreadnoughts_JAP = {
+		cost = 100
+		icon = GFX_decision_generic_naval
+		fire_only_once = no
+		visible = {
+			has_country_flag = generic_purchase_dreadnoughts_flag
+			JAP = {
+				NOT = {
+					has_country_flag = sold_dreadnoughts_to_us@ROOT
+					has_country_flag = negotiating_ship_purchase_flag@ROOT
+				}
+			}
+			NOT = {
+				has_war_with = JAP
+			}
+		}
+		available = {
+			NOT = {
+				JAP = {
+					OR = {
+						has_civil_war = yes
+						has_capitulated = yes
+						has_opinion = {
+							target = FROM
+							value < 50
+						}
+					}
+				}
+			}
+		}
+		days_remove = 14
+		remove_effect = {
+			SMB_purchase_dreadnoughts_tt_gen = yes
+			JAP = {
+				country_event = {
+					id = generic_purchase_ships_events.04
+					hours = 1
+				}
+				set_country_flag = negotiating_dreadnought_purchase_flag@ROOT
+			}
+		}
+	}
+	haijun_invite_japanese_naval_advisors = {
+		priority = 20
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = JAP
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_american_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_japanese_ideology
+				OR = {
+					AND = {
+						JAP = {
+							has_government = fascism
+						}
+						ROOT = {
+							NOT = {
+								has_government = communism
+							}
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						JAP = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_american_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_removed
+				}
+				has_war_with = JAP
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_japanese_naval_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_japanese_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_jap_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_base_strike
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_japanese_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_american_navy_advisors = {
+		priority = 19
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 80
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = USA
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_american_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_american_ideology
+				OR = {
+					AND = {
+						USA = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+					AND = {
+						USA = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					AND = {
+						USA = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						USA = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_american_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_removed
+				}
+				has_war_with = USA
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_american_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_american_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_usa_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_base_strike
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_american_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_soviet_navy_advisors = {
+		priority = 18
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = SOV
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_soviet_ideology
+				OR = {
+					AND = {
+						SOV = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+							has_government = neutrality
+						}
+					}
+					AND = {
+						SOV = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = neutrality
+							has_government = fascism
+						}
+					}
+					AND = {
+						SOV = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						SOV = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_japanese_naval_advisors_removed
+				}
+				has_war_with = SOV
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_soviet_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_soviet_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_sov_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_fleet_in_being
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_soviet_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_german_navy_advisors = {
+		priority = 17
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = GER
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_german_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_british_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_german_ideology
+				OR = {
+					AND = {
+						GER = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+						}
+					}
+					AND = {
+						GER = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+						}
+					}
+					AND = {
+						GER = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						GER = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = fascism
+							has_government = democratic
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_german_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_british_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_soviet_naval_advisors_removed
+				}
+				has_war_with = GER
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_german_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_german_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_ger_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_trade_interdiction
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_german_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_italian_navy_advisors = {
+		priority = 16
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 60
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = ITA
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_american_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_british_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_italian_ideology
+				OR = {
+					AND = {
+						ITA = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = fascism
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						ITA = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_american_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_british_naval_advisors_removed
+				}
+				has_war_with = ITA
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_italian_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_italian_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_ita_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_fleet_in_being
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_italian_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_british_navy_advisors = {
+		priority = 16
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 70
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = ENG
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_british_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_british_ideology
+				OR = {
+					AND = {
+						ENG = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = neutrality
+							has_government = democratic
+						}
+					}
+					AND = {
+						ENG = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = fascism
+							has_government = communism
+						}
+					}
+					AND = {
+						ENG = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						ENG = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_british_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_removed
+				}
+				has_war_with = ENG
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_british_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_british_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_eng_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_fleet_in_being
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_british_naval_advisors_removed
+			}
+		}
+	}
+	haijun_invite_french_navy_advisors = {
+		priority = 15
+		icon = GFX_decision_generic_army_support
+		ai_will_do = {
+			base = 50
+		}
+		allowed = {
+		}
+		available = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			any_country = {
+				original_tag = FRA
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_french_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_completed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_completed
+				}
+			}
+			custom_trigger_tooltip = {
+				tooltip = has_french_ideology
+				OR = {
+					AND = {
+						FRA = {
+							has_government = fascism
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+						}
+					}
+					AND = {
+						FRA = {
+							has_government = democratic
+						}
+						NOT = {
+							has_government = fascism
+						}
+					}
+					AND = {
+						FRA = {
+							has_government = communism
+						}
+						NOT = {
+							has_government = fascism
+							has_government = neutrality
+						}
+					}
+					AND = {
+						FRA = {
+							has_government = neutrality
+						}
+						NOT = {
+							has_government = communism
+							has_government = democratic
+							has_government = fascism
+						}
+					}
+				}
+			}
+		}
+		visible = {
+			has_completed_focus = haijun_naval_foreign_advisors
+			NOT = {
+				OR = {
+					has_country_flag = JUNO_already_invited_french_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_italian_naval_advisors_removed
+					has_country_flag = JUNO_already_invited_german_naval_advisors_removed
+				}
+				has_war_with = FRA
+			}
+		}
+		days_remove = 70
+		cost = 50
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_invite_french_navy_advisors|"
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_french_naval_advisors_completed
+			}
+		}
+		remove_effect = {
+			custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+			SMB_naval_fra_advisors_effect = yes
+			add_doctrine_cost_reduction = {
+				cost_reduction = 0.75
+				uses = 1
+				category = cat_fleet_in_being
+			}
+			hidden_effect = {
+				set_country_flag = JUNO_already_invited_french_naval_advisors_removed
+			}
+		}
+	}
+	haijun_mining_the_sea = {
+		priority = 5
+		icon = GFX_decision_generic_naval_mine
+		ai_will_do = {
+			base = 0.25
+		}
+		allowed = {
+			has_dlc = "Man the Guns"
+		}
+		visible = {
+			has_completed_focus = haijun_minelaying
+			has_full_control_of_state = 111
+		}
+		available = {
+			has_war = no
+			has_full_control_of_state = 111
+		}
+		custom_cost_trigger = {
+			has_political_power > FIN_mining_the_sea_pp_xp_cost_trigger
+			has_navy_experience > FIN_mining_the_sea_pp_xp_cost_trigger
+			command_power > FIN_mining_the_sea_cp_cost_trigger
+		}
+		custom_cost_text = FIN_mining_the_sea_decision_cost_pp_xp_cp
+		ai_hint_pp_cost = 60
+		days_remove = 30
+		fire_only_once = yes
+		complete_effect = { log = "IDW|D|[Root.GetTag]|haijun_mining_the_sea|"
+			hidden_effect = {
+				set_temp_variable = {
+					FIN_mining_the_sea_pp_xp_remove_value = FIN_mining_the_sea_pp_xp_cost
+				}
+				multiply_temp_variable = {
+					FIN_mining_the_sea_pp_xp_remove_value = -1
+				}
+				add_political_power = FIN_mining_the_sea_pp_xp_remove_value
+				navy_experience = FIN_mining_the_sea_pp_xp_remove_value
+				set_temp_variable = {
+					FIN_mining_the_sea_cp_remove_value = FIN_mining_the_sea_cp_cost
+				}
+				multiply_temp_variable = {
+					FIN_mining_the_sea_cp_remove_value = -1
+				}
+				add_command_power = FIN_mining_the_sea_cp_remove_value
+				set_country_flag = FIN_sea_mines_deployed_flag				#For loc purposes in focus tooltips
+			}
+		}
+		remove_effect = {
+			IF = {
+				limit = {
+					tag = AOI
+				}
+				add_mines = {
+					region = 100
+					amount = 150
+				}
+				add_mines = {
+					region = 102
+					amount = 150
+				}
+			}
+			else_if = {
+				limit = {
+					tag = IIY
+				}
+				add_mines = {
+					region = 29
+					amount = 250
+				}
+			}
+		}
+	}
+}

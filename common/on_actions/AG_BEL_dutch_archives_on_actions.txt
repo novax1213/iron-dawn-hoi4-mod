@@ -1,0 +1,883 @@
+
+on_actions = {
+
+	on_annex = {
+		effect = {
+			if = {
+				limit = {
+					FROM = { original_tag = HOL }
+				}
+				FROM = {
+					if = {
+						limit = { has_tech = advanced_equipment_conversion }
+						set_global_flag = IRON_DAWN_holtech_advanced_equipment_conversion
+					}
+					if = {
+						limit = { has_tech = advanced_machine_tools }
+						set_global_flag = IRON_DAWN_holtech_advanced_machine_tools
+					}
+					if = {
+						limit = { has_tech = advanced_oil_processing }
+						set_global_flag = IRON_DAWN_holtech_advanced_oil_processing
+					}
+					if = {
+						limit = { has_tech = advanced_rubber_processing }
+						set_global_flag = IRON_DAWN_holtech_advanced_rubber_processing
+					}
+					if = {
+						limit = { has_tech = assembly_line_production }
+						set_global_flag = IRON_DAWN_holtech_assembly_line_production
+					}
+					if = {
+						limit = { has_tech = basic_machine_tools }
+						set_global_flag = IRON_DAWN_holtech_basic_machine_tools
+					}
+					if = {
+						limit = { has_tech = concentrated_industry }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry10
+					}
+					if = {
+						limit = { has_tech = concentrated_industry2 }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry2
+					}
+					if = {
+						limit = { has_tech = concentrated_industry3 }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry3
+					}
+					if = {
+						limit = { has_tech = concentrated_industry4 }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry4
+					}
+					if = {
+						limit = { has_tech = concentrated_industry5 }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry5
+					}
+					if = {
+						limit = { has_tech = concentrated_industry6 }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_concentrated_industry9
+					}
+					if = {
+						limit = { has_tech = construction1 }
+						set_global_flag = IRON_DAWN_holtech_construction1
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_construction10
+					}
+					if = {
+						limit = { has_tech = construction2 }
+						set_global_flag = IRON_DAWN_holtech_construction2
+					}
+					if = {
+						limit = { has_tech = construction3 }
+						set_global_flag = IRON_DAWN_holtech_construction3
+					}
+					if = {
+						limit = { has_tech = construction4 }
+						set_global_flag = IRON_DAWN_holtech_construction4
+					}
+					if = {
+						limit = { has_tech = construction5 }
+						set_global_flag = IRON_DAWN_holtech_construction5
+					}
+					if = {
+						limit = { has_tech = construction6 }
+						set_global_flag = IRON_DAWN_holtech_construction6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_construction7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_construction8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_construction9
+					}
+					if = {
+						limit = { has_tech = dispersed_industry }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry10
+					}
+					if = {
+						limit = { has_tech = dispersed_industry2 }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry2
+					}
+					if = {
+						limit = { has_tech = dispersed_industry3 }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry3
+					}
+					if = {
+						limit = { has_tech = dispersed_industry4 }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry4
+					}
+					if = {
+						limit = { has_tech = dispersed_industry5 }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry5
+					}
+					if = {
+						limit = { has_tech = dispersed_industry6 }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_dispersed_industry9
+					}
+					if = {
+						limit = { has_tech = excavation1 }
+						set_global_flag = IRON_DAWN_holtech_excavation1
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_excavation10
+					}
+					if = {
+						limit = { has_tech = excavation2 }
+						set_global_flag = IRON_DAWN_holtech_excavation2
+					}
+					if = {
+						limit = { has_tech = excavation3 }
+						set_global_flag = IRON_DAWN_holtech_excavation3
+					}
+					if = {
+						limit = { has_tech = excavation4 }
+						set_global_flag = IRON_DAWN_holtech_excavation4
+					}
+					if = {
+						limit = { has_tech = excavation5 }
+						set_global_flag = IRON_DAWN_holtech_excavation5
+					}
+					if = {
+						limit = { has_tech = excavation6 }
+						set_global_flag = IRON_DAWN_holtech_excavation6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_excavation7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_excavation8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_excavation9
+					}
+					if = {
+						limit = { has_tech = flexible_line }
+						set_global_flag = IRON_DAWN_holtech_flexible_line
+					}
+					if = {
+						limit = { has_tech = flexible_line2 }
+						set_global_flag = IRON_DAWN_holtech_flexible_line2
+					}
+					if = {
+						limit = { has_tech = fuel_refining }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining
+					}
+					if = {
+						limit = { has_tech = fuel_refining2 }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining2
+					}
+					if = {
+						limit = { has_tech = fuel_refining3 }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining3
+					}
+					if = {
+						limit = { has_tech = fuel_refining4 }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining4
+					}
+					if = {
+						limit = { has_tech = fuel_refining5 }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining5
+					}
+					if = {
+						limit = { has_tech = fuel_refining6 }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_fuel_refining9
+					}
+					if = {
+						limit = { has_tech = fuel_silos }
+						set_global_flag = IRON_DAWN_holtech_fuel_silos
+					}
+					if = {
+						limit = { has_tech = improved_equipment_conversion }
+						set_global_flag = IRON_DAWN_holtech_improved_equipment_conversion
+					}
+					if = {
+						limit = { has_tech = improved_machine_tools }
+						set_global_flag = IRON_DAWN_holtech_improved_machine_tools
+					}
+					if = {
+						limit = { has_tech = improved_oil_processing }
+						set_global_flag = IRON_DAWN_holtech_improved_oil_processing
+					}
+					if = {
+						limit = { has_tech = improved_rubber_processing }
+						set_global_flag = IRON_DAWN_holtech_improved_rubber_processing
+					}
+					if = {
+						limit = { has_tech = modern_oil_processing }
+						set_global_flag = IRON_DAWN_holtech_modern_oil_processing
+					}
+					if = {
+						limit = { has_tech = modern_rubber_processing }
+						set_global_flag = IRON_DAWN_holtech_modern_rubber_processing
+					}
+					if = {
+						limit = { has_tech = oil_processing }
+						set_global_flag = IRON_DAWN_holtech_oil_processing
+					}
+					if = {
+						limit = { has_tech = oil_processing4 }
+						set_global_flag = IRON_DAWN_holtech_oil_processing4
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_oil_processing5
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_oil_processing6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_oil_processing7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_oil_processing8
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_production_line
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_production_line2
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_production_line3
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_production_line4
+					}
+					if = {
+						limit = { has_tech = rubber_plant4 }
+						set_global_flag = IRON_DAWN_holtech_rubber_plant4
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_rubber_plant5
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_rubber_plant6
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_rubber_plant7
+					}
+					if = {
+						limit = { always = no }
+						set_global_flag = IRON_DAWN_holtech_rubber_plant8
+					}
+					if = {
+						limit = { has_tech = rubber_processing }
+						set_global_flag = IRON_DAWN_holtech_rubber_processing
+					}
+					if = {
+						limit = { has_tech = streamlined_line }
+						set_global_flag = IRON_DAWN_holtech_streamlined_line
+					}
+					if = {
+						limit = { has_tech = streamlined_line2 }
+						set_global_flag = IRON_DAWN_holtech_streamlined_line2
+					}
+					if = {
+						limit = { has_tech = synth_oil_experiments }
+						set_global_flag = IRON_DAWN_holtech_synth_oil_experiments
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_2 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_2
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_3 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_3
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_4 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_4
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_5 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_5
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_6 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_6
+					}
+					if = {
+						limit = { has_tech = synth_resources_mixed_7 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_mixed_7
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_1 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_1
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_2 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_2
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_3 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_3
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_4 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_4
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_5 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_5
+					}
+					if = {
+						limit = { has_tech = synth_resources_sa_6 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_sa_6
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_1 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_1
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_2 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_2
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_3 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_3
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_4 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_4
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_5 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_5
+					}
+					if = {
+						limit = { has_tech = synth_resources_tc_6 }
+						set_global_flag = IRON_DAWN_holtech_synth_resources_tc_6
+					}
+					if = {
+						limit = { has_tech = advanced_battleship }
+						set_global_flag = IRON_DAWN_holtech_advanced_battleship
+					}
+					if = {
+						limit = { has_tech = advanced_carrier }
+						set_global_flag = IRON_DAWN_holtech_advanced_carrier
+					}
+					if = {
+						limit = { has_tech = advanced_depth_charges }
+						set_global_flag = IRON_DAWN_holtech_advanced_depth_charges
+					}
+					if = {
+						limit = { has_tech = advanced_destroyer }
+						set_global_flag = IRON_DAWN_holtech_advanced_destroyer
+					}
+					if = {
+						limit = { has_tech = advanced_dp_light_battery }
+						set_global_flag = IRON_DAWN_holtech_advanced_dp_light_battery
+					}
+					if = {
+						limit = { has_tech = advanced_heavy_battery }
+						set_global_flag = IRON_DAWN_holtech_advanced_heavy_battery
+					}
+					if = {
+						limit = { has_tech = advanced_heavy_cruiser }
+						set_global_flag = IRON_DAWN_holtech_advanced_heavy_cruiser
+					}
+					if = {
+						limit = { has_tech = advanced_light_battery }
+						set_global_flag = IRON_DAWN_holtech_advanced_light_battery
+					}
+					if = {
+						limit = { has_tech = advanced_light_cruiser }
+						set_global_flag = IRON_DAWN_holtech_advanced_light_cruiser
+					}
+					if = {
+						limit = { has_tech = advanced_naval_mines }
+						set_global_flag = IRON_DAWN_holtech_advanced_naval_mines
+					}
+					if = {
+						limit = { has_tech = advanced_ship_hull_carrier }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_hull_carrier
+					}
+					if = {
+						limit = { has_tech = advanced_ship_hull_cruiser }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_hull_cruiser
+					}
+					if = {
+						limit = { has_tech = advanced_ship_hull_heavy }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_hull_heavy
+					}
+					if = {
+						limit = { has_tech = advanced_ship_hull_light }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_hull_light
+					}
+					if = {
+						limit = { has_tech = advanced_ship_hull_submarine }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_hull_submarine
+					}
+					if = {
+						limit = { has_tech = advanced_ship_torpedo_launcher }
+						set_global_flag = IRON_DAWN_holtech_advanced_ship_torpedo_launcher
+					}
+					if = {
+						limit = { has_tech = advanced_sonar }
+						set_global_flag = IRON_DAWN_holtech_advanced_sonar
+					}
+					if = {
+						limit = { has_tech = advanced_submarine }
+						set_global_flag = IRON_DAWN_holtech_advanced_submarine
+					}
+					if = {
+						limit = { has_tech = airdrop_mines }
+						set_global_flag = IRON_DAWN_holtech_airdrop_mines
+					}
+					if = {
+						limit = { has_tech = airdrop_mines_bba }
+						set_global_flag = IRON_DAWN_holtech_airdrop_mines_bba
+					}
+					if = {
+						limit = { has_tech = airsweep_mines }
+						set_global_flag = IRON_DAWN_holtech_airsweep_mines
+					}
+					if = {
+						limit = { has_tech = airsweep_mines_bba }
+						set_global_flag = IRON_DAWN_holtech_airsweep_mines_bba
+					}
+					if = {
+						limit = { has_tech = basic_battery }
+						set_global_flag = IRON_DAWN_holtech_basic_battery
+					}
+					if = {
+						limit = { has_tech = basic_battlecruiser }
+						set_global_flag = IRON_DAWN_holtech_basic_battlecruiser
+					}
+					if = {
+						limit = { has_tech = basic_battleship }
+						set_global_flag = IRON_DAWN_holtech_basic_battleship
+					}
+					if = {
+						limit = { has_tech = basic_carrier }
+						set_global_flag = IRON_DAWN_holtech_basic_carrier
+					}
+					if = {
+						limit = { has_tech = basic_cruiser_armor_scheme }
+						set_global_flag = IRON_DAWN_holtech_basic_cruiser_armor_scheme
+					}
+					if = {
+						limit = { has_tech = basic_depth_charges }
+						set_global_flag = IRON_DAWN_holtech_basic_depth_charges
+					}
+					if = {
+						limit = { has_tech = basic_destroyer }
+						set_global_flag = IRON_DAWN_holtech_basic_destroyer
+					}
+					if = {
+						limit = { has_tech = basic_dp_light_battery }
+						set_global_flag = IRON_DAWN_holtech_basic_dp_light_battery
+					}
+					if = {
+						limit = { has_tech = basic_heavy_armor_scheme }
+						set_global_flag = IRON_DAWN_holtech_basic_heavy_armor_scheme
+					}
+					if = {
+						limit = { has_tech = basic_heavy_battery }
+						set_global_flag = IRON_DAWN_holtech_basic_heavy_battery
+					}
+					if = {
+						limit = { has_tech = basic_heavy_cruiser }
+						set_global_flag = IRON_DAWN_holtech_basic_heavy_cruiser
+					}
+					if = {
+						limit = { has_tech = basic_heavy_shell }
+						set_global_flag = IRON_DAWN_holtech_basic_heavy_shell
+					}
+					if = {
+						limit = { has_tech = basic_light_battery }
+						set_global_flag = IRON_DAWN_holtech_basic_light_battery
+					}
+					if = {
+						limit = { has_tech = basic_light_cruiser }
+						set_global_flag = IRON_DAWN_holtech_basic_light_cruiser
+					}
+					if = {
+						limit = { has_tech = basic_light_shell }
+						set_global_flag = IRON_DAWN_holtech_basic_light_shell
+					}
+					if = {
+						limit = { has_tech = basic_naval_mines }
+						set_global_flag = IRON_DAWN_holtech_basic_naval_mines
+					}
+					if = {
+						limit = { has_tech = basic_ship_hull_carrier }
+						set_global_flag = IRON_DAWN_holtech_basic_ship_hull_carrier
+					}
+					if = {
+						limit = { has_tech = basic_ship_hull_cruiser }
+						set_global_flag = IRON_DAWN_holtech_basic_ship_hull_cruiser
+					}
+					if = {
+						limit = { has_tech = basic_ship_hull_heavy }
+						set_global_flag = IRON_DAWN_holtech_basic_ship_hull_heavy
+					}
+					if = {
+						limit = { has_tech = basic_ship_hull_light }
+						set_global_flag = IRON_DAWN_holtech_basic_ship_hull_light
+					}
+					if = {
+						limit = { has_tech = basic_ship_hull_submarine }
+						set_global_flag = IRON_DAWN_holtech_basic_ship_hull_submarine
+					}
+					if = {
+						limit = { has_tech = basic_submarine }
+						set_global_flag = IRON_DAWN_holtech_basic_submarine
+					}
+					if = {
+						limit = { has_tech = basic_submarine_snorkel }
+						set_global_flag = IRON_DAWN_holtech_basic_submarine_snorkel
+					}
+					if = {
+						limit = { has_tech = basic_torpedo }
+						set_global_flag = IRON_DAWN_holtech_basic_torpedo
+					}
+					if = {
+						limit = { has_tech = damage_control_1 }
+						set_global_flag = IRON_DAWN_holtech_damage_control_1
+					}
+					if = {
+						limit = { has_tech = damage_control_2 }
+						set_global_flag = IRON_DAWN_holtech_damage_control_2
+					}
+					if = {
+						limit = { has_tech = damage_control_3 }
+						set_global_flag = IRON_DAWN_holtech_damage_control_3
+					}
+					if = {
+						limit = { has_tech = degaussing }
+						set_global_flag = IRON_DAWN_holtech_degaussing
+					}
+					if = {
+						limit = { has_tech = early_battlecruiser }
+						set_global_flag = IRON_DAWN_holtech_early_battlecruiser
+					}
+					if = {
+						limit = { has_tech = early_battleship }
+						set_global_flag = IRON_DAWN_holtech_early_battleship
+					}
+					if = {
+						limit = { has_tech = early_carrier }
+						set_global_flag = IRON_DAWN_holtech_early_carrier
+					}
+					if = {
+						limit = { has_tech = early_destroyer }
+						set_global_flag = IRON_DAWN_holtech_early_destroyer
+					}
+					if = {
+						limit = { has_tech = early_heavy_cruiser }
+						set_global_flag = IRON_DAWN_holtech_early_heavy_cruiser
+					}
+					if = {
+						limit = { has_tech = early_light_cruiser }
+						set_global_flag = IRON_DAWN_holtech_early_light_cruiser
+					}
+					if = {
+						limit = { has_tech = early_ship_hull_carrier }
+						set_global_flag = IRON_DAWN_holtech_early_ship_hull_carrier
+					}
+					if = {
+						limit = { has_tech = early_ship_hull_cruiser }
+						set_global_flag = IRON_DAWN_holtech_early_ship_hull_cruiser
+					}
+					if = {
+						limit = { has_tech = early_ship_hull_heavy }
+						set_global_flag = IRON_DAWN_holtech_early_ship_hull_heavy
+					}
+					if = {
+						limit = { has_tech = early_ship_hull_light }
+						set_global_flag = IRON_DAWN_holtech_early_ship_hull_light
+					}
+					if = {
+						limit = { has_tech = early_ship_hull_submarine }
+						set_global_flag = IRON_DAWN_holtech_early_ship_hull_submarine
+					}
+					if = {
+						limit = { has_tech = early_submarine }
+						set_global_flag = IRON_DAWN_holtech_early_submarine
+					}
+					if = {
+						limit = { has_tech = fire_control_methods_1 }
+						set_global_flag = IRON_DAWN_holtech_fire_control_methods_1
+					}
+					if = {
+						limit = { has_tech = fire_control_methods_2 }
+						set_global_flag = IRON_DAWN_holtech_fire_control_methods_2
+					}
+					if = {
+						limit = { has_tech = fire_control_methods_3 }
+						set_global_flag = IRON_DAWN_holtech_fire_control_methods_3
+					}
+					if = {
+						limit = { has_tech = heavy_battleship2 }
+						set_global_flag = IRON_DAWN_holtech_heavy_battleship2
+					}
+					if = {
+						limit = { has_tech = homing_torpedo }
+						set_global_flag = IRON_DAWN_holtech_homing_torpedo
+					}
+					if = {
+						limit = { has_tech = improved_battleship }
+						set_global_flag = IRON_DAWN_holtech_improved_battleship
+					}
+					if = {
+						limit = { has_tech = improved_carrier }
+						set_global_flag = IRON_DAWN_holtech_improved_carrier
+					}
+					if = {
+						limit = { has_tech = improved_depth_charges }
+						set_global_flag = IRON_DAWN_holtech_improved_depth_charges
+					}
+					if = {
+						limit = { has_tech = improved_destroyer }
+						set_global_flag = IRON_DAWN_holtech_improved_destroyer
+					}
+					if = {
+						limit = { has_tech = improved_dp_light_battery }
+						set_global_flag = IRON_DAWN_holtech_improved_dp_light_battery
+					}
+					if = {
+						limit = { has_tech = improved_heavy_armor_scheme }
+						set_global_flag = IRON_DAWN_holtech_improved_heavy_armor_scheme
+					}
+					if = {
+						limit = { has_tech = improved_heavy_battery }
+						set_global_flag = IRON_DAWN_holtech_improved_heavy_battery
+					}
+					if = {
+						limit = { has_tech = improved_heavy_cruiser }
+						set_global_flag = IRON_DAWN_holtech_improved_heavy_cruiser
+					}
+					if = {
+						limit = { has_tech = improved_heavy_shell }
+						set_global_flag = IRON_DAWN_holtech_improved_heavy_shell
+					}
+					if = {
+						limit = { has_tech = improved_light_battery }
+						set_global_flag = IRON_DAWN_holtech_improved_light_battery
+					}
+					if = {
+						limit = { has_tech = improved_light_cruiser }
+						set_global_flag = IRON_DAWN_holtech_improved_light_cruiser
+					}
+					if = {
+						limit = { has_tech = improved_light_shell }
+						set_global_flag = IRON_DAWN_holtech_improved_light_shell
+					}
+					if = {
+						limit = { has_tech = improved_naval_mines }
+						set_global_flag = IRON_DAWN_holtech_improved_naval_mines
+					}
+					if = {
+						limit = { has_tech = improved_ship_hull_carrier }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_hull_carrier
+					}
+					if = {
+						limit = { has_tech = improved_ship_hull_cruiser }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_hull_cruiser
+					}
+					if = {
+						limit = { has_tech = improved_ship_hull_heavy }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_hull_heavy
+					}
+					if = {
+						limit = { has_tech = improved_ship_hull_light }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_hull_light
+					}
+					if = {
+						limit = { has_tech = improved_ship_hull_submarine }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_hull_submarine
+					}
+					if = {
+						limit = { has_tech = improved_ship_torpedo_launcher }
+						set_global_flag = IRON_DAWN_holtech_improved_ship_torpedo_launcher
+					}
+					if = {
+						limit = { has_tech = improved_sonar }
+						set_global_flag = IRON_DAWN_holtech_improved_sonar
+					}
+					if = {
+						limit = { has_tech = improved_submarine }
+						set_global_flag = IRON_DAWN_holtech_improved_submarine
+					}
+					if = {
+						limit = { has_tech = improved_submarine_mine_laying }
+						set_global_flag = IRON_DAWN_holtech_improved_submarine_mine_laying
+					}
+					if = {
+						limit = { has_tech = improved_submarine_snorkel }
+						set_global_flag = IRON_DAWN_holtech_improved_submarine_snorkel
+					}
+					if = {
+						limit = { has_tech = landing_craft }
+						set_global_flag = IRON_DAWN_holtech_landing_craft
+					}
+					if = {
+						limit = { has_tech = magnetic_detonator }
+						set_global_flag = IRON_DAWN_holtech_magnetic_detonator
+					}
+					if = {
+						limit = { has_tech = modern_depth_charges }
+						set_global_flag = IRON_DAWN_holtech_modern_depth_charges
+					}
+					if = {
+						limit = { has_tech = modern_ship_torpedo_launcher }
+						set_global_flag = IRON_DAWN_holtech_modern_ship_torpedo_launcher
+					}
+					if = {
+						limit = { has_tech = modern_sonar }
+						set_global_flag = IRON_DAWN_holtech_modern_sonar
+					}
+					if = {
+						limit = { has_tech = mtg_landing_craft }
+						set_global_flag = IRON_DAWN_holtech_mtg_landing_craft
+					}
+					if = {
+						limit = { has_tech = mtg_tank_landing_craft }
+						set_global_flag = IRON_DAWN_holtech_mtg_tank_landing_craft
+					}
+					if = {
+						limit = { has_tech = mtg_transport }
+						set_global_flag = IRON_DAWN_holtech_mtg_transport
+					}
+					if = {
+						limit = { has_tech = smoke_generator }
+						set_global_flag = IRON_DAWN_holtech_smoke_generator
+					}
+					if = {
+						limit = { has_tech = sonar }
+						set_global_flag = IRON_DAWN_holtech_sonar
+					}
+					if = {
+						limit = { has_tech = sp_aip_engine_advanced_tech }
+						set_global_flag = IRON_DAWN_holtech_sp_aip_engine_advanced_tech
+					}
+					if = {
+						limit = { has_tech = sp_aip_engine_improved_tech }
+						set_global_flag = IRON_DAWN_holtech_sp_aip_engine_improved_tech
+					}
+					if = {
+						limit = { has_tech = sp_ice_composite_runawayas }
+						set_global_flag = IRON_DAWN_holtech_sp_ice_composite_runawayas
+					}
+					if = {
+						limit = { has_tech = sp_improved_repair_ship }
+						set_global_flag = IRON_DAWN_holtech_sp_improved_repair_ship
+					}
+					if = {
+						limit = { has_tech = sp_improved_support_ship }
+						set_global_flag = IRON_DAWN_holtech_sp_improved_support_ship
+					}
+					if = {
+						limit = { has_tech = sp_multi_product_supply_ships }
+						set_global_flag = IRON_DAWN_holtech_sp_multi_product_supply_ships
+					}
+					if = {
+						limit = { has_tech = sp_refined_pykrete }
+						set_global_flag = IRON_DAWN_holtech_sp_refined_pykrete
+					}
+					if = {
+						limit = { has_tech = sp_standard_tenshioned_replenishment_alongside_method }
+						set_global_flag = IRON_DAWN_holtech_sp_standard_tenshioned_replenishment_alongside_method
+					}
+					if = {
+						limit = { has_tech = submarine_mine_laying }
+						set_global_flag = IRON_DAWN_holtech_submarine_mine_laying
+					}
+					if = {
+						limit = { has_tech = tank_landing_craft }
+						set_global_flag = IRON_DAWN_holtech_tank_landing_craft
+					}
+					if = {
+						limit = { has_tech = transport }
+						set_global_flag = IRON_DAWN_holtech_transport
+					}
+				}
+			}
+		}
+	}
+
+	on_daily_BEL = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = IRON_DAWN_dutch_archives_scheduled }
+					OR = {
+						has_global_flag = form_united_netherlands_flag
+						has_global_flag = HOL_benelux_formed
+					}
+				}
+				set_country_flag = IRON_DAWN_dutch_archives_scheduled
+				country_event = { id = iron_dawn_benelux.1 days = 30 }
+			}
+		}
+	}
+}

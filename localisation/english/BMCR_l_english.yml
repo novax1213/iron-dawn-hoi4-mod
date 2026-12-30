@@ -1,0 +1,76 @@
+﻿l_english:
+ BMCR_EMPTY_STR: ""
+
+ # Modifier names
+ BMCR_resource_modifier:       "£civ_factory $industrial_complex$ Input"
+ BMCR_steel_shortage_modifier: "£civ_factory $industrial_complex$ Steel Shortage"
+ BMCR_chrom_shortage_modifier: "£civ_factory $industrial_complex$ Chromium Shortage"
+ BMCR_oil_shortage_modifier:   "£civ_factory $industrial_complex$ Oil Shortage"
+
+ # Decision category
+ BMCR_resources_category:      "Civilian Factory Resources"
+ BMCR_resources_category_desc: "$BMCR_desc_byline$$BMCR_desc_resources$$BMCR_desc_factories$$BMCR_desc_light_industry$[BMCR_technology_desc][BMCR_steel_shortage_desc][BMCR_chrom_shortage_desc][BMCR_oil_shortage_desc]"
+
+ BMCR_desc_byline: "As our civilian industrial capacity grows, it will require additional resources to keep operating at full capacity."
+
+ BMCR_desc_resources: "\n\nWe currently need §Y[?BMCR_steel_usage]§! §4$PRODUCTION_MATERIALS_STEEL$§!, §Y[?BMCR_chrom_usage]§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! and §Y[?BMCR_oil_usage]§! §5$PRODUCTION_MATERIALS_OIL$§! for our §Y[?num_of_civilian_factories] Civilian Factories§!."
+
+ BMCR_desc_factories: "\n\n§Y[?BMCR_light_industry]§! of our Civilian Factories are allocated for low-intensity purposes ($PRODUCTION_CONSUMER_GOODS$, $CONSTRUCTION_FACTORIES_PROJECTS_LABEL$, $CONSTRUCTION_FACTORIES_TRADE_LABEL$) and therefore require fewer resources."
+
+ BMCR_desc_light_industry: "\n\nLight industry resource discounts: §G-50%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-30%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-20%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+
+ # Tech discount lines — explicit per-resource breakdowns
+ BMCR_desc_tech_1: "\n\nResearching §H$construction2$§! reduces input requirements: §G-5%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-3%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-2%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_2: "\n\nResearching §H$construction3$§! reduces input requirements: §G-10%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-6%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-4%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_3: "\n\nResearching §H$construction4$§! reduces input requirements: §G-15%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-9%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-6%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+ BMCR_desc_tech_4: "\n\nResearching §H$construction5$§! reduces input requirements: §G-20%§! §4$PRODUCTION_MATERIALS_STEEL$§! · §G-12%§! §6$PRODUCTION_MATERIALS_CHROMIUM$§! · §G-8%§! §5$PRODUCTION_MATERIALS_OIL$§!"
+
+ # Per-resource shortage lines
+ BMCR_desc_steel_shortage: "\n\n§tSteel Shortage:§! We are short §R[?BMCR_steel_deficit|0-] $PRODUCTION_MATERIALS_STEEL$§!, reducing $industrial_complex$ construction and repair speed by §R[?BMCR_steel_shortage_penalty|§%.2+]."
+ BMCR_desc_chrom_shortage: "\n\n§tChromium Shortage:§! We are short §R[?BMCR_chrom_deficit|0-] $PRODUCTION_MATERIALS_CHROMIUM$§!. Manufacturing inefficiency is raising our consumer goods overhead by §R[?BMCR_chrom_shortage_penalty|§%.2+]."
+ BMCR_desc_oil_shortage:   "\n\n§tOil Shortage:§! We are short §R[?BMCR_oil_deficit|0-] $PRODUCTION_MATERIALS_OIL$§!. Construction is slowing by §R[?BMCR_oil_build_penalty|§%.2+]§!, political power is draining, and stability is bleeding weekly."
+
+ # ----------------------------------------------------------------
+ # Fuel Rationing category
+ # ----------------------------------------------------------------
+ BMCR_rationing_category:      "Civilian Fuel Rationing"
+ BMCR_rationing_category_desc: "How we allocate fuel between civilian needs and the war machine shapes the mood on the home front. Choose wisely.\n\n§YCurrent Stance:§! [BMCR_rationing_stance_label]"
+
+ # Stance labels
+ BMCR_stance_priority:    "§GCivilian Fuel Priority§!"
+ BMCR_stance_surplus:     "§GCivilian Fuel Surplus§!"
+ BMCR_stance_standard:    "§YStandard Allocation§!"
+ BMCR_stance_light:       "§tLight Rationing§!"
+ BMCR_stance_moderate:    "§tModerate Rationing§!"
+ BMCR_stance_strict:      "§RStrict Rationing§!"
+ BMCR_stance_war_economy: "§RWar Economy§!"
+
+ # Decision names
+ BMCR_fuel_priority:      "Civilian Fuel Priority"
+ BMCR_fuel_surplus:       "Civilian Fuel Surplus"
+ BMCR_fuel_standard:      "Standard Allocation"
+ BMCR_fuel_light_rationing:    "Light Rationing"
+ BMCR_fuel_moderate_rationing: "Moderate Rationing"
+ BMCR_fuel_strict_rationing:   "Strict Rationing"
+ BMCR_fuel_war_economy:        "War Economy"
+
+ # Decision descriptions
+ BMCR_fuel_priority_desc:      "Prioritise civilian fuel access above all else. Citizens drive more, heat their homes comfortably, and industry hums with optimism. Morale improves, construction picks up — but you are burning through reserves fast."
+ BMCR_fuel_surplus_desc:       "Allocate a generous share of fuel to civilian use. People notice, and they appreciate it. A modest boost to morale and productivity. Don’t run dry."
+ BMCR_fuel_standard_desc:      "Fuel is distributed normally across civilian and industrial needs. No bonuses, no penalties. The baseline."
+ BMCR_fuel_light_rationing_desc:    "Ask civilians to cut back a little. They will grumble, but they will cope. A minor hit to morale and political capital in exchange for stretching your reserves."
+ BMCR_fuel_moderate_rationing_desc: "Significant restrictions on civilian fuel use. People are not happy about it. Expect political fallout and falling support, but your fuel situation will stabilise."
+ BMCR_fuel_strict_rationing_desc:   "Civilian fuel is cut to the bone. Everything that can be redirected to the war effort, will be. People are miserable and the political cost is severe."
+ BMCR_fuel_war_economy_desc:        "Total civilian fuel suppression. Every last drop goes to the military machine. Stability crumbles, political power drains, and war support suffers — but the tanks keep rolling. Use only in the direst of circumstances."
+
+ # Custom effect tooltips
+ BMCR_rationing_tt_priority:    "§YCivilian Oil Demand:§! §G+50%§!\n§YPolitical Power:§! §G+0.20/day§!\n§YStability:§! §G+0.06%/week§!\n§YWar Support:§! §G+0.04%/week§!\n§YConstruction Speed:§! §G+4%§!\n§YCivilian Factory Construction:§! §G+6%§!"
+ BMCR_rationing_tt_surplus:     "§YCivilian Oil Demand:§! §G+25%§!\n§YPolitical Power:§! §G+0.10/day§!\n§YStability:§! §G+0.03%/week§!\n§YWar Support:§! §G+0.02%/week§!\n§YConstruction Speed:§! §G+2%§!\n§YCivilian Factory Construction:§! §G+3%§!"
+ BMCR_rationing_tt_standard:    "§YCivilian Oil Demand:§! baseline\n§YCivilian Factory Construction:§! §G+5%§!\n§YMilitary Factory Construction:§! §G+5%§!\n§YPolitical Power Gain:§! §G+0.15§!\n§YStability:§! §G+0.5%§! weekly\n§YWar Support:§! §G+0.05%§! weekly\n§YFactory Output:§! §G+5%§!\n§YFuel Gain:§! §G+5%§!"
+ BMCR_rationing_tt_light:       "§YCivilian Oil Demand:§! §t-15%§!\n§YPolitical Power:§! §R-0.05/day§!\n§YStability:§! §R-0.03%/week§!\n§YWar Support:§! §R-0.02%/week§!\n§YMilitary Factory Output:§! §G+3%§!\n§YFuel Gain:§! §G+3%§!"
+ BMCR_rationing_tt_moderate:    "§YCivilian Oil Demand:§! §t-30%§!\n§YPolitical Power:§! §R-0.10/day§!\n§YStability:§! §R-0.07%/week§!\n§YWar Support:§! §R-0.05%/week§!\n§YMilitary Factory Output:§! §G+5%§!\n§YFuel Gain:§! §G+6%§!"
+ BMCR_rationing_tt_strict:      "§YCivilian Oil Demand:§! §R-50%§!\n§YPolitical Power:§! §R-0.20/day§!\n§YStability:§! §R-0.15%/week§!\n§YWar Support:§! §R-0.10%/week§!\n§YMilitary Factory Output:§! §G+7%§!\n§YMilitary Factory Construction:§! §G+8%§!\n§YFuel Gain:§! §G+10%§!"
+ BMCR_rationing_tt_war_economy: "§YCivilian Oil Demand:§! §R-70%§!\n§YPolitical Power:§! §R-0.35/day§!\n§YStability:§! §R-0.25%/week§!\n§YWar Support:§! §R-0.15%/week§!\n§YMilitary Factory Output:§! §G+10%§!\n§YMilitary Factory Construction:§! §G+12%§!\n§YFuel Gain:§! §G+15%§!"
+ BMCR_rationing_modifier: "Current Fuel Rationing Stance Effects"
+ iron_dawn_bmcr_all_off_tt: "§GRemoves§! §YCivilian Factory Resources§! and §YCivilian Fuel Rationing§! with all their effects."
+ iron_dawn_bmcr_resources_off_tt: "§GRemoves§! §YCivilian Factory Resources§!: our Civilian Factories no longer use steel, chromium and oil."

@@ -1,0 +1,18 @@
+id_mughal_faith_open = {
+    tag = RAJ
+    OR = {
+        has_country_flag = RAJ_mughal_uprising_started
+        has_completed_focus = RAJ_the_mughal_uprising
+        has_cosmetic_tag = RAJ_mughal_breakaway_state
+        has_cosmetic_tag = RAJ_mughal_empire
+    }
+    NOT = {
+        OR = {
+            has_completed_focus = RAJ_secular_rule
+            has_completed_focus = RAJ_a_secular_state
+            has_completed_focus = RAJ_theocratic_rule
+            has_idea = id_faith_islam
+            has_country_flag = id_mughal_faith_chosen
+        }
+    }
+}

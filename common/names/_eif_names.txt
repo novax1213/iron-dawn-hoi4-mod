@@ -1,0 +1,486 @@
+### Names generation for aces ###
+# Surnames can be male/female dependent or general. Fe. in Polish some surnames has different endings depending on the gender.
+# Names and Surnames are randomly picked and will sometimes repeat, but will never repeat in combinations for example there will never be generated another "John Smith".
+# Assigning the callsign is random - may be assigned or not. If we use the callsign, it will never be assigned to anyone again. Callsigns are not obligatory to script.
+# Picking up a gender is random, and is influenced by the amount of names scripted.
+### Operations
+# Operations will randomly pick from national pools until exhausted
+# You can specify a strategic region for which an order name will be drawn
+# if any enemy province along the frontline matches this strategic region, this sub-pool will be considered and used in preference to default. 
+# Whether this 'historical' name pool is exhausted is dependent on the define: HISTORICAL_ORDER_NAME_EXHAUSTION
+# Strategic region index '0' is the generic national pool.
+# You can specify the same name in several regions, though I would suggest not doing this too often, for performance reasons.
+# After this, a first and second will be randomly picked from the default pool
+# The prefix must be provided for all pools
+
+###############################################################
+# Arabia
+###############################################################
+ASI = {
+    male = {
+        names = {
+            Abdullah Ahmed Ali Yahya Hassan Mohammed Ibrahim Mansour 
+            Faisal Khalid Said Omar Nasser Hamad Turki Sultan 
+            Musaad Saad Mashari Fawaz Bandar Mutlaq Zaid
+        }
+    }
+    female = {
+        names = {
+            Fatima Maryam Aisha Noura Sarah Hessa Reema 
+            Lulua Jawaher Latifa Alanoud Ghalia Munira
+        }
+    }
+    
+    surnames = { 
+        Al-Asiri Al-Qahtani Al-Shehri Al-Zahrani Al-Ghamdi 
+        Al-Malki Al-Ahmar Al-Almai Al-Mughaidi Al-Rashidi 
+        Bin-Laden Al-Dosari Al-Shahrani Al-Amri Al-Otaibi
+    }
+}
+
+AHW = {
+    male = {
+        names = {
+            Abbas Adnan Aziz Faisal Ghazi Hadi Hashim 
+            Hussein Jaber Jassim Kadhim Kamil Latif 
+            Mahmoud Mansour Murtaza Musa Nazim Qasim 
+            Sadiq Salman Tariq Thamir Yassin Yousef
+        }
+    }
+    female = {
+        names = {
+            Amira Batul Bushra Faiza Hanaa Ibtisam 
+            Khalida Layla Najat Rabab Salma Suad 
+            Tahira Wafa Zahra Zainab Zakiya
+        }
+    }
+    
+    surnames = { 
+        Al-Ahvazi Al-Kaabi Al-Tamimi Al-Khafaji Al-Sadi 
+        Al-Moussawi Al-Zarkani Al-Nasseri Al-Hamidi 
+        Al-Bawi Al-Silawi Al-Amiri Al-Ghanem Al-Falahi 
+        Al-Marzouq Al-Kanani Al-Darraji Al-Obeidi
+    }
+}
+
+ALW = {
+    male = {
+        names = {
+            Ali Hafez Bashar Suleiman Ibrahim Yusuf 
+            Hassan Saleh Mahmoud Abbas Ahmed mofid 
+            Badir Aziz Jaber Kaddour Wahib Sharaf 
+            Younes Munir Nadeem Maan Adnan
+        }
+    }
+    female = {
+        names = {
+            Fadwa Nahed Bushra Amal Rim Ghada 
+            Khuzama Maya Sawsan Leila Buthaina 
+            Randa Salma Kinda Hala
+        }
+    }
+    
+    surnames = { 
+        Al-Assad
+    }
+}
+
+###############################################################
+# Finno-Ugric
+###############################################################
+
+ING = {
+    male = {
+        names = {
+            Antti Juhani Matti Pekka Toivo Väinö 
+            Eero Heikki Ilmari Jalmari Onni Paavo 
+            Sulo Tauno Yrjö Arvo Mikko Johannes 
+            Pietari Teppo Vilho Armas Esko
+        }
+    }
+    female = {
+        names = {
+            Aino Annikki Helmi Ilona Kaarina Lempi 
+            Saimi Toini Rauha Lyydia Maria Elena 
+            Anni Elina Impi Kerttu Liisa Siiri
+        }
+    }
+    
+    surnames = { 
+        Hämäläinen Korhonen Miikkulainen Toikka 
+        Pusa Karhu Kurki Nenonen Paavilainen 
+        Susi Savolainen Inkinen Jääskeläinen 
+        Kuparinen Myllärinen Rautiainen Seppänen 
+        Vironen Kemppi Kukkola Muurame Penttinen
+     }
+}
+
+BJR = {
+    male = {
+        names = {
+            Sampo Kaleva Ukko Ilmar Lemmitty Terho 
+            Ahti Otso Kauko Mieli Untamo Onni 
+            Jousia Veli Miihkali Ohto Pyry Touko 
+            Valta Kustaa Sulo Rauno Into
+        }
+    }
+    female = {
+        names = {
+            Mielikki Tellervo Tuulikki Kyllikki Aino 
+            Päivi Suvi Lumi Sade Helmi 
+            Talvi Kanerva Virva Impi Kukka 
+            Sini Tuuli Marja
+        }
+    }
+    
+    surnames = { 
+        Bjarm Peura Kontio Orava Hirvi 
+        Kuusi Mäki Joki Niemi Koski 
+        Ranta Saari Salo Suo Vaara 
+        Kivi Lehto Metsä Nurmi Pelto 
+        Puro Rinne Ahonpää Kallio Kangas 
+        Korpela Laine Tunturilainen
+     }
+}
+
+MAS = {
+    male = {
+        names = {
+            Aras Ineovat Purgas Valda Syres Kirdya 
+            Nalmaz Vedovat Yutay Erzyan Mokshan 
+            Tushkan Isat Puvat Stanislav Inzhevat 
+            Kuzma Mikhal Vasili Olova
+        }
+    }
+    female = {
+        names = {
+            Anzhai Litava Syryane Vira Viryane 
+            Siyane Azrava Pazava Kashtan 
+            Amelka Ernyane Ine Nazha 
+            Pekshai Selmya
+        }
+    }
+    
+    surnames = { 
+        Erzaykin Mokshavin Purgasov Valdayev 
+        Inevatov Kirdyashkin Vedovatenko 
+        Araslanov Syreskin Nalmazov Tushkanov 
+        Mordvinov Rusyaykin Piyanzin 
+        Vatolin Shindin Kechemayev
+        Pazlov Mastorov Erzyanmorni
+     }
+}
+
+###############################################################
+# Turkic
+###############################################################
+
+ETS = {
+    male = {
+        names = {
+            Abdurehim Alimjan Mehmet Ehmet Tursun 
+            Iliyar Erkin Sadir Mansur Ömer Barat 
+            Ismail Qurban Kasim Adil Batir 
+            Yusup Nurmuhemmet Jelaliddin Abdukerim
+        }
+    }
+    female = {
+        names = {
+            Dilber Aynur Gülzire Reyhan Zohra 
+            Gülmira Amannişa Patigül Ayşem Bahargül 
+            Rizwanguül Elnura Maynur Dilara
+        }
+    }
+    
+    surnames = { 
+        Hoteni Kashgari Aksu Turpani Altayli 
+        Uyghur Mansuri Erkinzade Qadiri Tohti 
+        Yasin Rozi Memet Ghazi Ismayil 
+        Azizi Hakim Sabir Semsat
+     }
+}
+
+TIR = {
+    male = {
+        names = {
+            Erşat Aydın Necdet Sadun Rüştü Muzaffer 
+            Fevzi Ekrem Himmet Nihat Cevdet Haşim 
+            Nizamettin Munir İzzettin Sabah Suphi 
+            Fatih Abbas Kasim Yahya Kemal Turhan
+        }
+    }
+    female = {
+        names = {
+            Sündüs Hicran Türkmen Emel Gülistan 
+            Ayten Yıldız Şükriye Nesrin Suzan 
+            Leyla Nermin Feryal Songül Cihan
+        }
+    }
+    
+    surnames = { 
+        Kerküklü Ergeç Bayatlı Tuzlu Erbil Arbil 
+        Terzi Kasapoğlu Köprülü Tazeli Salihi 
+        Müftü Akkoyunlu Karakoyunlu Neccar 
+        Hürmüzlü Demirci Kethüda Kasap Beşiri
+     }
+}
+
+QSH = {
+    male = {
+        names = {
+            İsmail Kağan Ayhan Bahadır Bozkurt 
+            Hüsrev Mansur Rüstem Cihanşah Aliyar 
+            Sultan Arslan Söhrab İsfendiyar Şahin 
+            Timur Atilla Cengiz Batuhan Oğuz
+        }
+    }
+    female = {
+        names = {
+            Aybike Gülnaz Selvi Maral Sanaz 
+            Derya Yıldız Turna Elnaz Peri 
+            Ceylan Belkıs Firuze Şirin
+        }
+    }
+    
+    surnames = { 
+        Kaşkayi Amale Derreşuri Şeşbeyli Keşkölli 
+        Farsimadan Darreşuri Doğanlı Musullu 
+        Bayat Afşar Kasımlı Kayan Korkut 
+        Süvari Göçeri El-Hani Bahmanbeyli
+     }
+}
+
+NOG = {
+    male = {
+        names = {
+            Edige Arslanbek Musa Canibek Temirbek 
+            Nogay Mengli İsmail Ayaz Alibek 
+            Dövletmurat Batır Şerif Azamat 
+            Cemilbek Eldar Kazıbek Soltanmurat 
+            Niyazbek Ramazan Kayrat Bekmurat
+        }
+    }
+    female = {
+        names = {
+            Aybiyke Güllü Suvbike Elif Aybike 
+            Cansulu Menli Nurhan Albiyke 
+            Sayat Mayra Altınay Bibigül 
+            Rayhan Zumrat
+        }
+    }
+    
+    surnames = { 
+        Edigeev Mansuroğlu Arslanov Nogaylı 
+        Canibekov Şirinskiy Menglibayev Batırov 
+        Kayasuly Karasuly Kulumbetov Kıpçakov 
+        Naymanov Moytavuşev Toktamışov 
+        Asanov Akmurzayev Şabanov Kalmambetov
+     }
+}
+
+THC = {
+    male = {
+        names = {
+            Müjdat Şaban Hayati Remzi Saim Sabri 
+            Fikret Hüsnü Niyazi İsmet Cevat 
+            Latif Nedim Rasim Raif Şevket 
+            Arif Enver Galip Bahri Kazım 
+            Cahit Sami Rıfat Selami
+        }
+    }
+    female = {
+        names = {
+            Münevver Lütfiye Kadriye Hayriye Şadiye 
+            Nuriye Pakize Naime Fikriye Muazzez 
+            Zekiye Nebahat Saadet Şevval 
+            Handan Melahat Nezihe
+        }
+    }
+    
+    surnames = { 
+        Meriç Ergene Ayazpaşa Malkoç Balkanlı 
+        Pehlivan Edirneli Kırklarelli Tekirdağlı 
+        Rodoplu Deliormanlı Akıncı Korucu 
+        Gündüzalp Yamaner Trak Sınır boylu 
+        Evros Bayraktar Çorbacı Eskici 
+        Kasabalı Saraylı Keşanlı Uzunköprülü
+     }
+}
+
+STA = {
+    male = {
+        names = {
+            Küçüm Yadigar Murtaza Alibek Mamet 
+            Sıban Abıl Aybek Bişer İbak 
+            Turtas Onan Altınbek İşterek 
+            Sargay Kaybulat Tursun Kanay 
+            Yulaman Bikbulat Amanbek Arslan
+        }
+    }
+    female = {
+        names = {
+            Süzge Aybiyke Altın Güzelyar Çulpan 
+            Biybikay Nurşat Tansulu Yumabike 
+            Aybibi Bibihanım Kumuş Elvira
+        }
+    }
+    
+    surnames = { 
+        Küçümov Tarmay Taştımirov Sibiryakov 
+        Abılov İşteryakov Mametov Sagandıkov 
+        Yulamanov Kasımov Barabinskiy 
+        Turtasov Aybekov Bakşeev Altınov 
+        Şişkin Yamzin Tümenli Kurmanov
+     }
+}
+
+###############################################################
+# Siberian
+###############################################################
+
+KAM = {
+    male = {
+        names = {
+            Kutkh Tıvıl Emem Kutq Tyvyl
+            Amamich Qoyana Tilich Karysh 
+            Vatyl Valvyl Kyvye Nilten 
+            Milgu Milu Gyrgol Gyvyl 
+            Yelov Chava Elvel Ipten
+        }
+    }
+    female = {
+        names = {
+            Miti Chana Ayana Nita Kilu 
+            Tanat Enna Milut Tine Enna 
+            Vatne Kyvyt Elva Chavyv 
+            Nalyv Ivvyt Panne
+        }
+    }
+    
+    surnames = { 
+        Koryaksky Itelmenov Kamchatkin Karagin 
+        Palana Tigil Vyvenka Olyutora 
+        Kovran Penzhin Chavchuvat Kymnev 
+        Amamkut Khoyanov Tylvyl Tyvye 
+        Emetov Kutkhov Milguyev
+     }
+}
+
+###############################################################
+# Slavic
+###############################################################
+
+GUK = {
+    male = {
+        names = {
+            Mykhailo Volodymyr Oleksandr Yuriy Fedir 
+            Danylo Hryhoriy Stepan Artem Yakiv 
+            Borys Mykola Pavlo Semen Vasyl 
+            Andriy Roman Ivan Kyrylo Petro 
+            Luka Panas Taras Yevhen Orest
+        }
+    }
+    female = {
+        names = {
+            Olena Nataliya Mariya Iryna Kateryna 
+            Oksana Tetiana Yuliya Sofiya Hanna 
+            Vira Nadiya Lyubov Daryna Lidiya 
+            Olha Yaroslava Anastasiya Bohdana
+        }
+    }
+    
+    surnames = { 
+        Zelenko Klymenko Amurskyi Ussuriyskyi 
+        Bondarenko Shevchenko Morozov Tereshchenko 
+        Prykhodko Melnyk Boyko Kovalenko 
+        Shynkarenko Kravchenko Tkachenko Lysenko 
+        Hnatyuk Marchenko Sydorenko Petrenko 
+        Savchenko Khomyak Dalnevostochnyi Khabarov
+     }
+}
+
+URL = {
+    male = {
+        names = {
+            Yevgeniy Boris Viktor Anatoliy Igor 
+            Semyon Arkadiy Leonid Vitaliy Matvey 
+            Gleb Artyom Stepan Danila Oleg 
+            Yegor Maksim Fyodor Pavel Yuri
+        }
+    }
+    female = {
+        names = {
+            Svetlana Galina Yekaterina Nadezhda Vera 
+            Marina Tatyana Yelena Olga Lyudmila 
+            Polina Raisa Inna Oksana Darya
+        }
+    }
+    
+    surnames = { 
+        Uralsky Demidov Stroganov Bazhov Gornov 
+        Kuznetsov Permyakov Tagilsky Uralov Kamenskiy 
+        Zlatoustov Miassov Sibirtsev Rudnikov Stal 
+        Gornostayev Mednikov Sobolev Volkov Zheleznov 
+        Kyshtymov Nevyansky Kasliyskiy
+     }
+}
+
+SBE = {
+    male = {
+        names = {
+            Nikolay Vladimir Mikhail Sergey Konstantin 
+            Yakov Aleksandr Grigory Innokentiy Afanasiy 
+            Savva Vasiliy Yerofey Ivan Dmitri 
+            Pavel Artyom Pyotr Stepan Kuzma 
+            Yegor Semyon Valeriy Timofey
+        }
+    }
+    female = {
+        names = {
+            Anastasiya Varvara Yekaterina Natalya Elena 
+            Darya Tatyana Marina Lyudmila Anna 
+            Svetlana Olga Zoya Praskovya Agafya
+        }
+    }
+    
+    surnames = { 
+        Sibiryakov Kolchak Amursky Khabarov Dezhnev 
+        Baikalsky Yeniseysky Angarsky Tomsky Omsky 
+        Irkutsky Chersky Beringov Stroganov Abramov 
+        Zolotarev Taigov Morozov Ledov Metelkin 
+        Severov Polyarnyy Kedrov Sobolev Vostrikov
+     }
+}
+
+###############################################################
+# Ocencia
+###############################################################
+
+DAY = {
+    male = {
+        names = {
+            Antang Nyahu Panglima Jalung Lahang 
+            Uluk Batang Kumpang Langit Apui 
+            Gumbang Tingang Jata Unyat Anyi 
+            Belawan Sigau Bilung Tedung Laman 
+            Sangkulirang Mangku Jaya Simpun
+        }
+    }
+    female = {
+        names = {
+            Bulan Dayu Intan Kumang Lemok 
+            Bawang Putir Jawai Rinai Inan 
+            Sangi Liling Ping Anye Ubong 
+            Datu Endat Kelon
+        }
+    }
+    
+    surnames = { 
+        Hulu Ilir Ngaju Kenyah Kayan Iban 
+        Murut Ot-Danum Maanyan Benuaq 
+        Sangkulirang Kapuas Kahayan Mahakam 
+        Barito Apokayan Rajang Kelabit 
+        Taman Mentaya Katingan Landak 
+        Punan Bakumpai Tidong Meratus
+     }
+}

@@ -1,0 +1,21 @@
+# runs in the Reichsbund member, ROOT = Germany. Commanders stay behind on purpose.
+iron_dawn_ger_reichsbund_absorb = {
+	every_owned_state = { set_state_flag = iron_dawn_reichsbund_state }
+	transfer_units_fraction = {
+		target = ROOT
+		size = 1
+		stockpile_ratio = 1
+		army_ratio = 1
+		navy_ratio = 1
+		air_ratio = 1
+	}
+	ROOT = {
+		annex_country = { target = PREV transfer_troops = yes }
+		every_state = {
+			limit = { has_state_flag = iron_dawn_reichsbund_state is_owned_by = ROOT NOT = { is_core_of = ROOT } }
+			set_compliance = 45
+		}
+		# once more a day later, when the occupation data surely exists
+		country_event = { id = iron_dawn_ger_econ.90 days = 1 }
+	}
+}

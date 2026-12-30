@@ -1,0 +1,25 @@
+iron_dawn_ks_radio_category = {
+	iron_dawn_ks_broadcast = {
+		icon = generic_political_discourse
+		available = { has_war_with = GER }
+		cost = 40
+		days_re_enable = 90
+		ai_will_do = { base = 20 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_broadcast|"
+			GER = { add_timed_idea = { idea = sov_ks_voices days = 60 } }
+		}
+	}
+	iron_dawn_ks_call_it_sorokin = {
+		icon = generic_tank
+		visible = { has_country_flag = sov_ks_t34 }
+		available = { has_war_with = GER }
+		cost = 60
+		fire_only_once = yes
+		ai_will_do = { base = 20 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_ks_call_it_sorokin|"
+			army_experience = 40
+			add_command_power = 40
+			add_war_support = 0.05
+		}
+	}
+}

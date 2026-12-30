@@ -1,0 +1,35 @@
+# Iron Dawn: Upper Aragon (1143, split from 166/794) and Tarragona (1144, split from 165) have no garrison of their own.
+# In the Spanish civil war each follows its parent state: 166 -> 1143, 165 -> 1144.
+# State scope, runs after every garrison change
+iron_dawn_marca_mirror = {
+	if = { limit = { state = 165 } 1144 = { set_variable = { SPA_garrison_control = PREV.SPA_garrison_control } } }
+	if = { limit = { state = 166 } 1143 = { set_variable = { SPA_garrison_control = PREV.SPA_garrison_control } } }
+}
+# Before the sides are drawn: no value, so no extra divisions appear in them
+iron_dawn_marca_war_start = {
+	1143 = { set_variable = { SPA_garrison_control = 0 } }
+	1144 = { set_variable = { SPA_garrison_control = 0 } }
+}
+# After the sides are drawn
+iron_dawn_marca_follow = {
+	166 = {
+		if = {
+			limit = { OWNER = { original_tag = SPR NOT = { owns_state = 1143 } } 1143 = { OWNER = { original_tag = SPR } } }
+			OWNER = { transfer_state = 1143 }
+		}
+		if = {
+			limit = { has_state_flag = SPR_sided_with_republicans_flag }
+			1143 = { set_state_flag = SPR_sided_with_republicans_flag }
+		}
+	}
+	165 = {
+		if = {
+			limit = { OWNER = { original_tag = SPR NOT = { owns_state = 1144 } } 1144 = { OWNER = { original_tag = SPR } } }
+			OWNER = { transfer_state = 1144 }
+		}
+		if = {
+			limit = { has_state_flag = SPR_sided_with_republicans_flag }
+			1144 = { set_state_flag = SPR_sided_with_republicans_flag }
+		}
+	}
+}

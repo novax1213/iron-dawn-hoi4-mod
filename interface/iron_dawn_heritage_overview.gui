@@ -1,0 +1,109 @@
+guiTypes = {
+	containerWindowType = {
+		name = "iron_dawn_heritage_toolbar"
+		position = { x = 658 y = 34 }
+		size = { width = 55 height = 41 }
+		clipping = no
+		buttonType = {
+			name = "iron_dawn_heritage_toolbar_button"
+			buttonFont = "hoi_16mbs"
+			position = { x = 0 y = 0 }
+			quadTextureSprite = "GFX_iron_dawn_toolbar_heritage_button"
+			pdx_tooltip = "IRON_DAWN_HERITAGE_OVERVIEW_TT"
+			clicksound = click_default
+			oversound = ui_menu_over
+		}
+	}
+	containerWindowType = {
+		name = "iron_dawn_heritage_overview"
+		position = { x = 10 y = 81 }
+		size = { width = 520 height = 596 }
+        clipping = no
+        background = { name = "Background" quadTextureSprite = "GFX_id_heritage_ledger" }
+        buttonType = {
+            name = "iron_dawn_heritage_close"
+            position = { x = 476 y = 14 }
+            quadTextureSprite = "GFX_closebutton"
+            pdx_tooltip = "CLOSE"
+            clicksound = click_close
+        }
+        iconType = { name = "iron_dawn_heritage_title_icon" position = { x = 18 y = 15 } spriteType = "GFX_idea_iron_dawn_heritage_badge" scale = 1 alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_title" position = { x = 91 y = 19 } font = "hoi_24header" text = "IRON_DAWN_HERITAGE_OVERVIEW" maxWidth = 315 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_family" position = { x = 91 y = 51 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_FAMILY" maxWidth = 295 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_country_count" position = { x = 451 y = 105 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_COUNTRY_COUNT" maxWidth = 42 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_countries_title" position = { x = 38 y = 104 } font = "hoi_18mbs" text = "IRON_DAWN_HERITAGE_COUNTRIES" maxWidth = 394 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+
+        containerWindowType = {
+            name = "iron_dawn_heritage_country_grid_box"
+            position = { x = 19 y = 132 }
+            size = { width = 482 height = 128 }
+            verticalScrollbar = "right_vertical_slider"
+            scroll_wheel_factor = 32
+            clipping = yes
+            background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+            gridboxtype = {
+                name = "iron_dawn_heritage_country_grid"
+                position = { x = 0 y = 0 }
+                size = { width = 464 height = 100%% }
+                slotsize = { width = 464 height = 32 }
+                max_slots_horizontal = 1
+                format = "UPPER_LEFT"
+            }
+        }
+        instantTextboxType = { name = "iron_dawn_heritage_country_empty" position = { x = 25 y = 186 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_COUNTRY_EMPTY" maxWidth = 466 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_state_count" position = { x = 451 y = 283 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_STATE_COUNT" maxWidth = 42 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_states_title" position = { x = 38 y = 282 } font = "hoi_18mbs" text = "IRON_DAWN_HERITAGE_STATES" maxWidth = 394 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+
+        containerWindowType = {
+            name = "iron_dawn_heritage_state_grid_box"
+            position = { x = 19 y = 338 }
+            size = { width = 482 height = 176 }
+            verticalScrollbar = "right_vertical_slider"
+            scroll_wheel_factor = 32
+            clipping = yes
+            background = { name = "Background" quadTextureSprite = "GFX_tiled_window_transparent" }
+            gridboxtype = {
+                name = "iron_dawn_heritage_state_grid"
+                position = { x = 0 y = 0 }
+                size = { width = 464 height = 100%% }
+                slotsize = { width = 464 height = 32 }
+                max_slots_horizontal = 1
+                format = "UPPER_LEFT"
+            }
+        }
+        instantTextboxType = { name = "iron_dawn_heritage_state_empty" position = { x = 25 y = 416 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_STATE_EMPTY" maxWidth = 466 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_state_header" position = { x = 32 y = 314 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_STATE_HEADER" maxWidth = 172 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_resistance_title" position = { x = 209 y = 314 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_RESISTANCE_HEADER" maxWidth = 96 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_target_title" position = { x = 305 y = 314 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_TARGET_HEADER" maxWidth = 80 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_compliance_title" position = { x = 385 y = 314 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_COMPLIANCE_HEADER" maxWidth = 98 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_access" position = { x = 19 y = 544 } font = "hoi_18mbs" text = "IRON_DAWN_HERITAGE_ACCESS" maxWidth = 84 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_access_label" position = { x = 103 y = 546 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_ACCESS_LABEL" maxWidth = 149 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_reduction" position = { x = 268 y = 544 } font = "hoi_18mbs" text = "IRON_DAWN_HERITAGE_REDUCTION" maxWidth = 84 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_reduction_label" position = { x = 352 y = 546 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_REDUCTION_LABEL" maxWidth = 149 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+    }
+    containerWindowType = {
+        name = "id_hd_whole_row"
+        size = { width = 464 height = 32 }
+        background = { name = "Background" quadTextureSprite = "GFX_id_heritage_country" }
+        iconType = { name = "id_hd_whole_flag" position = { x = 10 y = 4 } spriteType = "GFX_shield_small" alwaystransparent = yes }
+        instantTextboxType = { name = "id_hd_whole_name" position = { x = 58 y = 7 } font = "hoi_16mbs" text = "ID_HD_WHOLE_NAME" maxWidth = 395 maxHeight = 24 fixedsize = yes alwaystransparent = yes }
+    }
+    containerWindowType = {
+        name = "iron_dawn_heritage_country_row"
+        size = { width = 464 height = 32 }
+        background = { name = "Background" quadTextureSprite = "GFX_id_heritage_country" }
+        iconType = { name = "iron_dawn_heritage_country_flag" position = { x = 10 y = 4 } spriteType = "GFX_shield_small" alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_country_name" position = { x = 58 y = 7 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_COUNTRY" maxWidth = 187 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "id_heritage_control" position = { x = 249 y = 7 } font = "hoi_16mbs" text = "ID_HERITAGE_CONTROL" maxWidth = 192 maxHeight = 20 fixedsize = yes alwaystransparent = yes }
+    }
+    containerWindowType = {
+        name = "iron_dawn_heritage_state_row"
+        size = { width = 464 height = 32 }
+        background = { name = "Background" quadTextureSprite = "GFX_id_heritage_state" }
+        iconType = { name = "iron_dawn_heritage_active" position = { x = 5 y = 4 } spriteType = "GFX_shield_small" pdx_tooltip = "ID_HD_OCC_GROUP_TT" }
+        instantTextboxType = { name = "iron_dawn_heritage_state_name" position = { x = 43 y = 7 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_STATE" maxWidth = 145 maxHeight = 28 fixedsize = yes alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_resistance_value" position = { x = 190 y = 7 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_RESISTANCE" maxWidth = 96 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_target_value" position = { x = 286 y = 7 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_TARGET" maxWidth = 80 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+        instantTextboxType = { name = "iron_dawn_heritage_compliance_value" position = { x = 366 y = 7 } font = "hoi_16mbs" text = "IRON_DAWN_HERITAGE_COMPLIANCE" maxWidth = 98 maxHeight = 28 fixedsize = yes format = center alwaystransparent = yes }
+    }
+}

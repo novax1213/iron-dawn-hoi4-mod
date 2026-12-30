@@ -1,0 +1,113 @@
+# Iron Dawn: Caliphate path
+characters = {
+	TUR_cal_omer_faruk = {
+		name = TUR_cal_omer_faruk
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/TUR/Portrait_Omer_Faruk_Osmanoglu.dds"
+			}
+		}
+	}
+
+	TUR_cal_ali_fuat_cebesoy = {
+		name = TUR_cal_ali_fuat_cebesoy
+		portraits = { army = { large = "gfx/leaders/TUR/reborn_cal/cebesoy.dds" small = "gfx/leaders/TUR/reborn_cal/cebesoy_small.dds" } }
+		corps_commander = {
+			visible = { has_country_flag = TUR_cal_caliphate }
+			traits = { career_officer brilliant_strategist }
+			skill = 4
+			attack_skill = 3
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	TUR_cal_halil_kut = {
+		name = TUR_cal_halil_kut
+		portraits = { army = { large = "gfx/leaders/TUR/reborn_cal/kut.dds" small = "gfx/leaders/TUR/reborn_cal/kut_small.dds" } }
+		corps_commander = {
+			visible = { has_country_flag = TUR_cal_caliphate }
+			traits = { war_hero harsh_leader }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	TUR_cal_rauf_orbay = {
+		name = TUR_cal_rauf_orbay
+		portraits = { navy = { large = "gfx/leaders/TUR/reborn_cal/orbay.dds" small = "gfx/leaders/TUR/reborn_cal/orbay_small.dds" } }
+		navy_leader = {
+			visible = { has_country_flag = TUR_cal_caliphate }
+			traits = { seawolf }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			maneuvering_skill = 3
+			coordination_skill = 3
+		}
+	}
+
+	TUR_cal_mustafa_sabri = {
+		name = TUR_cal_mustafa_sabri
+		portraits = { civilian = { large = "gfx/leaders/TUR/reborn_cal/sabri.dds" small = "gfx/leaders/TUR/reborn_cal/sabri_idea.dds" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_cal_mustafa_sabri_adv
+			ledger = civilian
+			cost = 150
+			allowed = { original_tag = TUR }
+			visible = { has_country_flag = TUR_cal_caliphate }
+			traits = { staunch_monarchist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	TUR_cal_said_nursi = {
+		name = TUR_cal_said_nursi
+		portraits = { civilian = { large = "gfx/leaders/TUR/reborn_cal/nursi.dds" small = "gfx/leaders/TUR/reborn_cal/nursi_idea.dds" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_cal_said_nursi_adv
+			ledger = civilian
+			cost = 150
+			allowed = { original_tag = TUR }
+			visible = { has_country_flag = TUR_cal_caliphate }
+			traits = { popular_figurehead }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	TUR_cal_prince_sabahaddin = {
+		name = TUR_cal_prince_sabahaddin
+		portraits = { civilian = { large = "gfx/leaders/TUR/reborn_cal/sabahaddin.dds" small = "gfx/leaders/TUR/reborn_cal/sabahaddin_idea.dds" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_cal_prince_sabahaddin_adv
+			ledger = civilian
+			cost = 150
+			allowed = { original_tag = TUR }
+			visible = { has_country_flag = TUR_cal_caliphate NOT = { has_completed_focus = TUR_cal_absolute_sultanate } }
+			traits = { democratic_reformer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	TUR_cal_necip_fazil = {
+		name = TUR_cal_necip_fazil
+		portraits = { civilian = { large = "gfx/leaders/TUR/reborn_cal/necip.dds" small = "gfx/leaders/TUR/reborn_cal/necip_idea.dds" } }
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_cal_necip_fazil_adv
+			ledger = civilian
+			cost = 150
+			allowed = { original_tag = TUR }
+			visible = { has_country_flag = TUR_cal_caliphate NOT = { has_completed_focus = TUR_cal_constitutional_sultanate } }
+			traits = { fascist_demagogue }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

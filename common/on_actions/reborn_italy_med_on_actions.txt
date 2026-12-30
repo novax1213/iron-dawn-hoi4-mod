@@ -1,0 +1,19 @@
+on_actions = {
+	on_daily_ITA = {
+		effect = {
+			if = { limit = { check_variable = { reborn_im_d_inv_ALB > 0 } } subtract_from_variable = { reborn_im_d_inv_ALB = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_crt_ALB > 0 } } subtract_from_variable = { reborn_im_d_crt_ALB = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_inv_GRE > 0 } } subtract_from_variable = { reborn_im_d_inv_GRE = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_crt_GRE > 0 } } subtract_from_variable = { reborn_im_d_crt_GRE = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_inv_YUG > 0 } } subtract_from_variable = { reborn_im_d_inv_YUG = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_crt_YUG > 0 } } subtract_from_variable = { reborn_im_d_crt_YUG = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_inv_BUL > 0 } } subtract_from_variable = { reborn_im_d_inv_BUL = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_crt_BUL > 0 } } subtract_from_variable = { reborn_im_d_crt_BUL = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_com_ALB > 0 } } subtract_from_variable = { reborn_im_d_com_ALB = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_com_GRE > 0 } } subtract_from_variable = { reborn_im_d_com_GRE = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_com_YUG > 0 } } subtract_from_variable = { reborn_im_d_com_YUG = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_d_com_BUL > 0 } } subtract_from_variable = { reborn_im_d_com_BUL = 1 } set_temp_variable = { reborn_im_tick = 1 } }
+			if = { limit = { check_variable = { reborn_im_tick > 0 } } reborn_im_bars = yes }
+		}
+	}
+}

@@ -1,0 +1,169 @@
+add_namespace = hosttool
+country_event = {
+	id = hosttool.1
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.1.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.2
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.2.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.3
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.4
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.4.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.5
+	title = iron_dawn_ht.5.t
+	desc = iron_dawn_ht.5.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.6
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.6.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.7
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.7.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.8
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.8.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+country_event = {
+	id = hosttool.9
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.9.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# Iron Dawn: host tool news
+country_event = {
+	id = hosttool.10
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.10.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# Iron Dawn: host tool news
+country_event = {
+	id = hosttool.11
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.11.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# Iron Dawn: host tool news
+country_event = {
+	id = hosttool.12
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.12.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# Iron Dawn: host tool news
+country_event = {
+	id = hosttool.13
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.13.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# Iron Dawn v4: diplomacy / war news
+country_event = {
+	id = hosttool.14
+	title = iron_dawn_ht.t
+	desc = iron_dawn_ht.14.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ht.a
+	}
+}
+# A pending event from an older save must never annex a player-controlled OBS.
+country_event = {
+	id = hosttool.15
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { tag = OBS }
+				country_exists = OBS
+				OBS = { is_ai = yes }
+			}
+			annex_country = { target = OBS transfer_troops = no }
+		}
+		if = {
+			limit = { NOT = { country_exists = OBS } }
+			every_state = {
+				limit = { is_core_of = OBS }
+				remove_core_of = OBS
+			}
+		}
+	}
+}

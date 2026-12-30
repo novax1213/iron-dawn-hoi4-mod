@@ -1,0 +1,98 @@
+# Iron Dawn: test shortcut to the Ottoman path. Console (as Turkey): event reborn_debug.1
+# Marks the democratic road to the civil war as done without running it, applies what the
+# "Ottoman officers return" event (bftb_turkey.95, first option) does, skips the civil war and completes Pivot to the Past.
+add_namespace = reborn_debug
+
+country_event = {
+	id = reborn_debug.1
+	title = reborn_debug.1.t
+	desc = reborn_debug.1.desc
+	picture = GFX_report_event_tur_sultan_and_pashas
+	is_triggered_only = yes
+
+	trigger = { original_tag = TUR }
+
+	immediate = {
+		hidden_effect = {
+			clr_country_flag = ataturk_enabled
+
+			# the democratic road up to the civil war: completed without its rewards or events
+			unlock_national_focus = TUR_the_montreux_convention
+			unlock_national_focus = TUR_fully_integrate_the_is_bank
+			unlock_national_focus = TUR_ratify_the_six_arrows
+			unlock_national_focus = TUR_the_sanayiciler
+			unlock_national_focus = TUR_turkish_state_railways
+			unlock_national_focus = TUR_utilize_foreign_capital
+			unlock_national_focus = TUR_privatize_the_anadolu_agency
+			unlock_national_focus = TUR_lift_the_ban_on_other_political_parties
+			unlock_national_focus = TUR_holding_our_first_multi_party_election
+			unlock_national_focus = TUR_democratic_transition_focus
+			unlock_national_focus = TUR_permit_regional_elections
+			unlock_national_focus = TUR_privatize_our_infrastructure
+			unlock_national_focus = TUR_assess_our_future
+			unlock_national_focus = TUR_the_hatay_issue
+			unlock_national_focus = TUR_peace_in_the_world
+			unlock_national_focus = TUR_democratic_capstone_focus
+
+			remove_ideas = TUR_kemalist_army_officers_minimal_power_disloyal
+			remove_ideas = TUR_kemalist_army_officers_decreased_power_disloyal
+			remove_ideas = TUR_kemalist_army_officers_limited_power_disloyal
+			remove_ideas = TUR_kemalist_army_officers_extended_power_disloyal
+			remove_ideas = TUR_kemalist_army_officers_powerful_disloyal
+
+			# bftb_turkey.95 option a: the Ottoman officers take over as a provisional government
+			retire_country_leader = yes
+			add_country_leader_role = {
+				character = TUR_refet_pasha
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = military_junta
+					traits = { crown_regent }
+				}
+				promote_leader = yes
+			}
+			set_politics = { ruling_party = neutrality }
+			add_popularity = { ideology = neutrality popularity = 0.35 }
+			set_party_name = { ideology = neutrality long_name = TUR_sultanate_precursor_party_long name = TUR_sultanate_precursor_party_long }
+			set_party_name = { ideology = democratic long_name = TUR_neutrality_party_long name = TUR_neutrality_party }
+			add_country_leader_role = {
+				character = TUR_ismet_inonu
+				country_leader = {
+					expire = "1965.1.1"
+					ideology = democratic_kemalism
+					traits = { milli_sef }
+					desc = "TUR_ismet_inonu_desc"
+				}
+				promote_leader = yes
+			}
+			if = {
+				limit = { NOT = { TUR_fakhri_pasha = { is_unit_leader = yes } } }
+				add_corps_commander_role = {
+					character = TUR_fakhri_pasha
+					traits = { war_hero inflexible_strategist trickster desert_fox }
+					skill = 4
+					attack_skill = 2
+					defense_skill = 4
+					planning_skill = 3
+					logistics_skill = 4
+				}
+			}
+			if = { limit = { TUR_fahrettin_altay = { is_unit_leader = yes } } TUR_fahrettin_altay = { remove_unit_leader_role = yes } }
+			if = { limit = { TUR_kazim_orbay = { is_unit_leader = yes } } TUR_kazim_orbay = { remove_unit_leader_role = yes } }
+			if = { limit = { TUR_cemil_cahit_toydemir = { is_unit_leader = yes } } TUR_cemil_cahit_toydemir = { remove_unit_leader_role = yes } }
+			if = { limit = { TUR_izzettin_chalishlar = { is_unit_leader = yes } } TUR_izzettin_chalishlar = { remove_unit_leader_role = yes } }
+			if = { limit = { TUR_mehmet_salih_omurtak = { is_unit_leader = yes } } TUR_mehmet_salih_omurtak = { remove_unit_leader_role = yes } }
+			if = { limit = { TUR_sukru_okan = { is_unit_leader = yes } } TUR_sukru_okan = { remove_unit_leader_role = yes } }
+			set_country_flag = TUR_PROVISIONARY_flag
+			TUR_set_appropriate_cosmetic_tag = yes
+			set_country_flag = TUR_ottoman_officers_invited_back
+
+			# the civil war is skipped: open the Ottoman path
+			complete_national_focus = TUR_pivot_to_the_past
+		}
+	}
+
+	option = {
+		name = reborn_debug.1.a
+	}
+}

@@ -1,0 +1,50 @@
+add_namespace = iron_dawn_chi_ports
+
+# China asks a holder for its port. Same odds as vanilla SEA_PRC_misc_events.18, but a refusal is remembered
+country_event = {
+	id = iron_dawn_chi_ports.1
+	title = SEA_PRC_misc_events.13.t
+	desc = SEA_PRC_misc_events.13.desc
+	picture = GFX_report_event_military_planning
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_chi_ports.1.a
+		ai_chance = {
+			base = 10
+			modifier = { add = 10 has_government = FROM }
+			modifier = { add = 5 has_opinion = { target = FROM value > 49 } }
+			modifier = { add = 10 any_enemy_country = { has_war_with = FROM } }
+			modifier = { add = 5 is_in_faction_with = FROM }
+			modifier = { add = 100 is_subject_of = FROM }
+			modifier = { factor = 0.5 NOT = { is_in_faction_with = FROM } }
+			modifier = { factor = 0.5 any_allied_country = { has_war_with = FROM } }
+		}
+		326 = { if = { limit = { is_controlled_by = ROOT } transfer_state_to = FROM } }
+		729 = { if = { limit = { is_controlled_by = ROOT } transfer_state_to = FROM } }
+		728 = { if = { limit = { is_controlled_by = ROOT } transfer_state_to = FROM } }
+		clr_country_flag = iron_dawn_port_refused
+		FROM = { add_opinion_modifier = { target = ROOT modifier = ENG_returned_our_territory } }
+	}
+	option = {
+		name = SEA_PRC_misc_events.13.d
+		ai_chance = {
+			base = 25
+			modifier = { add = 10 has_opinion = { target = FROM value < 0 } }
+			modifier = { add = 25 FROM = { has_government = communism } has_government = fascism }
+			modifier = { add = -10 has_government = FROM }
+			modifier = { add = -5 has_opinion = { target = FROM value > 49 } }
+			modifier = { add = 10 surrender_progress > 0.5 }
+			modifier = { add = 25 OR = { has_wargoal_against = FROM FROM = { has_wargoal_against = ROOT } } }
+			modifier = { add = -100 is_subject_of = FROM }
+			modifier = { factor = 2 num_of_controlled_states < 3 }
+		}
+		custom_effect_tooltip = iron_dawn_port_refused_tt
+		hidden_effect = {
+			set_country_flag = iron_dawn_port_refused
+			FROM = {
+				set_country_flag = iron_dawn_port_refusal
+				country_event = { id = SEA_PRC_misc_events.17 hours = 1 }
+			}
+		}
+	}
+}

@@ -1,0 +1,245 @@
+add_namespace = better_portugal
+
+### 15 - BRAZIL: Integralist coup (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.15
+	title = better_portugal.15.t
+	desc = better_portugal.15.d
+	picture = GFX_report_event_POR_BP_flag
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.15.a
+		ai_chance = { factor = 100 }
+		set_politics = { ruling_party = fascism elections_allowed = no }
+		add_country_leader_role = { character = BRA_BP_plinio_salgado promote_leader = yes country_leader = { ideology = fascism_ideology traits = { } expire = "1990.1.1.1" } }
+		start_civil_war = { ideology = democratic size = 0.4 }
+		FROM = { country_event = { id = better_portugal.19 days = 1 } }
+	}
+	option = {
+		name = better_portugal.15.b
+		trigger = { is_ai = no }
+		ai_chance = { factor = 0 }
+		add_stability = 0.05
+		FROM = { country_event = { id = better_portugal.24 days = 1 } }
+	}
+}
+
+### 16 - BRAZIL: Communist uprising (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.16
+	title = better_portugal.16.t
+	desc = better_portugal.16.d
+	picture = GFX_report_event_POR_BP_flag
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.16.a
+		ai_chance = { factor = 100 }
+		set_politics = { ruling_party = communism elections_allowed = no }
+		add_country_leader_role = { character = BRA_BP_luis_carlos_prestes promote_leader = yes country_leader = { ideology = leninism traits = { } expire = "1990.1.1.1" } }
+		start_civil_war = { ideology = democratic size = 0.4 }
+		FROM = { country_event = { id = better_portugal.19 days = 1 } }
+	}
+	option = {
+		name = better_portugal.16.b
+		trigger = { is_ai = no }
+		ai_chance = { factor = 0 }
+		add_stability = 0.05
+		FROM = { country_event = { id = better_portugal.24 days = 1 } }
+	}
+}
+
+### 17 - BRAZIL: Lusophone Commonwealth invitation (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.17
+	title = better_portugal.17.t
+	desc = better_portugal.17.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.17.a
+		ai_chance = { factor = 50 modifier = { factor = 0 is_in_faction = yes } }
+		FROM = {
+			if = { limit = { is_in_faction = no } create_faction = POR_BP_lusitanian_pact }
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+	}
+	option = {
+		name = better_portugal.17.b
+		ai_chance = { factor = 50 }
+	}
+}
+
+### 18 - SPAIN: Iberian Pact (FROM = Portugal) ###
+country_event = {
+	id = better_portugal.18
+	title = better_portugal.18.t
+	desc = better_portugal.18.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.18.a
+		ai_chance = { factor = 60 modifier = { factor = 0 is_in_faction = yes } }
+		FROM = {
+			if = { limit = { is_in_faction = no } create_faction = POR_BP_lusitanian_pact }
+			if = { limit = { is_faction_leader = yes } add_to_faction = ROOT }
+		}
+	}
+	option = {
+		name = better_portugal.18.b
+		ai_chance = { factor = 40 }
+	}
+}
+
+### 19 - PORTUGAL: Allied Brazilian regime asks for protection ###
+country_event = {
+	id = better_portugal.19
+	title = better_portugal.19.t
+	desc = better_portugal.19.d
+	picture = GFX_report_event_POR_BP_scroll
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.19.a
+		set_country_flag = POR_BP_brazil_ally
+		BRA = { set_country_flag = BRA_BP_imperial_ally }
+		if = { limit = { is_in_faction = no } create_faction = POR_BP_lusitanian_pact }
+		if = {
+			limit = { is_faction_leader = yes BRA = { is_in_faction = no } }
+			add_to_faction = BRA
+		}
+		every_country = {
+			limit = { original_tag = BRA NOT = { tag = BRA } NOT = { has_war_with = ROOT } }
+			ROOT = { declare_war_on = { target = PREV type = annex_everything } }
+		}
+		add_political_power = 50
+	}
+}
+
+### 24 - PORTUGAL: The Brazilian plot fails ###
+country_event = {
+	id = better_portugal.24
+	title = better_portugal.24.t
+	desc = better_portugal.24.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+	option = {
+		name = better_portugal.12.a
+		add_stability = -0.05
+		create_wargoal = { type = puppet_wargoal_focus target = BRA }
+	}
+}
+
+### 60 - Fátima ###
+country_event = {
+	id = better_portugal.60
+	title = better_portugal.60.t
+	desc = better_portugal.60.d
+	picture = GFX_report_event_POR_BP_cross
+	is_triggered_only = yes
+	option = { name = better_portugal.60.a add_war_support = 0.03 }
+}
+
+### 61 - Mensagem ###
+country_event = {
+	id = better_portugal.61
+	title = better_portugal.61.t
+	desc = better_portugal.61.d
+	picture = GFX_report_event_POR_BP_book
+	is_triggered_only = yes
+	option = { name = better_portugal.61.a add_popularity = { ideology = neutrality popularity = 0.05 } }
+}
+
+### 63 - Exhibition of the Portuguese World ###
+country_event = {
+	id = better_portugal.63
+	title = better_portugal.63.t
+	desc = better_portugal.63.d
+	picture = GFX_report_event_POR_BP_caravel
+	is_triggered_only = yes
+	option = { name = better_portugal.63.a add_political_power = 25 }
+}
+
+### 64 - NEWS: Iberian War ###
+news_event = {
+	id = better_portugal.64
+	title = better_portugal.64.t
+	desc = better_portugal.64.d
+	picture = GFX_news_event_POR_BP_swords
+	major = yes
+	is_triggered_only = yes
+	option = { name = better_portugal.64.a trigger = { tag = POR } }
+	option = { name = better_portugal.64.b trigger = { OR = { original_tag = SPR original_tag = SPD } } }
+	option = { name = better_portugal.64.c trigger = { NOT = { OR = { tag = POR original_tag = SPR original_tag = SPD } } } }
+}
+
+### 65 - NEWS: Iberian Crown ###
+news_event = {
+	id = better_portugal.65
+	title = better_portugal.65.t
+	desc = better_portugal.65.d
+	picture = GFX_news_event_POR_BP_crown
+	major = yes
+	is_triggered_only = yes
+	option = { name = better_portugal.65.a trigger = { tag = POR } }
+	option = { name = better_portugal.65.b trigger = { NOT = { tag = POR } } }
+}
+
+### 68 - The Spanish Exiles ###
+country_event = {
+	id = better_portugal.68
+	title = better_portugal.68.t
+	desc = better_portugal.68.d
+	picture = GFX_report_event_POR_BP_fog
+	is_triggered_only = yes
+	option = { # Recruit their officers
+		name = better_portugal.68.a
+		ai_chance = { factor = 60 }
+		army_experience = 20
+		add_stability = -0.02
+	}
+	option = { # Use them as spies
+		name = better_portugal.68.b
+		ai_chance = { factor = 40 }
+		add_political_power = 75
+	}
+}
+
+### 70 - Diamonds of Lunda ###
+country_event = {
+	id = better_portugal.70
+	title = better_portugal.70.t
+	desc = better_portugal.70.d
+	picture = GFX_report_event_POR_BP_factory
+	is_triggered_only = yes
+	option = { # Fund the army
+		name = better_portugal.70.a
+		ai_chance = { factor = 50 }
+		army_experience = 15
+	}
+	option = { # Fund the treasury
+		name = better_portugal.70.b
+		ai_chance = { factor = 50 }
+		add_political_power = 100
+	}
+}
+
+### 72 - NEWS: The Sun Never Sets ###
+news_event = {
+	id = better_portugal.72
+	title = better_portugal.72.t
+	desc = better_portugal.72.d
+	picture = GFX_news_event_POR_BP_armillary
+	major = yes
+	is_triggered_only = yes
+	option = { name = better_portugal.72.a trigger = { tag = POR } }
+	option = { name = better_portugal.72.b trigger = { NOT = { tag = POR } } }
+}
+
+### 73 - Galicia ###
+country_event = {
+	id = better_portugal.73
+	title = better_portugal.73.t
+	desc = better_portugal.73.d
+	picture = GFX_report_event_POR_BP_flag
+	is_triggered_only = yes
+	option = { name = better_portugal.73.a add_war_support = 0.03 }
+}

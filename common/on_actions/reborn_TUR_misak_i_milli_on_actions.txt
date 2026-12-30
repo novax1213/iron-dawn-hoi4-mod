@@ -1,0 +1,18 @@
+# Iron Dawn: keep the Misak-i Milli name and flag after events change Turkey's cosmetic tag
+on_actions = {
+	on_weekly_TUR = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = TUR
+					has_country_flag = TUR_reborn_misak_i_milli_formed
+					NOT = { has_cosmetic_tag = TUR_MISAK_MILLI }
+					NOT = { has_completed_focus = TUR_pivot_to_the_past }
+					NOT = { has_country_flag = reborn_vanguard_turkiye_formed }
+					has_civil_war = no
+				}
+				set_cosmetic_tag = TUR_MISAK_MILLI
+			}
+		}
+	}
+}

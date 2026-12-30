@@ -1,0 +1,151 @@
+TUR_ott_vassal_leader = {
+	if = {
+		limit = { tag = EGY }
+		create_country_leader = {
+			name = "Abbas Hilmi II"
+			desc = ""
+			picture = "gfx/leaders/reborn_photos/ccl_Abbas_Hilmi_II.dds"
+			expire = "1965.1.1"
+			ideology = despotism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+	else_if = {
+		limit = { tag = IRQ }
+		create_country_leader = {
+			name = "Yasin al-Hashimi"
+			desc = ""
+			picture = "gfx/leaders/reborn_photos/ccl_Yasin_al_Hashimi.dds"
+			expire = "1965.1.1"
+			ideology = oligarchism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+	else_if = {
+		limit = { tag = SYR }
+		create_country_leader = {
+			name = "Muhammad Ali al-Abid"
+			desc = ""
+			picture = "gfx/leaders/reborn_photos/ccl_Muhammad_Ali_al_Abid.dds"
+			expire = "1965.1.1"
+			ideology = oligarchism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+	else_if = {
+		limit = { tag = LEB }
+		create_country_leader = {
+			name = "Habib Pasha es-Saad"
+			desc = ""
+			picture = "gfx/leaders/reborn_photos/ccl_Habib_Pasha_es_Saad.dds"
+			expire = "1965.1.1"
+			ideology = oligarchism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+	else_if = {
+		limit = { tag = LBA }
+		create_country_leader = {
+			name = "Süleyman el-Baruni"
+			desc = ""
+			picture = GFX_portrait_LBA_ott_suleyman_el_baruni
+			expire = "1965.1.1"
+			ideology = oligarchism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+	else_if = {
+		limit = { tag = CRI }
+		create_country_leader = {
+			name = "Cafer Seydahmet Kırımer"
+			desc = ""
+			picture = "gfx/leaders/reborn_photos/ccl_Cafer_Seydahmet_K_r_mer.dds"
+			expire = "1965.1.1"
+			ideology = despotism
+			traits = { }
+		}
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+	}
+}
+
+# Iron Dawn: Ottoman vassals (subject scope; called from on_weekly_TUR while Turkey is on the Ottoman path)
+TUR_ott_vassal_apply = {
+	if = {
+		limit = { tag = EGY }
+		set_cosmetic_tag = EGY_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = IRQ }
+		set_cosmetic_tag = IRQ_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = SYR }
+		set_cosmetic_tag = SYR_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = LEB }
+		set_cosmetic_tag = LEB_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = SAU }
+		set_cosmetic_tag = SAU_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = YEM }
+		set_cosmetic_tag = YEM_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = JOR }
+		set_cosmetic_tag = JOR_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = KUW }
+		set_cosmetic_tag = KUW_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = LBA }
+		set_cosmetic_tag = LBA_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = TUN }
+		set_cosmetic_tag = TUN_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = ALG }
+		set_cosmetic_tag = ALG_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = CRI }
+		set_cosmetic_tag = CRI_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = BUL }
+		set_cosmetic_tag = BUL_TUR_OTT
+	}
+	else_if = {
+		limit = { tag = ALB }
+		set_cosmetic_tag = ALB_TUR_OTT
+	}
+	set_country_flag = TUR_ott_vassal_flag
+	set_country_flag = cosmetic_tagged_flag
+	# a historical Ottoman-era leader, only for AI subjects so no player loses their government
+	if = {
+		limit = { is_ai = yes }
+		TUR_ott_vassal_leader = yes
+	}
+}
+
+# freed or taken over by someone else: back to the normal name and flag
+TUR_ott_vassal_drop = {
+	if = {
+		limit = { OR = { has_cosmetic_tag = EGY_TUR_OTT has_cosmetic_tag = IRQ_TUR_OTT has_cosmetic_tag = SYR_TUR_OTT has_cosmetic_tag = LEB_TUR_OTT has_cosmetic_tag = SAU_TUR_OTT has_cosmetic_tag = YEM_TUR_OTT has_cosmetic_tag = JOR_TUR_OTT has_cosmetic_tag = KUW_TUR_OTT has_cosmetic_tag = LBA_TUR_OTT has_cosmetic_tag = TUN_TUR_OTT has_cosmetic_tag = ALG_TUR_OTT has_cosmetic_tag = CRI_TUR_OTT has_cosmetic_tag = BUL_TUR_OTT has_cosmetic_tag = ALB_TUR_OTT } }
+		drop_cosmetic_tag = yes
+		clr_country_flag = cosmetic_tagged_flag
+	}
+	clr_country_flag = TUR_ott_vassal_flag
+}

@@ -1,0 +1,353 @@
+# Iron Dawn: extra historical operatives, added to the recruitment pool when a new game starts
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_dlc = "La Resistance" }
+				GER = {
+					create_operative_leader = {
+						name = "Alfred Naujocks"
+						GFX = GFX_iron_dawn_operative_alfred_naujocks
+						gender = male
+						traits = { operative_commando operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { GER POL }
+					}
+					create_operative_leader = {
+						name = "Hermann Giskes"
+						GFX = GFX_iron_dawn_operative_hermann_giskes
+						gender = male
+						traits = { operative_master_interrogator operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { GER HOL }
+					}
+					create_operative_leader = {
+						name = "Erwin von Lahousen"
+						GFX = GFX_iron_dawn_operative_erwin_von_lahousen
+						gender = male
+						traits = { operative_demolition_expert operative_linguist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { GER AUS }
+					}
+				}
+				ENG = {
+					create_operative_leader = {
+						name = "Violette Szabo"
+						GFX = GFX_iron_dawn_operative_violette_szabo
+						gender = female
+						traits = { operative_commando operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ENG FRA }
+					}
+					create_operative_leader = {
+						name = "Eddie Chapman"
+						GFX = GFX_iron_dawn_operative_eddie_chapman
+						gender = male
+						traits = { operative_double_agent operative_safe_cracker }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ENG GER }
+					}
+					create_operative_leader = {
+						name = "Johnny Jebsen"
+						GFX = GFX_iron_dawn_operative_johnny_jebsen
+						gender = male
+						traits = { operative_double_agent operative_well_groomed }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ENG GER DEN }
+					}
+				}
+				USA = {
+					create_operative_leader = {
+						name = "Moe Berg"
+						GFX = GFX_iron_dawn_operative_moe_berg
+						gender = male
+						traits = { operative_linguist operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { USA }
+					}
+					create_operative_leader = {
+						name = "William G. Sebold"
+						GFX = GFX_iron_dawn_operative_william_sebold
+						gender = male
+						traits = { operative_double_agent }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { USA GER }
+					}
+					create_operative_leader = {
+						name = "Peter Ortiz"
+						GFX = GFX_iron_dawn_operative_peter_ortiz
+						gender = male
+						traits = { operative_commando operative_escape_artist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { USA FRA }
+					}
+				}
+				FRA = {
+					create_operative_leader = {
+						name = "Marie-Madeleine Fourcade"
+						GFX = GFX_iron_dawn_operative_marie_madeleine_fourcade
+						gender = female
+						traits = { operative_infiltrator operative_escape_artist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { FRA }
+					}
+					create_operative_leader = {
+						name = "Pierre Brossolette"
+						GFX = GFX_iron_dawn_operative_pierre_brossolette
+						gender = male
+						traits = { operative_natural_orator operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { FRA }
+					}
+					create_operative_leader = {
+						name = "André Dewavrin"
+						GFX = GFX_iron_dawn_operative_andre_dewavrin
+						gender = male
+						traits = { operative_infiltrator operative_commando }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { FRA }
+					}
+				}
+				ITA = {
+					create_operative_leader = {
+						name = "Manfredi Talamo"
+						GFX = GFX_iron_dawn_operative_manfredi_talamo
+						gender = male
+						traits = { operative_safe_cracker operative_master_interrogator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ITA }
+					}
+					create_operative_leader = {
+						name = "Luca Osteria"
+						GFX = GFX_iron_dawn_operative_luca_osteria
+						gender = male
+						traits = { operative_infiltrator operative_double_agent }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ITA }
+					}
+					create_operative_leader = {
+						name = "Amedeo Guillet"
+						GFX = GFX_iron_dawn_operative_amedeo_guillet
+						gender = male
+						traits = { operative_commando operative_escape_artist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ITA ETH }
+					}
+				}
+				SOV = {
+					create_operative_leader = {
+						name = "Nikolai Kuznetsov"
+						GFX = GFX_iron_dawn_operative_nikolai_kuznetsov
+						gender = male
+						traits = { operative_infiltrator operative_linguist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { SOV GER }
+					}
+					create_operative_leader = {
+						name = "Lev Manevich"
+						GFX = GFX_iron_dawn_operative_lev_manevich
+						gender = male
+						traits = { operative_infiltrator operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { SOV AUS ITA }
+					}
+				}
+				JAP = {
+					create_operative_leader = {
+						name = "Iwaichi Fujiwara"
+						GFX = GFX_iron_dawn_operative_iwaichi_fujiwara
+						gender = male
+						traits = { operative_natural_orator operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { JAP MAL RAJ }
+					}
+				}
+				ROM = {
+					create_operative_leader = {
+						name = "Eugen Cristescu"
+						GFX = GFX_iron_dawn_operative_eugen_cristescu
+						gender = male
+						traits = { operative_master_interrogator operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ROM }
+					}
+					create_operative_leader = {
+						name = "Traian Borcescu"
+						GFX = GFX_iron_dawn_operative_traian_borcescu
+						gender = male
+						traits = { operative_infiltrator operative_well_groomed }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ROM }
+					}
+				}
+				YUG = {
+					create_operative_leader = {
+						name = "Branko Vukelić"
+						GFX = GFX_iron_dawn_operative_branko_vukelic
+						gender = male
+						traits = { operative_linguist operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { YUG FRA }
+					}
+					create_operative_leader = {
+						name = "Mustafa Golubić"
+						GFX = GFX_iron_dawn_operative_mustafa_golubic
+						gender = male
+						traits = { operative_commando operative_demolition_expert }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { YUG SOV }
+					}
+					create_operative_leader = {
+						name = "Vladimir Velebit"
+						GFX = GFX_iron_dawn_operative_vladimir_velebit
+						gender = male
+						traits = { operative_infiltrator operative_well_groomed }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { YUG }
+					}
+				}
+				BUL = {
+					create_operative_leader = {
+						name = "Nikola Geshev"
+						GFX = GFX_iron_dawn_operative_nikola_geshev
+						gender = male
+						traits = { operative_master_interrogator operative_double_agent }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { BUL }
+					}
+					create_operative_leader = {
+						name = "Violeta Yakova"
+						GFX = GFX_iron_dawn_operative_violeta_yakova
+						gender = female
+						traits = { operative_commando }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { BUL }
+					}
+				}
+				GRE = {
+					create_operative_leader = {
+						name = "Lela Karagianni"
+						GFX = GFX_iron_dawn_operative_lela_karagianni
+						gender = female
+						traits = { operative_infiltrator operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { GRE }
+					}
+					create_operative_leader = {
+						name = "Iro Konstantopoulou"
+						GFX = GFX_iron_dawn_operative_iro_konstantopoulou
+						gender = female
+						traits = { operative_demolition_expert operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { GRE }
+					}
+				}
+				ALB = {
+					create_operative_leader = {
+						name = "Mustafa Gjinishi"
+						GFX = GFX_iron_dawn_operative_mustafa_gjinishi
+						gender = male
+						traits = { operative_natural_orator operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ALB }
+					}
+					create_operative_leader = {
+						name = "Vojo Kushi"
+						GFX = GFX_iron_dawn_operative_vojo_kushi
+						gender = male
+						traits = { operative_commando operative_demolition_expert }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { ALB }
+					}
+				}
+				HUN = {
+					create_operative_leader = {
+						name = "László Almásy"
+						GFX = GFX_iron_dawn_operative_laszlo_almasy
+						gender = male
+						traits = { operative_commando operative_linguist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { HUN GER EGY }
+					}
+					create_operative_leader = {
+						name = "Hannah Szenes"
+						GFX = GFX_iron_dawn_operative_hannah_szenes
+						gender = female
+						traits = { operative_commando operative_tough }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { HUN PAL }
+					}
+				}
+				TUR = {
+					create_operative_leader = {
+						name = "Kuşçubaşı Eşref"
+						GFX = GFX_iron_dawn_operative_kuscubasi_esref
+						gender = male
+						traits = { operative_commando operative_escape_artist }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { TUR SAU }
+					}
+					create_operative_leader = {
+						name = "Hüsamettin Ertürk"
+						GFX = GFX_iron_dawn_operative_husamettin_erturk
+						gender = male
+						traits = { operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { TUR }
+					}
+					create_operative_leader = {
+						name = "Naci Perkel"
+						GFX = GFX_iron_dawn_operative_naci_perkel
+						gender = male
+						traits = { operative_infiltrator operative_master_interrogator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { TUR }
+					}
+					create_operative_leader = {
+						name = "Şükrü Âli Ögel"
+						GFX = GFX_iron_dawn_operative_sukru_ali_ogel
+						gender = male
+						traits = { operative_well_groomed operative_infiltrator }
+						bypass_recruitment = no
+						available_to_spy_master = yes
+						nationalities = { TUR }
+					}
+				}
+			}
+		}
+	}
+}

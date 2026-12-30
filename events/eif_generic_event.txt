@@ -1,0 +1,83 @@
+##########################
+### EIF Generic Events ###
+##########################
+
+add_namespace = eif_generic
+
+#Democratic Invesment
+country_event = {
+	id = eif_generic.1
+	title = eif_generic.1.t
+	desc = eif_generic.1.d
+	picture = GFX_report_event_COG_tour_1 #TODO
+
+	is_triggered_only = yes
+
+	option = { 
+		name = eif_generic.1.a
+		ai_chance = { base = 2 }
+		FROM = {
+			custom_effect_tooltip = {
+				localization_key = EFFECT_ADD_INVESMENT_POINT
+				VALUE = "1"
+			}
+			add_to_variable = { 
+				var = invesment_points
+				value = 1
+			}
+			country_event = { id = eif_generic.2 hours = 8 }
+		}
+
+	}
+
+	option = { #
+		name = eif_generic.1.b
+		ai_chance = { base = 1 }
+		FROM = {
+			country_event = { id = eif_generic.3 hours = 8 }
+		}
+	}
+}
+
+country_event = {
+	id = eif_generic.2
+	title = eif_generic.2.t
+	desc = eif_generic.2.d
+	picture = GFX_report_event_COG_tour_1 #TODO
+
+	is_triggered_only = yes
+
+	option = { #
+		name = eif_generic.2.a
+		ai_chance = { base = 2 }
+		custom_effect_tooltip = {
+			localization_key = EFFECT_ADD_INVESMENT_POINT
+			VALUE = "1"
+		}
+		if = {
+			limit = {
+				has_completed_focus = GEN_seek_american_invesment
+			}
+			add_timed_idea = { idea = GEN_american_invesment_ns days = 730 }
+		}
+		else = {
+			add_timed_idea = { idea = GEN_british_invesment_ns days = 730 }
+		}
+	}
+
+}
+
+country_event = {
+	id = eif_generic.3
+	title = eif_generic.3.t
+	desc = eif_generic.3.d
+	picture = GFX_report_event_COG_tour_1 #TODO
+
+	is_triggered_only = yes
+
+	option = { #
+		name = eif_generic.3.a
+		ai_chance = { base = 2 }
+	}
+
+}

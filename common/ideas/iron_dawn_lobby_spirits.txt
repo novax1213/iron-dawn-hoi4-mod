@@ -1,0 +1,636 @@
+# Iron Dawn: text-only copies of the start spirits the lobby country card cannot draw (dynamic modifiers and spirits handed out on the first day).
+# They have no effect. The country history files give them, common/on_actions/iron_dawn_lobby_spirits_on_actions.txt takes them away when the game starts.
+# If a starting value in a history file changes, change the matching _tt text as well.
+ideas = {
+	country = {
+		iron_dawn_lobby_chi_administration = {
+			picture = ARG_political_corruption_modifier
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_administration_tt }
+		}
+		iron_dawn_lobby_chi_economy = {
+			picture = CHI_inefficient_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_economy_tt }
+		}
+		iron_dawn_lobby_chi_armed_forces = {
+			picture = CHI_corruption_armed_forces
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_armed_forces_tt }
+		}
+		iron_dawn_lobby_chi_illicit_trade = {
+			picture = CHI_illicit_trade_1
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_illicit_trade_tt }
+		}
+		iron_dawn_lobby_chi_aviation = {
+			picture = CHI_air_force
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_aviation_tt }
+		}
+		iron_dawn_lobby_chi_countryside = {
+			picture = CHI_neglected_countryside
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_countryside_tt }
+		}
+		iron_dawn_lobby_chi_nine_powers = {
+			picture = CHI_nine_power_treaty_sea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_nine_powers_tt }
+		}
+		iron_dawn_lobby_afg_subsistence_economy_modifier = {
+			picture = generic_agrarian_society
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_afg_subsistence_economy_modifier_tt }
+		}
+		iron_dawn_lobby_afg_quami_modifier = {
+			picture = AFG_quami
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_afg_quami_modifier_tt }
+		}
+		iron_dawn_lobby_arg_infamous_decade_idea = {
+			picture = ARG_infamous_decade_modifier_icon
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_arg_infamous_decade_idea_tt }
+		}
+		iron_dawn_lobby_arg_corruption_scandal_idea = {
+			picture = ARG_corruption_scandals_icon
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_arg_corruption_scandal_idea_tt }
+		}
+		iron_dawn_lobby_ast_great_depression_taog_spirit = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ast_great_depression_taog_spirit_tt }
+		}
+		iron_dawn_lobby_ast_citizen_army_spirit = {
+			picture = citizen_militia_1
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ast_citizen_army_spirit_tt }
+		}
+		iron_dawn_lobby_bra_brazilian_political_crisis = {
+			picture = BRA_political_crisis
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_bra_brazilian_political_crisis_tt }
+		}
+		iron_dawn_lobby_chl_political_instability = {
+			picture = CHL_political_instability
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chl_political_instability_tt }
+		}
+		iron_dawn_lobby_cze_ceskoslovenska_armada = {
+			picture = CZE_ceskoslovenska_armada
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_cze_ceskoslovenska_armada_tt }
+		}
+		iron_dawn_lobby_ecu_economic_reignition = {
+			picture = ECU_ecuadorian_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ecu_economic_reignition_tt }
+		}
+		iron_dawn_lobby_eng_royal_air_force = {
+			picture = ENG_royal_air_force
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eng_royal_air_force_tt }
+		}
+		iron_dawn_lobby_eng_rn = {
+			picture = ENG_royal_navy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eng_rn_tt }
+		}
+		iron_dawn_lobby_eng_royal_army_modifier = {
+			picture = ENG_royal_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eng_royal_army_modifier_tt }
+		}
+		iron_dawn_lobby_eng_stagnant_industry_modifier = {
+			picture = ENG_stagnant_industry
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eng_stagnant_industry_modifier_tt }
+		}
+		iron_dawn_lobby_eth_corrupt_bureaucracy = {
+			picture = ETH_corrupt_bureaucracy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_corrupt_bureaucracy_tt }
+		}
+		iron_dawn_lobby_eth_industrialization = {
+			picture = man_five_year_plan_industry
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_industrialization_tt }
+		}
+		iron_dawn_lobby_eth_international_red_cross = {
+			picture = ETH_international_red_cross
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_international_red_cross_tt }
+		}
+		iron_dawn_lobby_eth_army_1 = {
+			picture = ETH_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_army_1_tt }
+		}
+		iron_dawn_lobby_eth_navy_1 = {
+			picture = ETH_navy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_navy_1_tt }
+		}
+		iron_dawn_lobby_eth_airforce_1 = {
+			picture = ETH_airforce
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_eth_airforce_1_tt }
+		}
+		iron_dawn_lobby_fra_disjointed_government = {
+			picture = FRA_political_violence
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_fra_disjointed_government_tt }
+		}
+		iron_dawn_lobby_fpm_inefficient_economy_fake = {
+			picture = generic_local_self_management
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_fpm_inefficient_economy_fake_tt }
+		}
+		iron_dawn_lobby_fra_military = {
+			picture = fra_terre
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_fra_military_tt }
+		}
+		iron_dawn_lobby_fra_navy = {
+			picture = fra_mer
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_fra_navy_tt }
+		}
+		iron_dawn_lobby_fra_air = {
+			picture = fra_air
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_fra_air_tt }
+		}
+		iron_dawn_lobby_ger_mefo_bills_modifier = {
+			picture = ger_mefo_bills
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ger_mefo_bills_modifier_tt }
+		}
+		iron_dawn_lobby_ger_army_modifier = {
+			picture = GER_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ger_army_modifier_tt }
+		}
+		iron_dawn_lobby_ger_navy_fascist_modifier = {
+			picture = GER_navy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ger_navy_fascist_modifier_tt }
+		}
+		iron_dawn_lobby_ger_airforce_modifier = {
+			picture = GER_airforce
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ger_airforce_modifier_tt }
+		}
+		iron_dawn_lobby_ice_the_icelandic_economy_modifier = {
+			picture = tur_balkan_central_bank_wealthy_greece
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ice_the_icelandic_economy_modifier_tt }
+		}
+		iron_dawn_lobby_ins_dutch_east_indies = {
+			picture = INS_dutch_east_indies
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ins_dutch_east_indies_tt }
+		}
+		iron_dawn_lobby_ins_royal_netherlands_east_indies_army = {
+			picture = INS_knil
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ins_royal_netherlands_east_indies_army_tt }
+		}
+		iron_dawn_lobby_ins_great_depression = {
+			picture = great_depression
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ins_great_depression_tt }
+		}
+		iron_dawn_lobby_ire_gorta_beag = {
+			picture = IRE_Gorta_Beag
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ire_gorta_beag_tt }
+		}
+		iron_dawn_lobby_ita_ricostruzione_industriale = {
+			picture = SOV_third_five_year_plan_civilian
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ita_ricostruzione_industriale_tt }
+		}
+		iron_dawn_lobby_ita_military_industry = {
+			picture = SOV_third_five_year_plan_military
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ita_military_industry_tt }
+		}
+		iron_dawn_lobby_ita_regio_esercito = {
+			picture = ITA_regio_esercito_1
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ita_regio_esercito_tt }
+		}
+		iron_dawn_lobby_ita_regia_aeronautica = {
+			picture = ITA_regia_aeronautica_1
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ita_regia_aeronautica_tt }
+		}
+		iron_dawn_lobby_ita_regia_marina = {
+			picture = ITA_regia_marina_1
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_ita_regia_marina_tt }
+		}
+		iron_dawn_lobby_jap_imperial_influence_dm = {
+			picture = JAP_imperial_influence
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_imperial_influence_dm_tt }
+		}
+		iron_dawn_lobby_jap_state_shinotism_dm = {
+			picture = state_shintoism
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_state_shinotism_dm_tt }
+		}
+		iron_dawn_lobby_jap_imperial_army_dm = {
+			picture = JAP_imperial_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_imperial_army_dm_tt }
+		}
+		iron_dawn_lobby_jap_imperial_navy_dm = {
+			picture = JAP_imperial_navy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_imperial_navy_dm_tt }
+		}
+		iron_dawn_lobby_jap_army_and_naval_air_services_dm = {
+			picture = JAP_air_services
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_army_and_naval_air_services_dm_tt }
+		}
+		iron_dawn_lobby_jap_early_industrialization_efforts_dm = {
+			picture = JAP_japanese_economy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_jap_early_industrialization_efforts_dm_tt }
+		}
+		iron_dawn_lobby_lib_history_of_segregation_dmod = {
+			picture = LIB_multilingual_country_idea
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_lib_history_of_segregation_dmod_tt }
+		}
+		iron_dawn_lobby_man_army_modifier = {
+			picture = MAN_army_modifier
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_man_army_modifier_tt }
+		}
+		iron_dawn_lobby_per_inefficient_army_dmod = {
+			picture = tur_disorganised_armed_forces
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_per_inefficient_army_dmod_tt }
+		}
+		iron_dawn_lobby_per_power_of_clergy_dmod = {
+			picture = PER_power_of_clergy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_per_power_of_clergy_dmod_tt }
+		}
+		iron_dawn_lobby_phi_island_nation = {
+			picture = PHI_island_nation
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_phi_island_nation_tt }
+		}
+		iron_dawn_lobby_phi_the_great_depression = {
+			picture = generic_economic_crisis
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_phi_the_great_depression_tt }
+		}
+		iron_dawn_lobby_phi_philippine_army = {
+			picture = PHI_army_of_the_philippines
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_phi_philippine_army_tt }
+		}
+		iron_dawn_lobby_phi_american_interference = {
+			picture = ARG_american_allyship
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_phi_american_interference_tt }
+		}
+		iron_dawn_lobby_prc_central_committee = {
+			picture = PRC_the_central_committee
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_prc_central_committee_tt }
+		}
+		iron_dawn_lobby_prc_the_chinese_red_army = {
+			picture = generic_communist_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_prc_the_chinese_red_army_tt }
+		}
+		iron_dawn_lobby_prc_agrarian_society = {
+			picture = generic_agrarian_society
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_prc_agrarian_society_tt }
+		}
+		iron_dawn_lobby_raj_agrarian_society = {
+			picture = generic_agrarian_society
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_raj_agrarian_society_tt }
+		}
+		iron_dawn_lobby_rom_political_void_idea = {
+			picture = hol_the_foundations_of_defense
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_rom_political_void_idea_tt }
+		}
+		iron_dawn_lobby_rom_trained_generals_idea = {
+			picture = chi_army_corruption3
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_rom_trained_generals_idea_tt }
+		}
+		iron_dawn_lobby_rom_economic_dynamic_idea = {
+			picture = generic_improved_industries
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_rom_economic_dynamic_idea_tt }
+		}
+		iron_dawn_lobby_sov_second_five_year_plan = {
+			picture = SOV_second_five_year_plan_ccp_2d_sov_compatibility
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_sov_second_five_year_plan_tt }
+		}
+		iron_dawn_lobby_sov_soviet_airforce = {
+			picture = SOV_red_airforce_ccp_2d_sov_compatibility
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_sov_soviet_airforce_tt }
+		}
+		iron_dawn_lobby_sov_the_red_army = {
+			picture = SOV_red_army_ccp_2d_sov_compatibility
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_sov_the_red_army_tt }
+		}
+		iron_dawn_lobby_swe_folkhemmet = {
+			picture = SWE_folkhemmet
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_swe_folkhemmet_tt }
+		}
+		iron_dawn_lobby_urg_the_terra_dictatorship = {
+			picture = URG_terra_dictator
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_urg_the_terra_dictatorship_tt }
+		}
+		iron_dawn_lobby_usa_army_modifier = {
+			picture = USA_us_army
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_usa_army_modifier_tt }
+		}
+		iron_dawn_lobby_usa_army_aircorps_modifier = {
+			picture = usa_us_air_force
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_usa_army_aircorps_modifier_tt }
+		}
+		iron_dawn_lobby_usa_navy_modifier = {
+			picture = USA_us_navy
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_usa_navy_modifier_tt }
+		}
+		iron_dawn_lobby_chi_ma_clique_collective = {
+			picture = CHI_blue_shirt_society
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_chi_ma_clique_collective_tt }
+		}
+		iron_dawn_lobby_yem_underdeveloped_industry = {
+			picture = SOV_second_five_year_plan
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_yem_underdeveloped_industry_tt }
+		}
+		iron_dawn_lobby_yem_armed_forces_dmod = {
+			picture = chi_army_corruption
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_yem_armed_forces_dmod_tt }
+		}
+		iron_dawn_lobby_bel_customs_union = {
+			picture = can_wartime_prices_and_trade_board
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_bel_customs_union_tt }
+		}
+		iron_dawn_lobby_por_bp_ghosts_of_the_first_republic = {
+			picture = POR_BP_ghosts_of_the_first_republic
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_por_bp_ghosts_of_the_first_republic_tt }
+		}
+		iron_dawn_lobby_neutrality_influence_idea = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_neutrality_influence_idea_tt }
+		}
+		iron_dawn_lobby_iron_dawn_azr_no_pact_with_germany = {
+			picture = anti_soviet_pact
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+		}
+		iron_dawn_lobby_reborn_pm_idea_ger_nazi = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_ger_nazi_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_sov_communist = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_sov_communist_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_eng_democratic = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_eng_democratic_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_ita_fascist = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_ita_fascist_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_jap_okada = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_jap_okada_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_usa_democratic = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_usa_democratic_tt }
+		}
+		iron_dawn_lobby_reborn_pm_idea_tur_kemalist = {
+			picture = generic_political_advisor_europe_2
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_reborn_pm_idea_tur_kemalist_tt }
+		}
+		iron_dawn_lobby_usa_monroe_doctrine_idea = {
+			picture = generic_usa_conflict
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { custom_modifier_tooltip = iron_dawn_lobby_usa_monroe_doctrine_idea_tt }
+		}
+	}
+}

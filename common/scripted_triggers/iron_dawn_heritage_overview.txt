@@ -1,0 +1,39 @@
+# State scope. The panel and the actual occupation bonus use the same test.
+# The scope passed to id_hd_matches_state is a country; PREV is the state.
+id_hd_matches_state = {
+    has_variable = id_hd_country
+    check_variable = { id_hd_country > 0 }
+    OR = {
+        check_variable = { id_hd_country = PREV.id_hd_state }
+        check_variable = { id_hd_country = PREV.id_hd_secondary }
+    }
+}
+
+id_heritage_local_match = {
+    has_variable = id_hd_state
+    ROOT = { id_hd_matches_state = yes }
+}
+
+iron_dawn_heritage_occupation_eligible = {
+    NOT = { is_core_of = CONTROLLER }
+    has_variable = id_hd_state
+    controller = { id_hd_matches_state = yes }
+}
+
+# Country scope. Distinct overseas origins require an exact permanent origin match.
+# USA 437, CAN 15, AST 29, SAF 7. Never use the selectable culture here.
+iron_dawn_heritage_origin_pair = {
+	OR = {
+		check_variable = { iron_dawn_culture_origin = $OTHER_ORIGIN$ }
+		NOT = { OR = {
+			check_variable = { iron_dawn_culture_origin = 437 }
+			check_variable = { iron_dawn_culture_origin = 15 }
+			check_variable = { iron_dawn_culture_origin = 29 }
+			check_variable = { iron_dawn_culture_origin = 7 }
+			check_variable = { $OTHER_ORIGIN$ = 437 }
+			check_variable = { $OTHER_ORIGIN$ = 15 }
+			check_variable = { $OTHER_ORIGIN$ = 29 }
+			check_variable = { $OTHER_ORIGIN$ = 7 }
+		} }
+	}
+}

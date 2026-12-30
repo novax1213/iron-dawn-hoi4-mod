@@ -1,0 +1,608 @@
+defined_text = {
+	name = IronDawnSovInfo
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 1 } }
+		localization_key = IDSOV_INFO_TMS
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 2 } }
+		localization_key = IDSOV_INFO_UZB
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 3 } }
+		localization_key = IDSOV_INFO_TAJ
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 4 } }
+		localization_key = IDSOV_INFO_KYR
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 5 } }
+		localization_key = IDSOV_INFO_KAZ
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 6 } }
+		localization_key = IDSOV_INFO_YAK
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 7 } }
+		localization_key = IDSOV_INFO_EVE
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 8 } }
+		localization_key = IDSOV_INFO_FER
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 9 } }
+		localization_key = IDSOV_INFO_ALT
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 10 } }
+		localization_key = IDSOV_INFO_BYA
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 11 } }
+		localization_key = IDSOV_INFO_KHA
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 12 } }
+		localization_key = IDSOV_INFO_TAY
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 13 } }
+		localization_key = IDSOV_INFO_YAM
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 14 } }
+		localization_key = IDSOV_INFO_OVO
+	}
+	text = { localization_key = IDSOV_INFO_NONE }
+}
+defined_text = {
+	name = IronDawnSovStat_TMS
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TMS country_exists = TMS }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TMS }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 584 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 832 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TMS }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_TMS
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TMS country_exists = TMS }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_TMS 584 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 832 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TMS }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_TMS }
+}
+defined_text = {
+	name = IronDawnSovStat_UZB
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_UZB country_exists = UZB }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_UZB }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 405 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 585 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 823 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 830 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 831 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_UZB }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_UZB
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_UZB country_exists = UZB }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_UZB 405 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 585 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 823 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 830 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 831 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_UZB }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_UZB }
+}
+defined_text = {
+	name = IronDawnSovStat_TAJ
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAJ country_exists = TAJ }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAJ }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 742 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TAJ }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_TAJ
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAJ country_exists = TAJ }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_TAJ 742 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TAJ }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_TAJ }
+}
+defined_text = {
+	name = IronDawnSovStat_KYR
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KYR country_exists = KYR }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KYR }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 732 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KYR }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_KYR
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KYR country_exists = KYR }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_KYR 732 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KYR }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_KYR }
+}
+defined_text = {
+	name = IronDawnSovStat_KAZ
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KAZ country_exists = KAZ }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KAZ }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 402 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 404 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 406 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 407 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 583 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 586 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 587 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 588 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 589 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 590 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 881 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 882 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KAZ }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_KAZ
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KAZ country_exists = KAZ }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_KAZ 402 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 404 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 406 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 407 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 583 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 586 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 587 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 588 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 589 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 590 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 881 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 882 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KAZ }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_KAZ }
+}
+defined_text = {
+	name = IronDawnSovStat_YAK
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAK country_exists = YAK }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAK }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 574 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 644 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 876 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 877 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_YAK }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_YAK
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAK country_exists = YAK }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_YAK 574 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 644 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 876 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 877 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_YAK }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_YAK }
+}
+defined_text = {
+	name = IronDawnSovStat_EVE
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_EVE country_exists = EVE }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_EVE }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 565 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 567 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 568 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 575 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 576 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_EVE }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_EVE
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_EVE country_exists = EVE }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_EVE 565 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 567 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 568 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 575 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 576 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_EVE }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_EVE }
+}
+defined_text = {
+	name = IronDawnSovStat_FER
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_FER country_exists = FER }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_FER }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 408 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 409 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 560 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 561 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 562 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 563 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 564 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 637 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 655 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 657 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 874 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_FER }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_FER
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_FER country_exists = FER }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_FER 408 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 409 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 560 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 561 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 562 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 563 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 564 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 637 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 655 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 657 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 874 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_FER }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_FER }
+}
+defined_text = {
+	name = IronDawnSovStat_ALT
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_ALT country_exists = ALT }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_ALT }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 40 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 654 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_ALT }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_ALT
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_ALT country_exists = ALT }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_ALT 40 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 654 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_ALT }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_ALT }
+}
+defined_text = {
+	name = IronDawnSovStat_BYA
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_BYA country_exists = BYA }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_BYA }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 566 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_BYA }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_BYA
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_BYA country_exists = BYA }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_BYA 566 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_BYA }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_BYA }
+}
+defined_text = {
+	name = IronDawnSovStat_KHA
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KHA country_exists = KHA }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KHA }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 569 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KHA }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_KHA
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_KHA country_exists = KHA }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_KHA 569 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_KHA }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_KHA }
+}
+defined_text = {
+	name = IronDawnSovStat_TAY
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAY country_exists = TAY }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAY }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 516 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 878 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TAY }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_TAY
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_TAY country_exists = TAY }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_TAY 516 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 878 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_TAY }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_TAY }
+}
+defined_text = {
+	name = IronDawnSovStat_YAM
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAM country_exists = YAM }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAM }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 579 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 824 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_YAM }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_YAM
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_YAM country_exists = YAM }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_YAM 579 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 824 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_YAM }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_YAM }
+}
+defined_text = {
+	name = IronDawnSovStat_OVO
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_OVO country_exists = OVO }
+		localization_key = IDSOV_ST_FREE
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_OVO }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { 577 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 580 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } }
+		localization_key = IDSOV_ST_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_OVO }
+		localization_key = IDSOV_ST_HELD
+	}
+	text = { localization_key = IDSOV_ST_WAIT }
+}
+defined_text = {
+	name = IronDawnSovMk_OVO
+	text = {
+		trigger = { has_country_flag = iron_dawn_frac_OVO country_exists = OVO }
+		localization_key = IDSOV_MK_FREE
+	}
+	text = {
+		trigger = { OR = { has_country_flag = iron_dawn_frac_OVO 577 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } 580 = { OR = { NOT = { is_owned_by = SOV } iron_dawn_sov_axis_state = yes } } } }
+		localization_key = IDSOV_MK_LOST
+	}
+	text = {
+		trigger = { has_country_flag = iron_dawn_hold_OVO }
+		localization_key = IDSOV_MK_HELD
+	}
+	text = { localization_key = IDSOV_MK_UN_OVO }
+}
+defined_text = {
+	name = IronDawnSovOpsCA
+	text = {
+		trigger = { has_country_flag = iron_dawn_gersup_ca }
+		localization_key = IDSOV_OPS_ON
+	}
+	text = { localization_key = IDSOV_OPS_OFF }
+}
+defined_text = {
+	name = IronDawnSovOpsSIB
+	text = {
+		trigger = { has_country_flag = iron_dawn_gersup_sib }
+		localization_key = IDSOV_OPS_ON
+	}
+	text = { localization_key = IDSOV_OPS_OFF }
+}
+defined_text = {
+	name = IronDawnSovOpsSAB
+	text = {
+		trigger = { has_country_flag = iron_dawn_gersab }
+		localization_key = IDSOV_OPS_ON
+	}
+	text = { localization_key = IDSOV_OPS_OFF }
+}
+defined_text = {
+	name = IronDawnSovHoldBtn
+	text = {
+		trigger = { has_country_flag = iron_dawn_sov_hold_cd }
+		localization_key = IDSOV_HOLD_S_CD
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_sel = 0 } }
+		localization_key = IDSOV_HOLD_S_SEL
+	}
+	text = {
+		trigger = { check_variable = { iron_dawn_sov_hold_ok = 0 } }
+		localization_key = IDSOV_HOLD_S_NO
+	}
+	text = {
+		trigger = { NOT = { has_political_power > 149 } }
+		localization_key = IDSOV_HOLD_S_PP
+	}
+	text = { localization_key = IDSOV_HOLD_S_OK }
+}

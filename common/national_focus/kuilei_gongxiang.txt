@@ -1,0 +1,4819 @@
+#!gfx:interface/kuilei_zhimin.gfx
+shared_focus = {
+	id = kuilei_establish_the_anc
+	icon = GFX_focus_yishu_dongfei_guofangjun
+	x = 0
+	y = 0
+	offset = {
+		x = 24
+		y = 10
+		trigger = {
+			tag = AOI
+		}
+	}
+	offset = {
+		x = 27
+		y = 9
+		trigger = {
+			tag = IIY
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP
+		FOCUS_FILTER_NAVY_XP
+		FOCUS_FILTER_AIR_XP
+	}
+	cost = 1
+	bypass = {
+	}
+	available = {
+		has_capitulated = no
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|kuilei_establish_the_anc|"
+		army_experience = 60
+		navy_experience = 60
+		air_experience = 60
+		add_command_power = 50
+		ITA_sanjun_effect = yes
+	}
+}
+
+###############################陆军#####################################
+shared_focus = {
+	id = lujun_from_a_gendarmerie_to_a_fighting_force
+	icon = GFX_focus_yishu_dongfei_lujun
+	x = -12
+	y = 1
+	prerequisite = {
+		focus = kuilei_establish_the_anc
+	}
+	relative_position_id = kuilei_establish_the_anc
+	search_filters = {
+		FOCUS_FILTER_ARMY_XP
+	}
+	cost = 5
+	bypass = {
+	}
+	available = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_from_a_gendarmerie_to_a_fighting_force|"
+		army_experience = 20
+		random_state = {
+			limit = {
+				is_controlled_by = ROOT
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		add_dynamic_modifier = {
+			modifier = yishudongfei_lujun_dongtai
+		}
+		add_to_variable = {
+			lujun_experience_gain_army = 0.02
+			tooltip = experience_gain_army_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_department_of_propaganda
+	icon = GFX_goal_generic_propaganda
+	relative_position_id = lujun_from_a_gendarmerie_to_a_fighting_force
+	prerequisite = {
+		focus = lujun_from_a_gendarmerie_to_a_fighting_force
+	}
+	x = -3
+	y = 1
+	cost = 10
+	available = {
+		OR = {
+			has_war = yes
+			threat > 0.49
+		}
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_department_of_propaganda|"
+		add_war_support = 0.1
+		add_popularity = {
+			ideology = ROOT
+			popularity = 0.05
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_army_morale_factor = 0.05
+			tooltip = army_morale_factor_tt
+		}
+		add_to_variable = {
+			lujun_army_org_factor = 0.05
+			tooltip = army_org_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_department_of_military_intelligence
+	icon = GFX_focus_generic_whispers
+	relative_position_id = lujun_department_of_propaganda
+	prerequisite = {
+		focus = lujun_department_of_propaganda
+	}
+	x = 0
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_department_of_military_intelligence|"
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_operative_slot = 1
+			tooltip = operative_slot_tt
+		}
+		hidden_effect = {
+			set_technology = {
+				lar_decryption_bonus_tech = 1
+				popup = no
+			}
+		}
+		custom_effect_tooltip = lar_decryption_bonus_tt
+	}
+}
+
+shared_focus = {
+	id = lujun_thungur_hnifur
+	icon = GFX_focus_ICE_thungur_hnifur
+	prerequisite = {
+		focus = lujun_from_a_gendarmerie_to_a_fighting_force
+	}
+	x = -6
+	y = 1
+	relative_position_id = lujun_from_a_gendarmerie_to_a_fighting_force
+	cost = 5
+	available = {
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_thungur_hnifur|"
+		add_doctrine_cost_reduction = {
+			name = lujun_thungur_hnifur
+			cost_reduction = 0.25
+			uses = 2
+			category = special_forces_doctrine
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_special_forces_cap = 0.3
+			tooltip = special_forces_cap_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_scavenging_tactics
+	icon = GFX_focus_ETH_scavenging_tactics
+	prerequisite = {
+		focus = lujun_thungur_hnifur
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_thungur_hnifur
+	cost = 5
+	available = {
+	}
+	ai_will_do = {
+		base = 1
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_scavenging_tactics|"
+		add_ideas = ETH_scavenging_tactics_idea
+		custom_effect_tooltip = ETH_scavenger_random_generals_tt
+		hidden_effect = {
+			random_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = scavenger
+					}
+				}
+				add_trait = {
+					trait = scavenger
+				}
+			}
+			random_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = scavenger
+					}
+				}
+				add_trait = {
+					trait = scavenger
+				}
+			}
+			random_army_leader = {
+				limit = {
+					NOT = {
+						has_trait = scavenger
+					}
+				}
+				add_trait = {
+					trait = scavenger
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_atacama_training
+	icon = GFX_focus_SMB_atacama_training
+	mutually_exclusive = {
+		focus = lujun_tierra_del_fuego_training
+	}
+	relative_position_id = lujun_scavenging_tactics
+	prerequisite = {
+		focus = lujun_scavenging_tactics
+	}
+	x = -2
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_atacama_training|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_acclimatization_hot_climate_gain_factor = 0.2
+			tooltip = acclimatization_hot_climate_gain_factor_tt
+		}
+		add_to_variable = {
+			lujun_heat_attrition_factor = -0.15
+			tooltip = heat_attrition_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_tierra_del_fuego_training
+	icon = GFX_focus_SMB_tierra_del_fuego_training
+	mutually_exclusive = {
+		focus = lujun_atacama_training
+	}
+	relative_position_id = lujun_scavenging_tactics
+	prerequisite = {
+		focus = lujun_scavenging_tactics
+	}
+	x = 2
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_tierra_del_fuego_training|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_acclimatization_cold_climate_gain_factor = 0.2
+			tooltip = acclimatization_cold_climate_gain_factor_tt
+		}
+		add_to_variable = {
+			lujun_winter_attrition_factor = -0.15
+			tooltip = winter_attrition_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_jungle_warfare_training
+	icon = GFX_focus_ETH_peacekeeping_forces
+	relative_position_id = lujun_atacama_training
+	prerequisite = {
+		focus = lujun_atacama_training
+		focus = lujun_tierra_del_fuego_training
+	}
+	mutually_exclusive = {
+		focus = lujun_special_forces_option
+	}
+	x = 0
+	y = 1
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_jungle_warfare_training|"
+		random_army_leader = {
+			limit = {
+				NOT = {
+					has_trait = jungle_rat
+				}
+			}
+			add_trait = {
+				trait = jungle_rat
+			}
+		}
+		random_army_leader = {
+			limit = {
+				NOT = {
+					has_trait = jungle_rat
+				}
+			}
+			add_trait = {
+				trait = jungle_rat
+			}
+		}
+		random_army_leader = {
+			limit = {
+				NOT = {
+					has_trait = jungle_rat
+				}
+			}
+			add_trait = {
+				trait = jungle_rat
+			}
+		}
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_experience_gain_army_factor = 0.02
+			tooltip = experience_gain_army_factor_tt
+		}
+		add_to_variable = {
+			lujun_army_org_factor = 0.03
+			tooltip = army_org_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_brown_water_navy
+	icon = GFX_focus_generic_merchant_fleet
+	relative_position_id = lujun_jungle_warfare_training
+	prerequisite = {
+		focus = lujun_jungle_warfare_training
+	}
+	x = -1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_brown_water_navy|"
+		hidden_effect = {
+			set_technology = {
+				ToA_river_boats_tech = 1
+				popup = no
+			}
+		}
+		add_ideas = lujun_brown_water_navy_idea
+	}
+}
+
+shared_focus = {
+	id = lujun_support_company_bra
+	icon = GFX_focus_generic_land_reclamation
+	relative_position_id = lujun_jungle_warfare_training
+	prerequisite = {
+		focus = lujun_jungle_warfare_training
+	}
+	x = 1
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_support_company_bra|"
+		add_tech_bonus = {
+			name = lujun_support_company
+			bonus = 0.25
+			uses = 2
+			category = support_tech
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_special_forces_option
+	icon = GFX_focus_SMB_special_forces_option_1
+	relative_position_id = lujun_tierra_del_fuego_training
+	prerequisite = {
+		focus = lujun_atacama_training
+		focus = lujun_tierra_del_fuego_training
+	}
+	mutually_exclusive = {
+		focus = lujun_jungle_warfare_training
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_special_forces_option|"
+		IF = {
+			limit = {
+				NOT = {
+					has_tech = tech_mountaineers
+				}
+			}
+			set_technology = {
+				tech_mountaineers = 1
+			}
+		}
+		ELSE_IF = {
+			limit = {
+				NOT = {
+					has_tech = tech_mountaineers2
+				}
+			}
+			if = { limit = { NOT = { is_researching_technology = tech_mountaineers2 } } set_technology = {
+				tech_mountaineers2 = 1
+			} }
+		}
+		ELSE_IF = {
+			limit = {
+				NOT = {
+					has_tech = tech_mountaineers3
+				}
+			}
+			if = { limit = { NOT = { is_researching_technology = tech_mountaineers3 } } set_technology = {
+				tech_mountaineers3 = 1
+			} }
+		}
+		IF = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_doctrine_cost_reduction = {
+				name = lujun_special_forces_option
+				cost_reduction = 0.25
+				uses = 2
+				category = special_forces_doctrine
+			}
+			custom_effect_tooltip = mountaineer_subdoctrines_default_add_mastery_bonus_effect_tooltip
+			hidden_effect = {
+				add_mastery_bonus = {
+					name = lujun_special_forces_option
+					bonus = 0.1
+					days = 240
+					sub_doctrine = mountaineers_1
+				}
+				add_mastery_bonus = {
+					name = lujun_special_forces_option
+					bonus = 0.1
+					days = 240
+					sub_doctrine = mountaineers_2
+				}
+			}
+			custom_effect_tooltip = generic_skip_one_line_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_mountain_guns
+	icon = GFX_focus_SMB_mountain_guns
+	relative_position_id = lujun_special_forces_option
+	prerequisite = {
+		focus = lujun_special_forces_option
+	}
+	mutually_exclusive = {
+	}
+	x = -1
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_mountain_guns|"
+		IF = {
+			limit = {
+				NOT = {
+					has_tech = mountain_gun
+				}
+			}
+			custom_effect_tooltip = ROM_mountain_artillery_tech_tt
+			hidden_effect = {
+				set_technology = {
+					mountain_gun = 1
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_a_land_of_mountains
+	icon = GFX_focus_GRE_a_land_of_mountains
+	prerequisite = {
+		focus = lujun_special_forces_option
+	}
+	x = 1
+	y = 1
+	relative_position_id = lujun_special_forces_option
+	cost = 10
+	ai_will_do = {
+		base = 1
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_a_land_of_mountains|"
+		add_tech_bonus = {
+			name = special_bonus
+			bonus = 0.5
+			uses = 2
+			technology = tech_mountaineers
+			technology = tech_mountaineers2
+		}
+		custom_effect_tooltip = GRE_mountain_training_effect
+		hidden_effect = {
+			set_technology = {
+				mountain_warfare = 1
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_military_facilities
+	icon = GFX_focus_generic_reorient_production
+	relative_position_id = lujun_from_a_gendarmerie_to_a_fighting_force
+	prerequisite = {
+		focus = lujun_from_a_gendarmerie_to_a_fighting_force
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_military_facilities|"
+		random_state = {
+			limit = {
+				is_controlled_by = ROOT
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+		}
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_production_speed_arms_factory_factor = 0.05
+			tooltip = production_speed_arms_factory_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_motorized_default
+	icon = GFX_focus_generic_truck
+	relative_position_id = lujun_military_facilities
+	prerequisite = {
+		focus = lujun_military_facilities
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_motorized_default|"
+		add_ideas = idea_JUNO_truck_production_cost
+		add_tech_bonus = {
+			name = JUNO_motorization_initiative
+			bonus = 0.5
+			uses = 2
+			category = motorized_equipment
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_tank_warfare_default
+	icon = GFX_goal_generic_army_tanks
+	relative_position_id = lujun_motorized_default
+	prerequisite = {
+		focus = lujun_motorized_default
+	}
+	x = -1
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_tank_warfare_default|"
+		add_tech_bonus = {
+			name = JUNO_armor_modernization_initiative
+			bonus = 0.5
+			uses = 2
+			category = armor
+		}
+		IF = {
+			limit = {
+				has_tech = basic_medium_tank
+			}
+			create_equipment_variant = {
+				name = "M11/39"
+				type = light_tank_chassis_2
+				parent_version = 0
+				modules = {
+					main_armament_slot = tank_high_velocity_cannon
+					turret_type_slot = tank_light_fixed_superstructure_turret
+					suspension_type_slot = tank_bogie_suspension
+					armor_type_slot = tank_riveted_armor
+					engine_type_slot = tank_gasoline_engine
+					special_type_slot_1 = secondary_turret_hmg
+				}
+				upgrades = {
+					tank_nsb_engine_upgrade = 2
+					tank_nsb_armor_upgrade = 3
+				}
+				icon = "GFX_ITA_basic_medium_tank_medium"
+			}
+			division_template = {
+				name = "North African Armored Division"
+				division_names_group = ITA_ARM_01
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+					infantry = {
+						x = 1
+						y = 1
+					}
+					infantry = {
+						x = 1
+						y = 2
+					}
+					medium_armor = {
+						x = 2
+						y = 0
+					}
+					medium_armor = {
+						x = 2
+						y = 1
+					}
+				}
+				support = {
+					recon = {
+						x = 0
+						y = 0
+					}
+					engineer = {
+						x = 0
+						y = 1
+					}
+					artillery = {
+						x = 0
+						y = 1
+					}
+				}
+			}
+			random_controlled_state = {
+				create_unit = {
+					division = "division_template = \"North African Armored Division\" start_experience_factor = 0.1 start_equipment_factor = 0.4"
+					owner = ROOT
+					count = 1
+				}
+			}
+		}
+		custom_effect_tooltip = SMB_tank_warfare_tt
+	}
+}
+
+shared_focus = {
+	id = lujun_artillery_default
+	icon = GFX_goal_generic_army_artillery2
+	relative_position_id = lujun_motorized_default
+	prerequisite = {
+		focus = lujun_motorized_default
+	}
+	x = 1
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_artillery_default|"
+		add_tech_bonus = {
+			name = JUNO_artilery_modernization_initiative
+			bonus = 0.5
+			uses = 1
+			category = artillery
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_domestic_production_default
+	icon = GFX_goal_generic_army_artillery
+	mutually_exclusive = {
+		focus = lujun_foreign_designs_default
+	}
+	relative_position_id = lujun_tank_warfare_default
+	prerequisite = {
+		focus = lujun_tank_warfare_default
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_domestic_production_default|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			JUNO_army_modifier_industrial_capacity_factory = 0.05
+			tooltip = industrial_capacity_factory_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_foreign_designs_default
+	icon = GFX_focus_generic_license_production
+	mutually_exclusive = {
+		focus = lujun_domestic_production_default
+	}
+	relative_position_id = lujun_artillery_default
+	prerequisite = {
+		focus = lujun_artillery_default
+	}
+	x = 0
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+		NOT = {
+			has_idea = JUNO_license_idea
+		}
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_foreign_designs_default|"
+		IF = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_equipment_subsidy = {
+				cic = 1000
+				equipment_type = infantry_equipment
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+			add_equipment_subsidy = {
+				cic = 1000
+				equipment_type = motorized_equipment
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+			add_equipment_subsidy = {
+				cic = 1000
+				equipment_type = artillery_equipment
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+			add_equipment_subsidy = {
+				cic = 1000
+				equipment_type = anti_air_equipment
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+		}
+		IF = {
+			limit = {
+				NOT = {
+					has_idea = JUNO_license_idea
+				}
+			}
+			add_ideas = JUNO_license_idea
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_foreign_advisors_default
+	icon = GFX_focus_generic_military_mission
+	relative_position_id = lujun_domestic_production_default
+	prerequisite = {
+		focus = lujun_foreign_designs_default
+		focus = lujun_domestic_production_default
+	}
+	x = 1
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_foreign_advisors_default|"
+		custom_effect_tooltip = SMB_foreign_advisors_tt
+	}
+}
+
+shared_focus = {
+	id = lujun_army_professionalism_default
+	icon = GFX_focus_generic_full_social_mobilization
+	relative_position_id = lujun_foreign_advisors_default
+	prerequisite = {
+		focus = lujun_foreign_advisors_default
+	}
+	mutually_exclusive = {
+		focus = lujun_conscription_default
+	}
+	x = -1
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_army_professionalism_default|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_training_time_army_factor = 0.15
+			tooltip = training_time_factor_tt
+		}
+		add_to_variable = {
+			lujun_army_attack_factor = 0.02
+			tooltip = army_attack_factor_tt
+		}
+		add_to_variable = {
+			lujun_army_org_factor = 0.01
+			tooltip = army_org_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_conscription_default
+	icon = GFX_focus_generic_limited_social_mobilization
+	relative_position_id = lujun_foreign_advisors_default
+	prerequisite = {
+		focus = lujun_foreign_advisors_default
+	}
+	mutually_exclusive = {
+		focus = lujun_army_professionalism_default
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_conscription_default|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_training_time_army_factor = 0.15
+			tooltip = training_time_factor_tt
+		}
+		add_to_variable = {
+			lujun_conscription = 0.015
+			tooltip = conscription_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_army_academy
+	icon = GFX_focus_ETH_ecole_militaire_haile_selassie_1er
+	relative_position_id = lujun_from_a_gendarmerie_to_a_fighting_force
+	prerequisite = {
+		focus = lujun_from_a_gendarmerie_to_a_fighting_force
+	}
+	x = 6
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_army_academy|"
+		custom_effect_tooltip = JUNO_army_academy_random_generals_tt
+		hidden_effect = {
+			random_army_leader = {
+				add_planning = 1
+			}
+			random_army_leader = {
+				add_planning = 1
+			}
+			random_army_leader = {
+				add_planning = 1
+			}
+		}
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_experience_gain_army_factor = 0.05
+			tooltip = experience_gain_army_factor_tt
+		}
+		add_to_variable = {
+			lujun_army_org_factor = 0.03
+			tooltip = army_org_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_tactical_training
+	icon = GFX_focus_eng_special_air_service
+	prerequisite = {
+		focus = lujun_army_academy
+	}
+	x = 5
+	y = 1
+	relative_position_id = lujun_army_academy
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1.25
+			has_war = yes
+		}
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_tactical_training|"
+		add_doctrine_cost_reduction = {
+			name = ETH_tactical_training
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_army_defence_factor = 0.1
+			tooltip = army_defence_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_camouflage
+	icon = GFX_focus_prc_infiltration
+	prerequisite = {
+		focus = lujun_tactical_training
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_tactical_training
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1.25
+			has_war = yes
+		}
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_camouflage|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_army_defence_factor = 0.1
+			tooltip = army_defence_factor_tt
+		}
+		add_to_variable = {
+			lujun_cas_damage_reduction = 0.1
+			tooltip = cas_damage_reduction_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_the_common_soldier
+	icon = GFX_focus_generic_manpower
+	prerequisite = {
+		focus = lujun_camouflage
+	}
+	mutually_exclusive = {
+		focus = lujun_expand_the_officer_corps
+	}
+	x = 1
+	y = 1
+	relative_position_id = lujun_camouflage
+	cost = 10
+	available = {
+		NOT = {
+			has_government = fascism
+		}
+	}
+	ai_will_do = {
+		base = 1
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_the_common_soldier|"
+		add_ideas = ETH_the_common_soldier_idea
+	}
+}
+
+shared_focus = {
+	id = lujun_expand_the_officer_corps
+	icon = GFX_focus_generic_little_entente
+	prerequisite = {
+		focus = lujun_camouflage
+	}
+	mutually_exclusive = {
+		focus = lujun_the_common_soldier
+	}
+	x = -1
+	y = 1
+	relative_position_id = lujun_camouflage
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		base = 1
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_expand_the_officer_corps|"
+		custom_effect_tooltip = ETH_officer_promotion_boost_tt
+		add_doctrine_cost_reduction = {
+			name = ETH_tactical_training
+			cost_reduction = 0.5
+			uses = 2
+			category = land_doctrine
+		}
+		custom_effect_tooltip = ETH_medal_gain_tt
+		multiply_variable = {
+			ETH.ETH_medal_xp_gain = 1.75
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_civilian_war_duty
+	icon = GFX_focus_SWE_lottakoren
+	prerequisite = {
+		focus = lujun_expand_the_officer_corps
+		focus = lujun_the_common_soldier
+	}
+	x = 1
+	y = 1
+	relative_position_id = lujun_expand_the_officer_corps
+	cost = 10
+	available = {
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_civilian_war_duty|"
+		add_ideas = lujun_civil_defence_organization
+	}
+}
+
+shared_focus = {
+	id = lujun_security_militias
+	icon = GFX_goal_generic_military_sphere
+	prerequisite = {
+		focus = lujun_army_academy
+	}
+	mutually_exclusive = {
+		focus = lujun_strengthen_ascari_corps
+	}
+	x = 2
+	y = 1
+	relative_position_id = lujun_army_academy
+	cost = 5
+	available = {
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+		FOCUS_FILTER_INDUSTRY
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_security_militias|"
+		add_ideas = ITA_camicie_nere
+		hidden_effect = {
+			set_technology = {
+				camicie_nere_security_militias = 1
+				popup = no
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_strengthen_the_blackshirts
+	icon = GFX_focus_generic_manpower
+	prerequisite = {
+		focus = lujun_security_militias
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_security_militias
+	cost = 10
+	available = {
+		any_owned_state = {
+			is_core_of = ROOT
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_strengthen_the_blackshirts|"
+		division_template = {
+			name = "Camicie Nere"			# Camicie Nere
+			division_names_group = ITA_INF_02
+			template_counter = 68
+			is_locked = yes
+			force_allow_recruiting = yes
+			division_cap = 12
+			regiments = {
+				militia = {
+					x = 0
+					y = 0
+				}
+				militia = {
+					x = 0
+					y = 1
+				}
+				militia = {
+					x = 1
+					y = 0
+				}
+				militia = {
+					x = 1
+					y = 1
+				}
+				militia = {
+					x = 2
+					y = 0
+				}
+				militia = {
+					x = 2
+					y = 1
+				}
+			}
+			support = {
+				engineer = {
+					x = 0
+					y = 0
+				}
+			}
+		}
+		swap_ideas = {
+			remove_idea = ITA_camicie_nere
+			add_idea = ITA_camicie_nere_strengthened
+		}
+		custom_effect_tooltip = lujun_strengthen_the_blackshirts_template_tt
+		hidden_effect = {
+			add_to_variable = {
+				ITA_militias_cap = 12
+			}
+			set_division_template_cap = {
+				division_template = "Camicie Nere"
+				division_cap = ITA_militias_cap
+			}
+			add_units_to_division_template = {
+				template_name = "Camicie Nere"
+				support = {
+					artillery = 0
+				}
+			}
+			add_units_to_division_template = {
+				template_name = "Camicie Nere"
+				support = {
+					engineer = 0
+				}
+			}
+		}
+		random_controlled_state = {
+			#Create a few more Blackshirt Divs
+			limit = {
+				is_core_of = ROOT
+				is_fully_controlled_by = ROOT
+			}
+			hidden_effect = {
+				create_unit = {
+					division = "division_template = \"Camicie Nere\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+					owner = ROOT
+					count = 3
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_battaglioni_d_assalto
+	icon = GFX_focus_ITA_blackshirts
+	prerequisite = {
+		focus = lujun_strengthen_the_blackshirts
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_strengthen_the_blackshirts
+	cost = 1
+	available = {
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_battaglioni_d_assalto|"
+		custom_effect_tooltip = ITA_battaglioni_d_assalto_tt
+		hidden_effect = {
+			set_technology = {
+				blackshirt_assault_battalion_tech = 1
+				popup = no
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_milizia_coloniale
+	icon = GFX_focus_secret_rearmament
+	prerequisite = {
+		focus = lujun_battaglioni_d_assalto
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_battaglioni_d_assalto
+	cost = 10
+	available = {
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_milizia_coloniale|"
+		if = {
+			limit = {
+				has_idea = ITA_camicie_nere_strengthened
+			}
+			swap_ideas = {
+				remove_idea = ITA_camicie_nere_strengthened
+				add_idea = ITA_camicie_nere_milizia_coloniale
+			}
+		}
+		else = {
+			swap_ideas = {
+				remove_idea = ITA_camicie_nere
+				add_idea = ITA_camicie_nere_milizia_coloniale
+			}
+		}
+		custom_effect_tooltip = ITA_blackshirts_div_cap_12_tt
+		custom_effect_tooltip = lujun_milizia_coloniale_tt
+		hidden_effect = {
+			add_to_variable = {
+				ITA_militias_cap = 12
+			}
+			set_division_template_cap = {
+				division_template = "Camicie Nere"
+				division_cap = ITA_militias_cap
+			}
+			add_units_to_division_template = {
+				template_name = "Camicie Nere"
+				support = {
+					recon = 0
+				}
+			}
+			add_units_to_division_template = {
+				template_name = "Camicie Nere"
+				support = {
+					field_hospital = 0
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_strengthen_ascari_corps
+	icon = GFX_focus_ITA_strengthen_ascari_corps
+	prerequisite = {
+		focus = lujun_army_academy
+	}
+	mutually_exclusive = {
+		focus = lujun_security_militias
+	}
+	x = -2
+	y = 1
+	relative_position_id = lujun_army_academy
+	cost = 10
+	available = {
+		any_state = {
+			OR = {
+				is_core_of = LBA
+				is_core_of = ERI
+				is_core_of = SOM
+				is_core_of = ETH
+			}
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_strengthen_ascari_corps|"
+		unlock_decision_tooltip = ITA_reorganize_ascari
+		hidden_effect = {
+			### COLONIAL CAVALRY & CAMELRY TEMPLATES
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Colonial Cavalry"
+					}
+				}
+				division_template = {
+					name = "Colonial Cavalry"
+					division_names_group = ITA_CAV_03
+					override_model = ITA_cavalry_alt_1_entity
+					is_locked = yes
+					# Represents lesser-equipped colonial units
+					regiments = {
+						cavalry = {
+							x = 0
+							y = 0
+						}
+						cavalry = {
+							x = 0
+							y = 1
+						}
+						cavalry = {
+							x = 1
+							y = 0
+						}
+						cavalry = {
+							x = 1
+							y = 1
+						}
+					}
+					priority = 0
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Camel Cavalry Regiment"
+					}
+				}
+				division_template = {
+					name = "Camel Cavalry Regiment"
+					division_names_group = ITA_CAM_01
+					override_model = ITA_camelry_alt_2_entity
+					regiments = {
+						camelry = {
+							x = 0
+							y = 0
+						}
+						camelry = {
+							x = 0
+							y = 1
+						}
+						camelry = {
+							x = 1
+							y = 0
+						}
+						camelry = {
+							x = 1
+							y = 1
+						}
+					}
+				}
+			}
+		}
+		### ASCARI INFANTRY TEMPLATES
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Colonial Garrison"
+				}
+			}
+			division_template = {
+				name = "Colonial Garrison"
+				division_names_group = ITA_COL_01
+				template_counter = 67
+				#is_locked = yes
+				# Represents lesser-equipped colonial units
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+				}
+				priority = 0
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Libyan Militia Division"
+				}
+			}
+			division_template = {
+				name = "Libyan Militia Division"
+				division_names_group = ITA_COL_01
+				override_model = ITA_infantry_alt_0_entity
+				template_counter = 67
+				#is_locked = yes
+				obsolete = yes
+				# Represents lesser-equipped colonial units
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+				}
+				priority = 0
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Eritrean Militia Division"
+				}
+			}
+			division_template = {
+				name = "Eritrean Militia Division"
+				division_names_group = ITA_COL_01
+				template_counter = 67
+				#is_locked = yes
+				obsolete = yes
+				# Represents lesser-equipped colonial units
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+				}
+				priority = 0
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_template = "Somali Militia Division"
+				}
+			}
+			division_template = {
+				name = "Somali Militia Division"
+				division_names_group = ITA_COL_01
+				override_model = ITA_infantry_alt_1_entity
+				template_counter = 67
+				#is_locked = yes
+				obsolete = yes
+				# Represents lesser-equipped colonial units
+				regiments = {
+					infantry = {
+						x = 0
+						y = 0
+					}
+					infantry = {
+						x = 0
+						y = 1
+					}
+					infantry = {
+						x = 0
+						y = 2
+					}
+					infantry = {
+						x = 1
+						y = 0
+					}
+				}
+				priority = 0
+			}
+		}
+		custom_effect_tooltip = ITA_strengthen_ascari_corps_create_units_tt
+		## CAVALRY + INFANTRY ##
+		#ERITREA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = ERI
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = ERI
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					550
+				}
+				# ERITREA (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_strengthen_ascari_corps_eritrea_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Colonial Cavalry\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "division_template = \"Eritrean Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						550
+					}
+					# ERITREA (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_strengthen_ascari_corps_eritrea_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Colonial Cavalry\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Eritrean Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		#LIBYA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					448
+				}
+				#TRIPOLI (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_strengthen_ascari_corps_libya_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Colonial Cavalry\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "division_template = \"Libyan Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						448
+					}
+					#TRIPOLI (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_strengthen_ascari_corps_libya_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Colonial Cavalry\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Libyan Militia Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		#SOMALIA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = SOM
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = SOM
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					559
+				}
+				#SOMALILAND (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_strengthen_ascari_corps_somalia_tt
+				hidden_effect = {
+					create_unit = {
+						division = "name = \"101st Somali Militia Division\" division_template = \"Somali Militia Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "name = \"102nd Somali Militia Division\" division_template = \"Somali Militia Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = SOM
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						559
+					}
+					#SOMALILAND (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_strengthen_ascari_corps_somalia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "name = \"101st Somali Militia Division\" division_template = \"Somali Militia Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "name = \"102nd Somali Militia Division\" division_template = \"Somali Militia Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		#ETHIOPIA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = ETH
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = ETH
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					271
+				}
+				#ADDIS ABABA (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_strengthen_ascari_corps_ethiopia_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Colonial Garrison\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = ETH
+						is_fully_controlled_by = PREV
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = ETH
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ETH
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						271
+					}
+					#ADDIS ABABA (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_strengthen_ascari_corps_ethiopia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Colonial Garrison\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+					}
+				}
+			}
+		}
+		## CAMELRY ## Separated so that Libyan Meharisti go before Eritrean ones (cavalry is the other way around)
+		hidden_effect = {
+			#LIBYA
+			if = {
+				limit = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = {
+						448
+					}
+					#TRIPOLI (In case at some point this gets split or tag gets more cores)
+					#Regular Camelry Eritrean
+					create_unit = {
+						division = "division_template = \"Camel Cavalry Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = LBA
+							is_fully_controlled_by = ROOT
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = LBA
+							is_fully_controlled_by = PREV
+						}
+						prioritize = {
+							448
+						}
+						#TRIPOLI (In case at some point this gets split or tag gets more cores)
+						#Regular Camelry Eritrean
+						create_unit = {
+							division = "division_template = \"Camel Cavalry Regiment\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+					}
+				}
+			}
+			#ERITREA
+			if = {
+				limit = {
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+					prioritize = {
+						550
+					}
+					# ERITREA (In case at some point this gets split or tag gets more cores)
+					#Regular Camelry Eritrean
+					create_unit = {
+						division = "division_template = \"Camel Cavalry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					any_subject_country = {
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = ROOT
+						}
+					}
+				}
+				random_other_country = {
+					limit = {
+						is_subject_of = ROOT
+						any_controlled_state = {
+							is_core_of = ERI
+							is_fully_controlled_by = ROOT
+						}
+					}
+					random_controlled_state = {
+						limit = {
+							is_core_of = ERI
+							is_fully_controlled_by = PREV
+						}
+						prioritize = {
+							550
+						}
+						# ERITREA (In case at some point this gets split or tag gets more cores)
+						#Regular Camelry Eritrean
+						create_unit = {
+							division = "division_template = \"Camel Cavalry Regiment\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_regional_training_centers
+	icon = GFX_focus_generic_military_academy
+	prerequisite = {
+		focus = lujun_strengthen_ascari_corps
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_strengthen_ascari_corps
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		base = 1
+		modifier = {
+			factor = 1.25
+			has_war = yes
+		}
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_regional_training_centers|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_fezhengguijun_fangyu = 0.05
+			tooltip = modifier_army_sub_unit_irregular_infantry_defence_factor_tt
+		}
+		add_to_variable = {
+			lujun_feizhengguijun_zuzhidu = 0.1
+			tooltip = modifier_army_sub_unit_irregular_infantry_speed_factor_tt
+		}
+		add_to_variable = {
+			lujun_feizhengguijun_sudu = 0.15
+			tooltip = modifier_army_sub_unit_irregular_infantry_max_org_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_regional_supply_depots
+	icon = GFX_goal_panzerwaffe
+	prerequisite = {
+		focus = lujun_regional_training_centers
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_regional_training_centers
+	cost = 10
+	available = {
+	}
+	ai_will_do = {
+		base = 0.5
+		modifier = {
+			factor = 2
+			has_war = yes
+		}
+	}
+	search_filters = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_regional_supply_depots|"
+		add_ideas = ETH_regional_supply_depts_idea
+	}
+}
+
+shared_focus = {
+	id = lujun_mercenaries
+	icon = GFX_focus_ETH_expand_the_levy
+	prerequisite = {
+		focus = lujun_regional_supply_depots
+	}
+	x = 1
+	y = 1
+	relative_position_id = lujun_regional_supply_depots
+	cost = 10
+	available = {
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_mercenaries|"
+		division_template = {
+			name = "Colonial Mercenaries"
+			is_locked = yes
+			division_names_group = ETH_CONGO_MERCS
+			priority = 1
+			template_counter = 3
+			regiments = {
+				infantry = {
+					x = 0
+					y = 0
+				}
+				infantry = {
+					x = 0
+					y = 1
+				}
+				infantry = {
+					x = 0
+					y = 2
+				}
+				infantry = {
+					x = 1
+					y = 0
+				}
+				infantry = {
+					x = 1
+					y = 1
+				}
+				infantry = {
+					x = 1
+					y = 2
+				}
+				infantry = {
+					x = 2
+					y = 0
+				}
+				infantry = {
+					x = 2
+					y = 1
+				}
+				infantry = {
+					x = 2
+					y = 2
+				}
+			}
+			support = {
+				artillery = {
+					x = 0
+					y = 0
+				}
+				recon = {
+					x = 0
+					y = 1
+				}
+				maintenance_company = {
+					x = 0
+					y = 1
+				}
+			}
+		}
+		random_core_state = {
+			create_unit = {
+				division = "division_template = \"Colonial Mercenaries\" start_experience_factor = 0.3 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Colonial Mercenaries\" start_experience_factor = 0.3 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Colonial Mercenaries\" start_experience_factor = 0.3 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Colonial Mercenaries\" start_experience_factor = 0.3 start_equipment_factor = 1"
+				owner = ROOT
+			}
+			create_unit = {
+				division = "division_template = \"Colonial Mercenaries\" start_experience_factor = 0.3 start_equipment_factor = 1"
+				owner = ROOT
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_comandante_diavolo
+	icon = GFX_focus_ITA_comandante_diavolo
+	prerequisite = {
+		focus = lujun_regional_supply_depots
+	}
+	x = -1
+	y = 1
+	relative_position_id = lujun_regional_supply_depots
+	cost = 10
+	available = {
+		any_state = {
+			OR = {
+				is_core_of = LBA
+				is_core_of = ERI
+				is_core_of = SOM
+				is_core_of = ETH
+			}
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_MANPOWER
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_comandante_diavolo|"
+		add_ideas = ITA_hardened_irregular_bands
+		hidden_effect = {
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Colonial Mounted Police Division"
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = ITA_improved_irregular_templates_flag
+						}
+					}
+					division_template = {
+						#Improve Irregular template
+						name = "Colonial Mounted Police Division"
+						division_names_group = ITA_CAV_05
+						is_locked = yes
+						regiments = {
+							cavalry = {
+								x = 0
+								y = 0
+							}
+							cavalry = {
+								x = 0
+								y = 1
+							}
+							cavalry = {
+								x = 1
+								y = 0
+							}
+							cavalry = {
+								x = 1
+								y = 1
+							}
+						}
+						priority = 0
+					}
+				}
+				else = {
+					division_template = {
+						#Basic irregular template
+						name = "Colonial Mounted Police Division"
+						division_names_group = ITA_CAV_05
+						is_locked = yes
+						regiments = {
+							cavalry = {
+								x = 0
+								y = 0
+							}
+							cavalry = {
+								x = 0
+								y = 1
+							}
+							cavalry = {
+								x = 0
+								y = 2
+							}
+							cavalry = {
+								x = 1
+								y = 0
+							}
+							cavalry = {
+								x = 1
+								y = 1
+							}
+							cavalry = {
+								x = 1
+								y = 2
+							}
+						}
+						support = {
+							recon = {
+								x = 0
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_template = "Irregular Camel Cavalry Division"
+					}
+				}
+				if = {
+					limit = {
+						NOT = {
+							has_country_flag = ITA_improved_irregular_templates_flag
+						}
+					}
+					division_template = {
+						#Improve Irregular template
+						name = "Irregular Camel Cavalry Division"
+						division_names_group = ITA_CAM_02
+						is_locked = yes
+						regiments = {
+							camelry = {
+								x = 0
+								y = 0
+							}
+							camelry = {
+								x = 0
+								y = 1
+							}
+							camelry = {
+								x = 1
+								y = 0
+							}
+							camelry = {
+								x = 1
+								y = 1
+							}
+						}
+						priority = 0
+					}
+				}
+				else = {
+					division_template = {
+						#Basic irregular template
+						name = "Irregular Camel Cavalry Division"
+						division_names_group = ITA_CAM_02
+						is_locked = yes
+						regiments = {
+							camelry = {
+								x = 0
+								y = 0
+							}
+							camelry = {
+								x = 0
+								y = 1
+							}
+							camelry = {
+								x = 0
+								y = 2
+							}
+							camelry = {
+								x = 1
+								y = 0
+							}
+							camelry = {
+								x = 1
+								y = 1
+							}
+							camelry = {
+								x = 1
+								y = 2
+							}
+						}
+						support = {
+							recon = {
+								x = 0
+								y = 0
+							}
+						}
+						priority = 0
+					}
+				}
+			}
+		}
+		custom_effect_tooltip = ITA_comandante_diavolo_create_units_tt
+		#ERITREA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = ERI
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = ERI
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					550
+				}
+				# ERITREA (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_comandante_diavolo_eritrea_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = ROOT
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = ERI
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ERI
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						550
+					}
+					# ERITREA (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_eritrea_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+					}
+				}
+			}
+		}
+		#LIBYA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = LBA
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					448
+				}
+				# TRIPOLI (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_comandante_diavolo_libya_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+					create_unit = {
+						division = "division_template = \"Irregular Camel Cavalry Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = ROOT
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = LBA
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						448
+					}
+					# TRIPOLI (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_libya_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+						create_unit = {
+							division = "division_template = \"Irregular Camel Cavalry Division\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		#SOMALIA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = SOM
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = SOM
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					559
+				}
+				# SOMALILAND (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_comandante_diavolo_somalia_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 2
+					}
+					create_unit = {
+						division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = ROOT
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					is_subject_of = ROOT
+					any_controlled_state = {
+						is_core_of = SOM
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = SOM
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						559
+					}
+					# SOMALILAND (In case at some point this gets split or tag gets more cores)
+					custom_effect_tooltip = ITA_comandante_diavolo_somalia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Banda Irregolare Somala\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 2
+						}
+						create_unit = {
+							division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		#ETHIOPIA
+		if = {
+			limit = {
+				any_controlled_state = {
+					is_core_of = ETH
+					is_fully_controlled_by = ROOT
+				}
+			}
+			random_controlled_state = {
+				limit = {
+					is_core_of = ETH
+					is_fully_controlled_by = ROOT
+				}
+				prioritize = {
+					271
+				}
+				# ADDIS ABABA (In case at some point this gets split or tag gets more cores)
+				custom_effect_tooltip = ITA_comandante_diavolo_ethiopia_tt
+				hidden_effect = {
+					create_unit = {
+						division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "name = \"Banda Amhara Mounted Police Division\" division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+					create_unit = {
+						division = "division_template = \"Irregular Camel Cavalry Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+						owner = ROOT
+						count = 1
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				any_subject_country = {
+					any_controlled_state = {
+						is_core_of = ETH
+						is_fully_controlled_by = ROOT
+					}
+				}
+			}
+			random_other_country = {
+				limit = {
+					any_controlled_state = {
+						is_core_of = ETH
+						is_fully_controlled_by = PREV
+					}
+				}
+				random_controlled_state = {
+					limit = {
+						is_core_of = ETH
+						is_fully_controlled_by = PREV
+					}
+					prioritize = {
+						271
+					}
+					# ADDIS ABABA (In case at some point this gets split or tag gets more cores) 
+					custom_effect_tooltip = ITA_comandante_diavolo_ethiopia_tt
+					hidden_effect = {
+						create_unit = {
+							division = "division_template = \"Banda Irregolare Eritrea\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Colonial Mounted Police Division\" start_experience_factor = 0.5 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+						create_unit = {
+							division = "division_template = \"Irregular Camel Cavalry Division\" start_experience_factor = 0.1 start_equipment_factor = 1.0"
+							owner = ROOT
+							count = 1
+						}
+					}
+				}
+			}
+		}
+		create_corps_commander = {
+			traits = {
+				irregulars_officer
+				desert_fox
+				cavalry_leader
+				skirmisher
+			}
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 3
+		}
+	}
+}
+
+###################################################空军	###################################################
+shared_focus = {
+	id = lujun_force_arienne_congolaise
+	icon = GFX_focus_yishu_dongfei_kongjun
+	x = 6
+	y = 1
+	prerequisite = {
+		focus = kuilei_establish_the_anc
+	}
+	relative_position_id = kuilei_establish_the_anc
+	search_filters = {
+		FOCUS_FILTER_AIR_XP
+	}
+	cost = 5
+	bypass = {
+	}
+	available = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_force_arienne_congolaise|"
+		air_experience = 25
+		ROOT.capital_scope = {
+			add_extra_state_shared_building_slots = 2
+			add_building_construction = {
+				type = arms_factory
+				level = 1
+				instant_build = yes
+			}
+			add_building_construction = {
+				type = air_base
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_dynamic_modifier = {
+			modifier = yishudongfei_kongjun_dongtai
+		}
+		add_to_variable = {
+			kongjun_experience_gain_air = 0.02
+			tooltip = experience_gain_air_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_air_defense_default
+	icon = GFX_focus_generic_air_defense
+	relative_position_id = lujun_force_arienne_congolaise
+	prerequisite = {
+		focus = lujun_force_arienne_congolaise
+	}
+	prerequisite = {
+		focus = lujun_from_a_gendarmerie_to_a_fighting_force
+	}
+	x = -5
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_air_defense_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			lujun_production_speed_anti_air_building_factor = 0.15
+			tooltip = production_speed_anti_air_building_factor_tt
+		}
+		add_ideas = JUNO_hidden_aa_production_ns_2
+	}
+}
+
+shared_focus = {
+	id = kongjun_buy_aa_from_sweden
+	icon = GFX_focus_generic_befriend_sweden
+	prerequisite = {
+		focus = lujun_air_defense_default
+	}
+	x = 0
+	y = 1
+	relative_position_id = lujun_air_defense_default
+	cost = 10
+	available = {
+		SWE = {
+			exists = yes
+			has_capitulated = no
+			NOT = {
+				has_war_with = ROOT
+			}
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|kongjun_buy_aa_from_sweden|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_production_speed_anti_air_building_factor = 0.25
+			tooltip = production_speed_anti_air_building_factor_tt
+		}
+		mio:kuilei_brescia_arsenal_organization = {
+			unlock_mio_trait_tooltip = SWE_bofors_fly_swatter
+		}
+		add_equipment_subsidy = {
+			cic = 250
+			equipment_type = anti_air_equipment
+			seller_tags = {
+				SWE
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_air_academy_default
+	icon = GFX_focus_SOV_flying_clubs
+	relative_position_id = lujun_force_arienne_congolaise
+	prerequisite = {
+		focus = lujun_force_arienne_congolaise
+	}
+	x = 0
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_air_academy_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_ace_generation_chance_factor = 0.15
+			tooltip = air_ace_generation_chance_factor_tt
+		}
+		add_to_variable = {
+			JUNO_airforce_modifier_air_doctrine_cost_factor = -0.1
+			tooltip = air_doctrine_cost_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_training_xp_gain_factor = 0.15
+			tooltip = air_training_xp_gain_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_accidents_factor = -0.15
+			tooltip = air_accidents_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_joint_operative_command
+	icon = GFX_focus_generic_combined_arms
+	relative_position_id = lujun_air_academy_default
+	prerequisite = {
+		focus = lujun_air_academy_default
+	}
+	prerequisite = {
+		focus = lujun_army_academy
+	}
+	x = -3
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_joint_operative_command|"
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_max_command_power_mult = 0.15
+			tooltip = max_command_power_mult_tt
+		}
+		add_to_variable = {
+			lujun_command_power_gain_mult = 0.1
+			tooltip = command_power_gain_mult_tt
+		}
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_ground_attack_factor = 0.05
+			tooltip = ground_attack_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_war_planning_office
+	icon = GFX_focus_SOV_mobilization_plan
+	relative_position_id = lujun_joint_operative_command
+	prerequisite = {
+		focus = lujun_joint_operative_command
+	}
+	x = -1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_war_planning_office|"
+		army_experience = 15
+		air_experience = 15
+		navy_experience = 15
+		custom_effect_tooltip = modify_yishudongfei_lujun_dongtai_tt
+		add_to_variable = {
+			lujun_max_planning_factor = 0.1
+			tooltip = max_planning_factor_tt
+		}
+		add_to_variable = {
+			lujun_planning_speed = 0.15
+			tooltip = planning_speed_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_women_in_aviation
+	icon = GFX_focus_SOV_women_in_aviation
+	relative_position_id = lujun_joint_operative_command
+	prerequisite = {
+		focus = lujun_joint_operative_command
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_women_in_aviation|"
+		air_experience = 50
+		set_rule = {
+			can_generate_female_aces = yes
+		}
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_conscription_factor = 0.1
+			tooltip = conscription_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_manpower_requirement_factor = -0.15
+			tooltip = air_manpower_requirement_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_construct_air_bases_default
+	icon = GFX_focus_generic_air_bases
+	relative_position_id = lujun_force_arienne_congolaise
+	prerequisite = {
+		focus = lujun_force_arienne_congolaise
+	}
+	x = 4
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_construct_air_bases_default|"
+		ROOT.capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+		}
+		random_core_state = {
+			limit = {
+				is_controlled_by = ROOT
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = air_base
+				level = 2
+				instant_build = yes
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_aeronautical_research_department
+	icon = GFX_focus_generic_air_research_boost
+	x = 0
+	y = 1
+	prerequisite = {
+		focus = lujun_air_academy_default
+	}
+	relative_position_id = lujun_air_academy_default
+	mutually_exclusive = {
+		focus = lujun_license_designs_default
+	}
+	search_filters = {
+		FOCUS_FILTER_RESEARCH
+	}
+	cost = 10
+	ai_will_do = {
+		base = 5
+	}
+	bypass = {
+	}
+	available = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_aeronautical_research_department|"
+		add_ideas = HUN_indigenous_designs
+	}
+}
+
+shared_focus = {
+	id = lujun_license_designs_default
+	icon = GFX_focus_generic_copy_plane_designs
+	relative_position_id = lujun_construct_air_bases_default
+	prerequisite = {
+		focus = lujun_construct_air_bases_default
+	}
+	mutually_exclusive = {
+		focus = lujun_aeronautical_research_department
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_license_designs_default|"
+		IF = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_equipment_subsidy = {
+				cic = 500
+				equipment_type = small_plane_airframe
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+			add_equipment_subsidy = {
+				cic = 500
+				equipment_type = large_plane_airframe
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+			add_equipment_subsidy = {
+				cic = 500
+				equipment_type = medium_plane_airframe
+				seller_tags = {
+					USA
+					JAP
+					ENG
+					FRA
+					ITA
+					GER
+					MEX
+					SOV
+				}
+			}
+		}
+		IF = {
+			limit = {
+				NOT = {
+					has_idea = JUNO_license_air_idea
+				}
+			}
+			add_ideas = JUNO_license_air_idea
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_flying_fortress_default
+	icon = GFX_focus_generic_long_range_aircraft
+	relative_position_id = lujun_aeronautical_research_department
+	mutually_exclusive = {
+		focus = lujun_tactical_air_force
+		focus = lujun_nimble_air_force_default
+	}
+	prerequisite = {
+		focus = lujun_license_designs_default
+		focus = lujun_aeronautical_research_department
+	}
+	x = 0
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_flying_fortress_default|"
+		add_tech_bonus = {
+			name = JUNO_heavy_airframe_initiative
+			bonus = 0.75
+			uses = 2
+			category = heavy_air
+		}
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_strategic_bomber_bombing_factor = 0.15
+			tooltip = air_strategic_bomber_bombing_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_defence_factor = 0.15
+			tooltip = air_defence_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_tactical_air_force
+	icon = GFX_focus_usa_escort_fighters
+	relative_position_id = lujun_aeronautical_research_department
+	prerequisite = {
+		focus = lujun_license_designs_default
+		focus = lujun_aeronautical_research_department
+	}
+	mutually_exclusive = {
+		focus = lujun_nimble_air_force_default
+		focus = lujun_flying_fortress_default
+	}
+	x = 2
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_tactical_air_force|"
+		add_tech_bonus = {
+			name = JUNO_medium_airframe_initiative
+			bonus = 0.75
+			uses = 2
+			category = medium_air
+		}
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_escort_efficiency = 0.1
+			tooltip = air_escort_efficiency_tt
+		}
+		add_to_variable = {
+			kongjun_air_intercept_efficiency = 0.1
+			tooltip = air_intercept_efficiency_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_nimble_air_force_default
+	icon = GFX_goal_generic_air_fighter2
+	relative_position_id = lujun_license_designs_default
+	prerequisite = {
+		focus = lujun_license_designs_default
+		focus = lujun_aeronautical_research_department
+	}
+	mutually_exclusive = {
+		focus = lujun_flying_fortress_default
+		focus = lujun_tactical_air_force
+	}
+	x = 0
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_nimble_air_force_default|"
+		add_tech_bonus = {
+			name = JUNO_light_airframe_initiative
+			bonus = 0.75
+			uses = 2
+			category = light_air
+		}
+		add_to_variable = {
+			kongjun_air_agility_factor = 0.1
+			tooltip = air_agility_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_superiority_efficiency = 0.1
+			tooltip = air_superiority_efficiency_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_naval_support_default
+	icon = GFX_goal_generic_air_naval_bomber
+	relative_position_id = lujun_nimble_air_force_default
+	prerequisite = {
+		focus = lujun_nimble_air_force_default
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_naval_support_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_range_factor = 0.2
+			tooltip = air_range_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_agility_factor = 0.1
+			tooltip = air_agility_factor_tt
+		}
+		add_to_variable = {
+			kongjun_naval_strike_attack_factor = 0.1
+			tooltip = naval_strike_attack_factor_tt
+		}
+		add_to_variable = {
+			kongjun_naval_strike_targetting_factor = 0.1
+			tooltip = naval_strike_targetting_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_nav_efficiency = 0.1
+			tooltip = air_nav_efficiency_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_strategic_bombing_default
+	icon = GFX_focus_SWE_marauder_bombers
+	relative_position_id = lujun_flying_fortress_default
+	prerequisite = {
+		focus = lujun_flying_fortress_default
+	}
+	mutually_exclusive = {
+		focus = lujun_army_support_default
+	}
+	x = -1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_strategic_bombing_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_range_factor = 0.2
+			tooltip = air_range_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_strategic_bomber_bombing_factor = 0.15
+			tooltip = air_strategic_bomber_bombing_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_army_support_default
+	icon = GFX_focus_generic_cas_aircraft
+	relative_position_id = lujun_tactical_air_force
+	prerequisite = {
+		focus = lujun_tactical_air_force
+		focus = lujun_flying_fortress_default
+	}
+	mutually_exclusive = {
+		focus = lujun_winning_the_air_war
+		focus = lujun_strategic_bombing_default
+	}
+	x = -1
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_army_support_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_superiority_efficiency = 0.05
+			tooltip = air_superiority_efficiency_tt
+		}
+		add_to_variable = {
+			kongjun_air_cas_present_factor = 0.1
+			tooltip = air_cas_present_factor_tt
+		}
+		add_to_variable = {
+			kongjun_ground_attack_factor = 0.05
+			tooltip = ground_attack_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_air_modifier_boost_default
+	icon = GFX_focus_generic_tank_air_support
+	relative_position_id = lujun_army_support_default
+	prerequisite = {
+		focus = lujun_army_support_default
+		focus = lujun_strategic_bombing_default
+	}
+	x = -1
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_air_modifier_boost_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_range_factor = 0.05
+			tooltip = air_range_factor_tt
+		}
+		add_to_variable = {
+			kongjun_ground_attack_factor = 0.1
+			tooltip = ground_attack_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_defence_factor = 0.15
+			tooltip = air_defence_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_winning_the_air_war
+	icon = GFX_goal_generic_air_fighter
+	relative_position_id = lujun_tactical_air_force
+	prerequisite = {
+		focus = lujun_nimble_air_force_default
+		focus = lujun_tactical_air_force
+	}
+	mutually_exclusive = {
+		focus = lujun_army_support_default
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_winning_the_air_war|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_superiority_efficiency = 0.1
+			tooltip = air_superiority_efficiency_tt
+		}
+		add_to_variable = {
+			kongjun_air_intercept_efficiency = 0.05
+			tooltip = air_intercept_efficiency_tt
+		}
+		add_to_variable = {
+			kongjun_air_agility_factor = 0.1
+			tooltip = air_agility_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = lujun_air_modifier_boost_two_default
+	icon = GFX_focus_generic_armored_air_support
+	relative_position_id = lujun_winning_the_air_war
+	prerequisite = {
+		focus = lujun_winning_the_air_war
+		focus = lujun_naval_support_default
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_air_modifier_boost_two_default|"
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			kongjun_air_range_factor = 0.1
+			tooltip = air_range_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_agility_factor = 0.05
+			tooltip = air_agility_factor_tt
+		}
+		add_to_variable = {
+			kongjun_air_defence_factor = 0.1
+			tooltip = air_defence_factor_tt
+		}
+		add_breakthrough_progress = {
+			specialization = specialization_air
+			value = 0.25
+		}
+		add_tech_bonus = {
+			name = SMB_jet_tech_bonus
+			bonus = 0.5
+			uses = 1
+			category = jet_technology
+		}
+	}
+}
+
+
+
+shared_focus = {
+	id = lujun_air_doctrine_default
+	icon = GFX_goal_generic_air_doctrine
+	relative_position_id = lujun_army_support_default
+	prerequisite = {
+		focus = lujun_strategic_bombing_default
+		focus = lujun_army_support_default
+		focus = lujun_winning_the_air_war
+		focus = lujun_naval_support_default
+	}
+	x = 1
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|lujun_air_doctrine_default|"
+		air_experience = 25
+		add_doctrine_cost_reduction = {
+			name = SMB_air_doctrine
+			cost_reduction = 0.5
+			uses = 2
+			category = air_doctrine
+		}
+		custom_effect_tooltip = modify_yishudongfei_kongjun_dongtai_tt
+		add_to_variable = {
+			JUNO_airforce_modifier_air_doctrine_cost_factor = -0.15
+			tooltip = air_doctrine_cost_factor_tt
+		}
+	}
+}
+
+###################################################海军	###################################################
+shared_focus = {
+	id = haijun_marine_nationale
+	#icon = GFX_goal_generic_build_navy
+	prerequisite = {
+		focus = kuilei_establish_the_anc
+	}
+	relative_position_id = kuilei_establish_the_anc
+	x = 17
+	y = 1
+	dynamic = yes
+	icon = GFX_focus_yishu_dongfei_haijun
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+		any_owned_state = {
+			is_controlled_by = ROOT
+			is_coastal = yes
+		}
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_marine_nationale|"
+		navy_experience = 25
+		random_core_state = {
+			limit = {
+				is_coastal = yes
+				is_controlled_by = ROOT
+			}
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = {
+				type = dockyard
+				level = 1
+				instant_build = yes
+			}
+		}
+		add_dynamic_modifier = {
+			modifier = yishudongfei_navy_modifier
+		}
+		add_to_variable = {
+			haijun_experience_gain_navy = 0.02
+			tooltip = experience_gain_navy_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_naval_academy_default
+	icon = GFX_focus_generic_naval_discipline
+	prerequisite = {
+		focus = haijun_marine_nationale
+	}
+	relative_position_id = haijun_marine_nationale
+	x = -3
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 1
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_naval_academy_default|"
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_navy_spirit_category_type_cost_factor = -0.1
+			tooltip = navy_spirit_category_type_cost_factor_tt
+		}
+		add_to_variable = {
+			haijun_naval_coordination = 0.1
+			tooltip = naval_coordination_tt
+		}
+		add_to_variable = {
+			haijun_experience_gain_navy_unit_factor = 0.1
+			tooltip = experience_gain_navy_unit_factor_tt
+		}
+		add_to_variable = {
+			haijun_experience_gain_navy = 0.01
+			tooltip = experience_gain_navy_tt
+		}
+		add_to_variable = {
+			haijun_navy_spirit_category_type_cost_factor = -0.1
+			tooltip = navy_spirit_category_type_cost_factor_tt
+		}
+		custom_effect_tooltip = JUNO_naval_academy_random_admirals_tt
+		navy_experience = 20
+		hidden_effect = {
+			create_navy_leader = {
+				name = "Fabrizio Baldissera"
+				portrait_path = "GFX_Portrait_Italy_Generic_navy_1"
+				traits = {
+					gentlemanly
+					mine_craft
+					bold
+					navy_career_officer
+				}
+				skill = 3
+				attack_skill = 2
+				defense_skill = 1
+				maneuvering_skill = 2
+				coordination_skill = 2
+			}
+			create_navy_leader = {
+				name = "Ruggiero Cardona"
+				portrait_path = "GFX_Portrait_Italy_Generic_navy_2"
+				traits = {
+					smoke_screen_expert
+					search_pattern_expert
+					chief_engineer
+					navy_career_officer
+				}
+				skill = 3
+				attack_skill = 1
+				defense_skill = 1
+				maneuvering_skill = 1
+				coordination_skill = 1
+			}
+			create_navy_leader = {
+				name = "Alessandro Filomarino"
+				portrait_path = "GFX_Portrait_Italy_Generic_navy_3"
+				traits = {
+					seawolf
+					silent_hunter
+					lone_wolf
+					torpedo_expert
+				}
+				skill = 3
+				attack_skill = 3
+				defense_skill = 1
+				maneuvering_skill = 1
+				coordination_skill = 1
+			}
+			random_navy_leader = {
+				limit = {
+					NOT = {
+						has_character_flag = SMB_naval_academy_boost
+					}
+				}
+				add_coordination = 1
+				set_character_flag = SMB_naval_academy_boost
+			}
+			random_navy_leader = {
+				limit = {
+					NOT = {
+						has_character_flag = SMB_naval_academy_boost
+					}
+				}
+				add_coordination = 1
+				set_character_flag = SMB_naval_academy_boost
+			}
+			random_navy_leader = {
+				limit = {
+					NOT = {
+						has_character_flag = SMB_naval_academy_boost
+					}
+				}
+				add_coordination = 1
+				set_character_flag = SMB_naval_academy_boost
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_naval_foreign_advisors
+	icon = GFX_focus_generic_military_academy
+	prerequisite = {
+		focus = haijun_naval_academy_default
+	}
+	relative_position_id = haijun_naval_academy_default
+	x = 0
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_naval_foreign_advisors|"
+		custom_effect_tooltip = SMB_navy_foreign_advisors_tt
+	}
+}
+
+shared_focus = {
+	id = haijun_blue_water_fleet
+	icon = GFX_focus_SMB_blue_water_fleet
+	prerequisite = {
+		focus = haijun_naval_foreign_advisors
+	}
+	relative_position_id = haijun_naval_foreign_advisors
+	mutually_exclusive = {
+		focus = haijun_coastal_fleet
+	}
+	x = 1
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 10
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_blue_water_fleet|"
+		add_tech_bonus = {
+			name = tooltip_capital_ships
+			bonus = 1
+			uses = 2
+			category = ca_tech
+			category = bb_tech
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_navy_max_range_factor = 0.15
+			tooltip = navy_max_range_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_raiding_fleet
+	icon = GFX_goal_generic_navy_submarine
+	prerequisite = {
+		focus = haijun_blue_water_fleet
+	}
+	relative_position_id = haijun_blue_water_fleet
+	mutually_exclusive = {
+		focus = haijun_escort_fleet
+	}
+	x = 1
+	y = 2
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_raiding_fleet|"
+		navy_experience = 15
+		add_mastery_bonus = {
+			name = SMB_raiding_fleet
+			bonus = 0.2
+			days = 180
+			track = submarines
+			grand_doctrine = new_convoy_raiding
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_convoy_raiding_efficiency_factor = 0.1
+			tooltip = convoy_raiding_efficiency_factor_tt
+		}
+		add_to_variable = {
+			haijun_navy_submarine_attack_factor = 0.1
+			tooltip = navy_submarine_attack_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_cruiser_subs
+	icon = GFX_focus_generic_cruiser_submarines
+	prerequisite = {
+		focus = haijun_raiding_fleet
+	}
+	relative_position_id = haijun_raiding_fleet
+	mutually_exclusive = {
+		focus = haijun_midget_subs
+	}
+	x = 0
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_cruiser_subs|"
+		add_tech_bonus = {
+			name = ITA_cruiser_submarines
+			bonus = 1
+			uses = 1
+			category = ss_tech
+		}
+		add_breakthrough_progress = {
+			specialization = specialization_naval
+			value = 0.25
+		}
+		IF = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			add_ideas = cruiser_submarine_specialization_mtg
+		}
+		ELSE = {
+			add_ideas = cruiser_submarine_specialization
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_navy_max_range_factor = 0.15
+			tooltip = navy_max_range_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_midget_subs
+	icon = GFX_focus_generic_midget_submarines
+	prerequisite = {
+		focus = haijun_raiding_fleet
+	}
+	relative_position_id = haijun_raiding_fleet
+	mutually_exclusive = {
+		focus = haijun_cruiser_subs
+	}
+	x = 2
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_midget_subs|"
+		add_tech_bonus = {
+			name = SMB_midget_subs
+			bonus = 1
+			uses = 1
+			category = ss_tech
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		add_breakthrough_progress = {
+			specialization = specialization_naval
+			value = 0.25
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		IF = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			add_ideas = midget_submarine_specialization_mtg
+		}
+		ELSE = {
+			add_ideas = midget_submarine_specialization
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_naval_accidents_chance = -0.1
+			tooltip = naval_accidents_chance_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_escort_fleet
+	icon = GFX_focus_generic_navy_battleship2
+	prerequisite = {
+		focus = haijun_blue_water_fleet
+	}
+	relative_position_id = haijun_blue_water_fleet
+	mutually_exclusive = {
+		focus = haijun_raiding_fleet
+	}
+	x = -1
+	y = 2
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_escort_fleet|"
+		navy_experience = 15
+		add_mastery_bonus = {
+			name = SMB_escort_fleet
+			bonus = 0.2
+			days = 180
+			track = screens
+			grand_doctrine = new_fleet_in_being
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_convoy_escort_efficiency = 0.15
+			tooltip = convoy_escort_efficiency_tt
+		}
+		add_to_variable = {
+			haijun_spotting_chance = 0.15
+			tooltip = spotting_chance_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_aircraft_carriers
+	icon = GFX_goal_generic_navy_carrier
+	relative_position_id = haijun_escort_fleet
+	prerequisite = {
+		focus = haijun_escort_fleet
+	}
+	prerequisite = {
+		focus = lujun_naval_support_default
+	}
+	x = -2
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_aircraft_carriers|"
+		navy_experience = 15
+		add_breakthrough_progress = {
+			specialization = specialization_naval
+			value = 0.5
+		}
+		add_tech_bonus = {
+			name = SMB_aircraft_carriers
+			bonus = 1
+			uses = 2
+			category = cv_tech
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_refit_speed = 0.1
+			tooltip = refit_speed_tt
+		}
+		add_to_variable = {
+			haijun_navy_anti_air_attack_factor = 0.1
+			tooltip = navy_anti_air_attack_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_degaussing
+	icon = GFX_goal_generic_navy_anti_submarine
+	prerequisite = {
+		focus = haijun_escort_fleet
+	}
+	relative_position_id = haijun_escort_fleet
+	x = 0
+	y = 1
+	cost = 10
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_degaussing|"
+		if = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			if = {
+				limit = {
+					has_tech = degaussing
+				}
+				navy_experience = 20
+				else = {
+					if = { limit = { NOT = { is_researching_technology = degaussing } } set_technology = {
+						degaussing = 1
+					} }
+				}
+			}
+		}
+		if = {
+			limit = {
+				NOT = {
+					has_dlc = "Man the Guns"
+				}
+			}
+			add_ideas = CAN_degauss_ship_hulls
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_coastal_fleet
+	icon = GFX_focus_SWE_coastal_support
+	prerequisite = {
+		focus = haijun_naval_foreign_advisors
+	}
+	relative_position_id = haijun_naval_foreign_advisors
+	mutually_exclusive = {
+		focus = haijun_blue_water_fleet
+	}
+	x = -1
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_coastal_fleet|"
+		set_technology = {
+			coastal_defense_ships = 1
+		}
+		add_tech_bonus = {
+			name = SMB_coastal_fleet
+			bonus = 1
+			uses = 2
+			category = cl_tech
+			category = dd_tech
+		}
+		custom_effect_tooltip = generic_skip_one_line_tt
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_navy_capital_ship_defence_factor = 0.1
+			tooltip = navy_capital_ship_defence_factor_tt
+		}
+		add_to_variable = {
+			haijun_navy_screen_defence_factor = 0.1
+			tooltip = navy_screen_defence_factor_tt
+		}
+		add_to_variable = {
+			haijun_naval_accidents_chance = -0.3
+			tooltip = naval_accidents_chance_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_minelaying
+	icon = GFX_focus_generic_mine_warfare
+	prerequisite = {
+		focus = haijun_coastal_fleet
+		focus = haijun_blue_water_fleet
+	}
+	relative_position_id = haijun_coastal_fleet
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_minelaying|"
+		add_tech_bonus = {
+			name = SMB_minelaying_bonus
+			bonus = 0.5
+			uses = 1
+			category = naval_mines
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_mines_planting_by_fleets_factor = 0.25
+			tooltip = mines_planting_by_fleets_factor_tt
+		}
+		add_to_variable = {
+			haijun_naval_mines_effect_reduction = 0.15
+			tooltip = naval_mines_effect_reduction_tt
+		}
+		custom_effect_tooltip = haijun_minelaying_tt
+		hidden_effect = {
+			set_variable = {
+				FIN_mining_the_sea_cp_cost_trigger = FIN_mining_the_sea_cp_cost
+			}
+			add_to_variable = {
+				FIN_mining_the_sea_cp_cost_trigger = -1
+			}
+			set_variable = {
+				FIN_mining_the_sea_pp_xp_cost_trigger = FIN_mining_the_sea_pp_xp_cost
+			}
+			add_to_variable = {
+				FIN_mining_the_sea_pp_xp_cost_trigger = -1
+			}
+			set_variable = {
+				FIN_mining_the_sea_pp_xp_cost = 60
+			}
+			set_variable = {
+				FIN_mining_the_sea_cp_cost = 30
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_coastal_defense
+	icon = GFX_focus_FIN_coastal_defense
+	prerequisite = {
+		focus = haijun_marine_nationale
+	}
+	x = 3
+	y = 2
+	relative_position_id = haijun_marine_nationale
+	cost = 10
+	available = {
+	}
+	search_filters = {
+		FOCUS_FILTER_INDUSTRY
+		FOCUS_FILTER_RESEARCH
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_coastal_defense|"
+		if = {
+			limit = {
+				any_core_state = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+					dockyard > 0
+					free_building_slots = {
+						building = dockyard
+						size > 0
+					}
+				}
+			}
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+					dockyard > 0
+					free_building_slots = {
+						building = dockyard
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		else = {
+			random_core_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					is_coastal = yes
+					free_building_slots = {
+						building = dockyard
+						size > 0
+					}
+				}
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = dockyard
+					level = 1
+					instant_build = yes
+				}
+			}
+		}
+		add_doctrine_cost_reduction = {
+			name = FIN_coastal_defense
+			cost_reduction = 0.5
+			uses = 1
+			category = naval_doctrine
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_production_speed_coastal_bunker_factor = 0.25
+			tooltip = production_speed_coastal_bunker_factor_tt
+		}
+		if = {
+			limit = {
+				has_dlc = "No Step Back"
+			}
+			add_ideas = haijun_coastal_batteries_effort
+			if = {
+				limit = {
+					NOT = {
+						has_tech = railway_gun
+					}
+				}
+				add_tech_bonus = {
+					name = FIN_coastal_defense
+					bonus = 0.5
+					uses = 1
+					technology = railway_gun
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_expand_repair_yards
+	icon = GFX_focus_POL_develop_polish_shipbuilding
+	prerequisite = {
+		focus = haijun_coastal_defense
+	}
+	relative_position_id = haijun_coastal_defense
+	x = -2
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_expand_repair_yards|"
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_refit_speed = 0.1
+			tooltip = refit_speed_tt
+		}
+		add_to_variable = {
+			haijun_repair_speed_factor = 0.25
+			tooltip = repair_speed_factor_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_construct_naval_bases
+	icon = GFX_goal_generic_construct_naval_dockyard
+	prerequisite = {
+		focus = haijun_marine_nationale
+	}
+	relative_position_id = haijun_marine_nationale
+	x = 0
+	y = 1
+	cost = 10
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_construct_naval_bases|"
+		random_owned_controlled_state = {
+			limit = {
+				is_coastal = yes
+				free_building_slots = {
+					building = dockyard
+					size > 1
+					include_locked = yes
+				}
+			}
+			IF = {
+				limit = {
+					naval_base < 8
+				}
+				add_building_construction = {
+					type = naval_base
+					level = 1
+					instant_build = yes
+					province = {
+						all_provinces = yes
+						limit_to_coastal = yes
+					}
+				}
+			}
+			IF = {
+				limit = {
+					dockyard < 8
+				}
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = dockyard
+					level = 2
+					instant_build = yes
+				}
+			}
+		}
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_production_speed_dockyard_factor = 0.1
+			tooltip = production_speed_dockyard_factor_tt
+		}
+		add_to_variable = {
+			haijun_industrial_capacity_dockyard = 0.1
+			tooltip = industrial_capacity_dockyard_tt
+		}
+		add_to_variable = {
+			haijun_naval_equipment_upgrade_xp_cost = -0.1
+			tooltip = naval_equipment_upgrade_xp_cost_tt
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_purchase_destroyers_and_subs
+	icon = GFX_goal_generic_navy_cruiser
+	prerequisite = {
+		focus = haijun_construct_naval_bases
+	}
+	relative_position_id = haijun_construct_naval_bases
+	x = 0
+	y = 1
+	cost = 5
+	ai_will_do = {
+		factor = 20
+	}
+	available = {
+	}
+	bypass = {
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_purchase_destroyers_and_subs|"
+		custom_effect_tooltip = ETH_purchase_obsolete_ships_tt
+		set_country_flag = generic_purchase_old_ships_flag
+		set_country_flag = generic_purchase_dreadnoughts_flag
+	}
+}
+
+shared_focus = {
+	id = haijun_conversion_of_civilian_vessels
+	icon = GFX_focus_generic_refit_civilian_ships
+	prerequisite = {
+		focus = haijun_expand_repair_yards
+	}
+	x = 0
+	y = 1
+	relative_position_id = haijun_expand_repair_yards
+	cost = 10
+	available = {
+		if = {
+			limit = {
+				NOT = {
+					has_dlc = "Man the Guns"
+				}
+			}
+			has_tech = early_destroyer
+		}
+	}
+	search_filters = {
+		FOCUS_FILTER_HISTORICAL
+		FOCUS_FILTER_INDUSTRY
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_conversion_of_civilian_vessels|"
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		if = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			add_to_variable = {
+				haijun_refit_speed = 0.1
+				tooltip = refit_speed_tt
+			}
+		}
+		custom_effect_tooltip = FIN_conversion_of_civilian_vessels_ns_tt
+		hidden_effect = {
+			if = {
+				limit = {
+					has_dlc = "Man the Guns"
+				}
+				add_ideas = FIN_hidden_dd_and_coastal_defense_production_ns
+			}
+			else = {
+				add_ideas = FIN_hidden_dd_and_coastal_defense_production_ns_no_mtg
+			}
+		}
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			mio:kuilei_cantiere_navale_di_ancona_organization = {
+				add_mio_funds_gain_factor = 0.15
+			}
+		}
+		unlock_decision_category_tooltip = generic_refit_civilian_ships_category
+		set_country_flag = refit_convoy_ships_flag		#Necessary flag for unlocking Refit Civilian Ships decs 
+		#The variants created here replace the variants that can be created via decisions
+		set_country_flag = refit_to_destroyer_flag
+		set_country_flag = refit_to_cruiser_flag
+		if = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			# DESTROYER
+			create_equipment_variant = {
+				#Made-up
+				name = "Converted Destroyer Class"
+				type = ship_hull_light_1
+				name_group = "ITA_DD_HISTORICAL"				#Note: Doesn't matter if ROOT is not DEN, the effect will grab the appropriate country-specific name list anyways
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_light_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = light_ship_engine_1
+					fixed_ship_torpedo_slot = ship_torpedo_1
+					mid_1_custom_slot = empty
+					rear_1_custom_slot = empty
+				}
+				obsolete = yes
+				design_team = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			#Line Production
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_light_1
+					creator = "FIN"
+					version_name = "Converted Destroyer Class"
+				}
+				name = "Micheli"
+				requested_factories = 1
+				progress = 0.75
+				amount = 3
+				industrial_manufacturer = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			# Light Cruiser
+			create_equipment_variant = {
+				#Made-up
+				name = "Converted Cruiser Class"
+				type = ship_hull_cruiser_1
+				name_group = ITA_CL_HISTORICAL
+				parent_version = 0
+				modules = {
+					fixed_ship_battery_slot = ship_light_medium_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_1
+					fixed_ship_armor_slot = ship_armor_cruiser_1
+					fixed_ship_secondaries_slot = dp_ship_secondaries_1
+					mid_1_custom_slot = empty
+					mid_2_custom_slot = empty
+					rear_1_custom_slot = empty
+				}
+				obsolete = yes
+				design_team = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			#Line Production
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_cruiser_1
+					creator = "FIN"
+					version_name = "Converted Cruiser Class"
+				}
+				name = "Pori"
+				requested_factories = 1
+				progress = 0.75
+				amount = 1
+				industrial_manufacturer = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+		}
+		#NO MTG
+		else = {
+			# DESTROYER	
+			create_equipment_variant = {
+				#Made-up
+				name = "Converted Destroyer Class"
+				type = destroyer_1
+				upgrades = {
+					ship_torpedo_upgrade = 0
+					destroyer_engine_upgrade = 0
+					ship_ASW_upgrade = 0
+					ship_anti_air_upgrade = 0
+				}
+				obsolete = yes
+				design_team = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			#Line Production
+			add_equipment_production = {
+				equipment = {
+					type = destroyer_1
+					creator = "FIN"
+					version_name = "Converted Destroyer Class"
+				}
+				name = "Micheli"
+				requested_factories = 1
+				progress = 0.75
+				amount = 3
+				industrial_manufacturer = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			if = {
+				limit = {
+					NOT = {
+						has_tech = early_light_cruiser
+					}
+				}
+				hidden_effect = {
+					set_technology = {
+						early_light_cruiser = 1
+					}
+				}
+			}
+			# CRUISER
+			create_equipment_variant = {
+				#Made-up
+				name = "Converted Cruiser Class"
+				type = light_cruiser_1
+				upgrades = {
+					ship_reliability_upgrade = 0
+					ship_engine_upgrade = 0
+					ship_gun_upgrade = 0
+					ship_anti_air_upgrade = 0
+				}
+				obsolete = yes
+				design_team = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			#Line Production
+			add_equipment_production = {
+				equipment = {
+					type = light_cruiser_1
+					creator = "FIN"
+					version_name = "Converted Cruiser Class"
+				}
+				name = "Pori"
+				requested_factories = 1
+				progress = 0.75
+				amount = 1
+				industrial_manufacturer = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+		}
+		# COASTAL DEFENSE SHIP
+		if = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			create_equipment_variant = {
+				#Made-up
+				name = "Converted Coastal Defense Ship"
+				type = ship_hull_cruiser_coastal_defense_ship
+				name_group = ITA_BC_HISTORICAL
+				parent_version = 0
+				allow_without_tech = yes				#Makes no difference since focus grants appropriate tech (above), but it improves tooltip
+				modules = {
+					front_1_custom_slot = ship_anti_air_1
+					mid_1_custom_slot = ship_anti_air_1
+					#mid_2_custom_slot = ship_anti_air_1
+					rear_1_custom_slot = ship_light_medium_battery_1
+					fixed_ship_battery_slot = ship_light_medium_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_1
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = cruiser_ship_engine_1
+					fixed_ship_secondaries_slot = ship_secondaries_1
+					fixed_ship_armor_slot = ship_armor_cruiser_1
+				}
+				design_team = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+			#Line Production
+			add_equipment_production = {
+				equipment = {
+					type = ship_hull_cruiser_coastal_defense_ship
+					creator = "FIN"
+					version_name = "Converted Coastal Defense Ship"
+				}
+				name = "Compagnia"
+				requested_factories = 1
+				progress = 0.75
+				amount = 3
+				industrial_manufacturer = mio:kuilei_cantiere_navale_di_ancona_organization
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_special_forces_option_luzd
+	icon = GFX_goal_generic_amphibious_assault
+	relative_position_id = haijun_coastal_defense
+	prerequisite = {
+		focus = haijun_coastal_defense
+	}
+	mutually_exclusive = {
+	}
+	x = 2
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_special_forces_option_luzd|"
+		custom_effect_tooltip = haijun_special_forces_option_luzd_tt
+		add_to_variable = {
+			haijun_naval_invasion_capacity = 10
+		}
+		add_to_variable = {
+			haijun_invasion_preparation = -0.1
+		}
+		add_to_variable = {
+			haijun_amphibious_invasion = 0.1
+		}
+		IF = {
+			limit = {
+				NOT = {
+					has_tech = marines
+				}
+			}
+			set_technology = {
+				marines = 1
+			}
+		}
+		ELSE_IF = {
+			limit = {
+				NOT = {
+					has_tech = marines2
+				}
+			}
+			if = { limit = { NOT = { is_researching_technology = marines2 } } set_technology = {
+				marines2 = 1
+			} }
+		}
+		ELSE_IF = {
+			limit = {
+				NOT = {
+					has_tech = marines3
+				}
+			}
+			if = { limit = { NOT = { is_researching_technology = marines3 } } set_technology = {
+				marines3 = 1
+			} }
+		}
+		if = {
+			limit = {
+				has_dlc = "Arms Against Tyranny"
+			}
+			add_doctrine_cost_reduction = {
+				name = haijun_special_forces_option_luzd
+				cost_reduction = 0.25
+				uses = 2
+				category = special_forces_doctrine
+			}
+			custom_effect_tooltip = marine_subdoctrines_default_add_mastery_bonus_effect_tooltip
+			hidden_effect = {
+				add_mastery_bonus = {
+					name = haijun_special_forces_option_luzd
+					bonus = 0.1
+					days = 240
+					sub_doctrine = marines_1
+				}
+				add_mastery_bonus = {
+					name = haijun_special_forces_option_luzd
+					bonus = 0.1
+					days = 240
+					sub_doctrine = marines_2
+				}
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = haijun_special_forces_option_continuation_default
+	icon = GFX_goal_generic_occupy_states_coastal
+	relative_position_id = haijun_special_forces_option_luzd
+	prerequisite = {
+		focus = haijun_special_forces_option_luzd
+	}
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 20
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_special_forces_option_continuation_default|"
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			JUNO_army_modifier_extra_marine_supply_grace = 48
+			tooltip = extra_marine_supply_grace_tt
+		}
+		IF = {
+			limit = {
+				has_dlc = "Man the Guns"
+			}
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = mtg_transport
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = mtg_transport } } set_technology = {
+					mtg_transport = 1
+				} }
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = {
+						has_tech = mtg_landing_craft
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = mtg_landing_craft } } set_technology = {
+					mtg_landing_craft = 1
+				} }
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = {
+						has_tech = mtg_tank_landing_craft
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = mtg_tank_landing_craft } } set_technology = {
+					mtg_tank_landing_craft = 1
+				} }
+			}
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = amphibious_tank
+					}
+				}
+				set_technology = {
+					amphibious_tank = 1
+				}
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = {
+						has_tech = amphibious_drive
+					}
+				}
+				set_technology = {
+					amphibious_drive = 1
+				}
+			}
+		}
+		ELSE = {
+			IF = {
+				limit = {
+					NOT = {
+						has_tech = transport
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = transport } } set_technology = {
+					transport = 1
+				} }
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = {
+						has_tech = landing_craft
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = landing_craft } } set_technology = {
+					landing_craft = 1
+				} }
+			}
+			ELSE_IF = {
+				limit = {
+					NOT = {
+						has_tech = tank_landing_craft
+					}
+				}
+				if = { limit = { NOT = { is_researching_technology = tank_landing_craft } } set_technology = {
+					tank_landing_craft = 1
+				} }
+			}
+		}
+		navy_experience = 15
+		army_experience = 15
+	}
+}
+
+shared_focus = {
+	id = haijun_merchant_marine
+	icon = GFX_focus_generic_merchant_fleet
+	prerequisite = {
+		focus = haijun_coastal_defense
+	}
+	relative_position_id = haijun_coastal_defense
+	x = 0
+	y = 1
+	cost = 5
+	available = {
+	}
+	bypass = {
+	}
+	ai_will_do = {
+		factor = 10
+	}
+	completion_reward = { log = "IDW|F|[Root.GetTag]|haijun_merchant_marine|"
+		add_ideas = POR_convoy_build_efficiency
+		custom_effect_tooltip = modify_yishudongfei_navy_modifier_tt
+		add_to_variable = {
+			haijun_convoy_retreat_speed = 0.25
+			tooltip = convoy_retreat_speed_tt
+		}
+		add_equipment_to_stockpile = {
+			type = convoy
+			amount = 50
+			producer = ITA
+		}
+	}
+}

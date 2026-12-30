@@ -1,0 +1,292 @@
+TUR_sovaid_category = {
+
+	TUR_sovaid_rifles = {
+		icon = GFX_decision_generic_army_support
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_rifles|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 5000 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_artillery = {
+		icon = GFX_decision_generic_military
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 45
+		days_remove = 35
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_artillery|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 300 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_at_aa = {
+		icon = GFX_decision_generic_protection
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 45
+		days_remove = 35
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_at_aa|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			add_equipment_to_stockpile = { type = anti_tank_equipment_1 amount = 150 }
+			add_equipment_to_stockpile = { type = anti_air_equipment_1 amount = 120 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_trucks = {
+		icon = GFX_decision_generic_trucks
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 40
+		days_remove = 30
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_trucks|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 500 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 800 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_tanks = {
+		icon = GFX_decision_generic_tank
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 60
+		days_remove = 45
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_tanks|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			add_equipment_to_stockpile = { type = light_tank_chassis_1 amount = 120 }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_advisers = {
+		icon = GFX_decision_generic_research
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 45
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_advisers|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			army_experience = 50
+			add_tech_bonus = {
+				name = TUR_sovaid_advisers_bonus
+				bonus = 0.5
+				uses = 1
+				category = land_doctrine
+			}
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_mio_arms = {
+		icon = GFX_decision_generic_factory
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 40
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_mio_arms|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			custom_effect_tooltip = TUR_sovaid_mio_arms_tt
+			hidden_effect = { set_country_flag = TUR_sovaid_mio_arms }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_mio_tank = {
+		icon = GFX_decision_generic_merge_plant_tank
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 40
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_mio_tank|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			custom_effect_tooltip = TUR_sovaid_mio_tank_tt
+			hidden_effect = { set_country_flag = TUR_sovaid_mio_tank }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	TUR_sovaid_mio_air = {
+		icon = GFX_decision_generic_merge_plant_aircraft
+		allowed = { original_tag = TUR }
+		available = {
+			country_exists = SOV
+			NOT = { has_war_with = SOV }
+			custom_trigger_tooltip = {
+				tooltip = TUR_sovaid_slots_tt
+				check_variable = { TUR_sovaid_active < 2 }
+			}
+		}
+		fire_only_once = yes
+		cost = 50
+		days_remove = 40
+		complete_effect = { log = "IDW|D|[Root.GetTag]|TUR_sovaid_mio_air|"
+			hidden_effect = {
+				add_to_variable = { TUR_sovaid_active = 1 }
+			}
+		}
+		remove_effect = {
+			hidden_effect = {
+				subtract_from_variable = { TUR_sovaid_active = 1 }
+				country_event = { id = reborn_tur_cw.20 }
+			}
+			custom_effect_tooltip = TUR_sovaid_mio_air_tt
+			hidden_effect = { set_country_flag = TUR_sovaid_mio_air }
+		}
+		ai_will_do = {
+			factor = 1
+		}
+	}
+}

@@ -1,0 +1,117 @@
+iron_dawn_chi_ports_category = {
+	iron_dawn_chi_request_ports = {
+		icon = generic_political_discourse
+		allowed = { original_tag = CHI }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_chi_request_ports_tt
+				any_other_country = {
+					is_literally_china = no
+					NOT = { has_war_with = ROOT }
+					OR = { controls_state = 326 controls_state = 729 controls_state = 728 }
+				}
+			}
+		}
+		cost = 30
+		fire_only_once = no
+		days_re_enable = 180
+		# a refusal lets China take a war goal, the AI would drift into a war with Britain
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_chi_request_ports|"
+			every_other_country = {
+				limit = {
+					is_literally_china = no
+					NOT = { has_war_with = ROOT }
+					OR = { controls_state = 326 controls_state = 729 controls_state = 728 }
+				}
+				display_individual_scopes = yes
+				country_event = { id = iron_dawn_chi_ports.1 days = 3 }
+			}
+		}
+	}
+
+	# only countries that refused the request and still hold the port
+	iron_dawn_chi_port_border_war = {
+		icon = border_war
+		allowed = { original_tag = CHI }
+		target_root_trigger = { has_country_flag = iron_dawn_port_refusal }
+		target_trigger = {
+			FROM = {
+				has_country_flag = iron_dawn_port_refused
+				any_owned_state = { OR = { state = 326 state = 729 state = 728 } is_controlled_by = FROM }
+			}
+		}
+		visible = { NOT = { has_war_with = FROM } }
+		available = {
+			is_subject = no
+			NOT = { is_in_faction_with = FROM }
+			FROM = { has_border_war = no }
+			custom_trigger_tooltip = {
+				tooltip = iron_dawn_chi_port_troops_tt
+				FROM = {
+					any_owned_state = {
+						OR = { state = 326 state = 729 state = 728 }
+						is_controlled_by = FROM
+						any_neighbor_state = {
+							is_fully_controlled_by = ROOT
+							has_border_war = no
+							has_ROOT_at_least_1_div_in_current_state_scope = yes
+						}
+					}
+				}
+			}
+		}
+		highlight_states = {
+			highlight_states_trigger = { OR = { state = 326 state = 729 state = 728 } is_owned_and_controlled_by = FROM }
+		}
+		cost = 50
+		fire_only_once = no
+		days_re_enable = 90
+		# the AI would lose stability again and again against Britain
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			log = "IDW|D|[Root.GetTag]|iron_dawn_chi_port_border_war|[From.GetName]"
+			custom_effect_tooltip = iron_dawn_chi_port_result_tt
+			hidden_effect = {
+				FROM = {
+					random_owned_controlled_state = {
+						limit = {
+							OR = { state = 326 state = 729 state = 728 }
+							any_neighbor_state = {
+								is_fully_controlled_by = ROOT
+								has_border_war = no
+								has_ROOT_at_least_1_div_in_current_state_scope = yes
+							}
+						}
+						save_event_target_as = iron_dawn_border_defender
+						random_neighbor_state = {
+							limit = {
+								is_fully_controlled_by = ROOT
+								has_border_war = no
+								has_ROOT_at_least_1_div_in_current_state_scope = yes
+							}
+							save_event_target_as = iron_dawn_border_attacker
+						}
+					}
+				}
+				start_border_war = {
+					change_state_after_war = no
+					combat_width = 80
+					minimum_duration_in_days = 14
+					attacker = {
+						state = event_target:iron_dawn_border_attacker
+						num_provinces = 4
+						on_win = iron_dawn_prc_border.1
+						on_lose = iron_dawn_prc_border.2
+						on_cancel = iron_dawn_prc_border.3
+					}
+					defender = {
+						state = event_target:iron_dawn_border_defender
+						num_provinces = 1
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,34 @@
+# LSM meta: Germany always pushes through to the third anti-tank gun tech (antitank3)
+LSM_GER_rush_AT3 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1939.1.1
+		has_tech = antitank1
+	}
+	abort = {
+		has_tech = antitank3
+	}
+
+	ai_strategy = {
+		type = research_tech
+		id = antitank2
+		value = 3000
+	}
+	ai_strategy = {
+		type = research_tech
+		id = antitank3
+		value = 3000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank2
+		value = 3000
+	}
+	ai_strategy = {
+		type = research_weight_factor
+		id = antitank3
+		value = 3000
+	}
+}

@@ -1,0 +1,84 @@
+scripted_gui = {
+	# Iron Dawn: siyaset ekranında lider <-> başbakan (gen_pm.py)
+	reborn_pm_view = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "reborn_pm_window"
+		ai_enabled = { always = no }
+
+		visible = { reborn_pm_has = yes }
+
+		effects = {
+			reborn_pm_swap_button_click = {
+				if = { limit = { has_country_flag = reborn_pm_show } clr_country_flag = reborn_pm_show }
+				else = { set_country_flag = reborn_pm_show }
+			}
+			reborn_pm_swap_on_button_click = { clr_country_flag = reborn_pm_show }
+		}
+
+		triggers = {
+			reborn_pm_swap_button_visible = { NOT = { has_country_flag = reborn_pm_show } }
+			reborn_pm_swap_on_button_visible = { has_country_flag = reborn_pm_show }
+			reborn_pm_name_visible = { has_country_flag = reborn_pm_show }
+			reborn_pm_frame_visible = { has_country_flag = reborn_pm_show }
+			reborn_pm_portrait_GER_ss_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_ss = yes }
+			reborn_pm_portrait_GER_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_communist = yes }
+			reborn_pm_portrait_GER_federal_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_federal = yes }
+			reborn_pm_portrait_GER_monarchy_liberal_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_monarchy_liberal = yes }
+			reborn_pm_portrait_GER_monarchy_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_monarchy = yes }
+			reborn_pm_portrait_GER_kaiser_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_kaiser = yes }
+			reborn_pm_portrait_GER_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_democratic = yes }
+			reborn_pm_portrait_GER_neutral_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_neutral = yes }
+			reborn_pm_portrait_GER_nazi_visible = { has_country_flag = reborn_pm_show reborn_pm_GER_nazi = yes }
+			reborn_pm_portrait_SOV_fascist_tsar_visible = { has_country_flag = reborn_pm_show reborn_pm_SOV_fascist_tsar = yes }
+			reborn_pm_portrait_SOV_tsar_visible = { has_country_flag = reborn_pm_show reborn_pm_SOV_tsar = yes }
+			reborn_pm_portrait_SOV_republic_visible = { has_country_flag = reborn_pm_show reborn_pm_SOV_republic = yes }
+			reborn_pm_portrait_SOV_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_SOV_communist = yes }
+			reborn_pm_portrait_ENG_german_crown_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_german_crown = yes }
+			reborn_pm_portrait_ENG_highland_crown_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_highland_crown = yes }
+			reborn_pm_portrait_ENG_kings_party_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_kings_party = yes }
+			reborn_pm_portrait_ENG_communist_alt_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_communist_alt = yes }
+			reborn_pm_portrait_ENG_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_communist = yes }
+			reborn_pm_portrait_ENG_fascist_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_fascist = yes }
+			reborn_pm_portrait_ENG_neutral_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_neutral = yes }
+			reborn_pm_portrait_ENG_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_ENG_democratic = yes }
+			reborn_pm_portrait_ITA_rsi_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_rsi = yes }
+			reborn_pm_portrait_ITA_balbo_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_balbo = yes }
+			reborn_pm_portrait_ITA_grandi_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_grandi = yes }
+			reborn_pm_portrait_ITA_monarchy_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_monarchy = yes }
+			reborn_pm_portrait_ITA_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_communist = yes }
+			reborn_pm_portrait_ITA_christian_dem_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_christian_dem = yes }
+			reborn_pm_portrait_ITA_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_democratic = yes }
+			reborn_pm_portrait_ITA_fascist_visible = { has_country_flag = reborn_pm_show reborn_pm_ITA_fascist = yes }
+			reborn_pm_portrait_JAP_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_communist = yes }
+			reborn_pm_portrait_JAP_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_democratic = yes }
+			reborn_pm_portrait_JAP_tojo_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_tojo = yes }
+			reborn_pm_portrait_JAP_yamamoto_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_yamamoto = yes }
+			reborn_pm_portrait_JAP_kodoha_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_kodoha = yes }
+			reborn_pm_portrait_JAP_konoe_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_konoe = yes }
+			reborn_pm_portrait_JAP_hirota_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_hirota = yes }
+			reborn_pm_portrait_JAP_okada_visible = { has_country_flag = reborn_pm_show reborn_pm_JAP_okada = yes }
+			reborn_pm_portrait_USA_junta_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_junta = yes }
+			reborn_pm_portrait_USA_patton_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_patton = yes }
+			reborn_pm_portrait_USA_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_communist = yes }
+			reborn_pm_portrait_USA_fascist_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_fascist = yes }
+			reborn_pm_portrait_USA_neutral_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_neutral = yes }
+			reborn_pm_portrait_USA_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_USA_democratic = yes }
+			reborn_pm_portrait_TUR_gokturk_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_gokturk = yes }
+			reborn_pm_portrait_TUR_grey_wolf_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_grey_wolf = yes }
+			reborn_pm_portrait_TUR_ottoman_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_ottoman = yes }
+			reborn_pm_portrait_TUR_iron_dawn_saracoglu_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_iron_dawn_saracoglu = yes }
+			reborn_pm_portrait_TUR_iron_dawn_demirag_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_iron_dawn_demirag = yes }
+			reborn_pm_portrait_TUR_iron_dawn_cakmak_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_iron_dawn_cakmak = yes }
+			reborn_pm_portrait_TUR_iron_dawn_inonu_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_iron_dawn_inonu = yes }
+			reborn_pm_portrait_TUR_peker_leader_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_peker_leader = yes }
+			reborn_pm_portrait_TUR_fascist_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_fascist = yes }
+			reborn_pm_portrait_TUR_communist_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_communist = yes }
+			reborn_pm_portrait_TUR_communist_red_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_communist_red = yes }
+			reborn_pm_portrait_TUR_democratic_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_democratic = yes }
+			reborn_pm_portrait_TUR_kadro_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_kadro = yes }
+			reborn_pm_portrait_TUR_inonu_president_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_inonu_president = yes }
+			reborn_pm_portrait_TUR_kemalist_visible = { has_country_flag = reborn_pm_show reborn_pm_TUR_kemalist = yes }
+		}
+	}
+}

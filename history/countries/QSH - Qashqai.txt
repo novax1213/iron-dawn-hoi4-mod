@@ -1,0 +1,48 @@
+capital = 412
+
+add_state_core = 412
+
+recruit_character = QSH_mohammad_nasser_khan_qashqai
+recruit_character = QSH_kosrow_khan_qashqai
+recruit_character = QSH_bernhardt_schulze_holthus
+
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_mountaineers = 1
+	tech_trucks = 1
+	gw_artillery = 1
+	fuel_silos = 1
+}
+
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		iw_small_airframe = 1
+	}
+	else = {
+		set_technology = {
+			early_fighter = 1
+			CAS1 = 1
+		}
+	}
+}
+
+set_war_support = 0.2
+set_stability = 0.3
+set_research_slots = 3
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = yes
+}
+
+set_popularities = {
+	neutrality = 75
+	fascism = 15
+	communism = 0
+	democratic = 10
+}

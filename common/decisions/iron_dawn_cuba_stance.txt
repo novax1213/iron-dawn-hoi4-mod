@@ -1,0 +1,38 @@
+iron_dawn_cuba_stance_category = {
+
+	iron_dawn_cuba_stance_attack = {
+		icon = generic_military
+		visible = { NOT = { has_idea = iron_dawn_cuba_stance_attack_idea } }
+		available = {
+			custom_trigger_tooltip = { tooltip = iron_dawn_cuba_stance_wait_tt NOT = { has_country_flag = iron_dawn_cuba_stance_wait } }
+		}
+		cost = 25
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_cuba_stance_attack|"
+			if = {
+				limit = { has_idea = iron_dawn_cuba_stance_defense_idea }
+				swap_ideas = { remove_idea = iron_dawn_cuba_stance_defense_idea add_idea = iron_dawn_cuba_stance_attack_idea }
+			}
+			else = { add_ideas = iron_dawn_cuba_stance_attack_idea }
+			set_country_flag = { flag = iron_dawn_cuba_stance_wait value = 1 days = 30 }
+		}
+	}
+
+	iron_dawn_cuba_stance_defense = {
+		icon = generic_fortification
+		visible = { NOT = { has_idea = iron_dawn_cuba_stance_defense_idea } }
+		available = {
+			custom_trigger_tooltip = { tooltip = iron_dawn_cuba_stance_wait_tt NOT = { has_country_flag = iron_dawn_cuba_stance_wait } }
+		}
+		cost = 25
+		ai_will_do = { base = 0 }
+		complete_effect = { log = "IDW|D|[Root.GetTag]|iron_dawn_cuba_stance_defense|"
+			if = {
+				limit = { has_idea = iron_dawn_cuba_stance_attack_idea }
+				swap_ideas = { remove_idea = iron_dawn_cuba_stance_attack_idea add_idea = iron_dawn_cuba_stance_defense_idea }
+			}
+			else = { add_ideas = iron_dawn_cuba_stance_defense_idea }
+			set_country_flag = { flag = iron_dawn_cuba_stance_wait value = 1 days = 30 }
+		}
+	}
+}

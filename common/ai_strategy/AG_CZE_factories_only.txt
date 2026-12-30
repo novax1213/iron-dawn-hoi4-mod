@@ -1,0 +1,49 @@
+IRON_DAWN_CZE_factories_only = {
+	allowed = { original_tag = CZE }
+	enable = {
+		always = yes
+	}
+	abort = {
+		always = no
+	}
+
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = -1000
+	}
+	ai_strategy = {
+		type = force_build_armies
+		value = -1000
+	}
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 80
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 60
+	}
+	ai_strategy = {
+		type = building_target
+		id = fuel_silo
+		value = -150
+	}
+	ai_strategy = {
+		type = building_target
+		id = rail_way
+		value = -150
+	}
+	ai_strategy = { type = factory_build_score_factor target = 9 value = 3000 }
+	ai_strategy = { type = factory_build_score_factor target = 75 value = 3000 }
+	ai_strategy = { type = factory_build_score_factor target = 74 value = 2000 }
+	ai_strategy = { type = factory_build_score_factor target = 69 value = 1500 }
+	ai_strategy = { type = factory_build_score_factor target = 972 value = 1500 }
+	ai_strategy = { type = factory_build_score_factor target = 72 value = 1500 }
+	ai_strategy = { type = factory_build_score_factor target = 70 value = -5000 }
+	ai_strategy = { type = factory_build_score_factor target = 71 value = -5000 }
+	ai_strategy = { type = factory_build_score_factor target = 73 value = -5000 }
+	ai_strategy = { type = factory_build_score_factor target = 664 value = -5000 }
+}

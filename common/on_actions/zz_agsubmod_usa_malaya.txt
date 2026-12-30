@@ -1,0 +1,15 @@
+on_actions = {
+	on_monthly_USA = {
+		effect = {
+			if = {
+				limit = {
+					tag = USA
+					has_country_flag = IRON_DAWN_USA_malaya_founded
+					country_exists = SAR
+					SAR = { is_subject_of = ROOT }
+				}
+				IRON_DAWN_USA_malaya_rubber_rights = yes
+			}
+		}
+	}
+}

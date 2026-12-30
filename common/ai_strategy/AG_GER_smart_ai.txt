@@ -1,0 +1,351 @@
+IRON_DAWN_GER_air_poland = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = POL
+		POL = { has_capitulated = no }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 38 value = 6000 }
+	ai_strategy = { type = strategic_air_importance id = 39 value = 4000 }
+	ai_strategy = { type = strategic_air_importance id = 8 value = 3000 }
+}
+
+IRON_DAWN_GER_air_west = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+		OR = {
+			has_war_with = BEL
+			has_war_with = HOL
+			any_state = {
+				is_core_of = FRA
+				is_controlled_by = ROOT
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 5 value = 6000 }
+	ai_strategy = { type = strategic_air_importance id = 19 value = 6000 }
+	ai_strategy = { type = strategic_air_importance id = 7 value = 3000 }
+}
+
+IRON_DAWN_GER_air_east = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		SOV = { has_capitulated = no }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 131 value = 6000 }
+	ai_strategy = { type = strategic_air_importance id = 130 value = 5000 }
+	ai_strategy = { type = strategic_air_importance id = 37 value = 4000 }
+	ai_strategy = { type = strategic_air_importance id = 40 value = 4000 }
+	ai_strategy = { type = strategic_air_importance id = 133 value = 3000 }
+}
+
+IRON_DAWN_GER_air_home = {
+	allowed = { original_tag = GER }
+	enable = {
+		date > 1941.6.1
+		OR = {
+			has_war_with = ENG
+			has_war_with = USA
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = strategic_air_importance id = 6 value = 5000 }
+	ai_strategy = { type = strategic_air_importance id = 7 value = 5000 }
+	ai_strategy = { type = strategic_air_importance id = 8 value = 3000 }
+}
+
+IRON_DAWN_GER_wartime_gun_reserve = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war = yes
+		has_equipment = { infantry_equipment < 8000 }
+	}
+	abort = {
+		OR = {
+			has_war = no
+			has_equipment = { infantry_equipment > 25000 }
+		}
+	}
+	ai_strategy = { type = ai_wanted_divisions_factor value = -30 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = infantry_equipment value = 15 }
+	ai_strategy = { type = equipment_production_min_factories_archetype id = support_equipment value = 3 }
+}
+
+IRON_DAWN_GER_fuel_crisis = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war = yes
+		fuel_ratio < 0.15
+	}
+	abort = {
+		OR = {
+			has_war = no
+			fuel_ratio > 0.35
+		}
+	}
+	ai_strategy = { type = building_target id = synthetic_refinery value = 8 }
+	ai_strategy = { type = equipment_production_factor id = armor value = -30 }
+}
+
+IRON_DAWN_GER_east_overextended = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		SOV = {
+			has_capitulated = no
+			surrender_progress < 0.4
+		}
+		surrender_progress < 0.25
+		OR = {
+			fuel_ratio < 0.2
+			strength_ratio = { tag = SOV ratio < 0.9 }
+			has_equipment = { infantry_equipment < 6000 }
+			AND = {
+				date > 1941.11.20
+				date < 1942.3.10
+			}
+			AND = {
+				date > 1942.11.20
+				date < 1943.3.10
+			}
+			AND = {
+				date > 1943.11.20
+				date < 1944.3.10
+			}
+		}
+	}
+	abort = {
+		OR = {
+			NOT = { has_war_with = SOV }
+			SOV = { has_capitulated = yes }
+			SOV = { surrender_progress > 0.4 }
+			surrender_progress > 0.25
+			AND = {
+				fuel_ratio > 0.3
+				strength_ratio = { tag = SOV ratio > 1.0 }
+				has_equipment = { infantry_equipment > 12000 }
+				NOT = {
+					AND = {
+						date > 1941.11.20
+						date < 1942.3.10
+					}
+				}
+				NOT = {
+					AND = {
+						date > 1942.11.20
+						date < 1943.3.10
+					}
+				}
+				NOT = {
+					AND = {
+						date > 1943.11.20
+						date < 1944.3.10
+					}
+				}
+			}
+		}
+	}
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.6
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+}
+
+IRON_DAWN_GER_finish_soviets = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = SOV
+		SOV = {
+			has_capitulated = no
+			surrender_progress > 0.4
+		}
+		surrender_progress < 0.15
+		fuel_ratio > 0.15
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.5
+		priority = 160
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+}
+
+IRON_DAWN_GER_western_beachhead = {
+	allowed = { original_tag = GER }
+	enable = {
+		OR = {
+			has_war_with = ENG
+			has_war_with = USA
+		}
+		OR = {
+			NOT = { country_exists = FRA }
+			FRA = { has_capitulated = yes }
+		}
+		any_state = {
+			is_on_continent = europe
+			OR = {
+				is_core_of = FRA
+				is_core_of = BEL
+				is_core_of = HOL
+				is_core_of = LUX
+				is_core_of = DEN
+				is_core_of = GER
+			}
+			controller = {
+				has_war_with = ROOT
+				NOT = { original_tag = SOV }
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = front_unit_request tag = ENG value = 40 }
+	ai_strategy = { type = front_unit_request tag = USA value = 40 }
+	ai_strategy = { type = strategic_air_importance id = 19 value = 8000 }
+	ai_strategy = { type = strategic_air_importance id = 5 value = 5000 }
+	ai_strategy = { type = strategic_air_importance id = 208 value = 5000 }
+}
+
+IRON_DAWN_GER_defend_the_reich = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war = yes
+		OR = {
+			surrender_progress > 0.3
+			any_owned_state = {
+				is_core_of = ROOT
+				controller = { has_war_with = ROOT }
+			}
+		}
+	}
+	abort = {
+		OR = {
+			has_war = no
+			AND = {
+				surrender_progress < 0.2
+				NOT = {
+					any_owned_state = {
+						is_core_of = ROOT
+						controller = { has_war_with = ROOT }
+					}
+				}
+			}
+		}
+	}
+	ai_strategy = {
+		type = put_unit_buffers
+		states = {
+			64
+			57
+			42
+			65
+			66
+			67
+		}
+		ratio = 0.1
+		subtract_fronts_from_need = yes
+		subtract_invasions_from_need = no
+	}
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.6
+		priority = 200
+		ordertype = front
+		execution_type = careful
+		execute_order = no
+	}
+	ai_strategy = { type = dont_defend_ally_borders id = "ITA" value = 200 }
+	ai_strategy = { type = dont_defend_ally_borders id = "ROM" value = 200 }
+	ai_strategy = { type = dont_defend_ally_borders id = "HUN" value = 200 }
+	ai_strategy = { type = dont_defend_ally_borders id = "BUL" value = 200 }
+	ai_strategy = { type = dont_defend_ally_borders id = "FIN" value = 200 }
+	ai_strategy = { type = strategic_air_importance id = 7 value = 8000 }
+	ai_strategy = { type = strategic_air_importance id = 8 value = 8000 }
+}
+
+IRON_DAWN_GER_no_suicide_sealion = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = ENG
+		ENG = { has_capitulated = no }
+		OR = {
+			enemies_naval_strength_ratio > 0.8
+			AND = {
+				country_exists = FRA
+				FRA = { has_capitulated = no }
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = invasion_unit_request
+		country_trigger = {
+			original_tag = ENG
+		}
+		value = -100
+	}
+}
+
+IRON_DAWN_GER_intelligence_agency = {
+	allowed = {
+		original_tag = GER
+		has_dlc = "La Resistance"
+	}
+	enable = { always = yes }
+	abort_when_not_enabled = yes
+	ai_strategy = { type = intelligence_agency_usable_factories value = 25 }
+	ai_strategy = { type = agency_ai_base_num_factories_factor value = -40 }
+	ai_strategy = { type = agency_ai_per_upgrade_factories_factor value = -30 }
+	ai_strategy = { type = intelligence_agency_branch_desire_factor id = branch_operative value = 80 }
+	ai_strategy = { type = intelligence_agency_branch_desire_factor id = branch_operation value = 80 }
+	ai_strategy = { type = intelligence_agency_branch_desire_factor id = branch_intelligence value = 40 }
+	ai_strategy = { type = intelligence_agency_branch_desire_factor id = branch_crypto value = 30 }
+	ai_strategy = { type = intelligence_agency_branch_desire_factor id = branch_defense value = 20 }
+}
+
+IRON_DAWN_GER_wartime_counter_intelligence = {
+	allowed = {
+		original_tag = GER
+		has_dlc = "La Resistance"
+	}
+	enable = {
+		OR = {
+			has_war_with = ENG
+			has_war_with = SOV
+			has_war_with = USA
+		}
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = operative_mission
+		mission = counter_intelligence
+		value = 300
+		num_operatives = 1
+		mission_target = GER
+	}
+}
+
+IRON_DAWN_GER_no_two_front_war = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+		NOT = { has_war_with = SOV }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = declare_war id = "SOV" value = -1000 }
+}

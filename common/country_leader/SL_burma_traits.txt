@@ -1,0 +1,662 @@
+### ==========================================================
+
+@tier3 = 10
+
+leader_traits = {
+
+	SL_advisor_chemist = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_chemist_desc
+		
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_crisis = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_crisis_desc
+		industry_free_repair_factor = 0.3
+		industry_repair_factor = 0.3
+		conversion_cost_civ_to_mil_factor = -0.3
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_economist = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_economist_desc
+		production_speed_industrial_complex_factor = 0.05 
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_electronics = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_electronics_desc
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_geologist = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_geologist_desc
+		local_resources_factor = 0.15
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_physicist = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_physicist_desc
+		research_speed_factor = 0.05
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	SL_advisor_royalasiatic = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_royalasiatic_desc
+		research_speed_factor = 0.025
+		neutrality_drift = 0.01
+		political_power_factor = -0.1	
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_rural = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_rural_desc
+		global_building_slots_factor = 0.25
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_advisor_urban = { 
+		sprite = 10
+		custom_modifier_tooltip = SL_advisor_urban_desc
+		global_building_slots = 1
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_air_tactician = {
+		sprite = 10
+		
+		experience_gain_air = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_air_theorist = {
+		sprite = 10
+		air_doctrine_cost_factor = -0.1
+		experience_gain_air_factor = 0.10	
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_army_tactician = {
+		sprite = 10	
+		experience_gain_army = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_army_theorist = {
+		sprite = 10	
+		land_doctrine_cost_factor = -0.1
+		experience_gain_army_factor = 0.1
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_bogyokeleader = {
+		random = no
+		political_power_factor = 0.10
+		stability_factor = 0.05
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_buddhist_monk = {
+		random = no
+		sprite = 12		
+		custom_modifier_tooltip = SL_buddhist_monk_desc		
+		political_power_factor = 0.10
+		hindutva_drift = 0.10
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_champion_of_defence = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_champion_of_defence_desc
+		production_speed_arms_factory_factor = 0.1
+		production_speed_dockyard_factor = 0.1
+		production_speed_bunker_factor = 0.1
+		production_speed_coastal_bunker_factor = 0.1
+		production_speed_anti_air_building_factor = 0.1	
+		political_power_factor = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_champion_of_industry = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_champion_of_industry_desc
+		production_speed_industrial_complex_factor = 0.1
+		production_speed_infrastructure_factor = 0.1
+		production_speed_rail_way_factor = 0.1
+		production_speed_synthetic_refinery_factor = 0.1
+		production_speed_fuel_silo_factor = 0.1
+		political_power_factor = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_communistrevolutionary = {
+		random = no
+		war_support_factor = 0.05
+		justify_war_goal_time = -0.10
+		communism_acceptance = 50
+		communism_drift = 0.01
+				
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_consensus_builder = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_consensus_builder_desc
+		political_power_factor = 0.10
+		stability_factor = 0.05
+		justify_war_goal_time = 0.10
+		trade_laws_cost_factor = 0.10
+		mobilization_laws_cost_factor = 0.10
+		economy_cost_factor = 0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_devoted_trotskyist = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_devoted_trotskyist_desc
+		political_power_factor = -0.10
+		stability_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_financial_genius = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_financial_genius_desc
+		consumer_goods_factor = -0.05
+		industrial_capacity_factory = 0.05
+		political_power_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_german_infra_advisor = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_german_infra_advisor_desc
+		
+		production_speed_infrastructure_factor = 0.1
+		production_speed_rail_way_factor = 0.1
+		production_speed_supply_node_factor = 0.1
+		political_power_factor = -0.1		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_imperial_admirer_02 = {
+		random = no
+		sprite = 12		
+		custom_modifier_tooltip = SL_imperial_admirer_02_desc		
+		neutrality_drift = 0.10
+		stability_factor = 0.05
+		
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_imperial_admirer_04 = {
+		random = no
+		sprite = 12		
+		custom_modifier_tooltip = SL_imperial_admirer_04_desc		
+		neutrality_drift = 0.10
+		weekly_manpower = 500 
+		
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_industrialist = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_industrialist_desc
+		production_speed_industrial_complex_factor = 0.10
+		production_factory_max_efficiency_factor = 0.10
+		political_power_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_infrastructure_wizard = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_infrastructure_wizard_desc
+		production_speed_rail_way_factor = 0.1
+		production_speed_infrastructure_factor = 0.1
+		production_speed_supply_node_factor = 0.1
+		political_power_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_infuential_landlord = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_infuential_landlord_desc
+		political_power_factor = 0.10
+		industrial_capacity_factory = 0.05
+		stability_factor = -0.05
+		production_factory_max_efficiency_factor = -0.05
+		
+
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_ironfist = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_ironfist_desc
+		drift_defence_factor = 0.10
+		stability_factor = -0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_islamic_cleric_03 = {
+		random = no
+		sprite = 12		
+		custom_modifier_tooltip = SL_islamic_cleric_03_desc				
+		research_speed_factor = 0.0250
+		islamic_drift = 0.10
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_labour_union_leader = {
+		random = no
+		sprite = 12		
+				
+		custom_modifier_tooltip = SL_labour_union_leader_desc
+		communism_drift = 0.10
+		production_speed_buildings_factor = 0.05
+		
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_labour_union_leader_02 = {
+		random = no
+		sprite = 12		
+				
+		custom_modifier_tooltip = SL_labour_union_leader_02_desc
+		communism_drift = 0.10
+		production_factory_max_efficiency_factor = 0.10
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_literary_torchbearer = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_literary_torchbearer_desc
+		political_power_factor = -0.05
+		research_speed_factor = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_majoritarian = {
+		random = no
+		political_power_factor = 0.15
+		stability_factor = -0.05
+				
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_minorityleader = {
+		random = no
+		political_power_factor = -0.10
+				
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_nationalist_hawk = {
+		random = no
+		sprite = 12		
+				
+		custom_modifier_tooltip = SL_nationalist_hawk_desc
+		nationalist_drift = 0.10
+		war_support_factor = 0.10
+		
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_nationalist_hawk_02 = {
+		random = no
+		sprite = 12		
+				
+		custom_modifier_tooltip = SL_nationalist_hawk_02_desc
+		nationalist_drift = 0.10
+		war_support_factor = 0.10
+		
+		
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_naval_tactician = {
+		sprite = 10
+		experience_gain_navy = 0.05
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_naval_theorist = {
+		sprite = 10
+		naval_doctrine_cost_factor = -0.1
+		experience_gain_navy_factor = 0.10
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_peacemaker = {
+		random = no
+		sprite = 13
+		justify_war_goal_time = 0.1
+		war_support_factor = -0.05
+		improve_relations_maintain_cost_factor = -0.5
+		trade_opinion_factor = 0.15
+		custom_modifier_tooltip = SL_peacemaker_desc
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_permanent_revolutionary = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_permanent_revolutionary_desc
+		political_power_factor = -0.05
+		stability_factor = -0.05
+		justify_war_goal_time = -0.20
+		trade_laws_cost_factor = -0.20
+		mobilization_laws_cost_factor = -0.20
+		economy_cost_factor = -0.20
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_political_pragmatist = {
+		random = no
+		sprite = 13
+		drift_defence_factor = -0.05
+		political_power_factor = 0.10
+		custom_modifier_tooltip = SL_political_pragmatist_desc
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_popular_leader = {
+		random = no
+		sprite = 12		
+		custom_modifier_tooltip = SL_popular_leader_desc		
+		
+		democratic_drift = 0.10
+		research_speed_factor = 0.025
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_popular_leader_02 = {
+		random = no
+		sprite = 12		
+				
+		custom_modifier_tooltip = SL_popular_leader_02_desc
+		democratic_drift = 0.10
+		stability_factor = 0.05
+
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	SL_rigid_ideologist = {
+		random = no
+		sprite = 13
+		drift_defence_factor = 0.10
+		political_power_factor = -0.05
+		custom_modifier_tooltip = SL_rigid_ideologist_desc
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_staff_trait_bogyoke = { 
+		sprite = 12
+		
+		training_time_army_factor = -0.15
+		mobilization_speed = 0.1		
+		army_attack_factor = 0.1
+		
+		
+		
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	SL_staff_trait_bomogyo = { 
+		sprite = 12
+		
+		army_speed_factor = 0.20		
+		out_of_supply_factor = -0.2
+		org_loss_when_moving = -0.2
+		
+		
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	SL_staff_trait_joe = { 
+		sprite = 12
+		experience_gain_army = 0.1
+		army_defence_factor = 0.1
+		planning_speed = 0.1
+		army_morale_factor = -0.05
+		
+		
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	SL_staff_trait_marauder = { 
+		sprite = 12
+		army_attack_factor = 0.10
+		breakthrough_factor = 0.20
+		initiative_factor = 0.3
+		
+		
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	SL_staunch_stalinist = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_staunch_stalinist_desc
+		political_power_factor = -0.10
+		industrial_capacity_factory = 0.05
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_subterfuge_specialist= {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_subterfuge_specialist_desc
+		political_power_factor = -0.05
+		foreign_subversive_activites = -0.20
+		intel_network_gain_factor = 0.20
+		justify_war_goal_time = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_technocrat = {
+		random = no
+		sprite = 10		
+		research_speed_factor = 0.05
+		political_power_factor = -0.10
+		custom_modifier_tooltip = SL_technocrat_desc
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_traditionalist = {
+		random = no
+		sprite = 13		
+		research_speed_factor = -0.025
+		political_power_factor = 0.15
+		custom_modifier_tooltip = SL_traditionalist_desc
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_union_leader = {
+		random = no
+		sprite = 10
+		custom_modifier_tooltip = SL_union_leader_desc
+		production_speed_industrial_complex_factor = -0.05
+		production_factory_max_efficiency_factor = -0.05
+		political_power_factor = 0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_velvet_glove = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_velvet_glove_desc
+		drift_defence_factor = -0.05
+		stability_factor = 0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+	SL_warmonger = {
+		random = no
+		sprite = 13
+		custom_modifier_tooltip = SL_warmonger_desc
+		justify_war_goal_time = -0.1
+		war_support_factor = 0.05
+		improve_relations_maintain_cost_factor = 0.5
+		trade_opinion_factor = -0.10
+		
+		ai_will_do = {
+			factor = 1
+		}
+	}
+
+}

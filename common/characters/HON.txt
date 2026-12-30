@@ -1,0 +1,1007 @@
+characters={
+	HON_tiburcio_carías_andino={
+		name="Tiburcio Carías Andino"
+		portraits={
+			civilian={
+				large="GFX_portrait_honduras_portrait_tiburcio_carias_andino"
+				small = "GFX_idea_HON_tiburicio_carias_andino_icon"
+			}
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Tiburcio_Carias_army.dds"
+			}			
+		}
+		country_leader={
+			ideology=despotism
+			traits = { VEN_firm_believer_in_authoritarian_rule JUNO_the_general_president anti_communist fascist_sympathies }			
+			expire="1965.1.1.1"
+			desc="HON_tiburcio_carias_andino_desc"
+			id=-1
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = HON_tiburcio_carías_andino
+			available = {
+				has_country_leader = {
+					character = HON_abraham_williams_calderon
+					ruling_only = yes
+				}
+			}
+			allowed  = {
+				original_tag = HON
+			}
+			traits  = {
+				ARG_minister_of_interior 
+			}
+		}		
+	}
+
+	HON_imperial_administration = {
+		name = "Administración Imperial Hondureña"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/HON/HON_honduran_imperial_administration_icon.png"
+			}
+		}
+		country_leader={
+			ideology=monarchism	
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+	HON_danielle_di_stable = {
+		name = "Danielle di Stable"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/HON/HON_danielle_di_stable_portrait.png"
+			}
+		}
+		country_leader={
+			ideology=monarchism
+			traits = { HON_dislikes_haiti }			
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+	HON_carlos_pio_habsburgo_borbon = {
+		name = "Carlos pio Hasburgo Borbon"
+		portraits={
+			civilian={
+				large="gfx/leaders/PRU/portrait_PRU_carlos_pio.png"
+			}
+		}
+	}
+
+	HON_collective_liberal_resistance = {
+		name = HON_collective_liberal_resistance_name
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/South America/EUYL_armed_civilians.dds"
+			}
+		}
+
+		country_leader = {
+			ideology = socialism
+			traits = {
+				BRA_disorganized_leadership
+			}
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+	HON_vicente_mejia_colindres = {
+		name = "Vicente Mejía Colindres"
+		portraits = {
+			civilian = {
+				large = "gfx/leaders/HON/portrait_HON_vicente_mejia_colindres.png"
+			}
+		}
+
+		country_leader = {
+			ideology = liberalism
+			traits = {
+				compassionate_commoner
+			}
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+
+	HON_manuel_calix_herrera={
+		name="Manuel Calix Herrera"
+		portraits={
+			civilian={
+				large="gfx/leaders/HON/portrait_HON_Manuel_Calix_Herrera.dds"
+			}
+		}
+		country_leader={
+			ideology=marxism
+			traits={ defender_of_the_peasantry CEA_very_low_public_support } ##communism was basically non-existant by the game's time in Honduras
+			expire="1965.1.1.12"
+			id=-1
+		}
+	}
+
+	HON_pedro_figueroa={
+		name="Pedro Figueroa"
+		portraits={
+			civilian={
+				large=GFX_portrait_Pedro_Figueroa
+			}
+		}
+		country_leader={
+			ideology=fascism_ideology
+			traits={ financial_expert }
+			expire="1953.1.1.12"
+			id=-1
+		}
+	}
+	
+	HON_abraham_williams_calderon={
+		name="Abraham Williams Calderon"	
+		portraits={
+			civilian = {
+				large="gfx/leaders/HON/portrait_HON_Abraham_Williams_Calderon.dds"
+				small="GFX_HON_abraham_williams_calderon"
+			}			
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Abraham_Williams_Calderon_Army.dds"
+				small="GFX_HON_abraham_williams_calderon_army"
+			}
+		}		
+		country_leader={
+			ideology = despotism
+			traits = {
+				VEN_military_officer HON_civil_engineer_leader
+			}
+			expire="1965.1.1.1"
+			id=-1
+		}			
+		advisor={
+			slot = political_advisor
+			idea_token = HON_abraham_williams_calderon
+			available = {
+				NOT = {
+					has_country_leader = {
+						character = HON_abraham_williams_calderon
+						ruling_only = yes
+					}
+				}
+			}
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				prince_of_terror 
+			}
+		}
+		corps_commander={
+			traits = { infantry_officer }
+			skill = 1
+			attack_skill = 1
+			defense_skill = 1
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
+
+	HON_sam_zemurray = {
+		name = "Sam Zemurray"
+		portraits = {
+			civilian = {
+				large=GFX_reborn_photo_HON_sam_zemurray
+				small="GFX_HON_sam_zemurray_icon"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = HON_sam_zemurray_idea
+			allowed  = {
+				original_tag = HON
+			}
+			available = {
+				has_completed_focus = HON_the_black_hand_of_zemurray
+				NOT = {
+					has_country_leader = {
+						character = HON_sam_zemurray
+						ruling_only = yes
+					}
+				}
+			}
+			traits = {
+				HON_elite_businessman 
+			}
+			can_be_fired = no
+
+			on_add = {
+				custom_effect_tooltip = CEA_unlock_decisions_for_zemurray_to_purchase_states_tt
+			}
+		}
+	}
+
+	HON_jose_lino_zuniga={
+		name="José Lino Zúñiga"
+		portraits={
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Jose_Lino_Zuñiga.dds"
+			}
+		}
+		corps_commander={
+			traits = { trait_cautious infantry_officer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
+	}
+
+	HON_salvador_cisneros = { ## TODO: Portrait (if possible)
+		name = "Salvador Cisneros"
+		portraits={
+			army = {
+				large="gfx/leaders/South America/Portrait_South_America_Generic_land_1.dds"
+			}
+		}
+		corps_commander= {
+			visible = {
+				NOT = {
+					has_country_flag = HON_cisnero_trigger_flag
+				}
+			}
+			traits = { career_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}
+
+	HON_jose_leon_castro = {
+		name ="José Leon Castro"
+		portraits = {
+			army = {
+				small = "GFX_idea_generic_army_south_america_1"
+				large = "gfx/leaders/HON/portrait_HON_Jose_Leon_Castro.dds"
+			}
+		}
+		corps_commander = {
+			traits = { jungle_rat adaptable }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 1
+			planning_skill = 2
+			logistics_skill = 1
+		}
+	}		
+
+	HON_jose_castro_lopez={
+		name="José Castro López"
+		portraits={
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Jose_Castro_Lopez.dds"
+			}
+		}
+		corps_commander={
+			traits = { brilliant_strategist infantry_officer war_hero }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}	
+
+	HON_francisco_martinez_funes={
+		name="Francisco Martínez Funes"
+		portraits={
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Francisco_Martinez_Funes.dds"
+				small = "GFX_idea_HON_francisco_martinez_funes_icon"
+			}
+		}
+		corps_commander={
+			traits = { militias_officer war_hero old_guard }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+		advisor={
+			slot = high_command
+			idea_token = HON_francisco_martinez_funes
+			ledger = army
+			allowed  = {
+				original_tag  = HON
+			}
+
+			cost = 100
+			
+			available = {
+				has_civil_war = no 
+			}
+			traits  = {
+				army_infantry_2
+			}
+			ai_will_do  = {
+				factor  = 1.000
+			}
+		}
+	}
+
+	HON_inocente_triminio_osorio={
+		name="Inocente Triminio Osorio"
+		portraits={
+			army = {
+				large="gfx/leaders/HON/portrait_HON_Inocente_Triminio_Osorio.dds"
+			}
+		}
+		corps_commander={
+			traits = { inflexible_strategist career_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
+	}	
+
+	HON_oswaldo_lopez_arellano={
+		name="Oswaldo López Arellano"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_south_america_3"
+			}
+		}		
+		advisor={
+			slot = high_command
+			idea_token = HON_oswaldo_lopez_arellano
+			ledger = navy
+				allowed = {
+				original_tag = HON
+			}
+			traits = {
+				navy_anti_submarine_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+			visible = {
+				date > 1940.1.1
+			}			
+		}
+	}
+
+	HON_carlos_vaupel_comeza={
+		name="Carlos Vaupel Comeza"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_south_america_2"
+			}
+		}		
+		advisor={
+			slot = navy_chief
+			idea_token = HON_carlos_vaupel_comeza
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				navy_chief_naval_aviation_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_neto_britto={
+		name="Neto Britto"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_south_america_4"
+			}
+		}		
+		advisor={
+			slot = high_command
+			idea_token = HON_neto_britto
+			ledger = army
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				army_cavalry_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_jose_zuniga_huete={ ## TODO: Portrait
+		name="José Zuñiga Huete"
+		portraits={
+			civilian = {
+				large = "gfx/leaders/HON/portrait_HON_jose_angel_zuniga.png"
+			}
+			army={
+				small="GFX_idea_HON_jose_angel_icon"
+			}
+		}		
+		advisor={
+			slot = army_chief
+			idea_token = HON_jose_zuniga_huete
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				army_chief_drill_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_teodore_alberto={
+		name="Teodore Alberto Orellana"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_south_america_1"
+			}
+		}		
+		advisor={
+			slot = high_command
+			idea_token = HON_teodore_alberto
+			ledger = navy
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				navy_naval_air_defense_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_rufio_villegas={
+		name="Rufio Villegas"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}		
+		advisor={
+			cost = 100		
+			slot = theorist
+			idea_token = HON_rufio_villegas
+			ledger = navy
+			allowed = {
+				original_tag = HON
+			}				
+			traits = {
+				naval_theorist
+			}
+		}
+	}
+
+	HON_carlos_molina_dejonje={
+		name="Carlos Molina Dejonje"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}		
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = HON_carlos_molina_dejonje
+			ledger = air
+				allowed = {
+					original_tag = HON
+				}			
+			traits = {
+				air_warfare_theorist
+			}
+		}
+	}
+
+	HON_didier_masson={
+		name="Didier Masson"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_south_america_3"
+			}
+		}		
+		advisor={
+			slot = air_chief
+			idea_token = HON_didier_masson
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				air_chief_ground_support_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_miguel_angel_sevilla={
+		name="Miguel Ángel Sevilla"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_south_america_2"
+			}
+		}		
+		advisor={
+			slot = air_chief
+			idea_token = HON_miguel_angel_sevilla
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				air_chief_all_weather_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_raimundo_stochler_garcia={
+		name="Raimundo Stochler Garcia"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_south_america_2"
+			}
+		}		
+		advisor={
+			slot = army_chief
+			idea_token = HON_raimundo_stochler_garcia
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				army_chief_defensive_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_juan_b_valladares={
+		name="Juan B. Valladares"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
+		}		
+		advisor={
+			cost = 100
+			slot = theorist
+			idea_token = HON_juan_b_valladares
+			ledger = army
+			allowed = {
+				original_tag = HON
+			}	
+			traits = {
+				military_theorist
+			}
+		}
+	}
+
+	HON_francisco_s_tapio_toro={
+		name="Francisco S. Tapio Toro"
+		portraits={
+			army={
+				small="GFX_idea_generic_navy_south_america_3"
+			}
+		}		
+		advisor={
+			slot = navy_chief
+			idea_token = HON_francisco_s_tapio_toro
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				navy_chief_commerce_raiding_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_enrique_doll_rojas={
+		name="Enrique Doll Rojas"
+		portraits={
+			army={
+				small="GFX_idea_generic_army_south_america_3"
+			}
+		}		
+		advisor={
+			slot = army_chief
+			idea_token = HON_enrique_doll_rojas
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				army_chief_morale_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_gustavo_schmidt={
+		name="Gustavo Schmidt"
+		portraits={
+			army={
+				small="GFX_idea_generic_air_south_america_2"
+			}
+		}		
+		advisor={
+			slot = high_command
+			idea_token = HON_gustavo_schmidt
+			ledger = air
+			allowed = {
+				original_tag = HON
+			}
+			traits = {
+				air_air_superiority_2
+			}
+			cost = 100
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	HON_carlos_alberto_ucles={
+		name="Carlos Alberto Ucles"
+		portraits={
+			army={
+				small="gfx/interface/ideas/EUYL/HON_carlos_alberto_ulces.dds"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_carlos_alberto_ucles
+			allowed  = {
+					original_tag  = HON
+				}
+			traits  = {
+				war_industrialist 
+			}
+		}
+	}
+
+	HON_humberto_michelleti_brown={
+		name="Humberto Michelleti Brown"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_2"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_humberto_michelleti_brown
+			allowed  = {
+					original_tag  = HON
+				}
+			traits  = {
+				quartermaster_general 
+			}
+		}
+	}
+
+	HON_jose_maria_casco={ #Ministro del Gabinete de Tiburcio Carias en 1936.
+		name="José Maria Casco"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_jose_maria_casco
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				ideological_crusader 
+			}
+			available = {
+				has_country_leader = {
+					ruling_only = yes
+					character = HON_tiburcio_carías_andino
+				}
+			}			
+		}
+	}
+
+	HON_alfredo_leon_gomez = { #En 1936 es electo en el Congreso Nacional como Contador en el Tribunal Superior de Cuentas.
+		name ="Alfredo Leon Gomez"
+		portraits = {
+			civilian = {
+				small = "GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}
+		advisor={
+			cost = 50
+			slot = political_advisor
+			idea_token = HON_alfredo_leon_gomez
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				economist
+			}
+			available = {
+				has_country_leader = {
+					ruling_only = yes
+					character = HON_tiburcio_carías_andino
+				}
+				has_completed_focus = HON_organize_the_cabinet
+			}			
+		}
+	}	
+
+	HON_silverio_lainez = { #Fue el segundo funcionario en asumir las Relaciones Exteriores en el régimen de Tiburcio Carías Andino.
+		name ="Silverio Lainez"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/EUYL/HON_silverio_lainez.dds"
+			}
+		}
+		advisor={
+			cost = 100
+			slot = political_advisor
+			idea_token = HON_silverio_lainez
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				JUNO_minister_of_foreign_affairs
+			}
+			available = {
+				has_country_leader = {
+					ruling_only = yes
+					character = HON_tiburcio_carías_andino
+				}
+				has_completed_focus = HON_organize_the_cabinet
+			}			
+		}
+	}	
+
+	HON_manuel_zuniga_huete={ #Medico y Politico Hondureño, Se dedicó con especial atención a estudios sobre la tuberculosis, el cáncer y la sífilis. 
+		name="Manuel Guillermo Zuñiga Huete"
+		portraits={
+			army={
+				small="gfx/interface/ideas/EUYL/HON_manuel_guillermo_zuniga_huete.dds"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_manuel_zuniga_huete
+			allowed  = {
+				original_tag  = HON
+			}
+			available = {
+				has_completed_focus = CEA_root_adjective_scholars
+			}
+			traits  = {
+				ICE_progressive_doctor 
+			}
+		}
+	}	
+
+	HON_tomas_alonso_brito={ #Magistrado en la Corte de Apelaciones de Tegucigalpa, en 1930 y como Presidente de la Corte Suprema de Justicia en 1936. Fue Rector de la Universidad Central de Honduras, entre 1947 y 1949.
+		name="Tomas Alonso Brito"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_tomas_alonso_brito
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				BRA_supreme_court_justice 
+			}
+		}
+	}		
+
+	HON_mariano_guevara_franco={ #es electo como Diputado a la Asamblea Nacional Constituyente. En 1926, durante el gobierno de Miguel Paz Baraona, fue nombrado Cónsul hondureño en Nueva York, cargo que terminaría en 1929. Posteriormente fue Subsecretario de Guerra, y Director General de Rentas, 1933-1945.
+		name="Mariano P. Guevara Franco"
+		portraits={
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_3"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_mariano_guevara_franco
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				BRA_democratic_engineer 
+			}
+		}
+	}	
+
+	HON_juan_galvez_duron={ #Ministro de Guerra y Marina 1933-1948 # TODO: Portrait
+		name="Juan Manuel Gálvez Durón"
+		portraits={
+			civilian = {
+				large = "gfx/leaders/South America/Portrait_South_America_Generic_3.dds"
+			}
+			army={
+				small="GFX_idea_generic_political_advisor_south_america_1"
+			}
+		}		
+		advisor={
+			cost = 75
+			slot = political_advisor
+			idea_token = HON_juan_galvez_duron
+			allowed  = {
+				original_tag  = HON
+			}
+			available = {
+				has_country_leader = {
+					ruling_only = yes
+					character = HON_tiburcio_carías_andino
+				}
+				has_completed_focus = HON_organize_the_cabinet
+			}
+			traits  = {
+				SWE_minister_of_defense 
+			}
+		}
+	}	
+
+	HON_felix_canales_salazar={
+		name="Felix Canales Salazar"
+		portraits={
+			army={
+				small="gfx/interface/ideas/EUYL/HON_felix_canales_salazar.dds"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_felix_canales_salazar
+			allowed  = {
+				original_tag  = HON
+			}
+			available = {
+				if = {
+					limit = {
+						has_country_leader = {
+							character = HON_tiburcio_carías_andino
+						}
+					}
+					custom_trigger_tooltip = {
+						tooltip = HON_control_over_nation_above_95_tt
+						check_variable = {
+							HON_control_over_nation_var > 95
+						}
+					}
+				}
+				else = {
+					has_stability > 0.49
+				}
+			}
+			traits  = {
+				silent_workhorse 
+			}
+		}
+	}
+
+	HON_rafael_medina_raudales={
+		name="Rafael Medina Raudales"
+		portraits={
+			army={
+				small="gfx/interface/ideas/EUYL/HON_rafael_medina_raudales.dds"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_rafael_medina_raudales
+			available = {
+				has_completed_focus = HON_gain_quorom_in_congress
+			}
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				sharp_tongued_lawyer SWI_pragmatic_democrat 
+			}
+		}
+	}	
+
+	HON_lucas_paredes_murillo={
+		name="Lucas Paredes Murillo"
+		portraits={
+			army={
+				small="gfx/interface/ideas/EUYL/HON_lucas_paredes_murillo.dds"
+			}
+		}		
+		advisor={
+			slot = political_advisor
+			idea_token = HON_lucas_paredes_murillo
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				liberal_journalist
+			}
+		}
+	}	
+	
+	HON_alfonso_guillen_zelaya = {
+		name ="Alfonso Guillen Zelaya"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/EUYL/HON_alfonso_guillen_zelaya.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = HON_alfonso_guillen_zelaya
+			allowed  = {
+				original_tag  = HON
+			}
+			available = {
+				has_completed_focus = HON_communism_to_the_masses
+			}
+			traits  = {
+				socialist_writer
+			}
+		}
+	}	
+
+	HON_zoila_hidalgo = { #Presidenta del Frente Femenino Hondureño Por Legalidad en 1948
+		name ="Zoila Hidalgo"
+		portraits = {
+			civilian = {
+				small = "gfx/interface/ideas/idea_generic_political_advisor_female_south_america.dds"
+			}
+		}
+		advisor={
+			slot = political_advisor
+			idea_token = HON_zoila_hidalgo
+			allowed  = {
+				original_tag  = HON
+			}
+			traits  = {
+				JUNO_radical_suffragette
+			}
+			available = {
+                has_government = democratic
+			}			
+		}
+	}	
+}

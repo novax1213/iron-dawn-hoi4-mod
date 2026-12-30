@@ -1,0 +1,36 @@
+BEL_monarchist_decisions_category = {
+
+	IRON_DAWN_BEL_propagandise_neutrality = {
+		icon = generic_political_discourse
+
+		available = {
+		}
+
+		visible = {
+			NOT = { has_completed_focus = BEL_the_kingdom_of_belgium }
+		}
+
+		modifier = {
+			political_power_cost = 0.15
+		}
+
+		days_remove = 30
+		days_re_enable = 10
+		cost = 50
+
+		remove_effect = {
+			add_popularity = {
+				ideology = neutrality
+				popularity = 0.15
+			}
+		}
+
+		ai_will_do = {
+			base = 1
+			modifier = {
+				NOT = { has_government = neutrality }
+				factor = 0
+			}
+		}
+	}
+}

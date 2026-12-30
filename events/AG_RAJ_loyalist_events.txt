@@ -1,0 +1,56 @@
+# Iron Dawn: events of the British loyalist path (India)
+add_namespace = iron_dawn_raj_loyal
+
+# Britain: India asks the Admiralty for ships (FROM = India)
+country_event = {
+	id = iron_dawn_raj_loyal.1
+	title = iron_dawn_raj_loyal.1.t
+	desc = iron_dawn_raj_loyal.1.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_raj_loyal.1.a
+		ai_chance = { factor = 75 }
+		transfer_ship = { type = heavy_cruiser target = FROM exclude_refitting = yes }
+		transfer_ship = { type = light_cruiser target = FROM exclude_refitting = yes }
+		transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+		transfer_ship = { type = destroyer target = FROM exclude_refitting = yes }
+		FROM = { country_event = { id = iron_dawn_raj_loyal.2 hours = 6 } }
+	}
+
+	option = {
+		name = iron_dawn_raj_loyal.1.b
+		ai_chance = { factor = 25 }
+		FROM = { country_event = { id = iron_dawn_raj_loyal.3 hours = 6 } }
+	}
+}
+
+# India: the Admiralty agrees
+country_event = {
+	id = iron_dawn_raj_loyal.2
+	title = iron_dawn_raj_loyal.2.t
+	desc = iron_dawn_raj_loyal.2.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_raj_loyal.2.a
+		navy_experience = 10
+	}
+}
+
+# India: the Admiralty refuses
+country_event = {
+	id = iron_dawn_raj_loyal.3
+	title = iron_dawn_raj_loyal.3.t
+	desc = iron_dawn_raj_loyal.3.d
+	picture = GFX_report_event_ast_navy
+	is_triggered_only = yes
+
+	option = {
+		name = iron_dawn_raj_loyal.3.a
+		navy_experience = 25
+		add_tech_bonus = { name = IRON_DAWN_RAJ_admiralty_refused bonus = 0.5 uses = 1 category = dd_tech }
+	}
+}

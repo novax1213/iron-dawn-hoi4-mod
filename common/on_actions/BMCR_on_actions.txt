@@ -1,0 +1,75 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_on_actions.txt
+# ================================================================
+
+on_actions = {
+
+    on_startup = {
+        effect = {
+            every_country = {
+                if = {
+					limit = { tag = GER }
+					BMCR_se_update_all = yes
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = BMCR_ev.1 days = 1 }
+						country_event = { id = BMCR_ev.1 days = 2 }
+						country_event = { id = BMCR_ev.1 days = 3 }
+						country_event = { id = BMCR_ev.1 days = 4 }
+						country_event = { id = BMCR_ev.1 days = 5 }
+						country_event = { id = BMCR_ev.1 days = 6 }
+					}
+                }
+				else = {
+					if = {
+						limit = { has_dynamic_modifier = { modifier = BMCR_resource_modifier } }
+						remove_dynamic_modifier = { modifier = BMCR_resource_modifier }
+					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier } }
+						remove_dynamic_modifier = { modifier = BMCR_steel_shortage_modifier }
+					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier } }
+						remove_dynamic_modifier = { modifier = BMCR_chrom_shortage_modifier }
+					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier } }
+						remove_dynamic_modifier = { modifier = BMCR_oil_shortage_modifier }
+					}
+					if = {
+						limit = { has_dynamic_modifier = { modifier = BMCR_rationing_modifier } }
+						remove_dynamic_modifier = { modifier = BMCR_rationing_modifier }
+					}
+					clr_country_flag = BMCR_rationing_active
+				}
+            }
+        }
+    }
+
+    on_weekly = {
+        effect = {
+            if = {
+				limit = { tag = GER }
+				if = {
+					limit = { is_ai = yes }
+					BMCR_se_update_all = yes
+				}
+				else = {
+					BMCR_se_update_all = yes
+					country_event = { id = BMCR_ev.1 days = 1 }
+					country_event = { id = BMCR_ev.1 days = 2 }
+					country_event = { id = BMCR_ev.1 days = 3 }
+					country_event = { id = BMCR_ev.1 days = 4 }
+					country_event = { id = BMCR_ev.1 days = 5 }
+					country_event = { id = BMCR_ev.1 days = 6 }
+				}
+            }
+			else = {
+				# Existing saves may still contain BMCR modifiers on other nations.
+				BMCR_se_cleanup_non_germany = yes
+			}
+        }
+    }
+}

@@ -1,0 +1,32 @@
+# ================================================================
+# BETTER MECHANICS: CIVILIAN RESOURCES
+# BMCR_categories.txt
+# ================================================================
+
+BMCR_resources_category = {
+	allowed = { original_tag = GER }
+    icon = GFX_decision_category_generic_industry
+
+    visible = {
+		tag = GER
+        num_of_civilian_factories > 15
+        NOT = { has_completed_focus = GER_prioritize_economic_growth }
+        NOT = { has_completed_focus = GER_autarky_achieved }
+    }
+
+    visible_when_empty = yes
+    priority = 1000
+}
+
+BMCR_rationing_category = {
+	allowed = { original_tag = GER }
+    icon = GFX_decision_category_generic_prospect_for_resources
+
+    visible = {
+        tag = GER
+        NOT = { has_completed_focus = GER_prioritize_economic_growth }
+    }
+
+    visible_when_empty = yes
+    priority = 999
+}

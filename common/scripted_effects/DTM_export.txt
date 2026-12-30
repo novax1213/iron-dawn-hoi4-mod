@@ -1,0 +1,1178 @@
+# ============================================================================
+# Division Template Manager - Template Export
+# A designer-style 5x5 matrix + support column builds a composition; Export
+# writes two lines to logs/game.log: an uppercase marker line, then the strict
+# v1 line itself with no prefix (loc points users at the marker text).
+#
+# Data model:
+#   dtm_exp_grid      - 25 cells, row-major (row*5+col); line type id or -1
+#   dtm_exp_cellstate - display state: type id / -2 plus / -1 lock
+#   dtm_exp_supslots  - 5 support slots, type id or -1 (gap-free)
+#   dtm_exp_regslots  - 5 regimental-support slots, one per column; id or -1.
+#                       Only valid on columns with 3+ compatible battalions.
+#   dtm_exp_regstate  - display state: type id / -2 plus / -1 lock
+#   dtm_exp_cellbgf/supbgf/regbgf - slot background frames (Designer uses frame 1 for every displayed state)
+#   dtm_exp_brush / _kind - selected palette id / 0 line, 1 support, 2 regimental
+#   dtm_exp_line/sup/reg - scratch per-type counts used by the army scan
+#   dtm_exp_export_cat/stage, dtm_exp_name_a/b, dtm_exp_desc, dtm_exp_icon
+#                     - exported metadata (icon = GFX_div_templ_<n>_large id,
+#                       or -1 = Default: auto counter icon / category icon in UI)
+#
+# Stable unit IDs are authored only in tools/data/DTM_catalog.psd1 and rendered
+# to docs/generated_catalog.md. Published v1 IDs are append-only.
+# ============================================================================
+
+# Static tables + per-country Designer state. Idempotent.
+DTM_exp_init = {
+	DTM_catalog_init_tables = yes
+	if = {
+		limit = { NOT = { check_variable = { dtm_exp_ready = 1 } } }
+		set_variable = { dtm_exp_show_special = 0 }
+		DTM_exp_clear = yes
+		set_variable = { dtm_exp_ready = 1 }
+	}
+	if = {
+		limit = { NOT = { check_variable = { dtm_exp_icon_init = 1 } } }
+		set_variable = { dtm_exp_icon = -1 }
+		set_variable = { dtm_exp_icon_init = 1 }
+	}
+	DTM_exp_update_export_settings = yes
+	if = {
+		limit = { OR = { check_variable = { dtm_exp_line_filter < 1 } check_variable = { dtm_exp_line_filter > 5 } } }
+		set_variable = { dtm_exp_line_filter = 3 }
+	}
+	if = {
+		limit = { OR = { check_variable = { dtm_exp_aux_tab < 1 } check_variable = { dtm_exp_aux_tab > 2 } } }
+		set_variable = { dtm_exp_aux_tab = 1 }
+	}
+	DTM_exp_build_palette = yes
+	set_variable = { dtm_exp_source_open = 0 }
+	set_variable = { dtm_exp_form_open = 0 }
+	DTM_exp_recalc = yes
+}
+
+# Keeps exported display metadata within the strict v1 ranges.
+DTM_exp_update_export_settings = {
+	if = { limit = { OR = { check_variable = { dtm_exp_export_cat < 1 } check_variable = { dtm_exp_export_cat > 5 } } } set_variable = { dtm_exp_export_cat = 1 } }
+	if = { limit = { OR = { check_variable = { dtm_exp_export_stage < 1 } check_variable = { dtm_exp_export_stage > 3 } } } set_variable = { dtm_exp_export_stage = 1 } }
+	if = { limit = { OR = { check_variable = { dtm_exp_name_a < 0 } check_variable = { dtm_exp_name_a > 25 } } } set_variable = { dtm_exp_name_a = 0 } }
+	if = { limit = { OR = { check_variable = { dtm_exp_name_b < 1 } check_variable = { dtm_exp_name_b > 27 } } } set_variable = { dtm_exp_name_b = 1 } }
+	if = { limit = { OR = { check_variable = { dtm_exp_desc < 0 } check_variable = { dtm_exp_desc > 20 } } } set_variable = { dtm_exp_desc = 0 } }
+	if = {
+		limit = { NOT = { OR = { check_variable = { dtm_exp_icon = -1 } AND = { check_variable = { dtm_exp_icon > -1 } check_variable = { dtm_exp_icon < 44 } } AND = { check_variable = { dtm_exp_icon > 64 } check_variable = { dtm_exp_icon < 122 } } } } }
+		set_variable = { dtm_exp_icon = -1 }
+	}
+}
+
+# --- export settings form (popup shown by the Export button) -----------------
+
+DTM_exp_form_open_do = {
+	DTM_exp_update_export_settings = yes
+	set_variable = { dtm_exp_source_open = 0 }
+	set_variable = { dtm_exp_form_open = 1 }
+	DTM_exp_form_frames = yes
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+DTM_exp_form_close_do = {
+	set_variable = { dtm_exp_form_open = 0 }
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Highlight the selected row of each scrollable picker (frame 2 = selected),
+# mirroring DTM_update_pal_frames. Rebuilt on open and on every row click.
+DTM_exp_form_frames = {
+	clear_array = dtm_exp_na_frames
+	for_each_loop = {
+		array = global.dtm_exp_na_ids
+		if = {
+			limit = { check_variable = { v = dtm_exp_name_a } }
+			add_to_array = { dtm_exp_na_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_exp_na_frames = 1 }
+		}
+	}
+	clear_array = dtm_exp_nb_frames
+	for_each_loop = {
+		array = global.dtm_exp_nb_ids
+		if = {
+			limit = { check_variable = { v = dtm_exp_name_b } }
+			add_to_array = { dtm_exp_nb_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_exp_nb_frames = 1 }
+		}
+	}
+	clear_array = dtm_exp_desc_frames
+	for_each_loop = {
+		array = global.dtm_exp_desc_ids
+		if = {
+			limit = { check_variable = { v = dtm_exp_desc } }
+			add_to_array = { dtm_exp_desc_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_exp_desc_frames = 1 }
+		}
+	}
+	# emblem cells use the designer subunit plate, whose frames are inverted
+	# relative to the sort buttons: 1 = boxed (selected), 2 = flat plate
+	clear_array = dtm_exp_icon_frames
+	for_each_loop = {
+		array = global.dtm_exp_icon_ids
+		if = {
+			limit = { check_variable = { v = dtm_exp_icon } }
+			add_to_array = { dtm_exp_icon_frames = 1 }
+		}
+		else = {
+			add_to_array = { dtm_exp_icon_frames = 2 }
+		}
+	}
+	# type (5) and stage (3) toggle-button highlight arrays (frame 2 = selected)
+	clear_array = dtm_exp_cat_frames
+	resize_array = { array = dtm_exp_cat_frames size = 5 value = 1 }
+	set_temp_variable = { dtm_exp_fi = dtm_exp_export_cat }
+	subtract_from_temp_variable = { dtm_exp_fi = 1 }
+	set_variable = { dtm_exp_cat_frames^dtm_exp_fi = 2 }
+	clear_array = dtm_exp_stage_frames
+	resize_array = { array = dtm_exp_stage_frames size = 3 value = 1 }
+	set_temp_variable = { dtm_exp_fi = dtm_exp_export_stage }
+	subtract_from_temp_variable = { dtm_exp_fi = 1 }
+	set_variable = { dtm_exp_stage_frames^dtm_exp_fi = 2 }
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Direct-set pickers for the type/stage toggle-button rows.
+DTM_exp_set_cat = {
+	set_variable = { dtm_exp_export_cat = dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+DTM_exp_set_stage = {
+	set_variable = { dtm_exp_export_stage = dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+# Row-pick effects (dtm_exp_pick_idx = clicked row index into the id array).
+DTM_exp_pick_name_a = {
+	set_variable = { dtm_exp_name_a = global.dtm_exp_na_ids^dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+DTM_exp_pick_name_b = {
+	set_variable = { dtm_exp_name_b = global.dtm_exp_nb_ids^dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+DTM_exp_pick_desc = {
+	set_variable = { dtm_exp_desc = global.dtm_exp_desc_ids^dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+DTM_exp_pick_icon = {
+	set_variable = { dtm_exp_icon = global.dtm_exp_icon_ids^dtm_exp_pick_idx }
+	DTM_exp_form_frames = yes
+}
+
+# Vanilla 1.19 regimental support rules are driven by battalion group. DTM
+# stores compact ids, so keep the group map here beside the editor validator.
+DTM_exp_line_group = {
+	set_temp_variable = { dtm_line_type = dtm_exp_line_t }
+	DTM_catalog_line_group = yes
+	set_temp_variable = { dtm_exp_line_group = dtm_line_group }
+}
+
+DTM_exp_reg_allows_group = {
+	set_temp_variable = { dtm_reg_type = dtm_exp_reg_candidate }
+	set_temp_variable = { dtm_line_group = dtm_exp_line_group }
+	DTM_catalog_reg_allows_group = yes
+	set_temp_variable = { dtm_exp_reg_group_ok = dtm_reg_group_ok }
+}
+DTM_exp_count_reg_column = {
+	set_temp_variable = { dtm_exp_col_count = 0 }
+	set_temp_variable = { dtm_exp_row = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_exp_row < 5 } }
+		set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+		multiply_temp_variable = { dtm_exp_idx = 5 }
+		add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+		if = {
+			limit = { check_variable = { dtm_exp_grid^dtm_exp_idx > -1 } }
+			add_to_temp_variable = { dtm_exp_col_count = 1 }
+		}
+		add_to_temp_variable = { dtm_exp_row = 1 }
+	}
+}
+
+DTM_exp_reg_column_valid = {
+	set_temp_variable = { dtm_exp_reg_ok = 0 }
+	set_temp_variable = { dtm_exp_col_bad = 0 }
+	DTM_exp_count_reg_column = yes
+	if = {
+		limit = {
+			check_variable = { dtm_exp_reg_candidate > -1 }
+			check_variable = { dtm_exp_col_count > 2 }
+		}
+		set_temp_variable = { dtm_exp_row = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_row < 5 } }
+			set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+			multiply_temp_variable = { dtm_exp_idx = 5 }
+			add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+			set_temp_variable = { dtm_exp_line_t = dtm_exp_grid^dtm_exp_idx }
+			if = {
+				limit = { check_variable = { dtm_exp_line_t > -1 } }
+				DTM_exp_line_group = yes
+				DTM_exp_reg_allows_group = yes
+				if = {
+					limit = { check_variable = { dtm_exp_reg_group_ok = 0 } }
+					set_temp_variable = { dtm_exp_col_bad = 1 }
+				}
+			}
+			add_to_temp_variable = { dtm_exp_row = 1 }
+		}
+		if = {
+			limit = { check_variable = { dtm_exp_col_bad = 0 } }
+			set_temp_variable = { dtm_exp_reg_ok = 1 }
+		}
+	}
+}
+
+DTM_exp_column_is_open = {
+	set_temp_variable = { dtm_exp_col_open = 0 }
+	if = {
+		limit = { check_variable = { dtm_exp_col = 0 } }
+		set_temp_variable = { dtm_exp_col_open = 1 }
+	}
+	else = {
+		set_temp_variable = { dtm_exp_prev_col = dtm_exp_col }
+		subtract_from_temp_variable = { dtm_exp_prev_col = 1 }
+		if = {
+			limit = { check_variable = { dtm_exp_grid^dtm_exp_prev_col > -1 } }
+			set_temp_variable = { dtm_exp_col_open = 1 }
+		}
+	}
+}
+
+DTM_exp_line_column_valid = {
+	set_temp_variable = { dtm_exp_line_ok = 0 }
+	set_temp_variable = { dtm_exp_col_bad = 0 }
+	set_temp_variable = { dtm_exp_line_t = dtm_exp_line_candidate }
+	DTM_exp_line_group = yes
+	set_temp_variable = { dtm_exp_candidate_group = dtm_exp_line_group }
+	if = {
+		limit = { check_variable = { dtm_exp_candidate_group > -1 } }
+		set_temp_variable = { dtm_exp_lcv_row = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_lcv_row < 5 } }
+			set_temp_variable = { dtm_exp_lcv_idx = dtm_exp_lcv_row }
+			multiply_temp_variable = { dtm_exp_lcv_idx = 5 }
+			add_to_temp_variable = { dtm_exp_lcv_idx = dtm_exp_col }
+			if = {
+				limit = {
+					check_variable = { dtm_exp_grid^dtm_exp_lcv_idx > -1 }
+					NOT = { check_variable = { dtm_exp_lcv_idx = dtm_exp_skip_idx } }
+				}
+				set_temp_variable = { dtm_exp_line_t = dtm_exp_grid^dtm_exp_lcv_idx }
+				DTM_exp_line_group = yes
+				if = {
+					limit = { NOT = { check_variable = { dtm_exp_line_group = dtm_exp_candidate_group } } }
+					set_temp_variable = { dtm_exp_col_bad = 1 }
+				}
+			}
+			add_to_temp_variable = { dtm_exp_lcv_row = 1 }
+		}
+		if = {
+			limit = { check_variable = { dtm_exp_col_bad = 0 } }
+			set_temp_variable = { dtm_exp_line_ok = 1 }
+		}
+	}
+}
+
+DTM_exp_compact_columns = {
+	set_temp_variable = { dtm_exp_pass = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_exp_pass < 5 } }
+		set_temp_variable = { dtm_exp_col = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_col < 4 } }
+			set_temp_variable = { dtm_exp_next_col = dtm_exp_col }
+			add_to_temp_variable = { dtm_exp_next_col = 1 }
+			if = {
+				limit = {
+					check_variable = { dtm_exp_grid^dtm_exp_col = -1 }
+					check_variable = { dtm_exp_grid^dtm_exp_next_col > -1 }
+				}
+				set_temp_variable = { dtm_exp_row = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { dtm_exp_row < 5 } }
+					set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+					multiply_temp_variable = { dtm_exp_idx = 5 }
+					add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+					set_temp_variable = { dtm_exp_next_idx = dtm_exp_idx }
+					add_to_temp_variable = { dtm_exp_next_idx = 1 }
+					set_variable = { dtm_exp_grid^dtm_exp_idx = dtm_exp_grid^dtm_exp_next_idx }
+					set_variable = { dtm_exp_grid^dtm_exp_next_idx = -1 }
+					add_to_temp_variable = { dtm_exp_row = 1 }
+				}
+				set_variable = { dtm_exp_regslots^dtm_exp_col = dtm_exp_regslots^dtm_exp_next_col }
+				set_variable = { dtm_exp_regslots^dtm_exp_next_col = -1 }
+			}
+			add_to_temp_variable = { dtm_exp_col = 1 }
+		}
+		add_to_temp_variable = { dtm_exp_pass = 1 }
+	}
+}
+
+# Recomputes totals, base stats and the +/lock display states.
+DTM_exp_recalc = {
+	DTM_clear_tech_errors = yes
+	DTM_exp_compact_columns = yes
+	set_variable = { dtm_exp_bats = 0 }
+	set_variable = { dtm_exp_width = 0 }
+	set_variable = { dtm_exp_sups = 0 }
+	set_variable = { dtm_exp_hp = 0 }
+	set_temp_variable = { dtm_exp_orgsum = 0 }
+	for_each_loop = {
+		array = global.dtm_exp_cell_ids
+		set_temp_variable = { dtm_exp_t = dtm_exp_grid^v }
+		if = {
+			limit = { check_variable = { dtm_exp_t > -1 } }
+			add_to_variable = { dtm_exp_bats = 1 }
+			add_to_variable = { dtm_exp_width = global.dtm_exp_line_w^dtm_exp_t }
+			add_to_variable = { dtm_exp_hp = global.dtm_exp_hp_l^dtm_exp_t }
+			add_to_temp_variable = { dtm_exp_orgsum = global.dtm_exp_org_l^dtm_exp_t }
+		}
+	}
+	for_each_loop = {
+		array = global.dtm_exp_supslot_ids
+		set_temp_variable = { dtm_exp_t = dtm_exp_supslots^v }
+		if = {
+			limit = { check_variable = { dtm_exp_t > -1 } }
+			add_to_variable = { dtm_exp_sups = 1 }
+			add_to_variable = { dtm_exp_hp = global.dtm_exp_hp_s^dtm_exp_t }
+			add_to_temp_variable = { dtm_exp_orgsum = global.dtm_exp_org_s^dtm_exp_t }
+		}
+	}
+	# A regimental slot only stays filled while the column still satisfies the
+	# native count and allowed_battalion_groups rules.
+	set_temp_variable = { dtm_exp_col = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_exp_col < 5 } }
+		set_temp_variable = { dtm_exp_reg_candidate = dtm_exp_regslots^dtm_exp_col }
+		if = {
+			limit = { check_variable = { dtm_exp_reg_candidate > -1 } }
+			DTM_exp_reg_column_valid = yes
+			if = {
+				limit = { check_variable = { dtm_exp_reg_ok = 0 } }
+				set_variable = { dtm_exp_regslots^dtm_exp_col = -1 }
+			}
+		}
+		add_to_temp_variable = { dtm_exp_col = 1 }
+	}
+	set_variable = { dtm_exp_regs = 0 }
+	for_each_loop = {
+		array = global.dtm_exp_supslot_ids
+		set_temp_variable = { dtm_exp_t = dtm_exp_regslots^v }
+		if = {
+			limit = { check_variable = { dtm_exp_t > -1 } }
+			add_to_variable = { dtm_exp_regs = 1 }
+			add_to_variable = { dtm_exp_hp = global.dtm_exp_hp_r^dtm_exp_t }
+			add_to_temp_variable = { dtm_exp_orgsum = global.dtm_exp_org_r^dtm_exp_t }
+		}
+	}
+	# average organization over all battalions + support companies + regimental
+	set_variable = { dtm_exp_org = 0 }
+	set_temp_variable = { dtm_exp_units = dtm_exp_bats }
+	add_to_temp_variable = { dtm_exp_units = dtm_exp_sups }
+	add_to_temp_variable = { dtm_exp_units = dtm_exp_regs }
+	if = {
+		limit = { check_variable = { dtm_exp_units > 0 } }
+		set_variable = { dtm_exp_org = dtm_exp_orgsum }
+		divide_variable = { dtm_exp_org = dtm_exp_units }
+	}
+	set_variable = { dtm_exp_cost = dtm_exp_bats }
+	multiply_variable = { dtm_exp_cost = 5 }
+	set_temp_variable = { dtm_exp_support_cost = dtm_exp_sups }
+	multiply_temp_variable = { dtm_exp_support_cost = 10 }
+	add_to_variable = { dtm_exp_cost = dtm_exp_support_cost }
+	set_temp_variable = { dtm_exp_reg_cost = dtm_exp_regs }
+	multiply_temp_variable = { dtm_exp_reg_cost = 5 }
+	add_to_variable = { dtm_exp_cost = dtm_exp_reg_cost }
+	# display states: filled = type id, next free slot per column = -2 (plus),
+	# deeper empty slots = -1 (lock)
+	clear_array = dtm_exp_cellstate
+	resize_array = { array = dtm_exp_cellstate size = 25 value = -1 }
+	set_temp_variable = { dtm_exp_col = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_exp_col < 5 } }
+		set_temp_variable = { dtm_exp_plus_done = 0 }
+		set_temp_variable = { dtm_exp_row = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_row < 5 } }
+			set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+			multiply_temp_variable = { dtm_exp_idx = 5 }
+			add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+			set_temp_variable = { dtm_exp_t = dtm_exp_grid^dtm_exp_idx }
+			if = {
+				limit = { check_variable = { dtm_exp_t > -1 } }
+				set_variable = { dtm_exp_cellstate^dtm_exp_idx = dtm_exp_t }
+			}
+			else_if = {
+				limit = { check_variable = { dtm_exp_plus_done = 0 } }
+				set_temp_variable = { dtm_exp_show_cell_plus = 1 }
+				DTM_exp_column_is_open = yes
+				if = {
+					limit = { check_variable = { dtm_exp_col_open = 0 } }
+					set_temp_variable = { dtm_exp_show_cell_plus = 0 }
+				}
+				if = {
+					limit = { check_variable = { dtm_exp_brush_kind = 0 } }
+					set_temp_variable = { dtm_exp_line_candidate = dtm_exp_brush }
+					set_temp_variable = { dtm_exp_skip_idx = -1 }
+					DTM_exp_line_column_valid = yes
+					if = {
+						limit = { check_variable = { dtm_exp_line_ok = 0 } }
+						set_temp_variable = { dtm_exp_show_cell_plus = 0 }
+					}
+				}
+				if = {
+					limit = { check_variable = { dtm_exp_show_cell_plus = 1 } }
+					set_variable = { dtm_exp_cellstate^dtm_exp_idx = -2 }
+				}
+				set_temp_variable = { dtm_exp_plus_done = 1 }
+			}
+			add_to_temp_variable = { dtm_exp_row = 1 }
+		}
+		add_to_temp_variable = { dtm_exp_col = 1 }
+	}
+	clear_array = dtm_exp_supstate
+	resize_array = { array = dtm_exp_supstate size = 5 value = -1 }
+	set_temp_variable = { dtm_exp_plus_done = 0 }
+	for_each_loop = {
+		array = global.dtm_exp_supslot_ids
+		set_temp_variable = { dtm_exp_t = dtm_exp_supslots^v }
+		if = {
+			limit = { check_variable = { dtm_exp_t > -1 } }
+			set_variable = { dtm_exp_supstate^v = dtm_exp_t }
+		}
+		else_if = {
+			limit = { check_variable = { dtm_exp_plus_done = 0 } }
+			set_variable = { dtm_exp_supstate^v = -2 }
+			set_temp_variable = { dtm_exp_plus_done = 1 }
+		}
+	}
+	# regimental slot display state: filled = type id, empty on a 3+ battalion
+	# column = -2 (plus), otherwise -1 (lock).
+	clear_array = dtm_exp_regstate
+	resize_array = { array = dtm_exp_regstate size = 5 value = -1 }
+	set_temp_variable = { dtm_exp_col = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_exp_col < 5 } }
+		DTM_exp_count_reg_column = yes
+		set_temp_variable = { dtm_exp_t = dtm_exp_regslots^dtm_exp_col }
+		if = {
+			limit = { check_variable = { dtm_exp_t > -1 } }
+			set_variable = { dtm_exp_regstate^dtm_exp_col = dtm_exp_t }
+		}
+		else_if = {
+			limit = { check_variable = { dtm_exp_col_count > 2 } }
+			set_temp_variable = { dtm_exp_show_reg_plus = 1 }
+			if = {
+				limit = { check_variable = { dtm_exp_brush_kind = 2 } }
+				set_temp_variable = { dtm_exp_reg_candidate = dtm_exp_brush }
+				DTM_exp_reg_column_valid = yes
+				if = {
+					limit = { check_variable = { dtm_exp_reg_ok = 0 } }
+					set_temp_variable = { dtm_exp_show_reg_plus = 0 }
+				}
+			}
+			if = {
+				limit = { check_variable = { dtm_exp_show_reg_plus = 1 } }
+				set_variable = { dtm_exp_regstate^dtm_exp_col = -2 }
+			}
+		}
+		add_to_temp_variable = { dtm_exp_col = 1 }
+	}
+	# Slot background frames: every displayed Designer state uses the same boxed
+	# frame so plus and lock cells match occupied cells.
+	clear_array = dtm_exp_cellbgf
+	for_each_loop = {
+		array = dtm_exp_cellstate
+		add_to_array = { dtm_exp_cellbgf = 1 }
+	}
+	clear_array = dtm_exp_supbgf
+	for_each_loop = {
+		array = dtm_exp_supstate
+		add_to_array = { dtm_exp_supbgf = 1 }
+	}
+	clear_array = dtm_exp_regbgf
+	for_each_loop = {
+		array = dtm_exp_regstate
+		add_to_array = { dtm_exp_regbgf = 1 }
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Resets the builder: empty grid, no supports, no regimental support.
+DTM_exp_clear = {
+	clear_array = dtm_exp_grid
+	for_each_loop = {
+		array = global.dtm_exp_cell_ids
+		add_to_array = { dtm_exp_grid = -1 }
+	}
+	clear_array = dtm_exp_supslots
+	for_each_loop = {
+		array = global.dtm_exp_supslot_ids
+		add_to_array = { dtm_exp_supslots = -1 }
+	}
+	clear_array = dtm_exp_regslots
+	resize_array = { array = dtm_exp_regslots size = 5 value = -1 }
+	clear_array = dtm_exp_line
+	for_each_loop = { array = global.dtm_exp_line_ids add_to_array = { dtm_exp_line = 0 } }
+	clear_array = dtm_exp_sup
+	for_each_loop = { array = global.dtm_exp_sup_ids add_to_array = { dtm_exp_sup = 0 } }
+	clear_array = dtm_exp_reg
+	for_each_loop = { array = global.dtm_exp_reg_ids add_to_array = { dtm_exp_reg = 0 } }
+	DTM_exp_recalc = yes
+}
+
+
+# Rebuilds the visible battalion palette for the selected native-style group.
+# Filter: 1 combat support, 2 mobile, 3 infantry, 4 armor/armor support,
+#         5 mobile combat support.
+DTM_exp_build_palette = {
+	DTM_catalog_build_line_palette = yes
+	DTM_catalog_build_support_palette = yes
+	DTM_catalog_build_reg_palette = yes
+	clear_array = dtm_exp_filter_frames
+	resize_array = { array = dtm_exp_filter_frames size = 5 value = 1 }
+	set_temp_variable = { dtm_exp_filter_idx = dtm_exp_line_filter }
+	subtract_from_temp_variable = { dtm_exp_filter_idx = 1 }
+	set_variable = { dtm_exp_filter_frames^dtm_exp_filter_idx = 2 }
+	set_variable = { dtm_exp_show_special_frame = 1 }
+	if = { limit = { check_variable = { dtm_exp_show_special = 1 } } set_variable = { dtm_exp_show_special_frame = 2 } }
+	DTM_update_pal_frames = yes
+}
+
+DTM_exp_toggle_special = {
+	if = { limit = { check_variable = { dtm_exp_show_special = 1 } } set_variable = { dtm_exp_show_special = 0 } }
+	else = { set_variable = { dtm_exp_show_special = 1 } }
+	DTM_exp_build_palette = yes
+}
+
+# Updates the brush highlight of both palettes.
+DTM_update_pal_frames = {
+	clear_array = dtm_pal_frames
+	for_each_loop = {
+		array = dtm_exp_pal_ids
+		if = {
+			limit = {
+				check_variable = { dtm_exp_brush_kind = 0 }
+				check_variable = { v = dtm_exp_brush }
+			}
+			add_to_array = { dtm_pal_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_pal_frames = 1 }
+		}
+	}
+	clear_array = dtm_spal_frames
+	for_each_loop = {
+		array = dtm_exp_spal_visible
+		if = {
+			limit = {
+				check_variable = { dtm_exp_brush_kind = 1 }
+				check_variable = { v = dtm_exp_brush }
+			}
+			add_to_array = { dtm_spal_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_spal_frames = 1 }
+		}
+	}
+	clear_array = dtm_rpal_frames
+	for_each_loop = {
+		array = dtm_exp_rpal_visible
+		if = {
+			limit = {
+				check_variable = { dtm_exp_brush_kind = 2 }
+				check_variable = { v = dtm_exp_brush }
+			}
+			add_to_array = { dtm_rpal_frames = 2 }
+		}
+		else = {
+			add_to_array = { dtm_rpal_frames = 1 }
+		}
+	}
+	clear_array = dtm_exp_aux_tab_frames
+	resize_array = { array = dtm_exp_aux_tab_frames size = 2 value = 1 }
+	if = {
+		limit = {
+			OR = {
+				check_variable = { dtm_exp_aux_tab < 1 }
+				check_variable = { dtm_exp_aux_tab > 2 }
+			}
+		}
+		set_variable = { dtm_exp_aux_tab = 1 }
+	}
+	set_temp_variable = { dtm_exp_aux_tab_idx = dtm_exp_aux_tab }
+	subtract_from_temp_variable = { dtm_exp_aux_tab_idx = 1 }
+	set_variable = { dtm_exp_aux_tab_frames^dtm_exp_aux_tab_idx = 2 }
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# --- click helpers (dtm_exp_click_idx = clicked cell/slot index) -------------
+
+# Left-click on a matrix cell: replace a filled slot with the brush, or add
+# the brush at the column's next free slot when the regiment column is valid.
+DTM_exp_cell_click_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_brush_kind = 0 } }
+		set_temp_variable = { dtm_exp_col = dtm_exp_click_idx }
+		modulo_temp_variable = { dtm_exp_col = 5 }
+		DTM_exp_column_is_open = yes
+		if = {
+			limit = { check_variable = { dtm_exp_col_open = 0 } }
+			set_variable = { dtm_msg = 15 }
+			DTM_exp_recalc = yes
+		}
+		else = {
+			if = {
+				limit = { check_variable = { dtm_exp_grid^dtm_exp_click_idx > -1 } }
+				set_temp_variable = { dtm_exp_line_candidate = dtm_exp_brush }
+				set_temp_variable = { dtm_exp_skip_idx = dtm_exp_click_idx }
+				DTM_exp_line_column_valid = yes
+				if = {
+					limit = { check_variable = { dtm_exp_line_ok = 1 } }
+					set_variable = { dtm_exp_grid^dtm_exp_click_idx = dtm_exp_brush }
+					DTM_exp_recalc = yes
+				}
+				else = {
+					set_variable = { dtm_msg = 14 }
+					DTM_exp_recalc = yes
+				}
+			}
+			else = {
+				set_temp_variable = { dtm_exp_line_candidate = dtm_exp_brush }
+				set_temp_variable = { dtm_exp_skip_idx = -1 }
+				DTM_exp_line_column_valid = yes
+				if = {
+					limit = { check_variable = { dtm_exp_line_ok = 0 } }
+					set_variable = { dtm_msg = 14 }
+					DTM_exp_recalc = yes
+				}
+				else = {
+					set_temp_variable = { dtm_exp_row = 0 }
+					set_temp_variable = { dtm_exp_done = 0 }
+					while_loop_effect = {
+						limit = {
+							check_variable = { dtm_exp_row < 5 }
+							check_variable = { dtm_exp_done = 0 }
+						}
+						set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+						multiply_temp_variable = { dtm_exp_idx = 5 }
+						add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+						if = {
+							limit = { check_variable = { dtm_exp_grid^dtm_exp_idx = -1 } }
+							set_variable = { dtm_exp_grid^dtm_exp_idx = dtm_exp_brush }
+							set_temp_variable = { dtm_exp_done = 1 }
+						}
+						add_to_temp_variable = { dtm_exp_row = 1 }
+					}
+					DTM_exp_recalc = yes
+				}
+			}
+		}
+	}
+}
+
+# Right-click on a matrix cell: remove it and pull the column up (no gaps).
+DTM_exp_cell_rclick_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_grid^dtm_exp_click_idx > -1 } }
+		set_temp_variable = { dtm_exp_col = dtm_exp_click_idx }
+		modulo_temp_variable = { dtm_exp_col = 5 }
+		set_temp_variable = { dtm_exp_row = dtm_exp_click_idx }
+		subtract_from_temp_variable = { dtm_exp_row = dtm_exp_col }
+		divide_temp_variable = { dtm_exp_row = 5 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_row < 4 } }
+			set_temp_variable = { dtm_exp_idx = dtm_exp_row }
+			multiply_temp_variable = { dtm_exp_idx = 5 }
+			add_to_temp_variable = { dtm_exp_idx = dtm_exp_col }
+			set_temp_variable = { dtm_exp_below = dtm_exp_idx }
+			add_to_temp_variable = { dtm_exp_below = 5 }
+			set_variable = { dtm_exp_grid^dtm_exp_idx = dtm_exp_grid^dtm_exp_below }
+			add_to_temp_variable = { dtm_exp_row = 1 }
+		}
+		set_temp_variable = { dtm_exp_idx = dtm_exp_col }
+		add_to_temp_variable = { dtm_exp_idx = 20 }
+		set_variable = { dtm_exp_grid^dtm_exp_idx = -1 }
+		DTM_exp_recalc = yes
+	}
+}
+
+# Left-click on a support slot: replace or add the support brush (each
+# company at most once, max 5).
+DTM_exp_supslot_click_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_brush_kind = 1 } }
+		# reject if this company is already in the division
+		set_temp_variable = { dtm_exp_dup = 0 }
+		for_each_loop = {
+			array = global.dtm_exp_supslot_ids
+			if = {
+				limit = { check_variable = { dtm_exp_supslots^v = dtm_exp_brush } }
+				set_temp_variable = { dtm_exp_dup = 1 }
+			}
+		}
+		if = {
+			limit = { check_variable = { dtm_exp_dup = 0 } }
+			if = {
+				limit = { check_variable = { dtm_exp_supslots^dtm_exp_click_idx > -1 } }
+				set_variable = { dtm_exp_supslots^dtm_exp_click_idx = dtm_exp_brush }
+			}
+			else = {
+				set_temp_variable = { dtm_exp_row = 0 }
+				set_temp_variable = { dtm_exp_done = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { dtm_exp_row < 5 }
+						check_variable = { dtm_exp_done = 0 }
+					}
+					if = {
+						limit = { check_variable = { dtm_exp_supslots^dtm_exp_row = -1 } }
+						set_variable = { dtm_exp_supslots^dtm_exp_row = dtm_exp_brush }
+						set_temp_variable = { dtm_exp_done = 1 }
+					}
+					add_to_temp_variable = { dtm_exp_row = 1 }
+				}
+			}
+			DTM_exp_recalc = yes
+		}
+	}
+}
+
+# Right-click on a support slot: remove it and pull the column up.
+DTM_exp_supslot_rclick_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_supslots^dtm_exp_click_idx > -1 } }
+		set_temp_variable = { dtm_exp_row = dtm_exp_click_idx }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_exp_row < 4 } }
+			set_temp_variable = { dtm_exp_below = dtm_exp_row }
+			add_to_temp_variable = { dtm_exp_below = 1 }
+			set_variable = { dtm_exp_supslots^dtm_exp_row = dtm_exp_supslots^dtm_exp_below }
+			add_to_temp_variable = { dtm_exp_row = 1 }
+		}
+		set_variable = { dtm_exp_supslots^4 = -1 }
+		DTM_exp_recalc = yes
+	}
+}
+
+# Left-click on a regimental support slot: place (or replace with) the
+# regimental brush on this column when the vanilla 1.19 rules allow it.
+DTM_exp_regslot_click_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_brush_kind = 2 } }
+		set_temp_variable = { dtm_exp_col = dtm_exp_click_idx }
+		set_temp_variable = { dtm_exp_reg_candidate = dtm_exp_brush }
+		DTM_exp_reg_column_valid = yes
+		if = {
+			limit = { check_variable = { dtm_exp_reg_ok = 1 } }
+			set_variable = { dtm_exp_regslots^dtm_exp_click_idx = dtm_exp_brush }
+			DTM_exp_recalc = yes
+		}
+		else = {
+			set_variable = { dtm_msg = 13 }
+			DTM_exp_recalc = yes
+		}
+	}
+}
+
+# Right-click on a regimental support slot: remove it.
+DTM_exp_regslot_rclick_do = {
+	if = {
+		limit = { check_variable = { dtm_exp_regslots^dtm_exp_click_idx > -1 } }
+		set_variable = { dtm_exp_regslots^dtm_exp_click_idx = -1 }
+		DTM_exp_recalc = yes
+	}
+}
+
+# Reconstructs a valid canonical record from per-type army counts. All work is
+# scratch-only; the caller commits it to the Designer after shared validation.
+DTM_exp_fill_grid_from_counts = {
+	DTM_record_begin = yes
+	clear_temp_array = dtm_scan_group_count
+	clear_temp_array = dtm_scan_reserved_bats
+	clear_temp_array = dtm_scan_supported_cols
+	clear_temp_array = dtm_scan_col_group
+	clear_temp_array = dtm_scan_col_capacity
+	clear_temp_array = dtm_scan_col_used
+	clear_temp_array = dtm_scan_col_reg
+	clear_temp_array = dtm_scan_line_remaining
+	set_temp_variable = { dtm_scan_i = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_scan_i < 6 } }
+		add_to_temp_array = { dtm_scan_group_count = 0 }
+		add_to_temp_array = { dtm_scan_reserved_bats = 0 }
+		add_to_temp_array = { dtm_scan_supported_cols = 0 }
+		add_to_temp_variable = { dtm_scan_i = 1 }
+	}
+	for_each_loop = {
+		array = global.dtm_exp_line_ids
+		add_to_temp_array = { dtm_scan_line_remaining = dtm_exp_line^v }
+		set_temp_variable = { dtm_line_type = v }
+		DTM_catalog_line_group = yes
+		add_to_temp_variable = { dtm_scan_group_count^dtm_line_group = dtm_exp_line^v }
+	}
+	set_temp_variable = { dtm_scan_valid = 1 }
+
+	# Restricted regimental supports are ordered before flexible supports by the
+	# generated catalogue table. Reserve three compatible battalions per slot.
+	for_each_loop = {
+		array = global.dtm_scan_reg_order
+		set_temp_variable = { dtm_scan_reg_type = v }
+		set_temp_variable = { dtm_scan_remaining = dtm_exp_reg^v }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_scan_remaining > 0 } check_variable = { dtm_scan_valid = 1 } }
+			if = {
+				limit = { check_variable = { dtm_scan_col_group^num > 4 } }
+				set_temp_variable = { dtm_scan_valid = 0 }
+			}
+			else = {
+				set_temp_variable = { dtm_scan_found_group = -1 }
+				set_temp_variable = { dtm_scan_group = 0 }
+				while_loop_effect = {
+					limit = { check_variable = { dtm_scan_group < 6 } check_variable = { dtm_scan_found_group = -1 } }
+					set_temp_variable = { dtm_scan_available = dtm_scan_group_count^dtm_scan_group }
+					subtract_from_temp_variable = { dtm_scan_available = dtm_scan_reserved_bats^dtm_scan_group }
+					set_temp_variable = { dtm_reg_type = dtm_scan_reg_type }
+					set_temp_variable = { dtm_line_group = dtm_scan_group }
+					DTM_catalog_reg_allows_group = yes
+					if = { limit = { check_variable = { dtm_scan_available > 2 } check_variable = { dtm_reg_group_ok = 1 } } set_temp_variable = { dtm_scan_found_group = dtm_scan_group } }
+					add_to_temp_variable = { dtm_scan_group = 1 }
+				}
+				if = {
+					limit = { check_variable = { dtm_scan_found_group > -1 } }
+					add_to_temp_array = { dtm_scan_col_group = dtm_scan_found_group }
+					add_to_temp_array = { dtm_scan_col_capacity = 0 }
+					add_to_temp_array = { dtm_scan_col_used = 0 }
+					add_to_temp_array = { dtm_scan_col_reg = dtm_scan_reg_type }
+					add_to_temp_variable = { dtm_scan_reserved_bats^dtm_scan_found_group = 3 }
+					add_to_temp_variable = { dtm_scan_supported_cols^dtm_scan_found_group = 1 }
+					subtract_from_temp_variable = { dtm_scan_remaining = 1 }
+				}
+				else = { set_temp_variable = { dtm_scan_valid = 0 } }
+			}
+		}
+	}
+
+	# Pick the first height that fits the reserved columns and all remaining
+	# battalions. Existing supported columns can grow from three to that height.
+	set_temp_variable = { dtm_scan_height = 0 }
+	set_temp_variable = { dtm_scan_try_height = 3 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_scan_try_height < 6 } check_variable = { dtm_scan_height = 0 } check_variable = { dtm_scan_valid = 1 } }
+		set_temp_variable = { dtm_scan_columns = dtm_scan_col_group^num }
+		set_temp_variable = { dtm_scan_group = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_scan_group < 6 } }
+			set_temp_variable = { dtm_scan_unplaced = dtm_scan_group_count^dtm_scan_group }
+			subtract_from_temp_variable = { dtm_scan_unplaced = dtm_scan_reserved_bats^dtm_scan_group }
+			set_temp_variable = { dtm_scan_extra = dtm_scan_try_height }
+			subtract_from_temp_variable = { dtm_scan_extra = 3 }
+			multiply_temp_variable = { dtm_scan_extra = dtm_scan_supported_cols^dtm_scan_group }
+			subtract_from_temp_variable = { dtm_scan_unplaced = dtm_scan_extra }
+			if = { limit = { check_variable = { dtm_scan_unplaced < 0 } } set_temp_variable = { dtm_scan_unplaced = 0 } }
+			if = {
+				limit = { check_variable = { dtm_scan_unplaced > 0 } }
+				set_temp_variable = { dtm_scan_new_columns = dtm_scan_unplaced }
+				add_to_temp_variable = { dtm_scan_new_columns = dtm_scan_try_height }
+				subtract_from_temp_variable = { dtm_scan_new_columns = 1 }
+				divide_temp_variable = { dtm_scan_new_columns = dtm_scan_try_height }
+				set_temp_variable = { dtm_scan_fraction = dtm_scan_new_columns }
+				modulo_temp_variable = { dtm_scan_fraction = 1 }
+				subtract_from_temp_variable = { dtm_scan_new_columns = dtm_scan_fraction }
+				add_to_temp_variable = { dtm_scan_columns = dtm_scan_new_columns }
+			}
+			add_to_temp_variable = { dtm_scan_group = 1 }
+		}
+		if = { limit = { check_variable = { dtm_scan_columns < 6 } } set_temp_variable = { dtm_scan_height = dtm_scan_try_height } }
+		add_to_temp_variable = { dtm_scan_try_height = 1 }
+	}
+	if = { limit = { check_variable = { dtm_scan_height = 0 } } set_temp_variable = { dtm_scan_valid = 0 } }
+
+	if = {
+		limit = { check_variable = { dtm_scan_valid = 1 } }
+		set_temp_variable = { dtm_scan_col = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_scan_col < dtm_scan_col_group^num } }
+			set_temp_variable = { dtm_scan_col_capacity^dtm_scan_col = dtm_scan_height }
+			add_to_temp_variable = { dtm_scan_col = 1 }
+		}
+		set_temp_variable = { dtm_scan_group = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_scan_group < 6 } }
+			set_temp_variable = { dtm_scan_unplaced = dtm_scan_group_count^dtm_scan_group }
+			subtract_from_temp_variable = { dtm_scan_unplaced = dtm_scan_reserved_bats^dtm_scan_group }
+			set_temp_variable = { dtm_scan_extra = dtm_scan_height }
+			subtract_from_temp_variable = { dtm_scan_extra = 3 }
+			multiply_temp_variable = { dtm_scan_extra = dtm_scan_supported_cols^dtm_scan_group }
+			subtract_from_temp_variable = { dtm_scan_unplaced = dtm_scan_extra }
+			while_loop_effect = {
+				limit = { check_variable = { dtm_scan_unplaced > 0 } check_variable = { dtm_scan_valid = 1 } }
+				if = { limit = { check_variable = { dtm_scan_col_group^num > 4 } } set_temp_variable = { dtm_scan_valid = 0 } }
+				else = {
+					add_to_temp_array = { dtm_scan_col_group = dtm_scan_group }
+					add_to_temp_array = { dtm_scan_col_capacity = dtm_scan_height }
+					add_to_temp_array = { dtm_scan_col_used = 0 }
+					add_to_temp_array = { dtm_scan_col_reg = -1 }
+					subtract_from_temp_variable = { dtm_scan_unplaced = dtm_scan_height }
+				}
+			}
+			add_to_temp_variable = { dtm_scan_group = 1 }
+		}
+	}
+
+	# Fill the reserved three battalions first, then fill remaining capacity in
+	# catalogue type order. This guarantees every supported regiment stays valid.
+	if = {
+		limit = { check_variable = { dtm_scan_valid = 1 } }
+		set_temp_variable = { dtm_scan_col = 0 }
+		while_loop_effect = {
+			limit = { check_variable = { dtm_scan_col < dtm_scan_col_group^num } check_variable = { dtm_scan_valid = 1 } }
+			if = {
+				limit = { check_variable = { dtm_scan_col_reg^dtm_scan_col > -1 } }
+				while_loop_effect = {
+					limit = { check_variable = { dtm_scan_col_used^dtm_scan_col < 3 } check_variable = { dtm_scan_valid = 1 } }
+					set_temp_variable = { dtm_scan_type = 0 }
+					set_temp_variable = { dtm_scan_found_type = -1 }
+					while_loop_effect = {
+						limit = { check_variable = { dtm_scan_type < global.dtm_exp_line_ids^num } check_variable = { dtm_scan_found_type = -1 } }
+						set_temp_variable = { dtm_line_type = dtm_scan_type }
+						DTM_catalog_line_group = yes
+						if = { limit = { check_variable = { dtm_scan_line_remaining^dtm_scan_type > 0 } check_variable = { dtm_line_group = dtm_scan_col_group^dtm_scan_col } } set_temp_variable = { dtm_scan_found_type = dtm_scan_type } }
+						add_to_temp_variable = { dtm_scan_type = 1 }
+					}
+					if = {
+						limit = { check_variable = { dtm_scan_found_type > -1 } }
+						set_temp_variable = { dtm_scan_slot = dtm_scan_col }
+						multiply_temp_variable = { dtm_scan_slot = 5 }
+						add_to_temp_variable = { dtm_scan_slot = dtm_scan_col_used^dtm_scan_col }
+						set_temp_variable = { dtm_rec_line^dtm_scan_slot = dtm_scan_found_type }
+						add_to_temp_variable = { dtm_scan_col_used^dtm_scan_col = 1 }
+						subtract_from_temp_variable = { dtm_scan_line_remaining^dtm_scan_found_type = 1 }
+					}
+					else = { set_temp_variable = { dtm_scan_valid = 0 } }
+				}
+			}
+			add_to_temp_variable = { dtm_scan_col = 1 }
+		}
+		for_each_loop = {
+			array = global.dtm_exp_line_ids
+			set_temp_variable = { dtm_scan_type = v }
+			set_temp_variable = { dtm_scan_remaining = dtm_scan_line_remaining^v }
+			set_temp_variable = { dtm_line_type = v }
+			DTM_catalog_line_group = yes
+			set_temp_variable = { dtm_scan_type_group = dtm_line_group }
+			while_loop_effect = {
+				limit = { check_variable = { dtm_scan_remaining > 0 } check_variable = { dtm_scan_valid = 1 } }
+				set_temp_variable = { dtm_scan_col = 0 }
+				set_temp_variable = { dtm_scan_found_col = -1 }
+				while_loop_effect = {
+					limit = { check_variable = { dtm_scan_col < dtm_scan_col_group^num } check_variable = { dtm_scan_found_col = -1 } }
+					if = { limit = { check_variable = { dtm_scan_col_group^dtm_scan_col = dtm_scan_type_group } check_variable = { dtm_scan_col_used^dtm_scan_col < dtm_scan_col_capacity^dtm_scan_col } } set_temp_variable = { dtm_scan_found_col = dtm_scan_col } }
+					add_to_temp_variable = { dtm_scan_col = 1 }
+				}
+				if = {
+					limit = { check_variable = { dtm_scan_found_col > -1 } }
+					set_temp_variable = { dtm_scan_slot = dtm_scan_found_col }
+					multiply_temp_variable = { dtm_scan_slot = 5 }
+					add_to_temp_variable = { dtm_scan_slot = dtm_scan_col_used^dtm_scan_found_col }
+					set_temp_variable = { dtm_rec_line^dtm_scan_slot = dtm_scan_type }
+					add_to_temp_variable = { dtm_scan_col_used^dtm_scan_found_col = 1 }
+					subtract_from_temp_variable = { dtm_scan_remaining = 1 }
+				}
+				else = { set_temp_variable = { dtm_scan_valid = 0 } }
+			}
+		}
+	}
+
+	set_temp_variable = { dtm_scan_slot = 0 }
+	for_each_loop = {
+		array = global.dtm_exp_sup_ids
+		if = { limit = { check_variable = { dtm_exp_sup^v = 1 } check_variable = { dtm_scan_slot < 5 } } set_temp_variable = { dtm_rec_support^dtm_scan_slot = v } add_to_temp_variable = { dtm_scan_slot = 1 } }
+		else_if = { limit = { check_variable = { dtm_exp_sup^v > 1 } } set_temp_variable = { dtm_scan_valid = 0 } }
+	}
+	set_temp_variable = { dtm_scan_col = 0 }
+	while_loop_effect = {
+		limit = { check_variable = { dtm_scan_col < dtm_scan_col_reg^num } check_variable = { dtm_scan_col < 5 } }
+		set_temp_variable = { dtm_rec_reg^dtm_scan_col = dtm_scan_col_reg^dtm_scan_col }
+		add_to_temp_variable = { dtm_scan_col = 1 }
+	}
+	if = { limit = { check_variable = { dtm_scan_valid = 1 } } DTM_validate_record = yes }
+	else = { set_temp_variable = { dtm_rec_valid = 0 } }
+}
+
+# Accepts only fully recognized aggregate counts that divide by division count.
+DTM_exp_check_source_uniform = {
+	set_temp_variable = { dtm_source_n = num_units }
+	set_temp_variable = { dtm_source_ok = 1 }
+	if = {
+		limit = { check_variable = { dtm_source_n < 1 } }
+		set_temp_variable = { dtm_source_ok = 0 }
+	}
+	else = {
+		DTM_catalog_scan_check_counts = yes
+	}
+}
+
+# Selector rows: one per general-led army whose aggregate counts are usable.
+DTM_exp_rebuild_sources = {
+	clear_array = dtm_exp_sources
+	set_variable = { dtm_exp_source_count = 0 }
+	set_variable = { dtm_exp_source_mixed = 0 }
+	every_army_leader = {
+		limit = {
+			is_field_marshal = no
+			check_variable = { num_units > 0 }
+		}
+		DTM_exp_check_source_uniform = yes
+		if = {
+			limit = { check_variable = { dtm_source_ok = 1 } }
+			# No value means the current unit-leader scope is stored in the array.
+			add_to_array = { array = PREV.dtm_exp_sources }
+			add_to_variable = { PREV.dtm_exp_source_count = 1 }
+		}
+		else = {
+			add_to_variable = { PREV.dtm_exp_source_mixed = 1 }
+		}
+	}
+	if = {
+		limit = { check_variable = { dtm_exp_source_count < 1 } }
+		set_variable = { dtm_msg = 6 }
+	}
+	else = {
+		set_variable = { dtm_msg = 7 }
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Loads the army represented by a selector row. Dynamic-list scope switching
+# makes THIS the selected unit leader and OWNER the player country.
+DTM_exp_load_source = {
+	DTM_exp_check_source_uniform = yes
+	if = {
+		limit = { check_variable = { dtm_source_ok = 1 } }
+		OWNER = {
+			set_variable = { dtm_scan_shown_n = PREV.num_units }
+			DTM_catalog_scan_load_counts = yes
+			for_each_loop = {
+				array = global.dtm_exp_line_ids
+				divide_variable = { dtm_exp_line^v = dtm_scan_shown_n }
+			}
+			for_each_loop = {
+				array = global.dtm_exp_sup_ids
+				divide_variable = { dtm_exp_sup^v = dtm_scan_shown_n }
+			}
+			for_each_loop = {
+				array = global.dtm_exp_reg_ids
+				divide_variable = { dtm_exp_reg^v = dtm_scan_shown_n }
+			}
+			DTM_exp_fill_grid_from_counts = yes
+			if = {
+				limit = { check_variable = { dtm_rec_valid = 1 } }
+				DTM_record_to_designer = yes
+				DTM_exp_recalc = yes
+				if = { limit = { check_variable = { dtm_scan_shown_n = 1 } } set_variable = { dtm_scan_mode = 1 } }
+				else = { set_variable = { dtm_scan_mode = 2 } }
+				set_variable = { dtm_msg = 5 }
+			}
+			else = {
+				set_variable = { dtm_msg = 8 }
+			}
+			set_variable = { dtm_exp_source_open = 0 }
+			add_to_variable = { dtm_dirty = 1 }
+		}
+	}
+	else = {
+		OWNER = {
+			set_variable = { dtm_exp_source_open = 0 }
+			set_variable = { dtm_msg = 8 }
+			add_to_variable = { dtm_dirty = 1 }
+		}
+	}
+}
+
+# Prints the paste-ready entry LINE to game.log. Must be a single log string of
+# numeric [?var] subs only (HOI4 loc eats opening braces and lowercases tokens),
+# so no unit tokens - zz_GENERATED_DTM_user_builder.txt rebuilds the template from the
+# numbers. Cells emitted x-major (e0-e4 = column 0 top-down, ...); p0-p4
+# supports; g0-g4 regimental support per column.
+DTM_export_log = {
+	DTM_exp_update_export_settings = yes
+	DTM_designer_to_record = yes
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } }
+		set_temp_variable = { dtm_exp_e0 = dtm_rec_line^0 }
+		set_temp_variable = { dtm_exp_e1 = dtm_rec_line^1 }
+		set_temp_variable = { dtm_exp_e2 = dtm_rec_line^2 }
+		set_temp_variable = { dtm_exp_e3 = dtm_rec_line^3 }
+		set_temp_variable = { dtm_exp_e4 = dtm_rec_line^4 }
+		set_temp_variable = { dtm_exp_e5 = dtm_rec_line^5 }
+		set_temp_variable = { dtm_exp_e6 = dtm_rec_line^6 }
+		set_temp_variable = { dtm_exp_e7 = dtm_rec_line^7 }
+		set_temp_variable = { dtm_exp_e8 = dtm_rec_line^8 }
+		set_temp_variable = { dtm_exp_e9 = dtm_rec_line^9 }
+		set_temp_variable = { dtm_exp_e10 = dtm_rec_line^10 }
+		set_temp_variable = { dtm_exp_e11 = dtm_rec_line^11 }
+		set_temp_variable = { dtm_exp_e12 = dtm_rec_line^12 }
+		set_temp_variable = { dtm_exp_e13 = dtm_rec_line^13 }
+		set_temp_variable = { dtm_exp_e14 = dtm_rec_line^14 }
+		set_temp_variable = { dtm_exp_e15 = dtm_rec_line^15 }
+		set_temp_variable = { dtm_exp_e16 = dtm_rec_line^16 }
+		set_temp_variable = { dtm_exp_e17 = dtm_rec_line^17 }
+		set_temp_variable = { dtm_exp_e18 = dtm_rec_line^18 }
+		set_temp_variable = { dtm_exp_e19 = dtm_rec_line^19 }
+		set_temp_variable = { dtm_exp_e20 = dtm_rec_line^20 }
+		set_temp_variable = { dtm_exp_e21 = dtm_rec_line^21 }
+		set_temp_variable = { dtm_exp_e22 = dtm_rec_line^22 }
+		set_temp_variable = { dtm_exp_e23 = dtm_rec_line^23 }
+		set_temp_variable = { dtm_exp_e24 = dtm_rec_line^24 }
+		set_temp_variable = { dtm_exp_p0 = dtm_rec_support^0 }
+		set_temp_variable = { dtm_exp_p1 = dtm_rec_support^1 }
+		set_temp_variable = { dtm_exp_p2 = dtm_rec_support^2 }
+		set_temp_variable = { dtm_exp_p3 = dtm_rec_support^3 }
+		set_temp_variable = { dtm_exp_p4 = dtm_rec_support^4 }
+		set_temp_variable = { dtm_exp_g0 = dtm_rec_reg^0 }
+		set_temp_variable = { dtm_exp_g1 = dtm_rec_reg^1 }
+		set_temp_variable = { dtm_exp_g2 = dtm_rec_reg^2 }
+		set_temp_variable = { dtm_exp_g3 = dtm_rec_reg^3 }
+		set_temp_variable = { dtm_exp_g4 = dtm_rec_reg^4 }
+		log = "COPY THE EXPORTED TEMPLATE FROM THE LINE BELOW"
+		log = "DTM_user_entry_begin = yes set_temp_variable = { dtm_u_format = 1 } set_temp_variable = { dtm_u_name_a = [?dtm_rec_name_a|.0] } set_temp_variable = { dtm_u_name_b = [?dtm_rec_name_b|.0] } set_temp_variable = { dtm_u_description = [?dtm_rec_description|.0] } set_temp_variable = { dtm_u_category = [?dtm_rec_category|.0] } set_temp_variable = { dtm_u_stage = [?dtm_rec_stage|.0] } set_temp_variable = { dtm_u_icon = [?dtm_rec_icon|.0] } clear_temp_array = dtm_u_line add_to_temp_array = { dtm_u_line = [?dtm_exp_e0|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e1|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e2|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e3|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e4|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e5|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e6|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e7|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e8|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e9|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e10|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e11|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e12|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e13|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e14|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e15|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e16|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e17|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e18|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e19|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e20|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e21|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e22|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e23|.0] } add_to_temp_array = { dtm_u_line = [?dtm_exp_e24|.0] } clear_temp_array = dtm_u_support add_to_temp_array = { dtm_u_support = [?dtm_exp_p0|.0] } add_to_temp_array = { dtm_u_support = [?dtm_exp_p1|.0] } add_to_temp_array = { dtm_u_support = [?dtm_exp_p2|.0] } add_to_temp_array = { dtm_u_support = [?dtm_exp_p3|.0] } add_to_temp_array = { dtm_u_support = [?dtm_exp_p4|.0] } clear_temp_array = dtm_u_reg add_to_temp_array = { dtm_u_reg = [?dtm_exp_g0|.0] } add_to_temp_array = { dtm_u_reg = [?dtm_exp_g1|.0] } add_to_temp_array = { dtm_u_reg = [?dtm_exp_g2|.0] } add_to_temp_array = { dtm_u_reg = [?dtm_exp_g3|.0] } add_to_temp_array = { dtm_u_reg = [?dtm_exp_g4|.0] } DTM_user_entry_commit = yes"
+		set_variable = { dtm_msg = 4 }
+	}
+	else = {
+		set_variable = { dtm_msg = 12 }
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}
+
+# Adds the current Designer composition directly. The canonical creation gate
+# validates structure, technology, deployment-name availability, and XP before
+# the generated builder performs one locked construction and one XP deduction.
+DTM_exp_add_to_country = {
+	set_temp_variable = { dtm_load_id = 0 }
+	DTM_designer_to_record = yes
+	if = {
+		limit = { check_variable = { dtm_rec_valid = 1 } }
+		DTM_create_record = yes
+	}
+	else = {
+		set_variable = { dtm_msg = 12 }
+	}
+	add_to_variable = { dtm_dirty = 1 }
+}

@@ -1,0 +1,945 @@
+ideas = {
+	country = {
+
+		SOV_duma = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = ARG_reform_parliament
+
+			modifier = {
+				political_power_gain = 0.1
+				political_advisor_cost_factor = -0.15
+				drift_defence_factor = 0.25
+			}
+		}
+
+		SOV_autonomous_states_idea = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_local_self_management
+
+			modifier = {
+				subjects_autonomy_gain = -0.6
+				stability_factor = 0.05
+			}
+		}
+
+		SOV_centralised_rule = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_central_management
+
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+			}
+		}
+
+		SOV_bureucratic_restructuring = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_constitutional_guarantees
+
+			modifier = {
+				political_power_factor = -0.1
+				democratic_drift = 0.02
+			}
+		}
+
+		SOV_purge_religious_beurocracy = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				research_speed_factor = 0.05
+				fascism_drift = -0.03
+				neutrality_drift = -0.03
+			}
+		}
+
+		SOV_rebuilding_the_army = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_victors_of_ww1
+
+			modifier = {
+				experience_gain_army_factor = 0.1
+				army_org_factor = 0.1
+				max_planning = 0.1
+			}
+		}
+
+		SOV_new_russian_army = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_victors_of_ww1
+
+			modifier = {
+				experience_gain_army_factor = 0.1
+				army_org_factor = 0.1
+				army_core_defence_factor = 0.05
+				max_planning = 0.1
+				army_attack_factor = 0.05
+				attrition = -0.1
+			}
+		}
+
+		SOV_military_preparation = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			picture = generic_war_preparation
+
+			modifier = {
+				experience_gain_army = 0.05
+				training_time_army_factor = -0.1
+				production_factory_max_efficiency_factor = 0.1
+				line_change_production_efficiency_factor = 0.05
+				production_speed_arms_factory_factor = 0.05
+			}
+		}
+
+		SOV_guardian_orthodox = {
+			picture = FRA_matignon_agreements
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+			
+			allowed_civil_war = {
+				has_government = democratic
+			}
+
+			modifier = {
+				army_morale_factor = 0.05
+				monthly_population = 0.15
+				offensive_war_stability_factor = 0.1
+				surrender_limit = 0.05
+			}
+		}
+
+		SOV_russian_revanchism = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_intel_bonus
+
+			modifier = {
+				justify_war_goal_time = -0.3
+				generate_wargoal_tension = -0.4
+				war_support_factor = 0.1
+				resistance_target = -0.15
+			}
+		}
+
+		SOV_guarded_by_russia = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				NOT = { is_subject_of = SOV }
+			}
+
+			on_remove = {
+				if = {
+					limit = {
+						tag = AZR
+					}
+					SOV = { remove_resource_rights = 229 }
+				}
+			}
+
+			removal_cost = -1
+
+			picture = generic_victors_of_ww1
+
+			modifier = {
+				political_power_factor = 0.05
+				stability_factor = 0.05
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		SOV_russian_military_advisors = {
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				NOT = { is_subject_of = SOV }
+			}
+
+			picture = RUS_general_school
+
+			modifier = {
+				army_morale_factor = 0.05
+				winter_attrition_factor = -0.1
+				training_time_army_factor = -0.05
+				land_doctrine_cost_factor = -0.1
+				conscription = 0.01
+			}
+		}
+
+		SOV_the_breadbasket_of_europe = {
+
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = generic_agrarian_society
+
+			modifier = {
+				consumer_goods_factor = -0.1
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		SOV_burning_for_revenge = {
+			removal_cost = -1
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				is_in_faction_with = TUR
+			}
+
+			picture = ARM_Guerrillas
+
+			modifier = {
+				conscription_factor = 0.15
+				training_time_army_factor = -0.05
+			}
+
+			targeted_modifier = {
+				tag = TUR
+				attack_bonus_against = 0.1
+				defense_bonus_against = 0.1
+			}
+		}
+
+		SOV_changed_production_methods = {
+			picture = generic_production_bonus
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				line_change_production_efficiency_factor = 0.05
+				production_lack_of_resource_penalty_factor = -0.1
+			}
+		}
+
+		SOV_workers_morale_boosted = {
+			picture = FRA_idea_revenge
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		SOV_agrarian_society = {
+			picture = eif_generic_agricultural_activities
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription_factor = -0.05
+				monthly_population = 0.25
+				consumer_goods_factor = -0.06
+			}
+		}
+
+		SOV_agrarian_society_improved = {
+			name = SOV_agrarian_society
+			picture = eif_generic_agricultural_activities
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				#stability_factor = 0.05
+				conscription_factor = -0.05
+				monthly_population = 0.25
+				consumer_goods_factor = -0.06
+				industrial_capacity_factory = 0.05
+				global_building_slots_factor = 0.05
+				#local_resources_factor = 0.05
+			}
+		}
+
+		SOV_increased_military_budget = {
+			picture = SOV_funds_for_army
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = 0.06
+				mobilization_speed = 0.15
+				production_speed_arms_factory_factor = 0.07
+				industrial_capacity_factory = 0.03
+			}
+		}
+
+		SOV_guided_democracy_ns = {
+			picture = SOV_monarchy_support
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_power_factor = 0.1
+				party_popularity_stability_factor = 0.1
+			}
+		}
+
+		SOV_agrarian_turmoil_ns = {
+			picture = chi_war_of_resistance3
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			on_remove = {
+				add_ideas = SOV_true_masters_of_the_land_ns
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.1
+			}
+		}
+
+		SOV_true_masters_of_the_land_ns = {
+			picture = PRC_land_revolution_expedited
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.05
+				consumer_goods_factor = -0.06
+			}
+		}
+
+		SOV_true_masters_of_the_land_improved_ns = {
+			name = SOV_true_masters_of_the_land_ns
+			picture = PRC_land_revolution_expedited
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.05
+				conscription_factor = 0.05
+				consumer_goods_factor = -0.06
+				experience_loss_factor = -0.1
+			}
+		}
+
+		SOV_zemstvo_healthcare_system = {
+			picture = ARG_social_welfare_fund_ns
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 0.15
+				mobilization_speed = 0.1
+			}
+		}
+
+		SOV_zemstvo_healthcare_system_improved = {
+			name = SOV_zemstvo_healthcare_system
+			picture = ARG_social_welfare_fund_ns
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				monthly_population = 0.15
+				mobilization_speed = 0.1
+				experience_loss_factor = -0.1
+			}
+		}
+
+		SOV_meritocratic_administration = {
+			picture = eif_generic_consensus_on_politics
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				air_advisor_cost_factor = -0.15
+				army_advisor_cost_factor = -0.15
+				navy_advisor_cost_factor = -0.15
+			}
+		}
+
+		SOV_artel_system_ns = {
+			picture = eif_generic_increase_taxes
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				production_factory_start_efficiency_factor = 0.05
+			}
+		}
+
+		SOV_okhrana_idea = {
+			picture = SOV_okhrannoye_otdeleniye
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				operative_slot = 1
+			}
+		}
+
+		SOV_okhrana_idea_improved = {
+			name = SOV_okhrana_idea
+			picture = SOV_okhrannoye_otdeleniye
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				operative_slot = 1
+				intel_network_gain_factor = 0.1
+				decryption_power_factor = 0.15
+			}
+		}
+
+		SOV_ris_idea_improved = {
+			picture = generic_spy_intel
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				operative_slot = 2
+				enemy_operative_detection_chance_factor = 0.1
+				enemy_operative_capture_chance_factor = 0.1
+			}
+		}
+
+		SOV_okhrana_idea_no_lar = {
+			name = SOV_okhrana_idea
+			picture = SOV_okhrannoye_otdeleniye
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				foreign_subversive_activites = -0.25
+				subversive_activites_upkeep = -0.25
+			}
+		}
+
+		SOV_okhrana_idea_no_lar_improved = {
+			name = SOV_okhrana_idea
+			picture = SOV_okhrannoye_otdeleniye
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				subversive_activites_upkeep = -0.5
+				foreign_subversive_activites = -0.5
+				decryption_factor = 0.15
+			}
+		}
+
+		SOV_ris_idea_no_lar_improved = {
+			name = SOV_ris_idea_improved
+			picture = generic_spy_intel
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				foreign_subversive_activites = -0.25
+				subversive_activites_upkeep = -0.25
+				encryption = 2
+				encryption_factor = 0.15
+			}
+		}
+
+		SOV_ruble_bloc_ns = {
+			picture = HUN_treaty_of_triannon
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.1
+				production_speed_industrial_complex_factor = 0.1
+			}
+		}
+
+		SOV_ruble_bloc_upgraded_ns = {
+			picture = HUN_treaty_of_triannon
+			name = SOV_ruble_bloc_ns
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.15
+				production_speed_industrial_complex_factor = 0.1
+				compliance_growth = 0.03
+			}
+		}
+
+		SOV_ruble_bloc_upgraded_integrated_ns = {
+			picture = HUN_treaty_of_triannon
+			name = SOV_ruble_bloc_ns
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				consumer_goods_factor = -0.15
+				production_speed_industrial_complex_factor = 0.1
+				cic_to_overlord_factor = 0.25
+				mic_to_overlord_factor = 0.25
+				industrial_capacity_factory = 0.05
+				custom_modifier_tooltip = SOV_ruble_bloc_member_tt
+			}
+		}
+
+		SOV_london_moscow_pact = {
+			picture = generic_economic_increase
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				send_volunteers_tension = -0.15
+				embargo_threshold_factor = -0.15
+				guarantee_tension = -0.15
+				production_factory_max_efficiency_factor = 0.05
+			}
+
+			targeted_modifier = {
+				tag = ENG
+				trade_cost_for_target_factor = -0.2
+			}
+		}
+
+		SOV_london_moscow_pact_eng = {
+			name = SOV_london_moscow_pact
+			picture = generic_economic_increase
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				send_volunteers_tension = -0.15
+				embargo_threshold_factor = -0.15
+				guarantee_tension = -0.15
+				local_resources_factor = 0.05
+			}
+		}
+
+		SOV_imperial_advisory_council_ns = {
+			picture = eif_generic_no_consensus_on_politics
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				trade_laws_cost_factor = -0.15
+				economy_cost_factor = -0.15
+				high_command_cost_factor = -0.15
+				mobilization_laws_cost_factor = -0.15
+			}
+		}
+
+		SOV_imperial_advisory_council_improved_ns = {
+			name = SOV_imperial_advisory_council_ns
+			picture = eif_generic_no_consensus_on_politics
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				political_advisor_cost_factor = -0.15
+				trade_laws_cost_factor = -0.15
+				economy_cost_factor = -0.15
+				high_command_cost_factor = -0.15
+				mobilization_laws_cost_factor = -0.15
+				research_speed_factor = 0.06
+				sp_air_helicopter_speed_factor = 0.1
+				sp_commercial_nuclear_reactor_speed_factor = 0.1
+			}
+		}
+
+		SOV_armed_neutrality_ns = {
+			picture = CHL_armed_neutrality
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				conscription = 0.01
+				surrender_limit = 0.05
+				army_core_defence_factor = 0.05
+				max_dig_in_factor = 0.1
+				industrial_capacity_factory = 0.05
+
+				join_faction_tension = 1.00
+				send_volunteers_tension = 0.20
+				guarantee_tension = 1.0
+				embargo_threshold_factor = 2.5
+				ai_badass_factor = 0.01    # Will receive 1% of the threat from others
+				ai_get_ally_desire_factor = -100
+			}
+		}
+
+		SOV_russian_miracle_ns = {
+			picture = SOV_russian_miracle
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = 0.1
+				research_speed_factor = 0.05
+				special_project_speed_factor = 0.05
+				sp_tag_jet_speed_factor = 0.05
+			}
+		}
+	}
+
+	hidden_ideas = {
+		SOV_duplicate_research_efforts = {
+			picture = generic_air_research
+			name = SOV_soviet_airforce_dynamic_modifier
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			research_bonus = { air_equipment = -0.10 }
+		}
+	}
+}

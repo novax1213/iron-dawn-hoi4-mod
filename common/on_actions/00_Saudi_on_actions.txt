@@ -1,0 +1,389 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			set_global_flag = wo_bushi_56_flag
+			if = {
+				limit = {
+					NOT = {
+						country_exists = EGY
+					}
+				}
+				ENG = {
+					release = EGY
+					set_autonomy = {
+						target = EGY
+						autonomy_state = autonomy_dominion
+					}
+				}
+				EGY = {
+					set_popularities = {
+						neutrality = 80
+						democratic = 15
+						fascism = 5
+					}
+					set_politics = {
+						ruling_party = neutrality
+						elections_allowed = no
+					}
+					create_country_leader = {
+						name = aiji_Hassan_Al_Banna
+						picture = "gfx/leaders/reborn_photos/ccl_aiji_Hassan_Al_Banna.dds"
+						expire = "1965.1.1"
+						ideology = fascism_ideology
+						traits = {
+						}
+					}
+				}
+			}
+			else_if = {
+				limit = {
+					EGY = { is_subject = no }
+				}
+				ENG = {
+					puppet = EGY
+					set_autonomy = {
+						target = EGY
+						autonomy_state = autonomy_dominion
+					}
+				}
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = IRON_DAWN_SAU_oil_setup }
+				}
+				set_global_flag = IRON_DAWN_SAU_oil_setup
+				1014 = {
+					add_resource = {
+						type = oil
+						amount = 12
+					}
+				}
+				859 = {
+					add_resource = {
+						type = oil
+						amount = -2
+					}
+				}
+				SAU = {
+					give_resource_rights = {
+						receiver = USA
+						state = 859
+					}
+				}
+				765 = {
+					add_resource = {
+						type = oil
+						amount = 5
+					}
+				}
+			}
+			SAU = {
+				retire_character = SAU_generic_fascist_demagogue
+				retire_character = SAU_generic_democratic_reformer
+				retire_character = SAU_generic_communist_revolutionary
+				remove_ideas = SAU_islamic_traditions_ns
+				remove_ideas = SAU_nueji_kaiju_ns
+				remove_ideas = SAU_yihewan_de_yubo_1
+				remove_ideas = SAU_xijila
+			}
+			ENG = {
+				release = QAT
+				set_autonomy = {
+					target = QAT
+					autonomy_state = autonomy_colony
+					end_wars = no
+					end_civil_wars = no
+				}
+				release = BHR
+				set_autonomy = {
+					target = BHR
+					autonomy_state = autonomy_colony
+					end_wars = no
+					end_civil_wars = no
+				}
+			}
+			QAT = {
+				set_popularities = {
+					democratic = 20
+					fascism = 1
+					communism = 9
+					neutrality = 70
+				}
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+			}
+			BHR = {
+				set_popularities = {
+					democratic = 20
+					fascism = 1
+					communism = 9
+					neutrality = 70
+				}
+				set_politics = {
+					ruling_party = neutrality
+					elections_allowed = no
+				}
+				add_ideas = Sir_Charles_Dalrymple_Belgrave
+			}
+			SAU = {
+				if = {
+					limit = {
+						OR = {
+							has_dlc = "Poland: United and Ready"
+							has_dlc = "No Step Back"
+						}
+						OR = {
+							AND = {
+								is_historical_focus_on = no
+								has_game_rule = {
+									rule = SAU_reset_ai_behavior
+									option = DEFAULT
+								}
+							}
+							has_game_rule = {
+								rule = SAU_reset_ai_behavior
+								option = RANDOM
+							}
+						}
+					}
+					random_list = {
+						15 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_communist = no
+							}
+							set_country_flag = RULE_OPTION_COMMUNIST_SOV_flag
+							set_add_communist_weight_small = yes
+						}
+						15 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_communist = no
+							}
+							set_country_flag = RULE_OPTION_COMMUNIST_SAU_flag
+							set_add_communist_weight_small = yes
+						}
+						15 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_communist = no
+							}
+							set_country_flag = RULE_OPTION_HISTORICAL_COMMUNIST_flag
+							set_add_communist_weight_small = yes
+						}
+						50 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_unaligned = no
+							}
+							set_country_flag = SAU_AI_RANDOM_HISTORICAL_flag
+							set_add_unaligned_weight_small = yes
+						}
+						10 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_unaligned = no
+							}
+							set_country_flag = RULE_OPTION_LAXIDE_AOSIMAN_flag
+							set_add_unaligned_weight_small = yes
+						}
+						5 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_unaligned = no
+							}
+							set_country_flag = RULE_OPTION_HAXIMU_LIANBANG_flag
+							set_add_unaligned_weight_small = yes
+						}
+						20 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_democratic = no
+							}
+							set_country_flag = RULE_OPTION_DEMOCRATIC_WUZUANG_flag
+							set_add_democratic_weight_small = yes
+						}
+						20 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_democratic = no
+							}
+							set_country_flag = RULE_OPTION_DEMOCRATIC_WUZUANG_PLUS_flag
+							set_add_democratic_weight_small = yes
+						}
+						20 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_democratic = no
+							}
+							set_country_flag = RULE_OPTION_HISTORICAL_DEMOCRATIC_flag
+							set_add_democratic_weight_small = yes
+						}
+						10 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_fascist = no
+							}
+							set_country_flag = RULE_OPTION_FASCIST_SAU_flag
+							set_add_fascist_weight_small = yes
+						}
+						10 = {
+							modifier = {
+								factor = 0.25
+								game_weight_can_add_fascist = no
+							}
+							set_country_flag = RULE_OPTION_HISTORICAL_FASCIST_flag
+							set_add_fascist_weight_small = yes
+						}
+					}
+				}
+			}
+		}
+	}
+	on_monthly_SAU = {
+		effect = {
+			IF = {
+				limit = {
+					has_completed_focus = Saudi_Arabia_gongye_dianqihua_jihua
+					any_core_state = {
+						NOT = {
+							has_dynamic_modifier = {
+								modifier = AFG_electrification_modifier
+							}
+						}
+					}
+				}
+				IF = {
+					limit = {
+						check_variable = {
+							SAU_electrification_cooldown > 0
+						}
+					}
+					set_variable = {
+						SAU_electrification_cooldown = 0
+					}
+					random_core_state = {
+						limit = {
+							has_dynamic_modifier = {
+								modifier = AFG_electrification_modifier
+							}
+							NOT = {
+								OR = {
+									is_island_state = yes
+									has_state_category = small_island
+									has_state_category = tiny_island
+								}
+							}
+						}
+						random_neighbor_state = {
+							limit = {
+								NOT = {
+									has_dynamic_modifier = {
+										modifier = AFG_electrification_modifier
+									}
+								}
+								is_core_of = ROOT
+							}
+							add_dynamic_modifier = {
+								modifier = AFG_electrification_modifier
+							}
+						}
+					}
+				}
+				ELSE = {
+					add_to_variable = {
+						SAU_electrification_cooldown = 1
+					}
+				}
+			}
+		}
+	}
+	on_war_relation_added = {
+		effect = {
+			if = {
+				limit = {
+					FROM = {
+						original_tag = SAU
+						has_country_flag = SAU_sold_oil_flag
+					}
+					ROOT = {
+						NOT = {
+							original_tag = SAU
+						}
+						has_country_flag = SAU_has_SAU_resource_rights
+					}
+				}
+				ROOT = {
+					remove_resource_rights = 859
+				}
+				FROM = {
+					add_offsite_building = {
+						type = industrial_complex
+						level = -5
+					}
+				}
+			}
+			if = {
+				limit = {
+					AND = {
+						ROOT = {
+							original_tag = SAU
+							has_country_flag = SAU_sold_oil_flag
+						}
+						FROM = {
+							NOT = {
+								original_tag = SAU
+							}
+							has_country_flag = SAU_has_SAU_resource_rights
+						}
+					}
+				}
+				FROM = {
+					remove_resource_rights = 859
+				}
+				ROOT = {
+					add_offsite_building = {
+						type = industrial_complex
+						level = -5
+					}
+				}
+			}
+		}
+	}
+	on_daily_SAU = {
+		effect = {
+			if = {
+				limit = {
+					is_subject = no
+					NOT = {
+						has_country_flag = SAU_teshu_shijian_flag
+					}
+					NOT = {
+						OR = {
+							controls_province = 5037
+							controls_province = 12758
+						}
+					}
+				}
+				news_event = {
+					id = SAU_teshu_shijian.1
+					hours = 1
+				}
+			}
+			if = {
+				limit = {
+					is_subject = no
+					has_country_flag = SAU_teshu_shijian_flag
+					controls_province = 5037
+					controls_province = 12758
+				}
+				news_event = {
+					id = SAU_teshu_shijian.2
+					hours = 1
+				}
+			}
+		}
+	}
+}

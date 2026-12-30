@@ -1,0 +1,60 @@
+on_actions = {
+	on_monthly_ITA = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_template = "Divisione di Fanteria (AI)" }	# Iron Dawn: recreate if the AI deleted it
+				}
+				set_country_flag = IRON_DAWN_ITA_recruit_template
+				division_template = {
+					name = "Divisione di Fanteria (AI)"
+					division_names_group = ITA_INF_01
+					priority = 1
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						infantry = { x = 2 y = 0 }
+						infantry = { x = 2 y = 1 }
+						infantry = { x = 2 y = 2 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						artillery = { x = 0 y = 1 }
+					}
+				}
+			}
+			if = {
+				limit = { is_ai = yes }
+				set_temp_variable = { iron_dawn_recruited = 0 }
+				while_loop_effect = {
+					limit = {
+						check_variable = { iron_dawn_recruited < 3 }
+						has_template = "Divisione di Fanteria (AI)"
+						has_equipment = { infantry_equipment > 1500 }
+						has_equipment = { support_equipment > 60 }
+						has_equipment = { artillery_equipment > 30 }
+						has_manpower > 30000
+						has_reached_maximum_divisions = no
+						num_divisions < 200
+					}
+					add_equipment_to_stockpile = { type = infantry_equipment amount = -1000 }
+					add_equipment_to_stockpile = { type = support_equipment amount = -30 }
+					add_equipment_to_stockpile = { type = artillery_equipment amount = -12 }
+					add_manpower = -10000
+					capital_scope = {
+						create_unit = {
+							division = "division_template = \"Divisione di Fanteria (AI)\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+							owner = ROOT
+						}
+					}
+					add_to_temp_variable = { iron_dawn_recruited = 1 }
+				}
+			}
+		}
+	}
+}

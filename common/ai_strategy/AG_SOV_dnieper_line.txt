@@ -1,0 +1,68 @@
+IRON_DAWN_SOV_hold_the_dnieper = {
+	allowed = { original_tag = SOV }
+	enable = {
+		has_war = yes
+		any_enemy_country = {
+			OR = {
+				controls_state = 202
+				controls_state = 201
+				controls_state = 198
+				controls_state = 203
+				controls_state = 192
+				controls_state = 197
+				controls_state = 204
+				controls_state = 206
+				controls_state = 194
+			}
+		}
+		NOT = {
+			any_enemy_country = {
+				controls_state = 193
+				controls_state = 259
+				controls_state = 226
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = put_unit_buffers
+		order_id = 41
+		ratio = 0.2
+		states = {
+			241
+			193
+			259
+			226
+			200
+			196
+		}
+		subtract_fronts_from_need = yes
+		subtract_invasions_from_need = yes
+	}
+
+	ai_strategy = {
+		type = front_unit_request
+		state = 241
+		state = 193
+		state = 259
+		state = 226
+		state = 200
+		state = 196
+		value = 40
+	}
+
+	ai_strategy = {
+		type = front_control
+		state = 241
+		state = 193
+		state = 259
+		state = 226
+		state = 200
+		state = 196
+		priority = 150
+		ordertype = front
+		execution_type = careful
+		manual_attack = no
+	}
+}

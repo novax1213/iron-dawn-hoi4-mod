@@ -1,0 +1,23 @@
+IRON_DAWN_ALL_navy_naval_power = {
+	allowed = { always = yes }
+	enable = {
+		num_of_naval_factories > 9
+		any_owned_state = { is_coastal = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = dockyard_to_military_factory_ratio value = 15 }
+	ai_strategy = { type = research_weight_factor id = basic_ship_hull_light value = 50 }
+	ai_strategy = { type = research_weight_factor id = basic_ship_hull_cruiser value = 50 }
+	ai_strategy = { type = research_weight_factor id = basic_ship_hull_submarine value = 50 }
+}
+
+IRON_DAWN_ALL_navy_coastal_minor = {
+	allowed = { always = yes }
+	enable = {
+		num_of_naval_factories > 2
+		num_of_naval_factories < 10
+		any_owned_state = { is_coastal = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = dockyard_to_military_factory_ratio value = 5 }
+}

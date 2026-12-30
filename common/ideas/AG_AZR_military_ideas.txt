@@ -1,0 +1,418 @@
+ideas = {
+
+	country = {
+
+		AZR_artillery_idea = {
+			picture = generic_artillery_regiments
+			modifier = {
+				army_artillery_defence_factor = 0.05
+				army_artillery_attack_factor = 0.05
+			}
+			equipment_bonus = {
+				artillery = {
+					soft_attack = 0.1
+					build_cost_ic = 0.05
+				}
+			}
+		}
+
+		AZR_autarky_idea = {
+		picture = generic_goods_red_bonus
+		allowed = { always = no }
+		         modifier = {
+			political_power_gain = 0.20
+			min_export = -0.25
+		}
+		}
+
+		AZR_export_idea = {
+			allowed = {	always = no	}
+			picture = generic_foreign_capital
+			modifier = {
+				trade_opinion_factor = 0.10
+				consumer_goods_factor = -0.02
+			}
+		}
+
+		AZR_export_idea_1 = {
+			allowed = {	always = no	}
+			name = AZR_export_idea
+			picture = generic_foreign_capital
+			modifier = {
+				trade_opinion_factor = 0.20
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		AZR_foreign_engineers_idea = {
+			allowed = { always = no }
+			picture = generic_navy_bonus
+			equipment_bonus = {
+				convoy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				submarine = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				destroyer = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_cruiser = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				capital_ship = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_heavy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				ship_hull_heavy = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+				carrier = {
+					build_cost_ic = -0.10
+					instant = yes
+				}
+			}
+		}
+
+		AZR_foreign_specialists = {
+			allowed = {	always = no	}
+			picture = prc_low_popular_support3
+			modifier = {
+				research_speed_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.06
+				production_factory_max_efficiency_factor = 0.03
+				line_change_production_efficiency_factor = 0.02
+			}
+		}
+
+		AZR_fort_expansion = { 
+			picture = generic_wall_line
+			allowed = { always = no }
+			modifier = {
+				production_speed_bunker_factor = 0.1
+				production_speed_coastal_bunker_factor = 0.1
+			}
+		}
+
+		AZR_ganja_military_school = {
+			picture = ARG_military_government
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+			}
+		}
+
+		AZR_ganja_military_school_1 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				recon_factor = 0.1
+				experience_loss_factor = -0.15
+				pocket_penalty = -0.05
+			}
+		}
+
+		AZR_ganja_military_school_2 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				no_supply_grace = 24
+				truck_attrition_factor = -0.1
+				supply_consumption_factor = -0.1
+			}
+		}
+
+		AZR_ganja_military_school_3 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				initiative_factor = 0.05
+				army_morale_factor = 0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		AZR_ganja_military_school_4 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				recon_factor = 0.1
+				experience_loss_factor = -0.15
+				pocket_penalty = -0.05
+				no_supply_grace = 24
+				truck_attrition_factor = -0.1
+				supply_consumption_factor = -0.1
+			}
+		}
+
+		AZR_ganja_military_school_5 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				recon_factor = 0.1
+				experience_loss_factor = -0.15
+				pocket_penalty = -0.05
+				initiative_factor = 0.05
+				army_morale_factor = 0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		AZR_ganja_military_school_6 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				no_supply_grace = 24
+				truck_attrition_factor = -0.1
+				supply_consumption_factor = -0.1
+				initiative_factor = 0.05
+				army_morale_factor = 0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		AZR_ganja_military_school_7 = { 
+			picture = ARG_military_government
+			name = AZR_ganja_military_school
+			allowed = { always = no }
+			modifier = {
+				conscription = 0.02
+				conscription_factor = 0.1
+				land_doctrine_cost_factor = -0.05
+				recon_factor = 0.1
+				experience_loss_factor = -0.15
+				pocket_penalty = -0.05
+				no_supply_grace = 24
+				truck_attrition_factor = -0.1
+				supply_consumption_factor = -0.1
+				initiative_factor = 0.05
+				army_morale_factor = 0.1
+				army_org_factor = 0.05
+				army_org_regain = 0.05
+				planning_speed = 0.1
+			}
+		}
+
+		AZR_increased_military_budget = { 
+			picture = NOR_printing_money
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = -0.05
+				production_speed_arms_factory_factor = 0.05
+				repair_speed_arms_factory_factor = 0.05
+			}
+		}
+
+		AZR_increased_military_budget_1 = {
+			picture = NOR_printing_money
+			name = AZR_increased_military_budget
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = -0.05
+				production_speed_arms_factory_factor = 0.05
+				repair_speed_arms_factory_factor = 0.05
+				army_core_defence_factor = 0.1
+			}
+		}
+
+		AZR_increased_military_budget_2 = { 
+			picture = NOR_printing_money
+			name = AZR_increased_military_budget
+			allowed = { always = no }
+			modifier = {
+				political_power_factor = -0.05
+				production_speed_arms_factory_factor = 0.1
+				repair_speed_arms_factory_factor = 0.05
+				army_core_defence_factor = 0.1
+				conversion_cost_civ_to_mil_factor = -0.15
+				production_speed_supply_node_factor = 0.12
+			}
+		}
+
+		AZR_mass_production_idea = {
+		allowed = { always = no }
+		modifier = {
+			supply_consumption_factor = -0.1
+		}
+		equipment_bonus = {
+			infantry_equipment = {
+				build_cost_ic = -0.1
+				instant = yes
+			}				
+		}
+
+		picture = ARG_economic_reactivation
+		}
+
+		AZR_more_aces = {
+			picture = generic_air_research
+			allowed = { always = no }
+		          modifier = {
+				air_ace_generation_chance_factor = 0.20
+			}
+			equipment_bonus = {
+				small_plane_airframe = {
+					air_attack = 0.1
+					air_range = 0.1
+					instant = yes
+				}
+			}
+		}
+
+		AZR_more_trading = {
+		picture = can_wartime_prices_and_trade_board
+		allowed = { always = no }
+		         modifier = {
+			production_factory_max_efficiency_factor = 0.05
+			industrial_capacity_factory = 0.05
+			trade_opinion_factor = 0.3
+		}
+		}
+
+		AZR_protectionism_idea = {
+			allowed = {	always = no	}
+			picture = GER_autarky
+			modifier = {
+				political_power_gain = 0.20
+				defensive_war_stability_factor = 0.25
+				production_lack_of_resource_penalty_factor = -0.05
+				local_resources_factor = 0.10
+			}
+		}
+
+		AZR_reformed_military = {
+		picture = MEX_politicised_army
+		allowed = { always = no }
+		        modifier = {
+		army_org_Factor = 0.05
+		planning_speed = 0.10
+		max_dig_in_factor = 0.1
+		dig_in_speed_factor = 0.2
+		land_reinforce_rate = 0.01
+		}
+		}
+
+		azr_4_years_progress = {
+		picture = generic_production_bonus
+		allowed = { always = no }
+		        modifier = {
+		production_speed_buildings_factor = 0.1
+		production_factory_start_efficiency_factor = 0.05
+		}
+		}
+
+		azr_4_years_progress_2 = {
+		picture = generic_production_bonus
+		allowed = { always = no }
+		      modifier = {
+			production_speed_buildings_factor = 0.1
+		production_factory_start_efficiency_factor = 0.05
+		industrial_capacity_factory = 0.05
+		}
+		}
+	
+		GEO_fighter_production = {
+		allowed = { always = no }
+		picture = generic_fighter_production_diverted
+		equipment_bonus = {
+		small_plane_airframe = {
+			build_cost_ic = -0.1
+			instant = yes
+		}
+		}
+		}
+
+		GEO_new_oil_tankers = {
+		picture = liberty_ships_focus
+		allowed = { always = no }
+		modifier = {
+		convoy_escort_efficiency = 0.1
+		consumer_goods_factor = -0.065
+		}
+		equipment_bonus = {
+		convoy = {
+			build_cost_ic = -0.1
+			instant = yes
+		}
+		}
+		}
+
+		AZR_oil_profits = {
+			allowed = {	always = no	}
+			picture = generic_flexible_foreign_policy2
+			modifier = {
+				political_power_factor = 0.05
+				consumer_goods_factor = -0.1
+			}
+			targeted_modifier = {
+				tag = HOL
+				extra_trade_to_target_factor = 0.5
+				trade_cost_for_target_factor = -0.1
+			}
+		}
+
+		AZR_oil_profits_from = {
+			allowed = {	always = no	}
+			available = {
+				country_exists = AZR
+				AZR = { 
+					OR = {
+						is_subject = no 
+						is_subject_of = ROOT
+					}
+				}
+			}
+			picture = AZR_oil_hub_of_caucasus_idea
+			modifier = {
+				political_power_factor = 0.02
+				consumer_goods_factor = -0.05
+			}
+			targeted_modifier = {
+				tag = AZR
+				extra_trade_to_target_factor = 0.5
+				trade_cost_for_target_factor = -0.1
+			}
+		}
+}
+}

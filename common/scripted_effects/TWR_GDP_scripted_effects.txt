@@ -1,0 +1,79 @@
+# The GDP numbers come from pe_gdp.txt. This file keeps the ranking bonus (EF_country_gdp) and the two GDP map modes on them.
+iron_dawn_gdp_rank = {
+	every_country = {
+		limit = {
+			is_ai = no
+			NOT = { is_in_array = { global.GDP_list_array = THIS } }
+		}
+		add_to_array = { global.GDP_list_array = THIS }
+		set_country_flag = EF_avarage_GDP_player
+	}
+	every_country = {
+		limit = { check_variable = { pe_gdp > 0 } }
+		set_variable = { country_GDP = pe_gdp }
+		divide_variable = { country_GDP = 1000 }
+		set_variable = { country_GDP_B = country_GDP }
+		set_variable = { country_GDP_M = pe_gdp }
+		set_variable = { country_GDP_T = country_GDP }
+		divide_variable = { country_GDP_T = 1000 }
+		set_variable = { country_GDP_per_capita = pe_gdp_pc }
+		set_variable = { GDP_growth_value = pe_growth }
+		multiply_variable = { GDP_growth_value = 100 }
+	}
+	clear_temp_array = id_keys
+	for_each_scope_loop = {
+		array = global.GDP_list_array
+		if = {
+			limit = { exists = yes }
+			add_to_temp_array = { id_keys = pe_gdp }
+		}
+		else = {
+			add_to_temp_array = { id_keys = -1 }
+		}
+	}
+	for_loop_effect = {
+		end = id_keys^num
+		value = id_n
+		find_highest_in_array = {
+			array = id_keys
+			value = id_best
+			index = id_i
+		}
+		set_temp_variable = { id_keys^id_i = -2 }
+		set_temp_variable = { id_pos = id_n }
+		add_to_temp_variable = { id_pos = 1 }
+		var:global.GDP_list_array^id_i = {
+			set_variable = { GDP_position = id_pos }
+			set_variable = { country_gdp_value = 0.01 }
+			set_variable = { country_gdp_reseacrh_value = 0 }
+			if = {
+				limit = { check_variable = { GDP_position < 11 } }
+				set_variable = { country_gdp_value = 0.10 }
+				set_variable = { country_gdp_reseacrh_value = 0.05 }
+			}
+			else_if = {
+				limit = { check_variable = { GDP_position < 21 } }
+				set_variable = { country_gdp_value = 0.07 }
+				set_variable = { country_gdp_reseacrh_value = 0.03 }
+			}
+			else_if = {
+				limit = { check_variable = { GDP_position < 51 } }
+				set_variable = { country_gdp_value = 0.05 }
+				set_variable = { country_gdp_reseacrh_value = 0.01 }
+			}
+			else_if = {
+				limit = { check_variable = { GDP_position < 101 } }
+				set_variable = { country_gdp_value = 0.03 }
+			}
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_dynamic_modifier = { modifier = EF_country_gdp } }
+				}
+				add_dynamic_modifier = { modifier = EF_country_gdp }
+			}
+		}
+	}
+	force_update_map_mode = { mapmode = TWR_GDP_map_mode }
+	force_update_map_mode = { mapmode = TWR_GDP_per_capita_map_mode }
+}

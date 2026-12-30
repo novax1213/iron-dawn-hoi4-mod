@@ -1,0 +1,10 @@
+# Iron Dawn: state scope - removes the old unrest/loyalty state modifiers before a new one is set
+TUR_bop_clear_state_modifiers = {
+	if = { limit = { has_dynamic_modifier = { modifier = islamist_opposition } } remove_dynamic_modifier = { modifier = islamist_opposition } }
+	if = { limit = { has_dynamic_modifier = { modifier = islamist_sedition } } remove_dynamic_modifier = { modifier = islamist_sedition } }
+	if = { limit = { has_dynamic_modifier = { modifier = islamist_insurgency } } remove_dynamic_modifier = { modifier = islamist_insurgency } }
+	if = { limit = { has_dynamic_modifier = { modifier = kemalist_schemers } } remove_dynamic_modifier = { modifier = kemalist_schemers } }
+	if = { limit = { has_dynamic_modifier = { modifier = islamists_placated } } remove_dynamic_modifier = { modifier = islamists_placated } }
+	if = { limit = { has_dynamic_modifier = { modifier = devout_islamists } } remove_dynamic_modifier = { modifier = devout_islamists } }
+	if = { limit = { has_dynamic_modifier = { modifier = kemalist_loyalties } } remove_dynamic_modifier = { modifier = kemalist_loyalties } }
+}

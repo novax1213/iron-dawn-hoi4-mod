@@ -1,0 +1,793 @@
+# Iron Dawn: Başbakan durumları (gen_pm.py) - sıra önemli, ilk tutan kazanır
+reborn_pm_GER_anarchist_raw = {
+	has_completed_focus = GER_last_stand_of_anarc
+}
+reborn_pm_GER_ss_raw = {
+	has_completed_focus = GER_the_black_order_triumphant
+}
+reborn_pm_GER_communist_raw = {
+	OR = { has_completed_focus = GER_the_peoples_victory has_government = communism }
+}
+reborn_pm_GER_federal_raw = {
+	OR = { has_completed_focus = GER_establish_bundesrepublik has_completed_focus = GER_establish_bundesrepublik_ww }
+}
+reborn_pm_GER_monarchy_liberal_raw = {
+	has_completed_focus = GER_embrace_liberal_leanings
+}
+reborn_pm_GER_monarchy_raw = {
+	OR = { has_completed_focus = GER_strive_for_conservative_values has_completed_focus = GER_the_monarchy_compromise has_completed_focus = GER_the_monarchy_compromise_ww }
+}
+reborn_pm_GER_kaiser_raw = {
+	OR = { has_completed_focus = GER_military_dictatorship has_completed_focus = GER_revive_the_kaiserreich has_completed_focus = GER_revive_the_kaiserreich_ww }
+}
+reborn_pm_GER_democratic_raw = {
+	has_government = democratic
+}
+reborn_pm_GER_neutral_raw = {
+	has_government = neutrality
+}
+reborn_pm_GER_nazi_raw = {
+	always = yes
+}
+reborn_pm_SOV_third_rome_raw = {
+	has_completed_focus = SOV_the_third_rome
+}
+reborn_pm_SOV_fascist_tsar_raw = {
+	OR = { has_completed_focus = SOV_dismantle_the_zemsky_sobor has_government = fascism }
+}
+reborn_pm_SOV_tsar_raw = {
+	OR = { has_completed_focus = SOV_the_sobors_choice has_completed_focus = SOV_duma_and_crown }
+}
+reborn_pm_SOV_republic_raw = {
+	OR = { has_completed_focus = SOV_solidify_the_provisional_government has_government = democratic }
+}
+reborn_pm_SOV_communist_raw = {
+	always = yes
+}
+reborn_pm_ENG_german_crown_raw = {
+	has_completed_focus = ENG_the_german_crown
+}
+reborn_pm_ENG_highland_crown_raw = {
+	has_completed_focus = ENG_claim_the_highland_crown
+}
+reborn_pm_ENG_kings_party_raw = {
+	has_completed_focus = ENG_the_kings_party
+}
+reborn_pm_ENG_communist_alt_raw = {
+	has_completed_focus = ENG_the_british_communist_alternative
+}
+reborn_pm_ENG_communist_raw = {
+	has_government = communism
+}
+reborn_pm_ENG_fascist_raw = {
+	has_government = fascism
+}
+reborn_pm_ENG_neutral_raw = {
+	has_government = neutrality
+}
+reborn_pm_ENG_democratic_raw = {
+	always = yes
+}
+reborn_pm_ITA_papal_raw = {
+	has_completed_focus = ITA_state_of_papal
+}
+reborn_pm_ITA_rsi_raw = {
+	has_completed_focus = ITA_capo_supremo
+}
+reborn_pm_ITA_balbo_raw = {
+	has_completed_focus = ITA_italo_balbo_focus
+}
+reborn_pm_ITA_grandi_raw = {
+	has_completed_focus = ITA_dino_grandi_focus
+}
+reborn_pm_ITA_monarchy_raw = {
+	OR = { has_completed_focus = ITA_monarchia_d_italia has_government = neutrality }
+}
+reborn_pm_ITA_communist_raw = {
+	has_government = communism
+}
+reborn_pm_ITA_christian_dem_raw = {
+	has_completed_focus = ITA_christian_democracy
+}
+reborn_pm_ITA_democratic_raw = {
+	has_government = democratic
+}
+reborn_pm_ITA_fascist_raw = {
+	always = yes
+}
+reborn_pm_JAP_communist_raw = {
+	has_government = communism
+}
+reborn_pm_JAP_democratic_raw = {
+	has_government = democratic
+}
+reborn_pm_JAP_tojo_raw = {
+	has_completed_focus = JAP_tojos_premiership
+}
+reborn_pm_JAP_yamamoto_raw = {
+	has_completed_focus = JAP_yamamotos_premiership
+}
+reborn_pm_JAP_kodoha_raw = {
+	OR = { has_completed_focus = JAP_revere_the_emperor_destroy_the_traitors has_completed_focus = JAP_showa_restoration }
+}
+reborn_pm_JAP_konoe_raw = {
+	OR = { has_completed_focus = JAP_konoes_first_cabinet has_completed_focus = JAP_imperial_rule_assistance_association has_completed_focus = JAP_the_crysanthemum_throne has_completed_focus = JAP_empower_the_emperor }
+}
+reborn_pm_JAP_hirota_raw = {
+	has_completed_focus = JAP_promulgate_the_military_ministers_system
+}
+reborn_pm_JAP_okada_raw = {
+	always = yes
+}
+reborn_pm_USA_junta_raw = {
+	has_completed_focus = USA_american_junta
+}
+reborn_pm_USA_patton_raw = {
+	has_completed_focus = USA_patton
+}
+reborn_pm_USA_communist_raw = {
+	has_government = communism
+}
+reborn_pm_USA_fascist_raw = {
+	has_government = fascism
+}
+reborn_pm_USA_neutral_raw = {
+	has_government = neutrality
+}
+reborn_pm_USA_democratic_raw = {
+	always = yes
+}
+reborn_pm_TUR_gokturk_raw = {
+	has_completed_focus = TUR_reestablish_the_gokturk_empire
+}
+reborn_pm_TUR_grey_wolf_raw = {
+	has_completed_focus = TUR_the_grey_wolf_has_reborn
+}
+reborn_pm_TUR_ottoman_raw = {
+	OR = { always = no has_completed_focus = TUR_cal_sublime_state_reborn }
+}
+reborn_pm_TUR_iron_dawn_saracoglu_raw = {
+	has_idea = TUR_sukru_saracoglu_prime_minister
+}
+reborn_pm_TUR_iron_dawn_demirag_raw = {
+	has_idea = TUR_nuri_demirag_prime_minister
+}
+reborn_pm_TUR_iron_dawn_cakmak_raw = {
+	has_idea = TUR_fevzi_cakmak_prime_minister
+}
+reborn_pm_TUR_iron_dawn_inonu_raw = {
+	has_idea = TUR_ismet_inonu
+	NOT = { has_government = communism }
+	NOT = { has_country_leader = { character = TUR_ismet_inonu ruling_only = yes } }
+}
+reborn_pm_TUR_peker_leader_raw = {
+	has_country_leader = { character = TUR_mehmet_recep_peker ruling_only = yes }
+}
+reborn_pm_TUR_fascist_raw = {
+	has_government = fascism
+}
+reborn_pm_TUR_communist_raw = {
+	has_government = communism
+}
+reborn_pm_TUR_communist_red_raw = {
+	has_government = communism
+	has_country_leader = { character = TUR_sevket_sureyya_aydemir ruling_only = no }
+}
+reborn_pm_TUR_democratic_raw = {
+	OR = { has_completed_focus = TUR_holding_our_first_multi_party_election has_completed_focus = TUR_democratic_transition_focus has_government = democratic }
+}
+reborn_pm_TUR_kadro_raw = {
+	has_completed_focus = TUR_rehabilitate_the_kadro_movement
+}
+reborn_pm_TUR_inonu_president_raw = {
+	has_country_leader = { character = TUR_ismet_inonu ruling_only = yes }
+}
+reborn_pm_TUR_kemalist_raw = {
+	always = yes
+}
+reborn_pm_GER_anarchist = {
+	original_tag = GER
+	reborn_pm_GER_anarchist_raw = yes
+}
+reborn_pm_GER_ss = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	reborn_pm_GER_ss_raw = yes
+}
+reborn_pm_GER_communist = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	reborn_pm_GER_communist_raw = yes
+}
+reborn_pm_GER_federal = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	reborn_pm_GER_federal_raw = yes
+}
+reborn_pm_GER_monarchy_liberal = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	reborn_pm_GER_monarchy_liberal_raw = yes
+}
+reborn_pm_GER_monarchy = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_liberal_raw = yes }
+	reborn_pm_GER_monarchy_raw = yes
+}
+reborn_pm_GER_kaiser = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_liberal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_raw = yes }
+	reborn_pm_GER_kaiser_raw = yes
+}
+reborn_pm_GER_democratic = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_liberal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_raw = yes }
+	NOT = { reborn_pm_GER_kaiser_raw = yes }
+	reborn_pm_GER_democratic_raw = yes
+}
+reborn_pm_GER_neutral = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_liberal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_raw = yes }
+	NOT = { reborn_pm_GER_kaiser_raw = yes }
+	NOT = { reborn_pm_GER_democratic_raw = yes }
+	reborn_pm_GER_neutral_raw = yes
+}
+reborn_pm_GER_nazi = {
+	original_tag = GER
+	NOT = { reborn_pm_GER_anarchist_raw = yes }
+	NOT = { reborn_pm_GER_ss_raw = yes }
+	NOT = { reborn_pm_GER_communist_raw = yes }
+	NOT = { reborn_pm_GER_federal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_liberal_raw = yes }
+	NOT = { reborn_pm_GER_monarchy_raw = yes }
+	NOT = { reborn_pm_GER_kaiser_raw = yes }
+	NOT = { reborn_pm_GER_democratic_raw = yes }
+	NOT = { reborn_pm_GER_neutral_raw = yes }
+	reborn_pm_GER_nazi_raw = yes
+}
+reborn_pm_SOV_third_rome = {
+	original_tag = SOV
+	reborn_pm_SOV_third_rome_raw = yes
+}
+reborn_pm_SOV_fascist_tsar = {
+	original_tag = SOV
+	NOT = { reborn_pm_SOV_third_rome_raw = yes }
+	reborn_pm_SOV_fascist_tsar_raw = yes
+}
+reborn_pm_SOV_tsar = {
+	original_tag = SOV
+	NOT = { reborn_pm_SOV_third_rome_raw = yes }
+	NOT = { reborn_pm_SOV_fascist_tsar_raw = yes }
+	reborn_pm_SOV_tsar_raw = yes
+}
+reborn_pm_SOV_republic = {
+	original_tag = SOV
+	NOT = { reborn_pm_SOV_third_rome_raw = yes }
+	NOT = { reborn_pm_SOV_fascist_tsar_raw = yes }
+	NOT = { reborn_pm_SOV_tsar_raw = yes }
+	reborn_pm_SOV_republic_raw = yes
+}
+reborn_pm_SOV_communist = {
+	original_tag = SOV
+	NOT = { has_country_flag = sov_ks_lenin_leads }
+	NOT = { reborn_pm_SOV_third_rome_raw = yes }
+	NOT = { reborn_pm_SOV_fascist_tsar_raw = yes }
+	NOT = { reborn_pm_SOV_tsar_raw = yes }
+	NOT = { reborn_pm_SOV_republic_raw = yes }
+	reborn_pm_SOV_communist_raw = yes
+}
+reborn_pm_ENG_german_crown = {
+	original_tag = ENG
+	reborn_pm_ENG_german_crown_raw = yes
+}
+reborn_pm_ENG_highland_crown = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	reborn_pm_ENG_highland_crown_raw = yes
+}
+reborn_pm_ENG_kings_party = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	reborn_pm_ENG_kings_party_raw = yes
+}
+reborn_pm_ENG_communist_alt = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	NOT = { reborn_pm_ENG_kings_party_raw = yes }
+	reborn_pm_ENG_communist_alt_raw = yes
+}
+reborn_pm_ENG_communist = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	NOT = { reborn_pm_ENG_kings_party_raw = yes }
+	NOT = { reborn_pm_ENG_communist_alt_raw = yes }
+	reborn_pm_ENG_communist_raw = yes
+}
+reborn_pm_ENG_fascist = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	NOT = { reborn_pm_ENG_kings_party_raw = yes }
+	NOT = { reborn_pm_ENG_communist_alt_raw = yes }
+	NOT = { reborn_pm_ENG_communist_raw = yes }
+	reborn_pm_ENG_fascist_raw = yes
+}
+reborn_pm_ENG_neutral = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	NOT = { reborn_pm_ENG_kings_party_raw = yes }
+	NOT = { reborn_pm_ENG_communist_alt_raw = yes }
+	NOT = { reborn_pm_ENG_communist_raw = yes }
+	NOT = { reborn_pm_ENG_fascist_raw = yes }
+	reborn_pm_ENG_neutral_raw = yes
+}
+reborn_pm_ENG_democratic = {
+	original_tag = ENG
+	NOT = { reborn_pm_ENG_german_crown_raw = yes }
+	NOT = { reborn_pm_ENG_highland_crown_raw = yes }
+	NOT = { reborn_pm_ENG_kings_party_raw = yes }
+	NOT = { reborn_pm_ENG_communist_alt_raw = yes }
+	NOT = { reborn_pm_ENG_communist_raw = yes }
+	NOT = { reborn_pm_ENG_fascist_raw = yes }
+	NOT = { reborn_pm_ENG_neutral_raw = yes }
+	reborn_pm_ENG_democratic_raw = yes
+}
+reborn_pm_ITA_papal = {
+	original_tag = ITA
+	reborn_pm_ITA_papal_raw = yes
+}
+reborn_pm_ITA_rsi = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	reborn_pm_ITA_rsi_raw = yes
+}
+reborn_pm_ITA_balbo = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	reborn_pm_ITA_balbo_raw = yes
+}
+reborn_pm_ITA_grandi = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	reborn_pm_ITA_grandi_raw = yes
+}
+reborn_pm_ITA_monarchy = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	NOT = { reborn_pm_ITA_grandi_raw = yes }
+	reborn_pm_ITA_monarchy_raw = yes
+}
+reborn_pm_ITA_communist = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	NOT = { reborn_pm_ITA_grandi_raw = yes }
+	NOT = { reborn_pm_ITA_monarchy_raw = yes }
+	reborn_pm_ITA_communist_raw = yes
+}
+reborn_pm_ITA_christian_dem = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	NOT = { reborn_pm_ITA_grandi_raw = yes }
+	NOT = { reborn_pm_ITA_monarchy_raw = yes }
+	NOT = { reborn_pm_ITA_communist_raw = yes }
+	reborn_pm_ITA_christian_dem_raw = yes
+}
+reborn_pm_ITA_democratic = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	NOT = { reborn_pm_ITA_grandi_raw = yes }
+	NOT = { reborn_pm_ITA_monarchy_raw = yes }
+	NOT = { reborn_pm_ITA_communist_raw = yes }
+	NOT = { reborn_pm_ITA_christian_dem_raw = yes }
+	reborn_pm_ITA_democratic_raw = yes
+}
+reborn_pm_ITA_fascist = {
+	original_tag = ITA
+	NOT = { reborn_pm_ITA_papal_raw = yes }
+	NOT = { reborn_pm_ITA_rsi_raw = yes }
+	NOT = { reborn_pm_ITA_balbo_raw = yes }
+	NOT = { reborn_pm_ITA_grandi_raw = yes }
+	NOT = { reborn_pm_ITA_monarchy_raw = yes }
+	NOT = { reborn_pm_ITA_communist_raw = yes }
+	NOT = { reborn_pm_ITA_christian_dem_raw = yes }
+	NOT = { reborn_pm_ITA_democratic_raw = yes }
+	reborn_pm_ITA_fascist_raw = yes
+}
+reborn_pm_JAP_communist = {
+	original_tag = JAP
+	reborn_pm_JAP_communist_raw = yes
+}
+reborn_pm_JAP_democratic = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	reborn_pm_JAP_democratic_raw = yes
+}
+reborn_pm_JAP_tojo = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	reborn_pm_JAP_tojo_raw = yes
+}
+reborn_pm_JAP_yamamoto = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	NOT = { reborn_pm_JAP_tojo_raw = yes }
+	reborn_pm_JAP_yamamoto_raw = yes
+}
+reborn_pm_JAP_kodoha = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	NOT = { reborn_pm_JAP_tojo_raw = yes }
+	NOT = { reborn_pm_JAP_yamamoto_raw = yes }
+	reborn_pm_JAP_kodoha_raw = yes
+}
+reborn_pm_JAP_konoe = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	NOT = { reborn_pm_JAP_tojo_raw = yes }
+	NOT = { reborn_pm_JAP_yamamoto_raw = yes }
+	NOT = { reborn_pm_JAP_kodoha_raw = yes }
+	reborn_pm_JAP_konoe_raw = yes
+}
+reborn_pm_JAP_hirota = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	NOT = { reborn_pm_JAP_tojo_raw = yes }
+	NOT = { reborn_pm_JAP_yamamoto_raw = yes }
+	NOT = { reborn_pm_JAP_kodoha_raw = yes }
+	NOT = { reborn_pm_JAP_konoe_raw = yes }
+	reborn_pm_JAP_hirota_raw = yes
+}
+reborn_pm_JAP_okada = {
+	original_tag = JAP
+	NOT = { reborn_pm_JAP_communist_raw = yes }
+	NOT = { reborn_pm_JAP_democratic_raw = yes }
+	NOT = { reborn_pm_JAP_tojo_raw = yes }
+	NOT = { reborn_pm_JAP_yamamoto_raw = yes }
+	NOT = { reborn_pm_JAP_kodoha_raw = yes }
+	NOT = { reborn_pm_JAP_konoe_raw = yes }
+	NOT = { reborn_pm_JAP_hirota_raw = yes }
+	reborn_pm_JAP_okada_raw = yes
+}
+reborn_pm_USA_junta = {
+	original_tag = USA
+	reborn_pm_USA_junta_raw = yes
+}
+reborn_pm_USA_patton = {
+	original_tag = USA
+	NOT = { reborn_pm_USA_junta_raw = yes }
+	reborn_pm_USA_patton_raw = yes
+}
+reborn_pm_USA_communist = {
+	original_tag = USA
+	NOT = { reborn_pm_USA_junta_raw = yes }
+	NOT = { reborn_pm_USA_patton_raw = yes }
+	reborn_pm_USA_communist_raw = yes
+}
+reborn_pm_USA_fascist = {
+	original_tag = USA
+	NOT = { reborn_pm_USA_junta_raw = yes }
+	NOT = { reborn_pm_USA_patton_raw = yes }
+	NOT = { reborn_pm_USA_communist_raw = yes }
+	reborn_pm_USA_fascist_raw = yes
+}
+reborn_pm_USA_neutral = {
+	original_tag = USA
+	NOT = { reborn_pm_USA_junta_raw = yes }
+	NOT = { reborn_pm_USA_patton_raw = yes }
+	NOT = { reborn_pm_USA_communist_raw = yes }
+	NOT = { reborn_pm_USA_fascist_raw = yes }
+	reborn_pm_USA_neutral_raw = yes
+}
+reborn_pm_USA_democratic = {
+	original_tag = USA
+	NOT = { reborn_pm_USA_junta_raw = yes }
+	NOT = { reborn_pm_USA_patton_raw = yes }
+	NOT = { reborn_pm_USA_communist_raw = yes }
+	NOT = { reborn_pm_USA_fascist_raw = yes }
+	NOT = { reborn_pm_USA_neutral_raw = yes }
+	reborn_pm_USA_democratic_raw = yes
+}
+reborn_pm_TUR_gokturk = {
+	original_tag = TUR
+	reborn_pm_TUR_gokturk_raw = yes
+}
+reborn_pm_TUR_grey_wolf = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	reborn_pm_TUR_grey_wolf_raw = yes
+}
+reborn_pm_TUR_ottoman = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	reborn_pm_TUR_ottoman_raw = yes
+}
+reborn_pm_TUR_iron_dawn_saracoglu = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	reborn_pm_TUR_iron_dawn_saracoglu_raw = yes
+}
+reborn_pm_TUR_iron_dawn_demirag = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	reborn_pm_TUR_iron_dawn_demirag_raw = yes
+}
+reborn_pm_TUR_iron_dawn_cakmak = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	reborn_pm_TUR_iron_dawn_cakmak_raw = yes
+}
+reborn_pm_TUR_iron_dawn_inonu = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	reborn_pm_TUR_iron_dawn_inonu_raw = yes
+}
+reborn_pm_TUR_peker_leader = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	reborn_pm_TUR_peker_leader_raw = yes
+}
+reborn_pm_TUR_fascist = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	reborn_pm_TUR_fascist_raw = yes
+}
+reborn_pm_TUR_communist = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	NOT = { reborn_pm_TUR_communist_red_raw = yes }
+	reborn_pm_TUR_communist_raw = yes
+}
+reborn_pm_TUR_communist_red = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	reborn_pm_TUR_communist_red_raw = yes
+}
+reborn_pm_TUR_democratic = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	NOT = { reborn_pm_TUR_communist_raw = yes }
+	reborn_pm_TUR_democratic_raw = yes
+}
+reborn_pm_TUR_kadro = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	NOT = { reborn_pm_TUR_communist_raw = yes }
+	NOT = { reborn_pm_TUR_democratic_raw = yes }
+	reborn_pm_TUR_kadro_raw = yes
+}
+reborn_pm_TUR_inonu_president = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	NOT = { reborn_pm_TUR_communist_raw = yes }
+	NOT = { reborn_pm_TUR_democratic_raw = yes }
+	NOT = { reborn_pm_TUR_kadro_raw = yes }
+	reborn_pm_TUR_inonu_president_raw = yes
+}
+reborn_pm_TUR_kemalist = {
+	original_tag = TUR
+	NOT = { reborn_pm_TUR_gokturk_raw = yes }
+	NOT = { reborn_pm_TUR_grey_wolf_raw = yes }
+	NOT = { reborn_pm_TUR_ottoman_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_saracoglu_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_demirag_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_cakmak_raw = yes }
+	NOT = { reborn_pm_TUR_iron_dawn_inonu_raw = yes }
+	NOT = { reborn_pm_TUR_peker_leader_raw = yes }
+	NOT = { reborn_pm_TUR_fascist_raw = yes }
+	NOT = { reborn_pm_TUR_communist_raw = yes }
+	NOT = { reborn_pm_TUR_democratic_raw = yes }
+	NOT = { reborn_pm_TUR_kadro_raw = yes }
+	NOT = { reborn_pm_TUR_inonu_president_raw = yes }
+	reborn_pm_TUR_kemalist_raw = yes
+}
+# Bu ülkenin şu an gösterilecek bir başbakanı var mı
+reborn_pm_has = {
+	OR = {
+		AND = {
+			original_tag = GER
+			OR = {
+				reborn_pm_GER_ss = yes
+				reborn_pm_GER_communist = yes
+				reborn_pm_GER_federal = yes
+				reborn_pm_GER_monarchy_liberal = yes
+				reborn_pm_GER_monarchy = yes
+				reborn_pm_GER_kaiser = yes
+				reborn_pm_GER_democratic = yes
+				reborn_pm_GER_neutral = yes
+				reborn_pm_GER_nazi = yes
+			}
+		}
+		AND = {
+			original_tag = SOV
+			OR = {
+				reborn_pm_SOV_fascist_tsar = yes
+				reborn_pm_SOV_tsar = yes
+				reborn_pm_SOV_republic = yes
+				reborn_pm_SOV_communist = yes
+			}
+		}
+		AND = {
+			original_tag = ENG
+			OR = {
+				reborn_pm_ENG_german_crown = yes
+				reborn_pm_ENG_highland_crown = yes
+				reborn_pm_ENG_kings_party = yes
+				reborn_pm_ENG_communist_alt = yes
+				reborn_pm_ENG_communist = yes
+				reborn_pm_ENG_fascist = yes
+				reborn_pm_ENG_neutral = yes
+				reborn_pm_ENG_democratic = yes
+			}
+		}
+		AND = {
+			original_tag = ITA
+			OR = {
+				reborn_pm_ITA_rsi = yes
+				reborn_pm_ITA_balbo = yes
+				reborn_pm_ITA_grandi = yes
+				reborn_pm_ITA_monarchy = yes
+				reborn_pm_ITA_communist = yes
+				reborn_pm_ITA_christian_dem = yes
+				reborn_pm_ITA_democratic = yes
+				reborn_pm_ITA_fascist = yes
+			}
+		}
+		AND = {
+			original_tag = JAP
+			OR = {
+				reborn_pm_JAP_communist = yes
+				reborn_pm_JAP_democratic = yes
+				reborn_pm_JAP_tojo = yes
+				reborn_pm_JAP_yamamoto = yes
+				reborn_pm_JAP_kodoha = yes
+				reborn_pm_JAP_konoe = yes
+				reborn_pm_JAP_hirota = yes
+				reborn_pm_JAP_okada = yes
+			}
+		}
+		AND = {
+			original_tag = USA
+			OR = {
+				reborn_pm_USA_junta = yes
+				reborn_pm_USA_patton = yes
+				reborn_pm_USA_communist = yes
+				reborn_pm_USA_fascist = yes
+				reborn_pm_USA_neutral = yes
+				reborn_pm_USA_democratic = yes
+			}
+		}
+		AND = {
+			original_tag = TUR
+			OR = {
+				reborn_pm_TUR_gokturk = yes
+				reborn_pm_TUR_grey_wolf = yes
+				reborn_pm_TUR_ottoman = yes
+				reborn_pm_TUR_iron_dawn_saracoglu = yes
+				reborn_pm_TUR_iron_dawn_demirag = yes
+				reborn_pm_TUR_iron_dawn_cakmak = yes
+				reborn_pm_TUR_iron_dawn_inonu = yes
+				reborn_pm_TUR_peker_leader = yes
+				reborn_pm_TUR_fascist = yes
+				reborn_pm_TUR_communist = yes
+				reborn_pm_TUR_communist_red = yes
+				reborn_pm_TUR_democratic = yes
+				reborn_pm_TUR_kadro = yes
+				reborn_pm_TUR_inonu_president = yes
+				reborn_pm_TUR_kemalist = yes
+			}
+		}
+	}
+}

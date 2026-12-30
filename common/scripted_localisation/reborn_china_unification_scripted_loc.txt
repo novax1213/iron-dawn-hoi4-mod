@@ -1,0 +1,15 @@
+defined_text = {
+	name = GetRebornCUStatus
+	text = { trigger = { exists = no } localization_key = REBORN_CU_ST_GONE }
+	text = { trigger = { is_subject_of = CHI } localization_key = REBORN_CU_ST_PUPPET }
+	text = { trigger = { has_war_with = CHI } localization_key = REBORN_CU_ST_WAR }
+	text = { trigger = { is_in_faction_with = CHI } localization_key = REBORN_CU_ST_FACTION }
+	text = { localization_key = REBORN_CU_ST_FREE }
+}
+defined_text = {
+	name = GetRebornCUProgress
+	text = { trigger = { is_subject_of = CHI has_country_flag = reborn_cu_integrating } localization_key = REBORN_CU_PROG_PUPPET_ON }
+	text = { trigger = { is_subject_of = CHI } localization_key = REBORN_CU_PROG_PUPPET }
+	text = { trigger = { has_government = communism CHI = { NOT = { has_government = communism } } } localization_key = REBORN_CU_PROG_IDEO }
+	text = { localization_key = REBORN_CU_PROG_FREE }
+}

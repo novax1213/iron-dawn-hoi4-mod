@@ -1,0 +1,1096 @@
+guiTypes = {
+	containerWindowType = {
+		name = "pause_block_window"
+		size = { width = 206 height = 36 } 
+		position = { x = -313 y = 7 }
+		orientation = UPPER_RIGHT  	 	
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_transparent"
+		}
+	}
+
+	containerWindowType = {	# Iron Dawn: top-right button that opens / closes the host tool
+		name = "hosttool_open_container"
+		position = { x = -138 y = 86 }
+		size = { width = 124 height = 30 }
+		Orientation = UPPER_RIGHT
+		buttonType = {
+			name = "tool_open"
+			spriteType = "GFX_reborn_ht_btn_open"
+			position = { x = 0 y = 0 }
+			pdx_tooltip = "[HOST_TOOLTIP]"
+			clicksound = click_ok
+			oversound = ui_menu_over
+		}
+		instantTextboxType = {
+			name = "title"
+			position = { x = 0 y = 6 }
+			font = "hoi_18mbs"
+			text = "[host_transfer_states_tooltip]"
+			maxWidth = 124
+			maxHeight = 20
+			format = centre
+			alwaystransparent = yes
+		}
+	}
+
+	containerWindowType = {	# Iron Dawn: host tool. Left: state, cheats, country actions, state tools, quick support, ideology, pause. Right: buildings, occupation, politics, research, equipment, military, all players
+		name = "hosttool_container"
+		position = { x = -234 y = -289 }
+		orientation = center
+		size = { width = 468 height = 578 }
+		fade_time = 100
+		fade_type = linear
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_id_command_base"
+		}
+
+		iconType = { name = "reborn_ht_header" spriteType = "GFX_id_command_atlas" position = { x = 9 y = 8 } alwaystransparent = yes }
+		instantTextboxType = { name = "id_command_brand" position = { x = 23 y = 25 } font = "hoi_16mbs" text = "ID_HT_BRAND" maxWidth = 200 maxHeight = 19 format = left alwaystransparent = yes }
+        instantTextboxType = { name = "reborn_ht_title" position = { x = 22 y = 48 } font = "hoi_24header" text = "REBORN_HT_TITLE" maxWidth = 300 maxHeight = 26 format = left alwaystransparent = yes }
+		containerWindowType = {
+			name = "reborn_ht_sp_box"
+			position = { x = 9 y = 248 }
+			size = { width = 447 height = 300 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 24
+			background = {
+				name = "Background"
+				spriteType = "GFX_tiled_window_transparent"
+			}
+			gridboxType = {
+				name = "reborn_ht_sp_grid"
+				position = { x = 2 y = 2 }
+				size = { width = 425 height = 100% }
+				slotsize = { width = 425 height = 24 }
+				max_slots_horizontal = 1
+				format = "UPPER_LEFT"
+			}
+		}
+		buttonType = {
+			name = "reborn_ht_close"
+			position = { x = 399 y = 17 }
+			spriteType = "GFX_reborn_ht_switch_on"
+			pdx_tooltip = "REBORN_HT_CLOSE_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "state_owner" position = { x = 18 y = 104 } font = "hoi_18mbs" text = "[This.Owner.GetFlag] [This.Owner.GetName]" maxWidth = 215 maxHeight = 21 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_state_line" position = { x = 236 y = 104 } font = "hoi_16mbs" text = "REBORN_HT_STATE_LINE" maxWidth = 209 maxHeight = 16 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_state" spriteType = "GFX_id_command_card_state" position = { x = 9 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_state_title" position = { x = 20 y = 156 } font = "hoi_18mbs" text = "REBORN_HT_CARD_STATE" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_cheats" spriteType = "GFX_id_command_card_cheats" position = { x = 9 y = 272 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_cheats_title" position = { x = 20 y = 279 } font = "hoi_18mbs" text = "REBORN_HT_CARD_CHEATS" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_actions" spriteType = "GFX_id_command_card_actions" position = { x = 236 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_actions_title" position = { x = 246 y = 156 } font = "hoi_18mbs" text = "REBORN_HT_CARD_ACTIONS" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_ideology" spriteType = "GFX_id_command_card_ideology" position = { x = 9 y = 354 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_ideology_title" position = { x = 20 y = 361 } font = "hoi_18mbs" text = "REBORN_HT_CARD_IDEOLOGY" maxWidth = 426 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_diplomacy" spriteType = "GFX_id_command_card_ideology" position = { x = 9 y = 346 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_diplomacy_title" position = { x = 20 y = 353 } font = "hoi_18mbs" text = "REBORN_HT_CARD_DIPLOMACY" maxWidth = 426 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_war" spriteType = "GFX_id_command_card_ideology" position = { x = 9 y = 440 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_war_title" position = { x = 20 y = 447 } font = "hoi_18mbs" text = "REBORN_HT_CARD_WAR" maxWidth = 426 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_pause" spriteType = "GFX_id_command_card_pause" position = { x = 9 y = 448 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_pause_title" position = { x = 20 y = 455 } font = "hoi_18mbs" text = "REBORN_HT_CARD_PAUSE" maxWidth = 426 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_occupation" spriteType = "GFX_id_command_card_half122" position = { x = 9 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_occupation_title" position = { x = 20 y = 157 } font = "hoi_18mbs" text = "REBORN_HT_CARD_OCCUPATION" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_politics" spriteType = "GFX_id_command_card_half122" position = { x = 236 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_politics_title" position = { x = 246 y = 157 } font = "hoi_18mbs" text = "REBORN_HT_CARD_POLITICS" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_research" spriteType = "GFX_id_command_card_half122" position = { x = 9 y = 248 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_research_title" position = { x = 20 y = 254 } font = "hoi_18mbs" text = "REBORN_HT_CARD_RESEARCH" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "toogle_mark"
+			position = { x = 20 y = 186 }
+			spriteType = "GFX_reborn_ht_checkbox"
+			pdx_tooltip = "ST_STATE_MARK_FOR_TRANSFER"
+			clicksound = click_default
+		}
+		buttonType = {
+            name = "id_ht_mark_text"
+            position = { x = 58 y = 187 }
+            spriteType = "GFX_id_command_btn_mid"
+            buttonText = "REBORN_HT_MARK"
+            buttonFont = "hoi_16mbs"
+            pdx_tooltip = "ST_STATE_MARK_FOR_TRANSFER"
+            clicksound = click_default
+        }
+		iconType = { name = "reborn_ht_divider" spriteType = "GFX_reborn_ht_divider" position = { x = 20 y = 226 } alwaystransparent = yes }
+		buttonType = {
+			name = "clear_all_markings"
+			position = { x = 20 y = 232 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_CLEAR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "CLEAR_ALL_MARKINGS"
+			pdx_tooltip_delayed = "CLEAR_ALL_MARKINGS_DELAYED"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_mark_all"
+			position = { x = 122 y = 232 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_MARK_ALL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_MARK_ALL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "cheat1"
+			position = { x = 20 y = 306 }
+			spriteType = "GFX_id_command_dropdown"
+			pdx_tooltip = "REBORN_HT_CHEAT_DROPDOWN_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat1_text" position = { x = 27 y = 311 } font = "hoi_16mbs" text = "[cheat_selected]" maxWidth = 105 maxHeight = 15 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "add_cheat"
+			position = { x = 160 y = 306 }
+			spriteType = "GFX_id_command_btn_give"
+			buttonText = "REBORN_HT_GIVE"
+			buttonFont = "hoi_18mbs"
+			pdx_tooltip = "ADD_CHEAT"
+			pdx_tooltip_delayed = "ADD_CHEAT_DELAYED"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "award_states"
+			position = { x = 243 y = 180 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "TRANSFER_STATES"
+			pdx_tooltip_delayed = "TRANSFER_STATES_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_award_states" spriteType = "GFX_reborn_ht_icon_award_states" position = { x = 249 y = 183 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_award_states" position = { x = 243 y = 222 } font = "hoi_16mbs" text = "REBORN_HT_LBL_AWARD_STATES" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "add_cores"
+			position = { x = 295 y = 180 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "ADD_CORES"
+			pdx_tooltip_delayed = "ADD_CORES_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_add_cores" spriteType = "GFX_reborn_ht_icon_add_cores" position = { x = 301 y = 183 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_add_cores" position = { x = 295 y = 222 } font = "hoi_16mbs" text = "REBORN_HT_LBL_ADD_CORES" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "remove_cores"
+			position = { x = 347 y = 180 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "REMOVE_CORES"
+			pdx_tooltip_delayed = "REMOVE_CORES_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_remove_cores" spriteType = "GFX_reborn_ht_icon_remove_cores" position = { x = 353 y = 183 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_remove_cores" position = { x = 347 y = 222 } font = "hoi_16mbs" text = "REBORN_HT_LBL_REMOVE_CORES" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "annex_country"
+			position = { x = 399 y = 180 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "ANNEX_COUNTRY"
+			pdx_tooltip_delayed = "ANNEX_COUNTRY_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_annex_country" spriteType = "GFX_reborn_ht_icon_annex_country" position = { x = 405 y = 183 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_annex_country" position = { x = 399 y = 222 } font = "hoi_16mbs" text = "REBORN_HT_LBL_ANNEX_COUNTRY" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "puppet_country"
+			position = { x = 243 y = 257 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "PUPPET_COUNTRY"
+			pdx_tooltip_delayed = "PUPPET_COUNTRY_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_puppet_country" spriteType = "GFX_reborn_ht_icon_puppet_country" position = { x = 249 y = 260 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_puppet_country" position = { x = 243 y = 299 } font = "hoi_16mbs" text = "REBORN_HT_LBL_PUPPET_COUNTRY" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "free_country"
+			position = { x = 295 y = 257 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "FREE_COUNTRY"
+			pdx_tooltip_delayed = "FREE_COUNTRY_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_free_country" spriteType = "GFX_reborn_ht_icon_free_country" position = { x = 301 y = 260 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_free_country" position = { x = 295 y = 299 } font = "hoi_16mbs" text = "REBORN_HT_LBL_FREE_COUNTRY" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "whitepeace"
+			position = { x = 347 y = 257 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "WHITEPEACE"
+			pdx_tooltip_delayed = "WHITEPEACE_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_whitepeace" spriteType = "GFX_reborn_ht_icon_whitepeace" position = { x = 353 y = 260 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_whitepeace" position = { x = 347 y = 299 } font = "hoi_16mbs" text = "REBORN_HT_LBL_WHITEPEACE" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "observer"
+			position = { x = 399 y = 257 }
+			spriteType = "GFX_id_command_tile"
+			pdx_tooltip = "OBSERVER"
+			pdx_tooltip_delayed = "OBSERVER_DELAYED"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_icon_observer" spriteType = "GFX_reborn_ht_icon_observer" position = { x = 405 y = 260 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_lbl_observer" position = { x = 399 y = 299 } font = "hoi_16mbs" text = "REBORN_HT_LBL_OBSERVER" maxWidth = 50 maxHeight = 27 format = centre alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_ideo_democratic"
+			position = { x = 20 y = 384 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "democratic"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_communism"
+			position = { x = 127 y = 384 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "communism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_fascism"
+			position = { x = 234 y = 384 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "fascism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_neutrality"
+			position = { x = 341 y = 384 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "neutrality"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_nationalist"
+			position = { x = 20 y = 412 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "nationalist"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_islamic"
+			position = { x = 127 y = 412 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "ID_HT_ISLAMIC"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_hindutva"
+			position = { x = 234 y = 412 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "ID_HT_DHARMIC"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ideo_paganism"
+			position = { x = 341 y = 412 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "paganism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_resist_clear"
+			position = { x = 20 y = 180 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_RESIST_CLEAR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_RESIST_CLEAR_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_demil"
+			position = { x = 20 y = 208 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_DEMIL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DEMIL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_remil"
+			position = { x = 120 y = 208 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_REMIL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_REMIL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_pp_add"
+			position = { x = 246 y = 180 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_PP_ADD"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_PP_ADD_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_pp_remove"
+			position = { x = 346 y = 180 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_PP_REMOVE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_PP_REMOVE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_stab_remove"
+			position = { x = 246 y = 208 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_STAB_REMOVE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_STAB_REMOVE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_ws_remove"
+			position = { x = 346 y = 208 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_WS_REMOVE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WS_REMOVE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_faction_leave"
+			position = { x = 20 y = 306 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_FACTION_LEAVE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_FACTION_LEAVE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_core_here"
+			position = { x = 120 y = 306 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_CORE_HERE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_CORE_HERE_TT"
+			clicksound = click_default
+		}
+        buttonType = {
+            name = "id_ht_swap"
+            position = { x = 127 y = 350 }
+            spriteType = "GFX_id_command_btn_ideo"
+            buttonText = "ID_HT_SWAP"
+            buttonFont = "hoi_16mbs"
+            pdx_tooltip = "ID_HT_SWAP_TT"
+            clicksound = click_default
+        }
+        buttonType = {
+            name = "id_ht_pick_actor"
+            position = { x = 234 y = 350 }
+            spriteType = "GFX_id_command_btn_ideo"
+            buttonText = "ID_HT_PICK_ACTOR"
+            buttonFont = "hoi_16mbs"
+            pdx_tooltip = "ID_HT_PICK_ACTOR_TT"
+            clicksound = click_default
+        }
+        buttonType = {
+            name = "id_ht_pick_target"
+            position = { x = 341 y = 350 }
+            spriteType = "GFX_id_command_btn_ideo"
+            buttonText = "ID_HT_PICK_TARGET"
+            buttonFont = "hoi_16mbs"
+            pdx_tooltip = "ID_HT_PICK_TARGET_TT"
+            clicksound = click_default
+        }
+		buttonType = {
+			name = "reborn_ht_dip_faction"
+			position = { x = 20 y = 376 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_FACTION"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_FACTION_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_nap"
+			position = { x = 127 y = 376 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_NAP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_NAP_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_nap_end"
+			position = { x = 234 y = 376 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_NAP_END"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_NAP_END_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_guarantee"
+			position = { x = 341 y = 376 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_GUARANTEE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_GUARANTEE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_access"
+			position = { x = 20 y = 405 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_ACCESS"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_ACCESS_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_access_end"
+			position = { x = 127 y = 405 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_ACCESS_END"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_ACCESS_END_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_dock"
+			position = { x = 234 y = 405 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_DOCK"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_DOCK_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_dip_guarantee_end"
+			position = { x = 341 y = 405 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_DIP_GUARANTEE_END"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_DIP_GUARANTEE_END_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_declare"
+			position = { x = 20 y = 470 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_DECLARE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_DECLARE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_peace"
+			position = { x = 127 y = 470 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_PEACE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_PEACE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_goal"
+			position = { x = 234 y = 470 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_GOAL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_GOAL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_control"
+			position = { x = 341 y = 470 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_CONTROL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_CONTROL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_return_all"
+			position = { x = 20 y = 499 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_RETURN_ALL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_RETURN_ALL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_war_peace_all"
+			position = { x = 127 y = 499 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_WAR_PEACE_ALL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_WAR_PEACE_ALL_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_compliance_70"
+			position = { x = 234 y = 499 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_COMPLIANCE_70"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_COMPLIANCE_70_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pause_blocker_block_all"
+			position = { x = 20 y = 481 }
+			spriteType = "GFX_id_command_btn_block"
+			buttonText = "REBORN_HT_BLOCK_ALL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "pause_blocker_block_all_tt"
+			pdx_tooltip_delayed = "pause_blocker_block_all_delayed_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pause_blocker_unblock_all"
+			position = { x = 138 y = 481 }
+			spriteType = "GFX_id_command_btn_block"
+			buttonText = "REBORN_HT_UNBLOCK_ALL"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "pause_blocker_unblock_all_tt"
+			pdx_tooltip_delayed = "pause_blocker_unblock_all_delayed_tt"
+			clicksound = click_default
+		}
+		iconType = { name = "reborn_ht_pause_pill" spriteType = "GFX_id_command_pill_pause" position = { x = 258 y = 479 } alwaystransparent = yes }
+		instantTextboxType = { name = "pause_blocker_country_block_tt" position = { x = 267 y = 486 } font = "hoi_16mbs" text = "REBORN_HT_CAN_PAUSE" maxWidth = 118 maxHeight = 15 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "pause_blocker_block_country"
+			position = { x = 387 y = 485 }
+			spriteType = "GFX_reborn_ht_switch_on"
+			pdx_tooltip = "pause_blocker_block_country_tt"
+			pdx_tooltip_delayed = "pause_blocker_block_country_delayed_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "pause_blocker_unblock_country"
+			position = { x = 387 y = 485 }
+			spriteType = "GFX_reborn_ht_switch_off"
+			pdx_tooltip = "pause_blocker_unblock_country_tt"
+			pdx_tooltip_delayed = "pause_blocker_unblock_country_delayed_tt"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "transfer_hostool"
+			position = { x = 9 y = 529 }
+			spriteType = "GFX_id_host_transfer"
+			buttonText = "REBORN_HT_TRANSFER"
+			buttonFont = "hoi_24header"
+			pdx_tooltip = "TRANSFER_HOSTOOL"
+			pdx_tooltip_delayed = "TRANSFER_HOSTOOL_DELAYED"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_undo"
+			position = { x = 303 y = 529 }
+			spriteType = "GFX_id_host_undo"
+			buttonText = "ID_HT_UNDO"
+			buttonFont = "hoi_24header"
+			pdx_tooltip = "ID_HT_UNDO_TT"
+			clicksound = click_default
+		}
+
+		# cheat list, shown while the dropdown is open (country flag 'cheating')
+		iconType = { name = "reborn_ht_cheatlist_bg" spriteType = "GFX_id_command_cheatlist_bg" position = { x = 236 y = 150 } alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_cheat1_row"
+			position = { x = 238 y = 152 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "reborn_ht_cheat1_row_text" position = { x = 244 y = 154 } font = "hoi_16mbs" text = "CHEAT1" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat2"
+			position = { x = 238 y = 168 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat2_text" position = { x = 244 y = 169 } font = "hoi_16mbs" text = "CHEAT2" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat3"
+			position = { x = 238 y = 182 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat3_text" position = { x = 244 y = 184 } font = "hoi_16mbs" text = "CHEAT3" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat4"
+			position = { x = 238 y = 198 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat4_text" position = { x = 244 y = 199 } font = "hoi_16mbs" text = "CHEAT4" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat5"
+			position = { x = 238 y = 212 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat5_text" position = { x = 244 y = 214 } font = "hoi_16mbs" text = "CHEAT5" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat6"
+			position = { x = 238 y = 228 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat6_text" position = { x = 244 y = 229 } font = "hoi_16mbs" text = "CHEAT6" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat7"
+			position = { x = 238 y = 242 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat7_text" position = { x = 244 y = 244 } font = "hoi_16mbs" text = "CHEAT7" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat8"
+			position = { x = 238 y = 258 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat8_text" position = { x = 244 y = 259 } font = "hoi_16mbs" text = "CHEAT8" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat9"
+			position = { x = 238 y = 272 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat9_text" position = { x = 244 y = 274 } font = "hoi_16mbs" text = "CHEAT9" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat10"
+			position = { x = 238 y = 288 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat10_text" position = { x = 244 y = 289 } font = "hoi_16mbs" text = "CHEAT10" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat11"
+			position = { x = 238 y = 302 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat11_text" position = { x = 244 y = 304 } font = "hoi_16mbs" text = "CHEAT11" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat12"
+			position = { x = 238 y = 318 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat12_text" position = { x = 244 y = 319 } font = "hoi_16mbs" text = "CHEAT12" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat13"
+			position = { x = 238 y = 332 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat13_text" position = { x = 244 y = 334 } font = "hoi_16mbs" text = "CHEAT13" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat14"
+			position = { x = 238 y = 348 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat14_text" position = { x = 244 y = 349 } font = "hoi_16mbs" text = "CHEAT14" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat15"
+			position = { x = 238 y = 362 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat15_text" position = { x = 244 y = 364 } font = "hoi_16mbs" text = "CHEAT15" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat16"
+			position = { x = 238 y = 378 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat16_text" position = { x = 244 y = 379 } font = "hoi_16mbs" text = "CHEAT16" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat17"
+			position = { x = 238 y = 392 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat17_text" position = { x = 244 y = 394 } font = "hoi_16mbs" text = "CHEAT17" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat18"
+			position = { x = 238 y = 408 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat18_text" position = { x = 244 y = 409 } font = "hoi_16mbs" text = "CHEAT18" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat19"
+			position = { x = 238 y = 422 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat19_text" position = { x = 244 y = 424 } font = "hoi_16mbs" text = "CHEAT19" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat20"
+			position = { x = 238 y = 438 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat20_text" position = { x = 244 y = 439 } font = "hoi_16mbs" text = "CHEAT20" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "cheat21"
+			position = { x = 238 y = 452 }
+			spriteType = "GFX_id_command_cheat_row"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "cheat21_text" position = { x = 244 y = 454 } font = "hoi_16mbs" text = "CHEAT21" maxWidth = 202 maxHeight = 14 format = left alwaystransparent = yes }
+	
+		iconType = { name = "reborn_ht_card_spirits" spriteType = "GFX_id_command_card_half122" position = { x = 9 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_spirits_title" position = { x = 19 y = 156 } font = "hoi_18mbs" text = "REBORN_HT_CARD_SPIRITS" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_sp_show"
+			position = { x = 19 y = 180 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "REBORN_HT_SP_SHOW"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_SP_SHOW_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "reborn_ht_sp_count" position = { x = 125 y = 184 } font = "hoi_16mbs" text = "REBORN_HT_SP_COUNT" maxWidth = 100 maxHeight = 16 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_sp_hint" position = { x = 19 y = 208 } font = "hoi_16mbs" text = "REBORN_HT_SP_HINT" maxWidth = 200 maxHeight = 30 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_tab1"
+			position = { x = 9 y = 124 }
+			spriteType = "GFX_id_command_tab"
+			buttonText = "REBORN_HT_TAB1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_TAB1_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_tab2"
+			position = { x = 113 y = 124 }
+			spriteType = "GFX_id_command_tab"
+			buttonText = "REBORN_HT_TAB2"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_TAB2_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_ht_tab3"
+			position = { x = 217 y = 124 }
+			spriteType = "GFX_id_command_tab"
+			buttonText = "REBORN_HT_TAB3"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_TAB3_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "reborn_ht_marked_top" position = { x = 330 y = 128 } font = "hoi_16mbs" text = "REBORN_HT_MARKED" maxWidth = 120 maxHeight = 16 format = right alwaystransparent = yes }
+		iconType = { name = "reborn_ht_card_player" spriteType = "GFX_id_command_card_half122" position = { x = 236 y = 248 } alwaystransparent = yes }
+		instantTextboxType = { name = "reborn_ht_card_player_title" position = { x = 246 y = 254 } font = "hoi_18mbs" text = "REBORN_HT_CARD_PLAYER" maxWidth = 200 maxHeight = 20 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_ptr"
+			position = { x = 246 y = 278 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "REBORN_HT_PTR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_PTR_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "reborn_ht_ptr_hint" position = { x = 246 y = 306 } font = "hoi_16mbs" text = "REBORN_HT_PTR_HINT" maxWidth = 200 maxHeight = 30 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_open_comp"
+			position = { x = 120 y = 180 }
+			spriteType = "GFX_id_command_btn_mid"
+			buttonText = "ID_HT_OPEN_COMP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_OPEN_COMP_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_open_pop"
+			position = { x = 312 y = 357 }
+			spriteType = "GFX_id_command_btn_wide"
+			buttonText = "ID_HT_OPEN_POP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_OPEN_POP_TT"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_card_pad" spriteType = "GFX_id_command_card_pad" position = { x = 236 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_card_pad_title" position = { x = 247 y = 157 } font = "hoi_18mbs" text = "ID_HT_CARD_PAD" maxWidth = 420 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_pad_num" position = { x = 246 y = 184 } font = "hoi_24header" text = "ID_HT_PAD_NUM" maxWidth = 200 maxHeight = 28 format = center alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_pad_0"
+			position = { x = 313 y = 304 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_0"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_0_TT"
+			shortcut = "0"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_1"
+			position = { x = 246 y = 220 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_1_TT"
+			shortcut = "1"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_2"
+			position = { x = 313 y = 220 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_2"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_2_TT"
+			shortcut = "2"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_3"
+			position = { x = 380 y = 220 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_3"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_3_TT"
+			shortcut = "3"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_4"
+			position = { x = 246 y = 248 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_4"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_4_TT"
+			shortcut = "4"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_5"
+			position = { x = 313 y = 248 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_5"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_5_TT"
+			shortcut = "5"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_6"
+			position = { x = 380 y = 248 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_6"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_6_TT"
+			shortcut = "6"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_7"
+			position = { x = 246 y = 276 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_7"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_7_TT"
+			shortcut = "7"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_8"
+			position = { x = 313 y = 276 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_8"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_8_TT"
+			shortcut = "8"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_9"
+			position = { x = 380 y = 276 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_9"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_9_TT"
+			shortcut = "9"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_clr"
+			position = { x = 246 y = 304 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_CLR"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_CLR_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_100"
+			position = { x = 380 y = 304 }
+			spriteType = "GFX_id_command_btn_key"
+			buttonText = "ID_HT_PAD_100"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_100_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_set_comp"
+			position = { x = 246 y = 340 }
+			spriteType = "GFX_id_command_btn_set"
+			buttonText = "ID_HT_SET_COMP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_SET_COMP_TT"
+			clicksound = click_default
+		}
+		iconType = { name = "id_ht_card_now" spriteType = "GFX_id_command_card_pad" position = { x = 9 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_card_now_title" position = { x = 20 y = 157 } font = "hoi_18mbs" text = "ID_HT_CARD_NOW" maxWidth = 420 maxHeight = 20 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_now1" position = { x = 20 y = 184 } font = "hoi_16mbs" text = "ID_HT_NOW1" maxWidth = 200 maxHeight = 18 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_now2" position = { x = 20 y = 204 } font = "hoi_16mbs" text = "ID_HT_NOW2" maxWidth = 200 maxHeight = 18 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_now3" position = { x = 20 y = 224 } font = "hoi_16mbs" text = "REBORN_HT_MARKED" maxWidth = 200 maxHeight = 18 format = left alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_now4" position = { x = 20 y = 252 } font = "hoi_16mbs" text = "ID_HT_NOW4" maxWidth = 200 maxHeight = 90 format = left alwaystransparent = yes }
+		iconType = { name = "id_ht_card_party" spriteType = "GFX_id_command_card_party" position = { x = 9 y = 150 } alwaystransparent = yes }
+		instantTextboxType = { name = "id_ht_card_party_title" position = { x = 20 y = 157 } font = "hoi_18mbs" text = "ID_HT_CARD_PARTY" maxWidth = 420 maxHeight = 20 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_democratic"
+			position = { x = 20 y = 180 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "democratic"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_democratic_now" position = { x = 132 y = 184 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop1]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_communism"
+			position = { x = 20 y = 208 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "communism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_communism_now" position = { x = 132 y = 212 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop2]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_fascism"
+			position = { x = 20 y = 236 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "fascism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_fascism_now" position = { x = 132 y = 240 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop3]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_neutrality"
+			position = { x = 20 y = 264 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "neutrality"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_neutrality_now" position = { x = 132 y = 268 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop4]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_nationalist"
+			position = { x = 20 y = 292 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "nationalist"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_nationalist_now" position = { x = 132 y = 296 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop5]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_islamic"
+			position = { x = 20 y = 320 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "ID_HT_ISLAMIC"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_islamic_now" position = { x = 132 y = 324 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop6]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_hindutva"
+			position = { x = 20 y = 348 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "ID_HT_DHARMIC"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_hindutva_now" position = { x = 132 y = 352 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop7]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_party_paganism"
+			position = { x = 20 y = 376 }
+			spriteType = "GFX_id_command_btn_ideo"
+			buttonText = "paganism"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PARTY_TT"
+			clicksound = click_default
+		}
+		instantTextboxType = { name = "id_ht_party_paganism_now" position = { x = 132 y = 380 } font = "hoi_16mbs" text = "[This.Owner.id_ht_pop8]" maxWidth = 90 maxHeight = 18 format = left alwaystransparent = yes }
+		buttonType = {
+			name = "id_ht_set_pop"
+			position = { x = 246 y = 340 }
+			spriteType = "GFX_id_command_btn_set"
+			buttonText = "ID_HT_SET_POP"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_SET_POP_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_back2"
+			position = { x = 246 y = 368 }
+			spriteType = "GFX_id_command_btn_set"
+			buttonText = "ID_HT_PAD_BACK2"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_BACK2_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "id_ht_pad_back1"
+			position = { x = 246 y = 368 }
+			spriteType = "GFX_id_command_btn_set"
+			buttonText = "ID_HT_PAD_BACK1"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "ID_HT_PAD_BACK1_TT"
+			clicksound = click_default
+		}
+}
+
+	containerWindowType = {
+		name = "reborn_ht_sp_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 425 height = 24 }
+		clipping = no
+		instantTextboxType = { name = "reborn_ht_sp_name" position = { x = 8 y = 4 } font = "hoi_16mbs" text = "REBORN_HT_SP_NAME" maxWidth = 300 maxHeight = 18 format = left fixedsize = yes alwaystransparent = yes }
+		buttonType = {
+			name = "reborn_ht_sp_remove"
+			position = { x = 318 y = 1 }
+			spriteType = "GFX_reborn_ht_btn_mid"
+			buttonText = "REBORN_HT_SP_REMOVE"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_HT_SP_REMOVE_TT"
+			clicksound = click_default
+		}
+	}
+}

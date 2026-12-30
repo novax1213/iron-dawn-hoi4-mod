@@ -1,0 +1,75 @@
+add_namespace = IRON_DAWN_SOV_poland
+
+country_event = {
+	id = IRON_DAWN_SOV_poland.1
+	title = IRON_DAWN_SOV_poland.1.t
+	desc = IRON_DAWN_SOV_poland.1.desc
+	picture = GFX_report_event_SOV_demands
+
+	is_triggered_only = yes
+
+	option = { # Cede the eastern voivodeships
+		name = IRON_DAWN_SOV_poland.1.a
+		ai_chance = { base = 100 }
+
+		if = { limit = { owns_state = 96 }  SOV = { transfer_state = 96 } }
+		if = { limit = { owns_state = 95 }  SOV = { transfer_state = 95 } }
+		if = { limit = { owns_state = 94 }  SOV = { transfer_state = 94 } }
+		if = { limit = { owns_state = 93 }  SOV = { transfer_state = 93 } }
+		if = { limit = { owns_state = 91 }  SOV = { transfer_state = 91 } }
+		if = { limit = { owns_state = 89 }  SOV = { transfer_state = 89 } }
+		if = { limit = { owns_state = 784 } SOV = { transfer_state = 784 } }
+		if = { limit = { owns_state = 97 }  SOV = { transfer_state = 97 } }
+
+		SOV = {
+			add_named_threat = {
+				threat = 10
+				name = IRON_DAWN_SOV_poland_demand_threat
+			}
+			country_event = { id = IRON_DAWN_SOV_poland.2 hours = 2 }
+		}
+	}
+
+	option = { # Refuse
+		name = IRON_DAWN_SOV_poland.1.b
+		ai_chance = { base = 0 }
+
+		add_opinion_modifier = { target = SOV modifier = SOV_refused_the_demand }
+
+		SOV = {
+			country_event = { id = IRON_DAWN_SOV_poland.3 hours = 2 }
+			create_wargoal = {
+				type = take_state_focus
+				target = ROOT
+				expire = 0
+				generator = { 96 95 94 93 91 89 784 97 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_SOV_poland.2
+	title = IRON_DAWN_SOV_poland.2.t
+	desc = IRON_DAWN_SOV_poland.2.desc
+	picture = GFX_report_event_SOV_litvinov_beck
+
+	is_triggered_only = yes
+
+	option = {
+		name = IRON_DAWN_SOV_poland.2.a
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_SOV_poland.3
+	title = IRON_DAWN_SOV_poland.3.t
+	desc = IRON_DAWN_SOV_poland.3.desc
+	picture = GFX_report_event_SOV_military_offensive
+
+	is_triggered_only = yes
+
+	option = {
+		name = IRON_DAWN_SOV_poland.3.a
+	}
+}

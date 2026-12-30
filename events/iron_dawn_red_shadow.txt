@@ -1,0 +1,386 @@
+# Iron Dawn: the Red Shadow (Lenin's return)
+add_namespace = iron_dawn_ks
+add_namespace = iron_dawn_ks_news
+
+country_event = {
+	id = iron_dawn_ks.100
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_flag = his_only }
+				NOT = { has_country_flag = sov_ks_active }
+				has_government = communism
+				has_civil_war = no
+				is_ai = yes
+				check_variable = { sov_ks_die < 5 }
+			}
+			iron_dawn_ks_open_letter = yes
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.101
+	hidden = yes
+	is_triggered_only = yes
+	immediate = { iron_dawn_ks_war_now = yes }
+}
+
+country_event = {
+	id = iron_dawn_ks.1
+	title = iron_dawn_ks.1.t
+	desc = iron_dawn_ks.1.d
+	picture = GFX_iron_dawn_ks_letter
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.1.a
+		ai_chance = { base = 100 }
+		set_country_flag = sov_ks_active
+		set_country_flag = sov_ks_hunt
+		set_variable = { sov_ks_suspicion = 10 }
+		set_variable = { sov_ks_support = 0 }
+		set_variable = { sov_ks_health = 40 }
+		custom_effect_tooltip = sov_ks_category_tt
+	}
+	option = {
+		name = iron_dawn_ks.1.b
+		ai_chance = { base = 0 }
+		add_political_power = 100
+		add_stability = 0.03
+		custom_effect_tooltip = sov_ks_path_closed_tt
+		hidden_effect = { iron_dawn_ks_end_path = yes }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.3
+	title = iron_dawn_ks.3.t
+	desc = iron_dawn_ks.3.d
+	picture = GFX_iron_dawn_ks_sanatorium
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.3.a
+		ai_chance = { base = 50 }
+		add_political_power = -25
+		set_country_flag = sov_ks_found
+		custom_effect_tooltip = sov_ks_health_up_tt
+		hidden_effect = {
+			add_to_variable = { sov_ks_health = 20 }
+			country_event = { id = iron_dawn_ks.5 days = 50 random_days = 20 }
+		}
+	}
+	option = {
+		name = iron_dawn_ks.3.b
+		ai_chance = { base = 50 }
+		set_country_flag = sov_ks_found
+		add_political_power = 25
+		custom_effect_tooltip = sov_ks_plan_tt
+		hidden_effect = {
+			add_to_variable = { sov_ks_support = 1 }
+			country_event = { id = iron_dawn_ks.5 days = 50 random_days = 20 }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.4
+	title = iron_dawn_ks.4.t
+	desc = iron_dawn_ks.4.d
+	picture = GFX_report_event_SOV_purge_administration
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.4.a
+		ai_chance = { base = 1 }
+		iron_dawn_ks_suspicion_up = yes
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.5
+	title = iron_dawn_ks.5.t
+	desc = iron_dawn_ks.5.d
+	picture = GFX_report_event_SOV_purge_third_moscow_trial
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.5.a
+		ai_chance = { base = 1 }
+		set_country_flag = sov_ks_must_move
+		custom_effect_tooltip = sov_ks_move_unlocked_tt
+		iron_dawn_ks_suspicion_up = yes
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.6
+	title = iron_dawn_ks.6.t
+	desc = iron_dawn_ks.6.d
+	picture = GFX_iron_dawn_ks_finland
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.6.a
+		ai_chance = { base = 1 }
+		set_country_flag = sov_ks_in_finland
+		custom_effect_tooltip = sov_ks_new_tree_tt
+		load_focus_tree = { tree = iron_dawn_red_shadow_tree keep_completed = yes }
+		mark_focus_tree_layout_dirty = yes
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.7
+	title = iron_dawn_ks.7.t
+	desc = iron_dawn_ks.7.d
+	picture = GFX_iron_dawn_ks_train
+	is_triggered_only = yes
+	trigger = { NOT = { has_country_flag = sov_ks_lenin_leads } }
+	option = {
+		name = iron_dawn_ks.7.a
+		ai_chance = { base = 60 }
+		custom_effect_tooltip = sov_ks_contact_tt
+		hidden_effect = {
+			add_to_variable = { sov_ks_support = 1 }
+			country_event = { id = iron_dawn_ks.8 days = 4 }
+		}
+	}
+	option = {
+		name = iron_dawn_ks.7.b
+		ai_chance = { base = 40 }
+		custom_effect_tooltip = sov_ks_silent_arrival_tt
+		hidden_effect = {
+			set_country_flag = sov_ks_silent_arrival
+			country_event = { id = iron_dawn_ks.8 days = 2 }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.8
+	title = iron_dawn_ks.8.t
+	desc = iron_dawn_ks.8.d
+	picture = GFX_iron_dawn_ks_return
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.8.a
+		ai_chance = { base = 50 }
+		iron_dawn_ks_civil_war = yes
+	}
+	option = {
+		name = iron_dawn_ks.8.b
+		trigger = { OR = { check_variable = { sov_ks_support > 4 } AND = { check_variable = { sov_ks_support > 3 } has_country_flag = sov_ks_silent_arrival } } }
+		ai_chance = { base = 75 }
+		random_list = {
+			75 = { country_event = { id = iron_dawn_ks.9 days = 1 } }
+			25 = { country_event = { id = iron_dawn_ks.10 days = 1 } }
+		}
+	}
+	option = {
+		name = iron_dawn_ks.8.b
+		trigger = { OR = { AND = { check_variable = { sov_ks_support > 3 } check_variable = { sov_ks_support < 5 } NOT = { has_country_flag = sov_ks_silent_arrival } } AND = { check_variable = { sov_ks_support > 2 } check_variable = { sov_ks_support < 4 } } } }
+		ai_chance = { base = 50 }
+		random_list = {
+			50 = { country_event = { id = iron_dawn_ks.9 days = 1 } }
+			50 = { country_event = { id = iron_dawn_ks.10 days = 1 } }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.9
+	title = iron_dawn_ks.9.t
+	desc = iron_dawn_ks.9.d
+	picture = GFX_iron_dawn_ks_stalin
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.9.a
+		ai_chance = { base = 1 }
+		set_country_flag = sov_ks_coup
+		iron_dawn_ks_take_power = yes
+		SOV_remove_paranoia_effect = yes
+		hidden_effect = { iron_dawn_ks_retire_stalinists = yes }
+		iron_dawn_ks_secure_power = yes
+		add_stability = 0.1
+		hidden_effect = { news_event = { id = iron_dawn_ks_news.2 hours = 8 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.10
+	title = iron_dawn_ks.10.t
+	desc = iron_dawn_ks.10.d
+	picture = GFX_report_event_soviet_purge_officers_01
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.10.a
+		ai_chance = { base = 1 }
+		set_country_flag = sov_ks_coup_failed
+		iron_dawn_ks_civil_war = yes
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.11
+	title = iron_dawn_ks.11.t
+	desc = iron_dawn_ks.11.d
+	picture = GFX_iron_dawn_ks_victory
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.11.a
+		ai_chance = { base = 60 }
+		iron_dawn_ks_secure_power = yes
+		hidden_effect = { delete_unit_template_and_units = { division_template = "Krasnaya Gvardiya" disband = yes } }
+		add_ideas = sov_ks_scars
+		add_stability = 0.05
+		if = {
+			limit = { controls_state = 219 }
+			set_capital = { state = 219 }
+		}
+		hidden_effect = { news_event = { id = iron_dawn_ks_news.2 hours = 8 } }
+	}
+	option = {
+		name = iron_dawn_ks.11.b
+		ai_chance = { base = 40 }
+		iron_dawn_ks_secure_power = yes
+		hidden_effect = { delete_unit_template_and_units = { division_template = "Krasnaya Gvardiya" disband = yes } }
+		add_ideas = sov_ks_scars
+		add_war_support = 0.1
+		195 = { set_state_name = SOV_petrograd }
+		set_province_name = { id = 3151 name = SOV_petrograd }
+		hidden_effect = { news_event = { id = iron_dawn_ks_news.2 hours = 8 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.12
+	title = iron_dawn_ks.12.t
+	desc = iron_dawn_ks.12.d
+	picture = GFX_iron_dawn_ks_car
+	is_triggered_only = yes
+	trigger = {
+		has_country_leader = { character = SOV_ks_vladimir_lenin ruling_only = yes }
+		NOT = { has_completed_focus = SOV_ks_second_spring }
+	}
+	option = {
+		name = iron_dawn_ks.12.a
+		ai_chance = { base = 70 }
+		add_timed_idea = { idea = sov_ks_illness days = 60 }
+		custom_effect_tooltip = sov_ks_health_up_tt
+		hidden_effect = {
+			add_to_variable = { sov_ks_health = 15 }
+			clamp_variable = { var = sov_ks_health min = 0 max = 100 }
+			country_event = { id = iron_dawn_ks.12 days = 500 random_days = 300 }
+		}
+	}
+	option = {
+		name = iron_dawn_ks.12.b
+		ai_chance = { base = 30 }
+		add_political_power = 75
+		add_stability = -0.03
+		custom_effect_tooltip = sov_ks_health_down_tt
+		hidden_effect = {
+			subtract_from_variable = { sov_ks_health = 15 }
+			clamp_variable = { var = sov_ks_health min = 0 max = 100 }
+			country_event = { id = iron_dawn_ks.12 days = 250 random_days = 150 }
+		}
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.13
+	title = iron_dawn_ks.13.t
+	desc = iron_dawn_ks.13.d
+	picture = GFX_iron_dawn_ks_finland
+	is_triggered_only = yes
+	trigger = {
+		NOT = { has_completed_focus = SOV_ks_out_of_the_shadows }
+		NOT = { has_country_flag = sov_ks_lenin_leads }
+	}
+	option = {
+		name = iron_dawn_ks.13.a
+		ai_chance = { base = 1 }
+		complete_national_focus = SOV_ks_call_of_the_old_guard
+		complete_national_focus = SOV_ks_out_of_the_shadows
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.14
+	title = iron_dawn_ks.14.t
+	desc = iron_dawn_ks.14.d
+	picture = GFX_report_event_soviet_purge_politicians
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.14.a
+		ai_chance = { base = 1 }
+		add_stability = -0.03
+		custom_effect_tooltip = sov_ks_path_closed_tt
+		hidden_effect = { iron_dawn_ks_end_path = yes }
+	}
+}
+
+news_event = {
+	id = iron_dawn_ks_news.1
+	title = iron_dawn_ks_news.1.t
+	desc = iron_dawn_ks_news.1.d
+	picture = GFX_iron_dawn_ks_news_return
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = iron_dawn_ks_news.1.a
+		ai_chance = { base = 1 }
+	}
+}
+
+news_event = {
+	id = iron_dawn_ks_news.2
+	title = iron_dawn_ks_news.2.t
+	desc = iron_dawn_ks_news.2.d
+	picture = GFX_iron_dawn_ks_news_victory
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = iron_dawn_ks_news.2.a
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.15
+	title = iron_dawn_ks.15.t
+	desc = iron_dawn_ks.15.d
+	picture = GFX_iron_dawn_ks_return
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.15.a
+		ai_chance = { base = 1 }
+		iron_dawn_ks_mexico_turns_red = yes
+		hidden_effect = { news_event = { id = iron_dawn_ks_news.3 hours = 8 } }
+	}
+}
+
+country_event = {
+	id = iron_dawn_ks.16
+	title = iron_dawn_ks.16.t
+	desc = iron_dawn_ks.16.d
+	picture = GFX_report_event_soviet_purge_politicians
+	is_triggered_only = yes
+	option = {
+		name = iron_dawn_ks.16.a
+		ai_chance = { base = 1 }
+		MEX = { add_popularity = { ideology = communism popularity = -0.05 } }
+	}
+}
+
+news_event = {
+	id = iron_dawn_ks_news.3
+	title = iron_dawn_ks_news.3.t
+	desc = iron_dawn_ks_news.3.d
+	picture = GFX_iron_dawn_ks_news_victory
+	is_triggered_only = yes
+	major = yes
+	option = {
+		name = iron_dawn_ks_news.3.a
+		ai_chance = { base = 1 }
+	}
+}

@@ -1,0 +1,119 @@
+IRON_DAWN_FRA_general_staff_category = {
+	IRON_DAWN_FRA_reform_general_staff = {
+		icon = generic_army_support
+		cost = 50
+		fire_only_once = no
+
+		allowed = { original_tag = FRA }
+
+		visible = {
+			has_completed_focus = UFRA_army_reform
+			OR = {
+				has_idea = FRA_complacent_general_staff_0
+				has_idea = FRA_complacent_general_staff_1
+				has_idea = FRA_complacent_general_staff_2
+				has_idea = FRA_complacent_general_staff_3
+				has_idea = FRA_complacent_general_staff_3b
+				has_idea = FRA_complacent_general_staff_3c
+			}
+		}
+
+		days_remove = 15
+
+		ai_will_do = { base = 50 }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_FRA_reform_general_staff|"
+			if = {
+				limit = {
+					OR = {
+						has_idea = FRA_complacent_general_staff_0
+						has_idea = FRA_complacent_general_staff_1
+						has_idea = FRA_complacent_general_staff_2
+						has_idea = FRA_complacent_general_staff_3
+					}
+				}
+				custom_effect_tooltip = IRON_DAWN_FRA_gs_step_1_tt
+				hidden_effect = {
+					remove_ideas = {
+						FRA_complacent_general_staff_0
+						FRA_complacent_general_staff_1
+						FRA_complacent_general_staff_2
+						FRA_complacent_general_staff_3
+					}
+					add_ideas = FRA_complacent_general_staff_3b
+				}
+			}
+			else_if = {
+				limit = { has_idea = FRA_complacent_general_staff_3b }
+				custom_effect_tooltip = IRON_DAWN_FRA_gs_step_2_tt
+				hidden_effect = {
+					swap_ideas = {
+						remove_idea = FRA_complacent_general_staff_3b
+						add_idea = FRA_complacent_general_staff_3c
+					}
+				}
+			}
+			else = {
+				custom_effect_tooltip = IRON_DAWN_FRA_gs_step_3_tt
+				hidden_effect = {
+					remove_ideas = FRA_complacent_general_staff_3c
+				}
+			}
+		}
+	}
+
+	IRON_DAWN_FRA_reform_economy = {
+		icon = generic_industry
+		cost = 100
+		fire_only_once = no
+		days_remove = 15
+
+		allowed = { original_tag = FRA }
+
+		visible = {
+			always = no	# Iron Dawn: the debuff now fades on its own until 1938
+			OR = {
+			has_completed_focus = UFRA_left
+			has_completed_focus = UFRA_right
+			has_completed_focus = UFRA_third_position
+			}
+			has_dynamic_modifier = { modifier = FRA_economy_dynamic_modifier }
+		}
+
+		ai_will_do = { base = 50 }
+
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_FRA_reform_economy|"
+			if = {
+				limit = { NOT = { has_country_flag = IRON_DAWN_FRA_economy_halved } }
+				custom_effect_tooltip = IRON_DAWN_FRA_eco_step_1_tt
+				hidden_effect = {
+					multiply_variable = { FPM_eco_consumer_goods_factor = 0.5 }
+					multiply_variable = { FPM_eco_consumer_goods_factor_max = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_factory = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_factory_max = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_dockyard = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_dockyard_max = 0.5 }
+					multiply_variable = { FPM_eco_consumer_goods_factory_display = 0.5 }
+					multiply_variable = { FPM_eco_consumer_goods_factory_display_max = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_factory_display = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_factory_display_max = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_dockyard_display = 0.5 }
+					multiply_variable = { FPM_eco_industrial_capacity_dockyard_display_max = 0.5 }
+					set_country_flag = IRON_DAWN_FRA_economy_halved
+				}
+			}
+			else = {
+				custom_effect_tooltip = IRON_DAWN_FRA_eco_step_2_tt
+				hidden_effect = {
+					set_variable = { FPM_eco_consumer_goods_factor = 0 }
+					set_variable = { FPM_eco_industrial_capacity_factory = 0 }
+					set_variable = { FPM_eco_industrial_capacity_dockyard = 0 }
+					set_variable = { FPM_eco_consumer_goods_factory_display = 0 }
+					set_variable = { FPM_eco_industrial_capacity_factory_display = 0 }
+					set_variable = { FPM_eco_industrial_capacity_dockyard_display = 0 }
+					FRA_remove_bad_economy_effect = yes
+				}
+			}
+		}
+	}
+}

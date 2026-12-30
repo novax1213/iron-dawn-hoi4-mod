@@ -1,0 +1,92 @@
+# Hooks of the Road to 56 Egypt tree
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = EGY NOT = { has_global_flag = iron_dawn_egypt_r56_start } }
+				set_global_flag = iron_dawn_egypt_r56_start
+				EGY = {
+					# only there so the lobby shows the army debuff, the real one is a dynamic modifier
+					remove_ideas = EGY_the_egyptian_army_idea
+					set_country_flag = EGY_sudanese_activity_feedback_loop
+					if = { limit = { is_ai = yes } add_ideas = EGY_ai_resistance_boost }
+					give_resource_rights = { receiver = ENG state = 884 }
+					if = {
+						limit = {
+							OR = {
+								AND = { is_historical_focus_on = no has_game_rule = { rule = EGY_ai_behavior option = DEFAULT } }
+								has_game_rule = { rule = EGY_ai_behavior option = RANDOM }
+							}
+						}
+						random_list = {
+							15 = { set_country_flag = EGY_AI_RANDOM_HISTORICAL }
+							5 = { set_country_flag = EGY_AI_RANDOM_GOV_GENERAL }
+							25 = { set_country_flag = EGY_AI_RANDOM_NASSERIST }
+							15 = { set_country_flag = EGY_AI_RANDOM_DEMOCRATIC }
+							10 = { set_country_flag = EGY_AI_RANDOM_KHEDIVE }
+							15 = { set_country_flag = EGY_AI_RANDOM_MONARCHIST }
+							15 = { set_country_flag = EGY_AI_RANDOM_ISLAMIST }
+						}
+					}
+					if = {
+						limit = {
+							OR = {
+								has_game_rule = { rule = EGY_ai_behavior option = EGY_NASSERIST }
+								has_country_flag = EGY_AI_RANDOM_NASSERIST
+								has_game_rule = { rule = EGY_ai_behavior option = EGY_DEMOCRATIC }
+								has_country_flag = EGY_AI_RANDOM_DEMOCRATIC
+								has_game_rule = { rule = EGY_ai_behavior option = EGY_KHEDIVE }
+								has_country_flag = EGY_AI_RANDOM_KHEDIVE
+								has_game_rule = { rule = EGY_ai_behavior option = EGY_MONARCHIST }
+								has_country_flag = EGY_AI_RANDOM_MONARCHIST
+							}
+						}
+						set_country_flag = EGY_AI_WIN_CONFERENCE
+					}
+				}
+				884 = { set_state_flag = EGY_britain_owns_darfur_resources }
+			}
+		}
+	}
+	# ROOT = new controller, FROM.FROM = state
+	on_state_control_changed = {
+		effect = {
+			if = {
+				limit = { NOT = { tag = EGY } FROM.FROM = { has_state_flag = EGY_sudanese_separatism_flag } }
+				FROM.FROM = {
+					EGY_remove_sudanese_separatism = yes
+					clr_state_flag = EGY_sudanese_separatism_flag
+					set_state_flag = EGY_sudanese_state_not_egypt
+				}
+			}
+			else_if = {
+				limit = { tag = EGY FROM.FROM = { has_state_flag = EGY_sudanese_state_not_egypt } }
+				FROM.FROM = {
+					if = {
+						limit = { OR = { state = 884 state = 885 state = 887 } }
+						add_dynamic_modifier = { modifier = EGY_moderate_sudanese_separatism }
+						else = { add_dynamic_modifier = { modifier = EGY_mild_sudanese_separatism } }
+					}
+					clr_state_flag = EGY_sudanese_state_not_egypt
+					set_state_flag = EGY_sudanese_separatism_flag
+				}
+			}
+		}
+	}
+	# the Arab states may join Egypt's war against Israel
+	on_declare_war = {
+		effect = {
+			if = {
+				limit = { has_global_flag = anti_israeli_coalition tag = EGY FROM = { tag = ISR } }
+				every_country = {
+					limit = {
+						capital_scope = { is_on_continent = middle_east }
+						is_subject = no
+						NOT = { original_tag = TUR original_tag = EGY original_tag = ISR has_war_with = EGY is_in_faction_with = ISR has_non_aggression_pact_with = ISR }
+					}
+					country_event = { id = egypt.49 days = 2 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,74 @@
+IRON_DAWN_USA_malaya_category = {
+	IRON_DAWN_USA_found_malaya = {
+		icon = generic_formable_nations
+		cost = 0
+		fire_only_once = yes
+		allowed = {
+			original_tag = USA
+		}
+		visible = {
+			NOT = { has_country_flag = IRON_DAWN_USA_malaya_founded }
+			any_owned_state = {
+				OR = {
+					state = 333
+					state = 1023
+					state = 1024
+					state = 1059
+				}
+			}
+		}
+		available = {
+			NOT = { has_war_with = SAR }
+			custom_trigger_tooltip = {
+				tooltip = IRON_DAWN_USA_malaya_not_foreign_tt
+				OR = {
+					NOT = { country_exists = SAR }
+					SAR = { is_subject_of = ROOT }
+				}
+			}
+		}
+		highlight_states = {
+			highlight_state_targets = {
+				state = 333
+				state = 1023
+				state = 1024
+				state = 1059
+			}
+		}
+		ai_will_do = {
+			base = 100
+		}
+		complete_effect = { log = "IDW|D|[Root.GetTag]|IRON_DAWN_USA_found_malaya|"
+			custom_effect_tooltip = IRON_DAWN_USA_malaya_tt
+			custom_effect_tooltip = IRON_DAWN_USA_malaya_rubber_tt
+			hidden_effect = {
+				set_country_flag = IRON_DAWN_USA_malaya_founded
+				every_state = {
+					limit = {
+						OR = {
+							state = 333
+							state = 1023
+							state = 1024
+							state = 1059
+						}
+					}
+					add_core_of = SAR
+				}
+				if = {
+					limit = { NOT = { country_exists = SAR } }
+					release_puppet = SAR
+				}
+				else = {
+					every_owned_state = {
+						limit = { is_core_of = SAR }
+						transfer_state_to = SAR
+					}
+				}
+				SAR = {
+					set_cosmetic_tag = IRON_DAWN_USA_MALAYA
+				}
+				IRON_DAWN_USA_malaya_rubber_rights = yes
+			}
+		}
+	}
+}

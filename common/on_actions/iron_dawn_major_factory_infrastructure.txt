@@ -1,0 +1,17 @@
+on_actions = {
+    on_startup = {
+        effect = {
+            every_state = { iron_dawn_sync_local_infrastructure_construction = yes }
+        }
+    }
+    on_weekly = {
+        effect = {
+            every_controlled_state = { iron_dawn_sync_local_infrastructure_construction = yes }
+        }
+    }
+    on_state_control_changed = {
+        effect = {
+            FROM.FROM = { iron_dawn_sync_local_infrastructure_construction = yes }
+        }
+    }
+}

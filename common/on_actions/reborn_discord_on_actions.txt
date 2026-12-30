@@ -1,0 +1,11 @@
+# Iron Dawn: show the Discord note once, to human players only, a day after a new game starts
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = { is_ai = no }
+				country_event = { id = reborn_discord.1 days = 1 }
+			}
+		}
+	}
+}

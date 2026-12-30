@@ -1,0 +1,131 @@
+guiTypes = {
+
+	containerWindowType = {
+		name = "reborn_cu_launcher_window"
+		position = { x = 1048 y = 0 }	# Iron Dawn: in the top bar, next to Straits & Canals
+		size = { width = 34 height = 36 }
+		orientation = upper_left
+
+		buttonType = {
+			name = "reborn_cu_open_button"
+			position = { x = 0 y = 3 }
+			spriteType = "GFX_iron_dawn_btn_cu"
+			pdx_tooltip = "REBORN_CU_OPEN_TT"
+			clicksound = click_default
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_cu_window"
+		position = { x = -390 y = -380 }
+		size = { width = 780 height = 760 }
+		orientation = center
+		moveable = yes
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_reborn_cn_frame_tile"
+		}
+
+		buttonType = {
+			name = "reborn_cu_close_button"
+			position = { x = -44 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			buttonFont = "Main_14_black"
+			Orientation = upper_right
+			clicksound = click_close
+			shortcut = "ESCAPE"
+			pdx_tooltip = "CLOSE"
+		}
+
+		instantTextBoxType = {
+			name = "reborn_cu_title"
+			position = { x = 24 y = 18 }
+			font = "hoi_20b"
+			text = "REBORN_CU_TITLE"
+			maxWidth = 600
+			maxHeight = 28
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "reborn_cu_info"
+			position = { x = 24 y = 50 }
+			font = "hoi_16mbs"
+			text = "REBORN_CU_INFO"
+			maxWidth = 730
+			maxHeight = 40
+			format = left
+		}
+
+		gridBoxType = {
+			name = "reborn_cu_list_grid"
+			position = { x = 0 y = 96 }
+			size = { width = 780 height = 630 }
+			slotsize = { width = 780 height = 42 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 15
+		}
+		instantTextBoxType = {
+			name = "reborn_cu_empty"
+			position = { x = 24 y = 110 }
+			font = "hoi_18mbs"
+			text = "REBORN_CU_EMPTY"
+			maxWidth = 730
+			maxHeight = 60
+			format = left
+		}
+	}
+
+	containerWindowType = {
+		name = "reborn_cu_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 780 height = 42 }
+
+		instantTextBoxType = {
+			name = "reborn_cu_entry_name"
+			position = { x = 24 y = 0 }
+			font = "hoi_18mbs"
+			text = "REBORN_CU_NAME"
+			maxWidth = 350
+			maxHeight = 22
+			format = left
+		}
+		instantTextBoxType = {
+			name = "reborn_cu_entry_prog"
+			position = { x = 24 y = 19 }
+			font = "hoi_16mbs"
+			text = "REBORN_CU_PROG"
+			maxWidth = 350
+			maxHeight = 22
+			format = left
+		}
+		buttonType = {
+			name = "reborn_cu_ideo_button"
+			position = { x = 380 y = 4 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_CU_IDEO"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_CU_IDEO_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_cu_press_button"
+			position = { x = 509 y = 4 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_CU_PRESS"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_CU_PRESS_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "reborn_cu_integ_button"
+			position = { x = 638 y = 4 }
+			spriteType = "GFX_reborn_cn_ww_btn"
+			buttonText = "REBORN_CU_INTEG"
+			buttonFont = "hoi_16mbs"
+			pdx_tooltip = "REBORN_CU_INTEG_TT"
+			clicksound = click_default
+		}
+	}
+}

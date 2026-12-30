@@ -1,0 +1,205 @@
+### ==========================================================================
+### ITALYAN SOMURGE STRATEJISI ENTEGRASYONU
+### Steam Workshop 3401768825 - "意大利殖民地战略"
+### 29 Eylul 2026
+### ==========================================================================
+###
+### ISTENEN KAPSAM
+###     Afrika (Italyan Dogu Afrikasi + Libya) ve Suriye, Irak, Turkiye
+###     kuklalari. Libya'nin somurge odak agaci da dahil.
+###
+###
+### ALINAN ICERIK
+###     Odak agaci   AOI_plus.txt            89 odak  (AOI ve IIY kullanir)
+###                  kuilei_gongxiang.txt    78 ortak odak
+###                  kuilei_titlebar_styles.txt
+###     Kararlar     ITA_zhimin_decisions.txt  + 4 kategori
+###     Olaylar      kuilei_events.txt       49 olay
+###     Fikirler     kuilei_ideas.txt        41 fikir
+###     Dinamik deg. zhimin_dynamic_modifiers.txt   10
+###     MIO          00_kuilei_organization.txt      7
+###     Karakter     22 dosya, 51 karakter
+###     Otonomi      ITA_colonial_province  (somurge eyaleti kademesi)
+###     Isgal yasasi yidali_occupation_laws.txt
+###     Ayrica       scripted effects / gui / localisation, kukla ozellikleri,
+###                  ulke lideri dosyasi, on_actions, iki AI strateji plani,
+###                  AOI ve ITA tumen ad listeleri
+###     Gorsel       276 bayrak, 25 lider portresi, 63 arayuz, 4 olay resmi
+###     Yerellestirme 9 dil
+###
+###
+### KURULABILEN KUKLALAR - 7
+###     jianli_yidali_shu_dongfei          Italyan Dogu Afrikasi (AOI)
+###     jianli_yidali_shu_aerjiliya        Italyan Cezayiri      (IAE)
+###     jianli_yidali_shu_aiji             Italyan Misiri        (IAJ)
+###     jianli_yidali_shu_nubiya           Italyan Nubyasi       (IUD)
+###     jianli_yidali_shu_xuliya           Italyan Suriyesi      (IXY)
+###     jianli_yidali_shu_meisuobudamiya   Italyan Iraki         (IMB)
+###     jianli_yidali_shu_tuerqi           Italyan Turkiyesi     (IKD)
+###     Libya (IIY) oyun basinda zaten kurulu geliyor.
+###
+###
+### CIKARILAN - 15 AVRUPA KUKLASI
+###     nansilafu (Sirbistan), aierlan (Irlanda), bafaliya (Bavyera),
+###     futengbao (Frankfurt), kanbulian, alagong (Aragon), sugelan
+###     (Iskocya), xila (Yunanistan), luolin (Lorraine), aokexitaniya,
+###     gaolu (Galya), kasidiya (Kastilya), nuomandi (Normandiya),
+###     buliedian (Britanya), nulike
+###
+###     Yalnizca bu kuklalari KURAN kararlar cikarildi. Taglari,
+###     karakterleri, bayraklari ve olay bloklari YERINDE BIRAKILDI -
+###     modun olaylari onlara atif yapiyor, taglari silersek tanimsiz
+###     tag hatasi cikar. Yani tanimlar duruyor ama oyunda kurulamiyorlar.
+###     Geri acmak icin modun kendi dosyasindan ilgili
+###     jianli_yidali_shu_* blogunu geri kopyalamak yeter.
+###
+###
+### LIBYA - LBA ARTIK IIY
+###     Modun kurulumunda Libya oyun basinda Italyan kuklasi IIY olarak
+###     basliyor ve somurge odak agacini kullaniyor. Sekiz eyalet dosyasi
+###     (273, 448, 449, 450, 451, 661, 662, 663) modun surumuyle
+###     degistirildi; sahiplik LBA'dan IIY'ye gecti.
+###
+###     KORUNAN: AGORA'nin bu eyaletlerdeki kaynaklari modun dosyalarinda
+###     yoktu, geri eklendi:
+###         448 Tripoli   oil = 10, rubber = 4
+###         450 Benghasi  oil = 8
+###
+###     SILINMEYEN: LBA'nin odak agaci (LBA_italy_loyalty.txt), ulusal
+###     ruhlari, karakterleri ve tarih dosyasi yerinde duruyor. Yalnizca
+###     oyun basinda LBA'nin toprak sahipligi yok, bu yuzden ulke
+###     kurulmuyor. Geri donmek isteyen sekiz eyalet dosyasini yedekten
+###     alir.
+###
+###     Yer imi de guncellendi (common/bookmarks/the_gathering_storm.txt):
+###         default_country  LBA -> IIY
+###         LBA girdisi      IIY girdisine cevrildi; LBA'nin fikir ve
+###                          odaklari artik kimsede olmadigi icin
+###                          "Invalid idea / Invalid focus" uretecekti.
+###
+###
+### MODUN KENDI HATASI - ONARILDI
+###     history/units/IIY_1936_naval_legacy.txt
+###         Ilk task_force blogu kapatilmamis, dosyanin parantez dengesi
+###         +1 idi; oyun dosyayi yarim okuyordu. Kapanis parantezi
+###         eklendi (Man the Guns'siz oyunlarda Libya donanmasi bu
+###         dosyadan yukleniyor).
+###
+###
+### CAKISMA DURUMU
+###     Modun 519 dosyasindan yalniz dokuzu paylasilan dosya adi
+###     tasiyordu: sekiz Libya eyaleti (yukarida) ve
+###     common/units/names_divisions/ITA_names_divisions.txt.
+###     Sonuncusu vanilla ile ayni 21 ad grubunu iceriyor, kayip yok.
+###     Geri kalan her sey kendi adiyla ayri dosyada.
+###
+###
+### ==========================================================================
+### OYUN ICI TEST VE ONARIMLAR - 29 Eylul 2026
+### ==========================================================================
+###
+### BIRINCI TUR - 222 satir hata
+###
+###   HARITA YUKLENMEDI  "Failed to load the map"
+###     Modun sekiz Libya eyalet dosyasi VANILLA tabanli. AGORA o
+###     eyaletlere 11 vilayet eklemis; modun dosyalari onlari icermedigi
+###     icin sahipsiz kaldilar ve harita yuklenmedi.
+###         273 Italian Africa   13439
+###         661 Tripolitania     13418 13428
+###         662 Sirte            13419 13420 13421 13434 13436
+###         663 Cyrenaica        13414 13429 13435
+###     -> hepsi kendi eyaletine geri eklendi.
+###     Dogrulandi: cakisan vilayet 0, sahipsiz kara vilayeti 0.
+###
+###   88 satir  olmayan teknoloji
+###     22 kukla tarih dosyasinin set_technology blogunda bu modpackte
+###     bulunmayan dort teknoloji vardi: trench_warfare,
+###     improved_airplane_launcher, fleet_in_being, basic_medium_battery.
+###     AGORA teknoloji agacini degistirdigi icin yoklar. Satirlar silindi.
+###
+###   7 satir   "Unknown trigger-type: has"
+###     ITA_zhimin_decisions.txt icinde `has = ..._flag` yazilmis;
+###     dogrusu has_country_flag.
+###
+###   2 satir   "Invalid scope type for effect transfer_state"
+###     Eyalet kapsaminda transfer_state kullanilmis; dogrusu
+###     transfer_state_to.
+###
+###   7 satir   "Unknown effect-type: SMB_naval_*_advisors_effect"
+###     GOLGE KAYBI: AGORA vanilla'nin TOA_scripted_effects.txt dosyasini
+###     budanmis surumuyle degistiriyor (17 KB / vanilla 37 KB) ve bu yedi
+###     etkiyi tanimlamiyor. Modun deniz danismani kararlari onlari
+###     cagiriyordu. Vanilla tanimlari geri kondu:
+###         common/scripted_effects/AGORA_TOA_golge_kurtarma.txt
+###
+###   2 satir   "add_timed_idea: Invalid idea: COG_economic_surplus"
+###     Ayni sebep: AGORA'nin congo.txt'si budanmis. Vanilla tanimi geri
+###     kondu: common/ideas/AGORA_congo_golge_kurtarma.txt
+###
+###   9 satir   "does not have a default icon case"
+###     AOI_plus.txt icindeki dokuz kosullu ikon blogunun varsayilani
+###     yoktu. Her birine ilk GFX varsayilan olarak eklendi.
+###
+###   16 satir  "unknown tag in for_countries scope: JJD JHB JHZ JKB"
+###     AOI_names_divisions.txt baska bir moda ait dort tag'i sayiyordu.
+###
+###   1 satir   "Unknown modifier: modifier_trait_desert_fox_xp_gain_factor"
+###     Hicbir katmanda boyle bir degistirici yok; satir kaldirildi.
+###
+###   1 satir   "Multiple character have the tag AOI_Ernesto_Ravagna"
+###     Modun IIY.txt dosyasinda ayni karakter iki kez tanimliydi.
+###
+###   1 satir   "Multiple character have the tag AOI_ruggero_santini"
+###     Modun siyasi danismani AOI_Ruggero_Santini, vanilla'nin KOLORDU
+###     KOMUTANI AOI_ruggero_santini ile cakisiyordu (motor buyuk/kucuk
+###     harf ayirmiyor). Modunki AOI_Ruggero_Santini_advisor oldu;
+###     dokuz dildeki yerellestirmesi de guncellendi.
+###
+###   1 satir   MIO trait ebeveyni
+###     SWE_bofors_fly_swatter ozelligi, bu MIO'nun sablonunda bulunmayan
+###     bir ebeveyne baglanmis. Ebeveyn kaldirildi.
+###
+###   1 satir   "Illegal break character" (kuilei_events_l_english.yml)
+###     Metinde gecersiz ters-bolu kacis dizisi vardi (n ve bosluk).
+###
+###   1 satir   modun kendi parantez hatasi
+###     history/units/IIY_1936_naval_legacy.txt icinde ilk task_force
+###     blogu kapatilmamisti.
+###
+###
+### IKINCI TUR - 36 satir
+###     recruit_character = AOI_Ernesto_Ravagna on_action icinde UC kez
+###     yaziliydi ("already assigned to AOI"); bire indirildi.
+###     IXB_emilio_mola'nin legacy_id=1111 degeri vanilla'nin
+###     SPA_emilio_mola'si ile cakisiyordu; kaldirildi.
+###
+###
+### UCUNCU TUR - 33 satir
+###     "Failed to generate a name ... Italian Africa"
+###     IIY'nin isim listesi yoktu. AGORA'nin AOI listesi temel alinarak
+###     common/names/AGORA_IIY_names.txt yazildi.
+###
+###
+### SON TUR - 30 satir, TURKIYE ile 10 gun oynandi
+###     1 Ocak 1936 12:00 -> 11 Ocak 1936 23:00, 5x hiz.
+###     Cokme yok. Oyun ici tek satir: gamelobby remotefile istisnasi
+###     (mod icerigine bagli degil, entegrasyondan once de vardi).
+###
+###     Kalan 30 satir:
+###         9   DLC 'store backend'        - sahip olunmayan DLC'ler
+###        14   recruit_character uyarisi  - oyun basinda var olmayan
+###                                          ulkelerin karakterleri
+###         4   Duplicate entity           - France Expanded'in Fransiz
+###                                          piyade modelleri
+###         2   motor sayac satiri
+###         1   gamelobby remotefile
+###
+###
+### BILINEN, ONARILMAYAN
+###     events/BBA_Italy.txt:5504
+###         "set_occupation_law_where_available: IIY does not occupy ITA"
+###         Vanilla'nin Italyan somurge yonetimi olayi, Italya'nin yeni
+###         bir uydusu olunca bu bilgi satirini uretiyor. 30 Ocak'ta
+###         atesLeniyor, testimiz 11 Ocak'a kadar surdugu icin son turda
+###         gorunmedi. Vanilla olayi ve vanilla etkisi; oyunu kirmiyor,
+###         duzeltmek 294 KB'lik vanilla dosyasini golgelemeyi gerektirir.

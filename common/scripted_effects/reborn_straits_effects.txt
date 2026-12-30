@@ -1,0 +1,222 @@
+# Iron Dawn: Turkish Straits (all effects in the straits holder's scope unless noted;
+# the holder is whoever controls Istanbul, state 797)
+
+# the holder's list: only countries buying across the straits, plus those the holder has
+# allowed or closed by hand (so a closed country can still be reopened)
+reborn_st_fill_list = {
+	clear_array = global.reborn_st_list
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_st_holder }
+			OR = {
+				has_country_flag = reborn_st_trading
+				has_country_flag = reborn_st_closed
+				has_country_flag = reborn_st_permit
+			}
+		}
+		add_to_array = { global.reborn_st_list = THIS }
+	}
+}
+
+# Recalculate the fees and the holder's construction speed bonus.
+reborn_st_pay = {
+	clamp_variable = { var = global.reborn_st_fee min = 0 max = 2 }	# Iron Dawn: at most 2 civilian factories per country
+	set_variable = { reborn_st_income = 0 }
+	set_variable = { reborn_st_payers = 0 }
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_st_holder } }
+		if = {
+			limit = {
+				has_country_flag = reborn_st_trading
+				NOT = { has_country_flag = reborn_st_closed }
+				OR = {
+					AND = { has_country_flag = reborn_st_custom_fee check_variable = { reborn_st_cfee > 0 } }
+					AND = { NOT = { has_country_flag = reborn_st_custom_fee } check_variable = { global.reborn_st_fee > 0 } }
+				}
+			}
+			# ücret: herkes için tek ücret, ya da bu ülkeye özel fiyat (en fazla 2)
+			if = {
+				limit = { has_country_flag = reborn_st_custom_fee }
+				clamp_variable = { var = reborn_st_cfee min = 0 max = 2 }
+				set_variable = { reborn_st_due = reborn_st_cfee }
+			}
+			else = { set_variable = { reborn_st_due = global.reborn_st_fee } }
+			if = {
+				limit = { NOT = { has_dynamic_modifier = { modifier = reborn_st_payer } } }
+				add_dynamic_modifier = { modifier = reborn_st_payer }
+			}
+			force_update_dynamic_modifier = yes
+			ROOT = { add_to_variable = { reborn_st_income = PREV.reborn_st_due } }
+			ROOT = { add_to_variable = { reborn_st_payers = 1 } }
+		}
+		else_if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_st_payer } }
+			set_variable = { reborn_st_due = 0 }
+			remove_dynamic_modifier = { modifier = reborn_st_payer }
+		}
+	}
+	# Each civilian factory committed by a buyer gives the holder +0.5% construction speed.
+	set_variable = { reborn_st_construction_speed = reborn_st_income }
+	multiply_variable = { reborn_st_construction_speed = 0.005 }
+	reborn_st_remove_legacy_offsite = yes
+	if = {
+		limit = { check_variable = { reborn_st_construction_speed > 0 } }
+		if = {
+			limit = { NOT = { has_dynamic_modifier = { modifier = reborn_st_receiver } } }
+			add_dynamic_modifier = { modifier = reborn_st_receiver }
+		}
+		force_update_dynamic_modifier = yes
+	}
+	else_if = {
+		limit = { has_dynamic_modifier = { modifier = reborn_st_receiver } }
+		remove_dynamic_modifier = { modifier = reborn_st_receiver }
+	}
+	add_to_variable = { global.reborn_st_dirty = 1 }
+}
+
+# Remove only the off-site factories recorded as income in older saves.
+reborn_st_remove_legacy_offsite = {
+	while_loop_effect = {
+		limit = { check_variable = { reborn_st_offsite > 0 } }
+		add_offsite_building = { type = industrial_complex level = -1 }
+		subtract_from_variable = { reborn_st_offsite = 1 }
+	}
+}
+
+# weekly: who buys equipment across the straits; cancel purchases of closed countries
+reborn_st_scan = {
+	every_country = {
+		limit = { NOT = { has_country_flag = reborn_st_holder } }
+		clr_country_flag = reborn_st_trading
+	}
+	# seller = this country; buyers were collected by its own on_weekly (reborn_a_trade_on_actions.txt)
+	every_country = {
+		limit = {
+			NOT = { has_country_flag = reborn_st_holder }
+			check_variable = { reborn_trade_buyers^num > 0 }
+		}
+		save_event_target_as = reborn_st_y
+		for_each_scope_loop = {
+			array = reborn_trade_buyers
+			if = {
+				limit = {
+					exists = yes
+					NOT = { has_country_flag = reborn_st_holder }
+					OR = {
+						AND = {
+							has_country_flag = have_a_state_in_blacksea
+							event_target:reborn_st_y = { NOT = { has_country_flag = have_a_state_in_blacksea } }
+						}
+						AND = {
+							NOT = { has_country_flag = have_a_state_in_blacksea }
+							event_target:reborn_st_y = { has_country_flag = have_a_state_in_blacksea }
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							has_country_flag = reborn_st_closed
+							event_target:reborn_st_y = { has_country_flag = reborn_st_closed }
+						}
+					}
+					meta_effect = {
+						text = { every_purchase_contract = { limit = { seller = [Y] } cancel_purchase_contract = yes } }
+						Y = "[reborn_st_y.GetTag]"
+					}
+				}
+				else = {
+					set_country_flag = reborn_st_trading
+					if = {
+						limit = { NOT = { is_in_array = { global.reborn_st_list = THIS } } }
+						add_to_array = { global.reborn_st_list = THIS }
+					}
+				}
+			}
+		}
+	}
+	reborn_st_pay = yes
+}
+
+# scope: a country. Turkey allows it through the straits (Iron Dawn treats it as a friend)
+reborn_st_set_allowed = {
+	set_country_flag = reborn_st_permit
+	clr_country_flag = reborn_st_closed
+	clr_country_flag = BOSPHORUS_STRAIT_BLOCKED_FOR_COUNTRY
+	clr_country_flag = DARDANELLES_STRAIT_BLOCKED_FOR_COUNTRY
+}
+# scope: a country. Turkey closes the straits to it
+reborn_st_set_closed = {
+	clr_country_flag = reborn_st_permit
+	set_country_flag = reborn_st_closed
+	set_country_flag = BOSPHORUS_STRAIT_BLOCKED_FOR_COUNTRY
+	set_country_flag = DARDANELLES_STRAIT_BLOCKED_FOR_COUNTRY
+	clr_country_flag = allowed_to_ist_strait
+	clr_country_flag = allowed_to_dard_strait
+}
+# scope: the country the straits were just closed to; ROOT = holder of the straits.
+# Closed in peacetime -> the closed country gets a war goal against the holder right away.
+# Not once a world war has started (two majors at war with each other).
+reborn_st_close_cb = {
+	if = {
+		limit = {
+			NOT = { reborn_st_world_war = yes }
+			NOT = { has_war_with = ROOT }
+			NOT = { has_wargoal_against = ROOT }
+		}
+		if = {
+			limit = { ROOT = { OR = { owns_state = 797 owns_state = 341 } } }
+			create_wargoal = {
+				type = take_state_focus
+				target = ROOT
+				generator = { 797 341 }
+			}
+		}
+		else = {
+			create_wargoal = {
+				type = topple_government
+				target = ROOT
+			}
+		}
+		country_event = { id = reborn_straits.3 }
+	}
+}
+# scope: a country. back to Iron Dawn's own strait rules
+reborn_st_set_default = {
+	clr_country_flag = reborn_st_custom_fee
+	clear_variable = reborn_st_cfee
+	clr_country_flag = reborn_st_permit
+	clr_country_flag = reborn_st_closed
+	clr_country_flag = BOSPHORUS_STRAIT_BLOCKED_FOR_COUNTRY
+	clr_country_flag = DARDANELLES_STRAIT_BLOCKED_FOR_COUNTRY
+}
+# scope: the country that controls Istanbul this week. Takes the straits over from the old holder.
+reborn_st_take_over = {
+	if = {
+		limit = { NOT = { has_country_flag = reborn_st_holder } }
+		every_country = {
+			limit = { has_country_flag = reborn_st_holder }
+			clr_country_flag = reborn_st_holder
+			clr_country_flag = reborn_st_tur_open
+			set_variable = { reborn_st_income = 0 }
+			set_variable = { reborn_st_construction_speed = 0 }
+			set_variable = { reborn_st_payers = 0 }
+			if = {
+				limit = { has_dynamic_modifier = { modifier = reborn_st_receiver } }
+				remove_dynamic_modifier = { modifier = reborn_st_receiver }
+			}
+			reborn_st_remove_legacy_offsite = yes
+		}
+		set_country_flag = reborn_st_holder
+		clr_country_flag = reborn_st_info_open
+		reborn_st_set_default = yes
+		if = {
+			limit = { has_dynamic_modifier = { modifier = reborn_st_payer } }
+			remove_dynamic_modifier = { modifier = reborn_st_payer }
+		}
+		set_variable = { reborn_st_due = 0 }
+		# yeni sahip ücreti sıfırdan belirler
+		set_variable = { global.reborn_st_fee = 0 }
+	}
+	save_global_event_target_as = reborn_st_holder
+}

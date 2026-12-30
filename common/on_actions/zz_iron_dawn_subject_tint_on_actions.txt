@@ -1,0 +1,73 @@
+# Iron Dawn: puppets wear a lighter shade of their overlord's colour
+on_actions = {
+	on_startup = {
+		effect = {
+			every_country = {
+				limit = {
+					is_subject = no
+					num_subjects > 0
+				}
+				iron_dawn_sub_paint = yes
+			}
+		}
+	}
+	# ROOT is the new puppet
+	on_puppet = {
+		effect = {
+			iron_dawn_sub_refresh = yes
+		}
+	}
+	on_release_as_puppet = {
+		effect = {
+			iron_dawn_sub_refresh = yes
+		}
+	}
+	# ROOT is the freed country
+	on_subject_free = {
+		effect = {
+			if = {
+				limit = { is_subject = no }
+				iron_dawn_sub_clean = yes
+				if = {
+					limit = { num_subjects > 0 }
+					iron_dawn_sub_paint = yes
+				}
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { is_subject = no }
+				if = {
+					limit = { has_country_flag = iron_dawn_sub_seen }
+					iron_dawn_sub_clean = yes
+				}
+				# a puppet (or a puppet's puppet) without the right look
+				if = {
+					limit = {
+						any_subject_country = {
+							OR = {
+								iron_dawn_sub_needs_paint = yes
+								any_subject_country = { iron_dawn_sub_needs_paint = yes }
+							}
+						}
+					}
+					iron_dawn_sub_paint = yes
+				}
+			}
+		}
+	}
+	# the overlord may have changed its own colour
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_subject = no
+					num_subjects > 0
+				}
+				iron_dawn_sub_paint = yes
+			}
+		}
+	}
+}

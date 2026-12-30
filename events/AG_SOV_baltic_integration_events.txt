@@ -1,0 +1,36 @@
+add_namespace = IRON_DAWN_SOV_baltic
+
+country_event = {
+	id = IRON_DAWN_SOV_baltic.1
+	title = IRON_DAWN_SOV_baltic.1.t
+	desc = IRON_DAWN_SOV_baltic.1.desc
+	picture = GFX_report_event_SOV_demands
+
+	is_triggered_only = yes
+
+	option = {
+		name = IRON_DAWN_SOV_baltic.1.a
+		ai_chance = { base = 100 }
+
+		every_owned_state = {
+			add_core_of = SOV
+		}
+
+		SOV = {
+			annex_country = { target = ROOT transfer_troops = yes }
+		}
+	}
+}
+
+country_event = {
+	id = IRON_DAWN_SOV_baltic.2
+	title = IRON_DAWN_SOV_baltic.2.t
+	desc = IRON_DAWN_SOV_baltic.2.desc
+	picture = GFX_report_event_SOV_litvinov_beck
+
+	is_triggered_only = yes
+
+	option = {
+		name = IRON_DAWN_SOV_baltic.2.a
+	}
+}

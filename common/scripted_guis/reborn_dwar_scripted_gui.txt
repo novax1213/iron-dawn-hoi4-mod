@@ -1,0 +1,193 @@
+# Iron Dawn: Oyuncular için "Declare war" satırı. Vanilla "Declare war" satırının tam üstüne çizilir;
+# vanilla satır (kırmızı "No war goal" hâliyle) oyuncuya hiç görünmez. Yapay zeka vanilla Declare war'u kullanır.
+# Durumlar (THIS = bakılan ülke, ROOT = oyuncu):
+#   - Savaş hedefimiz var (ultimatom reddedildi ve hazırlık bitti, ya da odak/karar verdi): açık, tıklayınca savaş
+#     ilan edilir (reborn_dwar_declare, common/scripted_effects/reborn_ult_effects.txt)
+#   - Hazırlık sürüyor: kapalı, yazıda kalan gün
+#   - Savaş hedefi yok: kapalı, tooltip Ultimatum'a yönlendirir
+#   - Savaş açılamaz (ittifak, kukla ilişkisi): kapalı
+# Satırın sırası Ultimatum satırındaki gibi görünen EiF eylemlerine göre 0, 1 ya da 2.
+# Koşullar: common/scripted_triggers/reborn_ult_triggers.txt, pencereler: interface/reborn_dwar.gui
+scripted_gui = {
+	# Önünde EiF satırı yok: Declare war 0. satır
+	reborn_dwar_0 = {
+		context_type = selected_country_context
+		window_name = "reborn_dwar_window_0"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			NOT = { reborn_dwar_ready = yes }
+			NOT = { reborn_ultrow_trade = yes }
+			NOT = { reborn_ultrow_recall = yes }
+		}
+
+		effects = {
+			reborn_dwar_btn_click = { reborn_dwar_declare = yes }
+		}
+
+		triggers = {
+			reborn_dwar_btn_visible = { reborn_dwar_ready = yes }
+			reborn_dwar_btn_wait_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				reborn_just_against = yes
+			}
+			reborn_dwar_btn_wait_click_enabled = { always = no }
+			reborn_dwar_btn_off_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				NOT = { reborn_just_against = yes }
+			}
+			reborn_dwar_btn_off_click_enabled = { always = no }
+			reborn_dwar_btn_no_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_dwar_btn_no_click_enabled = { always = no }
+			reborn_dwar_text_visible = {
+				OR = {
+					reborn_dwar_ready = yes
+					NOT = { reborn_just_against = yes }
+				}
+			}
+			reborn_dwar_text_w0_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t0 }
+				check_variable = { ROOT.reborn_just_t0 = THIS }
+			}
+			reborn_dwar_text_w1_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t1 }
+				check_variable = { ROOT.reborn_just_t1 = THIS }
+			}
+			reborn_dwar_text_w2_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t2 }
+				check_variable = { ROOT.reborn_just_t2 = THIS }
+			}
+		}
+	}
+
+	# Önünde bir EiF satırı var (Trade Deal / Cancel Trade Deal ya da Recall Volunteers): Declare war 1. satır
+	reborn_dwar_1 = {
+		context_type = selected_country_context
+		window_name = "reborn_dwar_window_1"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			NOT = { reborn_dwar_ready = yes }
+			OR = {
+				AND = {
+					reborn_ultrow_trade = yes
+					NOT = { reborn_ultrow_recall = yes }
+				}
+				AND = {
+					reborn_ultrow_recall = yes
+					NOT = { reborn_ultrow_trade = yes }
+				}
+			}
+		}
+
+		effects = {
+			reborn_dwar_btn_click = { reborn_dwar_declare = yes }
+		}
+
+		triggers = {
+			reborn_dwar_btn_visible = { reborn_dwar_ready = yes }
+			reborn_dwar_btn_wait_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				reborn_just_against = yes
+			}
+			reborn_dwar_btn_wait_click_enabled = { always = no }
+			reborn_dwar_btn_off_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				NOT = { reborn_just_against = yes }
+			}
+			reborn_dwar_btn_off_click_enabled = { always = no }
+			reborn_dwar_btn_no_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_dwar_btn_no_click_enabled = { always = no }
+			reborn_dwar_text_visible = {
+				OR = {
+					reborn_dwar_ready = yes
+					NOT = { reborn_just_against = yes }
+				}
+			}
+			reborn_dwar_text_w0_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t0 }
+				check_variable = { ROOT.reborn_just_t0 = THIS }
+			}
+			reborn_dwar_text_w1_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t1 }
+				check_variable = { ROOT.reborn_just_t1 = THIS }
+			}
+			reborn_dwar_text_w2_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t2 }
+				check_variable = { ROOT.reborn_just_t2 = THIS }
+			}
+		}
+	}
+
+	# Önünde iki EiF satırı var (ticaret satırı ve Recall Volunteers): Declare war 2. satır
+	reborn_dwar_2 = {
+		context_type = selected_country_context
+		window_name = "reborn_dwar_window_2"
+		parent_window_name = diplomatic_actions
+		ai_enabled = { always = no }
+
+		visible = {
+			reborn_ultrow_shown = yes
+			NOT = { reborn_dwar_ready = yes }
+			reborn_ultrow_trade = yes
+			reborn_ultrow_recall = yes
+		}
+
+		effects = {
+			reborn_dwar_btn_click = { reborn_dwar_declare = yes }
+		}
+
+		triggers = {
+			reborn_dwar_btn_visible = { reborn_dwar_ready = yes }
+			reborn_dwar_btn_wait_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				reborn_just_against = yes
+			}
+			reborn_dwar_btn_wait_click_enabled = { always = no }
+			reborn_dwar_btn_off_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				reborn_war_can_declare = yes
+				NOT = { reborn_just_against = yes }
+			}
+			reborn_dwar_btn_off_click_enabled = { always = no }
+			reborn_dwar_btn_no_visible = { NOT = { reborn_war_can_declare = yes } }
+			reborn_dwar_btn_no_click_enabled = { always = no }
+			reborn_dwar_text_visible = {
+				OR = {
+					reborn_dwar_ready = yes
+					NOT = { reborn_just_against = yes }
+				}
+			}
+			reborn_dwar_text_w0_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t0 }
+				check_variable = { ROOT.reborn_just_t0 = THIS }
+			}
+			reborn_dwar_text_w1_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t1 }
+				check_variable = { ROOT.reborn_just_t1 = THIS }
+			}
+			reborn_dwar_text_w2_visible = {
+				NOT = { reborn_dwar_ready = yes }
+				ROOT = { has_variable = reborn_just_t2 }
+				check_variable = { ROOT.reborn_just_t2 = THIS }
+			}
+		}
+	}
+}

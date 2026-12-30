@@ -1,0 +1,211 @@
+# Iron Dawn: victory points of African states only count while the owner is an African country (capital in Africa).
+# Colonial powers can not retreat to Africa; their mainland falls as usual. Original values are restored when an African country owns the state again.
+iron_dawn_afr_vp_state = {
+	if = {
+		limit = {
+			is_on_continent = africa
+			NOT = { has_state_flag = iron_dawn_vp_zero }
+			owner = { NOT = { capital_scope = { is_on_continent = africa } } }
+		}
+		set_state_flag = iron_dawn_vp_zero
+		if = { limit = { state = 178 } set_victory_points = { province = 13071 value = 0 } }
+		if = { limit = { state = 268 } set_victory_points = { province = 8124 value = 0 } }
+		if = { limit = { state = 269 } set_victory_points = { province = 10833 value = 0 } set_victory_points = { province = 5068 value = 0 } }
+		if = { limit = { state = 271 } set_victory_points = { province = 5010 value = 0 } set_victory_points = { province = 8036 value = 0 } }
+		if = { limit = { state = 272 } set_victory_points = { province = 4948 value = 0 } set_victory_points = { province = 12710 value = 0 } }
+		if = { limit = { state = 274 } set_victory_points = { province = 10862 value = 0 } set_victory_points = { province = 12787 value = 0 } }
+		if = { limit = { state = 275 } set_victory_points = { province = 10400 value = 0 } }
+		if = { limit = { state = 290 } set_victory_points = { province = 9945 value = 0 } set_victory_points = { province = 12100 value = 0 } set_victory_points = { province = 12087 value = 0 } }
+		if = { limit = { state = 295 } set_victory_points = { province = 5117 value = 0 } set_victory_points = { province = 12925 value = 0 } set_victory_points = { province = 13365 value = 0 } }
+		if = { limit = { state = 296 } set_victory_points = { province = 12891 value = 0 } }
+		if = { limit = { state = 297 } set_victory_points = { province = 1903 value = 0 } }
+		if = { limit = { state = 298 } set_victory_points = { province = 7959 value = 0 } }
+		if = { limit = { state = 446 } set_victory_points = { province = 12049 value = 0 } set_victory_points = { province = 4073 value = 0 } }
+		if = { limit = { state = 447 } set_victory_points = { province = 4076 value = 0 } set_victory_points = { province = 1071 value = 0 } }
+		if = { limit = { state = 448 } set_victory_points = { province = 1149 value = 0 } }
+		if = { limit = { state = 450 } set_victory_points = { province = 11954 value = 0 } }
+		if = { limit = { state = 451 } set_victory_points = { province = 1130 value = 0 } }
+		if = { limit = { state = 452 } set_victory_points = { province = 10061 value = 0 } set_victory_points = { province = 9989 value = 0 } }
+		if = { limit = { state = 456 } set_victory_points = { province = 12071 value = 0 } set_victory_points = { province = 11974 value = 0 } set_victory_points = { province = 11999 value = 0 } }
+		if = { limit = { state = 457 } set_victory_points = { province = 12002 value = 0 } }
+		if = { limit = { state = 458 } set_victory_points = { province = 11969 value = 0 } set_victory_points = { province = 9994 value = 0 } set_victory_points = { province = 11921 value = 0 } }
+		if = { limit = { state = 459 } set_victory_points = { province = 1145 value = 0 } set_victory_points = { province = 7132 value = 0 } }
+		if = { limit = { state = 460 } set_victory_points = { province = 7081 value = 0 } set_victory_points = { province = 12051 value = 0 } set_victory_points = { province = 4046 value = 0 } }
+		if = { limit = { state = 461 } set_victory_points = { province = 7069 value = 0 } set_victory_points = { province = 10070 value = 0 } set_victory_points = { province = 11987 value = 0 } set_victory_points = { province = 7100 value = 0 } }
+		if = { limit = { state = 462 } set_victory_points = { province = 4108 value = 0 } }
+		if = { limit = { state = 513 } set_victory_points = { province = 12034 value = 0 } }
+		if = { limit = { state = 538 } set_victory_points = { province = 988 value = 0 } }
+		if = { limit = { state = 539 } set_victory_points = { province = 5139 value = 0 } }
+		if = { limit = { state = 540 } set_victory_points = { province = 8248 value = 0 } }
+		if = { limit = { state = 541 } set_victory_points = { province = 4879 value = 0 } }
+		if = { limit = { state = 542 } set_victory_points = { province = 8214 value = 0 } }
+		if = { limit = { state = 543 } set_victory_points = { province = 5128 value = 0 } }
+		if = { limit = { state = 544 } set_victory_points = { province = 8245 value = 0 } }
+		if = { limit = { state = 545 } set_victory_points = { province = 10929 value = 0 } }
+		if = { limit = { state = 546 } set_victory_points = { province = 2196 value = 0 } }
+		if = { limit = { state = 547 } set_victory_points = { province = 1939 value = 0 } }
+		if = { limit = { state = 548 } set_victory_points = { province = 12989 value = 0 } }
+		if = { limit = { state = 550 } set_victory_points = { province = 12766 value = 0 } set_victory_points = { province = 13250 value = 0 } set_victory_points = { province = 12723 value = 0 } }
+		if = { limit = { state = 551 } set_victory_points = { province = 12806 value = 0 } }
+		if = { limit = { state = 556 } set_victory_points = { province = 4927 value = 0 } }
+		if = { limit = { state = 557 } set_victory_points = { province = 5034 value = 0 } }
+		if = { limit = { state = 558 } set_victory_points = { province = 2050 value = 0 } }
+		if = { limit = { state = 559 } set_victory_points = { province = 12991 value = 0 } }
+		if = { limit = { state = 660 } set_victory_points = { province = 12830 value = 0 } }
+		if = { limit = { state = 665 } set_victory_points = { province = 7005 value = 0 } }
+		if = { limit = { state = 681 } set_victory_points = { province = 12589 value = 0 } }
+		if = { limit = { state = 697 } set_victory_points = { province = 3118 value = 0 } }
+		if = { limit = { state = 699 } set_victory_points = { province = 8038 value = 0 } }
+		if = { limit = { state = 700 } set_victory_points = { province = 2038 value = 0 } }
+		if = { limit = { state = 701 } set_victory_points = { province = 4989 value = 0 } }
+		if = { limit = { state = 702 } set_victory_points = { province = 13014 value = 0 } }
+		if = { limit = { state = 718 } set_victory_points = { province = 1950 value = 0 } set_victory_points = { province = 6027 value = 0 } }
+		if = { limit = { state = 719 } set_victory_points = { province = 1468 value = 0 } set_victory_points = { province = 4696 value = 0 } }
+		if = { limit = { state = 768 } set_victory_points = { province = 9962 value = 0 } }
+		if = { limit = { state = 769 } set_victory_points = { province = 2220 value = 0 } }
+		if = { limit = { state = 770 } set_victory_points = { province = 12986 value = 0 } }
+		if = { limit = { state = 771 } set_victory_points = { province = 5199 value = 0 } set_victory_points = { province = 5221 value = 0 } }
+		if = { limit = { state = 772 } set_victory_points = { province = 8193 value = 0 } set_victory_points = { province = 12975 value = 0 } }
+		if = { limit = { state = 773 } set_victory_points = { province = 2080 value = 0 } }
+		if = { limit = { state = 774 } set_victory_points = { province = 2081 value = 0 } }
+		if = { limit = { state = 776 } set_victory_points = { province = 10919 value = 0 } }
+		if = { limit = { state = 777 } set_victory_points = { province = 1951 value = 0 } }
+		if = { limit = { state = 778 } set_victory_points = { province = 10836 value = 0 } }
+		if = { limit = { state = 779 } set_victory_points = { province = 10803 value = 0 } }
+		if = { limit = { state = 780 } set_victory_points = { province = 1909 value = 0 } }
+		if = { limit = { state = 781 } set_victory_points = { province = 2056 value = 0 } }
+		if = { limit = { state = 783 } set_victory_points = { province = 12857 value = 0 } }
+		if = { limit = { state = 796 } set_victory_points = { province = 2115 value = 0 } }
+		if = { limit = { state = 835 } set_victory_points = { province = 7980 value = 0 } set_victory_points = { province = 13249 value = 0 } set_victory_points = { province = 12812 value = 0 } }
+		if = { limit = { state = 836 } set_victory_points = { province = 10775 value = 0 } }
+		if = { limit = { state = 837 } set_victory_points = { province = 8019 value = 0 } set_victory_points = { province = 13246 value = 0 } set_victory_points = { province = 13247 value = 0 } }
+		if = { limit = { state = 838 } set_victory_points = { province = 13244 value = 0 } set_victory_points = { province = 7912 value = 0 } }
+		if = { limit = { state = 839 } set_victory_points = { province = 2009 value = 0 } set_victory_points = { province = 13243 value = 0 } }
+		if = { limit = { state = 840 } set_victory_points = { province = 13242 value = 0 } }
+		if = { limit = { state = 841 } set_victory_points = { province = 1984 value = 0 } }
+		if = { limit = { state = 842 } set_victory_points = { province = 2072 value = 0 } set_victory_points = { province = 13237 value = 0 } set_victory_points = { province = 13238 value = 0 } }
+		if = { limit = { state = 843 } set_victory_points = { province = 5097 value = 0 } }
+		if = { limit = { state = 844 } set_victory_points = { province = 12941 value = 0 } }
+		if = { limit = { state = 883 } set_victory_points = { province = 12725 value = 0 } }
+		if = { limit = { state = 884 } set_victory_points = { province = 2096 value = 0 } }
+		if = { limit = { state = 888 } set_victory_points = { province = 2024 value = 0 } set_victory_points = { province = 7716 value = 0 } }
+		if = { limit = { state = 889 } set_victory_points = { province = 191 value = 0 } }
+		if = { limit = { state = 890 } set_victory_points = { province = 4941 value = 0 } set_victory_points = { province = 10766 value = 0 } }
+		if = { limit = { state = 892 } set_victory_points = { province = 10966 value = 0 } }
+		if = { limit = { state = 900 } set_victory_points = { province = 8034 value = 0 } }
+		if = { limit = { state = 902 } set_victory_points = { province = 1891 value = 0 } }
+		if = { limit = { state = 905 } set_victory_points = { province = 5210 value = 0 } }
+		if = { limit = { state = 907 } set_victory_points = { province = 7011 value = 0 } set_victory_points = { province = 3996 value = 0 } set_victory_points = { province = 1068 value = 0 } }
+		if = { limit = { state = 908 } set_victory_points = { province = 13240 value = 0 } }
+		if = { limit = { state = 981 } set_victory_points = { province = 697 value = 0 } }
+		if = { limit = { state = 1107 } set_victory_points = { province = 4556 value = 0 } }
+		if = { limit = { state = 1108 } set_victory_points = { province = 7900 value = 0 } }
+	}
+	else_if = {
+		limit = {
+			has_state_flag = iron_dawn_vp_zero
+			owner = { capital_scope = { is_on_continent = africa } }
+		}
+		clr_state_flag = iron_dawn_vp_zero
+		if = { limit = { state = 178 } set_victory_points = { province = 13071 value = 1 } }
+		if = { limit = { state = 268 } set_victory_points = { province = 8124 value = 1 } }
+		if = { limit = { state = 269 } set_victory_points = { province = 10833 value = 1 } set_victory_points = { province = 5068 value = 1 } }
+		if = { limit = { state = 271 } set_victory_points = { province = 5010 value = 5 } set_victory_points = { province = 8036 value = 1 } }
+		if = { limit = { state = 272 } set_victory_points = { province = 4948 value = 5 } set_victory_points = { province = 12710 value = 1 } }
+		if = { limit = { state = 274 } set_victory_points = { province = 10862 value = 2 } set_victory_points = { province = 12787 value = 1 } }
+		if = { limit = { state = 275 } set_victory_points = { province = 10400 value = 10 } }
+		if = { limit = { state = 290 } set_victory_points = { province = 9945 value = 3 } set_victory_points = { province = 12100 value = 2 } set_victory_points = { province = 12087 value = 1 } }
+		if = { limit = { state = 295 } set_victory_points = { province = 5117 value = 5 } set_victory_points = { province = 12925 value = 2 } set_victory_points = { province = 13365 value = 1 } }
+		if = { limit = { state = 296 } set_victory_points = { province = 12891 value = 1 } }
+		if = { limit = { state = 297 } set_victory_points = { province = 1903 value = 1 } }
+		if = { limit = { state = 298 } set_victory_points = { province = 7959 value = 3 } }
+		if = { limit = { state = 446 } set_victory_points = { province = 12049 value = 5 } set_victory_points = { province = 4073 value = 3 } }
+		if = { limit = { state = 447 } set_victory_points = { province = 4076 value = 10 } set_victory_points = { province = 1071 value = 1 } }
+		if = { limit = { state = 448 } set_victory_points = { province = 1149 value = 10 } }
+		if = { limit = { state = 450 } set_victory_points = { province = 11954 value = 3 } }
+		if = { limit = { state = 451 } set_victory_points = { province = 1130 value = 5 } }
+		if = { limit = { state = 452 } set_victory_points = { province = 10061 value = 2 } set_victory_points = { province = 9989 value = 1 } }
+		if = { limit = { state = 456 } set_victory_points = { province = 12071 value = 3 } set_victory_points = { province = 11974 value = 1 } set_victory_points = { province = 11999 value = 1 } }
+		if = { limit = { state = 457 } set_victory_points = { province = 12002 value = 1 } }
+		if = { limit = { state = 458 } set_victory_points = { province = 11969 value = 10 } set_victory_points = { province = 9994 value = 1 } set_victory_points = { province = 11921 value = 1 } }
+		if = { limit = { state = 459 } set_victory_points = { province = 1145 value = 10 } set_victory_points = { province = 7132 value = 5 } }
+		if = { limit = { state = 460 } set_victory_points = { province = 7081 value = 1 } set_victory_points = { province = 12051 value = 3 } set_victory_points = { province = 4046 value = 1 } }
+		if = { limit = { state = 461 } set_victory_points = { province = 7069 value = 5 } set_victory_points = { province = 10070 value = 10 } set_victory_points = { province = 11987 value = 1 } set_victory_points = { province = 7100 value = 1 } }
+		if = { limit = { state = 462 } set_victory_points = { province = 4108 value = 1 } }
+		if = { limit = { state = 513 } set_victory_points = { province = 12034 value = 1 } }
+		if = { limit = { state = 538 } set_victory_points = { province = 988 value = 2 } }
+		if = { limit = { state = 539 } set_victory_points = { province = 5139 value = 1 } }
+		if = { limit = { state = 540 } set_victory_points = { province = 8248 value = 1 } }
+		if = { limit = { state = 541 } set_victory_points = { province = 4879 value = 1 } }
+		if = { limit = { state = 542 } set_victory_points = { province = 8214 value = 1 } }
+		if = { limit = { state = 543 } set_victory_points = { province = 5128 value = 1 } }
+		if = { limit = { state = 544 } set_victory_points = { province = 8245 value = 1 } }
+		if = { limit = { state = 545 } set_victory_points = { province = 10929 value = 10 } }
+		if = { limit = { state = 546 } set_victory_points = { province = 2196 value = 1 } }
+		if = { limit = { state = 547 } set_victory_points = { province = 1939 value = 2 } }
+		if = { limit = { state = 548 } set_victory_points = { province = 12989 value = 1 } }
+		if = { limit = { state = 550 } set_victory_points = { province = 12766 value = 1 } set_victory_points = { province = 13250 value = 3 } set_victory_points = { province = 12723 value = 1 } }
+		if = { limit = { state = 551 } set_victory_points = { province = 12806 value = 5 } }
+		if = { limit = { state = 556 } set_victory_points = { province = 4927 value = 1 } }
+		if = { limit = { state = 557 } set_victory_points = { province = 5034 value = 1 } }
+		if = { limit = { state = 558 } set_victory_points = { province = 2050 value = 5 } }
+		if = { limit = { state = 559 } set_victory_points = { province = 12991 value = 3 } }
+		if = { limit = { state = 660 } set_victory_points = { province = 12830 value = 1 } }
+		if = { limit = { state = 665 } set_victory_points = { province = 7005 value = 1 } }
+		if = { limit = { state = 681 } set_victory_points = { province = 12589 value = 10 } }
+		if = { limit = { state = 697 } set_victory_points = { province = 3118 value = 1 } }
+		if = { limit = { state = 699 } set_victory_points = { province = 8038 value = 1 } }
+		if = { limit = { state = 700 } set_victory_points = { province = 2038 value = 1 } }
+		if = { limit = { state = 701 } set_victory_points = { province = 4989 value = 1 } }
+		if = { limit = { state = 702 } set_victory_points = { province = 13014 value = 1 } }
+		if = { limit = { state = 718 } set_victory_points = { province = 1950 value = 3 } set_victory_points = { province = 6027 value = 1 } }
+		if = { limit = { state = 719 } set_victory_points = { province = 1468 value = 3 } set_victory_points = { province = 4696 value = 1 } }
+		if = { limit = { state = 768 } set_victory_points = { province = 9962 value = 1 } }
+		if = { limit = { state = 769 } set_victory_points = { province = 2220 value = 1 } }
+		if = { limit = { state = 770 } set_victory_points = { province = 12986 value = 1 } }
+		if = { limit = { state = 771 } set_victory_points = { province = 5199 value = 2 } set_victory_points = { province = 5221 value = 1 } }
+		if = { limit = { state = 772 } set_victory_points = { province = 8193 value = 3 } set_victory_points = { province = 12975 value = 1 } }
+		if = { limit = { state = 773 } set_victory_points = { province = 2080 value = 1 } }
+		if = { limit = { state = 774 } set_victory_points = { province = 2081 value = 1 } }
+		if = { limit = { state = 776 } set_victory_points = { province = 10919 value = 1 } }
+		if = { limit = { state = 777 } set_victory_points = { province = 1951 value = 1 } }
+		if = { limit = { state = 778 } set_victory_points = { province = 10836 value = 1 } }
+		if = { limit = { state = 779 } set_victory_points = { province = 10803 value = 1 } }
+		if = { limit = { state = 780 } set_victory_points = { province = 1909 value = 1 } }
+		if = { limit = { state = 781 } set_victory_points = { province = 2056 value = 1 } }
+		if = { limit = { state = 783 } set_victory_points = { province = 12857 value = 1 } }
+		if = { limit = { state = 796 } set_victory_points = { province = 2115 value = 1 } }
+		if = { limit = { state = 835 } set_victory_points = { province = 7980 value = 2 } set_victory_points = { province = 13249 value = 3 } set_victory_points = { province = 12812 value = 1 } }
+		if = { limit = { state = 836 } set_victory_points = { province = 10775 value = 1 } }
+		if = { limit = { state = 837 } set_victory_points = { province = 8019 value = 1 } set_victory_points = { province = 13246 value = 2 } set_victory_points = { province = 13247 value = 1 } }
+		if = { limit = { state = 838 } set_victory_points = { province = 13244 value = 2 } set_victory_points = { province = 7912 value = 1 } }
+		if = { limit = { state = 839 } set_victory_points = { province = 2009 value = 2 } set_victory_points = { province = 13243 value = 1 } }
+		if = { limit = { state = 840 } set_victory_points = { province = 13242 value = 2 } }
+		if = { limit = { state = 841 } set_victory_points = { province = 1984 value = 2 } }
+		if = { limit = { state = 842 } set_victory_points = { province = 2072 value = 2 } set_victory_points = { province = 13237 value = 1 } set_victory_points = { province = 13238 value = 1 } }
+		if = { limit = { state = 843 } set_victory_points = { province = 5097 value = 1 } }
+		if = { limit = { state = 844 } set_victory_points = { province = 12941 value = 1 } }
+		if = { limit = { state = 883 } set_victory_points = { province = 12725 value = 1 } }
+		if = { limit = { state = 884 } set_victory_points = { province = 2096 value = 1 } }
+		if = { limit = { state = 888 } set_victory_points = { province = 2024 value = 1 } set_victory_points = { province = 7716 value = 1 } }
+		if = { limit = { state = 889 } set_victory_points = { province = 191 value = 2 } }
+		if = { limit = { state = 890 } set_victory_points = { province = 4941 value = 1 } set_victory_points = { province = 10766 value = 1 } }
+		if = { limit = { state = 892 } set_victory_points = { province = 10966 value = 1 } }
+		if = { limit = { state = 900 } set_victory_points = { province = 8034 value = 2 } }
+		if = { limit = { state = 902 } set_victory_points = { province = 1891 value = 1 } }
+		if = { limit = { state = 905 } set_victory_points = { province = 5210 value = 1 } }
+		if = { limit = { state = 907 } set_victory_points = { province = 7011 value = 20 } set_victory_points = { province = 3996 value = 5 } set_victory_points = { province = 1068 value = 3 } }
+		if = { limit = { state = 908 } set_victory_points = { province = 13240 value = 2 } }
+		if = { limit = { state = 981 } set_victory_points = { province = 697 value = 1 } }
+		if = { limit = { state = 1107 } set_victory_points = { province = 4556 value = 1 } }
+		if = { limit = { state = 1108 } set_victory_points = { province = 7900 value = 1 } }
+	}
+}
+
+# scope = country: refresh all owned African states
+iron_dawn_afr_vp_country = {
+	every_owned_state = {
+		limit = { is_on_continent = africa }
+		iron_dawn_afr_vp_state = yes
+	}
+}

@@ -1,0 +1,55 @@
+scripted_gui = {
+	iron_dawn_heritage_toolbar_gui = {
+		context_type = player_context
+		window_name = "iron_dawn_heritage_toolbar"
+		ai_enabled = { always = no }
+		visible = { is_ai = no }
+		effects = {
+			iron_dawn_heritage_toolbar_button_click = {
+				if = {
+					limit = { has_country_flag = iron_dawn_heritage_overview_open }
+					clr_country_flag = iron_dawn_heritage_overview_open
+				}
+				else = {
+					set_country_flag = iron_dawn_heritage_overview_open
+					iron_dawn_heritage_refresh_overview = yes
+				}
+				add_to_variable = { iron_dawn_heritage_overview_dirty = 1 }
+			}
+		}
+	}
+	iron_dawn_heritage_overview_gui = {
+		context_type = player_context
+		window_name = "iron_dawn_heritage_overview"
+		dirty = iron_dawn_heritage_overview_dirty
+		ai_enabled = { always = no }
+		visible = { is_ai = no has_country_flag = iron_dawn_heritage_overview_open }
+		properties = {
+			id_hd_whole_flag = { image = "[THIS.Owner.GetFlag]" }
+            iron_dawn_heritage_active = { image = "[THIS.Owner.GetFlag]" }
+			iron_dawn_heritage_country_flag = { image = "[THIS.Controller.GetFlag]" }
+		}
+		triggers = {
+			iron_dawn_heritage_country_empty_visible = { check_variable = { id_heritage_external_states^num = 0 } }
+			iron_dawn_heritage_state_empty_visible = { check_variable = { iron_dawn_heritage_state_rows^num = 0 } }
+		}
+		effects = {
+			iron_dawn_heritage_close_click = {
+				clr_country_flag = iron_dawn_heritage_overview_open
+				add_to_variable = { iron_dawn_heritage_overview_dirty = 1 }
+			}
+		}
+		dynamic_lists = {
+			iron_dawn_heritage_country_grid = {
+				array = id_heritage_external_states
+				change_scope = yes
+				state_scope_entry_container = "id_hd_whole_row"
+			}
+			iron_dawn_heritage_state_grid = {
+				array = iron_dawn_heritage_state_rows
+				change_scope = yes
+				state_scope_entry_container = "iron_dawn_heritage_state_row"
+			}
+		}
+	}
+}

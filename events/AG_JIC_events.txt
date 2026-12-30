@@ -1,0 +1,28 @@
+add_namespace = IRON_DAWN_JIC
+
+country_event = {
+	id = IRON_DAWN_JIC.1
+	title = IRON_DAWN_JIC.1.t
+	desc = IRON_DAWN_JIC.1.d
+	picture = GFX_report_event_generic_military_parade
+
+	is_triggered_only = yes
+
+	immediate = {
+		set_politics = {
+			ruling_party = fascism
+			elections_allowed = no
+		}
+		set_popularities = {
+			fascism = 100
+		}
+		promote_character = {
+			character = IRON_DAWN_JIC_aketo_nakamura
+			ideology = emperor_fascism
+		}
+	}
+
+	option = {
+		name = IRON_DAWN_JIC.1.a
+	}
+}

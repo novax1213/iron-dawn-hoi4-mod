@@ -1,0 +1,15 @@
+# KUR retains any shared focuses when the protectorate tree is first assigned.
+KUR_load_iron_dawn_protectorate_focus_tree = {
+	if = {
+		limit = {
+			tag = KUR
+			has_country_flag = TUR_cw3_kur
+			is_subject_of = TUR
+			NOT = { has_focus_tree = iron_dawn_kurdistan_protectorate_focus }
+		}
+		load_focus_tree = {
+			tree = iron_dawn_kurdistan_protectorate_focus
+			keep_completed = yes
+		}
+	}
+}

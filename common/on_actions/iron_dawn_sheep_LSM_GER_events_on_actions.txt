@@ -1,0 +1,223 @@
+# LSM meta: AI Germany - Sweden trade deal in 1938, Totaler Krieg as soon as it is unlocked, and the war goals on Denmark and the Soviets
+on_actions = {
+	on_daily_GER = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1938.1.1
+					country_exists = SWE
+					SWE = { is_subject = no }
+					NOT = { has_war_with = SWE }
+					NOT = { has_completed_focus = GER_trade_deal_with_sweden }
+					NOT = { has_country_flag = LSM_GER_sweden_trade_done }
+				}
+				set_country_flag = LSM_GER_sweden_trade_done
+				complete_national_focus = GER_trade_deal_with_sweden
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					has_completed_focus = GER_create_rustungsstab
+					has_completed_focus = GER_armament_rationalization
+					NOT = { has_completed_focus = GER_totaler_krieg }
+					NOT = { has_country_flag = LSM_GER_totaler_krieg_done }
+					has_war_with_major = yes
+					OR = {
+						has_war_support > 0.89
+						surrender_progress > 0
+					}
+					any_enemy_country = {
+						ic_ratio = {
+							tag = ROOT
+							ratio > 0.5
+						}
+					}
+				}
+				set_country_flag = LSM_GER_totaler_krieg_done
+				complete_national_focus = GER_totaler_krieg
+				add_ideas = totaler_krieg_economy
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					country_exists = FRA
+					FRA = { has_capitulated = yes }
+					country_exists = DEN
+					DEN = { is_subject = no }
+					NOT = { has_war_with = DEN }
+					NOT = { has_country_flag = LSM_GER_denmark_goal_done }
+				}
+				set_country_flag = LSM_GER_denmark_goal_done
+				create_wargoal = {
+					type = annex_everything
+					target = DEN
+				}
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1941.6.11
+					country_exists = SOV
+					NOT = { has_war_with = SOV }
+					NOT = { has_country_flag = LSM_GER_soviet_goal_done }
+				}
+				set_country_flag = LSM_GER_soviet_goal_done
+				create_wargoal = {
+					type = annex_everything
+					target = SOV
+				}
+			}
+			# pulverized coal-firing boilers in early 1940, high-efficiency turbines in mid 1940
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1940.1.1
+					NOT = { has_country_flag = LSM_GER_boilers_done }
+				}
+				set_country_flag = LSM_GER_boilers_done
+				if = { limit = { NOT = { is_researching_technology = improved_equipment_conversion } } set_technology = { improved_equipment_conversion = 1 } }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1940.7.1
+					NOT = { has_country_flag = LSM_GER_turbines_done }
+				}
+				set_country_flag = LSM_GER_turbines_done
+				if = { limit = { NOT = { is_researching_technology = advanced_equipment_conversion } } set_technology = { advanced_equipment_conversion = 1 } }
+			}
+			# +200% research bonus for Improved Anti-Tank Upgrade II and the 12,8 cm PaK 44 (given once)
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = LSM_GER_at_bonus_done }
+				}
+				set_country_flag = LSM_GER_at_bonus_done
+				add_tech_bonus = {
+					name = LSM_GER_at_bonus
+					bonus = 2.0
+					uses = 2
+					technology = antitank4
+					technology = antitank5
+				}
+			}
+			# the heavy cannon needs the anti-tank basics, otherwise the first heavy tanks get small cannons
+			if = {
+				limit = {
+					is_ai = yes
+					has_tech = basic_heavy_tank_chassis
+					NOT = { has_tech = interwar_antitank }
+				}
+				if = { limit = { NOT = { is_researching_technology = interwar_antitank } } set_technology = { interwar_antitank = 1 } }
+			}
+			# the heavy panzer template needs mechanised infantry, so AI Germany gets it in 1937
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1937.1.1
+					NOT = { has_tech = mechanised_infantry }
+				}
+				if = { limit = { NOT = { is_researching_technology = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } }
+			}
+			# Norway is declared on together with Denmark
+			if = {
+				limit = {
+					is_ai = yes
+					has_war_with = DEN
+					country_exists = NOR
+					NOR = { is_subject = no }
+					NOT = { has_war_with = NOR }
+					NOT = { has_country_flag = LSM_GER_norway_declared }
+				}
+				set_country_flag = LSM_GER_norway_declared
+				declare_war_on = {
+					target = NOR
+					type = annex_everything
+				}
+			}
+			# occupied Benelux states start at 65 compliance, occupied Czech and Danish states go under harsh quotas (checked every 5 days)
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_country_flag = LSM_GER_state_scan }
+					OR = {
+						has_war_with = HOL
+						has_war_with = BEL
+						has_global_flag = end_of_czechoslovakia
+						country_exists = CZE
+					}
+				}
+				set_country_flag = { flag = LSM_GER_state_scan days = 5 }
+				every_state = {
+					limit = {
+						OR = {
+							is_core_of = HOL
+							is_core_of = BEL
+						}
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+						NOT = { has_state_flag = LSM_compliance_boost }
+					}
+					set_state_flag = LSM_compliance_boost
+					add_compliance = 65
+				}
+				every_state = {
+					limit = {
+						is_core_of = CZE
+						is_controlled_by = ROOT
+						NOT = { is_owned_by = ROOT }
+						NOT = { occupation_law = harsh_quotas_occupation }
+					}
+					set_occupation_law = harsh_quotas_occupation
+				}
+			}
+			# every German railway towards the Soviet front is level 5 in January 1941 (one time, retried daily until the flag is set)
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1941.1.1
+					NOT = { has_country_flag = LSM_GER_rails_done }
+				}
+				set_country_flag = LSM_GER_rails_done
+				LSM_GER_build_eastern_rails = yes
+			}
+			# collaboration 1.0 on the Netherlands and Belgium in 1937: the operation is no longer available against them
+			if = {
+				limit = {
+					is_ai = yes
+					date > 1937.1.1
+					NOT = { has_country_flag = LSM_GER_benelux_collab_done }
+				}
+				set_country_flag = LSM_GER_benelux_collab_done
+				if = {
+					limit = { country_exists = HOL }
+					add_collaboration = {
+						target = HOL
+						value = 1.0
+					}
+				}
+				if = {
+					limit = { country_exists = BEL }
+					add_collaboration = {
+						target = BEL
+						value = 1.0
+					}
+				}
+			}
+			# maximum collaboration on the Soviet Union the moment Germany is at war with it (once)
+			if = {
+				limit = {
+					is_ai = yes
+					has_war_with = SOV
+					NOT = { has_country_flag = LSM_GER_sov_collab_done }
+				}
+				set_country_flag = LSM_GER_sov_collab_done
+				add_collaboration = {
+					target = SOV
+					value = 1.0
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,50 @@
+ideas = {
+	country = {
+
+		IRON_DAWN_RAJ_telangana_militias = {
+			picture = generic_reserve_divisions
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				conscription = 0.015
+				army_org_factor = 0.03
+				land_reinforce_rate = 0.05
+				communism_drift = 0.03
+			}
+		}
+
+		# 1946 Bengal Tebhaga hareketi: ortakcilar urunun ucte ikisini
+		# istedi. Kisan Sabha'nin en genis tabanli kampanyasi.
+		IRON_DAWN_RAJ_tebhaga_sharecroppers = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				stability_factor = 0.05
+				political_power_gain = 0.15
+				consumer_goods_factor = -0.03
+				communism_drift = 0.03
+			}
+		}
+
+		# 1946 Bombay: donanma isyanina destek veren liman iscileri ve
+		# genel grev. Kizil bayrak tersanelerde.
+		IRON_DAWN_RAJ_bombay_dockers = {
+			picture = generic_navy_bonus
+			removal_cost = -1
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+
+			modifier = {
+				experience_gain_navy = 0.10
+				navy_org_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+				communism_drift = 0.04
+			}
+		}
+	}
+}

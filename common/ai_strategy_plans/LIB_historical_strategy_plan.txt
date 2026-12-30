@@ -1,0 +1,116 @@
+LIB_historical = {
+	name = "Liberian historical plan"
+	desc = ""
+
+	allowed = {
+		original_tag = LIB
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				#has_game_rule = {
+				#	rule = LIB_ai_behavior
+				#	option = DEFAULT
+				#}
+			}
+			#has_country_flag = LIB_AI_RANDOM_DEMOCRATIC_HISTORICAL
+			#has_game_rule = {
+			#	rule = LIB_ai_behavior
+			#	option = DEMOCRATIC_HISTORICAL
+			#}
+		}
+	}
+	abort = {
+
+	}
+
+	ai_national_focuses = {
+		#ASAP
+		LIB_Firestone_payouts
+		LIB_trade_usa
+		LIB_oil
+		LIB_emergency_militarisation
+		LIB_innovative_education
+		LIB_the_star_of_africa
+		LIB_develop_sierra_leone
+		#
+		LIB_dolarisation
+		LIB_contunie_new_deal
+		LIB_The_Lone_Star_Forever
+		LIB_New_National_Defense_Law
+		LIB_expand_rubber_cultivation
+		LIB_aristocrat_officers
+		LIB_urbanization_Monrovia
+		LIB_review_interior_policy
+		LIB_gold_extraction
+		LIB_pop_some_champagne
+		LIB_centralised_economy
+		LIB_Willkommenskultur
+		LIB_standartisation
+		LIB_mechanic_calculations
+		LIB_enter_jungles_with_trucks
+		LIB_new_weapons
+		LIB_land_for_settlers
+		LIB_tungsten_mills
+		LIB_national_language_projekt
+		LIB_agree_with_unions
+		LIB_Steel_mills
+		LIB_five_days_work
+		LIB_us_roads
+		LIB_research_2
+		LIB_us_military_coop
+		LIB_american_motor_factories
+		LIB_open_cotteje_hospital
+		LIB_american_advisors
+		LIB_american_garnison
+		LIB_reform_the_army
+		LIB_air_force
+		LIB_Barclay_Military_Academy
+		LIB_integrate_aircrafts
+		LIB_hydropower
+		LIB_Air_Innovations
+		LIB_integrated_rail_network
+		LIB_create_our_designs
+		LIB_farming
+		LIB_justice_air_wing
+		LIB_Increase_the_sea_trade_score
+		LIB_solve_range_problem
+		LIB_crate_trade_convoys
+		LIB_american_sivil
+		LIB_cover_our_trade_convoys
+		LIB_modern_trade_convoys
+		LIB_war_industry
+		LIB_sierra_leone
+	}
+
+	research = {
+		industry = 20.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+		dd_tech = 5
+	}
+
+	ideas = {
+		LIB_firestone_company = 5000
+	}
+
+	traits = {
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	focus_factors = {
+
+	}
+
+}
+

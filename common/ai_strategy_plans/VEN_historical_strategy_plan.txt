@@ -1,0 +1,47 @@
+#####-----> VEN: Historical AI Behavior <><> <><> <><> <><> <><>
+
+VEN_historical_plan = {
+	name = "Uruguay Hisorical Plan"
+	desc = "Historical behavior for Uruguay."
+	allowed = {
+		original_tag = VEN
+	}
+	enable = {
+		OR = {
+			AND = {
+				is_historical_focus_on = yes
+				has_game_rule = {
+					rule = VEN_ai_behavior 
+					option = DEFAULT
+				}
+			}
+			has_country_flag = VEN_AI_HISTORICAL
+			has_game_rule = {
+				rule = VEN_ai_behavior 
+				option = HISTORICAL
+			}
+		}
+	}
+	
+	focus_factors = {
+		VEN_support_galavis_actions = 0
+		VEN_support_the_workers_cause = 0
+		VEN_allow_free_and_public_elections = 0
+		VEN_venezuela_stands_with_no_one = 0
+		VEN_axis_allignment = 0
+		VEN_nationalize_the_oil_fields = 0
+		VEN_adopt_pro_market_policies = 0
+		VEN_the_father_of_venezuelan_democracy = 0
+	}
+	
+	#Keep small, as it is used as a factor for some things, such as research needs.
+	#Recommended around 1.0. Useful for relation between plans.
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+}
+
+#####-----> End of File <><> <><> <><> <><> <><>

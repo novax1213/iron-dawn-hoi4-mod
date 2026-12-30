@@ -1,0 +1,361 @@
+ideas = {
+
+	country = {
+
+		eif_soviet_russian_minority_high_ns = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				NOT = {
+					has_stability > 0.79
+				}
+			}
+
+			picture = eif_generic_russians_ns
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.20
+				political_power_factor = -0.20
+				conscription_factor = -0.25
+			}
+		}
+
+		eif_soviet_russian_minority_medium_ns = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				NOT = {
+					has_stability > 0.79
+				}
+			}
+
+			picture = eif_generic_russians_ns
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.15
+				political_power_factor = -0.15
+				conscription_factor = -0.20
+			}
+		}
+
+		eif_soviet_russian_minority_low_ns = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			available = {
+				NOT = {
+					has_stability > 0.79
+				}
+			}
+
+			picture = eif_generic_russians_ns
+
+			removal_cost = -1
+
+			modifier = {
+				stability_factor = -0.10
+				political_power_factor = -0.10
+				conscription_factor = -0.15
+			}
+		}
+
+		CIN_legacy_of_abreks = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				has_government = communism
+			}
+
+			picture = eif_generic_man_with_papakha
+
+			removal_cost = -1
+
+			modifier = {
+				modifier_army_sub_unit_jaeger_attack_factor = 0.35
+				modifier_army_sub_unit_jaeger_defence_factor = 0.25
+				equipment_capture = 0.15
+				land_night_attack = 0.15
+				special_forces_cap = 0.75
+				trait_mountaineer_xp_gain_factor = 0.25
+				terrain_trait_xp_gain_factor = 0.50
+				supply_consumption_factor = -0.30
+			}
+		}
+
+		KBK_the_knightly_code_of_khabze = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = eif_generic_circassian_arrows
+
+			removal_cost = -1
+
+			modifier = {
+				war_support_factor = 0.25
+				surrender_limit = 0.15
+				conscription = 0.03
+				army_org_factor = 0.10
+				army_core_attack_factor = 0.05
+				cavalry_attack_factor = 0.50
+				cavalry_defence_factor = 0.35
+				land_reinforce_rate = 0.15
+				max_planning_factor = 0.075
+			}
+		}
+
+		YAK_sentinels_of_the_permafrost = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = eif_generic_mountain_infantry
+
+			removal_cost = -1
+
+			modifier = {
+				acclimatization_cold_climate_gain_factor = 0.50
+				acclimatization_hot_climate_gain_factor = -1
+				local_resources_factor = 0.1
+				pocket_penalty = -0.20
+				special_forces_cap = 0.75
+				special_forces_out_of_supply_factor = -0.10
+				winter_attrition_factor = -0.5
+			}
+		}
+
+		TAT_iron_heart_of_volga = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = TAT_iron_heart_of_volga
+
+			removal_cost = -1
+
+			modifier = {
+				production_factory_max_efficiency_factor = 0.1
+				production_speed_infrastructure_factor = 0.15
+				local_resources_factor = 0.1
+				stability_factor = 0.1
+				economy_cost_factor = 0.10
+				political_power_factor = 0.05
+			}
+		}
+
+		EVE_NEN_silent_stalkers_of_the_taiga = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = eif_generic_mountain_warfare
+
+			removal_cost = -1
+
+			modifier = {
+				recon_factor = 0.25
+				max_planning_factor = 0.1
+				out_of_supply_factor = -0.25
+				attrition = -0.15
+				org_loss_when_moving = -0.20
+				max_dig_in_factor = -0.5
+				land_night_attack = 0.15
+				winter_attrition_factor = -0.5
+			}
+		}
+
+		KUB_DON_cossack_host_tradition = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = DON_cossack_host_tradition
+
+			removal_cost = -1
+
+			modifier = {
+				recon_factor = 0.25
+				max_planning_factor = 0.1
+				out_of_supply_factor = -0.25
+				attrition = -0.15
+				org_loss_when_moving = -0.20
+				max_dig_in_factor = -0.5
+				land_night_attack = 0.15
+			}
+		}
+
+		ALT_heart_of_the_turks = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = ALT_heart_of_the_turks
+
+			removal_cost = -1
+
+			modifier = {
+				army_morale_factor = 0.1
+				stability_factor = 0.05
+				war_support_factor = 0.05
+			}
+		}
+
+		KAR_karjalan_armeija = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			cancel = {
+				OR = {
+					has_government = communism
+					is_subject = yes
+				}
+			}
+
+			picture = KAR_karjalan_armeija
+
+			removal_cost = -1
+
+			modifier = {
+				winter_attrition = -0.20
+				army_speed_factor = 0.10
+				dig_in_speed = 0.05
+				army_core_attack_factor = 0.1
+				army_morale_factor = 0.05
+				max_dig_in_factor = 0.025
+			}
+		}
+
+		KAZ_soldiers_of_the_steppe = {
+
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			picture = eif_generic_warplan_ns
+
+			removal_cost = -1
+
+			modifier = {
+				max_command_power = 50
+				conscription_factor = 0.25
+				supply_consumption_factor = 0.1
+				mechanized_attack_factor = 0.15
+				mechanized_defence_factor = 0.10
+			}
+		}
+
+	}
+}

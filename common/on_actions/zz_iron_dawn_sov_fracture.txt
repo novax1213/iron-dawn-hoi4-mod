@@ -1,0 +1,37 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = SOV }
+				iron_dawn_sov_resilience_check = yes
+			}
+			if = {
+				limit = { tag = SOV iron_dawn_sov_breakup_on = yes }
+				iron_dawn_sov_pct_refresh = yes
+				iron_dawn_sov_unrest_tick = yes
+				iron_dawn_sov_frac_check = yes
+				iron_dawn_sov_pct_refresh = yes
+				# two more checks inside the week (hidden event iron_dawn_frac.50) so the breakaways follow each other every few days
+				if = {
+					limit = { has_war_with = GER }
+					country_event = { id = iron_dawn_frac.50 days = 3 }
+					country_event = { id = iron_dawn_frac.50 days = 6 }
+				}
+			}
+		}
+	}
+
+	# during a cascade (30 days after a breakaway) the chain is checked every day instead of every week
+	on_daily_SOV = {
+		effect = {
+			if = {
+				limit = {
+					has_war_with = GER
+					has_country_flag = iron_dawn_frac_cascade
+					iron_dawn_sov_breakup_on = yes
+				}
+				iron_dawn_sov_frac_check = yes
+			}
+		}
+	}
+}

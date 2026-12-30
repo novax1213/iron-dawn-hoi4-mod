@@ -1,0 +1,44 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					original_tag = TUR
+					has_country_flag = TUR_ic_unlocked
+				}
+				if = {
+					limit = {
+						TUR_ic_government_choice_active = yes
+						NOT = { has_country_flag = TUR_ic_government_seats_recovered }
+						NOT = { has_country_flag = TUR_ic_pending }
+					}
+					TUR_ic_recover_government_seats = yes
+					set_country_flag = TUR_ic_government_seats_recovered
+				}
+				TUR_ic_link_government_advisor = yes
+				if = {
+					limit = { NOT = { has_country_flag = TUR_ic_native_advisor_traits_migrated } }
+					TUR_ic_migrate_advisor_traits = yes
+					set_country_flag = TUR_ic_three_advisor_upgrades_refreshed
+				}
+				if = {
+					limit = { NOT = { has_country_flag = TUR_ic_three_advisor_upgrades_refreshed } }
+					TUR_ic_refresh_three_advisor_upgrades = yes
+					set_country_flag = TUR_ic_three_advisor_upgrades_refreshed
+				}
+				# Refresh Paşabahçe if it was hired in an older save.
+				if = {
+					limit = {
+						has_completed_focus = TUR_atk_ic_bayar_4
+						has_idea = TUR_ic_pasabahce_concern
+					}
+					swap_ideas = {
+						remove_idea = TUR_ic_pasabahce_concern
+						add_idea = TUR_ic_pasabahce_concern_improved
+					}
+				}
+				TUR_ic_update_auto_focuses = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,89 @@
+# Iron Dawn: Barış görüşmesi metinleri
+
+# Talepler sekmesinin sağ panelindeki özet (kapsam: oyuncu ülkesi)
+defined_text = {
+	name = GetRebornPeaceSelNone
+	text = {
+		trigger = {
+			NOT = { has_country_flag = reborn_peace_d_conquer }
+			NOT = { has_country_flag = reborn_peace_d_subjugate }
+			NOT = { has_country_flag = reborn_peace_d_resources }
+			NOT = { has_country_flag = reborn_peace_d_reparations }
+		}
+		localization_key = REBORN_PEACE_SEL_NONE
+	}
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceSelConquer
+	text = { trigger = { has_country_flag = reborn_peace_d_conquer } localization_key = REBORN_PEACE_SEL_CONQUER }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceSelSubjugate
+	text = { trigger = { has_country_flag = reborn_peace_d_subjugate } localization_key = REBORN_PEACE_SEL_SUBJUGATE }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceSelResources
+	text = { trigger = { has_country_flag = reborn_peace_d_resources } localization_key = REBORN_PEACE_SEL_RESOURCES }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceSelReparations
+	text = { trigger = { has_country_flag = reborn_peace_d_reparations } localization_key = REBORN_PEACE_SEL_REPARATIONS }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceSelEnd
+	text = { trigger = { NOT = { has_country_flag = reborn_peace_d_subjugate } } localization_key = REBORN_PEACE_SEL_PEACE }
+	text = { localization_key = REBORN_PEACE_SEL_PUPPET }
+}
+
+# Olayda teklifin özeti (kapsam: gönderen ülke)
+defined_text = {
+	name = GetRebornPeaceOffer
+	text = {
+		trigger = { check_variable = { reborn_peace_s_type = 1 } }
+		localization_key = REBORN_PEACE_OFFER_DEMANDS
+	}
+	text = {
+		trigger = { check_variable = { reborn_peace_s_choice = 1 } }
+		localization_key = REBORN_PEACE_OFFER_1
+	}
+	text = {
+		trigger = { check_variable = { reborn_peace_s_choice = 2 } }
+		localization_key = REBORN_PEACE_OFFER_2
+	}
+	text = {
+		trigger = { check_variable = { reborn_peace_s_choice = 3 } }
+		localization_key = REBORN_PEACE_OFFER_3
+	}
+	text = { localization_key = REBORN_PEACE_OFFER_4 }
+}
+
+defined_text = {
+	name = GetRebornPeaceLineConquer
+	text = { trigger = { check_variable = { reborn_peace_s_type = 1 } has_country_flag = reborn_peace_s_conquer } localization_key = REBORN_PEACE_LINE_CONQUER }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceLineSubjugate
+	text = { trigger = { check_variable = { reborn_peace_s_type = 1 } has_country_flag = reborn_peace_s_subjugate } localization_key = REBORN_PEACE_LINE_SUBJUGATE }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceLineResources
+	text = { trigger = { check_variable = { reborn_peace_s_type = 1 } has_country_flag = reborn_peace_s_resources } localization_key = REBORN_PEACE_LINE_RESOURCES }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceLineReparations
+	text = { trigger = { check_variable = { reborn_peace_s_type = 1 } has_country_flag = reborn_peace_s_reparations } localization_key = REBORN_PEACE_LINE_REPARATIONS }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
+defined_text = {
+	name = GetRebornPeaceLinePeace
+	text = { trigger = { check_variable = { reborn_peace_s_type = 1 } NOT = { has_country_flag = reborn_peace_s_subjugate } } localization_key = REBORN_PEACE_LINE_PEACE }
+	text = { localization_key = REBORN_PEACE_EMPTY }
+}
